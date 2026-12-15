@@ -246,6 +246,7 @@ public final class ContentModule {
     return db.tx(c -> {
       if (Db.one(c, "SELECT 1 FROM concepts WHERE code = ? AND subject = ?", concept, subject).isEmpty())
         throw ApiException.badRequest("Unknown concept " + concept + " for subject " + subject);
+      ContentToolsModule.validateMedia(c, body);
       UUID tenant = isPlatformStaff(c, p) ? null : p.tenantId();
       Db.update(c, """
           INSERT INTO content_items(item_type, item_id, tenant_id, subject, concept_code, latest_version, workflow_state,
@@ -274,6 +275,7 @@ public final class ContentModule {
       String st = r.str("workflow_state");
       if (!st.equals("DRAFT") && !st.equals("CHANGES_REQUESTED")) throw ApiException.conflict("NOT_EDITABLE", "Only drafts or items with requested changes can be edited");
       if (r.integer("row_version") != expected) throw ApiException.conflict("STALE_VERSION", "Someone else changed this item. Reload and retry.");
+      ContentToolsModule.validateMedia(c, body);
       int v = r.integer("latest_version") + 1; // previous versions stay immutable (history/rollback)
       Db.update(c, "INSERT INTO lesson_versions(lesson_id, version, title, body, content_sha256) VALUES (?,?,?,?::jsonb,?)",
           r.str("item_id"), v, title, body, Migrator.sha256(title + Json.write(body)));

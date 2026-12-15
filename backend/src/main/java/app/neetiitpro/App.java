@@ -17,6 +17,7 @@ public final class App implements AutoCloseable {
   public final Http http;
   public final app.neetiitpro.ai.AiModule ai;
   public final app.neetiitpro.billing.BillingModule billing;
+  public final app.neetiitpro.content.ContentToolsModule contentTools;
   final AssessmentModule assessment;
   private final Config cfg;
 
@@ -63,6 +64,15 @@ public final class App implements AutoCloseable {
     new app.neetiitpro.learner.StudyToolsModule(db, identity).register(http);
     new app.neetiitpro.classroom.TeachingExtrasModule(db, identity).register(http);
     new app.neetiitpro.admin.OpsModule(db, identity).register(http);
+    contentTools = new app.neetiitpro.content.ContentToolsModule(db, identity, app.neetiitpro.content.ContentToolsModule.httpFetcher());
+    contentTools.register(http);
+    // CUR-07: optional periodic source checks (SOURCE_MONITOR_HOURS, e.g. 24). Off unless set; results wait for a human decision.
+    String monitorHours = System.getenv("SOURCE_MONITOR_HOURS");
+    if (monitorHours != null && monitorHours.matches("[1-9][0-9]{0,3}")) {
+      var ses = java.util.concurrent.Executors.newSingleThreadScheduledExecutor((r) -> { Thread t = new Thread(r, "source-monitor"); t.setDaemon(true); return t; });
+      ses.scheduleWithFixedDelay(() -> { try { contentTools.runSourceChecks(null); } catch (RuntimeException e) { app.neetiitpro.platform.Log.warn("sources.monitor_failed", "error", e.getClass().getSimpleName()); } },
+          1, Long.parseLong(monitorHours) * 60, java.util.concurrent.TimeUnit.MINUTES);
+    }
     ai = new app.neetiitpro.ai.AiModule(db, identity, app.neetiitpro.ai.AiModule.Config.fromEnv(System.getenv()));
     ai.register(http);
     new app.neetiitpro.notify.NotificationModule(db, identity, new app.neetiitpro.notify.DevLoggingPushAdapter()).register(http);

@@ -25,6 +25,8 @@ public final class Http {
   private record Route(String method, String template, Pattern pattern, List<String> names, Handler h) {}
   /** A plain-text response (used by the metrics endpoint). */
   public record Text(String contentType, String body) {}
+  /** A binary response (assets). Served with nosniff and, for non-images, as an attachment so browsers never render it in the app's origin. */
+  public record Binary(String contentType, byte[] bytes, String fileName, boolean inline) {}
   /** Proxies whose X-Forwarded-For header is believed (TRUSTED_PROXIES, comma-separated IPs). Empty means the direct peer is the client. */
   public static volatile Set<String> trustedProxies = Set.of();
   public static void trustProxies(String csv) {
@@ -130,7 +132,7 @@ public final class Http {
         for (int i = 0; i < r.names.size(); i++)
           ctx.params.put(r.names.get(i), java.net.URLDecoder.decode(m.group(i + 1), StandardCharsets.UTF_8));
         Object result = r.h.handle(ctx);
-        if (result instanceof Text t) sendText(ex, ctx, t); else sendJson(ex, ctx, ctx.status, result == null ? Json.obj() : result);
+        if (result instanceof Text t) sendText(ex, ctx, t); else if (result instanceof Binary bin) sendBinary(ex, ctx, bin); else sendJson(ex, ctx, ctx.status, result == null ? Json.obj() : result);
         return;
       }
       throw pathMatched ? new ApiException(405, "METHOD_NOT_ALLOWED", "Method not allowed") : ApiException.notFound("Route");
@@ -178,6 +180,14 @@ public final class Http {
     }
     ex.sendResponseHeaders(status, b.length);
     try (OutputStream os = ex.getResponseBody()) { os.write(b); }
+  }
+
+  private void sendBinary(HttpExchange ex, Ctx ctx, Binary b) throws IOException {
+    var h = ex.getResponseHeaders(); h.set("Content-Type", b.contentType()); securityHeaders(h); h.set("X-Request-Id", ctx.requestId);
+    h.set("Cache-Control", "private, max-age=86400"); // assets are immutable: a changed file gets a new id
+    h.set("Content-Disposition", (b.inline() ? "inline" : "attachment") + "; filename=\"" + b.fileName().replaceAll("[^A-Za-z0-9._-]", "_") + "\"");
+    ex.sendResponseHeaders(ctx.status, b.bytes().length);
+    try (OutputStream os = ex.getResponseBody()) { os.write(b.bytes()); }
   }
 
   private void sendText(HttpExchange ex, Ctx ctx, Text t) throws IOException {
