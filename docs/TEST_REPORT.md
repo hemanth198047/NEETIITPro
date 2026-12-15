@@ -1,3 +1,26 @@
+# Test report - Phase 8 checkpoint
+
+Environment as below (Linux, 1 vCPU, JDK 21, Node 22, PostgreSQL 16, bundled Chromium). Runs on 2026-10-04. Only **RAN** items were executed.
+
+## Phase 8 - RAN
+
+| Suite | Command | Result |
+|---|---|---|
+| Backend unit + integration | `java backend/Build.java test` | **161 tests, 161 passed, 0 failed** (final run, after every code change). New: TotpTest, WebhookSignerTest, SecurityPolicyTest (3), AccountSecurityIT (4), BillingIT (9), PrivacyIT (5), ObservabilityIT (3), BootstrapIT (3). Earlier runs on the way: 150/150, 154/154, 158/158 |
+| Regression test proves its bug | BootstrapIT MFA-gate test run with the fix removed, then restored | failed without the fix, passed with it |
+| Browser E2E | `cd tests/e2e && npx playwright test` (server with `AI_ENABLED=true AI_PROVIDER=extractive`) | **29 passed, 0 failed, in three full runs** (the last on the final build; the suite is re-runnable). New `commerce-phase8.spec.ts` (5): password reset by emailed link, MFA set-up and sign-in with a real TOTP code, sandbox purchase -> refund approved by the admin, consent + data download + approved erasure, phone layout; axe scans on all new screens |
+| Two older specs that failed for reasons unrelated to Phase 8 | first full run | `planning-phase4` fails **every Sunday** (6 study days make Sunday a rest day with nothing planned) -> spec now uses 7 days; `ai-phase7` doubt-draft test only passed on databases where the teacher already answered Physics -> teacher now picks the subject before the doubt is asked, and global-setup resets teacher subjects. Neither assertion was weakened |
+| Web typecheck + build, mobile typecheck, Metro bundles Android + iOS | as below | passed |
+| API contract | `python3 scripts/gen-openapi.py && python3 scripts/check-contract.py` | 167 routes in code = 167 in spec |
+| Assessment stress (Phase 3 script, same levels) | `stress-attempts.py` 100/25, 100/60, 100/100, 300/60, 600/100 | 0 errors, all consistency checks held; p95 autosave at 600/100: 474 ms (Phase 3: 565 ms) |
+| **Billing concurrency (new)** | `stress-billing.py --students 200 --concurrency 50` | first run FAILED (HTTP 500 on simultaneous identical checkouts; coupon loser failed after paying) -> fixed -> **PASS**: 0 errors, one order per key, one invoice per paid order, unique invoice numbers, each webhook processed once, each coupon redeemed once, 0 orders failed after payment |
+| Production-mode boot (no Docker) | `APP_ENV=production` java start with various settings | refuses without MFA key and with unknown payment provider; no demo users; metrics 401/200 by token; dev outbox 404 |
+| First-admin rehearsal in production mode | `CreateAdmin` + scripted sign-in with computed TOTP codes | passed after fixing the MFA-gate lock-out it found |
+| Backup / upgrade / rollback / restore | real Phase 7 build vs Phase 8 build, `scripts/backup.sh`, `scripts/restore.sh` | all steps passed (docs/DEPLOYMENT.md) |
+
+## Phase 8 - NOT run
+Docker image build and compose; Caddy and certificates; any real payment, email, SMS or push provider; Windows/PowerShell; mobile on a device or emulator, store builds; external penetration test; load on more than one CPU.
+
 # Test report - Phase 7 checkpoint
 
 Environment: Linux (Ubuntu 24), 1 vCPU, 4 GB RAM, JDK 21, Node 22, PostgreSQL 16, Chromium from `@sparticuz/chromium` (Playwright's browser download was blocked). Runs on 2026-10-02/03. Only items marked **RAN** were executed and observed; everything else is under "Not run".

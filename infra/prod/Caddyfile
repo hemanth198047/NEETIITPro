@@ -1,0 +1,19 @@
+# Caddy obtains and renews the TLS certificate for SITE_ADDRESS automatically (DNS must point at this server first).
+{$SITE_ADDRESS} {
+	encode gzip
+	# The metrics endpoint is for the monitoring system, not the public internet.
+	@metrics path /api/v1/metrics
+	respond @metrics 404
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	request_body {
+		max_size 12MB
+	}
+	reverse_proxy app:8080 {
+		# Caddy sets X-Forwarded-For; the app believes it only from TRUSTED_PROXIES (Caddy's fixed address).
+		health_uri /api/v1/ready
+		health_interval 15s
+	}
+}

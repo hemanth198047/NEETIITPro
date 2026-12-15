@@ -28,6 +28,25 @@ export default async function globalSetup() {
     DELETE FROM class_sessions WHERE class_id IN (SELECT id FROM classes WHERE name LIKE 'E2E class %');
     DELETE FROM classes WHERE name LIKE 'E2E class %';
     DELETE FROM doubts WHERE title LIKE 'E2E doubt %';
+    -- Phase 8: billing and privacy rows of the throwaway accounts (and of accounts erased by the e2e run, whose email no longer matches)
+    DELETE FROM subscription_members WHERE student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%'));
+    DELETE FROM subscriptions WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%')) OR id IN (SELECT subscription_id FROM subscription_members WHERE student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%')));
+    DELETE FROM refunds WHERE order_id IN (SELECT id FROM orders WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%')));
+    DELETE FROM invoices WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%'));
+    DELETE FROM orders WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%'));
+    DELETE FROM scholarships WHERE student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%'));
+    DELETE FROM email_outbox WHERE to_email LIKE 'e2e-%@demo.neetiitpro.local';
+    DELETE FROM security_events WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%'));
+    DELETE FROM mfa_challenges WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%'));
+    DELETE FROM mfa_credentials WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%'));
+    DELETE FROM password_resets WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%'));
+    DELETE FROM consents WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%'));
+    DELETE FROM sessions WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%'));
+    DELETE FROM user_roles WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%'));
+    DELETE FROM users WHERE id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%');
+    DELETE FROM deletion_requests WHERE reason LIKE 'E2E%' OR user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    UPDATE tenants SET entitlement_enforced = false;
+    DELETE FROM staff_subjects WHERE user_id = 'b0000000-0000-0000-0000-000000000004'; -- the demo teacher starts every run answering no subject
     DELETE FROM meetings WHERE student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
     DELETE FROM doubts WHERE student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
     DELETE FROM attendance WHERE student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');

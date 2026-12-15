@@ -30,6 +30,7 @@ public final class IdentityModule {
   public void register(Http http) {
     http.route("POST", "/api/v1/auth/login", this::login);
     http.route("POST", "/api/v1/auth/logout", this::logout);
+    http.route("POST", "/api/v1/auth/mfa", this::mfaLogin);
     http.route("POST", "/api/v1/me/password", this::changePassword);
     http.route("POST", "/api/v1/auth/sessions/revoke-all", this::revokeAll);
     http.route("GET", "/api/v1/me", ctx -> me(require(ctx)));
@@ -55,15 +56,30 @@ public final class IdentityModule {
         Log.warn("auth.login_failed", "emailHash", sha256(email).substring(0, 12));
         return null; // recorded outside this transaction so the failure count is not rolled back
       }
-      byte[] raw = new byte[32]; RNG.nextBytes(raw);
-      String t = Base64.getUrlEncoder().withoutPadding().encodeToString(raw);
-      Db.update(c, "INSERT INTO sessions(token_hash, user_id, expires_at) VALUES (?,?,?)",
-          sha256(t), u.get().uuid("id"), Instant.now().plus(Duration.ofHours(cfg.sessionTtlHours())));
-      Db.audit(c, u.get().uuid("tenant_id"), u.get().uuid("id"), "auth.login", "user", u.get().str("id"), null);
-      return t;
+      if (Db.one(c, "SELECT 1 FROM mfa_credentials WHERE user_id = ? AND enabled_at IS NOT NULL", u.get().uuid("id")).isPresent()) {
+        byte[] ch = new byte[32]; RNG.nextBytes(ch); String chal = Base64.getUrlEncoder().withoutPadding().encodeToString(ch); // password was right: a short-lived challenge, not a session
+        Db.update(c, "INSERT INTO mfa_challenges(token_hash, user_id, expires_at) VALUES (?,?,?)", sha256(chal), u.get().uuid("id"), Instant.now().plus(Duration.ofMinutes(5)));
+        return "MFA:" + chal;
+      }
+      return newSession(c, u.get().uuid("id"), u.get().uuid("tenant_id"), ctx.remoteIp());
     });
-    if (token == null) { recordFailure(pairKey, ipKey); throw new ApiException(401, "INVALID_CREDENTIALS", "Email or password is incorrect"); }
+    if (token == null) { recordFailure(pairKey, ipKey); app.neetiitpro.platform.Metrics.event("login_failed"); throw new ApiException(401, "INVALID_CREDENTIALS", "Email or password is incorrect"); }
     db.tx(c -> Db.update(c, "DELETE FROM login_failures WHERE key = ?", pairKey));
+    if (token.startsWith("MFA:")) return Json.obj().put("mfaRequired", true).put("challenge", token.substring(4)).put("note", "Enter the 6-digit code from your authenticator app, or a backup code.");
+    return loginResponse(ctx, token);
+  }
+
+  /** Creates a session row and records the sign-in as a security event. */
+  String newSession(java.sql.Connection c, UUID userId, UUID tenantId, String ip) throws Exception {
+    byte[] raw = new byte[32]; RNG.nextBytes(raw);
+    String t = Base64.getUrlEncoder().withoutPadding().encodeToString(raw);
+    Db.update(c, "INSERT INTO sessions(token_hash, user_id, expires_at) VALUES (?,?,?)", sha256(t), userId, Instant.now().plus(Duration.ofHours(cfg.sessionTtlHours())));
+    Db.audit(c, tenantId, userId, "auth.login", "user", userId.toString(), null);
+    Db.update(c, "INSERT INTO security_events(user_id, kind, ip) VALUES (?, 'LOGIN', ?)", userId, ip);
+    return t;
+  }
+
+  private Object loginResponse(Http.Ctx ctx, String token) {
     String secure = cfg.appEnv().equals("dev") ? "" : "; Secure";
     ctx.addHeader("Set-Cookie", COOKIE + "=" + token + "; HttpOnly; SameSite=Strict; Path=/; Max-Age=" + cfg.sessionTtlHours() * 3600 + secure);
     ObjectNode out = Json.obj();
@@ -74,11 +90,29 @@ public final class IdentityModule {
     return out;
   }
 
+  private Object mfaLogin(Http.Ctx ctx) throws Exception {
+    String chal = ctx.body().path("challenge").asText(""), code = ctx.body().path("code").asText("").trim();
+    String ip = ctx.remoteIp();
+    String token = db.tx(c -> {
+      var ch = Db.one(c, "SELECT * FROM mfa_challenges WHERE token_hash = ? AND expires_at > now() FOR UPDATE", sha256(chal)).orElseThrow(() -> new ApiException(401, "MFA_CHALLENGE_INVALID", "That sign-in attempt expired. Start again."));
+      if (ch.integer("attempts") >= 5) throw new ApiException(429, "TOO_MANY_ATTEMPTS", "Too many wrong codes. Start again."); // locked even for the right code; it expires on its own in 5 minutes
+      UUID uid = ch.uuid("user_id");
+      boolean ok = app.neetiitpro.security.MfaService.verifyAndConsume(c, uid, code, java.time.Instant.now().getEpochSecond());
+      if (!ok) { Db.update(c, "UPDATE mfa_challenges SET attempts = attempts + 1 WHERE token_hash = ?", sha256(chal)); return null; }
+      Db.update(c, "DELETE FROM mfa_challenges WHERE token_hash = ?", sha256(chal));
+      return newSession(c, uid, Db.one(c, "SELECT tenant_id FROM users WHERE id = ?", uid).orElseThrow().uuid("tenant_id"), ip);
+    });
+    if (token == null) { db.tx(c -> Db.update(c, "INSERT INTO security_events(user_id, kind, ip, detail) SELECT user_id, 'MFA_FAILED', ?, NULL FROM mfa_challenges WHERE token_hash = ?", ip, sha256(chal))); throw new ApiException(401, "MFA_CODE_INVALID", "That code is not correct."); }
+    return loginResponse(ctx, token);
+  }
+
   /** Failure-only, database-backed limiter: survives restarts and works across instances. */
   private void throttle(String pairKey, String ipKey) {
     long[] n = db.tx(c -> new long[]{count(c, pairKey), count(c, ipKey)});
-    if (n[0] >= MAX_FAILURES_PER_PAIR || n[1] >= MAX_FAILURES_PER_IP)
+    if (n[0] >= MAX_FAILURES_PER_PAIR || n[1] >= MAX_FAILURES_PER_IP) {
+      app.neetiitpro.platform.Metrics.event("login_rate_limited");
       throw new ApiException(429, "TOO_MANY_ATTEMPTS", "Too many failed sign-in attempts. Try again in 15 minutes.");
+    }
   }
 
   private static long count(java.sql.Connection c, String key) throws Exception {
@@ -121,6 +155,7 @@ public final class IdentityModule {
       if (!PasswordHasher.verify(cur, u.str("password_hash"))) throw new ApiException(401, "INVALID_CREDENTIALS", "The current password is not correct");
       Db.update(c, "UPDATE users SET password_hash = ?, must_change_password = false WHERE id = ?", PasswordHasher.hash(next), p.userId());
       int revoked = Db.update(c, "UPDATE sessions SET revoked_at = now() WHERE user_id = ? AND token_hash <> ? AND revoked_at IS NULL", p.userId(), keep); // other devices sign out
+      Db.update(c, "INSERT INTO security_events(user_id, kind, ip) VALUES (?, 'PASSWORD_CHANGED', ?)", p.userId(), ctx.remoteIp());
       Db.audit(c, p.tenantId(), p.userId(), "auth.password_changed", "USER", p.userId().toString(), Json.obj().put("otherSessionsRevoked", revoked));
       return Json.obj().put("ok", true).put("otherSessionsRevoked", revoked);
     });
@@ -134,21 +169,29 @@ public final class IdentityModule {
     // an account made with a temporary password can do nothing except change it
     if (p.mustChangePassword() && !ctx.path.equals("/api/v1/me") && !ctx.path.equals("/api/v1/me/password") && !ctx.path.equals("/api/v1/auth/logout"))
       throw new ApiException(403, "PASSWORD_CHANGE_REQUIRED", "Please change your temporary password first.");
+    // the password comes first: with a temporary password the only way forward is /me/password, so the MFA gate must not block it
+    if (p.mfaEnrollmentRequired() && !p.mustChangePassword() && !ctx.path.equals("/api/v1/me") && !ctx.path.equals("/api/v1/auth/logout") && !ctx.path.startsWith("/api/v1/me/mfa/"))
+      throw new ApiException(403, "MFA_ENROLLMENT_REQUIRED", "Your role requires a second sign-in factor. Set up an authenticator app first.");
     ctx.principal = p;
     return p;
   }
 
+  /** Roles that can see or change other people's data and therefore need a second factor when the policy is on. */
+  static final java.util.function.Predicate<Role> PRIVILEGED = (r) -> r == Role.INSTITUTE_ADMIN || r == Role.PLATFORM_ADMIN || r == Role.CONTENT_AUTHOR || r == Role.CONTENT_REVIEWER || r == Role.CONTENT_APPROVER;
+
   public Optional<Principal> resolve(String token) {
     return db.tx(c -> {
       var r = Db.one(c, """
-          SELECT u.id, u.tenant_id, u.email, u.display_name, u.must_change_password, t.demo_content_enabled
+          SELECT u.id, u.tenant_id, u.email, u.display_name, u.must_change_password, t.demo_content_enabled, EXISTS (SELECT 1 FROM mfa_credentials m WHERE m.user_id = u.id AND m.enabled_at IS NOT NULL) AS mfa_on
           FROM sessions s JOIN users u ON u.id = s.user_id JOIN tenants t ON t.id = u.tenant_id
           WHERE s.token_hash = ? AND s.revoked_at IS NULL AND s.expires_at > now() AND u.status = 'ACTIVE'""", sha256(token));
       if (r.isEmpty()) return Optional.empty();
       Set<Role> roles = EnumSet.noneOf(Role.class);
       for (var rr : Db.query(c, "SELECT role FROM user_roles WHERE user_id = ?", r.get().uuid("id"))) roles.add(Role.valueOf(rr.str("role")));
+      boolean privileged = roles.stream().anyMatch(PRIVILEGED);
+      boolean needMfa = app.neetiitpro.security.SecurityPolicy.mfaRequiredForPrivileged && privileged && !r.get().bool("mfa_on");
       return Optional.of(new Principal(r.get().uuid("id"), r.get().uuid("tenant_id"), r.get().str("email"),
-          r.get().str("display_name"), roles, r.get().bool("demo_content_enabled"), r.get().bool("must_change_password")));
+          r.get().str("display_name"), roles, r.get().bool("demo_content_enabled"), r.get().bool("must_change_password"), needMfa));
     });
   }
 
@@ -166,7 +209,7 @@ public final class IdentityModule {
   private ObjectNode me(Principal p) {
     return db.tx(c -> {
       ObjectNode n = Json.obj();
-      n.put("id", p.userId().toString()); n.put("email", p.email()); n.put("displayName", p.displayName()); n.put("mustChangePassword", p.mustChangePassword());
+      n.put("id", p.userId().toString()); n.put("email", p.email()); n.put("displayName", p.displayName()); n.put("mustChangePassword", p.mustChangePassword()); n.put("mfaEnrollmentRequired", p.mfaEnrollmentRequired());
       var roles = n.putArray("roles"); p.roles().forEach(r -> roles.add(r.name()));
       var t = Db.one(c, "SELECT id, name, slug, demo_content_enabled FROM tenants WHERE id = ?", p.tenantId()).orElseThrow();
       ObjectNode tn = n.putObject("tenant");

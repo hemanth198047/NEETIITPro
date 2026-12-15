@@ -12,6 +12,7 @@ const StudioPage = lazy(() => import("./pages/Studio").then((m) => ({ default: m
 import { MyReportsPage } from "./pages/Reports";
 import { DiagnosticPage, NotebookPage, PlanPage } from "./pages/Plan";
 import { AdminPage, ChangePasswordPage, ClassesPage, DoubtsPage, MeetingsPage } from "./pages/Institution";
+import { AccountPage, AdminBillingPage, BillingPage, ForgotPage, MfaRequiredPage, PlatformPage, ResetPage, SandboxCheckoutPage } from "./pages/Account";
 
 interface NavItem { to: string; label: string; roles: string[] }
 const NAV: NavItem[] = [
@@ -29,6 +30,10 @@ const NAV: NavItem[] = [
   { to: "/family", label: "Family access", roles: ["STUDENT", "PARENT"] },
   { to: "/teaching", label: "Teaching", roles: ["TEACHER", "INSTITUTE_ADMIN"] },
   { to: "/studio", label: "Content studio", roles: ["CONTENT_AUTHOR", "CONTENT_REVIEWER", "CONTENT_APPROVER"] },
+  { to: "/billing", label: "Plans", roles: ["STUDENT", "PARENT"] },
+  { to: "/finance", label: "Billing and privacy", roles: ["INSTITUTE_ADMIN"] },
+  { to: "/platform", label: "Platform", roles: ["PLATFORM_ADMIN"] },
+  { to: "/account", label: "Account and privacy", roles: ["STUDENT", "PARENT", "TEACHER", "CONTENT_AUTHOR", "CONTENT_REVIEWER", "CONTENT_APPROVER", "INSTITUTE_ADMIN", "PLATFORM_ADMIN"] },
   { to: "/curriculum", label: "Exams and coverage", roles: ["STUDENT", "TEACHER", "INSTITUTE_ADMIN", "PLATFORM_ADMIN", "CONTENT_REVIEWER", "CONTENT_APPROVER", "CONTENT_AUTHOR"] },
 ];
 
@@ -78,6 +83,11 @@ function Routes({ path }: { path: string }) {
   if (path.startsWith("/teaching")) return ["TEACHER", "INSTITUTE_ADMIN"].some(has) ? <Suspense fallback={<Loading what="Loading" />}><TeacherPage /></Suspense> : <Denied />;
   if (path.startsWith("/studio")) return ["CONTENT_AUTHOR", "CONTENT_REVIEWER", "CONTENT_APPROVER"].some(has) ? <Suspense fallback={<Loading what="Loading studio" />}><StudioPage /></Suspense> : <Denied />;
   if (path.startsWith("/curriculum")) return <CurriculumPage />;
+  if ((m = match("/billing/sandbox/:id", path))) return has("STUDENT") || has("PARENT") ? <SandboxCheckoutPage orderId={m.id} /> : <Denied />;
+  if (path.startsWith("/billing")) return has("STUDENT") || has("PARENT") ? <BillingPage /> : <Denied />;
+  if (path.startsWith("/finance")) return has("INSTITUTE_ADMIN") ? <AdminBillingPage /> : <Denied />;
+  if (path.startsWith("/platform")) return has("PLATFORM_ADMIN") ? <PlatformPage /> : <Denied />;
+  if (path.startsWith("/account")) return <AccountPage />;
   return <div className="page"><h1>Page not found</h1><p><Link to="/">Go to the start page</Link></p></div>;
 }
 const Denied = () => <div className="page"><h1>Not available for your role</h1><p className="lede">Your account doesn't have access to this page.</p></div>;
@@ -93,8 +103,10 @@ function Gate() {
   const { me, loading, reload } = useAuth();
   const path = usePath();
   if (loading) return <Loading what="Starting" />;
-  if (!me) return <LoginPage />;
+  const bare = path.split("?")[0];
+  if (!me) return bare === "/forgot" ? <ForgotPage /> : bare === "/reset" ? <ResetPage /> : <LoginPage />;
   if (me.mustChangePassword) return <ChangePasswordPage onDone={reload} />;
+  if (me.mfaEnrollmentRequired) return <MfaRequiredPage onDone={reload} />;
   return <Shell path={path}><Routes path={path} /></Shell>;
 }
 

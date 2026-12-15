@@ -11,3 +11,4 @@ V010__offline_notifications.sql
 V011__classes_doubts_admin.sql
 V012__rename_demo_student.sql
 V013__ai_optional.sql
+V014__commerce_security_privacy.sql

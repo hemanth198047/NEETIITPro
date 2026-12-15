@@ -16,7 +16,8 @@ test("student onboards, takes the baseline check, follows the plan and overrides
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Today's plan" }).click();
   await expect(page.getByRole("heading", { name: "Your study profile" })).toBeVisible();
   await page.getByLabel("Hours you can study in a week").fill("10");
-  await page.getByLabel("Study days per week").fill("6");
+  // 7 days: with 6, Sunday is a rest day with nothing planned, which made this test fail on every Sunday
+  await page.getByLabel("Study days per week").fill("7");
   await page.getByRole("button", { name: "Save profile" }).click();
   await expect(page.getByRole("heading", { name: "Today", level: 1 })).toBeVisible();
   await expect(page.getByText(/baseline check/i).first()).toBeVisible();

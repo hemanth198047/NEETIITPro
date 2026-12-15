@@ -74,12 +74,13 @@ public final class AiModule {
     if (!s.get().bool(feature.equals("TUTOR") ? "tutor" : staffFeature ? "doubt_assist" : "plan_explain")) return "FEATURE_DISABLED";
     var u = Db.one(c, "SELECT enabled FROM ai_user_prefs WHERE user_id = ?", p.userId());
     if (u.isPresent() && !u.get().bool("enabled")) return "USER_OPTED_OUT";
+    if (feature.equals("TUTOR") && !app.neetiitpro.billing.Entitlements.has(c, p, "AI_TUTOR")) return "NOT_ENTITLED";
     return null;
   }
 
   private static final Map<String, String> REASON_TEXT = Map.of(
       "PLATFORM_DISABLED", "AI features are switched off for this installation.", "NO_PROVIDER", "No AI provider is configured.", "EVAL_GATE_NOT_PASSED", "The AI provider has not passed the required evaluation yet, so it is not allowed in production.",
-      "ROLE_NOT_ALLOWED", "This helper is not available for your role.", "INSTITUTE_DISABLED", "Your institute has not turned AI helpers on.", "FEATURE_DISABLED", "Your institute has turned this helper off.", "USER_OPTED_OUT", "You turned AI helpers off for yourself.");
+      "ROLE_NOT_ALLOWED", "This helper is not available for your role.", "INSTITUTE_DISABLED", "Your institute has not turned AI helpers on.", "FEATURE_DISABLED", "Your institute has turned this helper off.", "USER_OPTED_OUT", "You turned AI helpers off for yourself.", "NOT_ENTITLED", "The tutor is part of a paid plan. Start a free trial or choose a plan.");
 
   private Object status(Http.Ctx ctx) {
     Principal p = id.require(ctx);

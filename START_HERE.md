@@ -40,8 +40,8 @@ Settings (port, database, passwords) can be changed in a `.env` file; see `.env.
 
 ## 3. Run the automated tests (optional)
 ```
-java backend/Build.java test                      # 126 backend tests (uses the neetiitpro_test database the launcher created)
-cd tests/e2e && npm ci && npx playwright install chromium && npx playwright test   # 24 browser tests (the app must be running)
+java backend/Build.java test                      # 161 backend tests (uses the neetiitpro_test database the launcher created)
+cd tests/e2e && npm ci && npx playwright install chromium && npx playwright test   # 29 browser tests (the app must be running, with AI_ENABLED=true AI_PROVIDER=extractive)
 ```
 On a machine where Playwright's own browser can be downloaded, set `E2E_USE_PLAYWRIGHT_BROWSER=1` for the browser tests.
 
@@ -52,6 +52,7 @@ On a machine where Playwright's own browser can be downloaded, set `E2E_USE_PLAY
 4. Student -> Today's plan: fill in your study profile, take the baseline check, then see the plan; skip an item (a reason is required). Answer a practice question wrongly and look at the Error notebook.
 5. Admin (`admin@demo.neetiitpro.local`) -> Institute: add a student and note the temporary password; sign in as that student and you must choose a new password. Teacher -> Classes: create a class, add the student by email, schedule a session, mark attendance. Student -> Doubts: ask a doubt with a photo; teacher -> Doubts: tick Physics and answer it.
 6. Author -> Content studio -> Items: create a draft lesson, edit it with the block editor; submit; sign in as reviewer then approver to approve and publish. Nobody can approve their own work.
+7. **Phase 8:** any account -> **Account and privacy**: set up two-step sign-in with an authenticator app, look at sign-in activity, record consents, download your data, ask for deletion. Student -> **Plans** -> Buy -> the **sandbox** page ("no money moves") -> receipt -> ask for a refund; admin -> **Billing and privacy**: approve the refund, create coupons, grant a scholarship, approve deletion requests. Forgotten password: "Forgot your password?" on the sign-in page; in development the link appears at `/api/v1/dev/outbox?to=<email>` because no email is sent. **Prices are placeholders and no real payment or email provider exists.**
 
 
 ## Optional AI (off by default)

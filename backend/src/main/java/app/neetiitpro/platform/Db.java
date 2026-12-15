@@ -29,6 +29,11 @@ public final class Db implements AutoCloseable {
     catch (Exception e) { throw new RuntimeException(e); }
   }
 
+  /** Connection-pool figures for the metrics endpoint. */
+  public int poolActive() { var m = ds.getHikariPoolMXBean(); return m == null ? 0 : m.getActiveConnections(); }
+  public int poolIdle() { var m = ds.getHikariPoolMXBean(); return m == null ? 0 : m.getIdleConnections(); }
+  public int poolWaiting() { var m = ds.getHikariPoolMXBean(); return m == null ? 0 : m.getThreadsAwaitingConnection(); }
+
   public boolean ping() {
     try (Connection c = ds.getConnection(); Statement s = c.createStatement()) { return s.execute("SELECT 1"); }
     catch (SQLException e) { return false; }

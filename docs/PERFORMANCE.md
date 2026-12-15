@@ -27,3 +27,19 @@ Each virtual student, running concurrently with the others and **without think t
 
 ## Next steps (Phase 8 per spec)
 Run the same script from a separate load machine against a staging deployment sized like production; add think time and a realistic autosave interval; measure web vitals on agreed mid-range devices; record resource use per component; define and test recovery objectives.
+
+
+## Phase 8 re-run (2026-10-04, same 1-CPU sandbox, after metrics, MFA, billing and privacy were added)
+| Students | Concurrency | Requests | Wall time | Throughput | Autosave p50 / p95 / p99 | Submit p50 / p95 | Start p95 |
+|---|---|---|---|---|---|---|---|
+| 100 | 25 | 2,000 | 7.5 s | 266/s | 66 / 155 / 274 ms | 109 / 241 ms | 900 ms |
+| 100 | 60 | 2,000 | 5.9 s | 337/s | 115 / 334 / 493 ms | 147 / 416 ms | 707 ms |
+| 100 | 100 | 2,000 | 5.1 s | 391/s | 178 / 520 / 742 ms | 151 / 470 ms | 940 ms |
+| 300 | 60 | 6,000 | 13.2 s | 453/s | 97 / 287 / 421 ms | 115 / 288 ms | 428 ms |
+| 600 | 100 | 12,000 | 24.3 s | 494/s | 153 / 474 / 718 ms | 160 / 488 ms | 631 ms |
+
+All runs: 0 errors, every consistency check held. Compared with Phase 3 the hot path did not slow down (600/100: autosave p95 474 vs 565 ms, submit p95 488 vs 564 ms); run-to-run noise on a shared single CPU is large, so read this as "no regression", not as an improvement. The p95 budget of 500 ms held at every level for autosave and submit; `start` p95 exceeded it at concurrency 25-100 in some runs. During the 600-student run the database pool showed 0 waiting threads at the end (from `/api/v1/metrics`).
+
+## Billing concurrency (new, `scripts/stress-billing.py`)
+Workload: 200 students at concurrency 50; each sends the same checkout 3 times at once, then the same signed "payment succeeded" webhook 3 times at once plus a retry with a new event id; 50 single-use coupons are raced by 2 students each.
+Result after two fixes it found (HTTP 500 on simultaneous identical checkouts; a coupon loser failed after paying): **PASS** - 0 errors, exactly one order per idempotency key, one invoice per paid order, unique invoice numbers, each webhook event processed once, every coupon redeemed exactly once with the loser refused before paying, 0 orders failed after payment. Checkout p50 394 ms, **p95 2,443 ms** (deliberate queueing of identical retries plus 150 simultaneous requests on one CPU); webhook p95 718 ms. Not a capacity claim.

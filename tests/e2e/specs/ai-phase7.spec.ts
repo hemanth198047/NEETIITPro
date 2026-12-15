@@ -57,6 +57,12 @@ test("AI is off until the institute turns it on, then the tutor gives a cited hi
 
 test("a teacher can ask for suggestions from approved material, and the result is only a draft", async ({ page }) => {
   const title = "E2E doubt ai " + Date.now();
+  // the teacher answers Physics BEFORE the doubt is asked: a doubt asked while nobody covers its subject is routed elsewhere,
+  // so doing this afterwards only worked on databases left over from an earlier run (global-setup now resets teacher subjects)
+  await signIn(page, "teacher@demo.neetiitpro.local");
+  await nav(page).getByRole("link", { name: "Doubts" }).click();
+  await Promise.all([page.waitForResponse((r) => r.url().includes("/me/subjects") && r.status() === 200), page.getByLabel("Physics").check()]);
+  await signOut(page);
   await signIn(page, "student2@demo.neetiitpro.local");
   const status = await page.evaluate(async (t) => (await fetch("/api/v1/doubts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subject: "PHYSICS", title: t, body: "Why does the horizontal velocity of a projectile stay constant while it is in the air?" }) })).status, title);
   expect(status).toBe(201);
@@ -70,7 +76,6 @@ test("a teacher can ask for suggestions from approved material, and the result i
 
   await signIn(page, "teacher@demo.neetiitpro.local");
   await nav(page).getByRole("link", { name: "Doubts" }).click();
-  await Promise.all([page.waitForResponse((r) => r.url().includes("/me/subjects") && r.status() === 200), page.getByLabel("Physics").check()]);
   await page.getByRole("button", { name: title }).click();
   await page.getByRole("button", { name: "Suggest from approved material" }).click();
   await expect(page.getByText(/Draft only: not sent to the student/)).toBeVisible();

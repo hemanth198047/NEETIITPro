@@ -38,6 +38,12 @@ Legend: **Yes** built and tested at least on one side; **Partial**; **No** not b
 | Larger text | Yes (profile) | System font size only |
 | Reduced motion | Yes | Not applied (no animations used) |
 | Notification preferences | No UI | Yes (saved; nothing is delivered) |
+| Two-step sign-in code at sign-in | Yes | Yes |
+| Forced temporary-password change | Yes | Yes (Phase 8) |
+| Two-step sign-in set-up | Yes | **No**: the app asks to set it up on the website |
+| Forgotten password | Yes | **No**: the app points to the website |
+| Plans, purchase, receipts, refunds | Yes (sandbox) | **No** (see docs/APP_STORE.md on store payment rules) |
+| Account and privacy (consents, export, deletion request) | Yes | **No** (stores require an in-app deletion path before release) |
 
 ## Android vs iOS
 No platform-specific code was written, so behaviour should match, but nothing has been run on either. Known platform needs: Android `10.0.2.2` is the emulator's address for the host machine (default `EXPO_PUBLIC_API_URL`); iOS simulator uses `http://localhost:8080`; a physical device needs the computer's LAN address and, on iOS, an exception for cleartext HTTP in development. Production needs HTTPS.

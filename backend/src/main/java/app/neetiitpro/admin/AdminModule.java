@@ -47,7 +47,7 @@ public final class AdminModule {
     });
   }
 
-  private static String temporaryPassword() {
+  public static String temporaryPassword() {
     String letters = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ", digits = "23456789", all = letters + digits;
     char[] pw = new char[14]; for (int i = 0; i < pw.length; i++) pw[i] = all.charAt(RNG.nextInt(all.length()));
     pw[0] = letters.charAt(RNG.nextInt(letters.length())); pw[1] = digits.charAt(RNG.nextInt(digits.length())); // always a letter and a digit

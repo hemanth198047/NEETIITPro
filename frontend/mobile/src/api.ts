@@ -5,7 +5,7 @@ const BASE = (process.env.EXPO_PUBLIC_API_URL ?? "http://10.0.2.2:8080") + "/api
 const KEY = "neetiitpro_token";
 let token: string | null = null;
 
-export class ApiError extends Error { constructor(public status: number, message: string) { super(message); } }
+export class ApiError extends Error { constructor(public status: number, message: string, public code = "ERROR") { super(message); } }
 
 export async function loadToken() { token = await SecureStore.getItemAsync(KEY); return token; }
 export async function setToken(t: string | null) { token = t; if (t) await SecureStore.setItemAsync(KEY, t); else await SecureStore.deleteItemAsync(KEY); }
@@ -16,7 +16,7 @@ export async function api<T = any>(method: string, path: string, body?: unknown)
     res = await fetch(BASE + path, { method, headers: { "Content-Type": "application/json", "X-NeetIITPro-Client": "mobile", ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
   } catch { throw new ApiError(0, "Can't reach the server. Check your connection."); }
   const text = await res.text(); const data = text ? JSON.parse(text) : {};
-  if (!res.ok) throw new ApiError(res.status, data.message ?? `Request failed (${res.status})`);
+  if (!res.ok) throw new ApiError(res.status, data.message ?? `Request failed (${res.status})`, data.error ?? "ERROR");
   return data as T;
 }
 export const uuid = () => "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => { const r = (Math.random() * 16) | 0; return (c === "x" ? r : (r & 3) | 8).toString(16); });

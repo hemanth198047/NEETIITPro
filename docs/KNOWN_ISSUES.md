@@ -80,6 +80,20 @@
 - **KI-62 With your own PostgreSQL (not Docker) the launcher may ask for the administrator password once** (masked input, empty refused) or read `PG_ADMIN_PASSWORD`; it goes to the helper through environment variables and is never stored. The masked prompt was tested in a Linux terminal only. Scenarios tested: old `.env`, Docker-style superuser with a missing database, and no role at all with empty/wrong/correct passwords typed.
 - **KI-63 Rename side effects:** databases and dumps made before the rename (under the previous name) are not reused; the mobile application id changed, so any earlier development build is a different app.
 
+## Added in Phase 8
+- **KI-74 Payments are a sandbox:** no real provider adapter; outside dev checkout is off (`PAYMENT_PROVIDER=none`). Prices are placeholders; no GST/tax set-up (receipts say so); no auto-renewal; institute seat licences are not billed.
+- **KI-75 No real email:** reset links and security alerts are recorded in `email_outbox` by a development adapter; nothing is delivered. Production password reset therefore does not work until an email adapter exists.
+- **KI-76 Privacy needs legal review:** consent, guardian consent, export, erasure and retention are mechanisms only; the app does not block a minor without guardian consent (no age field); retention periods are placeholders; the retention job is manual (docs/PRIVACY.md).
+- **KI-77 Teachers are not required to use two-step sign-in** (admins and content staff are, outside dev). Policy decision.
+- **KI-78 Production files never run:** `infra/prod/` Dockerfile, compose and Caddyfile were written but not built or started (no Docker in the build sandbox).
+- **KI-79 Code rollback to Phase 7 drops MFA enforcement** while rolled back (the older build has no such check).
+- **KI-80 Sandbox payment buttons work only in dev;** staging rehearsals must send signed webhooks.
+- **KI-81 Mobile:** no plans, account/privacy, deletion or MFA set-up screens (the app says to set up MFA on the website); app stores require an in-app deletion path before release (docs/APP_STORE.md).
+- **KI-82 BIZ-03 admissions notices not built** (needs verified dates and sources).
+- **KI-83 Checkout latency under contention:** p95 2.4 s with 150 simultaneous checkouts on one CPU in the stress test (identical retries queue by design).
+- **KI-84 `/system` still reports `aiEnabled: false` and the web sidebar says "AI features: off" regardless of the AI settings** (pre-existing since Phase 7; noticed in Phase 8, not changed).
+- **Resolved in Phase 8:** KI-54 (mobile now handles the forced password change); KI-53 partly (forgotten-password recovery and MFA now exist; email delivery still missing, see KI-75).
+
 ## Added in Phase 6
 - **KI-51 Doubt photos are not scanned or read:** only type, size and count are validated; no antivirus, no OCR or handwriting review. Photos live in the database (`bytea`), which will not scale to heavy use. Institute admins can read every doubt and photo of their institute and no retention or deletion rule exists (a policy decision, see docs/INSTITUTION.md).
 - **KI-52 No live-streaming provider:** only a manual meeting link; no recording, captions generation or automatic attendance.

@@ -1,4 +1,15 @@
-# STATUS - Phase 7 checkpoint (awaiting user review)
+# STATUS - Phase 8 checkpoint (awaiting user review)
+
+## Phase 8: commercialisation and production hardening (built and tested locally; nothing deployed)
+- **Security:** two-step sign-in (authenticator app, backup codes) required for admins and content staff outside dev; forgotten-password links; security history; "sign out everywhere"; metrics; trusted-proxy handling. Review and findings: `docs/SECURITY_REVIEW.md` (11 findings fixed with tests).
+- **Billing with a sandbox provider only (no money moves):** plans with **placeholder prices**, 14-day trial, institute-scoped coupons reserved at checkout, idempotent checkout, signed idempotent webhooks as the only way to pay, receipts that say **tax is not configured**, refunds that end access, scholarships, family plan, and an institute switch that limits only offline downloads and the AI tutor (lessons, practice, tests are never limited). Outside dev, checkout is off until a provider is configured.
+- **Privacy mechanisms:** consents with notice versions, guardian consent by an approved parent, own-data download, deletion approved by the institute admin with anonymising erasure, retention job. **Legal review is still required before real minors' data is used** (`docs/PRIVACY.md`).
+- **Production preparation:** Dockerfile, compose file and Caddy drafts (**never built or run**: no Docker here), production-mode boot checks, `CreateAdmin` for the first accounts, backup/upgrade/rollback/restore rehearsed with the real Phase 7 build (`docs/DEPLOYMENT.md`), app-store checklist (`docs/APP_STORE.md`), pilot plan (`docs/PILOT_PLAN.md`).
+- **Screens:** web pages for all of the above; mobile handles the two-step code, the forced password change and the MFA requirement.
+- **Tests:** 161/161 backend, 29/29 browser (three full runs; the last on the final build), stress tests re-run plus a new billing concurrency test (`docs/PERFORMANCE.md`, `docs/TEST_REPORT.md`).
+- **Not done / dependencies:** real payment provider, real email/SMS/push, GST and real prices, legal/privacy review (minors), external security test, Docker/staging on a real server, device test and store builds, BIZ-03 admissions notices (not built), teachers' MFA (policy decision). **Phase 9 must not start until the user says "proceed".**
+
+## Earlier checkpoint: Phase 7
 
 ## Phase 7: optional AI (built; no real AI model involved)
 **NEETIITPro is complete without AI, and AI is off by default at three levels** (installation, institute, person). New: a provider-neutral seam; a rule-based adapter that is **not** a language model; an adapter for any chat-completions-compatible service that has **only been tested against a fake server**; a hint-first tutor with exact-version citations that releases the solution only after real effort and refuses during tests; plan explanations; teacher doubt drafts that are never sent; reporting a reply to a teacher; rate limits, cache, monthly cost cap, timeouts, metering and audit; guardrails against answer leaks, invented citations, prompt injection and private details; a non-AI answer for every failure; and an evaluation harness with a production gate. Details: `docs/AI.md`, `docs/AI_EVAL.md`.

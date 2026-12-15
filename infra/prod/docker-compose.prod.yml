@@ -1,0 +1,62 @@
+# Single-server production layout: PostgreSQL 16, the NEETIITPro server, and Caddy for HTTPS.
+# NOT executed in the build sandbox. Read docs/DEPLOYMENT.md first; do not deploy without the owner's authorisation.
+# Usage (on the server, from the repository root):
+#   cp infra/prod/prod.env.example infra/prod/prod.env   # fill in real secrets; never commit it
+#   docker compose -f infra/prod/docker-compose.prod.yml --env-file infra/prod/prod.env up -d --build
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: neetiitpro
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in prod.env}
+      POSTGRES_DB: neetiitpro
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U neetiitpro -d neetiitpro"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # no published port: only the app container reaches the database
+  app:
+    build:
+      context: ../..
+      dockerfile: infra/prod/Dockerfile
+    image: neetiitpro:${APP_VERSION:-local}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: prod.env
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/neetiitpro
+      DB_USER: neetiitpro
+      TRUSTED_PROXIES: ${CADDY_IP:-172.30.0.10}
+    networks:
+      default:
+      edge:
+        ipv4_address: 172.30.0.20
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS, e.g. app.example.in}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      edge:
+        ipv4_address: 172.30.0.10
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+volumes:
+  pgdata:
+  caddy-data:
+  caddy-config:

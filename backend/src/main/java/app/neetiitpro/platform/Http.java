@@ -22,7 +22,15 @@ public final class Http {
   public interface Handler { Object handle(Ctx ctx) throws Exception; }
   public interface AuthResolver { Object resolve(Ctx ctx); }
 
-  private record Route(String method, Pattern pattern, List<String> names, Handler h) {}
+  private record Route(String method, String template, Pattern pattern, List<String> names, Handler h) {}
+  /** A plain-text response (used by the metrics endpoint). */
+  public record Text(String contentType, String body) {}
+  /** Proxies whose X-Forwarded-For header is believed (TRUSTED_PROXIES, comma-separated IPs). Empty means the direct peer is the client. */
+  public static volatile Set<String> trustedProxies = Set.of();
+  public static void trustProxies(String csv) {
+    Set<String> s = new HashSet<>(); if (csv != null) for (String x : csv.split(",")) if (!x.isBlank()) s.add(x.trim());
+    trustedProxies = Set.copyOf(s);
+  }
   private final List<Route> routes = new ArrayList<>();
   private HttpServer server;
   private final Path webDist;
@@ -36,7 +44,7 @@ public final class Http {
     int last = 0;
     while (m.find()) { rx.append(Pattern.quote(path.substring(last, m.start()))).append("([^/]+)"); names.add(m.group(1)); last = m.end(); }
     rx.append(Pattern.quote(path.substring(last))).append("$");
-    routes.add(new Route(method, Pattern.compile(rx.toString()), names, h));
+    routes.add(new Route(method, path, Pattern.compile(rx.toString()), names, h));
   }
 
   public static final class Ctx {
@@ -61,14 +69,25 @@ public final class Http {
       return null;
     }
     public String header(String k) { return ex.getRequestHeaders().getFirst(k); }
-    /** Direct peer address. Behind a reverse proxy this is the proxy; trusted-proxy handling is a Phase 8 item. */
+    /** The client address. Only when the direct peer is a configured trusted proxy is X-Forwarded-For used: the rightmost entry that is not itself a trusted proxy. */
     boolean revalidate;
     /** Marks this response as safe to revalidate with an ETag (public-ish content such as lessons and offline manifests). Everything else stays no-store. */
     public void revalidate() { this.revalidate = true; }
-    public String remoteIp() { return ex.getRemoteAddress().getAddress().getHostAddress(); }
+    public String remoteIp() {
+      String peer = ex.getRemoteAddress().getAddress().getHostAddress();
+      if (!trustedProxies.contains(peer)) return peer; // a client cannot spoof its address by sending the header itself
+      String xff = header("X-Forwarded-For"); if (xff == null) return peer;
+      String[] parts = xff.split(",");
+      for (int i = parts.length - 1; i >= 0; i--) { String ip = parts[i].trim(); if (!ip.isEmpty() && !trustedProxies.contains(ip)) return ip.length() > 64 ? peer : ip; }
+      return peer;
+    }
+    String routeTemplate = "unmatched";
+    private byte[] raw;
+    /** The exact request bytes (at most 1 MB). Signatures cover these bytes, so they must be checked before the JSON is parsed. */
+    public byte[] rawBody() throws IOException { if (raw == null) raw = ex.getRequestBody().readNBytes(1_000_000); return raw; }
     public JsonNode body() throws IOException {
       if (body == null) {
-        byte[] b = ex.getRequestBody().readNBytes(1_000_000);
+        byte[] b = rawBody();
         body = b.length == 0 ? Json.obj() : Json.parse(new String(b, StandardCharsets.UTF_8));
       }
       return body;
@@ -94,7 +113,7 @@ public final class Http {
     ctx.path = path;
     String method = ex.getRequestMethod();
     try {
-      if (!path.startsWith("/api/")) { serveStatic(ex, path); return; }
+      if (!path.startsWith("/api/")) { ctx.routeTemplate = "static"; serveStatic(ex, path); return; }
       // CSRF defence for cookie-authenticated mutations: require JSON content type on non-GET.
       if (!method.equals("GET") && !method.equals("HEAD")) {
         String ct = ctx.header("Content-Type");
@@ -107,10 +126,11 @@ public final class Http {
         if (!m.matches()) continue;
         pathMatched = true;
         if (!r.method.equals(method)) continue;
+        ctx.routeTemplate = r.template;
         for (int i = 0; i < r.names.size(); i++)
           ctx.params.put(r.names.get(i), java.net.URLDecoder.decode(m.group(i + 1), StandardCharsets.UTF_8));
         Object result = r.h.handle(ctx);
-        sendJson(ex, ctx, ctx.status, result == null ? Json.obj() : result);
+        if (result instanceof Text t) sendText(ex, ctx, t); else sendJson(ex, ctx, ctx.status, result == null ? Json.obj() : result);
         return;
       }
       throw pathMatched ? new ApiException(405, "METHOD_NOT_ALLOWED", "Method not allowed") : ApiException.notFound("Route");
@@ -122,8 +142,9 @@ public final class Http {
       Log.error("request.failed", "requestId", ctx.requestId, "path", path, "error", e.toString());
       sendError(ex, ctx, 500, "INTERNAL", "Unexpected error. Reference: " + ctx.requestId);
     } finally {
-      Log.info("http", "requestId", ctx.requestId, "method", method, "path", path, "status", ctx.status,
-          "ms", (System.nanoTime() - t0) / 1_000_000);
+      long ms = (System.nanoTime() - t0) / 1_000_000;
+      Log.info("http", "requestId", ctx.requestId, "method", method, "path", path, "status", ctx.status, "ms", ms);
+      Metrics.http(method, ctx.routeTemplate, ctx.status, ms);
       ex.close();
     }
   }
@@ -156,6 +177,13 @@ public final class Http {
       b = bos.toByteArray(); h.set("Content-Encoding", "gzip");
     }
     ex.sendResponseHeaders(status, b.length);
+    try (OutputStream os = ex.getResponseBody()) { os.write(b); }
+  }
+
+  private void sendText(HttpExchange ex, Ctx ctx, Text t) throws IOException {
+    byte[] b = t.body().getBytes(StandardCharsets.UTF_8); var h = ex.getResponseHeaders();
+    h.set("Content-Type", t.contentType()); h.set("Cache-Control", "no-store"); securityHeaders(h); h.set("X-Request-Id", ctx.requestId);
+    ex.sendResponseHeaders(ctx.status, b.length);
     try (OutputStream os = ex.getResponseBody()) { os.write(b); }
   }
 

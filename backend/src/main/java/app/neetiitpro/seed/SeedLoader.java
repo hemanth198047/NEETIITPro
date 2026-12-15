@@ -25,7 +25,7 @@ public final class SeedLoader {
     Path dir = cfg.seedDir().toAbsolutePath().normalize();
     if (!Files.isDirectory(dir)) throw new IllegalStateException("Seed directory not found: " + dir);
     db.tx(c -> {
-      tenants(c);
+      tenants(c, cfg.seedDemoUsers());
       if (cfg.seedDemoUsers()) users(c);
       for (JsonNode s : read(dir.resolve("sources.json"))) sources(c, s);
       for (JsonNode p : read(dir.resolve("exam_profiles.json"))) profile(c, p);
@@ -50,11 +50,12 @@ public final class SeedLoader {
 
   static JsonNode read(Path p) throws Exception { return Json.M.readTree(Files.readString(p)); }
 
-  private static void tenants(Connection c) throws Exception {
+  /** The platform content team always exists; the two demo institutes only where demo users are seeded (never in production). */
+  private static void tenants(Connection c, boolean demo) throws Exception {
     Object[][] t = {{PLATFORM_TENANT, "neetiitpro-platform", "NEETIITPro Platform Content Team", false},
         {DEMO_TENANT, "demo-academy", "Demo Academy (development)", true},
         {NORTH_TENANT, "north-campus", "North Campus (isolation test tenant)", true}};
-    for (Object[] r : t) Db.update(c, "INSERT INTO tenants(id, slug, name, demo_content_enabled) VALUES (?,?,?,?) ON CONFLICT (id) DO NOTHING", r);
+    for (Object[] r : t) if (demo || r[0].equals(PLATFORM_TENANT)) Db.update(c, "INSERT INTO tenants(id, slug, name, demo_content_enabled) VALUES (?,?,?,?) ON CONFLICT (id) DO NOTHING", r);
   }
 
   private static void users(Connection c) throws Exception {

@@ -10,4 +10,4 @@ export async function signIn(page: Page, email: string, password: string = PW) {
 export async function signOut(page: Page) {
   const menu = page.getByRole("button", { name: "Menu" });
   if (await menu.isVisible()) await menu.click();
-  await page.getByRole("button", { name: "Sign out" }).click(); await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible(); }
+  await page.getByRole("button", { name: "Sign out", exact: true }).click(); await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible(); }

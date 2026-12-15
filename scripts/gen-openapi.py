@@ -5,13 +5,17 @@ root = pathlib.Path(__file__).resolve().parent.parent
 routes = sorted({(m, p) for f in (root / "backend/src/main/java").rglob("*.java") for m, p in re.findall(r'route\("(GET|POST|PUT|DELETE)", "([^"]+)"', f.read_text())}, key=lambda x: (x[1], x[0]))
 TAGS = {"auth": "Identity", "me": "Identity", "parent": "Family", "lessons": "Lessons", "practice": "Practice", "studio": "Studio", "tests": "Assessments",
         "attempts": "Assessments", "progress": "Progress", "dashboard": "Progress", "exam-profiles": "Curriculum", "sources": "Curriculum", "admin": "Curriculum",
-        "curriculum": "Curriculum", "feedback": "Studio", "glossary": "Studio", "health": "Operations", "ready": "Operations", "system": "Operations"}
-PUBLIC = {"/api/v1/auth/login", "/api/v1/health", "/api/v1/ready", "/api/v1/system"}
+        "curriculum": "Curriculum", "feedback": "Studio", "glossary": "Studio", "health": "Operations", "ready": "Operations", "system": "Operations",
+        "metrics": "Operations", "billing": "Billing", "dev": "Operations"}
+# no session needed: sign-in steps, recovery, the payment provider's signed webhook, the token-protected metrics, and the dev-only outbox
+PUBLIC = {"/api/v1/auth/login", "/api/v1/health", "/api/v1/ready", "/api/v1/system", "/api/v1/auth/mfa", "/api/v1/auth/forgot", "/api/v1/auth/reset",
+          "/api/v1/billing/webhook/{provider}", "/api/v1/metrics", "/api/v1/dev/outbox"}
 paths = collections.OrderedDict()
 for m, p in routes:
     seg = p.split("/")[3]
     params = re.findall(r"\{(\w+)\}", p)
-    op = {"tags": [TAGS.get(seg, "Other")], "operationId": m.lower() + "".join(w.title() for w in re.sub(r"[{}]", "", p[8:]).replace("-", "/").split("/") if w),
+    tag = "Billing" if "/billing" in p or p.endswith("/entitlement") else "Privacy" if re.search(r"/(privacy|retention|consents?|export|deletion-request)(/|$)", p) else "Security" if re.search(r"/(mfa|forgot|reset|security)(/|$)", p) else TAGS.get(seg, "Other")
+    op = {"tags": [tag], "operationId": m.lower() + "".join(w.title() for w in re.sub(r"[{}]", "", p[8:]).replace("-", "/").split("/") if w),
           "responses": {"200": {"description": "OK"}, **{c: {"$ref": "#/components/responses/Error"} for c in ("400", "401", "403", "404")}},
           "security": [] if p in PUBLIC else [{"cookieAuth": []}, {"bearerAuth": []}]}
     if params: op["parameters"] = [{"name": n, "in": "path", "required": True, "schema": {"type": "string"}} for n in params]

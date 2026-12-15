@@ -1,4 +1,4 @@
-# API (v1, Phase 7)
+# API (v1, Phase 8)
 
 Base: `/api/v1`. Machine-readable contract: `packages/contracts/openapi.json` (every route; verified against code by `scripts/check-contract.py`). Request/response schemas are intentionally loose in Phase 1; typed schemas and generated clients are planned for Phase 2 (ARC-04).
 
@@ -10,16 +10,31 @@ Conventions
 - Idempotency: practice answers use `clientEventId`; test autosave uses `clientSeq` (older sequence numbers are ignored); `POST /attempts/{id}/submit` is safe to repeat.
 - Answer keys, solutions and hints are never returned for a running test; practice returns them only after an answer.
 - Timestamps are ISO-8601 UTC; clients display IST.
+- **Sign-in with two-step sign-in (Phase 8):** if the account has it on, `POST /auth/login` answers `{ "mfaRequired": true, "challenge": "..." }` and no session; finish with `POST /auth/mfa { challenge, code }` (6-digit code or a backup code; 5 minutes; 5 wrong codes end the challenge with 429). Privileged roles outside dev get 403 `MFA_ENROLLMENT_REQUIRED` on everything except `/me`, `/me/mfa/*` and sign-out until enrolled; `/me` reports `mfaEnrollmentRequired`. A temporary password is changed first.
+- **Recovery:** `POST /auth/forgot { email }` always answers the same; `POST /auth/reset { token, newPassword }` (single use, 30 minutes, signs out every session); `RESET_LINK_INVALID` otherwise.
+- **Payments:** `POST /billing/checkout { planId, idempotencyKey (8-80 chars), couponCode?, studentIds? }` creates an order (the same key returns the same order, also when sent simultaneously; a single-use coupon is reserved here). Only a signed webhook makes it paid: `POST /billing/webhook/{provider}` with header `X-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>." + raw body with PAYMENT_WEBHOOK_SECRET>`, tolerance 300 s; body `{ "id": eventId, "type": "payment.succeeded" | "payment.failed" | "refund.processed", "data": { orderId, amountMinor } | { refundId } }`. Events are processed once per (provider, id); the amount must match the order. Codes: `PAYMENTS_NOT_CONFIGURED` (503), `COUPON_INVALID` / `COUPON_EXPIRED` / `COUPON_USED_UP` / `COUPON_NOT_FOR_PLAN` (400), `IDEMPOTENCY_CONFLICT`, `REFUND_EXISTS`, `NOT_REFUNDABLE`, `ALREADY_DECIDED` (409), `INVALID_SIGNATURE` (400), `WEBHOOKS_NOT_CONFIGURED` (503), `PAYMENT_REQUIRED` (402, only for offline downloads and the AI tutor when the institute enforces plans).
+- **Privacy:** `GET/POST /me/consents`, `POST /parent/children/{sid}/consent`, `GET /me/export`, `POST /me/deletion-request` (409 `ALREADY_REQUESTED`), admin `GET /admin/privacy/requests`, `POST /admin/privacy/requests/{rid}/decide { approve }`, platform admin `POST /admin/retention/run`.
+- **Metrics:** `GET /metrics` (Prometheus text). Open in dev; elsewhere `Authorization: Bearer $METRICS_TOKEN`, and absent (404) without a configured token.
 
 | Method | Path | Area | Access |
 |---|---|---|---|
 | GET | `/admin/ai` | Curriculum | session |
 | PUT | `/admin/ai` | Curriculum | session |
+| GET | `/admin/billing/coupons` | Billing | session |
+| POST | `/admin/billing/coupons` | Billing | session |
+| PUT | `/admin/billing/enforcement` | Billing | session |
+| GET | `/admin/billing/refunds` | Billing | session |
+| POST | `/admin/billing/refunds/{rid}/decide` | Billing | session |
+| POST | `/admin/billing/scholarships` | Billing | session |
+| GET | `/admin/billing/summary` | Billing | session |
 | GET | `/admin/coverage` | Curriculum | session |
-| GET | `/admin/export/roster` | Curriculum | session |
+| GET | `/admin/export/roster` | Privacy | session |
 | PUT | `/admin/institute` | Curriculum | session |
 | POST | `/admin/notifications/run` | Curriculum | session |
+| GET | `/admin/privacy/requests` | Privacy | session |
+| POST | `/admin/privacy/requests/{rid}/decide` | Privacy | session |
 | GET | `/admin/report` | Curriculum | session |
+| POST | `/admin/retention/run` | Privacy | session |
 | GET | `/admin/users` | Curriculum | session |
 | POST | `/admin/users` | Curriculum | session |
 | POST | `/admin/users/{uid}/roles` | Curriculum | session |
@@ -33,9 +48,19 @@ Conventions
 | GET | `/attempts/{id}/remediation` | Assessments | session |
 | PUT | `/attempts/{id}/responses/{questionId}` | Assessments | session |
 | POST | `/attempts/{id}/submit` | Assessments | session |
-| POST | `/auth/login` | Identity | public |
+| POST | `/auth/forgot` | Security | none |
+| POST | `/auth/login` | Identity | none |
 | POST | `/auth/logout` | Identity | session |
+| POST | `/auth/mfa` | Security | none |
+| POST | `/auth/reset` | Security | none |
 | POST | `/auth/sessions/revoke-all` | Identity | session |
+| POST | `/billing/checkout` | Billing | session |
+| GET | `/billing/orders` | Billing | session |
+| POST | `/billing/orders/{oid}/refund-request` | Billing | session |
+| GET | `/billing/plans` | Billing | session |
+| POST | `/billing/sandbox/{oid}/{outcome}` | Billing | session |
+| POST | `/billing/trial` | Billing | session |
+| POST | `/billing/webhook/{provider}` | Billing | none |
 | GET | `/classes` | Other | session |
 | POST | `/classes` | Other | session |
 | GET | `/classes/{cid}` | Other | session |
@@ -46,6 +71,7 @@ Conventions
 | POST | `/classes/{cid}/teachers` | Other | session |
 | GET | `/curriculum/concepts` | Curriculum | session |
 | GET | `/dashboard` | Progress | session |
+| GET | `/dev/outbox` | Operations | none |
 | GET | `/diagnostic` | Other | session |
 | GET | `/doubts` | Other | session |
 | POST | `/doubts` | Other | session |
@@ -62,7 +88,7 @@ Conventions
 | GET | `/exam-profiles/{id}/syllabus` | Curriculum | session |
 | POST | `/feedback` | Studio | session |
 | GET | `/glossary` | Studio | session |
-| GET | `/health` | Operations | public |
+| GET | `/health` | Operations | none |
 | GET | `/lessons` | Lessons | session |
 | GET | `/lessons/{id}` | Lessons | session |
 | POST | `/lessons/{id}/progress` | Lessons | session |
@@ -71,21 +97,31 @@ Conventions
 | GET | `/me` | Identity | session |
 | PUT | `/me/ai` | Identity | session |
 | GET | `/me/attendance` | Identity | session |
+| GET | `/me/consents` | Privacy | session |
+| POST | `/me/consents` | Privacy | session |
+| POST | `/me/deletion-request` | Privacy | session |
 | POST | `/me/devices` | Identity | session |
 | DELETE | `/me/devices/{did}` | Identity | session |
+| GET | `/me/entitlement` | Billing | session |
+| GET | `/me/export` | Privacy | session |
 | GET | `/me/feedback` | Identity | session |
+| POST | `/me/mfa/disable` | Security | session |
+| POST | `/me/mfa/enable` | Security | session |
+| POST | `/me/mfa/setup` | Security | session |
 | GET | `/me/notification-prefs` | Identity | session |
 | PUT | `/me/notification-prefs` | Identity | session |
 | GET | `/me/notifications` | Identity | session |
 | GET | `/me/parent-links` | Identity | session |
 | POST | `/me/parent-links/{id}/decision` | Identity | session |
 | POST | `/me/password` | Identity | session |
+| GET | `/me/security` | Security | session |
 | GET | `/me/study-profile` | Identity | session |
 | PUT | `/me/study-profile` | Identity | session |
 | PUT | `/me/subjects` | Identity | session |
 | GET | `/meetings` | Other | session |
 | POST | `/meetings` | Other | session |
 | POST | `/meetings/{mid}/{action}` | Other | session |
+| GET | `/metrics` | Operations | none |
 | GET | `/notebook` | Other | session |
 | POST | `/notebook/{nid}` | Other | session |
 | POST | `/notebook/{nid}/review` | Other | session |
@@ -93,6 +129,7 @@ Conventions
 | GET | `/offline/manifest` | Other | session |
 | POST | `/offline/sync` | Other | session |
 | GET | `/parent/children/{sid}/attendance` | Family | session |
+| POST | `/parent/children/{sid}/consent` | Privacy | session |
 | GET | `/parent/children/{studentId}/summary` | Family | session |
 | GET | `/parent/links` | Family | session |
 | POST | `/parent/links` | Family | session |
@@ -104,7 +141,7 @@ Conventions
 | GET | `/practice/questions/{id}/hints/{index}` | Practice | session |
 | GET | `/progress/mastery` | Progress | session |
 | GET | `/progress/outcomes` | Progress | session |
-| GET | `/ready` | Operations | public |
+| GET | `/ready` | Operations | none |
 | GET | `/revision` | Other | session |
 | GET | `/sessions/{sid}/attendance` | Other | session |
 | PUT | `/sessions/{sid}/attendance` | Other | session |
@@ -137,7 +174,7 @@ Conventions
 | POST | `/studio/questions` | Studio | session |
 | PUT | `/studio/questions/{id}` | Studio | session |
 | GET | `/studio/rights` | Studio | session |
-| GET | `/system` | Operations | public |
+| GET | `/system` | Operations | none |
 | GET | `/teacher/assignments` | Other | session |
 | POST | `/teacher/assignments` | Other | session |
 | GET | `/teacher/assignments/{aid}/results` | Other | session |

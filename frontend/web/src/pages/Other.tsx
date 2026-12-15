@@ -11,13 +11,36 @@ const DEMO = [["student@demo.neetiitpro.local", "Student"], ["parent@demo.neetii
   ["author@neetiitpro.local", "Content author"], ["reviewer@neetiitpro.local", "Subject reviewer"], ["approver@neetiitpro.local", "Approver"], ["admin@demo.neetiitpro.local", "Institute admin"]];
 
 export function LoginPage() {
-  const { signIn } = useAuth();
+  const { signIn, completeMfa } = useAuth();
   const [email, setEmail] = useState(""); const [password, setPassword] = useState("");
   const [error, setError] = useState<unknown>(); const [busy, setBusy] = useState(false);
+  const [challenge, setChallenge] = useState<string | null>(null); const [code, setCode] = useState("");
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setError(undefined);
-    try { await signIn(email, password); } catch (err) { setError(err); setBusy(false); }
+    try { const ch = await signIn(email, password); if (ch) { setChallenge(ch); setBusy(false); } } catch (err) { setError(err); setBusy(false); }
   };
+  const submitCode = async (e: React.FormEvent) => {
+    e.preventDefault(); setBusy(true); setError(undefined);
+    try { await completeMfa(challenge!, code.trim()); } catch (err) {
+      setError(err); setBusy(false); setCode("");
+      if (err instanceof ApiError && (err.code === "MFA_CHALLENGE_INVALID" || err.status === 429)) setChallenge(null); // expired or locked: start again
+    }
+  };
+  if (challenge) return (
+    <div className="login">
+      <div className="login-art"><h1>NEETIITPro</h1><p>Two-step sign-in keeps accounts that can see other people's data safe.</p></div>
+      <main className="login-form" id="main">
+        <h2 style={{ marginTop: 0 }}>Enter your code</h2>
+        <p>Open your authenticator app and type the 6-digit code for NEETIITPro. Lost your phone? Use one of your backup codes instead.</p>
+        <form onSubmit={submitCode} noValidate>
+          <div className="field"><label htmlFor="otp">Code</label><input id="otp" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)} autoFocus /></div>
+          <ErrorNote error={error} />
+          <button className="btn" type="submit" disabled={busy || code.trim().length < 6}>{busy ? "Checking…" : "Continue"}</button>{" "}
+          <button className="btn quiet" type="button" onClick={() => { setChallenge(null); setError(undefined); setPassword(""); }}>Start again</button>
+        </form>
+      </main>
+    </div>
+  );
   return (
     <div className="login">
       <div className="login-art">
@@ -32,6 +55,7 @@ export function LoginPage() {
           <ErrorNote error={error} />
           <button className="btn" type="submit" disabled={busy || !email || !password}>{busy ? "Signing in…" : "Sign in"}</button>
         </form>
+        <p><Link to="/forgot">Forgot your password?</Link></p>
         {import.meta.env.DEV || location.hostname === "localhost" ? (
           <div className="demo-accounts">
             <p><strong>Local development accounts</strong> (password <code>NEETIITPro#Dev2026</code>; never seeded in production):</p>

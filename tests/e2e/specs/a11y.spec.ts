@@ -15,7 +15,7 @@ test("login page", async ({ page }) => { await page.goto("/"); await expect(page
 test("student screens", async ({ page }) => {
   await signIn(page, "student@demo.neetiitpro.local");
   await scan(page, "dashboard");
-  for (const [path, name] of [["/lessons", "lessons"], ["/lessons/lesson-phy-projectile", "lesson"], ["/practice", "practice"], ["/tests", "tests"], ["/family", "family"], ["/curriculum", "curriculum"]]) {
+  for (const [path, name] of [["/lessons", "lessons"], ["/lessons/lesson-phy-projectile", "lesson"], ["/practice", "practice"], ["/tests", "tests"], ["/family", "family"], ["/curriculum", "curriculum"], ["/billing", "plans"], ["/account", "account"]]) {
     await page.goto(path); await page.waitForLoadState("networkidle"); await scan(page, name);
   }
 });

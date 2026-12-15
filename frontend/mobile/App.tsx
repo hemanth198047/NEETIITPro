@@ -26,19 +26,27 @@ export default function App() {
   const scheme = useColorScheme(); // hooks are never called conditionally
   const t = settings.highContrast ? contrast : scheme === "dark" ? dark : light;
   const [ready, setReady] = useState(false); const [authed, setAuthed] = useState(false);
+  // what the account must do before anything else: change a temporary password, or (staff roles) enrol in two-step sign-in on the website
+  const [gate, setGate] = useState<"ok" | "password" | "mfa">("ok");
+  const signedIn = async () => { const me = await api<{ mustChangePassword?: boolean; mfaEnrollmentRequired?: boolean }>("GET", "/me"); setGate(me.mustChangePassword ? "password" : me.mfaEnrollmentRequired ? "mfa" : "ok"); setAuthed(true); };
+  const signOut = async () => { await api("POST", "/auth/logout").catch(() => undefined); await setToken(null); setAuthed(false); setGate("ok"); };
   const [screen, setScreen] = useState<{ name: "lessons" } | { name: "lesson"; id: string } | { name: "practice"; concept?: string } | { name: "plan" } | { name: "notebook" } | { name: "offline" } | { name: "settings" }>({ name: "lessons" });
-  useEffect(() => { loadToken().then(async (tok) => { if (tok) { try { await api("GET", "/me"); setAuthed(true); } catch { await setToken(null); } } setReady(true); }); }, []);
+  useEffect(() => { loadToken().then(async (tok) => { if (tok) { try { await signedIn(); } catch { await setToken(null); } } setReady(true); }); }, []);
   if (!ready) return <SafeAreaView style={[s.fill, { backgroundColor: t.bg }]}><ActivityIndicator accessibilityLabel="Loading" color={t.teal} /></SafeAreaView>;
   return (
     <SafeAreaView style={[s.fill, { backgroundColor: t.bg }]}>
       <StatusBar style="auto" />
-      {!authed ? <Login t={t} onDone={() => setAuthed(true)} /> : (
+      {!authed ? <Login t={t} onDone={() => signedIn().catch(() => setAuthed(false))} /> : gate === "password" ? <ChangePassword t={t} onDone={() => signedIn()} onSignOut={signOut} /> : gate === "mfa" ? (
+        <ScrollView contentContainerStyle={{ padding: 24 }}><Text accessibilityRole="header" style={{ color: t.ink, fontSize: 24, fontWeight: "700", marginBottom: 12 }}>Two-step sign-in needed</Text>
+          <Text style={{ color: t.ink, marginBottom: 16 }}>Your role requires two-step sign-in. Set it up once on the NEETIITPro website (Account and privacy), then sign in here again.</Text>
+          <Btn t={t} label="Sign out" onPress={signOut} /></ScrollView>
+      ) : (
         <View style={s.fill}>
           <View style={[s.bar, { borderColor: t.rule, backgroundColor: t.surface }]}>
             <Text accessibilityRole="header" style={{ color: t.ink, fontSize: 20, fontWeight: "700" }}>NEETIITPro</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityRole="tablist">
               {([["Lessons", { name: "lessons" }], ["Practice", { name: "practice" }], ["Today", { name: "plan" }], ["Notebook", { name: "notebook" }], ["Offline", { name: "offline" }], ["Settings", { name: "settings" }]] as const).map(([l, sc]) => <Btn key={l} t={t} quiet label={l} onPress={() => setScreen(sc as any)} />)}
-              <Btn t={t} quiet label="Sign out" onPress={async () => { await api("POST", "/auth/logout").catch(() => undefined); await setToken(null); setAuthed(false); }} />
+              <Btn t={t} quiet label="Sign out" onPress={signOut} />
             </ScrollView>
           </View>
           {screen.name === "lessons" ? <Lessons t={t} open={(id) => setScreen({ name: "lesson", id })} /> : null}
@@ -56,21 +64,58 @@ export default function App() {
 
 function Login({ t, onDone }: { t: Theme; onDone(): void }) {
   const [email, setEmail] = useState(""); const [pw, setPw] = useState(""); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
+  const [challenge, setChallenge] = useState<string | null>(null); const [code, setCode] = useState("");
   const go = async () => {
     setBusy(true); setErr("");
-    try { const r = await api<{ token: string }>("POST", "/auth/login", { email, password: pw }); await setToken(r.token); onDone(); }
-    catch (e) { setErr(e instanceof ApiError ? e.message : "Sign in failed"); setBusy(false); }
+    try {
+      const r = await api<{ token?: string; mfaRequired?: boolean; challenge?: string }>("POST", "/auth/login", { email, password: pw });
+      if (r.mfaRequired && r.challenge) { setChallenge(r.challenge); setBusy(false); return; }
+      await setToken(r.token!); onDone();
+    } catch (e) { setErr(e instanceof ApiError ? e.message : "Sign in failed"); setBusy(false); }
+  };
+  const goCode = async () => {
+    setBusy(true); setErr("");
+    try { const r = await api<{ token: string }>("POST", "/auth/mfa", { challenge, code: code.trim() }); await setToken(r.token); onDone(); }
+    catch (e) { setErr(e instanceof ApiError ? e.message : "Sign in failed"); setBusy(false); setCode(""); if (e instanceof ApiError && (e.code === "MFA_CHALLENGE_INVALID" || e.status === 429)) setChallenge(null); }
   };
   const input = { borderWidth: 1, borderColor: t.ink2, borderRadius: 6, padding: 12, minHeight: 48, color: t.ink, backgroundColor: t.surface, marginBottom: 12, fontSize: 16 };
   return (
     <ScrollView contentContainerStyle={{ padding: 24 }} keyboardShouldPersistTaps="handled">
       <Text accessibilityRole="header" style={{ color: t.ink, fontSize: 32, fontWeight: "700", marginBottom: 16 }}>NEETIITPro</Text>
+      {challenge ? <>
+        <Text style={{ color: t.ink, marginBottom: 8 }}>Enter the 6-digit code from your authenticator app, or a backup code.</Text>
+        <TextInput accessibilityLabel="Code" keyboardType="number-pad" autoComplete="one-time-code" value={code} onChangeText={setCode} style={input} />
+        {err ? <Text accessibilityLiveRegion="polite" style={{ color: t.bad, marginBottom: 12 }}>{err}</Text> : null}
+        <Btn t={t} label={busy ? "Checking…" : "Continue"} disabled={busy || code.trim().length < 6} onPress={goCode} />
+        <Btn t={t} quiet label="Start again" onPress={() => { setChallenge(null); setErr(""); setPw(""); }} />
+      </> : <>
       <Text style={{ color: t.ink, marginBottom: 4 }}>Email</Text>
       <TextInput accessibilityLabel="Email" autoCapitalize="none" keyboardType="email-address" autoComplete="username" value={email} onChangeText={setEmail} style={input} />
       <Text style={{ color: t.ink, marginBottom: 4 }}>Password</Text>
       <TextInput accessibilityLabel="Password" secureTextEntry autoComplete="current-password" value={pw} onChangeText={setPw} style={input} />
       {err ? <Text accessibilityLiveRegion="polite" style={{ color: t.bad, marginBottom: 12 }}>{err}</Text> : null}
       <Btn t={t} label={busy ? "Signing in…" : "Sign in"} disabled={busy || !email || !pw} onPress={go} />
+      <Text style={{ color: t.ink2, marginTop: 8 }}>Forgot your password? Reset it on the NEETIITPro website.</Text>
+      </>}
+    </ScrollView>
+  );
+}
+
+function ChangePassword({ t, onDone, onSignOut }: { t: Theme; onDone(): void; onSignOut(): void }) {
+  const [cur, setCur] = useState(""); const [next, setNext] = useState(""); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
+  const input = { borderWidth: 1, borderColor: t.ink2, borderRadius: 6, padding: 12, minHeight: 48, color: t.ink, backgroundColor: t.surface, marginBottom: 12, fontSize: 16 };
+  const save = async () => { setBusy(true); setErr(""); try { await api("POST", "/me/password", { currentPassword: cur, newPassword: next }); onDone(); } catch (e) { setErr(e instanceof ApiError ? e.message : "Could not change the password"); setBusy(false); } };
+  return (
+    <ScrollView contentContainerStyle={{ padding: 24 }} keyboardShouldPersistTaps="handled">
+      <Text accessibilityRole="header" style={{ color: t.ink, fontSize: 24, fontWeight: "700", marginBottom: 12 }}>Choose a new password</Text>
+      <Text style={{ color: t.ink, marginBottom: 12 }}>You signed in with a temporary password. Pick your own: at least 10 characters, with a letter and a number.</Text>
+      <Text style={{ color: t.ink, marginBottom: 4 }}>Temporary password</Text>
+      <TextInput accessibilityLabel="Temporary password" secureTextEntry value={cur} onChangeText={setCur} style={input} />
+      <Text style={{ color: t.ink, marginBottom: 4 }}>New password</Text>
+      <TextInput accessibilityLabel="New password" secureTextEntry autoComplete="new-password" value={next} onChangeText={setNext} style={input} />
+      {err ? <Text accessibilityLiveRegion="polite" style={{ color: t.bad, marginBottom: 12 }}>{err}</Text> : null}
+      <Btn t={t} label={busy ? "Saving…" : "Save password"} disabled={busy || !cur || next.length < 10} onPress={save} />
+      <Btn t={t} quiet label="Sign out" onPress={onSignOut} />
     </ScrollView>
   );
 }

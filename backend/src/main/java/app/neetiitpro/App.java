@@ -12,10 +12,11 @@ import java.time.Instant;
 
 /** Modular-monolith entry point. Args: (none) = migrate+seed+serve, --migrate-only, --seed-only. */
 public final class App implements AutoCloseable {
-  public static final String VERSION = "0.7.0-phase7";
+  public static final String VERSION = "0.8.0-phase8";
   public final Db db;
   public final Http http;
   public final app.neetiitpro.ai.AiModule ai;
+  public final app.neetiitpro.billing.BillingModule billing;
   final AssessmentModule assessment;
   private final Config cfg;
 
@@ -40,10 +41,41 @@ public final class App implements AutoCloseable {
     new app.neetiitpro.classroom.ClassroomModule(db, identity).register(http);
     new app.neetiitpro.doubts.DoubtsModule(db, identity).register(http);
     new app.neetiitpro.admin.AdminModule(db, identity).register(http);
+    app.neetiitpro.security.SecurityPolicy.fromEnv(System.getenv());
+    new app.neetiitpro.security.SecurityModule(db, identity, new app.neetiitpro.security.DevEmailProvider(db)).register(http);
+    String hook = System.getenv("PAYMENT_WEBHOOK_SECRET");
+    if ((hook == null || hook.length() < 16) && cfg.appEnv().equals("dev")) hook = "sandbox-dev-webhook-secret"; // a built-in secret exists only in development
+    billing = new app.neetiitpro.billing.BillingModule(db, identity, new app.neetiitpro.billing.SandboxProvider(), hook);
+    // Outside development, checkout stays off until a provider is named. Only the sandbox exists today, so PAYMENT_PROVIDER=sandbox is for staging rehearsals (no money moves).
+    String payEnv = System.getenv("PAYMENT_PROVIDER"); // blank counts as unset
+    String payProvider = payEnv == null || payEnv.isBlank() ? (cfg.appEnv().equals("dev") ? "sandbox" : "none") : payEnv.trim();
+    billing.checkoutEnabled(payProvider.equals("sandbox"));
+    if (!payProvider.equals("sandbox") && !payProvider.equals("none")) throw new IllegalStateException("PAYMENT_PROVIDER must be none or sandbox: no real payment adapter exists yet");
+    billing.register(http);
+    new app.neetiitpro.privacy.PrivacyModule(db, identity).register(http);
     ai = new app.neetiitpro.ai.AiModule(db, identity, app.neetiitpro.ai.AiModule.Config.fromEnv(System.getenv()));
     ai.register(http);
     new app.neetiitpro.notify.NotificationModule(db, identity, new app.neetiitpro.notify.DevLoggingPushAdapter()).register(http);
     progress.register(http);
+    // Prometheus text metrics. Open in development; elsewhere a METRICS_TOKEN (16+ characters) is required as a Bearer token, and without one the endpoint does not exist.
+    app.neetiitpro.platform.Http.trustProxies(System.getenv("TRUSTED_PROXIES"));
+    String metricsToken = System.getenv("METRICS_TOKEN");
+    app.neetiitpro.platform.Metrics.gauge("neetiitpro_db_pool_active", db::poolActive);
+    app.neetiitpro.platform.Metrics.gauge("neetiitpro_db_pool_idle", db::poolIdle);
+    app.neetiitpro.platform.Metrics.gauge("neetiitpro_db_pool_waiting", db::poolWaiting);
+    http.route("GET", "/api/v1/metrics", ctx -> {
+      int access = app.neetiitpro.platform.Metrics.access(cfg.appEnv().equals("dev"), metricsToken, ctx.header("Authorization"));
+      if (access == 404) throw app.neetiitpro.platform.ApiException.notFound("Route");
+      if (access == 401) throw app.neetiitpro.platform.ApiException.unauthorized();
+      StringBuilder extra = new StringBuilder(app.neetiitpro.platform.Metrics.render());
+      db.tx(c -> { // queue depths read at scrape time; small indexed counts
+        var r = app.neetiitpro.platform.Db.one(c, "SELECT (SELECT count(*) FROM notification_outbox WHERE status = 'PENDING') AS notif, (SELECT count(*) FROM orders WHERE status = 'CREATED' AND created_at < now() - interval '1 hour') AS stale_orders, (SELECT count(*) FROM deletion_requests WHERE status = 'REQUESTED') AS deletions").orElseThrow();
+        extra.append("# TYPE neetiitpro_notification_outbox_pending gauge\nneetiitpro_notification_outbox_pending ").append(r.get("notif")).append('\n');
+        extra.append("# TYPE neetiitpro_orders_unpaid_over_1h gauge\nneetiitpro_orders_unpaid_over_1h ").append(r.get("stale_orders")).append('\n');
+        extra.append("# TYPE neetiitpro_deletion_requests_open gauge\nneetiitpro_deletion_requests_open ").append(r.get("deletions")).append('\n');
+        return null; });
+      return new app.neetiitpro.platform.Http.Text("text/plain; version=0.0.4; charset=utf-8", extra.toString());
+    });
     http.route("GET", "/api/v1/health", ctx -> Json.obj().put("status", "ok").put("version", VERSION));
     http.route("GET", "/api/v1/ready", ctx -> {
       boolean ok = db.ping();

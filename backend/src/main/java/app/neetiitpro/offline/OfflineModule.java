@@ -55,6 +55,7 @@ public final class OfflineModule {
     ctx.revalidate();
     boolean lite = "1".equals(ctx.query("lite"));
     return db.tx(c -> {
+      app.neetiitpro.billing.Entitlements.require(c, p, "OFFLINE");
       ArrayNode items = Json.arr();
       for (var l : Db.query(c, "SELECT ci.item_id FROM content_items ci WHERE ci.item_type = 'LESSON' AND" + ContentModule.VISIBLE + " ORDER BY ci.item_id", p.tenantId(), p.demoContentEnabled())) {
         ObjectNode it = ContentModule.offlineLesson(c, p, l.str("item_id"), lite); String j = Json.write(it);
@@ -76,6 +77,7 @@ public final class OfflineModule {
     ctx.revalidate();
     String type = ctx.param("type").toUpperCase(); boolean lite = "1".equals(ctx.query("lite"));
     return db.tx(c -> {
+      app.neetiitpro.billing.Entitlements.require(c, p, "OFFLINE");
       if (type.equals("LESSON")) return ContentModule.offlineLesson(c, p, ctx.param("id"), lite);
       if (type.equals("QUESTIONS")) {
         ObjectNode qs = questionSet(c, p, ctx.param("id"));
