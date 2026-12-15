@@ -1,0 +1,47 @@
+import { execFileSync } from "node:child_process";
+
+// Makes the suite re-runnable: clears learning state for the e2e student (student2@demo) and the parent link used in roles.spec.
+// Dev-only: refuses unless E2E_DB_NAME is the local dev database.
+export default async function globalSetup() {
+  const db = process.env.E2E_DB_NAME ?? "neetiitpro";
+  if (!["neetiitpro", "neetiitpro_test"].includes(db) || (process.env.APP_ENV ?? "dev") !== "dev") throw new Error(`Refusing to reset state in database '${db}'`);
+  const sql = `
+    DELETE FROM test_attempts WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM practice_responses WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM lesson_progress WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM workflow_events WHERE item_type = 'QUESTION' AND item_id IN (SELECT item_id FROM content_items WHERE item_type = 'QUESTION' AND source_note = 'Own notes, e2e');
+    DELETE FROM question_versions WHERE question_id IN (SELECT item_id FROM content_items WHERE item_type = 'QUESTION' AND source_note = 'Own notes, e2e');
+    DELETE FROM content_items WHERE item_type = 'QUESTION' AND source_note = 'Own notes, e2e';
+    DELETE FROM attempt_regrades WHERE attempt_id IN (SELECT id FROM test_attempts WHERE test_id IN (SELECT id FROM tests WHERE title LIKE 'E2E paper %'));
+    DELETE FROM attempt_events WHERE attempt_id IN (SELECT id FROM test_attempts WHERE test_id IN (SELECT id FROM tests WHERE title LIKE 'E2E paper %'));
+    DELETE FROM attempt_responses WHERE attempt_id IN (SELECT id FROM test_attempts WHERE test_id IN (SELECT id FROM tests WHERE title LIKE 'E2E paper %'));
+    DELETE FROM attempt_items WHERE attempt_id IN (SELECT id FROM test_attempts WHERE test_id IN (SELECT id FROM tests WHERE title LIKE 'E2E paper %'));
+    DELETE FROM test_attempts WHERE test_id IN (SELECT id FROM tests WHERE title LIKE 'E2E paper %');
+    DELETE FROM test_assignments WHERE test_id IN (SELECT id FROM tests WHERE title LIKE 'E2E paper %');
+    DELETE FROM tests WHERE title LIKE 'E2E paper %';
+    DELETE FROM ai_cache;
+    DELETE FROM ai_interactions WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM ai_usage WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM ai_user_prefs WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    UPDATE ai_settings SET enabled = false;
+    DELETE FROM doubts WHERE student_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM class_sessions WHERE class_id IN (SELECT id FROM classes WHERE name LIKE 'E2E class %');
+    DELETE FROM classes WHERE name LIKE 'E2E class %';
+    DELETE FROM doubts WHERE title LIKE 'E2E doubt %';
+    DELETE FROM meetings WHERE student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM doubts WHERE student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM attendance WHERE student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM class_members WHERE student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM sessions WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM user_roles WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM student_profiles WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local';
+    DELETE FROM plan_item_history WHERE plan_item_id IN (SELECT id FROM plan_items WHERE user_id = 'b0000000-0000-0000-0000-000000000002');
+    DELETE FROM plan_items WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM error_notebook WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    UPDATE student_profiles SET onboarded_at = NULL, accessibility = '{}'::jsonb WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM content_feedback WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM parent_links WHERE student_id = 'b0000000-0000-0000-0000-000000000002';`;
+  execFileSync("psql", ["-h", "localhost", "-U", process.env.DB_USER ?? "neetiitpro", "-d", db, "-v", "ON_ERROR_STOP=1", "-q", "-c", sql],
+    { env: { ...process.env, PGPASSWORD: process.env.DB_PASSWORD ?? "neetiitpro_dev_only" }, stdio: "inherit" });
+}

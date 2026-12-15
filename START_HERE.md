@@ -1,0 +1,70 @@
+# NEETIITPro - start here
+
+A working local copy of the NEETIITPro learning platform for NEET-UG, JEE Main and JEE Advanced preparation (Phase 6 checkpoint). It runs on your own computer; nothing is deployed anywhere.
+
+**What you get:** sign-in with roles, lessons with figures and equations, practice with hints, timed tests with scoring and a repair plan, a study plan with spaced revision and an error notebook, a content studio, teaching tools (classes, assignments, attendance, doubts, meetings) and institute administration. **What you do not get:** a complete NEET/JEE syllabus. The 4 lessons and 40 questions are demo content that no subject expert has reviewed.
+
+## 1. Install three things (once)
+| Tool | Version | Check it in a terminal |
+|---|---|---|
+| Java **JDK** (the full JDK, not just a JRE) | 21 or newer | `java -version` and `javac -version` |
+| Node.js | 20 or newer (LTS) | `node -v` |
+| A database: **Docker Desktop** (easiest) **or** PostgreSQL 16 | any recent Docker Desktop, or PostgreSQL 16 | **With Docker you do not create any database or user and you need no password:** the launcher starts PostgreSQL in a container and everything is set up for you. If you prefer your own PostgreSQL, its service must be running |
+
+If you use your own PostgreSQL instead of Docker, the launcher may ask once for the password of its `postgres` user (the one chosen when PostgreSQL was installed) to create the NEETIITPro database. You never need to create a database user yourself.
+
+## 2. Start everything with one command
+The launcher checks your tools, creates the database if it does not exist, **compiles the backend**, **installs and builds the web app**, starts the server, waits until it is ready and opens your browser.
+
+| System | Command (run it in the project folder) |
+|---|---|
+| Windows | double-click **START.cmd**, or in PowerShell: `.\scripts\start.ps1` (or `node scripts\run.mjs start`) |
+| macOS / Linux | `./scripts/start.sh` (or `node scripts/run.mjs start`) |
+
+The first run takes a few minutes (it downloads the web libraries). Later runs take about half a minute. Running the command again always replaces the running copy with a fresh build.
+Stop with **STOP.cmd** (Windows) or `./scripts/stop.sh`. Check on it with `node scripts/run.mjs status`.
+
+Open **http://localhost:8080** if the browser does not open by itself. Development accounts (password `NEETIITPro#Dev2026`): `student@demo.neetiitpro.local`, `parent@demo.neetiitpro.local`, `teacher@demo.neetiitpro.local`, `admin@demo.neetiitpro.local`, `author@neetiitpro.local`, `reviewer@neetiitpro.local`, `approver@neetiitpro.local`.
+
+### If something goes wrong
+| Message | What to do |
+|---|---|
+| "Java was not found" / "version 21 or newer is required" / "no compiler (javac)" | Install JDK 21 (for example Eclipse Temurin from https://adoptium.net) and open a new terminal |
+| "PostgreSQL is not running or not reachable" | Start the PostgreSQL service (Windows: Services -> postgresql-x64-16 -> Start), then run again |
+| It asks for a PostgreSQL administrator password | This only happens with your own PostgreSQL, when it cannot get in by itself. Type the password of the `postgres` user (typed characters show as `*`; empty is refused). If you did not install PostgreSQL yourself, press Ctrl+C and use Docker Desktop instead: then no password is ever needed |
+| It mentions a database or user from an older version | You have an old `.env` file in the project folder. The launcher now ignores such old values and says so; you can simply delete the `.env` file |
+| "Port 8080 is already used" | Close the other program, or create a file `.env` next to this one containing `PORT=8090` |
+| "The server did not become ready" | The launcher prints the last lines of `.run/backend.log`; send them to whoever is helping you |
+Create the database by hand instead (only if you prefer): in a PostgreSQL SQL window run `CREATE ROLE neetiitpro LOGIN PASSWORD 'neetiitpro_dev_only' CREATEDB; CREATE DATABASE neetiitpro OWNER neetiitpro; CREATE DATABASE neetiitpro_test OWNER neetiitpro;`.
+Settings (port, database, passwords) can be changed in a `.env` file; see `.env.example`.
+
+## 3. Run the automated tests (optional)
+```
+java backend/Build.java test                      # 126 backend tests (uses the neetiitpro_test database the launcher created)
+cd tests/e2e && npm ci && npx playwright install chromium && npx playwright test   # 24 browser tests (the app must be running)
+```
+On a machine where Playwright's own browser can be downloaded, set `E2E_USE_PLAYWRIGHT_BROWSER=1` for the browser tests.
+
+## 4. Try the main flows
+1. Student: Lessons -> Projectile Motion -> recall check -> Practise this topic -> Tests -> Start test -> submit -> read the result and repair plan.
+2. Student: open a lesson, choose "Report a problem", then sign in as `author@neetiitpro.local` -> Content studio -> Learner reports.
+3. Teacher (`teacher@demo.neetiitpro.local`) -> Teaching -> Build a test -> Preview paper -> Create test; then Assignments -> pick the test, open it now and close it in a few hours. Sign in as a student, take it, and notice that solutions are held back until the window closes. Back as the teacher, open the Gradebook.
+4. Student -> Today's plan: fill in your study profile, take the baseline check, then see the plan; skip an item (a reason is required). Answer a practice question wrongly and look at the Error notebook.
+5. Admin (`admin@demo.neetiitpro.local`) -> Institute: add a student and note the temporary password; sign in as that student and you must choose a new password. Teacher -> Classes: create a class, add the student by email, schedule a session, mark attendance. Student -> Doubts: ask a doubt with a photo; teacher -> Doubts: tick Physics and answer it.
+6. Author -> Content studio -> Items: create a draft lesson, edit it with the block editor; submit; sign in as reviewer then approver to approve and publish. Nobody can approve their own work.
+
+
+## Optional AI (off by default)
+Everything works without AI. To try the AI helpers without any external service, put `AI_ENABLED=true` and `AI_PROVIDER=extractive` in a `.env` file, restart, then sign in as the admin, open **Institute -> AI helpers** and turn them on. This uses a rule-based adapter that is **not** an AI model. Connecting a real AI service is described in `docs/AI.md`; none has been tested.
+
+## 5. Where things are
+`AGENTS.md` (read first, for you or any AI tool) · `docs/STATUS.md` and `docs/HANDOFF.md` (what is done, what is next) · `docs/RUNBOOK.md` (operations) · `docs/MASTER_SPEC.md` (the full requirements) · `docs/FEATURE_MATRIX.md` (every feature, its phase and status) · `docs/KNOWN_ISSUES.md` (honest limitations).
+
+## 6. Keep building on it
+It is a normal git repository (`git log` shows the history). Give `AGENTS.md` to Claude, Cursor or Codex, tell it to read the docs it lists, and say "proceed" only when you want the next phase. Use one branch per tool at a time.
+
+## Safety notes
+Development passwords and demo accounts are for your own computer only. Never expose this server to the internet as it is: it has no HTTPS, no MFA and no password reset (see `docs/KNOWN_ISSUES.md`).
+
+## Mobile app (Expo) - read this before you rely on it
+The phone app is in `frontend/mobile`. It has been typechecked and bundled for Android and iOS, but **I could not build an APK or run it on any device or emulator**, so treat it as untested on real hardware. To try it: install Node, then `cd frontend/mobile && npm ci && EXPO_PUBLIC_API_URL=http://<your-computer-LAN-IP>:8080 npx expo start` and open it in Expo Go (or `npx expo run:android` with Android Studio installed). Details, the web-versus-mobile feature matrix and the exact list of what was and was not checked: `docs/MOBILE_PARITY.md`. Offline rules: `docs/OFFLINE.md`.

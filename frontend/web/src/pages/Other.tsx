@@ -1,0 +1,333 @@
+import { useState } from "react";
+import { ApiError, get, post, SUBJECT_NAME } from "../api";
+import { useAuth } from "../auth";
+import { DemoTag, ErrorNote, Loading, pct, useLoad } from "../components/ui";
+import { Link } from "../router";
+import { AiStudentCard } from "../components/Ai";
+import { ItemTools, PrerequisitePanel, QuestionForm } from "../components/studioTools";
+
+// ------------------------------------------------------------------ sign in
+const DEMO = [["student@demo.neetiitpro.local", "Student"], ["parent@demo.neetiitpro.local", "Parent"], ["teacher@demo.neetiitpro.local", "Teacher"],
+  ["author@neetiitpro.local", "Content author"], ["reviewer@neetiitpro.local", "Subject reviewer"], ["approver@neetiitpro.local", "Approver"], ["admin@demo.neetiitpro.local", "Institute admin"]];
+
+export function LoginPage() {
+  const { signIn } = useAuth();
+  const [email, setEmail] = useState(""); const [password, setPassword] = useState("");
+  const [error, setError] = useState<unknown>(); const [busy, setBusy] = useState(false);
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault(); setBusy(true); setError(undefined);
+    try { await signIn(email, password); } catch (err) { setError(err); setBusy(false); }
+  };
+  return (
+    <div className="login">
+      <div className="login-art">
+        <h1>NEETIITPro</h1>
+        <p>Step-by-step preparation for NEET-UG, JEE Main and JEE Advanced: clear lessons, honest practice, and a plan that fits your week.</p>
+      </div>
+      <main className="login-form" id="main">
+        <h2 style={{ marginTop: 0 }}>Sign in</h2>
+        <form onSubmit={submit} noValidate>
+          <div className="field"><label htmlFor="email">Email</label><input id="email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></div>
+          <div className="field"><label htmlFor="pw">Password</label><input id="pw" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></div>
+          <ErrorNote error={error} />
+          <button className="btn" type="submit" disabled={busy || !email || !password}>{busy ? "Signing in…" : "Sign in"}</button>
+        </form>
+        {import.meta.env.DEV || location.hostname === "localhost" ? (
+          <div className="demo-accounts">
+            <p><strong>Local development accounts</strong> (password <code>NEETIITPro#Dev2026</code>; never seeded in production):</p>
+            <ul>{DEMO.map(([e, r]) => <li key={e}><button type="button" onClick={() => { setEmail(e); setPassword("NEETIITPro#Dev2026"); }}>{r}: {e}</button></li>)}</ul>
+          </div>
+        ) : null}
+      </main>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ student dashboard
+interface Mastery { conceptCode: string; title?: string; subject?: string; state: string; distinctQuestions: number; weightedScore: number; ci95Low: number; ci95High: number; explanation: string; algorithmVersion: string }
+const STATE: Record<string, [string, string]> = {
+  NOT_STARTED: ["neutral", "Not started"], INSUFFICIENT_EVIDENCE: ["neutral", "Too early to tell"], NEEDS_REPAIR: ["bad", "Needs repair"],
+  DEVELOPING: ["demo", "Developing"], SECURE: ["ok", "Secure"], REVIEW_DUE: ["demo", "Review due"],
+};
+
+export function DashboardPage() {
+  const { me } = useAuth();
+  const [d, error] = useLoad(() => get<any>("/dashboard"), []);
+  if (error) return <ErrorNote error={error} />;
+  if (!d) return <Loading what="Loading your dashboard" />;
+  const mastery: Mastery[] = d.mastery;
+  const weak = mastery.filter((m) => m.state === "NEEDS_REPAIR" || m.state === "REVIEW_DUE" || m.state === "DEVELOPING");
+  return (
+    <div className="page">
+      <h1>Hello, {me?.displayName.split(" ")[0]}</h1>
+      <p className="lede">{me?.studentProfile ? `Preparing for ${me.studentProfile.examTrack.replace(/_/g, " ").replace("AND", "and")} ${me.studentProfile.targetYear}. ` : ""}Here is where you left off and what to work on next.</p>
+      {d.pendingParentRequests ? <div className="notice"><p>A parent has asked to see your progress. <Link to="/family">Review the request</Link>.</p></div> : null}
+
+      <h2>Today</h2>
+      <div className="row">
+        {d.continueLearning ? <Link className="btn" to={`/lessons/${d.continueLearning.lessonId}`}>Continue: {d.continueLearning.title}</Link> : <Link className="btn" to="/lessons">Start a lesson</Link>}
+        {weak[0] ? <Link className="btn quiet" to={`/practice?concept=${encodeURIComponent(weak[0].conceptCode)}`}>Repair: {weak[0].title ?? weak[0].conceptCode}</Link> : <Link className="btn quiet" to="/practice">Mixed practice</Link>}
+        <Link className="btn quiet" to="/tests">Take a short test</Link>
+      </div>
+      <p className="small muted">For a time-boxed plan that fits your week, with revision due and your error notebook, see <Link to="/plan">Today's plan</Link>.</p>
+
+      <h2>Lessons by subject</h2>
+      <div className="table-wrap"><table>
+        <thead><tr><th scope="col">Subject</th><th className="num" scope="col">Lessons</th><th className="num" scope="col">Read</th><th className="num" scope="col">Recall passed</th><th scope="col" style={{ width: "30%" }}>Progress</th></tr></thead>
+        <tbody>{d.subjects.map((s: any) => (
+          <tr key={s.subject}><th scope="row">{SUBJECT_NAME[s.subject]}</th><td className="num">{s.lessons}</td><td className="num">{s.lessonsRead}</td><td className="num">{s.recallChecksPassed}</td>
+            <td><div className="bar" role="img" aria-label={`${pct(s.lessonsRead, s.lessons)} read`}><i style={{ width: pct(s.lessonsRead, s.lessons) === "—" ? 0 : pct(s.lessonsRead, s.lessons) }} /></div></td></tr>
+        ))}</tbody>
+      </table></div>
+
+      <h2>Mastery</h2>
+      <p className="small muted">{d.note} Rules version: {mastery[0]?.algorithmVersion ?? "mastery-rules-v1"}.</p>
+      {mastery.length === 0 ? <p className="empty">Answer a few practice questions and your mastery estimates will appear here.</p> : (
+        <ul className="list">
+          {mastery.map((m) => (
+            <li key={m.conceptCode}>
+              <div style={{ maxWidth: "40rem" }}>
+                <div className="title">{m.title ?? m.conceptCode}</div>
+                <div className="small muted">{m.explanation}</div>
+                {m.distinctQuestions >= 3 ? <div className="small muted">Likely range of your true accuracy: {Math.round(m.ci95Low * 100)}% to {Math.round(m.ci95High * 100)}% (95% interval from {m.distinctQuestions} questions).</div> : null}
+              </div>
+              <span className={"tag " + STATE[m.state][0]}>{STATE[m.state][1]}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <AiStudentCard />
+      <h2>Recent tests</h2>
+      {d.recentAttempts.length === 0 ? <p className="empty">No tests yet. <Link to="/tests">See available tests</Link>.</p> : (
+        <ul className="list">{d.recentAttempts.map((a: any) => <li key={a.id}><Link to={`/attempts/${a.id}`}>{a.title}</Link><span>{a.status === "IN_PROGRESS" ? "In progress" : `${a.score} / ${a.maxScore}`}</span></li>)}</ul>
+      )}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ family: parent and student views
+export function FamilyPage() {
+  const { has } = useAuth();
+  return has("PARENT") ? <ParentView /> : <StudentLinksView />;
+}
+
+function ParentView() {
+  const [links, error, reload] = useLoad(() => get<{ links: any[] }>("/parent/links"), []);
+  const [email, setEmail] = useState(""); const [msg, setMsg] = useState(""); const [err, setErr] = useState<unknown>();
+  const [child, setChild] = useState<string | null>(null);
+  const request = async (e: React.FormEvent) => {
+    e.preventDefault(); setErr(undefined);
+    try { const r = await post<{ message: string }>("/parent/links", { studentEmail: email }); setMsg(r.message); setEmail(""); reload(); } catch (x) { setErr(x); }
+  };
+  return (
+    <div className="page">
+      <h1>Your children</h1>
+      <p className="lede">You see a child's progress only after they approve your request. You never see their private notes or individual answers.</p>
+      <ErrorNote error={error} />
+      {!links ? <Loading /> : links.links.length === 0 ? <p className="empty">No linked children yet. Send a request below.</p> : (
+        <ul className="list">{links.links.map((l) => (
+          <li key={l.id}>
+            <div><div className="title">{l.studentName ?? l.studentEmail}</div><div className="small muted">{l.status === "APPROVED" ? "Approved" : l.status === "PENDING" ? "Waiting for your child to approve" : l.status === "REJECTED" ? "Declined by your child" : "Access withdrawn by your child"}</div></div>
+            {l.status === "APPROVED" ? <button className="btn quiet" onClick={() => setChild(l.studentId)}>View progress</button> : null}
+          </li>
+        ))}</ul>
+      )}
+      {child ? <ChildSummary id={child} /> : null}
+      <h2>Link a child</h2>
+      <form onSubmit={request}>
+        <div className="field"><label htmlFor="se">Your child's NEETIITPro email</label><input id="se" type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+        <button className="btn" disabled={!email}>Send request</button>
+      </form>
+      {msg ? <div className="notice" role="status" style={{ marginTop: "1rem" }}><p>{msg}</p></div> : null}
+      <ErrorNote error={err} />
+    </div>
+  );
+}
+
+function ChildSummary({ id }: { id: string }) {
+  const [s, error] = useLoad(() => get<any>(`/parent/children/${id}/summary`), [id]);
+  if (error) return <ErrorNote error={error} />;
+  if (!s) return <Loading what="Loading summary" />;
+  return (
+    <section aria-labelledby="child-h">
+      <h2 id="child-h">{s.studentName}</h2>
+      <div className="notice"><p>{s.guidance}</p></div>
+      <div className="stats">
+        <div className="stat"><b>{s.practice.answered}</b><span>Practice questions answered</span></div>
+        <div className="stat"><b>{pct(s.practice.correct, s.practice.answered)}</b><span>Practice accuracy</span></div>
+        <div className="stat"><b>{s.tests.length}</b><span>Tests completed</span></div>
+      </div>
+      <h3>Lessons</h3>
+      {s.lessonProgressBySubject.length === 0 ? <p className="muted">No lessons opened yet.</p> :
+        <ul>{s.lessonProgressBySubject.map((l: any) => <li key={l.subject}>{SUBJECT_NAME[l.subject]}: {l.lessonsRead} read of {l.lessonsOpened} opened</li>)}</ul>}
+      <h3>Tests</h3>
+      {s.tests.length === 0 ? <p className="muted">No tests yet.</p> : <ul>{s.tests.map((t: any, i: number) => <li key={i}>{t.title}: {t.score} / {t.maxScore} ({new Date(t.submittedAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })})</li>)}</ul>}
+      <h3>Areas to support</h3>
+      {s.focusAreas.length === 0 ? <p className="muted">Nothing flagged right now.</p> : <ul>{s.focusAreas.map((f: any, i: number) => <li key={i}><strong>{f.concept}</strong>: {f.explanation}</li>)}</ul>}
+    </section>
+  );
+}
+
+function StudentLinksView() {
+  const [d, error, reload] = useLoad(() => get<{ links: any[]; sharingPolicy: string }>("/me/parent-links"), []);
+  const [err, setErr] = useState<unknown>();
+  const decide = async (id: string, decision: string) => { setErr(undefined); try { await post(`/me/parent-links/${id}/decision`, { decision }); reload(); } catch (e) { setErr(e); } };
+  return (
+    <div className="page">
+      <h1>Family access</h1>
+      <p className="lede">Parents can follow your progress only if you approve. You can withdraw access at any time.</p>
+      <ErrorNote error={error ?? err} />
+      {!d ? <Loading /> : (
+        <>
+          <div className="notice"><p>{d.sharingPolicy}</p></div>
+          {d.links.length === 0 ? <p className="empty">No requests. A parent can send one from their own account using your email.</p> : (
+            <ul className="list">{d.links.map((l) => (
+              <li key={l.id}>
+                <div><div className="title">{l.parentName}</div><div className="small muted">{l.parentEmail}, requested {new Date(l.requestedAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</div></div>
+                {l.status === "PENDING" ? <div className="row"><button className="btn" onClick={() => decide(l.id, "APPROVE")}>Approve</button><button className="btn quiet" onClick={() => decide(l.id, "REJECT")}>Decline</button></div>
+                  : l.status === "APPROVED" ? <div className="row"><span className="tag ok">Approved</span><button className="btn quiet" onClick={() => decide(l.id, "REVOKE")}>Withdraw access</button></div>
+                  : <span className="tag neutral">{l.status === "REJECTED" ? "Declined" : "Withdrawn"}</span>}
+              </li>
+            ))}</ul>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ content studio
+const WF: Record<string, string> = { DRAFT: "Draft", IN_REVIEW: "In review", CHANGES_REQUESTED: "Changes requested", APPROVED: "Approved", PUBLISHED: "Published", PUBLISHED_DEMO: "Published as demo", RETIRED: "Retired" };
+const NEXT: Record<string, { to: string; label: string; role: string }[]> = {
+  DRAFT: [{ to: "IN_REVIEW", label: "Submit for review", role: "CONTENT_AUTHOR" }],
+  CHANGES_REQUESTED: [{ to: "IN_REVIEW", label: "Resubmit for review", role: "CONTENT_AUTHOR" }],
+  IN_REVIEW: [{ to: "APPROVED", label: "Approve academically", role: "CONTENT_REVIEWER" }, { to: "CHANGES_REQUESTED", label: "Request changes", role: "CONTENT_REVIEWER" }],
+  APPROVED: [{ to: "PUBLISHED", label: "Publish", role: "CONTENT_APPROVER" }],
+  PUBLISHED_DEMO: [{ to: "IN_REVIEW", label: "Start expert review", role: "CONTENT_REVIEWER" }, { to: "RETIRED", label: "Retire", role: "CONTENT_APPROVER" }],
+  PUBLISHED: [{ to: "RETIRED", label: "Retire", role: "CONTENT_APPROVER" }],
+};
+
+export function StudioItems() {
+  const { has } = useAuth();
+  const [state, setState] = useState("");
+  const [items, error, reload] = useLoad(() => get<{ items: any[] }>(`/studio/items${state ? `?state=${state}` : ""}`), [state]);
+  const [open, setOpen] = useState<any>(null);
+  const [comment, setComment] = useState(""); const [err, setErr] = useState<unknown>();
+  const [draft, setDraft] = useState({ title: "", subject: "PHYSICS", conceptCode: "", text: "" });
+  const openItem = async (t: string, id: string) => { setErr(undefined); try { setOpen(await get(`/studio/items/${t}/${id}`)); setComment(""); } catch (e) { setErr(e); } };
+  const move = async (to: string) => {
+    setErr(undefined);
+    try { await post(`/studio/items/${open.type}/${open.id}/transition`, { to, expectedRowVersion: open.rowVersion, comment: comment || null }); await openItem(open.type, open.id); reload(); }
+    catch (e) { setErr(e); if (e instanceof ApiError && e.code === "STALE_VERSION") await openItem(open.type, open.id); }
+  };
+  const create = async (e: React.FormEvent) => {
+    e.preventDefault(); setErr(undefined);
+    try {
+      const r = await post<any>("/studio/lessons", { title: draft.title, subject: draft.subject, conceptCode: draft.conceptCode,
+        body: { objectives: [], prerequisites: [], sections: [{ id: "main", title: draft.title, modes: ["quick", "standard", "deep"], blocks: [{ type: "p", text: draft.text }] }], flashcards: [] } });
+      setDraft({ title: "", subject: "PHYSICS", conceptCode: "", text: "" }); reload(); openItem("LESSON", r.id);
+    } catch (x) { setErr(x); }
+  };
+  return (
+    <div>
+      <ErrorNote error={error ?? err} />
+      <div className="field" style={{ maxWidth: "16rem" }}>
+        <label htmlFor="st">Show</label>
+        <select id="st" value={state} onChange={(e) => setState(e.target.value)}><option value="">All states</option>{Object.entries(WF).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+      </div>
+      {!items ? <Loading /> : (
+        <div className="table-wrap"><table>
+          <thead><tr><th scope="col">Item</th><th scope="col">Type</th><th scope="col">Subject</th><th scope="col">State</th><th scope="col">Academic status</th><th className="num" scope="col">Version</th></tr></thead>
+          <tbody>{items.items.map((i) => (
+            <tr key={i.type + i.id}><td><button className="btn quiet" style={{ minHeight: 32, padding: ".2rem .4rem" }} onClick={() => openItem(i.type, i.id)}>{i.id}</button></td>
+              <td>{i.type === "LESSON" ? "Lesson" : i.type === "QUESTION" ? "Question" : i.type}</td><td>{SUBJECT_NAME[i.subject]}</td><td>{WF[i.workflowState]}</td><td><DemoTag status={i.academicStatus} /></td><td className="num">{i.latestVersion}</td></tr>
+          ))}</tbody>
+        </table></div>
+      )}
+      {open ? (
+        <section aria-labelledby="item-h" style={{ marginTop: "1.5rem" }}>
+          <h2 id="item-h">{open.title ?? open.stem?.slice(0, 80) ?? open.id}</h2>
+          <p className="small muted">{open.type} {open.id}, version {open.latestVersion}{open.publishedVersion ? ` (learners see v${open.publishedVersion})` : ""}. {open.authorLabel}. Licence: {open.license}. Rights: {open.rightsStatus}.</p>
+          <p><strong>State:</strong> <span data-testid="wf-state">{WF[open.workflowState]}</span></p>
+          {open.stem ? <p className="stem">{open.stem}</p> : null}
+          <div className="field"><label htmlFor="cm">Review comment {open.workflowState === "IN_REVIEW" ? "(required when requesting changes)" : "(optional)"}</label><textarea id="cm" rows={3} value={comment} onChange={(e) => setComment(e.target.value)} /></div>
+          <div className="row">
+            {(NEXT[open.workflowState] ?? []).filter((n) => has(n.role)).map((n) => <button key={n.to} className="btn" onClick={() => move(n.to)}>{n.label}</button>)}
+            {(NEXT[open.workflowState] ?? []).filter((n) => has(n.role)).length === 0 ? <span className="small muted">No action available to your role in this state.</span> : null}
+          </div>
+          <h3>History</h3>
+          {open.history.length === 0 ? <p className="muted small">No workflow events yet (seeded demo item).</p> :
+            <ol className="small">{open.history.map((h: any, i: number) => <li key={i}>{WF[h.from] ?? h.from} → {WF[h.to]} by {h.actor ?? "system"} on {new Date(h.at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST{h.comment ? `: “${h.comment}”` : ""}</li>)}</ol>}
+          <ItemTools item={open} onChanged={() => { openItem(open.type, open.id); reload(); }} />
+        </section>
+      ) : null}
+      {has("CONTENT_AUTHOR") ? (
+        <section aria-labelledby="new-h">
+          <h2 id="new-h">New draft lesson</h2>
+          <p className="small muted">Phase 1 editor: one text section. The full structured editor with figures, equations and examples comes in Phase 2.</p>
+          <form onSubmit={create}>
+            <div className="field"><label htmlFor="nt">Title</label><input id="nt" type="text" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} /></div>
+            <div className="field"><label htmlFor="ns">Subject</label><select id="ns" value={draft.subject} onChange={(e) => setDraft({ ...draft, subject: e.target.value })}>{Object.entries(SUBJECT_NAME).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+            <div className="field"><label htmlFor="nc">Concept code</label><input id="nc" type="text" value={draft.conceptCode} onChange={(e) => setDraft({ ...draft, conceptCode: e.target.value })} /><p className="hint-text">For example PHY.KIN.PROJECTILE. See Curriculum for the list.</p></div>
+            <div className="field"><label htmlFor="nx">Text</label><textarea id="nx" rows={5} value={draft.text} onChange={(e) => setDraft({ ...draft, text: e.target.value })} /></div>
+            <button className="btn" disabled={!draft.title || !draft.conceptCode || !draft.text}>Create draft</button>
+          </form>
+        </section>
+      ) : null}
+      {has("CONTENT_AUTHOR") ? <QuestionForm onCreated={() => reload()} /> : null}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ curriculum, sources and coverage
+export function CurriculumPage() {
+  const { has } = useAuth();
+  const canCoverage = ["INSTITUTE_ADMIN", "PLATFORM_ADMIN", "CONTENT_REVIEWER", "CONTENT_APPROVER", "TEACHER"].some(has);
+  const [profiles, e1] = useLoad(() => get<{ profiles: any[] }>("/exam-profiles"), []);
+  const [sources, e2] = useLoad(() => get<{ sources: any[] }>("/sources"), []);
+  const [pid, setPid] = useState("");
+  const [cov, e3] = useLoad(() => (pid && canCoverage ? get<any>(`/admin/coverage?profile=${pid}`) : Promise.resolve(null)), [pid]);
+  const [syl, e4] = useLoad(() => (pid ? get<{ nodes: any[] }>(`/exam-profiles/${pid}/syllabus`) : Promise.resolve(null)), [pid]);
+  return (
+    <div className="page">
+      <h1>Exams, syllabus and coverage</h1>
+      <p className="lede">Exam rules come from official documents and stay drafts until a named reviewer approves them. Syllabus completeness and content completeness are reported separately.</p>
+      <ErrorNote error={e1 ?? e2 ?? e3 ?? e4} />
+      <h2>Exam profiles</h2>
+      {!profiles ? <Loading /> : (
+        <ul className="list">{profiles.profiles.map((p) => (
+          <li key={p.id}>
+            <div style={{ maxWidth: "44rem" }}><div className="title">{p.id}</div><div className="small muted">{p.label}</div>
+              <div className="small">{p.verifiedSyllabusNodes} of {p.syllabusNodes} syllabus nodes verified. {p.officialSimulationAllowed ? "Official simulation allowed." : "Not allowed as an official simulation."}</div></div>
+            <div className="row"><span className={"tag " + (p.status === "VERIFIED" ? "ok" : "demo")}>{p.status === "VERIFIED" ? "Verified" : "Draft"}</span><button className="btn quiet" onClick={() => setPid(p.id)}>Show syllabus</button></div>
+          </li>
+        ))}</ul>
+      )}
+      {pid && syl ? (
+        <section aria-labelledby="syl-h">
+          <h2 id="syl-h">{pid}: syllabus map</h2>
+          <div className="notice warn"><p>Unit headings only. No node has been approved by a human reviewer yet, so nothing here is certified as the complete official syllabus.</p></div>
+          <div className="table-wrap"><table>
+            <thead><tr><th scope="col">Level</th><th scope="col">Subject</th><th scope="col">Title</th><th scope="col">Verification</th>{cov ? <><th className="num" scope="col">Reviewed lessons</th><th className="num" scope="col">Demo lessons</th><th className="num" scope="col">Demo questions</th><th scope="col">Release status</th></> : null}</tr></thead>
+            <tbody>{syl.nodes.map((n) => { const c = cov?.nodes.find((x: any) => x.nodeId === n.id); return (
+              <tr key={n.id}><td>{n.level.toLowerCase()}</td><td>{SUBJECT_NAME[n.subject] ?? n.subject}</td><td>{n.title}</td><td>{n.verification === "VERIFIED" ? "Verified by a reviewer" : n.verification === "EXTRACTED_PENDING_REVIEW" ? "Extracted from official text, review pending" : "Unverified, partial"}</td>
+                {cov ? <><td className="num">{c?.lessonsReviewed ?? 0}</td><td className="num">{c?.lessonsDemo ?? 0}</td><td className="num">{c?.questionsDemo ?? 0}</td><td>{c?.releaseStatus === "REVIEWED_CONTENT" ? "Reviewed content" : c?.releaseStatus === "DEMO_ONLY" ? "Demo only" : "No content"}</td></> : null}</tr>); })}</tbody>
+          </table></div>
+          {cov ? <p className="small muted">{cov.summary.nodesWithHumanReviewedContent} of {cov.summary.syllabusNodes} nodes have human-reviewed content; {cov.summary.nodesWithAnyContent} have any content. {cov.summary.note}</p> : null}
+        </section>
+      ) : null}
+      <PrerequisitePanel />
+      <h2>Source register</h2>
+      {!sources ? <Loading /> : (
+        <div className="table-wrap"><table>
+          <thead><tr><th scope="col">Source</th><th scope="col">Retrieval</th><th scope="col">Verification</th><th scope="col">Checksum</th><th scope="col">Notes</th></tr></thead>
+          <tbody>{sources.sources.map((s) => (
+            <tr key={s.id}><td>{s.url ? <a href={s.url} rel="noreferrer noopener" target="_blank">{s.title}</a> : s.title}<div className="small muted">{s.id}{s.retrieved_on ? `, retrieved ${s.retrieved_on}` : ""}</div></td>
+              <td>{s.retrieval_status}</td><td>{s.verification_status}</td><td>{s.sha256 ? s.sha256.slice(0, 12) + "…" : "Not computed"}</td><td className="small">{s.extraction_notes}</td></tr>
+          ))}</tbody>
+        </table></div>
+      )}
+    </div>
+  );
+}

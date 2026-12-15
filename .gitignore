@@ -1,0 +1,16 @@
+# build outputs / runtime state
+backend/build/
+.run/
+node_modules/
+frontend/web/dist/
+frontend/mobile/dist/
+frontend/mobile/.expo/
+__pycache__/
+*.pyc
+.env
+backups/
+*.log
+tests/e2e/node_modules/
+tests/e2e/test-results/
+tests/e2e/results.json
+tests/e2e/playwright-report/

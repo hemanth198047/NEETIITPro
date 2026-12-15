@@ -1,0 +1,226 @@
+import { StatusBar } from "expo-status-bar";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View, useColorScheme } from "react-native";
+import { SvgXml } from "react-native-svg";
+import { api, ApiError, loadToken, setToken, uuid } from "./src/api";
+import { storedLesson, storedLessons } from "./src/offline";
+import { NotebookScreen, OfflineScreen, PlanScreen, SettingsScreen } from "./src/screens";
+import { useSettings } from "./src/settings";
+
+const light = { bg: "#f6f8f9", surface: "#ffffff", ink: "#1a2530", ink2: "#4a5866", rule: "#d6dee4", teal: "#0e5c61", tealInk: "#ffffff", ok: "#24693e", bad: "#a3302f" };
+const contrast = { bg: "#ffffff", surface: "#ffffff", ink: "#000000", ink2: "#1f2933", rule: "#4a5866", teal: "#07393c", tealInk: "#ffffff", ok: "#14502b", bad: "#7c1f1e" };
+const dark = { bg: "#12191f", surface: "#182229", ink: "#e6edf2", ink2: "#a9b7c2", rule: "#2d3a44", teal: "#5fb7b9", tealInk: "#08282a", ok: "#7fcf98", bad: "#f0928f" };
+type Theme = typeof light;
+
+function Btn({ t, label, onPress, quiet, disabled }: { t: Theme; label: string; onPress(): void; quiet?: boolean; disabled?: boolean }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} disabled={disabled} onPress={onPress}
+      style={{ minHeight: 48, paddingHorizontal: 16, justifyContent: "center", borderRadius: 6, borderWidth: 1, borderColor: t.teal, backgroundColor: quiet ? "transparent" : t.teal, opacity: disabled ? 0.5 : 1, marginRight: 8, marginBottom: 8 }}>
+      <Text style={{ color: quiet ? t.teal : t.tealInk, fontWeight: "600", fontSize: 16 }}>{label}</Text>
+    </Pressable>
+  );
+}
+
+export default function App() {
+  const settings = useSettings();
+  const scheme = useColorScheme(); // hooks are never called conditionally
+  const t = settings.highContrast ? contrast : scheme === "dark" ? dark : light;
+  const [ready, setReady] = useState(false); const [authed, setAuthed] = useState(false);
+  const [screen, setScreen] = useState<{ name: "lessons" } | { name: "lesson"; id: string } | { name: "practice"; concept?: string } | { name: "plan" } | { name: "notebook" } | { name: "offline" } | { name: "settings" }>({ name: "lessons" });
+  useEffect(() => { loadToken().then(async (tok) => { if (tok) { try { await api("GET", "/me"); setAuthed(true); } catch { await setToken(null); } } setReady(true); }); }, []);
+  if (!ready) return <SafeAreaView style={[s.fill, { backgroundColor: t.bg }]}><ActivityIndicator accessibilityLabel="Loading" color={t.teal} /></SafeAreaView>;
+  return (
+    <SafeAreaView style={[s.fill, { backgroundColor: t.bg }]}>
+      <StatusBar style="auto" />
+      {!authed ? <Login t={t} onDone={() => setAuthed(true)} /> : (
+        <View style={s.fill}>
+          <View style={[s.bar, { borderColor: t.rule, backgroundColor: t.surface }]}>
+            <Text accessibilityRole="header" style={{ color: t.ink, fontSize: 20, fontWeight: "700" }}>NEETIITPro</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityRole="tablist">
+              {([["Lessons", { name: "lessons" }], ["Practice", { name: "practice" }], ["Today", { name: "plan" }], ["Notebook", { name: "notebook" }], ["Offline", { name: "offline" }], ["Settings", { name: "settings" }]] as const).map(([l, sc]) => <Btn key={l} t={t} quiet label={l} onPress={() => setScreen(sc as any)} />)}
+              <Btn t={t} quiet label="Sign out" onPress={async () => { await api("POST", "/auth/logout").catch(() => undefined); await setToken(null); setAuthed(false); }} />
+            </ScrollView>
+          </View>
+          {screen.name === "lessons" ? <Lessons t={t} open={(id) => setScreen({ name: "lesson", id })} /> : null}
+          {screen.name === "lesson" ? <Lesson t={t} id={screen.id} lite={settings.lite} practice={(c) => setScreen({ name: "practice", concept: c })} /> : null}
+          {screen.name === "plan" ? <PlanScreen t={t} /> : null}
+          {screen.name === "notebook" ? <NotebookScreen t={t} /> : null}
+          {screen.name === "offline" ? <OfflineScreen t={t} lite={settings.lite} /> : null}
+          {screen.name === "settings" ? <SettingsScreen t={t} s={settings} /> : null}
+          {screen.name === "practice" ? <Practice t={t} concept={screen.concept} /> : null}
+        </View>
+      )}
+    </SafeAreaView>
+  );
+}
+
+function Login({ t, onDone }: { t: Theme; onDone(): void }) {
+  const [email, setEmail] = useState(""); const [pw, setPw] = useState(""); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
+  const go = async () => {
+    setBusy(true); setErr("");
+    try { const r = await api<{ token: string }>("POST", "/auth/login", { email, password: pw }); await setToken(r.token); onDone(); }
+    catch (e) { setErr(e instanceof ApiError ? e.message : "Sign in failed"); setBusy(false); }
+  };
+  const input = { borderWidth: 1, borderColor: t.ink2, borderRadius: 6, padding: 12, minHeight: 48, color: t.ink, backgroundColor: t.surface, marginBottom: 12, fontSize: 16 };
+  return (
+    <ScrollView contentContainerStyle={{ padding: 24 }} keyboardShouldPersistTaps="handled">
+      <Text accessibilityRole="header" style={{ color: t.ink, fontSize: 32, fontWeight: "700", marginBottom: 16 }}>NEETIITPro</Text>
+      <Text style={{ color: t.ink, marginBottom: 4 }}>Email</Text>
+      <TextInput accessibilityLabel="Email" autoCapitalize="none" keyboardType="email-address" autoComplete="username" value={email} onChangeText={setEmail} style={input} />
+      <Text style={{ color: t.ink, marginBottom: 4 }}>Password</Text>
+      <TextInput accessibilityLabel="Password" secureTextEntry autoComplete="current-password" value={pw} onChangeText={setPw} style={input} />
+      {err ? <Text accessibilityLiveRegion="polite" style={{ color: t.bad, marginBottom: 12 }}>{err}</Text> : null}
+      <Btn t={t} label={busy ? "Signing in…" : "Sign in"} disabled={busy || !email || !pw} onPress={go} />
+    </ScrollView>
+  );
+}
+
+function Lessons({ t, open }: { t: Theme; open(id: string): void }) {
+  const [rows, setRows] = useState<any[] | null>(null); const [err, setErr] = useState("");
+  const [offlineNote, setOfflineNote] = useState("");
+  useEffect(() => {
+    api<{ lessons: any[] }>("GET", "/lessons").then((r) => setRows(r.lessons)).catch(async (e) => {
+      if (e instanceof ApiError && e.status === 0) { const l = await storedLessons(); if (l.length) { setRows(l.map((x) => ({ id: x.id, title: x.title, subject: x.subject, progress: null }))); setOfflineNote("You are offline. Showing lessons saved on this device."); return; } setErr("You are offline and nothing is downloaded yet. Open Offline to download lessons while you have a connection."); return; }
+      setErr(e.message);
+    });
+  }, []);
+  if (err) return <Text style={{ color: t.bad, padding: 16 }}>{err}</Text>;
+  if (!rows) return <ActivityIndicator accessibilityLabel="Loading lessons" color={t.teal} style={{ marginTop: 24 }} />;
+  return (
+    <ScrollView contentContainerStyle={{ padding: 16 }}>
+      <Text accessibilityRole="header" style={[s.h1, { color: t.ink }]}>Lessons</Text>
+      {offlineNote ? <Text style={{ color: t.ink2, marginBottom: 8 }}>{offlineNote}</Text> : null}
+      {rows.map((l) => (
+        <Pressable key={l.id} accessibilityRole="button" accessibilityLabel={`${l.title}, ${l.subject.toLowerCase()}, demo content, review pending`} onPress={() => open(l.id)}
+          style={{ minHeight: 56, borderBottomWidth: 1, borderColor: t.rule, paddingVertical: 12 }}>
+          <Text style={{ color: t.ink, fontSize: 17, fontWeight: "600" }}>{l.title}</Text>
+          <Text style={{ color: t.ink2 }}>{l.subject.charAt(0) + l.subject.slice(1).toLowerCase()}{l.progress ? ` · ${l.progress.toLowerCase().replace("_", " ")}` : ""} · Demo, review pending</Text>
+        </Pressable>
+      ))}
+    </ScrollView>
+  );
+}
+
+function Lesson({ t, id, practice, lite }: { t: Theme; id: string; practice(c: string): void; lite: boolean }) {
+  const [l, setL] = useState<any>(null); const [err, setErr] = useState(""); const [recall, setRecall] = useState(""); const [res, setRes] = useState<any>(null);
+  useEffect(() => {
+    api("GET", `/lessons/${id}${lite ? "?lite=1" : ""}`).then(setL).catch(async (e) => {
+      if (e instanceof ApiError && e.status === 0) { const off = await storedLesson(id); if (off) { setL(off); return; } setErr("You are offline and this lesson is not downloaded."); return; }
+      setErr(e.message);
+    });
+    api("POST", `/lessons/${id}/progress`, { status: "OPENED" }).catch(() => undefined);
+  }, [id, lite]);
+  if (err) return <Text style={{ color: t.bad, padding: 16 }}>{err}</Text>;
+  if (!l) return <ActivityIndicator accessibilityLabel="Loading lesson" color={t.teal} style={{ marginTop: 24 }} />;
+  const figs = new Map<string, any>(l.figures.map((f: any) => [f.id, f]));
+  const sections = l.body.sections.filter((x: any) => x.modes.includes("standard"));
+  return (
+    <ScrollView contentContainerStyle={{ padding: 16 }}>
+      <Text accessibilityRole="header" style={[s.h1, { color: t.ink }]}>{l.title}</Text>
+      <Text style={{ color: t.ink2, marginBottom: 8 }}>Demo content: a subject expert has not reviewed it yet.</Text>
+      {sections.map((sec: any) => (
+        <View key={sec.id}>
+          <Text accessibilityRole="header" style={[s.h2, { color: t.ink }]}>{sec.title}</Text>
+          {sec.blocks.map((b: any, i: number) => <Block key={i} t={t} b={b} figs={figs} />)}
+        </View>
+      ))}
+      {l.body.recallCheck ? (
+        <View style={{ marginTop: 16 }}>
+          <Text accessibilityRole="header" style={[s.h2, { color: t.ink }]}>Check your recall</Text>
+          <Text style={{ color: t.ink, fontSize: 16, marginBottom: 8 }}>{l.body.recallCheck.prompt}</Text>
+          {l.body.recallCheck.options.map((o: any) => (
+            <Pressable key={o.id} accessibilityRole="radio" accessibilityState={{ selected: recall === o.id }} disabled={!!res} onPress={() => setRecall(o.id)}
+              style={{ minHeight: 48, padding: 12, borderWidth: 1, borderRadius: 6, marginBottom: 8, backgroundColor: t.surface, borderColor: res ? (o.id === res.correctOption ? t.ok : o.id === recall ? t.bad : t.rule) : recall === o.id ? t.teal : t.rule }}>
+              <Text style={{ color: t.ink, fontSize: 16 }}>{o.id}. {o.text}</Text>
+            </Pressable>
+          ))}
+          {res ? <Text accessibilityLiveRegion="polite" style={{ color: res.correct ? t.ok : t.bad, marginBottom: 8 }}>{res.correct ? "Correct. " : "Not quite. "}{res.explanation}</Text>
+            : <Btn t={t} label="Check answer" disabled={!recall} onPress={async () => setRes(await api("POST", `/lessons/${id}/recall`, { selected: recall }))} />}
+        </View>
+      ) : null}
+      <View style={{ marginTop: 16, flexDirection: "row", flexWrap: "wrap" }}>
+        <Btn t={t} quiet label="Mark as read" onPress={() => { api("POST", `/lessons/${id}/progress`, { status: "READ" }).catch(() => undefined); }} />
+        <Btn t={t} label="Practise this topic" onPress={() => practice(l.conceptCode)} />
+      </View>
+    </ScrollView>
+  );
+}
+
+function Block({ t, b, figs }: { t: Theme; b: any; figs: Map<string, any> }) {
+  const p = { color: t.ink, fontSize: 16, lineHeight: 24, marginBottom: 10 } as const;
+  switch (b.type) {
+    case "p": return <Text style={p}>{b.text}</Text>;
+    case "list": return <View>{b.items.map((x: string, i: number) => <Text key={i} style={p}>• {x}</Text>)}</View>;
+    case "definition": return <Text style={p}><Text style={{ fontWeight: "700" }}>{b.term}. </Text>{b.text}</Text>;
+    case "analogy": return <Text style={[p, { fontStyle: "italic" }]}>{b.text}</Text>;
+    // KaTeX is web-only; on mobile we show the plain-text form (limitation recorded in docs/KNOWN_ISSUES.md).
+    case "equation": return <View style={{ borderWidth: 1, borderColor: t.rule, borderRadius: 6, padding: 10, marginBottom: 10, backgroundColor: t.surface }}>
+      <Text accessibilityLabel={`Equation: ${b.plain}`} style={{ color: t.ink, fontSize: 16 }}>{b.plain}</Text>
+      {b.symbols?.map((x: any, i: number) => <Text key={i} style={{ color: t.ink2 }}>{x.symbol}: {x.meaning} ({x.unit})</Text>)}
+      {b.assumptions ? <Text style={{ color: t.ink2, marginTop: 4 }}>Assumes: {b.assumptions}</Text> : null}</View>;
+    case "figure": { const f = figs.get(b.figureId); if (!f) return null;
+      if (f.omitted || !f.svg) return <View style={{ marginBottom: 12 }} accessible accessibilityLabel={f.altText}><Text style={{ color: t.ink2 }}>Figure not loaded (text-first mode or not downloaded): {f.altText}</Text></View>;
+      return <View style={{ marginBottom: 12 }} accessible accessibilityLabel={f.altText}><View style={{ backgroundColor: "#fff", borderRadius: 4, borderWidth: 1, borderColor: t.rule }}><SvgXml xml={f.svg} width="100%" height={200} /></View>
+        <Text style={{ color: t.ink2, fontSize: 13, marginTop: 4 }}>{f.title}. {f.caption}</Text></View>; }
+    case "example": return <View style={{ borderWidth: 1, borderColor: t.rule, borderRadius: 6, padding: 10, marginBottom: 10, backgroundColor: t.surface }}>
+      <Text style={{ color: t.ink, fontWeight: "700", marginBottom: 4 }}>{b.title}</Text><Text style={p}>{b.problem}</Text>
+      {b.steps.map((x: string, i: number) => <Text key={i} style={p}>{i + 1}. {x}</Text>)}<Text style={[p, { fontWeight: "700" }]}>Answer: {b.answer}</Text></View>;
+    case "derivation": return <View>{b.steps.map((x: string, i: number) => <Text key={i} style={p}>{i + 1}. {x}</Text>)}</View>;
+    case "mistake": return <Text style={p}><Text style={{ fontWeight: "700", color: t.bad }}>Mistake: </Text>{b.mistake} <Text style={{ fontWeight: "700", color: t.ok }}>Instead: </Text>{b.fix}</Text>;
+    case "check": return <Text style={p}><Text style={{ fontWeight: "700" }}>Think: </Text>{b.prompt} {b.answer}</Text>;
+    default: return null;
+  }
+}
+
+function Practice({ t, concept }: { t: Theme; concept?: string }) {
+  const [q, setQ] = useState<any | null | undefined>(undefined); const [sel, setSel] = useState<string[]>([]); const [num, setNum] = useState(""); const [fb, setFb] = useState<any>(null);
+  const [hints, setHints] = useState<string[]>([]); const [err, setErr] = useState(""); const [seen] = useState<string[]>([]); const [eid, setEid] = useState(uuid()); const [t0, setT0] = useState(Date.now());
+  const load = async () => {
+    setFb(null); setSel([]); setNum(""); setHints([]); setErr(""); setQ(undefined);
+    const qs = [concept ? `concept=${encodeURIComponent(concept)}` : "", seen.length ? `exclude=${seen.join(",")}` : ""].filter(Boolean).join("&");
+    try { const r = await api("GET", `/practice/next${qs ? "?" + qs : ""}`); setQ(r.question); setEid(uuid()); setT0(Date.now()); } catch (e: any) { setErr(e.message); setQ(null); }
+  };
+  useEffect(() => { load(); }, [concept]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (q === undefined) return <ActivityIndicator accessibilityLabel="Loading question" color={t.teal} style={{ marginTop: 24 }} />;
+  if (q === null) return <Text style={{ color: err ? t.bad : t.ink2, padding: 16 }}>{err || "You have answered every available question correctly. More will appear as the bank grows."}</Text>;
+  const answer = q.qtype === "NUMERIC" ? (num.trim() ? { value: num } : null) : sel.length ? { selected: [...sel].sort() } : null;
+  const submit = async (skip: boolean) => { try { const r = await api("POST", "/practice/answer", { questionId: q.id, clientEventId: eid, answer: skip ? null : answer, hintsUsed: hints.length, timeMs: Date.now() - t0 }); setFb(r); seen.push(q.id); } catch (e: any) { setErr(e.message); } };
+  const correct = new Set<string>(fb?.optionFeedback?.filter((o: any) => o.isCorrect).map((o: any) => o.id) ?? []);
+  return (
+    <ScrollView contentContainerStyle={{ padding: 16 }} keyboardShouldPersistTaps="handled">
+      <Text accessibilityRole="header" style={[s.h1, { color: t.ink }]}>Practice</Text>
+      <Text style={{ color: t.ink2, marginBottom: 8 }}>Difficulty {q.difficulty} of 5 · Demo content</Text>
+      <Text style={{ color: t.ink, fontSize: 17, lineHeight: 25, marginBottom: 12 }}>{q.stem}</Text>
+      {q.qtype === "NUMERIC" ? <TextInput accessibilityLabel="Your answer, a number" keyboardType="numbers-and-punctuation" value={num} editable={!fb} onChangeText={setNum}
+        style={{ borderWidth: 1, borderColor: t.ink2, borderRadius: 6, padding: 12, minHeight: 48, color: t.ink, backgroundColor: t.surface, fontSize: 16, marginBottom: 12 }} /> :
+        q.options.map((o: any) => { const on = sel.includes(o.id); const fo = fb?.optionFeedback?.find((x: any) => x.id === o.id);
+          return (
+            <Pressable key={o.id} accessibilityRole={q.qtype === "MULTI" ? "checkbox" : "radio"} accessibilityState={{ checked: on, selected: on }} disabled={!!fb}
+              onPress={() => setSel(q.qtype === "MULTI" ? (on ? sel.filter((x) => x !== o.id) : [...sel, o.id]) : [o.id])}
+              style={{ minHeight: 48, padding: 12, borderWidth: 1, borderRadius: 6, marginBottom: 8, backgroundColor: t.surface, borderColor: fb ? (correct.has(o.id) ? t.ok : on ? t.bad : t.rule) : on ? t.teal : t.rule }}>
+              <Text style={{ color: t.ink, fontSize: 16 }}>{on ? "● " : "○ "}{o.id}. {o.text}</Text>
+              {fb && correct.has(o.id) ? <Text style={{ color: t.ok }}>Correct option</Text> : null}
+              {fb && !correct.has(o.id) && fo?.explanation ? <Text style={{ color: t.ink2 }}>{on ? "Your choice. " : ""}{fo.explanation}</Text> : null}
+            </Pressable>); })}
+      {hints.map((h, i) => <Text key={i} style={{ color: t.ink, marginBottom: 6 }}>Hint {i + 1}: {h}</Text>)}
+      {err ? <Text style={{ color: t.bad }}>{err}</Text> : null}
+      {!fb ? (
+        <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+          <Btn t={t} label="Check answer" disabled={!answer} onPress={() => submit(false)} />
+          {hints.length < q.hintCount ? <Btn t={t} quiet label="Show a hint" onPress={async () => { const r = await api("GET", `/practice/questions/${q.id}/hints/${hints.length}`); setHints([...hints, r.hint]); }} /> : null}
+          <Btn t={t} quiet label="Skip" onPress={() => submit(true)} />
+        </View>
+      ) : (
+        <View>
+          <Text accessibilityLiveRegion="polite" style={{ color: fb.outcome.includes("CORRECT") && !fb.outcome.includes("WRONG") ? t.ok : t.bad, fontWeight: "600", marginBottom: 6 }}>
+            {fb.outcome === "CORRECT" ? "Correct." : fb.outcome === "GUESSED_CORRECT" ? "Correct, but you were unsure." : fb.outcome === "SKIPPED" ? "Skipped." : fb.outcome === "PARTIAL" ? "Partly correct." : "Not correct."}</Text>
+          {q.qtype === "NUMERIC" ? <Text style={{ color: t.ink, marginBottom: 6 }}>Correct answer: {fb.answerKey.value}</Text> : null}
+          <Text style={{ color: t.ink, fontSize: 16, lineHeight: 24, marginBottom: 12 }}>Solution: {fb.solution}</Text>
+          <Btn t={t} label="Next question" onPress={load} />
+        </View>
+      )}
+    </ScrollView>
+  );
+}
+
+const s = StyleSheet.create({ fill: { flex: 1 }, bar: { padding: 12, borderBottomWidth: 1 }, h1: { fontSize: 24, fontWeight: "700", marginBottom: 8 }, h2: { fontSize: 19, fontWeight: "700", marginTop: 16, marginBottom: 6 } });

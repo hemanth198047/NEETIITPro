@@ -1,0 +1,2 @@
+{ "expo": { "name": "NEETIITPro", "slug": "neetiitpro", "version": "0.1.0", "orientation": "portrait", "userInterfaceStyle": "automatic",
+  "android": { "package": "app.neetiitpro.mobile" }, "ios": { "bundleIdentifier": "app.neetiitpro.mobile" } } }

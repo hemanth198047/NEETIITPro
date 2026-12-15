@@ -1,0 +1,136 @@
+import { useEffect, useRef, useState } from "react";
+import { get, post, SUBJECT_NAME, uuid } from "../api";
+import { Answer, ClientQuestion, DemoTag, ErrorNote, Loading, QuestionInputs } from "../components/ui";
+import { Link, query } from "../router";
+import { ReportProblem } from "../components/ReportProblem";
+import { TutorPanel } from "../components/Ai";
+
+interface Feedback {
+  outcome: string; slow: boolean; solution: string; answerKey: { correct?: string[]; value?: string };
+  optionFeedback: { id: string; text: string; isCorrect: boolean; explanation?: string }[]; relatedLesson?: { id: string; title: string };
+}
+const OUTCOME: Record<string, [string, string]> = {
+  CORRECT: ["ok", "Correct."],
+  GUESSED_CORRECT: ["ok", "Correct, though you weren't sure. It will count less towards mastery until you get it right confidently."],
+  PARTIAL: ["warn", "Partly correct: you chose only some of the correct options and no wrong ones."],
+  WRONG: ["bad", "Not correct."],
+  CONFIDENTLY_WRONG: ["bad", "Not correct, and you were confident. That usually signals a misconception worth fixing; read the explanation carefully."],
+  SKIPPED: ["warn", "Skipped. Here is the solution so you can learn from it."],
+};
+
+export function PracticePage() {
+  const concept = query("concept");
+  const subject = query("subject");
+  const [q, setQ] = useState<ClientQuestion | null | undefined>(undefined);
+  const [remaining, setRemaining] = useState(0);
+  const [message, setMessage] = useState("");
+  const [answer, setAnswer] = useState<Answer>(null);
+  const [confidence, setConfidence] = useState<string>("");
+  const [hints, setHints] = useState<string[]>([]);
+  const [fb, setFb] = useState<Feedback | null>(null);
+  const [error, setError] = useState<unknown>();
+  const [busy, setBusy] = useState(false);
+  const seen = useRef<string[]>([]);
+  const started = useRef(Date.now());
+  const eventId = useRef(uuid());
+
+  const loadNext = async () => {
+    setError(undefined); setFb(null); setAnswer(null); setConfidence(""); setHints([]); setQ(undefined);
+    const p = new URLSearchParams();
+    if (concept) p.set("concept", concept);
+    if (subject) p.set("subject", subject);
+    if (seen.current.length) p.set("exclude", seen.current.join(","));
+    try {
+      const r = await get<{ question: ClientQuestion | null; remainingNotYetCorrect: number; message?: string }>(`/practice/next?${p}`);
+      setQ(r.question); setRemaining(r.remainingNotYetCorrect); setMessage(r.message ?? "");
+      started.current = Date.now(); eventId.current = uuid();
+    } catch (e) { setError(e); setQ(null); }
+  };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { loadNext(); }, [concept, subject]);
+
+  const showHint = async () => {
+    if (!q) return;
+    try { const r = await get<{ hint: string }>(`/practice/questions/${q.id}/hints/${hints.length}`); setHints((h) => [...h, r.hint]); }
+    catch (e) { setError(e); }
+  };
+  const submit = async (skip = false) => {
+    if (!q) return;
+    setBusy(true); setError(undefined);
+    try {
+      const r = await post<Feedback>("/practice/answer", {
+        questionId: q.id, clientEventId: eventId.current, answer: skip ? null : answer, confidence: confidence || null,
+        hintsUsed: hints.length, timeMs: Date.now() - started.current,
+      });
+      setFb(r); seen.current.push(q.id);
+    } catch (e) { setError(e); }
+    finally { setBusy(false); }
+  };
+
+  return (
+    <div className="page">
+      <h1>Practice</h1>
+      <p className="lede">
+        {concept ? "Questions on this topic, from easier to harder. " : "Mixed questions across your subjects. "}
+        Questions you answer correctly are not repeated; you get fresh ones instead.
+      </p>
+      <ErrorNote error={error} />
+      {q === undefined ? <Loading what="Finding your next question" /> : null}
+      {q === null && !error ? (
+        <div className="empty"><p>{message || "No questions available here yet."}</p><p><Link to="/lessons">Back to lessons</Link></p></div>
+      ) : null}
+      {q ? (
+        <section className="question" aria-labelledby="qstem">
+          <div className="row small muted" style={{ marginBottom: ".75rem" }}>
+            <span>{q.subject ? SUBJECT_NAME[q.subject] : ""}</span>
+            <span>Difficulty {q.difficulty} of 5</span>
+            <span>About {Math.round(q.expectedTimeSec / 60 * 10) / 10} min</span>
+            <DemoTag status={q.academicStatus} />
+            <span>{remaining} not yet answered correctly here</span>
+          </div>
+          <p className="stem" id="qstem">{q.stem}</p>
+          <QuestionInputs q={q} answer={answer} onChange={setAnswer} disabled={!!fb}
+            feedback={fb ? { key: new Set(fb.optionFeedback.filter((o) => o.isCorrect).map((o) => o.id)), notes: Object.fromEntries(fb.optionFeedback.map((o) => [o.id, o.explanation])) } : undefined} />
+
+          <TutorPanel key={q.id} questionId={q.id} />
+          {hints.length ? (
+            <div className="notice" aria-live="polite">
+              {hints.map((h, i) => <p key={i}><strong>Hint {i + 1}:</strong> {h}</p>)}
+            </div>
+          ) : null}
+
+          {!fb ? (
+            <>
+              <fieldset className="options" style={{ marginTop: "1rem" }}>
+                <legend>How sure are you?</legend>
+                <div className="confidence">
+                  {[["LOW", "Guessing"], ["MEDIUM", "Fairly sure"], ["HIGH", "Certain"]].map(([v, t]) => (
+                    <label key={v}><input type="radio" name="conf" value={v} checked={confidence === v} onChange={() => setConfidence(v)} />{t}</label>
+                  ))}
+                </div>
+              </fieldset>
+              <div className="row">
+                <button className="btn" onClick={() => submit(false)} disabled={busy || answer === null}>Check answer</button>
+                {hints.length < q.hintCount ? <button className="btn quiet" onClick={showHint}>{hints.length ? "Show another hint" : "Show a hint"}</button> : null}
+                <button className="btn quiet" onClick={() => submit(true)} disabled={busy}>Skip and see solution</button>
+              </div>
+              <p className="small muted">Using hints is fine. Hinted answers count half towards mastery.</p>
+            </>
+          ) : (
+            <div aria-live="polite">
+              <div className={"notice " + (OUTCOME[fb.outcome]?.[0] ?? "")}><p>{OUTCOME[fb.outcome]?.[1] ?? fb.outcome}{fb.slow ? " You took noticeably longer than expected; that's worth practising for speed." : ""}</p></div>
+              {q.qtype === "NUMERIC" ? <p><strong>Correct answer:</strong> {fb.answerKey.value}</p> : null}
+              <h3>Solution</h3>
+              <p className="stem">{fb.solution}</p>
+              <ReportProblem itemType="QUESTION" itemId={q.id} />
+              <div className="row">
+                <button className="btn" onClick={loadNext}>Next question</button>
+                {fb.relatedLesson ? <Link className="btn quiet" to={`/lessons/${fb.relatedLesson.id}`}>Revisit: {fb.relatedLesson.title}</Link> : null}
+              </div>
+            </div>
+          )}
+        </section>
+      ) : null}
+    </div>
+  );
+}

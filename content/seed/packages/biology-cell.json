@@ -1,0 +1,678 @@
+{
+  "lesson": {
+    "id": "lesson-bio-cell",
+    "version": 1,
+    "subject": "BIOLOGY",
+    "conceptCode": "BIO.CELL.STRUCTURE",
+    "title": "Cell: The Unit of Life (Structure)",
+    "body": {
+      "objectives": [
+        "State the cell theory and who contributed to it.",
+        "Distinguish prokaryotic and eukaryotic cells.",
+        "Identify major organelles and their functions from a labelled diagram.",
+        "Trace the path of a secretory protein through the endomembrane system."
+      ],
+      "prerequisites": [
+        {
+          "conceptCode": "BIO.BRIDGE.CELL9",
+          "title": "Class 9 bridge: cells, organelles, plant vs animal cells"
+        }
+      ],
+      "sections": [
+        {
+          "id": "idea",
+          "title": "The big idea",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "p",
+              "text": "All living organisms are made of cells, and every cell arises from a pre-existing cell. Cells come in two basic designs: prokaryotic cells, which have no membrane-bound nucleus or organelles, and eukaryotic cells, which divide their interior into membrane-bound compartments."
+            },
+            {
+              "type": "p",
+              "text": "Compartments let a eukaryotic cell run different chemistry in different places: proteins are made on ribosomes, modified in the ER and Golgi, and digested in lysosomes, while aerobic respiration happens in mitochondria."
+            },
+            {
+              "type": "analogy",
+              "text": "A eukaryotic cell is a little like a factory with separate rooms: an office holding the blueprints (nucleus), assembly lines (ER), a packing and dispatch room (Golgi) and power plants (mitochondria). Real cells are not designed and the rooms are dynamic, so treat this only as a memory aid.",
+              "label": "Analogy: a thinking aid, not a scientific statement"
+            }
+          ]
+        },
+        {
+          "id": "defs",
+          "title": "Definitions",
+          "modes": [
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "definition",
+              "term": "Cell theory",
+              "text": "All living organisms are composed of cells and products of cells (Schleiden and Schwann); all cells arise from pre-existing cells, 'omnis cellula-e cellula' (Rudolf Virchow)."
+            },
+            {
+              "type": "definition",
+              "term": "Prokaryotic cell",
+              "text": "A cell without a membrane-bound nucleus; its DNA lies in the nucleoid region. Example: bacteria."
+            },
+            {
+              "type": "definition",
+              "term": "Eukaryotic cell",
+              "text": "A cell with a membrane-bound nucleus and membrane-bound organelles. Examples: plant, animal, fungal and protist cells."
+            },
+            {
+              "type": "definition",
+              "term": "Fluid mosaic model",
+              "text": "Model of membrane structure (Singer and Nicolson, 1972): a quasi-fluid lipid bilayer in which proteins can move laterally."
+            },
+            {
+              "type": "definition",
+              "term": "Svedberg unit (S)",
+              "text": "A sedimentation coefficient measuring how fast a particle settles in a centrifuge; it depends on size and shape, so S values are not additive."
+            }
+          ]
+        },
+        {
+          "id": "figures",
+          "title": "Labelled diagrams",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "figure",
+              "figureId": "fig-bio-animal"
+            },
+            {
+              "type": "figure",
+              "figureId": "fig-bio-prokaryote"
+            }
+          ]
+        },
+        {
+          "id": "organelles",
+          "title": "Organelles and functions",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Nucleus: double membrane (nuclear envelope with pores); contains chromatin and nucleolus (site of ribosomal RNA synthesis).",
+                "Mitochondria: double membrane; inner membrane folded into cristae; site of aerobic respiration; contain their own circular DNA and 70S ribosomes.",
+                "Rough ER: ribosomes on its surface; synthesis and secretion of proteins. Smooth ER: major site of lipid (including steroid) synthesis.",
+                "Golgi apparatus: packaging of materials; important site of formation of glycoproteins and glycolipids.",
+                "Lysosomes: membrane-bound vesicles of hydrolytic enzymes that are optimally active at acidic pH.",
+                "Ribosomes: not membrane-bound; 80S in the eukaryotic cytoplasm (60S + 40S subunits); 70S in prokaryotes (50S + 30S).",
+                "Plant cells additionally have a cell wall, plastids and a large central vacuole; centrioles are typically absent in higher plant cells."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "deep",
+          "title": "Deeper: why 60S + 40S = 80S",
+          "modes": [
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Sedimentation rate depends on mass and on shape (through friction). When two subunits combine, the assembled particle is more compact than the two separate pieces, so its sedimentation coefficient is less than the arithmetic sum: 60S + 40S gives 80S, and 50S + 30S gives 70S."
+            }
+          ]
+        },
+        {
+          "id": "examples",
+          "title": "Worked examples",
+          "modes": [
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "example",
+              "title": "Example 1: classify a cell",
+              "problem": "A cell has a cell wall, 70S ribosomes, circular DNA in a nucleoid and no membrane-bound organelles. What type of cell is it?",
+              "steps": [
+                "No nuclear membrane: DNA lies in a nucleoid, so it is not eukaryotic.",
+                "70S ribosomes and the absence of membrane-bound organelles match prokaryotes.",
+                "A cell wall alone does not decide the type, because plant and fungal cells also have walls."
+              ],
+              "answer": "A prokaryotic cell, for example a bacterium."
+            },
+            {
+              "type": "example",
+              "title": "Example 2: trace a secretory protein",
+              "problem": "List the route of a protein that a pancreatic cell secretes.",
+              "steps": [
+                "Synthesised on ribosomes attached to the rough ER and enters the ER lumen.",
+                "Carried in vesicles to the cis face of the Golgi apparatus.",
+                "Modified and packaged as it moves to the trans face.",
+                "Released in secretory vesicles that fuse with the plasma membrane (exocytosis)."
+              ],
+              "answer": "RER → Golgi (cis to trans) → secretory vesicles → plasma membrane"
+            },
+            {
+              "type": "example",
+              "title": "Example 3: reading S values",
+              "problem": "A student adds 50S and 30S and concludes the bacterial ribosome is 80S. Correct the reasoning.",
+              "steps": [
+                "S measures sedimentation rate, which depends on both size and shape.",
+                "Assembled particles are more compact, so S values do not add.",
+                "The intact bacterial ribosome sediments at 70S."
+              ],
+              "answer": "70S, because Svedberg units are not additive"
+            }
+          ]
+        },
+        {
+          "id": "mistakes",
+          "title": "Common mistakes",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "mistake",
+              "mistake": "Calling ribosomes membrane-bound organelles.",
+              "fix": "Ribosomes have no membrane; that is why prokaryotes have them too."
+            },
+            {
+              "type": "mistake",
+              "mistake": "Adding Svedberg values (60S + 40S = 100S).",
+              "fix": "S values are not additive; the eukaryotic ribosome is 80S."
+            },
+            {
+              "type": "mistake",
+              "mistake": "Saying prokaryotes have no DNA because they lack a nucleus.",
+              "fix": "They have DNA in the nucleoid, often with plasmids."
+            }
+          ]
+        },
+        {
+          "id": "misconception",
+          "title": "Misconception check",
+          "modes": [
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "check",
+              "prompt": "Does every cell with a cell wall belong to a plant?",
+              "answer": "No. Bacteria and fungi also have cell walls, with different chemical composition."
+            }
+          ]
+        },
+        {
+          "id": "recap",
+          "title": "Recap",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Cell theory: Schleiden and Schwann; Virchow added that cells arise from pre-existing cells.",
+                "Prokaryotes: nucleoid, 70S ribosomes, no membrane-bound organelles.",
+                "Double-membrane: nucleus, mitochondria, chloroplasts.",
+                "Secretory route: RER → Golgi → vesicles → plasma membrane."
+              ]
+            }
+          ]
+        }
+      ],
+      "recallCheck": {
+        "prompt": "Without looking back: which organelle is the main site of aerobic respiration?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Golgi apparatus"
+          },
+          {
+            "id": "B",
+            "text": "Lysosome"
+          },
+          {
+            "id": "C",
+            "text": "Mitochondrion"
+          },
+          {
+            "id": "D",
+            "text": "Smooth ER"
+          }
+        ],
+        "correct": "C",
+        "explanation": "Mitochondria are the sites of aerobic respiration; the Krebs cycle runs in the matrix and the electron transport chain on the inner membrane."
+      },
+      "flashcards": [
+        {
+          "front": "Eukaryotic ribosome",
+          "back": "80S (60S + 40S)"
+        },
+        {
+          "front": "Prokaryotic ribosome",
+          "back": "70S (50S + 30S)"
+        },
+        {
+          "front": "Omnis cellula-e cellula",
+          "back": "Rudolf Virchow"
+        },
+        {
+          "front": "Fluid mosaic model",
+          "back": "Singer and Nicolson, 1972"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "q-bio-01",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "Which organelle is the site of aerobic respiration in eukaryotic cells?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Golgi apparatus",
+          "whyWrong": "The Golgi packages and modifies materials."
+        },
+        {
+          "id": "B",
+          "text": "Mitochondrion"
+        },
+        {
+          "id": "C",
+          "text": "Lysosome",
+          "whyWrong": "Lysosomes contain hydrolytic enzymes for digestion."
+        },
+        {
+          "id": "D",
+          "text": "Ribosome",
+          "whyWrong": "Ribosomes synthesise proteins."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "B"
+        ]
+      },
+      "hints": [
+        "Think of the organelle with cristae."
+      ],
+      "solution": "Mitochondria carry out aerobic respiration (Krebs cycle in the matrix, electron transport on the inner membrane).",
+      "difficulty": 1,
+      "expectedTimeSec": 30,
+      "cognitiveLevel": "REMEMBER"
+    },
+    {
+      "id": "q-bio-02",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "The 80S ribosome of a eukaryotic cytoplasm is made of which two subunits?",
+      "options": [
+        {
+          "id": "A",
+          "text": "50S + 30S",
+          "whyWrong": "Those form the 70S prokaryotic ribosome."
+        },
+        {
+          "id": "B",
+          "text": "60S + 40S"
+        },
+        {
+          "id": "C",
+          "text": "40S + 40S",
+          "whyWrong": "The two subunits are of different sizes."
+        },
+        {
+          "id": "D",
+          "text": "60S + 20S",
+          "whyWrong": "The small subunit is 40S."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "B"
+        ]
+      },
+      "hints": [
+        "S values are not simply added."
+      ],
+      "solution": "Eukaryotic cytoplasmic ribosomes are 80S, formed from 60S and 40S subunits.",
+      "difficulty": 1,
+      "expectedTimeSec": 30,
+      "cognitiveLevel": "REMEMBER"
+    },
+    {
+      "id": "q-bio-03",
+      "version": 1,
+      "qtype": "MULTI",
+      "stem": "Which of the following are bounded by a double membrane? Select all that apply.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Nucleus"
+        },
+        {
+          "id": "B",
+          "text": "Mitochondrion"
+        },
+        {
+          "id": "C",
+          "text": "Chloroplast"
+        },
+        {
+          "id": "D",
+          "text": "Lysosome",
+          "whyWrong": "Lysosomes are bounded by a single membrane."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "hints": [
+        "Recall the nuclear envelope.",
+        "Which organelles have their own DNA and ribosomes?"
+      ],
+      "solution": "The nuclear envelope, mitochondria and chloroplasts each have two membranes; lysosomes have one.",
+      "difficulty": 2,
+      "expectedTimeSec": 45,
+      "cognitiveLevel": "ANALYSE"
+    },
+    {
+      "id": "q-bio-04",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "The fluid mosaic model of the plasma membrane was proposed by:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Schleiden and Schwann",
+          "whyWrong": "They proposed the cell theory."
+        },
+        {
+          "id": "B",
+          "text": "Singer and Nicolson"
+        },
+        {
+          "id": "C",
+          "text": "Robert Hooke",
+          "whyWrong": "Hooke described cells in cork in 1665."
+        },
+        {
+          "id": "D",
+          "text": "Rudolf Virchow",
+          "whyWrong": "Virchow proposed that cells arise from pre-existing cells."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "B"
+        ]
+      },
+      "hints": [
+        "The model dates from 1972."
+      ],
+      "solution": "Singer and Nicolson proposed the fluid mosaic model in 1972.",
+      "difficulty": 1,
+      "expectedTimeSec": 25,
+      "cognitiveLevel": "REMEMBER"
+    },
+    {
+      "id": "q-bio-05",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "Which of the following is absent in a prokaryotic cell?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ribosomes",
+          "whyWrong": "Prokaryotes have 70S ribosomes."
+        },
+        {
+          "id": "B",
+          "text": "Plasma membrane",
+          "whyWrong": "All cells have a plasma membrane."
+        },
+        {
+          "id": "C",
+          "text": "Membrane-bound nucleus"
+        },
+        {
+          "id": "D",
+          "text": "DNA",
+          "whyWrong": "Prokaryotic DNA lies in the nucleoid."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "C"
+        ]
+      },
+      "hints": [
+        "'Pro-karyon' means 'before nucleus'."
+      ],
+      "solution": "Prokaryotes lack a membrane-bound nucleus; their DNA is in the nucleoid.",
+      "difficulty": 1,
+      "expectedTimeSec": 30,
+      "cognitiveLevel": "REMEMBER"
+    },
+    {
+      "id": "q-bio-06",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "An important site for the formation of glycoproteins and glycolipids is the:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Golgi apparatus"
+        },
+        {
+          "id": "B",
+          "text": "Smooth ER",
+          "whyWrong": "Smooth ER is the main site of lipid synthesis."
+        },
+        {
+          "id": "C",
+          "text": "Lysosome",
+          "whyWrong": "Lysosomes digest macromolecules."
+        },
+        {
+          "id": "D",
+          "text": "Nucleolus",
+          "whyWrong": "The nucleolus synthesises ribosomal RNA."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "A"
+        ]
+      },
+      "hints": [
+        "Which organelle modifies and packages products from the ER?"
+      ],
+      "solution": "The Golgi apparatus is an important site for forming glycoproteins and glycolipids.",
+      "difficulty": 2,
+      "expectedTimeSec": 30,
+      "cognitiveLevel": "REMEMBER"
+    },
+    {
+      "id": "q-bio-07",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "'Omnis cellula-e cellula' (all cells arise from pre-existing cells) was stated by:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Matthias Schleiden",
+          "whyWrong": "Schleiden worked on plant cells for the cell theory."
+        },
+        {
+          "id": "B",
+          "text": "Theodor Schwann",
+          "whyWrong": "Schwann extended the cell theory to animals."
+        },
+        {
+          "id": "C",
+          "text": "Rudolf Virchow"
+        },
+        {
+          "id": "D",
+          "text": "Robert Brown",
+          "whyWrong": "Brown described the nucleus."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "C"
+        ]
+      },
+      "hints": [
+        "This modified the original cell theory in 1855."
+      ],
+      "solution": "Rudolf Virchow (1855) explained that cells divide and new cells form from pre-existing cells.",
+      "difficulty": 1,
+      "expectedTimeSec": 25,
+      "cognitiveLevel": "REMEMBER"
+    },
+    {
+      "id": "q-bio-08",
+      "version": 1,
+      "qtype": "MULTI",
+      "stem": "Which features are characteristic of plant cells but generally absent from animal cells? Select all that apply.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Cell wall"
+        },
+        {
+          "id": "B",
+          "text": "Plastids"
+        },
+        {
+          "id": "C",
+          "text": "Large central vacuole"
+        },
+        {
+          "id": "D",
+          "text": "Centrioles",
+          "whyWrong": "Centrioles occur in animal cells and are typically absent in higher plant cells."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "hints": [
+        "Compare the two diagrams of plant and animal cells."
+      ],
+      "solution": "Plant cells have a cell wall, plastids and a large central vacuole; centrioles are characteristic of animal cells.",
+      "difficulty": 2,
+      "expectedTimeSec": 45,
+      "cognitiveLevel": "ANALYSE"
+    },
+    {
+      "id": "q-bio-09",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "The main function of the smooth endoplasmic reticulum is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Protein synthesis",
+          "whyWrong": "That is the rough ER, which carries ribosomes."
+        },
+        {
+          "id": "B",
+          "text": "Lipid synthesis"
+        },
+        {
+          "id": "C",
+          "text": "Aerobic respiration",
+          "whyWrong": "That happens in mitochondria."
+        },
+        {
+          "id": "D",
+          "text": "Ribosomal RNA synthesis",
+          "whyWrong": "That happens in the nucleolus."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "B"
+        ]
+      },
+      "hints": [
+        "Smooth ER has no ribosomes."
+      ],
+      "solution": "Smooth ER is the major site of lipid synthesis; in animal cells steroidal hormones are made there.",
+      "difficulty": 1,
+      "expectedTimeSec": 25,
+      "cognitiveLevel": "REMEMBER"
+    },
+    {
+      "id": "q-bio-10",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "Lysosomal hydrolytic enzymes are optimally active at:",
+      "options": [
+        {
+          "id": "A",
+          "text": "acidic pH"
+        },
+        {
+          "id": "B",
+          "text": "neutral pH",
+          "whyWrong": "The lysosome interior is kept acidic."
+        },
+        {
+          "id": "C",
+          "text": "alkaline pH",
+          "whyWrong": "Lysosomal enzymes are acid hydrolases."
+        },
+        {
+          "id": "D",
+          "text": "any pH equally",
+          "whyWrong": "Enzyme activity depends strongly on pH."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "A"
+        ]
+      },
+      "hints": [
+        "They are called acid hydrolases."
+      ],
+      "solution": "Lysosomal enzymes (lipases, proteases, carbohydrases) are optimally active at acidic pH.",
+      "difficulty": 2,
+      "expectedTimeSec": 25,
+      "cognitiveLevel": "REMEMBER"
+    }
+  ]
+}

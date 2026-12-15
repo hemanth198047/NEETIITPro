@@ -1,0 +1,75 @@
+{
+  "profileId": "NEET_UG-2026",
+  "depth": "PARTIAL, UNVERIFIED: only units needed for the Phase 1 demo; official document not retrieved",
+  "nodes": [
+    {
+      "id": "NU26-BIOLOGY",
+      "parentId": null,
+      "level": "SUBJECT",
+      "subject": "BIOLOGY",
+      "title": "Biology",
+      "ordinal": 0,
+      "verification": "UNVERIFIED_PARTIAL",
+      "sourceId": "SRC-NEET-2026-NMC"
+    },
+    {
+      "id": "NU26-CHEMISTRY",
+      "parentId": null,
+      "level": "SUBJECT",
+      "subject": "CHEMISTRY",
+      "title": "Chemistry",
+      "ordinal": 0,
+      "verification": "UNVERIFIED_PARTIAL",
+      "sourceId": "SRC-NEET-2026-NMC"
+    },
+    {
+      "id": "NU26-PHYSICS",
+      "parentId": null,
+      "level": "SUBJECT",
+      "subject": "PHYSICS",
+      "title": "Physics",
+      "ordinal": 0,
+      "verification": "UNVERIFIED_PARTIAL",
+      "sourceId": "SRC-NEET-2026-NMC"
+    },
+    {
+      "id": "NU26-PHYS-X01",
+      "parentId": "NU26-PHYSICS",
+      "level": "UNIT",
+      "subject": "PHYSICS",
+      "title": "Kinematics (title unverified; demo mapping only)",
+      "ordinal": 1,
+      "verification": "UNVERIFIED_PARTIAL",
+      "sourceId": "SRC-NEET-2026-NMC",
+      "concepts": [
+        "PHY.KIN.PROJECTILE"
+      ]
+    },
+    {
+      "id": "NU26-CHEM-X02",
+      "parentId": "NU26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Some Basic Concepts in Chemistry (title unverified; demo mapping only)",
+      "ordinal": 2,
+      "verification": "UNVERIFIED_PARTIAL",
+      "sourceId": "SRC-NEET-2026-NMC",
+      "concepts": [
+        "CHEM.MOLE.STOICH"
+      ]
+    },
+    {
+      "id": "NU26-BIOL-X03",
+      "parentId": "NU26-BIOLOGY",
+      "level": "UNIT",
+      "subject": "BIOLOGY",
+      "title": "Cell Structure and Function (title unverified; demo mapping only)",
+      "ordinal": 3,
+      "verification": "UNVERIFIED_PARTIAL",
+      "sourceId": "SRC-NEET-2026-NMC",
+      "concepts": [
+        "BIO.CELL.STRUCTURE"
+      ]
+    }
+  ]
+}
