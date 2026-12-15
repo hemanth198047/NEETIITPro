@@ -44,6 +44,9 @@ Legend: **Yes** built and tested at least on one side; **Partial**; **No** not b
 | Forgotten password | Yes | **No**: the app points to the website |
 | Plans, purchase, receipts, refunds | Yes (sandbox) | **No** (see docs/APP_STORE.md on store payment rules) |
 | Account and privacy (consents, export, deletion request) | Yes | **No** (stores require an in-app deletion path before release) |
+| Admission notices | Yes (read and manage) | Read only (typechecked, not run on a device) |
+| "Guardian consent needed" screen | Yes (not browser-tested: dev policy off) | Yes (typechecked only) |
+| Tax, prices, legal notices, dates of birth (admin) | Yes | **No** (web only) |
 
 ## Android vs iOS
 No platform-specific code was written, so behaviour should match, but nothing has been run on either. Known platform needs: Android `10.0.2.2` is the emulator's address for the host machine (default `EXPO_PUBLIC_API_URL`); iOS simulator uses `http://localhost:8080`; a physical device needs the computer's LAN address and, on iOS, an exception for cleartext HTTP in development. Production needs HTTPS.

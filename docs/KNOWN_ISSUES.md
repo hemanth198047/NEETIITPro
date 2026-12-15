@@ -81,17 +81,22 @@
 - **KI-63 Rename side effects:** databases and dumps made before the rename (under the previous name) are not reused; the mobile application id changed, so any earlier development build is a different app.
 
 ## Added in Phase 8
-- **KI-74 Payments are a sandbox:** no real provider adapter; outside dev checkout is off (`PAYMENT_PROVIDER=none`). Prices are placeholders; no GST/tax set-up (receipts say so); no auto-renewal; institute seat licences are not billed.
+- **KI-74 Payments are a sandbox:** no real provider adapter; outside dev checkout is off (`PAYMENT_PROVIDER=none`) and also refused until tax set-up and each plan's price are confirmed on the Platform page. The shipped prices are placeholders; no auto-renewal; institute seat licences are not billed.
 - **KI-75 No real email:** reset links and security alerts are recorded in `email_outbox` by a development adapter; nothing is delivered. Production password reset therefore does not work until an email adapter exists.
-- **KI-76 Privacy needs legal review:** consent, guardian consent, export, erasure and retention are mechanisms only; the app does not block a minor without guardian consent (no age field); retention periods are placeholders; the retention job is manual (docs/PRIVACY.md).
-- **KI-77 Teachers are not required to use two-step sign-in** (admins and content staff are, outside dev). Policy decision.
+- **KI-76 Privacy needs legal review:** the mechanisms exist (consents with published notice versions, guardian consent enforced for minors where the policy is on, export, erasure, retention), but the rules, texts and retention periods must come from a lawyer (docs/LEGAL_REVIEW_PACK.md). The retention job is manual.
+- ~~KI-77 Teachers not required to use two-step sign-in~~ **Resolved** (owner decision): teachers are required too.
 - **KI-78 Production files never run:** `infra/prod/` Dockerfile, compose and Caddyfile were written but not built or started (no Docker in the build sandbox).
 - **KI-79 Code rollback to Phase 7 drops MFA enforcement** while rolled back (the older build has no such check).
 - **KI-80 Sandbox payment buttons work only in dev;** staging rehearsals must send signed webhooks.
 - **KI-81 Mobile:** no plans, account/privacy, deletion or MFA set-up screens (the app says to set up MFA on the website); app stores require an in-app deletion path before release (docs/APP_STORE.md).
-- **KI-82 BIZ-03 admissions notices not built** (needs verified dates and sources).
+- ~~KI-82 Admission notices not built~~ **Resolved:** built (NoticesIT, e2e). The notices themselves must still be written and checked by people; none exist.
 - **KI-83 Checkout latency under contention:** p95 2.4 s with 150 simultaneous checkouts on one CPU in the stress test (identical retries queue by design).
 - **KI-84 `/system` still reports `aiEnabled: false` and the web sidebar says "AI features: off" regardless of the AI settings** (pre-existing since Phase 7; noticed in Phase 8, not changed).
+- **KI-85 Guardian page not browser-tested:** the dev server runs with the guardian policy off, so the "a parent or guardian needs to agree first" page (web and mobile) was never exercised in a browser or on a phone; the server rule is tested (LegalIT).
+- **KI-86 Invoice numbering uses the calendar year** in `NP-YYYY-NNNNNN` from one running sequence; a financial-year series may be required (question T5 in LEGAL_REVIEW_PACK). Partial refunds and their credit notes are not supported.
+- **KI-87 Place of supply** is the state the buyer picks at checkout, else the supplier's state; no address is collected. To be confirmed by the CA.
+- **KI-88 Admission notices are platform-wide only:** institutes cannot post their own; no notification when a notice is published; no Hindi/Telugu versions.
+- **KI-89 Students' dates of birth** can only be entered one at a time by the institute admin (no import); without one a student counts as a minor where the guardian policy is on.
 - **Resolved in Phase 8:** KI-54 (mobile now handles the forced password change); KI-53 partly (forgotten-password recovery and MFA now exist; email delivery still missing, see KI-75).
 
 ## Added in Phase 6

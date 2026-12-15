@@ -1,5 +1,11 @@
 # STATUS - Phase 8 checkpoint (awaiting user review)
 
+## Phase 8 follow-up (owner's decisions of 2026-10-04)
+- **Teachers must use two-step sign-in** too (where the policy is on, i.e. outside dev).
+- **Admission notices (BIZ-03) built:** source required, second-person check, no promises, cut-offs only from official sites, expiry; web and mobile.
+- **Legal, tax and prices: the switches are built, the decisions are not.** GST settings with tax invoices and credit notes, real prices confirmed by the platform admin, nothing sold outside dev until both are confirmed, legal notices published by version after review, guardian consent enforced for minors (institute-recorded date of birth). The legal review, the GST rate and the prices themselves are the owner's, with a lawyer and a CA: `docs/LEGAL_REVIEW_PACK.md`.
+- Tests: **171/171 backend, 32/32 browser.** The guardian-consent page was not browser-tested (dev policy off); its rule is tested on the server.
+
 ## Phase 8: commercialisation and production hardening (built and tested locally; nothing deployed)
 - **Security:** two-step sign-in (authenticator app, backup codes) required for admins and content staff outside dev; forgotten-password links; security history; "sign out everywhere"; metrics; trusted-proxy handling. Review and findings: `docs/SECURITY_REVIEW.md` (11 findings fixed with tests).
 - **Billing with a sandbox provider only (no money moves):** plans with **placeholder prices**, 14-day trial, institute-scoped coupons reserved at checkout, idempotent checkout, signed idempotent webhooks as the only way to pay, receipts that say **tax is not configured**, refunds that end access, scholarships, family plan, and an institute switch that limits only offline downloads and the AI tutor (lessons, practice, tests are never limited). Outside dev, checkout is off until a provider is configured.

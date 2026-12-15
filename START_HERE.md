@@ -40,8 +40,8 @@ Settings (port, database, passwords) can be changed in a `.env` file; see `.env.
 
 ## 3. Run the automated tests (optional)
 ```
-java backend/Build.java test                      # 161 backend tests (uses the neetiitpro_test database the launcher created)
-cd tests/e2e && npm ci && npx playwright install chromium && npx playwright test   # 29 browser tests (the app must be running, with AI_ENABLED=true AI_PROVIDER=extractive)
+java backend/Build.java test                      # 171 backend tests (uses the neetiitpro_test database the launcher created)
+cd tests/e2e && npm ci && npx playwright install chromium && npx playwright test   # 32 browser tests (the app must be running, with AI_ENABLED=true AI_PROVIDER=extractive)
 ```
 On a machine where Playwright's own browser can be downloaded, set `E2E_USE_PLAYWRIGHT_BROWSER=1` for the browser tests.
 
@@ -53,6 +53,7 @@ On a machine where Playwright's own browser can be downloaded, set `E2E_USE_PLAY
 5. Admin (`admin@demo.neetiitpro.local`) -> Institute: add a student and note the temporary password; sign in as that student and you must choose a new password. Teacher -> Classes: create a class, add the student by email, schedule a session, mark attendance. Student -> Doubts: ask a doubt with a photo; teacher -> Doubts: tick Physics and answer it.
 6. Author -> Content studio -> Items: create a draft lesson, edit it with the block editor; submit; sign in as reviewer then approver to approve and publish. Nobody can approve their own work.
 7. **Phase 8:** any account -> **Account and privacy**: set up two-step sign-in with an authenticator app, look at sign-in activity, record consents, download your data, ask for deletion. Student -> **Plans** -> Buy -> the **sandbox** page ("no money moves") -> receipt -> ask for a refund; admin -> **Billing and privacy**: approve the refund, create coupons, grant a scholarship, approve deletion requests. Forgotten password: "Forgot your password?" on the sign-in page; in development the link appears at `/api/v1/dev/outbox?to=<email>` because no email is sent. **Prices are placeholders and no real payment or email provider exists.**
+8. **Admission notices:** `author@neetiitpro.local` -> Manage notices -> create a draft with its source; `approver@neetiitpro.local` ticks "I opened the source..." and publishes; any student -> Admission notices. **Tax and prices:** `platform.admin@neetiitpro.local` -> Platform: enter GST details (only what your CA advises), confirm real prices, publish reviewed legal notices. Institute admin -> Billing and privacy -> Students' dates of birth.
 
 
 ## Optional AI (off by default)

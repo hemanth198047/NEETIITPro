@@ -18,6 +18,15 @@ An internal review by the developer of the code as it stands, guided by the OWAS
 | F10 | Low | Erasure left copies of emails, meetings and preference rows | Added to erasure. `PrivacyIT.deletionNeedsInstituteApproval...` |
 | F11 | Low | Demo institutes were created in production databases | Only with demo users (dev) |
 
+## Follow-up changes (owner's decisions)
+
+| # | Change | Test |
+|---|---|---|
+| F12 | Teachers added to the roles that must use two-step sign-in; one shared role list for the sign-in gate and the account page (they could have drifted apart) | AccountSecurityIT |
+| F13 | Nothing can be sold outside development until tax treatment and each plan's price are confirmed by the platform admin; price and tax changes are audited | CommerceSetupIT |
+| F14 | Minors without guardian consent are confined to their account pages where the policy is on; staff and parents are never affected | LegalIT |
+| F15 | Admission notices: second-person check, mandatory https source, refusal of admission promises and of unofficial cut-off figures, look-alike domains not treated as official | NoticesIT |
+
 ## Review by area
 
 | Area | State |
@@ -33,7 +42,7 @@ An internal review by the developer of the code as it stands, guided by the OWAS
 
 ## Open items (not fixed)
 
-1. **Teachers are not required to use two-step sign-in** (they see their classes' data). Policy decision for the owner.
+1. ~~Teachers not required to use two-step sign-in~~ **Resolved:** at the owner's request teachers are now required as well (AccountSecurityIT.teachersMustAlsoEnrol...).
 2. Password reset and MFA alerts go to the **development outbox**; no real email provider, so nobody is actually alerted.
 3. `/api/v1/dev/outbox` needs no sign-in **in development** (it exists only with `APP_ENV=dev`; checked in production mode).
 4. No account lock-out notification, no device list with per-session revoke (only "sign out everywhere").

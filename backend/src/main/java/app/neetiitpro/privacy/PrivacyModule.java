@@ -155,7 +155,7 @@ public final class PrivacyModule {
         {"notificationSettings", "DELETE FROM notification_prefs WHERE user_id = ?"}, {"aiSettings", "DELETE FROM ai_user_prefs WHERE user_id = ?"}};
     for (String[] d : deletes) n.put(d[0], d[1].chars().filter((ch) -> ch == '?').count() == 2 ? Db.update(c, d[1], u, u) : Db.update(c, d[1], u));
     Db.update(c, "UPDATE test_attempts SET result = jsonb_set(coalesce(result, '{}'::jsonb), '{note}', '\"learner erased\"'::jsonb) WHERE user_id = ?", u);
-    Db.update(c, "UPDATE users SET email = 'erased-' || replace(id::text, '-', '') || '@erased.invalid', display_name = 'Erased user', password_hash = 'ERASED', status = 'DISABLED', must_change_password = false WHERE id = ?", u);
+    Db.update(c, "UPDATE users SET email = 'erased-' || replace(id::text, '-', '') || '@erased.invalid', display_name = 'Erased user', password_hash = 'ERASED', status = 'DISABLED', must_change_password = false, date_of_birth = NULL WHERE id = ?", u);
     n.put("accountClosed", true); return n;
   }
 

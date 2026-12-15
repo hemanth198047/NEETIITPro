@@ -86,7 +86,7 @@ public final class SecurityModule {
     });
   }
 
-  private static boolean isPrivileged(Principal p) { return p.has(Role.INSTITUTE_ADMIN) || p.has(Role.PLATFORM_ADMIN) || p.has(Role.CONTENT_AUTHOR) || p.has(Role.CONTENT_REVIEWER) || p.has(Role.CONTENT_APPROVER); }
+  private static boolean isPrivileged(Principal p) { return p.roles().stream().anyMatch(app.neetiitpro.identity.IdentityModule.PRIVILEGED); } // one list, shared with the sign-in gate
 
   // ------------------------------------------------------------------ multi-factor setup
   private Object mfaSetup(Http.Ctx ctx) {

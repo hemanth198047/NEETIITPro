@@ -14,6 +14,16 @@
 | Retention job | Platform admin runs `POST /admin/retention/run` (screen: Platform). Periods below are **placeholders** | PrivacyIT |
 | Minimisation already in place | No ranks, percentiles or streaks; no third-party trackers or ads in the web app; AI off by default, with the person able to opt out; metrics never carry ids or emails; reset answers never reveal whether an address exists | earlier phases, ObservabilityIT, AccountSecurityIT |
 
+## Added after the owner's decisions (Phase 8 follow-up)
+
+| Mechanism | How it works | Evidence |
+|---|---|---|
+| Guardian consent enforced for minors | Policy `GUARDIAN_CONSENT_FOR_MINORS` (off in dev, **on by default elsewhere**). A student under 18, or with no date of birth recorded, can only reach their account, consents, parent-link approval, notices, data download and deletion request until a linked parent records consent. A withdrawal, or a newer guardian notice version, blocks again | LegalIT (3) |
+| Date of birth | Recorded by the institute admin (not self-declared); never shown to teachers; not copied into the audit log; cleared on erasure | LegalIT, e2e compliance-phase8 |
+| Legal notices with versions | The platform admin publishes reviewed texts by link and version, only after ticking "reviewed by a legal adviser"; versions are never reused; consents record the published version (a draft placeholder is used before any is published) | LegalIT, e2e |
+
+Briefing for the lawyer and CA: docs/LEGAL_REVIEW_PACK.md.
+
 ## Placeholder retention periods (to be confirmed)
 
 | Data | Deleted after |
@@ -32,14 +42,14 @@ The job is manual. Scheduling it daily is a deployment task.
 
 ## Open questions for the privacy review (decisions, not code)
 
-1. Is guardian consent required before a minor can use the product at all? The software records it but **does not block** a minor without it. Blocking needs a reliable age field, which is not collected today.
+1. Is guardian consent required before a minor can use the product at all? **Now enforced where the policy is on** (see above); the lawyer must confirm the rule and the age basis.
 2. Verifiable parental consent: the parent link is approved by the student and confirmed inside one institute. Is that verification enough, or is an institute-side check of the guardian needed?
 3. Who decides erasure: the institute (as now), the person, or the guardian for a minor? The admin screen reminds the admin to confirm with the guardian, but the software does not enforce it.
 4. Retention of tests, orders and invoices after erasure, and for how long.
-5. Notice texts and versions (the app uses `draft-2026-10` as a placeholder version).
+5. Notice texts: the mechanism to publish reviewed versions exists (Platform page); the texts themselves are not written.
 6. Processor agreements with the hosting, email, payment and (optional) AI providers; where data is stored.
 7. Breach-notification procedure and the contact person.
 
 ## Not built
 
-Age verification; automatic expiry of learning data; a data-protection-officer contact page; consent re-prompt when a notice version changes; erasure of the person's content inside other people's records (for example a teacher's reply that quotes them); backups are not rewritten after an erasure (they expire with the backup rotation; document this in the notice).
+Age verification beyond the institute-recorded date of birth; automatic expiry of learning data; a data-protection-officer contact page; consent re-prompt when a notice version changes; erasure of the person's content inside other people's records (for example a teacher's reply that quotes them); backups are not rewritten after an erasure (they expire with the backup rotation; document this in the notice).

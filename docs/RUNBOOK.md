@@ -40,16 +40,16 @@ Compare the printed counts with the live database, then drop the scratch DB. The
 
 ## 8. Run the tests
 ```bash
-java backend/Build.java test                     # 161 backend tests (uses database neetiitpro_test and wipes it)
+java backend/Build.java test                     # 171 backend tests (uses database neetiitpro_test and wipes it)
 # app must be running for browser tests:
-cd tests/e2e && npm ci && npx playwright test    # 29 browser tests (start the app with AI_ENABLED=true AI_PROVIDER=extractive)
+cd tests/e2e && npm ci && npx playwright test    # 32 browser tests (start the app with AI_ENABLED=true AI_PROVIDER=extractive)
 ```
 Browser binaries: in the build sandbox downloads were blocked, so the config uses the Chromium inside the npm package `@sparticuz/chromium`. On your machine run `npx playwright install chromium` and set `E2E_USE_PLAYWRIGHT_BROWSER=1`. The e2e global setup deletes the learning state of `student2@demo` in the dev DB so the suite can be re-run.
 
 ## 9. Environment variables (see `.env.example`)
 `APP_ENV`, `PORT`, `DB_URL`, `DB_USER`, `DB_PASSWORD`, `SESSION_TTL_HOURS`, `SEED_DEMO_USERS`, `AI_ENABLED` (must stay false in Phase 1), `SEED_DIR`, `WEB_DIST`, `EXPO_PUBLIC_API_URL` (mobile). Outside `dev` the app requires `DB_PASSWORD` to be set explicitly and does not seed demo users unless `SEED_DEMO_USERS=true` (never set that on a shared or production server: demo accounts share a published password). Never commit `.env`.
 
-Phase 8 adds: `MFA_ENCRYPTION_KEY` (required outside dev), `MFA_REQUIRED_FOR_PRIVILEGED` (default on outside dev), `PUBLIC_URL` (reset links), `PAYMENT_PROVIDER` (`none` default outside dev, or `sandbox`), `PAYMENT_WEBHOOK_SECRET`, `METRICS_TOKEN`, `TRUSTED_PROXIES`. Production settings and first accounts: `docs/DEPLOYMENT.md`.
+Phase 8 adds: `MFA_ENCRYPTION_KEY` (required outside dev), `MFA_REQUIRED_FOR_PRIVILEGED` (default on outside dev), `PUBLIC_URL` (reset links), `PAYMENT_PROVIDER` (`none` default outside dev, or `sandbox`), `PAYMENT_WEBHOOK_SECRET`, `METRICS_TOKEN`, `TRUSTED_PROXIES`, `GUARDIAN_CONSENT_FOR_MINORS` (default on outside dev). Tax set-up, real prices and legal notices are entered on the Platform page (platform admin), not in settings. Production settings and first accounts: `docs/DEPLOYMENT.md`.
 
 ## 9a. Development helpers (Phase 8)
 - Emails are not sent: `GET /api/v1/dev/outbox?to=<email>` shows what would have been sent (password-reset links, security alerts). Exists only with `APP_ENV=dev`.

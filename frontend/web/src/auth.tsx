@@ -10,6 +10,7 @@ export function applyAccessibility(acc?: Record<string, boolean> | null) {
 export interface Me {
   mustChangePassword?: boolean;
   mfaEnrollmentRequired?: boolean;
+  guardianConsentRequired?: boolean;
   id: string; email: string; displayName: string; roles: string[];
   tenant: { id: string; name: string; slug: string; demoContentEnabled: boolean };
   studentProfile?: { examTrack: string; targetYear: number; classLevel: string; preferredLanguage: string; weeklyStudyHours?: number };

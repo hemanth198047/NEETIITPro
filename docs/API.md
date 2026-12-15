@@ -14,6 +14,9 @@ Conventions
 - **Recovery:** `POST /auth/forgot { email }` always answers the same; `POST /auth/reset { token, newPassword }` (single use, 30 minutes, signs out every session); `RESET_LINK_INVALID` otherwise.
 - **Payments:** `POST /billing/checkout { planId, idempotencyKey (8-80 chars), couponCode?, studentIds? }` creates an order (the same key returns the same order, also when sent simultaneously; a single-use coupon is reserved here). Only a signed webhook makes it paid: `POST /billing/webhook/{provider}` with header `X-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>." + raw body with PAYMENT_WEBHOOK_SECRET>`, tolerance 300 s; body `{ "id": eventId, "type": "payment.succeeded" | "payment.failed" | "refund.processed", "data": { orderId, amountMinor } | { refundId } }`. Events are processed once per (provider, id); the amount must match the order. Codes: `PAYMENTS_NOT_CONFIGURED` (503), `COUPON_INVALID` / `COUPON_EXPIRED` / `COUPON_USED_UP` / `COUPON_NOT_FOR_PLAN` (400), `IDEMPOTENCY_CONFLICT`, `REFUND_EXISTS`, `NOT_REFUNDABLE`, `ALREADY_DECIDED` (409), `INVALID_SIGNATURE` (400), `WEBHOOKS_NOT_CONFIGURED` (503), `PAYMENT_REQUIRED` (402, only for offline downloads and the AI tutor when the institute enforces plans).
 - **Privacy:** `GET/POST /me/consents`, `POST /parent/children/{sid}/consent`, `GET /me/export`, `POST /me/deletion-request` (409 `ALREADY_REQUESTED`), admin `GET /admin/privacy/requests`, `POST /admin/privacy/requests/{rid}/decide { approve }`, platform admin `POST /admin/retention/run`.
+- **Admission notices:** `GET /notices[?exam=]` (any signed-in person: published, unexpired, with a disclaimer); staff `GET/POST /studio/notices`, `PUT /studio/notices/{nid}` (author's own draft), `POST .../publish { sourceChecked: true }` (approver, not the author), `POST .../close { reason }`. Codes: `SOURCE_REQUIRED`, `PROMISE_NOT_ALLOWED`, `UNVERIFIED_CUTOFF`, `DATES_REQUIRED` (400), `SOURCE_NOT_CHECKED` (400), `NOT_A_DRAFT`, `ALREADY_PAST`, `ALREADY_CLOSED` (409).
+- **Tax and prices (platform admin):** `GET/PUT /admin/tax { mode: NOT_REGISTERED|REGISTERED, legalName, address, gstin, sacCode, ratePercent, confirm: true }`, `GET /admin/plans`, `PUT /admin/plans/{pid} { priceMinor, active?, confirm: true }`. Checkout accepts `billingState` (GST state code). Outside dev, checkout answers 503 `TAX_NOT_CONFIGURED` or `PRICE_NOT_CONFIRMED` until both are confirmed. Orders show `documentKind` (`RECEIPT` or `TAX_INVOICE`), a `tax` breakdown for tax invoices, and `creditNote` after a full refund. Codes: `GSTIN_INVALID`, `SAC_INVALID`, `NOT_SUPPORTED`, `CONFIRMATION_REQUIRED`.
+- **Legal notices and minors:** `GET /legal/notices` (no sign-in), `POST /admin/legal-notices { kind, version, url, summary, legallyReviewed: true }` (platform admin; 409 `VERSION_EXISTS`), `PUT /admin/users/{uid}/date-of-birth { dateOfBirth | null }` (institute admin, own students), `GET /me/guardian-status`. Where the guardian policy is on, a student under 18 or without a recorded date of birth gets 403 `GUARDIAN_CONSENT_REQUIRED` everywhere except their account, consents, parent-link approval, export, deletion request and notices; `/me` reports `guardianConsentRequired`.
 - **Metrics:** `GET /metrics` (Prometheus text). Open in dev; elsewhere `Authorization: Bearer $METRICS_TOKEN`, and absent (404) without a configured token.
 
 | Method | Path | Area | Access |
@@ -30,13 +33,19 @@ Conventions
 | GET | `/admin/coverage` | Curriculum | session |
 | GET | `/admin/export/roster` | Privacy | session |
 | PUT | `/admin/institute` | Curriculum | session |
+| POST | `/admin/legal-notices` | Privacy | session |
 | POST | `/admin/notifications/run` | Curriculum | session |
+| GET | `/admin/plans` | Billing | session |
+| PUT | `/admin/plans/{pid}` | Billing | session |
 | GET | `/admin/privacy/requests` | Privacy | session |
 | POST | `/admin/privacy/requests/{rid}/decide` | Privacy | session |
 | GET | `/admin/report` | Curriculum | session |
 | POST | `/admin/retention/run` | Privacy | session |
+| GET | `/admin/tax` | Billing | session |
+| PUT | `/admin/tax` | Billing | session |
 | GET | `/admin/users` | Curriculum | session |
 | POST | `/admin/users` | Curriculum | session |
+| PUT | `/admin/users/{uid}/date-of-birth` | Privacy | session |
 | POST | `/admin/users/{uid}/roles` | Curriculum | session |
 | POST | `/admin/users/{uid}/status` | Curriculum | session |
 | POST | `/ai/doubts/{did}/suggest` | Other | session |
@@ -89,6 +98,7 @@ Conventions
 | POST | `/feedback` | Studio | session |
 | GET | `/glossary` | Studio | session |
 | GET | `/health` | Operations | none |
+| GET | `/legal/notices` | Privacy | none |
 | GET | `/lessons` | Lessons | session |
 | GET | `/lessons/{id}` | Lessons | session |
 | POST | `/lessons/{id}/progress` | Lessons | session |
@@ -105,6 +115,7 @@ Conventions
 | GET | `/me/entitlement` | Billing | session |
 | GET | `/me/export` | Privacy | session |
 | GET | `/me/feedback` | Identity | session |
+| GET | `/me/guardian-status` | Privacy | session |
 | POST | `/me/mfa/disable` | Security | session |
 | POST | `/me/mfa/enable` | Security | session |
 | POST | `/me/mfa/setup` | Security | session |
@@ -125,6 +136,7 @@ Conventions
 | GET | `/notebook` | Other | session |
 | POST | `/notebook/{nid}` | Other | session |
 | POST | `/notebook/{nid}/review` | Other | session |
+| GET | `/notices` | Notices | session |
 | GET | `/offline/items/{type}/{id}` | Other | session |
 | GET | `/offline/manifest` | Other | session |
 | POST | `/offline/sync` | Other | session |
@@ -171,6 +183,11 @@ Conventions
 | GET | `/studio/lessons/{id}/translations` | Studio | session |
 | PUT | `/studio/lessons/{id}/translations/{lang}` | Studio | session |
 | POST | `/studio/lessons/{id}/translations/{lang}/transition` | Studio | session |
+| GET | `/studio/notices` | Notices | session |
+| POST | `/studio/notices` | Notices | session |
+| PUT | `/studio/notices/{nid}` | Notices | session |
+| POST | `/studio/notices/{nid}/close` | Notices | session |
+| POST | `/studio/notices/{nid}/publish` | Notices | session |
 | POST | `/studio/questions` | Studio | session |
 | PUT | `/studio/questions/{id}` | Studio | session |
 | GET | `/studio/rights` | Studio | session |

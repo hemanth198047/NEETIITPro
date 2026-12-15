@@ -50,9 +50,13 @@ public final class App implements AutoCloseable {
     String payEnv = System.getenv("PAYMENT_PROVIDER"); // blank counts as unset
     String payProvider = payEnv == null || payEnv.isBlank() ? (cfg.appEnv().equals("dev") ? "sandbox" : "none") : payEnv.trim();
     billing.checkoutEnabled(payProvider.equals("sandbox"));
+    billing.requireCommercialSetup(!cfg.appEnv().equals("dev")); // outside dev: tax treatment and real prices must be confirmed first
     if (!payProvider.equals("sandbox") && !payProvider.equals("none")) throw new IllegalStateException("PAYMENT_PROVIDER must be none or sandbox: no real payment adapter exists yet");
     billing.register(http);
     new app.neetiitpro.privacy.PrivacyModule(db, identity).register(http);
+    new app.neetiitpro.notices.NoticesModule(db, identity).register(http);
+    new app.neetiitpro.privacy.LegalModule(db, identity).register(http);
+    new app.neetiitpro.billing.CommerceAdmin(db, identity).register(http);
     ai = new app.neetiitpro.ai.AiModule(db, identity, app.neetiitpro.ai.AiModule.Config.fromEnv(System.getenv()));
     ai.register(http);
     new app.neetiitpro.notify.NotificationModule(db, identity, new app.neetiitpro.notify.DevLoggingPushAdapter()).register(http);

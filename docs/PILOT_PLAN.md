@@ -12,9 +12,10 @@
 
 1. Owner authorisation; signed agreement with the institute covering data handling, roles and erasure.
 2. Reviewed privacy notice and guardian consent collected through the app (parent account, approved link, consent recorded).
-3. Server deployed, backups scheduled and one restore rehearsed on that server; metrics token set and someone watching alerts.
-4. Accounts: `CreateAdmin` for the institute admin; the admin creates teachers, students and parents; temporary passwords handed over privately.
-5. A support channel and a named person who responds within one working day.
+3. Tax set-up and real prices entered (or plans kept free), reviewed legal notices published, students' dates of birth recorded (Platform and Billing pages; docs/LEGAL_REVIEW_PACK.md).
+4. Server deployed, backups scheduled and one restore rehearsed on that server; metrics token set and someone watching alerts.
+5. Accounts: `CreateAdmin` for the institute admin; the admin creates teachers, students and parents; temporary passwords handed over privately.
+6. A support channel and a named person who responds within one working day.
 
 ## What to measure (descriptive, no rankings)
 

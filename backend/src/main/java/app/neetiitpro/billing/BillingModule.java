@@ -20,6 +20,7 @@ import java.util.*;
  */
 public final class BillingModule {
   static final int REFUND_WINDOW_DAYS = 7, TRIAL_DAYS = 14, WEBHOOK_TOLERANCE_SECONDS = 300;
+  static final String NOT_REGISTERED_NOTE = "Receipt. The supplier has confirmed it is not registered under GST, so no GST is charged.";
   static final String TAX_NOTE = "Tax (GST) is not configured for this installation, so this document is a receipt and not a tax invoice. The institute must complete its tax and legal set-up before charging real money.";
   private final Db db; private final IdentityModule id; private volatile PaymentProvider provider; private volatile String webhookSecret;
 
@@ -28,6 +29,9 @@ public final class BillingModule {
   /** False when no payment provider is configured for this environment: checkout then refuses instead of creating orders nobody can pay. */
   private volatile boolean checkoutEnabled = true;
   public void checkoutEnabled(boolean on) { this.checkoutEnabled = on; }
+  /** Outside development: refuse checkout until tax treatment is confirmed and the plan's price is confirmed (never sell placeholders). */
+  private volatile boolean requireCommercialSetup = false;
+  public void requireCommercialSetup(boolean on) { this.requireCommercialSetup = on; }
 
   public void register(Http http) {
     http.route("GET", "/api/v1/billing/plans", this::plans);
@@ -54,8 +58,12 @@ public final class BillingModule {
     id.require(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
-      for (var r : Db.query(c, "SELECT * FROM plans WHERE active ORDER BY price_minor")) arr.addObject().put("id", r.str("id")).put("name", r.str("name")).put("audience", r.str("audience")).put("priceMinor", r.integer("price_minor")).put("price", money(r.integer("price_minor"), r.str("currency"))).put("currency", r.str("currency")).put("periodDays", r.integer("period_days")).put("seats", r.integer("seats")).put("description", r.str("description"));
-      return Json.obj().put("placeholderPrices", true).put("note", "These prices are placeholders for building and testing. The business must set real prices and tax treatment before launch. Plans do not renew by themselves.").set("plans", arr);
+      for (var r : Db.query(c, "SELECT * FROM plans WHERE active ORDER BY price_minor")) arr.addObject().put("id", r.str("id")).put("name", r.str("name")).put("audience", r.str("audience")).put("priceMinor", r.integer("price_minor")).put("price", money(r.integer("price_minor"), r.str("currency"))).put("currency", r.str("currency")).put("periodDays", r.integer("period_days")).put("seats", r.integer("seats")).put("description", r.str("description")).put("priceConfirmed", r.bool("price_confirmed"));
+      boolean placeholders = Db.one(c, "SELECT 1 FROM plans WHERE active AND audience <> 'FREE' AND NOT price_confirmed LIMIT 1").isPresent();
+      String mode = Tax.load(c).mode();
+      ObjectNode out = Json.obj().put("placeholderPrices", placeholders).put("taxMode", mode).put("note", (placeholders ? "Some prices are placeholders for building and testing and are not for sale outside development. " : "")
+          + (mode.equals("REGISTERED") ? "Prices include GST. " : mode.equals("NOT_REGISTERED") ? "No GST is charged (the supplier is not GST-registered). " : "Tax (GST) treatment has not been confirmed yet. ") + "Plans do not renew by themselves.");
+      out.set("plans", arr); return out;
     });
   }
 
@@ -105,6 +113,8 @@ public final class BillingModule {
     if (key.length() < 8 || key.length() > 80) throw ApiException.badRequest("idempotencyKey must be 8-80 characters (the same key never charges twice)");
     if (!p.has(Role.STUDENT) && !p.has(Role.PARENT)) throw ApiException.forbidden("Only students and parents can buy a plan");
     if (!checkoutEnabled) throw new ApiException(503, "PAYMENTS_NOT_CONFIGURED", "Buying a plan is not available yet. Your institute can still give you access.");
+    String buyerState = b.hasNonNull("billingState") && !b.get("billingState").asText().isBlank() ? b.get("billingState").asText().trim() : null;
+    if (buyerState != null && !Tax.STATES.containsKey(buyerState)) throw ApiException.badRequest("billingState must be a GST state code such as 29 (Karnataka)");
     List<UUID> members = new ArrayList<>(); if (p.has(Role.STUDENT) && !b.has("studentIds")) members.add(p.userId());
     for (JsonNode x : b.path("studentIds")) members.add(IdentityModule.parseUuid(x.asText()));
     return db.tx(c -> {
@@ -117,6 +127,10 @@ public final class BillingModule {
         return orderJson(existing.get(), true);
       }
       var plan = Db.one(c, "SELECT * FROM plans WHERE id = ? AND active AND audience <> 'FREE'", planId).orElseThrow(() -> ApiException.notFound("Plan"));
+      if (requireCommercialSetup) {
+        if (Tax.load(c).mode().equals("NOT_CONFIGURED")) throw new ApiException(503, "TAX_NOT_CONFIGURED", "Buying is not available yet: the business has not confirmed its tax set-up.");
+        if (!plan.bool("price_confirmed")) throw new ApiException(503, "PRICE_NOT_CONFIRMED", "Buying is not available yet: this plan's price has not been confirmed.");
+      }
       if (members.isEmpty() || members.size() > plan.integer("seats")) throw ApiException.badRequest("This plan covers " + plan.integer("seats") + " learner(s)");
       for (UUID m : members) {
         boolean self = m.equals(p.userId()), linked = Db.one(c, "SELECT 1 FROM parent_links WHERE parent_id = ? AND student_id = ? AND status = 'APPROVED' AND tenant_id = ?", p.userId(), m, p.tenantId()).isPresent();
@@ -132,7 +146,7 @@ public final class BillingModule {
       Db.update(c, "INSERT INTO orders(id, tenant_id, user_id, plan_id, coupon_code, amount_minor, currency, status, provider, idempotency_key, member_ids) VALUES (?,?,?,?,?,?,?,'CREATED',?,?,?::jsonb)", oid, p.tenantId(), p.userId(), planId, pr.coupon(), pr.amount(), plan.str("currency"), pv.name(), key, memberJson);
       if (pr.amount() == 0) { settle(c, oid, 0); ctx.status(201); return orderJson(Db.one(c, "SELECT * FROM orders WHERE id = ?", oid).orElseThrow(), false); } // a 100% coupon needs no payment
       var sess = pv.createCheckout(oid.toString(), pr.amount(), plan.str("currency"));
-      Db.update(c, "UPDATE orders SET provider_ref = ? WHERE id = ?", sess.providerRef(), oid);
+      Db.update(c, "UPDATE orders SET provider_ref = ?, buyer_state = ? WHERE id = ?", sess.providerRef(), buyerState, oid);
       ctx.status(201);
       return orderJson(Db.one(c, "SELECT * FROM orders WHERE id = ?", oid).orElseThrow(), false).put("checkoutUrl", sess.url());
     });
@@ -207,7 +221,10 @@ public final class BillingModule {
     Db.update(c, "UPDATE orders SET status = 'PAID', paid_at = now() WHERE id = ?", oid);
     String num = "NP-" + Year.now().getValue() + "-" + String.format("%06d", ((Number) Db.one(c, "SELECT nextval('invoice_number_seq') AS n").orElseThrow().get("n")).longValue());
     ArrayNode lines = Json.arr(); lines.addObject().put("description", plan.str("name") + (o.str("coupon_code") != null ? " (coupon " + o.str("coupon_code") + ")" : "")).put("amountMinor", amount);
-    Db.update(c, "INSERT INTO invoices(id, order_id, number, tenant_id, user_id, amount_minor, tax_minor, currency, lines, tax_note) VALUES (?,?,?,?,?,?,0,?,?::jsonb,?)", UUID.randomUUID(), oid, num, o.uuid("tenant_id"), o.uuid("user_id"), amount, o.str("currency"), lines, TAX_NOTE);
+    Tax.Settings ts = Tax.load(c); Tax.Breakdown bd = Tax.split(ts, amount, o.str("buyer_state"));
+    String note = ts.mode().equals("REGISTERED") ? "Tax invoice. Prices include GST." : ts.mode().equals("NOT_REGISTERED") ? NOT_REGISTERED_NOTE : TAX_NOTE;
+    Db.update(c, "INSERT INTO invoices(id, order_id, number, tenant_id, user_id, amount_minor, tax_minor, currency, lines, tax_note, kind, taxable_minor, cgst_minor, sgst_minor, igst_minor, supplier, place_of_supply, sac_code, rate_bp) VALUES (?,?,?,?,?,?,?,?,?::jsonb,?,?,?,?,?,?,?::jsonb,?,?,?)", UUID.randomUUID(), oid, num, o.uuid("tenant_id"), o.uuid("user_id"), amount, bd.cgst() + bd.sgst() + bd.igst(), o.str("currency"), lines, note,
+        bd.kind(), bd.taxable(), bd.cgst(), bd.sgst(), bd.igst(), bd.kind().equals("TAX_INVOICE") ? Tax.supplierJson(ts).toString() : null, bd.placeOfSupply(), bd.kind().equals("TAX_INVOICE") ? ts.sacCode() : null, bd.kind().equals("TAX_INVOICE") ? ts.rateBp() : null);
     List<UUID> members = new ArrayList<>(); for (JsonNode m : o.json("member_ids")) members.add(UUID.fromString(m.asText()));
     Instant start = Instant.now(); // renewing while still active extends from the end of the current period
     for (UUID m : members) { var cur = Db.one(c, "SELECT max(s.ends_at) AS e FROM subscriptions s JOIN subscription_members x ON x.subscription_id = s.id WHERE x.student_id = ? AND s.status IN ('ACTIVE','TRIAL') AND s.ends_at > now()", m); if (cur.isPresent() && cur.get().get("e") != null && cur.get().instant("e").isAfter(start)) start = cur.get().instant("e"); }
@@ -221,6 +238,13 @@ public final class BillingModule {
     var r = Db.one(c, "SELECT * FROM refunds WHERE id = ? FOR UPDATE", rid); if (r.isEmpty()) return "REFUND_NOT_FOUND";
     if (r.get().str("status").equals("PROCESSED")) return "ALREADY_REFUNDED";
     Db.update(c, "UPDATE refunds SET status = 'PROCESSED' WHERE id = ?", rid);
+    var inv = Db.one(c, "SELECT * FROM invoices WHERE order_id = ?", r.get().uuid("order_id"));
+    if (inv.isPresent() && r.get().integer("amount_minor").equals(inv.get().integer("amount_minor"))) { // full refund: the credit note mirrors the original document exactly
+      String cn = "CN-" + Year.now().getValue() + "-" + String.format("%06d", ((Number) Db.one(c, "SELECT nextval('credit_note_number_seq') AS n").orElseThrow().get("n")).longValue());
+      var iv = inv.get();
+      Db.update(c, "INSERT INTO credit_notes(id, refund_id, invoice_id, number, amount_minor, taxable_minor, cgst_minor, sgst_minor, igst_minor) VALUES (?,?,?,?,?,?,?,?,?)",
+          UUID.randomUUID(), rid, iv.uuid("id"), cn, iv.integer("amount_minor"), iv.integer("taxable_minor"), iv.integer("cgst_minor"), iv.integer("sgst_minor"), iv.integer("igst_minor"));
+    }
     Db.update(c, "UPDATE orders SET status = 'REFUNDED' WHERE id = ?", r.get().uuid("order_id"));
     Db.update(c, "UPDATE subscriptions SET status = 'REFUNDED', ends_at = now() WHERE order_id = ?", r.get().uuid("order_id")); // access ends with the refund
     return "REFUNDED_AND_ACCESS_ENDED";
@@ -231,8 +255,10 @@ public final class BillingModule {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
-      for (var o : Db.query(c, "SELECT o.*, i.number, i.tax_note FROM orders o LEFT JOIN invoices i ON i.order_id = o.id WHERE o.user_id = ? ORDER BY o.created_at DESC LIMIT 50", p.userId())) {
-        ObjectNode n = orderJson(o, false); n.put("createdAt", o.instant("created_at").toString()); n.put("invoiceNumber", o.str("number")); n.put("taxNote", o.str("tax_note"));
+      for (var o : Db.query(c, "SELECT o.*, i.number, i.tax_note, i.kind AS doc_kind, i.taxable_minor, i.cgst_minor, i.sgst_minor, i.igst_minor, i.place_of_supply, i.sac_code, i.rate_bp, i.supplier, cn.number AS credit_note FROM orders o LEFT JOIN invoices i ON i.order_id = o.id LEFT JOIN credit_notes cn ON cn.invoice_id = i.id WHERE o.user_id = ? ORDER BY o.created_at DESC LIMIT 50", p.userId())) {
+        ObjectNode n = orderJson(o, false); n.put("createdAt", o.instant("created_at").toString()); n.put("invoiceNumber", o.str("number")); n.put("taxNote", o.str("tax_note")); n.put("documentKind", o.str("doc_kind")); n.put("creditNote", o.str("credit_note"));
+        if ("TAX_INVOICE".equals(o.str("doc_kind"))) { var t = n.putObject("tax"); t.put("taxableMinor", o.integer("taxable_minor")).put("cgstMinor", o.integer("cgst_minor")).put("sgstMinor", o.integer("sgst_minor")).put("igstMinor", o.integer("igst_minor"))
+            .put("placeOfSupply", o.str("place_of_supply") + " " + Tax.STATES.getOrDefault(o.str("place_of_supply"), "")).put("sacCode", o.str("sac_code")).put("ratePercent", o.integer("rate_bp") / 100.0); t.set("supplier", o.json("supplier")); }
         var rf = Db.one(c, "SELECT status FROM refunds WHERE order_id = ? ORDER BY created_at DESC LIMIT 1", o.uuid("id")); n.put("refundStatus", rf.map((x) -> x.str("status")).orElse(null));
         n.put("refundableUntil", o.get("paid_at") == null ? null : o.instant("paid_at").plus(Duration.ofDays(REFUND_WINDOW_DAYS)).toString());
         arr.add(n);

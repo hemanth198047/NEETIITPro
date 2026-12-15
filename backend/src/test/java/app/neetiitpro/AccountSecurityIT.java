@@ -104,6 +104,25 @@ class AccountSecurityIT {
     assertTrue(login(adm, PW).body().get("mfaRequired").asBoolean());
   }
 
+  /** Owner's decision (Phase 8): teachers see their classes' data, so they enrol too; students and parents never have to. */
+  @Test void teachersMustAlsoEnrolButStudentsAndParentsNeverDo() throws Exception {
+    String teacher = "teach-" + UUID.randomUUID().toString().substring(0, 6) + "@demo.neetiitpro.local";
+    PlanningIT.sql("INSERT INTO users(id, tenant_id, email, display_name, password_hash, status) SELECT gen_random_uuid(), tenant_id, '" + teacher + "', 'Teacher T', password_hash, 'ACTIVE' FROM users WHERE email = 'student@demo.neetiitpro.local'");
+    PlanningIT.sql("INSERT INTO user_roles(user_id, role) SELECT id, 'TEACHER' FROM users WHERE email = '" + teacher + "'");
+    SecurityPolicy.mfaRequiredForPrivileged = true;
+    String tok = token(teacher);
+    var blocked = as(tok, "GET", "/api/v1/classes", null); assertEquals(403, blocked.status()); assertEquals("MFA_ENROLLMENT_REQUIRED", blocked.body().get("error").asText());
+    assertTrue(as(tok, "GET", "/api/v1/me", null).body().get("mfaEnrollmentRequired").asBoolean());
+    String secret = as(tok, "POST", "/api/v1/me/mfa/setup", o()).body().get("secret").asText();
+    assertEquals(200, as(tok, "POST", "/api/v1/me/mfa/enable", o().put("code", code(secret, 0))).status());
+    assertEquals(200, as(tok, "GET", "/api/v1/classes", null).status(), "enrolled teacher works");
+    var off = as(tok, "POST", "/api/v1/me/mfa/disable", o().put("password", PW).put("code", code(secret, 1))); assertEquals("MFA_REQUIRED_BY_POLICY", off.body().get("error").asText());
+    for (String learner : new String[] {PlanningIT.newStudent("nomfa"), "parent@demo.neetiitpro.local"}) {
+      var me = as(token(learner), "GET", "/api/v1/me", null).body();
+      assertFalse(me.get("mfaEnrollmentRequired").asBoolean(), learner + " is never required to enrol");
+    }
+  }
+
   @Test void accountEndpointsNeedASignInAndDevOutboxIsNotAnOpenDoor() throws Exception {
     assertEquals(401, ApiSupport.call("GET", "/api/v1/me/security", null, null).status());
     assertEquals(401, ApiSupport.call("POST", "/api/v1/me/mfa/setup", null, o()).status());

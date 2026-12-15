@@ -28,6 +28,8 @@ One server is enough for a pilot: PostgreSQL 16, the NEETIITPro server (Java 21)
 | `TRUSTED_PROXIES` | the proxy's address (set by the compose file). Only then is `X-Forwarded-For` believed; otherwise every user would share the proxy's address for rate limits |
 | `SEED_DEMO_USERS` | must stay `false`; demo accounts and the two demo institutes are never created outside dev |
 | `AI_*` | see docs/AI.md: a real model is refused without a passing evaluation report |
+| `GUARDIAN_CONSENT_FOR_MINORS` | defaults to `true` outside dev: students under 18 or with no recorded date of birth need a linked parent's consent first. Set only on legal advice (docs/LEGAL_REVIEW_PACK.md) |
+| Tax and prices | not settings but data: the platform admin enters them on the Platform page. Outside dev, checkout answers 503 `TAX_NOT_CONFIGURED` / `PRICE_NOT_CONFIRMED` until both are confirmed |
 
 ## Staging first
 
@@ -47,7 +49,7 @@ docker compose ... run --rm --entrypoint java app -Duser.timezone=UTC -cp "/app/
   app.neetiitpro.tools.CreateAdmin institute sunrise "Sunrise Coaching" owner@sunrise.example "Owner Name"
 ```
 
-Each prints a temporary password **once**. At first sign-in the person must change it, then (privileged roles) set up two-step sign-in before anything else works. The institute admin then creates teachers, students and parents from the Institute page. Duplicate slugs or emails are refused.
+Each prints a temporary password **once**. After signing in, the platform admin enters the tax set-up, confirms each plan's price and publishes the reviewed legal notices (Platform page); institute admins record students' dates of birth. At first sign-in the person must change it, then (privileged roles) set up two-step sign-in before anything else works. The institute admin then creates teachers, students and parents from the Institute page. Duplicate slugs or emails are refused.
 
 ## Backup, restore and rollback
 

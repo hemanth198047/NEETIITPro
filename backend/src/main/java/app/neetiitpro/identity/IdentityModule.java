@@ -172,12 +172,18 @@ public final class IdentityModule {
     // the password comes first: with a temporary password the only way forward is /me/password, so the MFA gate must not block it
     if (p.mfaEnrollmentRequired() && !p.mustChangePassword() && !ctx.path.equals("/api/v1/me") && !ctx.path.equals("/api/v1/auth/logout") && !ctx.path.startsWith("/api/v1/me/mfa/"))
       throw new ApiException(403, "MFA_ENROLLMENT_REQUIRED", "Your role requires a second sign-in factor. Set up an authenticator app first.");
+    // a minor (or a student whose date of birth is not recorded) needs a parent's or guardian's consent first, where the policy is on;
+    // they can still see their account, approve their parent's link, read consents and notices, download or ask to delete their data
+    if (p.guardianConsentRequired() && !p.mustChangePassword() && !GUARDIAN_GATE_OPEN.contains(ctx.path) && !ctx.path.startsWith("/api/v1/me/parent-links") && !ctx.path.startsWith("/api/v1/me/mfa/"))
+      throw new ApiException(403, "GUARDIAN_CONSENT_REQUIRED", "A parent or guardian needs to give consent before you can continue. Ask them to link to your account and record consent.");
     ctx.principal = p;
     return p;
   }
 
-  /** Roles that can see or change other people's data and therefore need a second factor when the policy is on. */
-  static final java.util.function.Predicate<Role> PRIVILEGED = (r) -> r == Role.INSTITUTE_ADMIN || r == Role.PLATFORM_ADMIN || r == Role.CONTENT_AUTHOR || r == Role.CONTENT_REVIEWER || r == Role.CONTENT_APPROVER;
+  static final Set<String> GUARDIAN_GATE_OPEN = Set.of("/api/v1/me", "/api/v1/auth/logout", "/api/v1/me/password", "/api/v1/me/consents", "/api/v1/me/export",
+      "/api/v1/me/deletion-request", "/api/v1/me/security", "/api/v1/me/guardian-status", "/api/v1/legal/notices", "/api/v1/notices");
+  /** Roles that see other people's data and must use two-step sign-in where the policy is on. Teachers were added at the owner's request (Phase 8). */
+  public static final java.util.function.Predicate<Role> PRIVILEGED = (r) -> r == Role.INSTITUTE_ADMIN || r == Role.PLATFORM_ADMIN || r == Role.CONTENT_AUTHOR || r == Role.CONTENT_REVIEWER || r == Role.CONTENT_APPROVER || r == Role.TEACHER;
 
   public Optional<Principal> resolve(String token) {
     return db.tx(c -> {
@@ -190,8 +196,10 @@ public final class IdentityModule {
       for (var rr : Db.query(c, "SELECT role FROM user_roles WHERE user_id = ?", r.get().uuid("id"))) roles.add(Role.valueOf(rr.str("role")));
       boolean privileged = roles.stream().anyMatch(PRIVILEGED);
       boolean needMfa = app.neetiitpro.security.SecurityPolicy.mfaRequiredForPrivileged && privileged && !r.get().bool("mfa_on");
+      boolean needGuardian = app.neetiitpro.security.SecurityPolicy.guardianConsentForMinors && roles.contains(Role.STUDENT) && !privileged
+          && app.neetiitpro.privacy.LegalModule.guardianConsentMissing(c, r.get().uuid("id"));
       return Optional.of(new Principal(r.get().uuid("id"), r.get().uuid("tenant_id"), r.get().str("email"),
-          r.get().str("display_name"), roles, r.get().bool("demo_content_enabled"), r.get().bool("must_change_password"), needMfa));
+          r.get().str("display_name"), roles, r.get().bool("demo_content_enabled"), r.get().bool("must_change_password"), needMfa, needGuardian));
     });
   }
 
@@ -209,7 +217,7 @@ public final class IdentityModule {
   private ObjectNode me(Principal p) {
     return db.tx(c -> {
       ObjectNode n = Json.obj();
-      n.put("id", p.userId().toString()); n.put("email", p.email()); n.put("displayName", p.displayName()); n.put("mustChangePassword", p.mustChangePassword()); n.put("mfaEnrollmentRequired", p.mfaEnrollmentRequired());
+      n.put("id", p.userId().toString()); n.put("email", p.email()); n.put("displayName", p.displayName()); n.put("mustChangePassword", p.mustChangePassword()); n.put("mfaEnrollmentRequired", p.mfaEnrollmentRequired()); n.put("guardianConsentRequired", p.guardianConsentRequired());
       var roles = n.putArray("roles"); p.roles().forEach(r -> roles.add(r.name()));
       var t = Db.one(c, "SELECT id, name, slug, demo_content_enabled FROM tenants WHERE id = ?", p.tenantId()).orElseThrow();
       ObjectNode tn = n.putObject("tenant");

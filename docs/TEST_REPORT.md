@@ -1,5 +1,14 @@
 # Test report - Phase 8 checkpoint
 
+## Phase 8 follow-up - RAN (2026-10-04)
+| Suite | Result |
+|---|---|
+| Backend `java backend/Build.java test` | **171 passed, 0 failed** (new: NoticesIT 3, CommerceSetupIT 3, LegalIT 3, AccountSecurityIT teacher test) |
+| Browser `npx playwright test` | **32 passed, 0 failed** (new `compliance-phase8.spec.ts`: notice drafted by an author, refused for a promise, published by a different approver, seen by a student; GST set-up -> confirmed price -> tax invoice with CGST/SGST -> refund -> credit note; date of birth recorded; legal notice published and used by a consent) |
+| Web build, web and mobile typecheck | passed |
+| API contract | 181 routes in code = 181 in spec |
+| NOT run | the guardian-consent page in a browser or on a phone (dev policy off); mobile on a device; any real tax filing, payment or email provider |
+
 Environment as below (Linux, 1 vCPU, JDK 21, Node 22, PostgreSQL 16, bundled Chromium). Runs on 2026-10-04. Only **RAN** items were executed.
 
 ## Phase 8 - RAN

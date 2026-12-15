@@ -28,6 +28,13 @@ export default async function globalSetup() {
     DELETE FROM class_sessions WHERE class_id IN (SELECT id FROM classes WHERE name LIKE 'E2E class %');
     DELETE FROM classes WHERE name LIKE 'E2E class %';
     DELETE FROM doubts WHERE title LIKE 'E2E doubt %';
+    -- Phase 8 follow-up: credit notes first (they point at refunds and invoices), e2e notices, and the commercial settings back to "not configured"
+    DELETE FROM credit_notes WHERE invoice_id IN (SELECT id FROM invoices WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%')));
+    DELETE FROM admission_notices WHERE title LIKE 'E2E%';
+    DELETE FROM legal_notices WHERE version LIKE 'e2e-%';
+    UPDATE tax_settings SET mode = 'NOT_CONFIGURED', legal_name = NULL, address = NULL, gstin = NULL, state_code = NULL, sac_code = NULL, rate_bp = NULL, confirmed_by = NULL, confirmed_at = NULL WHERE id = 1;
+    UPDATE plans SET price_confirmed = false, price_minor = CASE id WHEN 'student-monthly' THEN 49900 WHEN 'student-yearly' THEN 399900 WHEN 'family-yearly' THEN 699900 ELSE price_minor END;
+    UPDATE users SET date_of_birth = NULL WHERE email LIKE 'e2e-%@demo.neetiitpro.local';
     -- Phase 8: billing and privacy rows of the throwaway accounts (and of accounts erased by the e2e run, whose email no longer matches)
     DELETE FROM subscription_members WHERE student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%'));
     DELETE FROM subscriptions WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%')) OR id IN (SELECT subscription_id FROM subscription_members WHERE student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%')));

@@ -1,6 +1,6 @@
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View, useColorScheme } from "react-native";
+import { ActivityIndicator, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View, useColorScheme, Linking } from "react-native";
 import { SvgXml } from "react-native-svg";
 import { api, ApiError, loadToken, setToken, uuid } from "./src/api";
 import { storedLesson, storedLessons } from "./src/offline";
@@ -27,16 +27,22 @@ export default function App() {
   const t = settings.highContrast ? contrast : scheme === "dark" ? dark : light;
   const [ready, setReady] = useState(false); const [authed, setAuthed] = useState(false);
   // what the account must do before anything else: change a temporary password, or (staff roles) enrol in two-step sign-in on the website
-  const [gate, setGate] = useState<"ok" | "password" | "mfa">("ok");
-  const signedIn = async () => { const me = await api<{ mustChangePassword?: boolean; mfaEnrollmentRequired?: boolean }>("GET", "/me"); setGate(me.mustChangePassword ? "password" : me.mfaEnrollmentRequired ? "mfa" : "ok"); setAuthed(true); };
+  const [gate, setGate] = useState<"ok" | "password" | "mfa" | "guardian">("ok");
+  const signedIn = async () => { const me = await api<{ mustChangePassword?: boolean; mfaEnrollmentRequired?: boolean; guardianConsentRequired?: boolean }>("GET", "/me"); setGate(me.mustChangePassword ? "password" : me.mfaEnrollmentRequired ? "mfa" : me.guardianConsentRequired ? "guardian" : "ok"); setAuthed(true); };
   const signOut = async () => { await api("POST", "/auth/logout").catch(() => undefined); await setToken(null); setAuthed(false); setGate("ok"); };
-  const [screen, setScreen] = useState<{ name: "lessons" } | { name: "lesson"; id: string } | { name: "practice"; concept?: string } | { name: "plan" } | { name: "notebook" } | { name: "offline" } | { name: "settings" }>({ name: "lessons" });
+  const [screen, setScreen] = useState<{ name: "lessons" } | { name: "lesson"; id: string } | { name: "practice"; concept?: string } | { name: "plan" } | { name: "notebook" } | { name: "offline" } | { name: "settings" } | { name: "notices" }>({ name: "lessons" });
   useEffect(() => { loadToken().then(async (tok) => { if (tok) { try { await signedIn(); } catch { await setToken(null); } } setReady(true); }); }, []);
   if (!ready) return <SafeAreaView style={[s.fill, { backgroundColor: t.bg }]}><ActivityIndicator accessibilityLabel="Loading" color={t.teal} /></SafeAreaView>;
   return (
     <SafeAreaView style={[s.fill, { backgroundColor: t.bg }]}>
       <StatusBar style="auto" />
-      {!authed ? <Login t={t} onDone={() => signedIn().catch(() => setAuthed(false))} /> : gate === "password" ? <ChangePassword t={t} onDone={() => signedIn()} onSignOut={signOut} /> : gate === "mfa" ? (
+      {!authed ? <Login t={t} onDone={() => signedIn().catch(() => setAuthed(false))} /> : gate === "password" ? <ChangePassword t={t} onDone={() => signedIn()} onSignOut={signOut} /> : gate === "guardian" ? (
+        <ScrollView contentContainerStyle={{ padding: 24 }}><Text accessibilityRole="header" style={{ color: t.ink, fontSize: 24, fontWeight: "700", marginBottom: 12 }}>A parent or guardian needs to agree first</Text>
+          <Text style={{ color: t.ink, marginBottom: 12 }}>Because you are under 18 (or your date of birth has not been recorded by your institute), a parent or guardian must give consent before you use NEETIITPro.</Text>
+          <Text style={{ color: t.ink, marginBottom: 16 }}>Your parent links to your account from their parent account, you approve the link on the NEETIITPro website, and they give consent under Account and privacy. If you are 18 or older, ask your institute to record your date of birth.</Text>
+          <Btn t={t} label="Check again" onPress={() => signedIn().catch(() => undefined)} />
+          <Btn t={t} quiet label="Sign out" onPress={signOut} /></ScrollView>
+      ) : gate === "mfa" ? (
         <ScrollView contentContainerStyle={{ padding: 24 }}><Text accessibilityRole="header" style={{ color: t.ink, fontSize: 24, fontWeight: "700", marginBottom: 12 }}>Two-step sign-in needed</Text>
           <Text style={{ color: t.ink, marginBottom: 16 }}>Your role requires two-step sign-in. Set it up once on the NEETIITPro website (Account and privacy), then sign in here again.</Text>
           <Btn t={t} label="Sign out" onPress={signOut} /></ScrollView>
@@ -45,7 +51,7 @@ export default function App() {
           <View style={[s.bar, { borderColor: t.rule, backgroundColor: t.surface }]}>
             <Text accessibilityRole="header" style={{ color: t.ink, fontSize: 20, fontWeight: "700" }}>NEETIITPro</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityRole="tablist">
-              {([["Lessons", { name: "lessons" }], ["Practice", { name: "practice" }], ["Today", { name: "plan" }], ["Notebook", { name: "notebook" }], ["Offline", { name: "offline" }], ["Settings", { name: "settings" }]] as const).map(([l, sc]) => <Btn key={l} t={t} quiet label={l} onPress={() => setScreen(sc as any)} />)}
+              {([["Lessons", { name: "lessons" }], ["Practice", { name: "practice" }], ["Today", { name: "plan" }], ["Notebook", { name: "notebook" }], ["Offline", { name: "offline" }], ["Notices", { name: "notices" }], ["Settings", { name: "settings" }]] as const).map(([l, sc]) => <Btn key={l} t={t} quiet label={l} onPress={() => setScreen(sc as any)} />)}
               <Btn t={t} quiet label="Sign out" onPress={signOut} />
             </ScrollView>
           </View>
@@ -55,6 +61,7 @@ export default function App() {
           {screen.name === "notebook" ? <NotebookScreen t={t} /> : null}
           {screen.name === "offline" ? <OfflineScreen t={t} lite={settings.lite} /> : null}
           {screen.name === "settings" ? <SettingsScreen t={t} s={settings} /> : null}
+          {screen.name === "notices" ? <NoticesScreen t={t} /> : null}
           {screen.name === "practice" ? <Practice t={t} concept={screen.concept} /> : null}
         </View>
       )}
@@ -97,6 +104,28 @@ function Login({ t, onDone }: { t: Theme; onDone(): void }) {
       <Btn t={t} label={busy ? "Signing in…" : "Sign in"} disabled={busy || !email || !pw} onPress={go} />
       <Text style={{ color: t.ink2, marginTop: 8 }}>Forgot your password? Reset it on the NEETIITPro website.</Text>
       </>}
+    </ScrollView>
+  );
+}
+
+/** Admission notices (read only). Each shows its source; the official website is always the final word. */
+function NoticesScreen({ t }: { t: Theme }) {
+  const [data, setData] = useState<any>(null); const [err, setErr] = useState("");
+  useEffect(() => { api<any>("GET", "/notices").then(setData).catch((e) => setErr(e instanceof ApiError ? e.message : "Could not load notices")); }, []);
+  if (err) return <Text style={{ color: t.bad, padding: 16 }}>{err}</Text>;
+  if (!data) return <Text style={{ color: t.ink, padding: 16 }}>Loading…</Text>;
+  return (
+    <ScrollView contentContainerStyle={{ padding: 16 }}>
+      <Text accessibilityRole="header" style={{ color: t.ink, fontSize: 22, fontWeight: "700", marginBottom: 8 }}>Admission notices</Text>
+      <Text style={{ color: t.ink2, marginBottom: 12 }}>{data.disclaimer}</Text>
+      {data.notices.length === 0 ? <Text style={{ color: t.ink }}>No current notices.</Text> : data.notices.map((n: any) => (
+        <View key={n.id} style={{ borderWidth: 1, borderColor: t.ink2, borderRadius: 8, padding: 12, marginBottom: 12 }}>
+          <Text accessibilityRole="header" style={{ color: t.ink, fontSize: 17, fontWeight: "700" }}>{n.title}</Text>
+          <Text style={{ color: t.ink, marginVertical: 6 }}>{n.body}</Text>
+          {n.keyDates.map((d: any, i: number) => <Text key={i} style={{ color: t.ink }}>{d.label}: {d.date}{d.passed ? " (passed)" : ` (${d.daysLeft} days left)`}</Text>)}
+          <Text style={{ color: t.ink2, marginTop: 6 }}>Source: {n.sourceName}{n.officialSource ? " (official website)" : " (not official: confirm on the official site)"}{n.sourceCheckedOn ? `, checked ${n.sourceCheckedOn}` : ""}</Text>
+          <Btn t={t} quiet label="Open the source" onPress={() => Linking.openURL(n.sourceUrl)} />
+        </View>))}
     </ScrollView>
   );
 }

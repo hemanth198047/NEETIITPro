@@ -12,6 +12,8 @@ const StudioPage = lazy(() => import("./pages/Studio").then((m) => ({ default: m
 import { MyReportsPage } from "./pages/Reports";
 import { DiagnosticPage, NotebookPage, PlanPage } from "./pages/Plan";
 import { AdminPage, ChangePasswordPage, ClassesPage, DoubtsPage, MeetingsPage } from "./pages/Institution";
+import { ManageNoticesPage, NoticesPage } from "./pages/Notices";
+import { GuardianNeededPage } from "./pages/Account";
 import { AccountPage, AdminBillingPage, BillingPage, ForgotPage, MfaRequiredPage, PlatformPage, ResetPage, SandboxCheckoutPage } from "./pages/Account";
 
 interface NavItem { to: string; label: string; roles: string[] }
@@ -30,6 +32,8 @@ const NAV: NavItem[] = [
   { to: "/family", label: "Family access", roles: ["STUDENT", "PARENT"] },
   { to: "/teaching", label: "Teaching", roles: ["TEACHER", "INSTITUTE_ADMIN"] },
   { to: "/studio", label: "Content studio", roles: ["CONTENT_AUTHOR", "CONTENT_REVIEWER", "CONTENT_APPROVER"] },
+  { to: "/notices", label: "Admission notices", roles: ["STUDENT", "PARENT", "TEACHER", "INSTITUTE_ADMIN"] },
+  { to: "/manage-notices", label: "Manage notices", roles: ["CONTENT_AUTHOR", "CONTENT_REVIEWER", "CONTENT_APPROVER", "PLATFORM_ADMIN"] },
   { to: "/billing", label: "Plans", roles: ["STUDENT", "PARENT"] },
   { to: "/finance", label: "Billing and privacy", roles: ["INSTITUTE_ADMIN"] },
   { to: "/platform", label: "Platform", roles: ["PLATFORM_ADMIN"] },
@@ -88,6 +92,8 @@ function Routes({ path }: { path: string }) {
   if (path.startsWith("/finance")) return has("INSTITUTE_ADMIN") ? <AdminBillingPage /> : <Denied />;
   if (path.startsWith("/platform")) return has("PLATFORM_ADMIN") ? <PlatformPage /> : <Denied />;
   if (path.startsWith("/account")) return <AccountPage />;
+  if (path.startsWith("/notices")) return <NoticesPage />;
+  if (path.startsWith("/manage-notices")) return has("CONTENT_AUTHOR") || has("CONTENT_REVIEWER") || has("CONTENT_APPROVER") || has("PLATFORM_ADMIN") ? <ManageNoticesPage /> : <Denied />;
   return <div className="page"><h1>Page not found</h1><p><Link to="/">Go to the start page</Link></p></div>;
 }
 const Denied = () => <div className="page"><h1>Not available for your role</h1><p className="lede">Your account doesn't have access to this page.</p></div>;
@@ -107,6 +113,7 @@ function Gate() {
   if (!me) return bare === "/forgot" ? <ForgotPage /> : bare === "/reset" ? <ResetPage /> : <LoginPage />;
   if (me.mustChangePassword) return <ChangePasswordPage onDone={reload} />;
   if (me.mfaEnrollmentRequired) return <MfaRequiredPage onDone={reload} />;
+  if (me.guardianConsentRequired) return <GuardianNeededPage />;
   return <Shell path={path}><Routes path={path} /></Shell>;
 }
 
