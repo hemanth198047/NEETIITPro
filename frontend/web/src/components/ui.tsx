@@ -77,6 +77,7 @@ export function useLoad<T>(fn: () => Promise<T>, deps: unknown[]): [T | undefine
 }
 
 export interface ClientQuestion {
+  language?: string; translationNote?: string;
   id: string; version: number; qtype: "SINGLE" | "MULTI" | "NUMERIC"; stem: string; difficulty: number; expectedTimeSec: number;
   options: { id: string; text: string }[]; hintCount: number; subject?: string; conceptCode?: string; academicStatus?: string;
 }

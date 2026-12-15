@@ -1,3 +1,5 @@
+import { ClarityAsk } from "../components/Clarity";
+import { useAuth } from "../auth";
 import { useEffect, useState } from "react";
 import { get, post, SUBJECT_NAME } from "../api";
 import { DemoTag, ErrorNote, Figure, FigureData, Loading, MathBlock, useLoad } from "../components/ui";
@@ -99,6 +101,7 @@ export function LessonPage({ id }: { id: string }) {
   const [recallResult, setRecallResult] = useState<{ correct: boolean; correctOption: string; explanation: string } | null>(null);
   const [actionError, setActionError] = useState<unknown>();
   const [rating, setRating] = useState<number | null>(null);
+  const isStudent = useAuth().has("STUDENT");
 
   useEffect(() => { if (lesson && !lesson.progress) post(`/lessons/${id}/progress`, { status: "OPENED" }).catch(() => undefined); }, [lesson, id]);
 
@@ -212,6 +215,7 @@ export function LessonPage({ id }: { id: string }) {
           <Link className="btn" to={`/practice?concept=${encodeURIComponent(lesson.conceptCode)}`}>Practise this topic</Link>
         </div>
         <ErrorNote error={actionError} />
+        {isStudent ? <ClarityAsk itemType="LESSON" itemId={lesson.id} /> : null}
         <ReportProblem itemType="LESSON" itemId={lesson.id} />
         <p className="small muted" style={{ marginTop: "1.5rem" }}>Licence: {lesson.license}</p>
       </section>

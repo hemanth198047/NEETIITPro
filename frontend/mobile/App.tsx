@@ -249,12 +249,13 @@ function Block({ t, b, figs }: { t: Theme; b: any; figs: Map<string, any> }) {
 function Practice({ t, concept }: { t: Theme; concept?: string }) {
   const [q, setQ] = useState<any | null | undefined>(undefined); const [sel, setSel] = useState<string[]>([]); const [num, setNum] = useState(""); const [fb, setFb] = useState<any>(null);
   const [hints, setHints] = useState<string[]>([]); const [err, setErr] = useState(""); const [seen] = useState<string[]>([]); const [eid, setEid] = useState(uuid()); const [t0, setT0] = useState(Date.now());
+  const [lang, setLang] = useState("en"); const [clar, setClar] = useState<"ask" | "done">("ask");
   const load = async () => {
-    setFb(null); setSel([]); setNum(""); setHints([]); setErr(""); setQ(undefined);
-    const qs = [concept ? `concept=${encodeURIComponent(concept)}` : "", seen.length ? `exclude=${seen.join(",")}` : ""].filter(Boolean).join("&");
+    setFb(null); setSel([]); setNum(""); setHints([]); setErr(""); setQ(undefined); setClar("ask");
+    const qs = [concept ? `concept=${encodeURIComponent(concept)}` : "", seen.length ? `exclude=${seen.join(",")}` : "", lang !== "en" ? `lang=${lang}` : ""].filter(Boolean).join("&");
     try { const r = await api("GET", `/practice/next${qs ? "?" + qs : ""}`); setQ(r.question); setEid(uuid()); setT0(Date.now()); } catch (e: any) { setErr(e.message); setQ(null); }
   };
-  useEffect(() => { load(); }, [concept]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { load(); }, [concept, lang]); // eslint-disable-line react-hooks/exhaustive-deps
   if (q === undefined) return <ActivityIndicator accessibilityLabel="Loading question" color={t.teal} style={{ marginTop: 24 }} />;
   if (q === null) return <Text style={{ color: err ? t.bad : t.ink2, padding: 16 }}>{err || "You have answered every available question correctly. More will appear as the bank grows."}</Text>;
   const answer = q.qtype === "NUMERIC" ? (num.trim() ? { value: num } : null) : sel.length ? { selected: [...sel].sort() } : null;
@@ -263,7 +264,10 @@ function Practice({ t, concept }: { t: Theme; concept?: string }) {
   return (
     <ScrollView contentContainerStyle={{ padding: 16 }} keyboardShouldPersistTaps="handled">
       <Text accessibilityRole="header" style={[s.h1, { color: t.ink }]}>Practice</Text>
-      <Text style={{ color: t.ink2, marginBottom: 8 }}>Difficulty {q.difficulty} of 5 · Demo content</Text>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", marginBottom: 8 }} accessibilityRole="radiogroup" accessibilityLabel="Language">
+        {([["en", "English"], ["hi", "हिन्दी"], ["te", "తెలుగు"]] as const).map(([k, l]) => <Btn key={k} t={t} quiet={lang !== k} label={l} onPress={() => setLang(k)} />)}</View>
+      <Text style={{ color: t.ink2, marginBottom: 8 }}>Difficulty {q.difficulty} of 5{q.academicStatus === "DEMO_REVIEW_PENDING" ? " · Demo content, not expert-reviewed" : ""}</Text>
+      {q.translationNote ? <Text style={{ color: t.ink2, marginBottom: 8 }}>{q.translationNote}</Text> : null}
       <Text style={{ color: t.ink, fontSize: 17, lineHeight: 25, marginBottom: 12 }}>{q.stem}</Text>
       {q.qtype === "NUMERIC" ? <TextInput accessibilityLabel="Your answer, a number" keyboardType="numbers-and-punctuation" value={num} editable={!fb} onChangeText={setNum}
         style={{ borderWidth: 1, borderColor: t.ink2, borderRadius: 6, padding: 12, minHeight: 48, color: t.ink, backgroundColor: t.surface, fontSize: 16, marginBottom: 12 }} /> :
@@ -281,7 +285,7 @@ function Practice({ t, concept }: { t: Theme; concept?: string }) {
       {!fb ? (
         <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
           <Btn t={t} label="Check answer" disabled={!answer} onPress={() => submit(false)} />
-          {hints.length < q.hintCount ? <Btn t={t} quiet label="Show a hint" onPress={async () => { const r = await api("GET", `/practice/questions/${q.id}/hints/${hints.length}`); setHints([...hints, r.hint]); }} /> : null}
+          {hints.length < q.hintCount ? <Btn t={t} quiet label="Show a hint" onPress={async () => { const r = await api("GET", `/practice/questions/${q.id}/hints/${hints.length}${lang !== "en" ? `?lang=${lang}` : ""}`); setHints([...hints, r.hint]); }} /> : null}
           <Btn t={t} quiet label="Skip" onPress={() => submit(true)} />
         </View>
       ) : (
@@ -290,6 +294,11 @@ function Practice({ t, concept }: { t: Theme; concept?: string }) {
             {fb.outcome === "CORRECT" ? "Correct." : fb.outcome === "GUESSED_CORRECT" ? "Correct, but you were unsure." : fb.outcome === "SKIPPED" ? "Skipped." : fb.outcome === "PARTIAL" ? "Partly correct." : "Not correct."}</Text>
           {q.qtype === "NUMERIC" ? <Text style={{ color: t.ink, marginBottom: 6 }}>Correct answer: {fb.answerKey.value}</Text> : null}
           <Text style={{ color: t.ink, fontSize: 16, lineHeight: 24, marginBottom: 12 }}>Solution: {fb.solution}</Text>
+          {clar === "ask" ? <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }}>
+            <Text style={{ color: t.ink2, marginRight: 8 }}>Was this question clear?</Text>
+            <Btn t={t} quiet label="Yes, clear" onPress={() => api("POST", "/clarity", { itemType: "QUESTION", itemId: q.id, clear: true }).then(() => setClar("done")).catch(() => undefined)} />
+            <Btn t={t} quiet label="No, confusing" onPress={() => api("POST", "/clarity", { itemType: "QUESTION", itemId: q.id, clear: false }).then(() => setClar("done")).catch(() => undefined)} />
+          </View> : <Text accessibilityLiveRegion="polite" style={{ color: t.ink2, marginBottom: 8 }}>Thank you: this helps the teachers improve it.</Text>}
           <Btn t={t} label="Next question" onPress={load} />
         </View>
       )}

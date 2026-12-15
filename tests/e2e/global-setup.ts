@@ -28,6 +28,21 @@ export default async function globalSetup() {
     DELETE FROM class_sessions WHERE class_id IN (SELECT id FROM classes WHERE name LIKE 'E2E class %');
     DELETE FROM classes WHERE name LIKE 'E2E class %';
     DELETE FROM doubts WHERE title LIKE 'E2E doubt %';
+    -- Phase 9: quality fixtures (q-e2e-p9-*), the e2e syllabus map, pilot answers and launch settings back to their defaults
+    DELETE FROM key_verifications WHERE question_id LIKE 'q-e2e-p9-%';
+    DELETE FROM question_translations WHERE question_id LIKE 'q-e2e-p9-%';
+    DELETE FROM audit_items WHERE item_id LIKE 'q-e2e-p9-%';
+    DELETE FROM item_clarity WHERE item_id LIKE 'q-e2e-p9-%' OR note LIKE 'E2E:%';
+    DELETE FROM question_versions WHERE question_id LIKE 'q-e2e-p9-%';
+    DELETE FROM content_items WHERE item_id LIKE 'q-e2e-p9-%';
+    DELETE FROM syllabus_concept_map WHERE syllabus_node_id LIKE 'JEE_MAIN_P1-2027:E2E-%';
+    DELETE FROM syllabus_nodes WHERE id = 'JEE_MAIN_P1-2027:E2E-QUAD';
+    DELETE FROM syllabus_nodes WHERE id = 'JEE_MAIN_P1-2027:E2E-MATH';
+    DELETE FROM exam_profiles WHERE id = 'JEE_MAIN_P1-2027' AND label LIKE '%(e2e)' AND NOT EXISTS (SELECT 1 FROM syllabus_nodes WHERE exam_profile_id = 'JEE_MAIN_P1-2027');
+    DELETE FROM sources WHERE id = 'src-e2e-jm27' AND NOT EXISTS (SELECT 1 FROM exam_profiles WHERE 'src-e2e-jm27' = ANY(source_ids));
+    DELETE FROM launch_attestations WHERE evidence LIKE 'E2E:%';
+    UPDATE launch_gates SET min_worked_examples = 3, min_questions = 10, min_mock_tests = 3, audit_sample_percent = 10, audit_max_substantive_per_100 = 1, pilot_min_learners = 20, pilot_max_unclear_percent = 25, agreed_by = NULL, agreed_at = NULL WHERE id = 1;
+    UPDATE content_sourcing SET source = 'UNDECIDED', note = NULL, decided_by = NULL, decided_at = NULL;
     -- Phase 8 follow-up: credit notes first (they point at refunds and invoices), e2e notices, and the commercial settings back to "not configured"
     DELETE FROM credit_notes WHERE invoice_id IN (SELECT id FROM invoices WHERE user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local' OR id IN (SELECT user_id FROM deletion_requests WHERE reason LIKE 'E2E%')));
     DELETE FROM admission_notices WHERE title LIKE 'E2E%';

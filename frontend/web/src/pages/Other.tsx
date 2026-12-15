@@ -305,6 +305,13 @@ export function StudioItems() {
 }
 
 // ------------------------------------------------------------------ curriculum, sources and coverage
+/** Phase 9: whether each advertised exam may be called complete (all release gates pass). */
+function LaunchStatus() {
+  const [st] = useLoad(() => get<any>("/launch/status"), []);
+  if (!st) return null;
+  return <ul className="list" aria-label="Launch status">{st.exams.map((e: any) => <li key={e.exam}><strong>{({ NEET_UG: "NEET-UG", JEE_MAIN_P1: "JEE Main", JEE_ADVANCED: "JEE Advanced" } as Record<string, string>)[e.exam]} {e.year}:</strong> {e.label}</li>)}</ul>;
+}
+
 export function CurriculumPage() {
   const { has } = useAuth();
   const canCoverage = ["INSTITUTE_ADMIN", "PLATFORM_ADMIN", "CONTENT_REVIEWER", "CONTENT_APPROVER", "TEACHER"].some(has);
@@ -316,6 +323,7 @@ export function CurriculumPage() {
   return (
     <div className="page">
       <h1>Exams, syllabus and coverage</h1>
+      <LaunchStatus />
       <p className="lede">Exam rules come from official documents and stay drafts until a named reviewer approves them. Syllabus completeness and content completeness are reported separately.</p>
       <ErrorNote error={e1 ?? e2 ?? e3 ?? e4} />
       <h2>Exam profiles</h2>

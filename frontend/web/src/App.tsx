@@ -13,6 +13,7 @@ import { MyReportsPage } from "./pages/Reports";
 import { DiagnosticPage, NotebookPage, PlanPage } from "./pages/Plan";
 import { AdminPage, ChangePasswordPage, ClassesPage, DoubtsPage, MeetingsPage } from "./pages/Institution";
 import { ManageNoticesPage, NoticesPage } from "./pages/Notices";
+import { LaunchPage, QualityPage } from "./pages/Launch";
 import { GuardianNeededPage } from "./pages/Account";
 import { AccountPage, AdminBillingPage, BillingPage, ForgotPage, MfaRequiredPage, PlatformPage, ResetPage, SandboxCheckoutPage } from "./pages/Account";
 
@@ -33,6 +34,8 @@ const NAV: NavItem[] = [
   { to: "/teaching", label: "Teaching", roles: ["TEACHER", "INSTITUTE_ADMIN"] },
   { to: "/studio", label: "Content studio", roles: ["CONTENT_AUTHOR", "CONTENT_REVIEWER", "CONTENT_APPROVER"] },
   { to: "/notices", label: "Admission notices", roles: ["STUDENT", "PARENT", "TEACHER", "INSTITUTE_ADMIN"] },
+  { to: "/quality", label: "Quality checks", roles: ["CONTENT_AUTHOR", "CONTENT_REVIEWER", "CONTENT_APPROVER"] },
+  { to: "/launch", label: "Launch readiness", roles: ["PLATFORM_ADMIN", "CONTENT_APPROVER"] },
   { to: "/manage-notices", label: "Manage notices", roles: ["CONTENT_AUTHOR", "CONTENT_REVIEWER", "CONTENT_APPROVER", "PLATFORM_ADMIN"] },
   { to: "/billing", label: "Plans", roles: ["STUDENT", "PARENT"] },
   { to: "/finance", label: "Billing and privacy", roles: ["INSTITUTE_ADMIN"] },
@@ -93,6 +96,8 @@ function Routes({ path }: { path: string }) {
   if (path.startsWith("/platform")) return has("PLATFORM_ADMIN") ? <PlatformPage /> : <Denied />;
   if (path.startsWith("/account")) return <AccountPage />;
   if (path.startsWith("/notices")) return <NoticesPage />;
+  if (path.startsWith("/quality")) return ["CONTENT_AUTHOR", "CONTENT_REVIEWER", "CONTENT_APPROVER"].some(has) ? <QualityPage /> : <Denied />;
+  if (path.startsWith("/launch")) return has("PLATFORM_ADMIN") || has("CONTENT_APPROVER") ? <LaunchPage /> : <Denied />;
   if (path.startsWith("/manage-notices")) return has("CONTENT_AUTHOR") || has("CONTENT_REVIEWER") || has("CONTENT_APPROVER") || has("PLATFORM_ADMIN") ? <ManageNoticesPage /> : <Denied />;
   return <div className="page"><h1>Page not found</h1><p><Link to="/">Go to the start page</Link></p></div>;
 }

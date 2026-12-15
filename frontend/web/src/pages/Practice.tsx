@@ -1,3 +1,4 @@
+import { ClarityAsk } from "../components/Clarity";
 import { useEffect, useRef, useState } from "react";
 import { get, post, SUBJECT_NAME, uuid } from "../api";
 import { Answer, ClientQuestion, DemoTag, ErrorNote, Loading, QuestionInputs } from "../components/ui";
@@ -30,6 +31,7 @@ export function PracticePage() {
   const [fb, setFb] = useState<Feedback | null>(null);
   const [error, setError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
+  const [lang, setLang] = useState("en"); // reviewed Hindi/Telugu translations only; otherwise English with a note
   const seen = useRef<string[]>([]);
   const started = useRef(Date.now());
   const eventId = useRef(uuid());
@@ -40,6 +42,7 @@ export function PracticePage() {
     if (concept) p.set("concept", concept);
     if (subject) p.set("subject", subject);
     if (seen.current.length) p.set("exclude", seen.current.join(","));
+    if (lang !== "en") p.set("lang", lang);
     try {
       const r = await get<{ question: ClientQuestion | null; remainingNotYetCorrect: number; message?: string }>(`/practice/next?${p}`);
       setQ(r.question); setRemaining(r.remainingNotYetCorrect); setMessage(r.message ?? "");
@@ -47,11 +50,11 @@ export function PracticePage() {
     } catch (e) { setError(e); setQ(null); }
   };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { loadNext(); }, [concept, subject]);
+  useEffect(() => { loadNext(); }, [concept, subject, lang]);
 
   const showHint = async () => {
     if (!q) return;
-    try { const r = await get<{ hint: string }>(`/practice/questions/${q.id}/hints/${hints.length}`); setHints((h) => [...h, r.hint]); }
+    try { const r = await get<{ hint: string }>(`/practice/questions/${q.id}/hints/${hints.length}${lang !== "en" ? `?lang=${lang}` : ""}`); setHints((h) => [...h, r.hint]); }
     catch (e) { setError(e); }
   };
   const submit = async (skip = false) => {
@@ -74,6 +77,8 @@ export function PracticePage() {
         {concept ? "Questions on this topic, from easier to harder. " : "Mixed questions across your subjects. "}
         Questions you answer correctly are not repeated; you get fresh ones instead.
       </p>
+      <div className="field"><label htmlFor="plang">Language</label>
+        <select id="plang" value={lang} onChange={(e) => { seen.current = []; setLang(e.target.value); }}><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="te">తెలుగు (Telugu)</option></select></div>
       <ErrorNote error={error} />
       {q === undefined ? <Loading what="Finding your next question" /> : null}
       {q === null && !error ? (
@@ -88,11 +93,13 @@ export function PracticePage() {
             <DemoTag status={q.academicStatus} />
             <span>{remaining} not yet answered correctly here</span>
           </div>
-          <p className="stem" id="qstem">{q.stem}</p>
+          {q.translationNote ? <p className="notice small">{q.translationNote}</p> : null}
+          <p className="stem" id="qstem" lang={q.language && q.language !== "en" ? q.language : undefined}>{q.stem}</p>
           <QuestionInputs q={q} answer={answer} onChange={setAnswer} disabled={!!fb}
             feedback={fb ? { key: new Set(fb.optionFeedback.filter((o) => o.isCorrect).map((o) => o.id)), notes: Object.fromEntries(fb.optionFeedback.map((o) => [o.id, o.explanation])) } : undefined} />
 
           <TutorPanel key={q.id} questionId={q.id} />
+          {fb ? <ClarityAsk key={"c" + q.id} itemType="QUESTION" itemId={q.id} /> : null}
           {hints.length ? (
             <div className="notice" aria-live="polite">
               {hints.map((h, i) => <p key={i}><strong>Hint {i + 1}:</strong> {h}</p>)}
