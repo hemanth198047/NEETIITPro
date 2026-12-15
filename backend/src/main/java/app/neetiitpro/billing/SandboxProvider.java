@@ -5,5 +5,5 @@ public final class SandboxProvider implements PaymentProvider {
   @Override public String name() { return "sandbox"; }
   @Override public boolean real() { return false; }
   @Override public Session createCheckout(String orderId, int amountMinor, String currency) { return new Session("sbx_" + orderId, "/billing/sandbox/" + orderId); }
-  @Override public void refund(String providerRef, int amountMinor, String reason) { /* nothing to reverse: no money ever moved */ }
+  @Override public void refund(String providerRef, int amountMinor, String reason, String refundId) { /* nothing to reverse: no money ever moved */ }
 }

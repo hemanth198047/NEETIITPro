@@ -43,7 +43,32 @@ public final class App implements AutoCloseable {
     new app.neetiitpro.doubts.DoubtsModule(db, identity).register(http);
     new app.neetiitpro.admin.AdminModule(db, identity).register(http);
     app.neetiitpro.security.SecurityPolicy.fromEnv(System.getenv());
-    new app.neetiitpro.security.SecurityModule(db, identity, new app.neetiitpro.security.DevEmailProvider(db)).register(http);
+    // ---- external providers: development adapters unless configured (docs/DEPLOYMENT.md). Real adapters were tested only against fake servers.
+    var env = System.getenv(); boolean dev = cfg.appEnv().equals("dev");
+    String emailKind = env.getOrDefault("EMAIL_PROVIDER", "dev").trim();
+    app.neetiitpro.security.EmailProvider email = switch (emailKind.isEmpty() ? "dev" : emailKind) {
+      case "dev" -> new app.neetiitpro.security.DevEmailProvider(db);
+      case "smtp" -> new app.neetiitpro.security.SmtpEmailProvider(db, env.get("SMTP_HOST"), Integer.parseInt(env.getOrDefault("SMTP_PORT", "587")), env.get("SMTP_USER"), env.get("SMTP_PASSWORD"), env.get("EMAIL_FROM"),
+          env.getOrDefault("SMTP_TLS", "starttls"));
+      default -> throw new IllegalStateException("EMAIL_PROVIDER must be dev or smtp");
+    };
+    if (!dev && !email.real()) app.neetiitpro.platform.Log.warn("email.dev_adapter_outside_dev", "note", "password reset emails are not delivered");
+    app.neetiitpro.platform.Providers.register("email", email.name(), email.real(), email.real() ? "SMTP submission" : "Recorded in email_outbox only; nothing is delivered");
+    String pushKind = env.getOrDefault("PUSH_PROVIDER", "dev").trim();
+    app.neetiitpro.notify.PushAdapter push = switch (pushKind.isEmpty() ? "dev" : pushKind) {
+      case "dev" -> new app.neetiitpro.notify.DevLoggingPushAdapter();
+      case "expo" -> new app.neetiitpro.notify.ExpoPushAdapter(env.getOrDefault("EXPO_PUSH_URL", "https://exp.host/--/api/v2/push/send"), env.get("EXPO_ACCESS_TOKEN"));
+      default -> throw new IllegalStateException("PUSH_PROVIDER must be dev or expo");
+    };
+    app.neetiitpro.platform.Providers.register("push", push.name(), push.realDelivery(), push.realDelivery() ? "Expo push service (FCM/APNs credentials live in the Expo account)" : "Logged only; nothing reaches a phone");
+    String smsKind = env.getOrDefault("SMS_PROVIDER", "dev").trim();
+    app.neetiitpro.notify.SmsProvider sms = switch (smsKind.isEmpty() ? "dev" : smsKind) {
+      case "dev" -> new app.neetiitpro.notify.SmsProvider.Dev();
+      case "http" -> new app.neetiitpro.notify.SmsProvider.HttpJson(env.get("SMS_API_URL"), env.get("SMS_API_KEY"), env.getOrDefault("SMS_SENDER", "NEETIQ"), env.get("SMS_DLT_TEMPLATE_ID"));
+      default -> throw new IllegalStateException("SMS_PROVIDER must be dev or http");
+    };
+    app.neetiitpro.platform.Providers.register("sms", sms.name(), sms.realDelivery(), sms.realDelivery() ? "Generic JSON gateway; DLT registration is the business's task" : "Logged only; nothing is sent");
+    new app.neetiitpro.security.SecurityModule(db, identity, email).register(http);
     String hook = System.getenv("PAYMENT_WEBHOOK_SECRET");
     if ((hook == null || hook.length() < 16) && cfg.appEnv().equals("dev")) hook = "sandbox-dev-webhook-secret"; // a built-in secret exists only in development
     billing = new app.neetiitpro.billing.BillingModule(db, identity, new app.neetiitpro.billing.SandboxProvider(), hook);
@@ -52,7 +77,15 @@ public final class App implements AutoCloseable {
     String payProvider = payEnv == null || payEnv.isBlank() ? (cfg.appEnv().equals("dev") ? "sandbox" : "none") : payEnv.trim();
     billing.checkoutEnabled(payProvider.equals("sandbox"));
     billing.requireCommercialSetup(!cfg.appEnv().equals("dev")); // outside dev: tax treatment and real prices must be confirmed first
-    if (!payProvider.equals("sandbox") && !payProvider.equals("none")) throw new IllegalStateException("PAYMENT_PROVIDER must be none or sandbox: no real payment adapter exists yet");
+    if (!payProvider.matches("sandbox|none|razorpay")) throw new IllegalStateException("PAYMENT_PROVIDER must be none, sandbox or razorpay");
+    if (payProvider.equals("razorpay")) {
+      if (hook == null || hook.length() < 16) throw new IllegalStateException("PAYMENT_WEBHOOK_SECRET (16+ characters, the Razorpay webhook secret) is required for PAYMENT_PROVIDER=razorpay");
+      billing.configure(new app.neetiitpro.billing.RazorpayProvider(env.getOrDefault("RAZORPAY_API_URL", "https://api.razorpay.com"), env.get("RAZORPAY_KEY_ID"), env.get("RAZORPAY_KEY_SECRET"),
+          app.neetiitpro.security.SecurityPolicy.publicUrl), hook);
+      billing.checkoutEnabled(true);
+    }
+    app.neetiitpro.platform.Providers.register("payment", payProvider, payProvider.equals("razorpay"), switch (payProvider) {
+      case "razorpay" -> "Razorpay Payment Links; tested only against a fake server"; case "sandbox" -> "Sandbox: no money moves"; default -> "Checkout off"; });
     billing.register(http);
     new app.neetiitpro.privacy.PrivacyModule(db, identity).register(http);
     new app.neetiitpro.notices.NoticesModule(db, identity).register(http);
@@ -75,7 +108,7 @@ public final class App implements AutoCloseable {
     }
     ai = new app.neetiitpro.ai.AiModule(db, identity, app.neetiitpro.ai.AiModule.Config.fromEnv(System.getenv()));
     ai.register(http);
-    new app.neetiitpro.notify.NotificationModule(db, identity, new app.neetiitpro.notify.DevLoggingPushAdapter()).register(http);
+    new app.neetiitpro.notify.NotificationModule(db, identity, push, email, sms).register(http);
     progress.register(http);
     // Prometheus text metrics. Open in development; elsewhere a METRICS_TOKEN (16+ characters) is required as a Bearer token, and without one the endpoint does not exist.
     app.neetiitpro.platform.Http.trustProxies(System.getenv("TRUSTED_PROXIES"));

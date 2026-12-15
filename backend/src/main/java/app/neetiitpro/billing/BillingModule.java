@@ -180,6 +180,15 @@ public final class BillingModule {
 
   private Object webhook(Http.Ctx ctx) throws Exception {
     byte[] raw = ctx.rawBody();
+    if (ctx.param("provider").equals("razorpay")) {
+      if (!(provider instanceof RazorpayProvider)) throw ApiException.notFound("Provider");
+      if (webhookSecret == null || webhookSecret.isBlank()) throw new ApiException(503, "WEBHOOKS_NOT_CONFIGURED", "Payment webhooks are not configured.");
+      byte[] normalized = RazorpayProvider.normalize(raw, ctx.header("X-Razorpay-Signature"), ctx.header("X-Razorpay-Event-Id"), webhookSecret);
+      if (normalized == null) return Json.obj().put("status", "IGNORED").put("note", "Event type not used.");
+      // re-signed internally so the single verified path below handles it (the Razorpay signature was checked above)
+      long ts = Instant.now().getEpochSecond();
+      return processWebhook("razorpay", normalized, WebhookSigner.header(webhookSecret, ts, normalized));
+    }
     return processWebhook(ctx.param("provider"), raw, ctx.header("X-Signature"));
   }
 
@@ -212,6 +221,7 @@ public final class BillingModule {
     var o = Db.one(c, "SELECT * FROM orders WHERE id = ? FOR UPDATE", oid); if (o.isEmpty()) return "ORDER_NOT_FOUND";
     if (o.get().integer("amount_minor") != d.path("amountMinor").asInt(-1)) { Log.warn("billing.amount_mismatch", "order", oid.toString()); return "REJECTED_AMOUNT_MISMATCH"; } // never grant access for a different amount
     if (o.get().str("status").equals("PAID") || o.get().str("status").equals("REFUNDED")) return "ALREADY_PAID";
+    if (d.hasNonNull("providerPaymentRef")) Db.update(c, "UPDATE orders SET provider_ref = ? WHERE id = ?", d.get("providerPaymentRef").asText(), oid); // refunds are made against the payment, not the checkout link
     return settle(c, oid, o.get().integer("amount_minor"));
   }
 
@@ -305,7 +315,7 @@ public final class BillingModule {
       Db.audit(c, p.tenantId(), p.userId(), "billing.refund_decision", "REFUND", r.str("id"), Json.obj().put("approved", approve));
       ObjectNode out = Json.obj().put("status", approve ? "APPROVED" : "REJECTED");
       if (approve) {
-        try { provider.refund(r.str("provider_ref"), r.integer("amount_minor"), r.str("reason")); } catch (Exception e) { throw new ApiException(502, "PROVIDER_ERROR", "The payment provider could not process the refund. Try again."); }
+        try { provider.refund(r.str("provider_ref"), r.integer("amount_minor"), r.str("reason"), r.str("id")); } catch (Exception e) { throw new ApiException(502, "PROVIDER_ERROR", "The payment provider could not process the refund. Try again."); }
         if (provider instanceof SandboxProvider) sandboxRefund[0] = r.str("id"); // a real provider confirms later by webhook
         else out.put("note", "The provider will confirm by webhook; access ends then.");
       }

@@ -19,8 +19,10 @@ public final class NotificationModule {
   private final Db db;
   private final IdentityModule id;
   private final PushAdapter adapter;
+  private final app.neetiitpro.security.EmailProvider email; private final SmsProvider sms;
 
-  public NotificationModule(Db db, IdentityModule id, PushAdapter adapter) { this.db = db; this.id = id; this.adapter = adapter; }
+  public NotificationModule(Db db, IdentityModule id, PushAdapter adapter) { this(db, id, adapter, null, new SmsProvider.Dev()); }
+  public NotificationModule(Db db, IdentityModule id, PushAdapter adapter, app.neetiitpro.security.EmailProvider email, SmsProvider sms) { this.db = db; this.id = id; this.adapter = adapter; this.email = email; this.sms = sms; }
 
   public void register(Http http) {
     http.route("POST", "/api/v1/me/devices", this::registerDevice);
@@ -28,6 +30,7 @@ public final class NotificationModule {
     http.route("GET", "/api/v1/me/notification-prefs", this::getPrefs);
     http.route("PUT", "/api/v1/me/notification-prefs", this::putPrefs);
     http.route("GET", "/api/v1/me/notifications", this::inbox);
+    http.route("PUT", "/api/v1/me/phone", this::putPhone);
     http.route("POST", "/api/v1/admin/notifications/run", this::run);
   }
 
@@ -53,7 +56,19 @@ public final class NotificationModule {
   }
 
   private ObjectNode prefsJson(Db.Row r) {
-    return Json.obj().put("revisionDue", r == null || r.bool("revision_due")).put("testWindow", r == null || r.bool("test_window")).put("contentReports", r == null || r.bool("content_reports"));
+    return Json.obj().put("revisionDue", r == null || r.bool("revision_due")).put("testWindow", r == null || r.bool("test_window")).put("contentReports", r == null || r.bool("content_reports"))
+        .put("weeklySummary", r == null || r.bool("weekly_summary")).put("emailEnabled", r == null || r.bool("email_enabled")).put("smsEnabled", r != null && r.bool("sms_enabled"));
+  }
+
+  /** Sets or clears the phone number (E.164, e.g. +919876543210). Clearing it also switches SMS off. */
+  private Object putPhone(Http.Ctx ctx) throws Exception {
+    Principal p = id.require(ctx); String phone = ctx.body().path("phone").asText("").replaceAll("[\\s-]", "");
+    if (!phone.isEmpty() && !phone.matches("\\+[1-9][0-9]{7,14}")) throw ApiException.badRequest("phone must be in international form, for example +919876543210");
+    return db.tx(c -> {
+      Db.update(c, "UPDATE users SET phone = ? WHERE id = ?", phone.isEmpty() ? null : phone, p.userId());
+      if (phone.isEmpty()) Db.update(c, "UPDATE notification_prefs SET sms_enabled = false WHERE user_id = ?", p.userId());
+      return Json.obj().put("phoneSet", !phone.isEmpty());
+    });
   }
 
   private Object getPrefs(Http.Ctx ctx) {
@@ -65,8 +80,9 @@ public final class NotificationModule {
     Principal p = id.require(ctx);
     JsonNode b = ctx.body();
     return db.tx(c -> {
-      Db.update(c, "INSERT INTO notification_prefs(user_id, revision_due, test_window, content_reports) VALUES (?,?,?,?) ON CONFLICT (user_id) DO UPDATE SET revision_due = EXCLUDED.revision_due, test_window = EXCLUDED.test_window, content_reports = EXCLUDED.content_reports, updated_at = now()",
-          p.userId(), b.path("revisionDue").asBoolean(true), b.path("testWindow").asBoolean(true), b.path("contentReports").asBoolean(true));
+      if (b.path("smsEnabled").asBoolean(false) && Db.one(c, "SELECT phone FROM users WHERE id = ?", p.userId()).orElseThrow().get("phone") == null) throw ApiException.badRequest("Add a phone number before switching SMS on");
+      Db.update(c, "INSERT INTO notification_prefs(user_id, revision_due, test_window, content_reports, weekly_summary, email_enabled, sms_enabled) VALUES (?,?,?,?,?,?,?) ON CONFLICT (user_id) DO UPDATE SET revision_due = EXCLUDED.revision_due, test_window = EXCLUDED.test_window, content_reports = EXCLUDED.content_reports, weekly_summary = EXCLUDED.weekly_summary, email_enabled = EXCLUDED.email_enabled, sms_enabled = EXCLUDED.sms_enabled, updated_at = now()",
+          p.userId(), b.path("revisionDue").asBoolean(true), b.path("testWindow").asBoolean(true), b.path("contentReports").asBoolean(true), b.path("weeklySummary").asBoolean(true), b.path("emailEnabled").asBoolean(true), b.path("smsEnabled").asBoolean(false));
       return prefsJson(Db.one(c, "SELECT * FROM notification_prefs WHERE user_id = ?", p.userId()).orElseThrow());
     });
   }
@@ -104,15 +120,30 @@ public final class NotificationModule {
       for (var o : Db.query(c, "SELECT * FROM notification_outbox WHERE tenant_id = ? AND status = 'PENDING' AND deliver_after <= ? ORDER BY id LIMIT 500", p.tenantId(), now)) {
         UUID uid = o.uuid("user_id"); String status;
         var prefs = Db.one(c, "SELECT * FROM notification_prefs WHERE user_id = ?", uid);
-        boolean allowed = prefs.isEmpty() || prefs.get().bool(o.str("category").equals("REVISION_DUE") ? "revision_due" : o.str("category").equals("TEST_WINDOW") ? "test_window" : "content_reports");
-        var devs = Db.query(c, "SELECT platform, push_token FROM devices WHERE user_id = ?", uid);
+        String cat = o.str("category"), channel = o.str("channel");
+        String prefCol = switch (cat) { case "REVISION_DUE" -> "revision_due"; case "TEST_WINDOW" -> "test_window"; case "CONTENT_REPORT" -> "content_reports"; case "WEEKLY_SUMMARY" -> "weekly_summary"; default -> null; };
+        boolean allowed = prefs.isEmpty() ? !channel.equals("SMS") : (prefCol == null || prefs.get().bool(prefCol))
+            && (!channel.equals("EMAIL") || prefs.get().bool("email_enabled")) && (!channel.equals("SMS") || prefs.get().bool("sms_enabled"));
+        String used = adapter.name();
         if (!allowed) status = "SKIPPED_PREFERENCE";
-        else if (devs.isEmpty()) status = "SKIPPED_NO_DEVICE";
-        else {
-          try { for (var d : devs) adapter.send(d.str("platform"), d.str("push_token"), o.str("title"), o.str("body")); status = adapter.realDelivery() ? "SENT" : "LOGGED_DEV"; }
-          catch (Exception ex) { status = "FAILED"; }
+        else if (channel.equals("EMAIL")) {
+          used = email == null ? "none" : email.name();
+          if (email == null) status = "SKIPPED_NO_DEVICE";
+          else { try { email.send(Db.one(c, "SELECT email FROM users WHERE id = ?", uid).orElseThrow().str("email"), o.str("title"), o.str("body")); status = email.real() ? "SENT" : "LOGGED_DEV"; } catch (Exception ex) { status = "FAILED"; } }
+        } else if (channel.equals("SMS")) {
+          used = sms.name(); Object phone = Db.one(c, "SELECT phone FROM users WHERE id = ?", uid).orElseThrow().get("phone");
+          if (phone == null) status = "SKIPPED_NO_DEVICE";
+          else { try { sms.send(phone.toString(), o.str("title") + ": " + o.str("body")); status = sms.realDelivery() ? "SENT" : "LOGGED_DEV"; } catch (Exception ex) { status = "FAILED"; } }
+        } else {
+          var devs = Db.query(c, "SELECT id, platform, push_token FROM devices WHERE user_id = ?", uid);
+          if (devs.isEmpty()) status = "SKIPPED_NO_DEVICE";
+          else { int ok = 0, failed = 0;
+            for (var d : devs) { try { adapter.send(d.str("platform"), d.str("push_token"), o.str("title"), o.str("body")); ok++; }
+              catch (ExpoPushAdapter.DeviceGone gone) { Db.update(c, "DELETE FROM devices WHERE id = ?", d.uuid("id")); failed++; } // the phone uninstalled the app or revoked permission
+              catch (Exception ex) { failed++; } }
+            status = ok == 0 ? "FAILED" : adapter.realDelivery() ? "SENT" : "LOGGED_DEV"; }
         }
-        Db.update(c, "UPDATE notification_outbox SET status = ?, adapter = ?, processed_at = now() WHERE id = ?", status, adapter.name(), ((Number) o.get("id")).longValue());
+        Db.update(c, "UPDATE notification_outbox SET status = ?, adapter = ?, processed_at = now() WHERE id = ?", status, used, ((Number) o.get("id")).longValue());
         outcome.merge(status, 1, Integer::sum);
       }
       ObjectNode out = Json.obj(); out.put("enqueued", enqueued); out.put("adapter", adapter.name()); out.put("realDelivery", adapter.realDelivery());

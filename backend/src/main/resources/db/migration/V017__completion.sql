@@ -221,5 +221,3 @@ ALTER TABLE notification_outbox ADD CONSTRAINT notification_outbox_category_chec
 ALTER TABLE notification_outbox ADD COLUMN channel text NOT NULL DEFAULT 'PUSH' CHECK (channel IN ('PUSH','EMAIL','SMS'));
 ALTER TABLE notification_prefs ADD COLUMN weekly_summary boolean NOT NULL DEFAULT true, ADD COLUMN email_enabled boolean NOT NULL DEFAULT true, ADD COLUMN sms_enabled boolean NOT NULL DEFAULT false;
 ALTER TABLE users ADD COLUMN phone text CHECK (phone IS NULL OR phone ~ '^\+[1-9][0-9]{7,14}$');   -- E.164; SMS only after explicit opt-in
-ALTER TABLE devices DROP CONSTRAINT IF EXISTS devices_platform_check;
-ALTER TABLE devices ADD CONSTRAINT devices_platform_check CHECK (platform IN ('ANDROID','IOS','EXPO'));
