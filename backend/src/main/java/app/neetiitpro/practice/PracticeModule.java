@@ -52,6 +52,21 @@ public final class PracticeModule {
     return n;
   }
 
+  /**
+   * Phase 9: shows a question in Hindi or Telugu only when a second person approved a translation of exactly this version;
+   * otherwise it stays in English with a note. Option ids, the answer key and scoring never change.
+   */
+  public static ObjectNode localize(Connection c, ObjectNode q, String lang) throws Exception {
+    if (lang == null || !(lang.equals("hi") || lang.equals("te"))) return q.put("language", "en");
+    var t = Db.one(c, "SELECT stem, options FROM question_translations WHERE question_id = ? AND language = ? AND status = 'APPROVED' AND source_version = ?", q.get("id").asText(), lang, q.get("version").asInt());
+    if (t.isEmpty()) return q.put("language", "en").put("translationNote", "There is no reviewed " + (lang.equals("hi") ? "Hindi" : "Telugu") + " translation of this question yet, so it is shown in English.");
+    q.put("stem", t.get().str("stem")); q.put("language", lang);
+    JsonNode to = t.get().json("options");
+    if (to != null) { Map<String, String> text = new HashMap<>(); to.forEach((x) -> text.put(x.get("id").asText(), x.get("text").asText()));
+      for (JsonNode o : q.withArray("options")) if (text.containsKey(o.get("id").asText())) ((ObjectNode) o).put("text", text.get(o.get("id").asText())); }
+    return q;
+  }
+
   public static boolean inActiveAttempt(Connection c, UUID user, String questionId) throws Exception {
     return Db.one(c, """
         SELECT 1 FROM attempt_items ai JOIN test_attempts a ON a.id = ai.attempt_id
@@ -90,7 +105,7 @@ public final class PracticeModule {
       if (pick == null) {
         out.putNull("question");
         out.put("message", "You have answered every available question here correctly. More reviewed questions will appear as the bank grows.");
-      } else out.set("question", clientQuestion(pick));
+      } else out.set("question", localize(c, clientQuestion(pick), ctx.query("lang")));
       return out;
     });
   }
@@ -109,7 +124,12 @@ public final class PracticeModule {
       if (inActiveAttempt(c, p.userId(), q.str("question_id"))) throw ApiException.forbidden("Hints are unavailable while this question is part of your running test");
       JsonNode hints = q.json("hints");
       if (idx < 0 || idx >= hints.size()) throw ApiException.notFound("Hint");
-      return Json.obj().put("index", idx).put("hint", hints.get(idx).asText()).put("total", hints.size());
+      String lang = ctx.query("lang"), text = hints.get(idx).asText(), served = "en";
+      if ("hi".equals(lang) || "te".equals(lang)) { // a reviewed translation of the published version only
+        var t = Db.one(c, "SELECT hints FROM question_translations WHERE question_id = ? AND language = ? AND status = 'APPROVED' AND source_version = ?", q.str("question_id"), lang, q.integer("version"));
+        if (t.isPresent() && t.get().json("hints").size() > idx) { text = t.get().json("hints").get(idx).asText(); served = lang; }
+      }
+      return Json.obj().put("index", idx).put("hint", text).put("total", hints.size()).put("language", served);
     });
   }
 

@@ -169,8 +169,8 @@ public final class SeedLoader {
   private static void item(Connection c, String type, String id, String subject, String concept, int version) throws Exception {
     Db.update(c, """
         INSERT INTO content_items(item_type, item_id, tenant_id, subject, concept_code, latest_version, published_version, workflow_state,
-          academic_status, author_id, author_label, license, rights_status)
-        VALUES (?,?,NULL,?,?,?,?,'PUBLISHED_DEMO','DEMO_REVIEW_PENDING',NULL,?,?,'ORIGINAL')
+          academic_status, author_id, author_label, license, rights_status, provenance)
+        VALUES (?,?,NULL,?,?,?,?,'PUBLISHED_DEMO','DEMO_REVIEW_PENDING',NULL,?,?,'ORIGINAL','DEMO')
         ON CONFLICT (item_type, item_id) DO NOTHING""", type, id, subject, concept, version, version, DEMO_AUTHOR, DEMO_LICENSE);
     if (Db.update(c, "UPDATE content_items SET latest_version = ? WHERE item_type = ? AND item_id = ? AND latest_version < ?", version, type, id, version) > 0)
       Log.info("seed.version_added", "type", type, "id", id, "version", version);

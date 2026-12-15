@@ -13,3 +13,4 @@ V012__rename_demo_student.sql
 V013__ai_optional.sql
 V014__commerce_security_privacy.sql
 V015__notices_tax_legal.sql
+V016__launch_quality.sql
