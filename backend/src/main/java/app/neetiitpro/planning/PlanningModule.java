@@ -173,7 +173,7 @@ public final class PlanningModule {
     ObjectNode out = Json.obj(); ArrayNode items = out.putArray("items"); int used = 0;
     for (var r : Db.query(c, "SELECT * FROM plan_items WHERE user_id = ? AND plan_date = ? ORDER BY id", p.userId(), date)) {
       ObjectNode n = items.addObject(); n.put("id", ((Number) r.get("id")).longValue()); n.put("kind", r.str("kind")); n.put("ref", r.str("ref")); n.put("title", r.str("title")); n.put("minutes", r.integer("minutes"));
-      n.put("status", r.str("status")); n.put("why", r.str("why")); n.put("overrideReason", r.str("override_reason"));
+      n.put("status", r.str("status")); n.put("why", r.str("why")); if (r.get("evidence") != null) n.set("evidence", r.json("evidence")); n.put("overrideReason", r.str("override_reason"));
       if (r.str("status").equals("PLANNED") || r.str("status").equals("DONE")) used += r.integer("minutes");
     }
     out.put("date", date.toString()); out.put("plannedMinutes", used); out.put("breakMinutes", (used / 25) * 5); out.put("algorithmVersion", PLANNER_VERSION);
@@ -252,8 +252,20 @@ public final class PlanningModule {
   }
 
   private boolean insert(Connection c, Principal p, LocalDate date, Cand cd) throws Exception {
-    return Db.update(c, "INSERT INTO plan_items(tenant_id, user_id, plan_date, kind, ref, title, minutes, why, algorithm_version) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT (user_id, plan_date, kind, ref) DO NOTHING",
-        p.tenantId(), p.userId(), date, cd.kind(), cd.ref(), cd.title(), cd.minutes(), cd.why(), PLANNER_VERSION) == 1;
+    return Db.update(c, "INSERT INTO plan_items(tenant_id, user_id, plan_date, kind, ref, title, minutes, why, algorithm_version, evidence) VALUES (?,?,?,?,?,?,?,?,?,?::jsonb) ON CONFLICT (user_id, plan_date, kind, ref) DO NOTHING",
+        p.tenantId(), p.userId(), date, cd.kind(), cd.ref(), cd.title(), cd.minutes(), cd.why(), PLANNER_VERSION, evidenceSnapshot(c, p.userId(), cd)) == 1;
+  }
+
+  /** PRG-02: the inputs the rule saw when it made this item, frozen at that moment, so the recommendation can be explained later. */
+  static ObjectNode evidenceSnapshot(Connection c, UUID user, Cand cd) throws Exception {
+    ObjectNode ev = Json.obj().put("rule", PLANNER_VERSION).put("kind", cd.kind()).put("ref", cd.ref()).put("why", cd.why()).put("capturedAt", Instant.now().toString());
+    var r = Db.one(c, """
+        SELECT count(*) AS n, count(*) FILTER (WHERE pr.is_correct) AS ok, count(*) FILTER (WHERE pr.created_at > now() - interval '14 days') AS recent, max(pr.created_at) AS last
+        FROM practice_responses pr JOIN content_items ci ON ci.item_type = 'QUESTION' AND ci.item_id = pr.question_id WHERE pr.user_id = ? AND ci.concept_code = ?""", user, cd.ref());
+    if (r.isPresent() && ((Number) r.get().get("n")).longValue() > 0)
+      ev.putObject("practice").put("answers", ((Number) r.get().get("n")).longValue()).put("correct", ((Number) r.get().get("ok")).longValue())
+          .put("answersLast14Days", ((Number) r.get().get("recent")).longValue()).put("lastAnsweredAt", r.get().instant("last").toString());
+    return ev;
   }
 
   private static Instant lastActivity(Connection c, UUID user) throws Exception {

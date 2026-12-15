@@ -253,6 +253,7 @@ public final class ClassroomModule {
     Principal p = id.require(ctx).require(Role.PARENT); UUID stu = IdentityModule.parseUuid(ctx.param("sid"));
     return db.tx(c -> {
       if (Db.one(c, "SELECT 1 FROM parent_links WHERE parent_id = ? AND student_id = ? AND status = 'APPROVED' AND tenant_id = ?", p.userId(), stu, p.tenantId()).isEmpty()) throw ApiException.notFound("Child");
+      if (!TeachingExtrasModule.shares(c, stu, "attendance")) throw new ApiException(403, "NOT_SHARED", "Your child has chosen not to share attendance.");
       return attendanceSummary(c, stu);
     });
   }

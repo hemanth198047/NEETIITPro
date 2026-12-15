@@ -114,7 +114,11 @@ public final class AssessmentModule {
             var next = Db.one(c, "SELECT ta.opens_at FROM test_assignments ta WHERE ta.tenant_id = ? AND ta.test_id = ? AND ta.opens_at > ? AND " + AssignmentModule.visibleTo("ta") + " ORDER BY ta.opens_at LIMIT 1", p.tenantId(), testId, now, p.userId());
             throw ApiException.conflict("NOT_OPEN", next.isPresent() ? "This test opens at " + next.get().instant("opens_at") + "." : "This test is not open. Its window has closed or it has not been scheduled.");
           }
-          Instant deadline = now.plusSeconds(t.integer("duration_sec"));
+          long extra = 0; // ASM-08: an accommodation granted by the teacher adds time and moves the hard stop by the same amount
+          if (asgId != null) extra = Db.one(c, "SELECT extra_time_percent FROM assignment_accommodations WHERE assignment_id = ? AND student_id = ?", asgId, p.userId())
+              .map((r) -> (long) t.integer("duration_sec") * r.integer("extra_time_percent") / 100).orElse(0L);
+          Instant deadline = now.plusSeconds(t.integer("duration_sec") + extra);
+          if (hardStop != null) hardStop = hardStop.plusSeconds(extra);
           if (hardStop != null && hardStop.isBefore(deadline)) deadline = hardStop; // the window close is a hard stop
           JsonNode scheme = t.json("scheme");
           ScoringEngine.Scheme.fromJson(scheme); // validate before pinning
@@ -213,7 +217,7 @@ public final class AssessmentModule {
   public record Scored(BigDecimal total, BigDecimal max, ObjectNode result) {}
 
   /** Pure scoring of an attempt against its pinned question versions and scheme snapshot. Shared by finalisation and regrading. */
-  static Scored scoreAttempt(Connection c, Db.Row a) throws Exception {
+  public static Scored scoreAttempt(Connection c, Db.Row a) throws Exception {
     UUID aid = a.uuid("id");
     ScoringEngine.Scheme scheme = ScoringEngine.Scheme.fromJson(a.json("scheme_snapshot"));
     Map<String, JsonNode> responses = new HashMap<>();
@@ -222,6 +226,8 @@ public final class AssessmentModule {
     Map<String, ObjectNode> bySubject = new TreeMap<>();
     Map<String, Integer> counts = new HashMap<>();
     ArrayNode items = Json.arr();
+    Map<String, Db.Row> policies = new HashMap<>(); // ASM-09: dropped questions and multiple-correct keys, recorded with a reason
+    for (var pol : Db.query(c, "SELECT * FROM question_key_policies WHERE test_id = ?", a.str("test_id"))) policies.put(pol.str("question_id"), pol);
     for (var it : Db.query(c, """
         SELECT ai.position, ai.question_id, ai.question_version, qv.qtype, qv.answer_key, ci.subject, ci.concept_code
         FROM attempt_items ai JOIN question_versions qv ON qv.question_id = ai.question_id AND qv.version = ai.question_version
@@ -229,6 +235,14 @@ public final class AssessmentModule {
         WHERE ai.attempt_id = ? ORDER BY ai.position""", aid)) {
       var key = ScoringEngine.Key.fromJson(it.str("qtype"), it.json("answer_key"));
       var s = ScoringEngine.score(key, responses.get(it.str("question_id")), scheme);
+      Db.Row pol = policies.get(it.str("question_id")); String applied = null;
+      if (pol != null) switch (pol.str("policy")) {
+        case "DROP_EXCLUDE" -> { s = new ScoringEngine.ItemScore(java.math.BigDecimal.ZERO, java.math.BigDecimal.ZERO, ScoringEngine.score(key, null, scheme).outcome()); applied = "DROPPED_EXCLUDED"; }
+        case "DROP_AWARD_ALL" -> { s = ScoringEngine.score(key, keyAsAnswer(key), scheme); applied = "DROPPED_FULL_MARKS"; }
+        case "ACCEPT_ANY_OF" -> { for (JsonNode alt : pol.json("extra_keys")) { var alternative = ScoringEngine.score(ScoringEngine.Key.fromJson(it.str("qtype"), alt), responses.get(it.str("question_id")), scheme);
+            if (alternative.marks().compareTo(s.marks()) > 0) { s = alternative; applied = "ALTERNATIVE_KEY_ACCEPTED"; } } }
+        default -> { }
+      }
       total = total.add(s.marks()); max = max.add(s.max());
       if (s.marks().signum() < 0) negLoss = negLoss.add(s.marks().negate());
       counts.merge(s.outcome().name(), 1, Integer::sum);
@@ -240,6 +254,7 @@ public final class AssessmentModule {
       ObjectNode in = s.toJson();
       in.put("position", it.integer("position")); in.put("questionId", it.str("question_id")); in.put("questionVersion", it.integer("question_version"));
       in.put("subject", it.str("subject")); in.put("conceptCode", it.str("concept_code"));
+      if (pol != null) in.put("keyPolicy", pol.str("policy")).put("keyPolicyApplied", applied).put("keyPolicyReason", pol.str("reason"));
       items.add(in);
     }
     ObjectNode result = Json.obj();
@@ -254,7 +269,13 @@ public final class AssessmentModule {
     return new Scored(total, max, result);
   }
 
-  static void finalizeAttempt(Connection c, Db.Row a, String status) throws Exception {
+  /** The answer the key itself would give (used to award full marks for a dropped question). */
+  static JsonNode keyAsAnswer(ScoringEngine.Key k) {
+    if (k.qtype().equals("NUMERIC")) return Json.obj().put("value", k.value().toPlainString());
+    ArrayNode sel = Json.arr(); k.correctOptions().forEach(sel::add); return Json.obj().set("selected", sel);
+  }
+
+  public static void finalizeAttempt(Connection c, Db.Row a, String status) throws Exception {
     UUID aid = a.uuid("id");
     Scored sc = scoreAttempt(c, a);
     BigDecimal total = sc.total(), max = sc.max(); ObjectNode result = sc.result();

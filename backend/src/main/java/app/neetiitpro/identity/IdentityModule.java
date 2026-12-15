@@ -281,6 +281,8 @@ public final class IdentityModule {
     boolean linked = db.tx(c -> Db.one(c, "SELECT 1 FROM parent_links WHERE parent_id = ? AND student_id = ? AND status = 'APPROVED' AND tenant_id = ?",
         p.userId(), studentId, p.tenantId()).isPresent());
     if (!linked) throw ApiException.notFound("Child");
+    boolean progress = db.tx(c -> app.neetiitpro.classroom.TeachingExtrasModule.shares(c, studentId, "progress"));
+    if (!progress) return Json.obj().put("notShared", true).put("note", "Your child has chosen not to share learning progress.");
     return childSummary.apply(studentId);
   }
 
