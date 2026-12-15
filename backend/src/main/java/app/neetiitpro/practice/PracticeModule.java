@@ -105,12 +105,12 @@ public final class PracticeModule {
       if (pick == null) {
         out.putNull("question");
         out.put("message", "You have answered every available question here correctly. More reviewed questions will appear as the bank grows.");
-      } else out.set("question", localize(c, clientQuestion(pick), ctx.query("lang")));
+      } else { ObjectNode cq = localize(c, clientQuestion(pick), ctx.query("lang")); cq.put("previousYear", app.neetiitpro.learner.StudyToolsModule.pyqLabel(c, pick.str("question_id"))); out.set("question", cq); }
       return out;
     });
   }
 
-  private Db.Row visibleQuestion(Connection c, Principal p, String qid) throws Exception {
+  public static Db.Row visibleQuestion(Connection c, Principal p, String qid) throws Exception {
     return Db.one(c, "SELECT qv.*, ci.concept_code, ci.subject, ci.academic_status " + VISIBLE_QUESTIONS + " AND qv.question_id = ?",
         p.tenantId(), p.demoContentEnabled(), qid).orElseThrow(() -> ApiException.notFound("Question"));
   }

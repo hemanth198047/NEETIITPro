@@ -60,6 +60,7 @@ public final class App implements AutoCloseable {
     new app.neetiitpro.launch.LaunchModule(db, identity).register(http);
     new app.neetiitpro.launch.QualityModule(db, identity).register(http);
     new app.neetiitpro.curriculum.SyllabusModule(db, identity).register(http);
+    new app.neetiitpro.learner.StudyToolsModule(db, identity).register(http);
     ai = new app.neetiitpro.ai.AiModule(db, identity, app.neetiitpro.ai.AiModule.Config.fromEnv(System.getenv()));
     ai.register(http);
     new app.neetiitpro.notify.NotificationModule(db, identity, new app.neetiitpro.notify.DevLoggingPushAdapter()).register(http);
