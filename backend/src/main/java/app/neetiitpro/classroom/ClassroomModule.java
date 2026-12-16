@@ -135,8 +135,15 @@ public final class ClassroomModule {
   }
 
   // ------------------------------------------------------------------ live sessions (provider seam: manual link only)
+  /** DBT-01 live-class adapter: LIVE_PROVIDER=jitsi with JITSI_BASE_URL (https, ideally the institute's own Jitsi server) generates an unguessable room per session. */
+  static final String JITSI = System.getenv("LIVE_PROVIDER") != null && System.getenv("LIVE_PROVIDER").trim().equals("jitsi") && System.getenv("JITSI_BASE_URL") != null && System.getenv("JITSI_BASE_URL").startsWith("https://")
+      ? System.getenv("JITSI_BASE_URL").replaceAll("/+$", "") : null;
+  static String jitsiRoom() { byte[] b = new byte[15]; new java.security.SecureRandom().nextBytes(b); return JITSI + "/NEETIITPro-" + java.util.HexFormat.of().formatHex(b); }
+
   private Object provider(Http.Ctx ctx) {
     id.require(ctx);
+    if (JITSI != null) return Json.obj().put("provider", "JITSI").put("integrated", true).put("server", JITSI)
+        .put("note", "Sessions get a private Jitsi room automatically (a teacher may still paste another link). Recording and captions depend on the Jitsi server's set-up.");
     return Json.obj().put("provider", "MANUAL_LINK").put("integrated", false)
         .put("note", "No live-streaming provider is connected. A teacher pastes a meeting link from a tool the institute already uses; NEETIITPro only schedules, shows the link to class members and records attendance. Streaming, recording and captions are not provided by NEETIITPro.");
   }
@@ -154,11 +161,11 @@ public final class ClassroomModule {
     String title = b.path("title").asText("").trim();
     if (title.length() < 3 || title.length() > 120) throw ApiException.badRequest("title must be 3-120 characters");
     if (!ends.isAfter(starts) || Duration.between(starts, ends).toHours() > 8) throw ApiException.badRequest("A session must end after it starts and last at most 8 hours");
-    String url = https(b.path("joinUrl").asText(null), "joinUrl");
+    String given = https(b.path("joinUrl").asText(null), "joinUrl"); String url = given == null && JITSI != null ? jitsiRoom() : given;
     return db.tx(c -> {
       if (!AssignmentModule.mayManageClass(c, p, cid)) throw ApiException.notFound("Class");
       UUID sid = UUID.randomUUID();
-      Db.update(c, "INSERT INTO class_sessions(id, tenant_id, class_id, title, starts_at, ends_at, join_url, created_by) VALUES (?,?,?,?,?,?,?,?)", sid, p.tenantId(), cid, title, starts, ends, url, p.userId());
+      Db.update(c, "INSERT INTO class_sessions(id, tenant_id, class_id, title, starts_at, ends_at, join_url, created_by, provider) VALUES (?,?,?,?,?,?,?,?,?)", sid, p.tenantId(), cid, title, starts, ends, url, p.userId(), given == null && JITSI != null ? "JITSI" : "MANUAL_LINK");
       ctx.status(201);
       return Json.obj().put("id", sid.toString());
     });
