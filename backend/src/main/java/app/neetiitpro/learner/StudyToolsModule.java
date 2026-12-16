@@ -363,7 +363,7 @@ public final class StudyToolsModule {
   }
   static ObjectNode alts(Connection c, String qid, boolean approvedOnly) throws Exception {
     ArrayNode arr = Json.arr();
-    for (var r : Db.query(c, "SELECT a.*, u.display_name AS author, v.display_name AS reviewer FROM question_alt_solutions a JOIN users u ON u.id = a.author_id LEFT JOIN users v ON v.id = a.reviewer_id WHERE question_id = ? AND (NOT ? OR status = 'APPROVED') ORDER BY id", qid, approvedOnly))
+    for (var r : Db.query(c, "SELECT a.*, u.display_name AS author, v.display_name AS reviewer FROM question_alt_solutions a JOIN users u ON u.id = a.author_id LEFT JOIN users v ON v.id = a.reviewer_id WHERE a.question_id = ? AND (NOT ? OR a.status = 'APPROVED') ORDER BY a.id", qid, approvedOnly))
       arr.addObject().put("id", ((Number) r.get("id")).longValue()).put("questionVersion", r.integer("question_version")).put("methodTitle", r.str("method_title")).put("body", r.str("body")).put("status", r.str("status")).put("author", r.str("author")).put("reviewer", r.str("reviewer"));
     ObjectNode o = Json.obj(); o.set("methods", arr); return o;
   }
