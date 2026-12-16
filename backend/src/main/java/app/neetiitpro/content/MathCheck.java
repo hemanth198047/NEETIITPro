@@ -79,8 +79,12 @@ public final class MathCheck {
       }
       return v;
     }
-    double factor() { double b = unary(); if (i < s.length() && s.charAt(i) == '^') { i++; return Math.pow(b, factor()); } return b; }
-    double unary() { if (i < s.length() && s.charAt(i) == '-') { i++; return -unary(); } if (i < s.length() && s.charAt(i) == '+') { i++; return unary(); } return atom(); }
+    /** Unary minus binds looser than '^' (so -x^2 is -(x^2)); the exponent itself may carry a sign (2^-1). */
+    double factor() {
+      if (i < s.length() && s.charAt(i) == '-') { i++; return -factor(); }
+      if (i < s.length() && s.charAt(i) == '+') { i++; return factor(); }
+      double b = atom(); if (i < s.length() && s.charAt(i) == '^') { i++; return Math.pow(b, factor()); } return b;
+    }
     double atom() {
       if (i >= s.length()) throw new IllegalArgumentException("Expression ends too early");
       char ch = s.charAt(i);
