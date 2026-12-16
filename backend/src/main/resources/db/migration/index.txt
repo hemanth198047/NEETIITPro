@@ -15,3 +15,4 @@ V014__commerce_security_privacy.sql
 V015__notices_tax_legal.sql
 V016__launch_quality.sql
 V017__completion.sql
+V018__scorecard_depth.sql

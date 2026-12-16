@@ -169,6 +169,8 @@ public final class AssessmentModule {
     JsonNode answer = b.get("answer");
     boolean marked = b.path("markedForReview").asBoolean(false);
     long seq = b.path("clientSeq").asLong(0);
+    String confidence = b.hasNonNull("confidence") ? b.get("confidence").asText() : null;
+    if (confidence != null && !Set.of("LOW", "MEDIUM", "HIGH").contains(confidence)) throw ApiException.badRequest("confidence must be LOW, MEDIUM or HIGH");
     UUID eventId;
     try { eventId = b.hasNonNull("clientEventId") ? UUID.fromString(b.get("clientEventId").asText()) : null; }
     catch (IllegalArgumentException e) { throw ApiException.badRequest("clientEventId must be a UUID"); }
@@ -192,10 +194,10 @@ public final class AssessmentModule {
         if (ins == 0) return Json.obj().put("saved", true).put("duplicate", true).put("serverNow", Instant.now().toString());
       }
       int changed = Db.update(c, """
-          INSERT INTO attempt_responses(attempt_id, question_id, answer, marked_for_review, client_seq) VALUES (?,?,?::jsonb,?,?)
+          INSERT INTO attempt_responses(attempt_id, question_id, answer, marked_for_review, client_seq, confidence) VALUES (?,?,?::jsonb,?,?,?)
           ON CONFLICT (attempt_id, question_id) DO UPDATE SET answer = EXCLUDED.answer, marked_for_review = EXCLUDED.marked_for_review,
-            client_seq = EXCLUDED.client_seq, updated_at = now() WHERE attempt_responses.client_seq < EXCLUDED.client_seq""",
-          a.uuid("id"), qid, answer == null || answer.isNull() ? null : answer, marked, seq);
+            client_seq = EXCLUDED.client_seq, confidence = EXCLUDED.confidence, updated_at = now() WHERE attempt_responses.client_seq < EXCLUDED.client_seq""",
+          a.uuid("id"), qid, answer == null || answer.isNull() ? null : answer, marked, seq, confidence);
       return Json.obj().put("saved", true).put("applied", changed > 0).put("serverNow", Instant.now().toString())
           .put("deadlineAt", a.instant("deadline_at").toString());
     });
@@ -329,6 +331,7 @@ public final class AssessmentModule {
       var r = resp.get(q.str("question_id"));
       it.set("answer", r == null ? null : r.json("answer"));
       it.put("markedForReview", r != null && r.bool("marked_for_review"));
+      it.put("confidence", r == null ? null : r.str("confidence"));
       if (release) { // keys and solutions only after the attempt is final
         it.set("scored", scored.get(q.str("question_id")));
         it.set("answerKey", q.json("answer_key"));
