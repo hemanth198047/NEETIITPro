@@ -9,7 +9,8 @@
 		-Server
 	}
 	request_body {
-		max_size 12MB
+		# media uploads are base64 JSON: a 15 MB audio clip is about 20 MB
+		max_size 22MB
 	}
 	reverse_proxy app:8080 {
 		# Caddy sets X-Forwarded-For; the app believes it only from TRUSTED_PROXIES (Caddy's fixed address).

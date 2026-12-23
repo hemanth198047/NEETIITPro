@@ -153,4 +153,17 @@ class ContentToolsIT {
     assertTrue(pub.body().contains("స్వాగతం"));
     PlanningIT.sql("DELETE FROM ui_strings WHERE key = '" + key + "' AND language = 'te'");
   }
+
+  @Test void largeUploadsArriveWholeAndOversizedRequestsAreRefused() throws Exception {
+    byte[] big = new byte[1_500_000]; new java.util.Random(7).nextBytes(big);
+    byte[] sig = {(byte) 0x89, 'P', 'N', 'G', 13, 10, 26, 10}; System.arraycopy(sig, 0, big, 0, sig.length);
+    var up = call("POST", "/api/v1/studio/assets", AUTHOR, image(Base64.getEncoder().encodeToString(big)));
+    assertEquals(201, up.status(), "a 1.5 MB image (2 MB base64) is not cut short: " + up.body());
+    var served = raw("/api/v1/assets/" + up.body().get("id").asText(), STUDENT);
+    assertEquals(big.length, served.body().length);
+    String huge = "{\"body\":\"" + "x".repeat(1_100_000) + "\"}";
+    var r = HttpClient.newHttpClient().send(HttpRequest.newBuilder(URI.create(ApiSupport.baseUrl() + "/api/v1/me/notes")).header("Authorization", "Bearer " + ApiSupport.token(STUDENT))
+        .header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(huge)).build(), HttpResponse.BodyHandlers.ofString());
+    assertEquals(413, r.statusCode(), "other requests keep the 1 MB limit, and say so");
+  }
 }

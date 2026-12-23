@@ -85,8 +85,22 @@ public final class Http {
     }
     String routeTemplate = "unmatched";
     private byte[] raw;
-    /** The exact request bytes (at most 1 MB). Signatures cover these bytes, so they must be checked before the JSON is parsed. */
-    public byte[] rawBody() throws IOException { if (raw == null) raw = ex.getRequestBody().readNBytes(1_000_000); return raw; }
+    /** Most requests are small; media uploads (base64 JSON) may be larger. A body over the limit is refused, never cut short. */
+    public static final int MAX_BODY = 1_000_000, MAX_UPLOAD_BODY = 21_500_000; // 15 MB audio as base64 is about 20 MB
+    int bodyLimit() { return "/api/v1/studio/assets".equals(routeTemplate) ? MAX_UPLOAD_BODY : MAX_BODY; }
+    /** The exact request bytes. Signatures cover these bytes, so they must be checked before the JSON is parsed. */
+    public byte[] rawBody() throws IOException {
+      if (raw == null) {
+        int limit = bodyLimit();
+        String cl = header("Content-Length");
+        if (cl != null) { try { if (Long.parseLong(cl.trim()) > limit) throw tooLarge(limit); } catch (NumberFormatException e) { throw ApiException.badRequest("Invalid Content-Length"); } }
+        byte[] b = ex.getRequestBody().readNBytes(limit + 1);
+        if (b.length > limit) throw tooLarge(limit);
+        raw = b;
+      }
+      return raw;
+    }
+    private static ApiException tooLarge(int limit) { return new ApiException(413, "PAYLOAD_TOO_LARGE", "The request is larger than " + (limit / 1_000_000) + " MB."); }
     public JsonNode body() throws IOException {
       if (body == null) {
         byte[] b = rawBody();
