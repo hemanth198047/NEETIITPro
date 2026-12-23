@@ -404,9 +404,12 @@ public final class TeachingExtrasModule {
         var sc = AssessmentModule.scoreAttempt(c, a); BigDecimal old = a.get("score") == null ? BigDecimal.ZERO : new BigDecimal(a.str("score"));
         int cmp = sc.total().compareTo(old); if (cmp > 0) up++; else if (cmp < 0) down++; else same++;
         changes.addObject().put("attemptId", a.str("id")).put("oldScore", old.toPlainString()).put("newScore", sc.total().toPlainString());
-        if (dry || cmp == 0 && sc.max().compareTo(a.get("max_score") == null ? BigDecimal.ZERO : new BigDecimal(a.str("max_score"))) == 0) continue;
-        int v = Db.one(c, "SELECT question_version FROM attempt_items WHERE attempt_id = ? AND question_id = ?", a.uuid("id"), qid).map((r) -> r.integer("question_version")).orElse(0);
+        if (dry) continue;
+        // always store the re-scored result: even when the marks stay the same, the student must see the policy and its reason on the question
         Db.update(c, "UPDATE test_attempts SET score = ?, max_score = ?, result = ?::jsonb, row_version = row_version + 1 WHERE id = ?", sc.total(), sc.max(), sc.result(), a.uuid("id"));
+        boolean marksChanged = cmp != 0 || sc.max().compareTo(a.get("max_score") == null ? BigDecimal.ZERO : new BigDecimal(a.str("max_score"))) != 0;
+        if (!marksChanged) continue;
+        int v = Db.one(c, "SELECT question_version FROM attempt_items WHERE attempt_id = ? AND question_id = ?", a.uuid("id"), qid).map((r) -> r.integer("question_version")).orElse(0);
         if (v > 0) Db.update(c, "INSERT INTO attempt_regrades(attempt_id, question_id, from_version, to_version, old_score, new_score, reason, actor_id) VALUES (?,?,?,?,?,?,?,?)", a.uuid("id"), qid, v, v, old, sc.total(), "Key policy " + policy + ": " + reason, p.userId());
         Db.update(c, "INSERT INTO attempt_events(attempt_id, event_type, payload) VALUES (?, 'REGRADED', ?::jsonb)", a.uuid("id"), Json.obj().put("question", qid).put("policy", policy).put("old", old.toPlainString()).put("new", sc.total().toPlainString()));
       }

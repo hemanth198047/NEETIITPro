@@ -107,7 +107,9 @@ class TeachingExtrasIT {
     String ptext = paper.body().toString();
     for (String f : new String[] {"answerKey", "solution", "whyWrong", "hint"}) assertFalse(ptext.contains("\"" + f), "the paper has no " + f);
     JsonNode pq = paper.body().at("/questions/0");
-    ObjectNode answers = o(); answers.set(pq.get("id").asText(), pq.get("qtype").asText().equals("NUMERIC") ? o().put("value", "1") : o().set("selected", Json.arr().add(pq.at("/options/0/id").asText())));
+    // the student answered this question CORRECTLY on paper, so dropping it later leaves the marks unchanged: the reason must still be shown
+    JsonNode key = Json.parse(ApiSupport.db().tx(c -> app.neetiitpro.platform.Db.one(c, "SELECT qv.answer_key::text AS k FROM question_versions qv JOIN content_items ci ON ci.item_id = qv.question_id AND qv.version = ci.published_version WHERE qv.question_id = ?", pq.get("id").asText()).get().str("k")));
+    ObjectNode answers = o(); answers.set(pq.get("id").asText(), pq.get("qtype").asText().equals("NUMERIC") ? o().put("value", key.get("value").asText()) : o().set("selected", key.get("correct")));
     assertEquals(400, call("POST", "/api/v1/teacher/assignments/" + aid + "/omr", TEACHER, o().put("studentId", u2).set("answers", o().set("q-not-in-test", o().put("value", "1")))).status());
     assertEquals(409, call("POST", "/api/v1/teacher/assignments/" + aid + "/omr", TEACHER, o().put("studentId", u1).set("answers", answers)).status(), "s1 already sat it online");
     assertEquals(201, call("POST", "/api/v1/teacher/assignments/" + aid + "/omr", TEACHER, o().put("studentId", u2).set("answers", answers)).status());
@@ -133,8 +135,13 @@ class TeachingExtrasIT {
     assertEquals(before, call("GET", "/api/v1/attempts/" + paperAttempt, s2, null).body().at("/result/total/score").asText(), "a dry run changes nothing");
     assertEquals(200, call("POST", "/api/v1/teacher/tests/" + tid + "/key-policy", TEACHER, o().put("questionId", qid).put("policy", "DROP_AWARD_ALL").put("reason", "Two options were correct as printed")).status());
     var after = call("GET", "/api/v1/attempts/" + paperAttempt, s2, null).body();
-    boolean seen = false; for (JsonNode it : after.at("/result/items")) if (it.get("questionId").asText().equals(qid)) { assertEquals("DROPPED_FULL_MARKS", it.get("keyPolicyApplied").asText()); seen = true; }
+    boolean seen = false;
+    for (JsonNode it : after.at("/result/items")) if (it.get("questionId").asText().equals(qid)) {
+      assertNotNull(it.get("keyPolicyApplied"), "the policy is shown even though the marks did not change: " + it);
+      assertEquals("DROPPED_FULL_MARKS", it.get("keyPolicyApplied").asText()); assertEquals("Two options were correct as printed", it.get("keyPolicyReason").asText()); seen = true;
+    }
     assertTrue(seen);
+    assertEquals(before, after.at("/result/total/score").asText(), "a correct answer keeps its marks");
     for (JsonNode l : call("GET", "/api/v1/attempts/" + paperAttempt + "/scorecard", s2, null).body().at("/errorCauses/items")) assertNotEquals(qid, l.get("questionId").asText(), "a dropped question is not a lost question");
 
     var stats = call("GET", "/api/v1/teacher/assignments/" + aid + "/statistics", TEACHER, null).body();
