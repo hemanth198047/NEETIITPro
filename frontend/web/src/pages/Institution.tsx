@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { MyClassExtras } from "../components/MyClassExtras";
 import { api, get, post, put, SUBJECT_NAME } from "../api";
 import { useAuth } from "../auth";
 import { AiAdminCard, DoubtSuggest } from "../components/Ai";
@@ -137,6 +138,7 @@ export function ClassesPage() {
     <div className="page"><h1>Classes</h1><ErrorNote error={e ?? err} />
       {!list ? <Loading /> : list.classes.length === 0 ? <p className="empty">{staff ? "No classes yet. Create one below." : "You are not in a class yet. Your teacher adds you by email."}</p> : <ul className="list">{list.classes.map((c) => <li key={c.id}><div><button className="btn quiet" onClick={() => setOpen(c.id)}>{c.name}</button><div className="small muted">{c.students} student(s){c.campus ? ` · ${c.campus}` : ""}</div></div></li>)}</ul>}
       {staff ? <form onSubmit={async (ev) => { ev.preventDefault(); setErr(undefined); try { await post("/classes", { name }); setName(""); reload(); } catch (x) { setErr(x); } }}><h2>Create a class</h2><Field label="Class name" value={name} onChange={setName} width="20rem" /><button className="btn" disabled={name.trim().length < 2}>Create class</button></form> : null}
+      {has("STUDENT") && list ? <MyClassExtras classes={list.classes} /> : null}
       {att ? <section aria-labelledby="ma-h"><h2 id="ma-h">My attendance</h2><p>{att.attendedPercent ? `You attended ${att.attendedPercent} of counted sessions.` : `${att.sessionsMarked} session(s) marked so far.`} <span className="small muted">{att.note}</span></p></section> : null}
     </div>
   );

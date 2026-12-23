@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { ChannelSettings, SharingSettings } from "../components/AccountExtras";
 import { ApiError, get, post, put, uuid } from "../api";
 import { useAuth } from "../auth";
 import { ErrorNote, Loading, useLoad } from "../components/ui";
@@ -114,6 +115,8 @@ export function AccountPage() {
   return (
     <div className="page"><h1>Account, security and privacy</h1>
       <ErrorNote error={err} />
+      {has("STUDENT") ? <SharingSettings /> : null}
+      <ChannelSettings student={has("STUDENT")} />
       <section aria-labelledby="s-h"><h2 id="s-h">Two-step sign-in</h2>
         {sec.mfaEnabled ? <><p>On. Backup codes left: <strong>{sec.backupCodesLeft}</strong>.{sec.backupCodesLeft <= 3 ? " Turn it off and on again to get new codes." : ""}</p>
           {sec.mfaRequiredForYou ? <p className="small muted">Your role requires it, so it cannot be turned off.</p> : (

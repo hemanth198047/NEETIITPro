@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { get, post, SUBJECT_NAME } from "../api";
 import { useAuth } from "../auth";
 import { ErrorNote, Loading, useLoad } from "../components/ui";
+import { ClassTools, ExamRoom } from "./TeachingExtras";
 
 const when = (s: string) => new Date(s).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST";
 
@@ -137,10 +138,12 @@ export function TeacherPage() {
       <h1>Teaching</h1>
       <p className="lede">Build tests from the approved question bank, schedule them for your students and review raw marks. Marks are never turned into ranks or percentiles.</p>
       <div className="modes" role="group" aria-label="Teaching sections">
-        {[["build", "Build a test"], ["assign", "Assignments"], ["regrade", "Regrade"]].map(([id, label]) => <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>)}
+        {[["build", "Build a test"], ["assign", "Assignments"], ["exam", "Exam room"], ["class", "Class tools"], ["regrade", "Regrade"]].map(([id, label]) => <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>)}
       </div>
       {tab === "build" ? <BuildTest onCreated={() => setN(n + 1)} /> : null}
       {tab === "assign" ? <Assignments key={n} /> : null}
+      {tab === "exam" ? <ExamRoom key={n} /> : null}
+      {tab === "class" ? <ClassTools /> : null}
       {tab === "regrade" ? <Regrade key={n} /> : null}
     </div>
   );

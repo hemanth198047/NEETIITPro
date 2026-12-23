@@ -238,10 +238,10 @@ public final class AssignmentModule {
       if (cls == null && !p.has(Role.INSTITUTE_ADMIN)) throw ApiException.forbidden("Results of an institute-wide assignment are for institute admins");
       if (cls != null && !mayManageClass(c, p, cls)) throw ApiException.notFound("Assignment");
       for (var s : Db.query(c, """
-          SELECT u.display_name, x.status, x.score, x.max_score, x.submitted_at FROM users u JOIN user_roles r ON r.user_id = u.id AND r.role = 'STUDENT'
+          SELECT u.id AS student_id, u.display_name, x.id AS attempt_id, x.status, x.score, x.max_score, x.submitted_at FROM users u JOIN user_roles r ON r.user_id = u.id AND r.role = 'STUDENT'
           LEFT JOIN test_attempts x ON x.user_id = u.id AND x.assignment_id = ? WHERE u.tenant_id = ? AND u.status = 'ACTIVE'
           AND (?::uuid IS NULL OR EXISTS (SELECT 1 FROM class_members cm WHERE cm.class_id = ?::uuid AND cm.student_id = u.id)) ORDER BY u.display_name""", aid, p.tenantId(), cls, cls)) {
-        ObjectNode n = rows.addObject(); n.put("student", s.str("display_name"));
+        ObjectNode n = rows.addObject(); n.put("student", s.str("display_name")).put("studentId", s.str("student_id")).put("attemptId", s.str("attempt_id"));
         n.put("status", s.str("status") == null ? "NOT_STARTED" : s.str("status")); n.put("score", s.str("score")); n.put("maxScore", s.str("max_score"));
         n.put("submittedAt", s.instant("submitted_at") == null ? null : s.instant("submitted_at").toString());
         if (s.str("score") != null && !s.str("status").equals("IN_PROGRESS")) { submitted++; sum = sum.add(new BigDecimal(s.str("score"))); }

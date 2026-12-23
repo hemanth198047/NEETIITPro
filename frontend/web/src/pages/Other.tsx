@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { WeeklySummary } from "../components/AccountExtras";
 import { ApiError, get, post, SUBJECT_NAME } from "../api";
 import { useAuth } from "../auth";
 import { DemoTag, ErrorNote, Loading, pct, useLoad } from "../components/ui";
@@ -173,6 +174,7 @@ function ChildSummary({ id }: { id: string }) {
   const [s, error] = useLoad(() => get<any>(`/parent/children/${id}/summary`), [id]);
   if (error) return <ErrorNote error={error} />;
   if (!s) return <Loading what="Loading summary" />;
+  if (s.notShared) return <section aria-labelledby="child-h"><h2 id="child-h">Your child's progress</h2><p className="notice">{s.note}</p><WeeklySummary id={id} /></section>;
   return (
     <section aria-labelledby="child-h">
       <h2 id="child-h">{s.studentName}</h2>
@@ -187,6 +189,7 @@ function ChildSummary({ id }: { id: string }) {
         <ul>{s.lessonProgressBySubject.map((l: any) => <li key={l.subject}>{SUBJECT_NAME[l.subject]}: {l.lessonsRead} read of {l.lessonsOpened} opened</li>)}</ul>}
       <h3>Tests</h3>
       {s.tests.length === 0 ? <p className="muted">No tests yet.</p> : <ul>{s.tests.map((t: any, i: number) => <li key={i}>{t.title}: {t.score} / {t.maxScore} ({new Date(t.submittedAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })})</li>)}</ul>}
+      <WeeklySummary id={id} />
       <h3>Areas to support</h3>
       {s.focusAreas.length === 0 ? <p className="muted">Nothing flagged right now.</p> : <ul>{s.focusAreas.map((f: any, i: number) => <li key={i}><strong>{f.concept}</strong>: {f.explanation}</li>)}</ul>}
     </section>
