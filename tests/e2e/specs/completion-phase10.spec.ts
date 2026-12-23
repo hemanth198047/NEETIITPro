@@ -49,7 +49,12 @@ test("a test result shows the scorecard with time, confidence and reasons for lo
   await go(page, "Tests");
   await page.getByRole("button", { name: /Start test|Take again/ }).first().click();
   await expect(page.getByRole("timer")).toBeVisible();
-  await page.locator("fieldset.options input").first().check();
+  // answer the first question that has options (numeric ones have none), and say how sure we are
+  for (let i = 0; i < 8; i++) {
+    const opt = page.locator("fieldset.options input").first();
+    if (await opt.count()) { await opt.check(); break; }
+    await page.getByRole("button", { name: "Save and next" }).click();
+  }
   await page.getByLabel("Certain").check();
   await expect(page.getByRole("status").filter({ hasText: "All answers saved" })).toBeVisible();
   await page.getByRole("button", { name: "Submit test" }).first().click();
@@ -83,7 +88,8 @@ test("an institute admin announces something and students see it until they dism
 });
 
 test("a student's community post appears only after a teacher approves it", async ({ page }) => {
-  const title = "E2E why is 45 degrees best " + Date.now();
+  // letters only: a long run of digits would be refused as a phone number (as it should be)
+  const title = "E2E why is forty five degrees best " + Math.random().toString(36).replace(/[^a-z]/g, "").slice(0, 8);
   await signIn(page, STUDENT);
   await go(page, "Community");
   await page.getByText("Start a new post").click();
@@ -105,7 +111,7 @@ test("a student's community post appears only after a teacher approves it", asyn
 });
 
 test("a student asks for help and an institute admin replies", async ({ page }) => {
-  const subject = "E2E cannot download notes " + Date.now();
+  const subject = "E2E cannot download notes " + Math.random().toString(36).replace(/[^a-z]/g, "").slice(0, 8);
   await signIn(page, STUDENT);
   await go(page, "Help and support");
   await page.getByLabel("Subject (5-140 characters)").fill(subject);

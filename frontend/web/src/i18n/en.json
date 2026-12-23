@@ -32,7 +32,7 @@
   "shell.brandSub": "NEET and JEE preparation",
   "shell.signOut": "Sign out",
   "shell.aiOff": "AI features: off. Everything here works without AI.",
-  "shell.language": "Language",
+  "shell.language": "Menu language",
   "shell.languageNote": "Menus and buttons switch language where an approved translation exists; everything else stays in English.",
   "page.notFound": "Page not found",
   "page.goStart": "Go to the start page",
