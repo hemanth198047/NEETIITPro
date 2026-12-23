@@ -39,7 +39,7 @@ test("a reviewer checks an answer key blind; an author translates a question and
   await signIn(page, "author@neetiitpro.local");
   await nav(page).getByRole("link", { name: "Quality checks" }).click();
   await page.getByRole("tab", { name: "Question translations" }).click();
-  await page.getByLabel("Question id").fill(qid); await page.getByLabel("Language").selectOption("te");
+  await page.getByLabel("Question id").fill(qid); await page.getByLabel("Language", { exact: true }).selectOption("te");
   await page.getByRole("button", { name: "Open" }).click();
   await page.getByLabel("Question (te)").fill("గాలి నిరోధం లేనప్పుడు ఏ రాశి స్థిరంగా ఉంటుంది?");
   await page.getByLabel("Option A").fill("నిలువు వేగం"); await page.getByLabel("Option B").fill("క్షితిజ సమాంతర వేగం"); await page.getByLabel("Option C").fill("వడి");
@@ -53,7 +53,7 @@ test("a reviewer checks an answer key blind; an author translates a question and
   await signIn(page, "reviewer@neetiitpro.local");
   await nav(page).getByRole("link", { name: "Quality checks" }).click();
   await page.getByRole("tab", { name: "Question translations" }).click();
-  await page.getByLabel("Question id").fill(qid); await page.getByLabel("Language").selectOption("te");
+  await page.getByLabel("Question id").fill(qid); await page.getByLabel("Language", { exact: true }).selectOption("te");
   await page.getByRole("button", { name: "Open" }).click();
   await page.getByRole("button", { name: "Approve" }).click();
   await expect(page.getByRole("listitem").filter({ hasText: "te: APPROVED" })).toContainText("approved by");

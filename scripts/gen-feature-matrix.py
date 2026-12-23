@@ -189,6 +189,6 @@ out += ["", "## Acceptance criteria by phase (summary)", "",
 "- **Phase 7**: optional AI behind evaluation gates.",
 "- **Phase 8**: payments, privacy review, security review, observability, load/restore/rollback tests, staging, store preparation.",
 "- **Phase 9**: complete reviewed official-syllabus content per advertised language, educator review, pilots, launch gates.",
-"- **Completion (10)**: the remaining coding work (study tools, deeper scorecards, teacher and parent extras, operations consoles, moderated community, content tools, real provider adapters tested against fakes). What is left needs people, accounts, devices or reviews (docs/STATUS.md).", ""]
+"- **Completion (10)**: study tools, deeper scorecards, teacher and parent extras, operations consoles, moderated community, content tools, real provider adapters tested against fakes, background delivery. Remaining code gaps and non-code dependencies: docs/STATUS.md.", ""]
 pathlib.Path(__file__).resolve().parent.parent.joinpath("docs/FEATURE_MATRIX.md").write_text("\n".join(out))
 print(len(F), "features;", dict(cnt))

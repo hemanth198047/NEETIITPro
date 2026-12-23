@@ -1,4 +1,46 @@
-# STATUS - Phase 8 checkpoint (awaiting user review)
+# STATUS - update 6 (completion work)
+
+**Nearly complete from a coding perspective.** Every feature in `docs/FEATURE_MATRIX.md` has been started (50 done at demo grade, 35 partial, 3 blocked, none unstarted). Most partial and blocked items wait for things code cannot supply (reviewed content, sign-off, the owner's accounts, devices, reviews). **A smaller set of real code gaps remains** (listed below under "Coding still open"). **NEETIITPro is not ready to launch:** the Launch page reports every exam as not ready, all lessons and questions are still unreviewed demo content, and no real provider has ever been used.
+
+## What this update adds
+- **Phase 9 (recreated after the environment was reset):** launch scope (NEET-UG, JEE Main, JEE Advanced 2027 in English, Hindi and Telugu), quality gates, per-subject sourcing decisions, attestations, readiness per exam; blind answer-key checks, question translations, audits, clarity signals and the pilot gap report; syllabus import, verification by a second person and sign-off. `docs/LAUNCH.md`.
+- **Learners:** study tools (bookmarks and collections, highlights, private notes, formula notebook, search, SM-2 flashcards, a daily set, alternate methods, previous-year labels for licensed questions only, study timer, milestones, an opt-in effort board), a deeper scorecard (estimated time per question, how sure vs how right, own reasons for lost marks), confidence in tests, lesson media (images with alt text, captioned videos with transcripts, audio, a projectile simulation, downloadable notes), sharing settings for parents, phone and channel choices.
+- **Teachers:** groups, rubrics, practice heatmap, office hours, weekly topic plan, extra time, printable paper, paper (OMR) answers confirmed by the student, key policies (drop or accept another answer), cohort statistics only from 10 attempts, students' scorecards.
+- **Parents:** weekly summary (screen and notification), limited by what the student shares.
+- **Institutes and platform:** announcements, feature switches, support requests, moderated community, audit viewer, provider health, usage, campuses, logo, read-only integration API with scoped keys.
+- **Content team:** media files (type-checked, alt text, rights), Markdown import preview, unit and formula checks, official source monitoring, interface translations (Hindi/Telugu, second-person approval, English fallback).
+- **Real providers, switched off:** SMTP email, Expo push (the app registers its token), a JSON SMS gateway, Razorpay Payment Links, Jitsi rooms. **Each was tested only against a fake local server** (Jitsi not at all) and needs the owner's account, credentials and approval.
+- **Background jobs:** notification delivery every 5 minutes with retries and no double sending, hourly reminders, Monday weekly summaries, optional source monitor.
+
+## Bugs found and fixed on the way (each now has a test)
+- Uploads over about 730 KB were silently cut at 1 MB and failed, including doubt photos well below their 2 MB limit; bodies over the limit are now refused with 413, media get 21.5 MB, doubt photos 3 MB, and the proxy allows 22 MB.
+- The page security policy would have blocked every lesson video; video hosts are now one list (`MEDIA_ORIGINS`) used by both the policy and lesson checks.
+- Erasure and the data export missed every table added after Phase 8 (notes, highlights, posts, support requests, phone).
+- A parent page crashed when the student had stopped sharing progress.
+- An institute admin could set a key policy on a shared platform test, changing other institutes' marks.
+- Interface strings were read from the wrong folder (would never have loaded); `-x^2` was evaluated as `(-x)^2`; an ambiguous SQL column broke alternate methods; notifications were sent inside a database transaction; two controls shared the name "Language".
+
+## Tests (this update, final build, fresh databases)
+- Backend: **229 passed, 0 failed** (`java backend/Build.java test`).
+- Browser: see `docs/TEST_REPORT.md` (final run on the final build).
+- Web typecheck and build, mobile typecheck and Android/iOS bundles, API contract (320 routes), production-mode start-up checks for the new settings: see TEST_REPORT.
+
+## Coding still open (honest list; none blocks trying the product)
+- Teaching: assign work to a group; generate remedial assignments (TCH-01).
+- Content: PDF/OCR import (CNT-07); translate page text beyond menus and a bilingual view (CNT-09); equations rendered on mobile, which shows plain text (CNT-05); antivirus scanning hook for uploads (DBT-01).
+- Assessments: linked-passage questions, JEE Advanced paired papers, fuller CBT fidelity (ASM-07).
+- Planning: calendar time blocks, school/coaching timetable, plans beyond today (LRN-01/03); offline storage screen and background sync on mobile (OFF-01).
+- Accounts: email-address verification (ID-06). AI: photo-doubt help, language help, authoring drafts (AI-02, optional).
+- Shared design tokens between web and mobile (ARC-03).
+
+## What only people, accounts or devices can do now
+1. **Content:** write or license, review and translate the lessons, questions and mock tests for every objective; enter and verify the official 2027 syllabi and exam profiles (`docs/LAUNCH.md`).
+2. **Decisions:** agree the launch gates; choose the source per exam and subject; confirm prices and GST with a CA; legal review of privacy, minors' consent and the notices.
+3. **Accounts (owner's approval):** SMTP mail, Expo/FCM/APNs, an SMS gateway with DLT registration, Razorpay, a Jitsi server, a video host; then a supervised first use of each.
+4. **Devices and platforms:** build and run the mobile app on Android and iOS (EAS project id, signing), screen-reader checks; run the Windows scripts; build and run the Docker production files on a staging server.
+5. **Reviews:** external security test; manual accessibility pass; a pilot with real learners.
+6. **Engineering choices that need network access the build sandbox lacks:** Spring Boot migration and generated typed clients (ARC-04).
+
 
 ## Phase 8 follow-up (owner's decisions of 2026-10-04)
 - **Teachers must use two-step sign-in** too (where the policy is on, i.e. outside dev).

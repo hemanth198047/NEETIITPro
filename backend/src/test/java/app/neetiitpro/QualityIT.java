@@ -63,6 +63,9 @@ class QualityIT {
     try { ApiSupport.forget(AUTHOR); assertEquals(403, call("POST", "/api/v1/studio/questions/" + qid + "/translations/hi/approve", AUTHOR, o()).status(), "the translator cannot approve their own work"); }
     finally { PlanningIT.sql("DELETE FROM user_roles WHERE role = 'CONTENT_REVIEWER' AND user_id = (SELECT id FROM users WHERE email = '" + AUTHOR + "')"); ApiSupport.forget(AUTHOR); }
     assertEquals("APPROVED", call("POST", "/api/v1/studio/questions/" + qid + "/translations/hi/approve", REVIEWER, o()).body().get("status").asText());
+    var en = call("GET", "/api/v1/studio/questions/" + qid + "/translations", AUTHOR, null).body().get("english");
+    assertNotNull(en, "the question's own author gets the English source to translate (the blind key check is not for them)");
+    assertTrue(en.get("options").size() >= 2); assertFalse(en.get("stem").asText().isBlank()); assertEquals(en.get("hints").size(), en.get("hintCount").asInt());
     var list = call("GET", "/api/v1/studio/questions/" + qid + "/translations", REVIEWER, null).body().get("translations").get(0);
     assertTrue(list.get("current").asBoolean()); assertEquals("प्रश्न", list.get("stem").asText());
     PlanningIT.sql("INSERT INTO question_versions(question_id, version, qtype, stem, options, answer_key, hints, solution, difficulty, expected_time_sec, cognitive_level, content_sha256) SELECT question_id, 2, qtype, stem || ' (edited)', options, answer_key, hints, solution, difficulty, expected_time_sec, cognitive_level, 'y' FROM question_versions WHERE question_id = '" + qid + "' AND version = 1");

@@ -112,7 +112,14 @@ public final class QualityModule {
       for (var t : Db.query(c, "SELECT t.*, a.display_name AS tr, r.display_name AS rv FROM question_translations t JOIN users a ON a.id = t.translator_id LEFT JOIN users r ON r.id = t.reviewer_id WHERE question_id = ? ORDER BY language", qid))
         arr.addObject().put("language", t.str("language")).put("status", t.str("status")).put("current", Objects.equals(t.integer("source_version"), ci.integer("published_version")))
             .put("stem", t.str("stem")).put("solution", t.str("solution")).put("translator", t.str("tr")).put("reviewer", t.str("rv")).set("options", t.json("options"));
-      ObjectNode out = Json.obj().put("publishedVersion", ci.integer("published_version")); out.set("translations", arr); return out;
+      ObjectNode out = Json.obj().put("publishedVersion", ci.integer("published_version")); out.set("translations", arr);
+      // the English being translated (translators need every field; option ids and the number of hints must be kept)
+      Db.one(c, "SELECT stem, options, hints, solution FROM question_versions WHERE question_id = ? AND version = ?", qid, ci.integer("published_version")).ifPresent((v) -> {
+        ObjectNode en = out.putObject("english").put("stem", v.str("stem")).put("solution", v.str("solution")).put("hintCount", v.json("hints") == null ? 0 : v.json("hints").size());
+        ArrayNode o = en.putArray("options"); if (v.json("options") != null) v.json("options").forEach((x) -> o.addObject().put("id", x.path("id").asText()).put("text", x.path("text").asText()));
+        en.set("hints", v.json("hints") == null ? Json.arr() : v.json("hints"));
+      });
+      return out;
     });
   }
 

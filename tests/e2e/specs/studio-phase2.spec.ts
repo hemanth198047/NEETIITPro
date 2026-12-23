@@ -79,7 +79,7 @@ test("learner reports a mistake, staff fix it with an explanation, learner sees 
 test("language choice falls back to English with a clear note when no reviewed translation exists", async ({ page }) => {
   await signIn(page, "student2@demo.neetiitpro.local");
   await page.goto("/lessons/lesson-phy-projectile");
-  await page.getByLabel("Language").selectOption("hi");
+  await page.getByLabel("Language", { exact: true }).selectOption("hi");
   await expect(page.getByText(/no reviewed hi translation/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Projectile Motion", level: 1 })).toBeVisible();
 });

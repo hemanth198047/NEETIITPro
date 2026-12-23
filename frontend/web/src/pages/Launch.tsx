@@ -118,9 +118,10 @@ function KeyChecks() {
 function QuestionTranslations() {
   const { has } = useAuth(); const [qid, setQid] = useState(""); const [lang, setLang] = useState("hi"); const [data, setData] = useState<any>(null); const [f, setF] = useState<any>(null);
   const [act, err, busy] = useAct();
-  const load = () => act(async () => { const d = await get<any>(`/studio/questions/${qid.trim()}/translations`); setData(d); const t = await get<any>(`/studio/questions/${qid.trim()}/key-check`).catch(() => null);
-    const cur = d.translations.find((x: any) => x.language === lang);
-    setF({ stem: cur?.stem ?? "", solution: cur?.solution ?? "", hints: [""], options: (cur?.options ?? t?.options ?? []).map((o: any) => ({ id: o.id, text: cur ? o.text : "", whyWrong: o.whyWrong ?? "" })) }); });
+  // the English source comes with the translations (the blind key-check endpoint is not for authors of the question)
+  const load = () => act(async () => { const d = await get<any>(`/studio/questions/${qid.trim()}/translations`); setData(d);
+    const cur = d.translations.find((x: any) => x.language === lang), en = d.english ?? { options: [], hintCount: 1 };
+    setF({ stem: cur?.stem ?? "", solution: cur?.solution ?? "", hints: Array.from({ length: Math.max(1, en.hintCount) }, () => ""), options: (cur?.options ?? en.options).map((o: any) => ({ id: o.id, text: cur ? o.text : "", whyWrong: o.whyWrong ?? "" })) }); });
   return (
     <section aria-labelledby="qt-h"><h2 id="qt-h">Question translations</h2>
       <p>Translations are of the published English version, keep the same options in the same order, and need a different person to approve. They expire when the English changes.</p>
@@ -131,6 +132,9 @@ function QuestionTranslations() {
       {data ? <ul className="list">{data.translations.map((t: any) => <li key={t.language}>{t.language}: {t.status}{t.current ? "" : " (out of date)"} · by {t.translator}{t.reviewer ? `, approved by ${t.reviewer}` : ""}
         {t.status === "DRAFT" && t.current && (has("CONTENT_REVIEWER") || has("CONTENT_APPROVER")) ? <> <button className="btn quiet" disabled={busy} onClick={() => act(async () => { await post(`/studio/questions/${qid.trim()}/translations/${t.language}/approve`); await load(); })}>Approve</button></> : null}</li>)}</ul> : null}
       {f && has("CONTENT_AUTHOR") ? <form onSubmit={(e) => { e.preventDefault(); act(async () => { await put(`/studio/questions/${qid.trim()}/translations/${lang}`, f); await load(); }); }}>
+        {data?.english ? <details><summary>English being translated</summary><p className="stem">{data.english.stem}</p>
+          <ol type="A">{data.english.options.map((o: any) => <li key={o.id}>{o.text}</li>)}</ol>
+          {data.english.hints.length ? <p className="small">Hints: {data.english.hints.join(" | ")}</p> : null}<p className="small">Solution: {data.english.solution}</p></details> : null}
         <div className="field"><label htmlFor="qt-stem">Question ({lang})</label><textarea id="qt-stem" rows={3} lang={lang} value={f.stem} onChange={(e) => setF({ ...f, stem: e.target.value })} /></div>
         {f.options.map((o: any, i: number) => <div className="field" key={o.id}><label htmlFor={`qt-o-${o.id}`}>Option {o.id}</label><input id={`qt-o-${o.id}`} lang={lang} value={o.text} onChange={(e) => setF({ ...f, options: f.options.map((x: any, j: number) => j === i ? { ...x, text: e.target.value } : x) })} /></div>)}
         <div className="field"><label htmlFor="qt-hint">Hints, one per line (same number as English)</label><textarea id="qt-hint" rows={2} lang={lang} value={f.hints.join("\n")} onChange={(e) => setF({ ...f, hints: e.target.value.split("\n") })} /></div>
