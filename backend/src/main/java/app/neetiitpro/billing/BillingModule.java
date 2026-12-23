@@ -189,6 +189,8 @@ public final class BillingModule {
       long ts = Instant.now().getEpochSecond();
       return processWebhook("razorpay", normalized, WebhookSigner.header(webhookSecret, ts, normalized));
     }
+    // Only the active provider's events are accepted: with Razorpay live, a "sandbox" event is refused even if correctly signed.
+    if (provider == null || !ctx.param("provider").equals(provider.name())) throw ApiException.notFound("Provider");
     return processWebhook(ctx.param("provider"), raw, ctx.header("X-Signature"));
   }
 

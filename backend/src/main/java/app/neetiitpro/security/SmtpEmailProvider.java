@@ -25,6 +25,8 @@ public final class SmtpEmailProvider implements EmailProvider {
   public SmtpEmailProvider(Db db, String host, int port, String user, String pass, String from, String tls) {
     if (host == null || host.isBlank() || from == null || !from.contains("@")) throw new IllegalStateException("SMTP_HOST and EMAIL_FROM are required for EMAIL_PROVIDER=smtp");
     if (!tls.matches("starttls|implicit|none")) throw new IllegalStateException("SMTP_TLS must be starttls, implicit or none");
+    if (tls.equals("none") && user != null && !user.isBlank() && !"localhost".equals(host) && !"127.0.0.1".equals(host))
+      throw new IllegalStateException("Refusing to send a password without TLS: SMTP_TLS=none is only for a mail server on this machine");
     this.db = db; this.host = host; this.port = port; this.user = user; this.pass = pass; this.from = from; this.tls = tls;
   }
   @Override public String name() { return "smtp"; }
@@ -51,7 +53,6 @@ public final class SmtpEmailProvider implements EmailProvider {
         c.cmd("EHLO neetiitpro", 250);
       }
       if (user != null && !user.isBlank()) {
-        if (tls.equals("none") && !"localhost".equals(host) && !"127.0.0.1".equals(host)) throw new IllegalStateException("Refusing to send a password without TLS");
         c.cmd("AUTH PLAIN " + Base64.getEncoder().encodeToString(("\0" + user + "\0" + pass).getBytes(StandardCharsets.UTF_8)), 235);
       }
       c.cmd("MAIL FROM:<" + from + ">", 250); c.cmd("RCPT TO:<" + to + ">", 250, 251); c.cmd("DATA", 354);

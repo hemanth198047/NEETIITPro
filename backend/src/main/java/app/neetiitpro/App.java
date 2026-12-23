@@ -72,7 +72,7 @@ public final class App implements AutoCloseable {
     String hook = System.getenv("PAYMENT_WEBHOOK_SECRET");
     if ((hook == null || hook.length() < 16) && cfg.appEnv().equals("dev")) hook = "sandbox-dev-webhook-secret"; // a built-in secret exists only in development
     billing = new app.neetiitpro.billing.BillingModule(db, identity, new app.neetiitpro.billing.SandboxProvider(), hook);
-    // Outside development, checkout stays off until a provider is named. Only the sandbox exists today, so PAYMENT_PROVIDER=sandbox is for staging rehearsals (no money moves).
+    // Outside development, checkout stays off until a provider is named. PAYMENT_PROVIDER=sandbox is for staging rehearsals (no money moves); razorpay needs the owner's account and approval.
     String payEnv = System.getenv("PAYMENT_PROVIDER"); // blank counts as unset
     String payProvider = payEnv == null || payEnv.isBlank() ? (cfg.appEnv().equals("dev") ? "sandbox" : "none") : payEnv.trim();
     billing.checkoutEnabled(payProvider.equals("sandbox"));
