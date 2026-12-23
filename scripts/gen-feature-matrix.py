@@ -159,6 +159,7 @@ UPD = {  # Phase 2 status changes: id -> (phase, status, evidence)
  "BIZ-02": (10, "PARTIAL", "DONE: everything in Phase 8 plus a Razorpay Payment Links adapter (checkout, refunds against the payment id, signed webhooks normalised into the same idempotent path, only the active provider's events accepted) tested against a FAKE server only (ProvidersIT). Real use needs the owner's Razorpay account, keys and approval"),
  "ID-06": (10, "PARTIAL", "DONE: password recovery links, security history and alerts (Phase 8), and an SMTP delivery adapter (refuses a password without TLS; tested against a fake server only). NOT DONE: email address verification; no real mail has been sent"),
  "ID-07": (10, "PARTIAL", "DONE (mechanisms): consents, guardian consent, export and erasure now covering study tools, classes, community, support and the phone number (PrivacyIT), retention purge. Needs professional review of Indian privacy and minors' consent obligations"),
+ "QA-01": (10, "PARTIAL", "229 backend tests, 42 browser tests (axe on every new screen; suite re-runnable), mobile typecheck + Android/iOS bundles, contract check, production start-up checks; no mobile device run, no CI service"),
  "A11-02": (10, "PARTIAL", "Test accommodations (extra time) and captions/transcripts for media added. Still NO screen-reader or device check on Android or iOS"),
 }
 EXTRA = [

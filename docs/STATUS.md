@@ -17,13 +17,14 @@
 - The page security policy would have blocked every lesson video; video hosts are now one list (`MEDIA_ORIGINS`) used by both the policy and lesson checks.
 - Erasure and the data export missed every table added after Phase 8 (notes, highlights, posts, support requests, phone).
 - A parent page crashed when the student had stopped sharing progress.
-- An institute admin could set a key policy on a shared platform test, changing other institutes' marks.
+- An institute admin could set a key policy on a shared platform test, changing other institutes' marks; and when a policy left a student's marks unchanged, the student never saw the dropped-question note.
+- An author could not translate their own question (the form took its options from the blind key-check, which rightly refuses the author).
 - Interface strings were read from the wrong folder (would never have loaded); `-x^2` was evaluated as `(-x)^2`; an ambiguous SQL column broke alternate methods; notifications were sent inside a database transaction; two controls shared the name "Language".
 
 ## Tests (this update, final build, fresh databases)
 - Backend: **229 passed, 0 failed** (`java backend/Build.java test`).
-- Browser: see `docs/TEST_REPORT.md` (final run on the final build).
-- Web typecheck and build, mobile typecheck and Android/iOS bundles, API contract (320 routes), production-mode start-up checks for the new settings: see TEST_REPORT.
+- Browser: **42 passed, 0 failed**, twice in a row (re-runnable).
+- Web typecheck and build, mobile typecheck and Android/iOS bundles, API contract (320 routes), and 15 production-mode start-up checks: all passed (`docs/TEST_REPORT.md`).
 
 ## Coding still open (honest list; none blocks trying the product)
 - Teaching: assign work to a group; generate remedial assignments (TCH-01).

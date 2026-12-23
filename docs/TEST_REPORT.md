@@ -1,4 +1,29 @@
-# Test report - Phase 8 checkpoint
+# Test report - update 6 (Phase 9 recreated + completion work)
+
+## Final runs - RAN (2026-12-23, final build, fresh databases)
+| Suite | Result |
+|---|---|
+| Backend `java backend/Build.java test` | **229 passed, 0 failed** (fresh `neetiitpro_test`). New: StudyToolsIT 8, ScorecardIT 1, TeachingExtrasIT 4, OpsIT 7, ContentToolsIT 6, ChannelsIT 2, ProvidersIT 5, NotificationDeliveryIT 3, PrivacyIT +1, MathCheckTest 3, ScorecardRulesTest 3, FlashcardScheduleTest 2, MediaPolicyTest 2, UiStringsTest 1; QualityIT, LaunchIT, SyllabusIT (Phase 9, recreated); stronger PlanningIT, DoubtsIT, QualityIT, NotificationIT assertions |
+| Browser `npx playwright test` (server `AI_ENABLED=true AI_PROVIDER=extractive`, fresh `neetiitpro`) | **42 passed, 0 failed, twice in a row on the same database** (re-runnable). New `completion-phase10.spec.ts` (6, with axe scans of every new screen) |
+| Web typecheck and build | passed; main bundle 466 kB (128 kB gzip), new pages load on demand |
+| Mobile typecheck, Metro bundles Android + iOS | passed (1.8 MB each) |
+| API contract | 320 routes in code = 320 in spec |
+| Production-mode start-up checks | 15 cases: defaults and all-valid real-provider settings start; every bad setting (SMTP without host, password without TLS to a remote host, bad SMTP port, unknown push or live provider, SMS over http, Razorpay without keys or webhook secret, Jitsi without URL, media origin with a path, bad job intervals) stops the server with a clear message |
+| A regression test proves its bug | the key-policy test was run with the fix removed: it failed ("the policy is shown even though the marks did not change"), and passed with the fix |
+
+## Failures met on the way (all fixed in the code, none by weakening a test)
+- Uploads over about 730 KB were cut at 1 MB (DoubtsIT's "over 2 MB" check had only passed because of that cut); now refused with 413 above per-route limits.
+- Key policy notes were not stored when marks did not change (intermittent: depended on whether the paper answer was right); the test now sets the correct answer on purpose.
+- Authors could not translate their own questions (browser test); the translations endpoint now carries the English.
+- Two controls named "Language" after the menu-language control was added (browser tests); renamed "Menu language" and the old specs use exact labels.
+- My own browser test used a timestamp in a community post title, which the server rightly refused as a phone number; the test now uses letters.
+- Earlier targeted runs found: an ambiguous SQL column (alternate methods), `-x^2` precedence, interface strings read from the wrong folder, export/erasure missing the new tables, a test-order dependence in ClassroomIT.
+
+## NOT run
+Any real provider (SMTP, Expo/FCM/APNs, SMS gateway, Razorpay, Jitsi, a video host); the source monitor against the real official sites; the mobile app on a device (push registration, study screen); Windows scripts; Docker images; screen readers; load tests for the new endpoints (the Phase 3/8 stress scripts were not re-run).
+
+Environment: Linux build sandbox (2 vCPU), JDK 21, Node 24, PostgreSQL 16, bundled Chromium. Only **RAN** items were executed.
+
 
 ## Phase 8 follow-up - RAN (2026-10-04)
 | Suite | Result |
