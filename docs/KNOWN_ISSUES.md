@@ -1,4 +1,4 @@
-# Known issues and limitations (Phase 7 checkpoint)
+# Known issues and limitations (current: coding complete)
 
 ## Content and curriculum (not software bugs; they gate any launch)
 - All lessons (4), questions (40), figures (8) and the practice test are **original demo content written by an AI agent; no subject expert has reviewed them**. They are labelled in the UI and database and must not be used as certified teaching or exam material.
@@ -108,7 +108,28 @@
 - **KI-56 Meetings:** a parent must type the child's and teacher's IDs (no directory); no calendar invite, notification or meeting link.
 - **KI-57 Class lifecycle gaps:** no archive or term roll-over UI, removing a student keeps their earlier results, and a student in several classes sees each assignment once per class they belong to.
 - **KI-58 Doubts routing is simple:** least-loaded teacher of the subject, no working-hours, leave or hand-over handling, no notification when a doubt is answered.
-- **KI-59 Parents have no attendance screen** (API only) and no weekly summary.
 
 ## Resolved in Phase 2
 KI-02 (token no longer in JSON for browsers), KI-03 (database-backed failure-only throttling), KI-04 (startup refuses SEED_DEMO_USERS outside dev), KI-09 (main bundle 321 kB / 94 kB gzip; KaTeX and studio load on demand).
+
+
+## Completion work (Phase 10): open items
+- **KI-83 Real providers never used for real.** SMTP email, Expo push, the JSON SMS gateway, Razorpay Payment Links and Jitsi rooms were tested only against fake local servers (or not at all, for Jitsi). Each needs the owner's account, credentials and approval, then a supervised first use. Until `EMAIL_PROVIDER=smtp` is set, password-reset emails are not delivered.
+- **KI-84 Mobile push never ran on a phone.** The app registers its Expo token only on a real device and only when the build has an EAS project id (`expo.extra.eas.projectId` in app.json, not set). Nothing about the mobile app has been run on a device.
+- **KI-85 Interface translation covers menus and buttons only.** Page text stays English; no Hindi or Telugu interface string has been written or approved yet, so the language choice currently changes nothing visible.
+- **KI-86 Time per question is an estimate** from when answers were saved (time spent reading an unsaved question is credited to the next saved one); the scorecard says so. Paper (OMR) attempts have no timing.
+- **KI-87 Teacher groups do not target work.** Groups organise students but assignments go to whole classes; remedial assignments are not generated.
+- **KI-88 Erasing an account deletes that person's community posts, including other people's replies to them.** Their own replies elsewhere are deleted too. Decide with the privacy review whether posts should be anonymised instead.
+- **KI-89 Imports:** Markdown lesson import is a preview only (copy into a new lesson); PDF and OCR import are not built.
+- **KI-90 No antivirus scanning** of uploaded media or doubt photos; files are accepted by their real type (sniffed), size and rights note only.
+- **KI-91 npm audit (mobile):** advisories for `cross-spawn` 7.0.6 (via Expo's build tools) and `css-what` 6.2.2 (via react-native-svg). Both were present before this work and are build-time or SVG-parsing dependencies; the suggested fix is a forced breaking upgrade, so it was not applied. Re-check when upgrading Expo.
+- **KI-92 Audit viewer:** "action starts with" treats `%` and `_` as wildcards (only within the admin's own scope).
+- **KI-93 Uploads are held in memory** (up to 21.5 MB per request, base64 JSON); many large uploads at once use a lot of memory. A streaming upload would be better before heavy media authoring.
+- **KI-94 Source monitor never fetched the real official sites** (blocked in the build sandbox). Some government sites refuse automated requests; a FAILED result then needs a person to check by hand.
+- **KI-95 Cohort statistics need at least 10 submitted attempts** (by design), so small classes never see them; the effort board is institute-wide only.
+- **KI-96 Phase 9 work was recreated** after the build environment was reset (same design, re-tested by QualityIT, LaunchIT, SyllabusIT and the Phase 9 browser spec in the final run). `docs/LAUNCH.md` was rewritten.
+- **KI-97 Live classes with Jitsi:** rooms are unguessable links but have no lobby, password or moderator set by NEETIITPro; use the institute's own Jitsi server with its own security settings. Recording and captions depend on that server.
+- **KI-98 Video hosts must be listed** in `MEDIA_ORIGINS`; lessons with videos from other hosts are refused when saved (otherwise the browser would refuse to play them).
+
+## Resolved by the completion work
+KI-59 (parents now have a weekly summary and attendance in it, limited by the student's sharing settings). Request bodies over the limit are now refused with 413 instead of being silently cut at 1 MB (found while adding uploads). Erasure and export now cover every table added since Phase 8.

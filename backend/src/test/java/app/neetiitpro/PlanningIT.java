@@ -94,7 +94,13 @@ class PlanningIT {
     assertEquals(51, plan.get("usableMinutes").asInt());
     assertEquals(plan.get("plannedMinutes").asInt() / 25 * 5, plan.get("breakMinutes").asInt());
     assertTrue(plan.get("items").size() >= 1);
-    for (JsonNode it : plan.get("items")) { assertFalse(it.get("why").asText().isBlank(), "every item says why"); assertEquals("PLANNED", it.get("status").asText()); }
+    for (JsonNode it : plan.get("items")) {
+      assertFalse(it.get("why").asText().isBlank(), "every item says why"); assertEquals("PLANNED", it.get("status").asText());
+      // PRG-02: the inputs the rule saw are stored with the item, so the recommendation can be explained later
+      assertEquals(PlanningModuleVersions.PLANNER, it.at("/evidence/rule").asText(), it.toString());
+      assertEquals(it.get("why").asText(), it.at("/evidence/why").asText());
+      assertFalse(it.at("/evidence/capturedAt").asText().isBlank());
+    }
     assertTrue(plan.get("note").asText().contains("No streaks"));
     var again = call("GET", "/api/v1/plan/today?date=" + day, s, null).body();
     assertFalse(again.get("generated").asBoolean());

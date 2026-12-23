@@ -29,6 +29,8 @@ class DoubtsIT {
     assertEquals(400, call("POST", "/api/v1/doubts", s, base.deepCopy().set("attachment", img("image/png", JPG))).status(), "declared type must match the bytes");
     assertEquals(400, call("POST", "/api/v1/doubts", s, base.deepCopy().set("attachment", img("image/jpeg", "<?php echo 1;".getBytes()))).status());
     assertEquals(400, call("POST", "/api/v1/doubts", s, base.deepCopy().set("attachment", img("image/png", new byte[2_100_000]))).status(), "over 2 MB");
+    byte[] phone = new byte[1_500_000]; byte[] sig = {(byte) 0x89, 'P', 'N', 'G', 13, 10, 26, 10}; System.arraycopy(sig, 0, phone, 0, sig.length);
+    assertEquals(201, call("POST", "/api/v1/doubts", s, base.deepCopy().set("attachment", img("image/png", phone))).status(), "a typical 1.5 MB phone photo is accepted (it used to be cut short at 1 MB)");
     assertEquals(400, call("POST", "/api/v1/doubts", s, base.deepCopy().set("attachment", o().put("contentType", "image/png").put("dataBase64", "***not base64***"))).status());
     var ok = call("POST", "/api/v1/doubts", s, base.deepCopy().set("attachment", img("image/png", PNG)));
     assertEquals(201, ok.status(), ok.body().toString());

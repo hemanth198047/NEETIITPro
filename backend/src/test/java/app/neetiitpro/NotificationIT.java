@@ -37,7 +37,8 @@ class NotificationIT {
     var a = call("POST", "/api/v1/me/devices", s, o().put("platform", "IOS").put("pushToken", tok));
     var b = call("POST", "/api/v1/me/devices", s, o().put("platform", "IOS").put("pushToken", tok));
     assertEquals(201, a.status()); assertEquals(a.body().get("id").asText(), b.body().get("id").asText(), "registering the same token again is a no-op");
-    assertTrue(a.body().get("note").asText().contains("not connected to a provider"));
+    assertFalse(a.body().get("pushConnected").asBoolean(), "tests run with the development push adapter");
+    assertTrue(a.body().get("note").asText().contains("development push adapter"), a.body().toString());
     assertEquals(404, call("DELETE", "/api/v1/me/devices/" + a.body().get("id").asText(), other, null).status());
     assertEquals(200, call("DELETE", "/api/v1/me/devices/" + a.body().get("id").asText(), s, null).status());
     assertEquals(401, ApiSupport.call("POST", "/api/v1/me/devices", null, o()).status());

@@ -86,8 +86,14 @@ public final class Http {
     String routeTemplate = "unmatched";
     private byte[] raw;
     /** Most requests are small; media uploads (base64 JSON) may be larger. A body over the limit is refused, never cut short. */
-    public static final int MAX_BODY = 1_000_000, MAX_UPLOAD_BODY = 21_500_000; // 15 MB audio as base64 is about 20 MB
-    int bodyLimit() { return "/api/v1/studio/assets".equals(routeTemplate) ? MAX_UPLOAD_BODY : MAX_BODY; }
+    public static final int MAX_BODY = 1_000_000, MAX_UPLOAD_BODY = 21_500_000, MAX_PHOTO_BODY = 3_000_000; // base64 adds a third: 15 MB audio is about 20 MB, a 2 MB photo about 2.8 MB
+    int bodyLimit() {
+      return switch (routeTemplate) {
+        case "/api/v1/studio/assets" -> MAX_UPLOAD_BODY;
+        case "/api/v1/doubts", "/api/v1/doubts/{did}/messages" -> MAX_PHOTO_BODY; // one photo of at most 2 MB is checked by the doubts module itself
+        default -> MAX_BODY;
+      };
+    }
     /** The exact request bytes. Signatures cover these bytes, so they must be checked before the JSON is parsed. */
     public byte[] rawBody() throws IOException {
       if (raw == null) {
