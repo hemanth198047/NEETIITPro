@@ -6,6 +6,33 @@ export default async function globalSetup() {
   const db = process.env.E2E_DB_NAME ?? "neetiitpro";
   if (!["neetiitpro", "neetiitpro_test"].includes(db) || (process.env.APP_ENV ?? "dev") !== "dev") throw new Error(`Refusing to reset state in database '${db}'`);
   const sql = `
+    -- Completion (V017/V018) first: these rows point at attempts, classes, assignments and e2e accounts that are removed below
+    DELETE FROM omr_entries WHERE student_id = 'b0000000-0000-0000-0000-000000000002' OR student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local')
+      OR assignment_id IN (SELECT id FROM test_assignments WHERE test_id IN (SELECT id FROM tests WHERE title LIKE 'E2E paper %'));
+    DELETE FROM assignment_accommodations WHERE student_id = 'b0000000-0000-0000-0000-000000000002' OR student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM rubric_scores WHERE class_id IN (SELECT id FROM classes WHERE name LIKE 'E2E class %') OR student_id = 'b0000000-0000-0000-0000-000000000002' OR student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM rubrics WHERE title LIKE 'E2E%';
+    DELETE FROM office_hour_bookings WHERE student_id = 'b0000000-0000-0000-0000-000000000002' OR student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM office_hours WHERE class_id IN (SELECT id FROM classes WHERE name LIKE 'E2E class %');
+    DELETE FROM class_group_members WHERE student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM community_reports WHERE reason LIKE 'E2E%' OR reporter_id = 'b0000000-0000-0000-0000-000000000002' OR reporter_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM community_posts WHERE title LIKE 'E2E%' OR author_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM community_replies WHERE body LIKE 'E2E%' OR author_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM support_tickets WHERE subject LIKE 'E2E%' OR user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
+    DELETE FROM announcements WHERE title LIKE 'E2E%';
+    DELETE FROM api_keys WHERE name LIKE 'E2E%';
+    DELETE FROM feature_flag_overrides WHERE tenant_id = (SELECT tenant_id FROM users WHERE email = 'admin@demo.neetiitpro.local');
+    UPDATE feature_flags SET enabled = (key <> 'leaderboard.enabled');
+    DELETE FROM bookmarks WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM highlights WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM private_notes WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM formula_notebook WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM flashcard_reviews WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM daily_sets WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM study_sessions WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM leaderboard_optin WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
+    DELETE FROM sharing_settings WHERE student_id = 'b0000000-0000-0000-0000-000000000002';
+    UPDATE users SET phone = NULL WHERE id = 'b0000000-0000-0000-0000-000000000002';
     DELETE FROM test_attempts WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
     DELETE FROM practice_responses WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
     DELETE FROM lesson_progress WHERE user_id = 'b0000000-0000-0000-0000-000000000002';
