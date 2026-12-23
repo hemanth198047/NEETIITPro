@@ -1,10 +1,13 @@
 import { ClarityAsk } from "../components/Clarity";
 import { useAuth } from "../auth";
 import { useEffect, useState } from "react";
-import { get, post, SUBJECT_NAME } from "../api";
+import { del, get, post, SUBJECT_NAME } from "../api";
 import { DemoTag, ErrorNote, Figure, FigureData, Loading, MathBlock, useLoad } from "../components/ui";
 import { Link } from "../router";
 import { ReportProblem } from "../components/ReportProblem";
+import { AudioBlock, ImageBlock, ProjectileSim, VideoBlock } from "../components/Media";
+import { BookmarkButton, QuickNote } from "../components/StudyBits";
+import { useAct } from "../components/kit";
 
 interface LessonRow { id: string; title: string; subject: string; conceptCode: string; version: number; academicStatus: string; progress: string | null }
 const PROGRESS: Record<string, string> = { OPENED: "Started", READ: "Read", RECALL_CHECKED: "Recall checked" };
@@ -88,6 +91,10 @@ function BlockView({ b, figures }: { b: Block; figures: Map<string, FigureData> 
       return <section aria-label={b.title}><h3>{b.title}</h3><ol>{b.steps.map((s: string, i: number) => <li key={i}>{s}</li>)}</ol></section>;
     case "mistake": return <div className="mistake"><p><b>Mistake:</b> {b.mistake}</p><p><b style={{ color: "var(--ok)" }}>Instead:</b> {b.fix}</p></div>;
     case "check": return <details className="check"><summary>{b.prompt}</summary><p>{b.answer}</p></details>;
+    case "image": return <ImageBlock b={b} />;
+    case "video": return <VideoBlock b={b} />;
+    case "audio": return <AudioBlock b={b} />;
+    case "simulation": return b.kind === "projectile" ? <ProjectileSim b={b} /> : <p>{b.textAlternative}</p>;
     default: return null;
   }
 }
@@ -102,6 +109,7 @@ export function LessonPage({ id }: { id: string }) {
   const [actionError, setActionError] = useState<unknown>();
   const [rating, setRating] = useState<number | null>(null);
   const isStudent = useAuth().has("STUDENT");
+  const [hlTick, setHlTick] = useState(0);
 
   useEffect(() => { if (lesson && !lesson.progress) post(`/lessons/${id}/progress`, { status: "OPENED" }).catch(() => undefined); }, [lesson, id]);
 
@@ -135,6 +143,12 @@ export function LessonPage({ id }: { id: string }) {
         <select id="lang" value={lang} onChange={(e) => setLang(e.target.value)}><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="te">తెలుగు (Telugu)</option></select>
       </div>
       {lesson.translationNote ? <div className="notice"><p>{lesson.translationNote}</p></div> : null}
+      <div className="row no-print" style={{ marginBottom: "1rem" }}>
+        {isStudent ? <><BookmarkButton itemType="LESSON" itemId={lesson.id} /><CopyFormulas lessonId={lesson.id} /></> : null}
+        <a className="btn quiet" href={`/api/v1/lessons/${encodeURIComponent(lesson.id)}/notes`} download={`${lesson.id}-notes.md`}>Download study notes</a>
+        <button className="btn quiet" onClick={() => window.print()}>Print</button>
+        {isStudent ? <QuickNote itemType="LESSON" itemId={lesson.id} /> : null}
+      </div>
       <div className="modes" role="group" aria-label="How much detail">
         {(["quick", "standard", "deep"] as Mode[]).map((m) => (
           <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>
@@ -154,10 +168,12 @@ export function LessonPage({ id }: { id: string }) {
         {sections.map((s) => (
           <section key={s.id} aria-labelledby={`sec-${s.id}`}>
             <h2 id={`sec-${s.id}`}>{s.title}</h2>
-            {s.blocks.map((b, i) => <BlockView key={i} b={b} figures={figures} />)}
+            <div data-section={s.id}>{s.blocks.map((b, i) => <BlockView key={i} b={b} figures={figures} />)}</div>
+            {isStudent ? <HighlightButton lessonId={lesson.id} sectionId={s.id} onSaved={() => setHlTick((t) => t + 1)} /> : null}
           </section>
         ))}
 
+        {isStudent ? <MyHighlights lessonId={lesson.id} tick={hlTick} /> : null}
         {lesson.body.flashcards?.length ? (
           <section aria-labelledby="fc">
             <h2 id="fc">Flashcards</h2>
@@ -220,5 +236,43 @@ export function LessonPage({ id }: { id: string }) {
         <p className="small muted" style={{ marginTop: "1.5rem" }}>Licence: {lesson.license}</p>
       </section>
     </article>
+  );
+}
+
+function CopyFormulas({ lessonId }: { lessonId: string }) {
+  const [msg, setMsg] = useState(""); const [act, err, busy] = useAct();
+  return <span><button className="btn quiet" disabled={busy} onClick={() => act(async () => { const r = await post<{ equationsInLesson: number; added: number }>("/me/formulas/from-lesson", { lessonId }); setMsg(r.equationsInLesson === 0 ? "This lesson has no formulas." : r.added ? `Copied ${r.added} formula(s) to your notebook.` : "Already in your notebook."); })}>Copy formulas</button>
+    {msg ? <span role="status" className="small"> {msg}</span> : null}<ErrorNote error={err} /></span>;
+}
+
+/** Saves the text selected inside one section as a private highlight. */
+function HighlightButton({ lessonId, sectionId, onSaved }: { lessonId: string; sectionId: string; onSaved(): void }) {
+  const [colour, setColour] = useState("YELLOW"); const [msg, setMsg] = useState(""); const [act, err, busy] = useAct(onSaved);
+  const save = () => {
+    const sel = window.getSelection(); const text = sel?.toString().trim() ?? "";
+    const root = document.querySelector(`[data-section="${CSS.escape(sectionId)}"]`);
+    if (!text || !sel || !root || !sel.anchorNode || !root.contains(sel.anchorNode)) { setMsg("Select some text in this section first, then press the button."); return; }
+    act(async () => { await post("/me/highlights", { lessonId, sectionId, excerpt: text.slice(0, 500), colour }); setMsg("Highlight saved."); sel.removeAllRanges(); });
+  };
+  return (
+    <div className="row small no-print">
+      <label>Colour <select value={colour} onChange={(e) => setColour(e.target.value)}>{["YELLOW", "GREEN", "BLUE", "PINK"].map((c) => <option key={c} value={c}>{c[0] + c.slice(1).toLowerCase()}</option>)}</select></label>
+      <button className="btn quiet" disabled={busy} onMouseDown={(e) => e.preventDefault()} onClick={save}>Highlight selected text</button>
+      {msg ? <span role="status">{msg}</span> : null}<ErrorNote error={err} />
+    </div>
+  );
+}
+
+function MyHighlights({ lessonId, tick }: { lessonId: string; tick: number }) {
+  const [d, , reload] = useLoad(() => get<{ highlights: { id: number; sectionId: string; excerpt: string; colour: string }[] }>(`/me/highlights?lessonId=${encodeURIComponent(lessonId)}`), [lessonId, tick]);
+  const [act, err] = useAct(reload);
+  if (!d || d.highlights.length === 0) return null;
+  const bg: Record<string, string> = { YELLOW: "#fff3b0", GREEN: "#d6f5d6", BLUE: "#d6e8ff", PINK: "#ffd9ec" };
+  return (
+    <section aria-labelledby="hl"><h2 id="hl">Your highlights</h2>
+      <ul className="list">{d.highlights.map((h) => <li key={h.id}><mark style={{ background: bg[h.colour], color: "#1a2530" }}>{h.excerpt}</mark>
+        <button className="btn quiet" onClick={() => act(() => del(`/me/highlights/${h.id}`))}>Remove</button></li>)}</ul>
+      <ErrorNote error={err} />
+    </section>
   );
 }
