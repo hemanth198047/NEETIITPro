@@ -54,8 +54,8 @@ public final class App implements AutoCloseable {
     String emailKind = env.getOrDefault("EMAIL_PROVIDER", "dev").trim();
     app.neetiitpro.security.EmailProvider email = switch (emailKind.isEmpty() ? "dev" : emailKind) {
       case "dev" -> new app.neetiitpro.security.DevEmailProvider(db);
-      case "smtp" -> new app.neetiitpro.security.SmtpEmailProvider(db, env.get("SMTP_HOST"), Integer.parseInt(env.getOrDefault("SMTP_PORT", "587")), env.get("SMTP_USER"), env.get("SMTP_PASSWORD"), env.get("EMAIL_FROM"),
-          env.getOrDefault("SMTP_TLS", "starttls"));
+      case "smtp" -> new app.neetiitpro.security.SmtpEmailProvider(db, env.get("SMTP_HOST"), port(setting(env, "SMTP_PORT", "587")), env.get("SMTP_USER"), env.get("SMTP_PASSWORD"), env.get("EMAIL_FROM"),
+          setting(env, "SMTP_TLS", "starttls"));
       default -> throw new IllegalStateException("EMAIL_PROVIDER must be dev or smtp");
     };
     if (!dev && !email.real()) app.neetiitpro.platform.Log.warn("email.dev_adapter_outside_dev", "note", "password reset emails are not delivered");
@@ -107,8 +107,9 @@ public final class App implements AutoCloseable {
     contentTools = new app.neetiitpro.content.ContentToolsModule(db, identity, cfg.seedDir(), app.neetiitpro.content.ContentToolsModule.httpFetcher());
     contentTools.register(http);
     // CUR-07: optional periodic source checks (SOURCE_MONITOR_HOURS, e.g. 24). Off unless set; results wait for a human decision.
-    String monitorHours = System.getenv("SOURCE_MONITOR_HOURS");
-    if (monitorHours != null && monitorHours.matches("[1-9][0-9]{0,3}")) {
+    String monitorHours = setting(System.getenv(), "SOURCE_MONITOR_HOURS", "");
+    if (!monitorHours.isEmpty() && !monitorHours.matches("[1-9][0-9]{0,3}")) throw new IllegalStateException("SOURCE_MONITOR_HOURS must be a whole number of hours (1-9999), or empty for off");
+    if (!monitorHours.isEmpty()) {
       var ses = java.util.concurrent.Executors.newSingleThreadScheduledExecutor((r) -> { Thread t = new Thread(r, "source-monitor"); t.setDaemon(true); return t; });
       ses.scheduleWithFixedDelay(() -> { try { contentTools.runSourceChecks(null); } catch (RuntimeException e) { app.neetiitpro.platform.Log.warn("sources.monitor_failed", "error", e.getClass().getSimpleName()); } },
           1, Long.parseLong(monitorHours) * 60, java.util.concurrent.TimeUnit.MINUTES);
@@ -168,5 +169,12 @@ public final class App implements AutoCloseable {
     app.migrateAndSeed();
     app.serve();
     Runtime.getRuntime().addShutdownHook(new Thread(() -> { Log.info("server.stopping"); app.close(); }));
+  }
+
+  /** A setting with a default; a blank value counts as unset. */
+  static String setting(java.util.Map<String, String> env, String key, String dflt) { String v = env.get(key); return v == null || v.isBlank() ? dflt : v.trim(); }
+  static int port(String v) {
+    try { int p = Integer.parseInt(v); if (p < 1 || p > 65535) throw new NumberFormatException(); return p; }
+    catch (NumberFormatException e) { throw new IllegalStateException("SMTP_PORT must be a port number (1-65535)"); }
   }
 }
