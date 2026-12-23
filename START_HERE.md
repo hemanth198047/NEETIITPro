@@ -1,6 +1,6 @@
 # NEETIITPro - start here
 
-A working local copy of the NEETIITPro learning platform for NEET-UG, JEE Main and JEE Advanced preparation (Phase 6 checkpoint). It runs on your own computer; nothing is deployed anywhere.
+A working local copy of the NEETIITPro learning platform for NEET-UG, JEE Main and JEE Advanced preparation (coding complete; content, reviews and real providers still to come). It runs on your own computer; nothing is deployed anywhere.
 
 **What you get:** sign-in with roles, lessons with figures and equations, practice with hints, timed tests with scoring and a repair plan, a study plan with spaced revision and an error notebook, a content studio, teaching tools (classes, assignments, attendance, doubts, meetings) and institute administration. **What you do not get:** a complete NEET/JEE syllabus. The 4 lessons and 40 questions are demo content that no subject expert has reviewed.
 
@@ -52,8 +52,11 @@ On a machine where Playwright's own browser can be downloaded, set `E2E_USE_PLAY
 4. Student -> Today's plan: fill in your study profile, take the baseline check, then see the plan; skip an item (a reason is required). Answer a practice question wrongly and look at the Error notebook.
 5. Admin (`admin@demo.neetiitpro.local`) -> Institute: add a student and note the temporary password; sign in as that student and you must choose a new password. Teacher -> Classes: create a class, add the student by email, schedule a session, mark attendance. Student -> Doubts: ask a doubt with a photo; teacher -> Doubts: tick Physics and answer it.
 6. Author -> Content studio -> Items: create a draft lesson, edit it with the block editor; submit; sign in as reviewer then approver to approve and publish. Nobody can approve their own work.
-7. **Phase 8:** any account -> **Account and privacy**: set up two-step sign-in with an authenticator app, look at sign-in activity, record consents, download your data, ask for deletion. Student -> **Plans** -> Buy -> the **sandbox** page ("no money moves") -> receipt -> ask for a refund; admin -> **Billing and privacy**: approve the refund, create coupons, grant a scholarship, approve deletion requests. Forgotten password: "Forgot your password?" on the sign-in page; in development the link appears at `/api/v1/dev/outbox?to=<email>` because no email is sent. **Prices are placeholders and no real payment or email provider exists.**
+7. **Phase 8:** any account -> **Account and privacy**: set up two-step sign-in with an authenticator app, look at sign-in activity, record consents, download your data, ask for deletion. Student -> **Plans** -> Buy -> the **sandbox** page ("no money moves") -> receipt -> ask for a refund; admin -> **Billing and privacy**: approve the refund, create coupons, grant a scholarship, approve deletion requests. Forgotten password: "Forgot your password?" on the sign-in page; in development the link appears at `/api/v1/dev/outbox?to=<email>` because no email is sent. **Prices are placeholders. Real payment, email, SMS and push adapters exist but are switched off; they need the owner's accounts and approval.**
 8. **Admission notices:** `author@neetiitpro.local` -> Manage notices -> create a draft with its source; `approver@neetiitpro.local` ticks "I opened the source..." and publishes; any student -> Admission notices. **Tax and prices:** `platform.admin@neetiitpro.local` -> Platform: enter GST details (only what your CA advises), confirm real prices, publish reviewed legal notices. Institute admin -> Billing and privacy -> Students' dates of birth.
+9. **Study tools:** `student@demo.neetiitpro.local` -> **Study tools**: today's set, flashcards (mark a lesson as read first), bookmarks, notes, formulas, search, study timer, milestones. On a lesson: ☆ Bookmark, Copy formulas, Highlight selected text, Download study notes. After a test: the **Scorecard** (time per question, how sure you were, why marks were lost).
+10. **Teaching extras:** `teacher@demo.neetiitpro.local` -> **Teaching** -> **Class tools** (topic heatmap, groups, rubrics, office hours, topic plan) and **Exam room** (scorecards, extra time, print the paper, enter paper answers, statistics, fix a key). **Community** -> Moderation.
+11. **Operations:** `admin@demo.neetiitpro.local` -> **Operations** (announcements, feature switches, campuses and logo, API keys, weekly summaries, usage, audit trail) and **Help and support** -> Requests to answer. Reviewers and approvers: **Content tools** (media files, Markdown import, unit and formula checks, alternate methods, previous-year marking, interface translations, official source checks).
 
 
 ## Optional AI (off by default)
@@ -63,7 +66,7 @@ Everything works without AI. To try the AI helpers without any external service,
 `AGENTS.md` (read first, for you or any AI tool) · `docs/STATUS.md` and `docs/HANDOFF.md` (what is done, what is next) · `docs/RUNBOOK.md` (operations) · `docs/MASTER_SPEC.md` (the full requirements) · `docs/FEATURE_MATRIX.md` (every feature, its phase and status) · `docs/KNOWN_ISSUES.md` (honest limitations).
 
 ## 6. Keep building on it
-It is a normal git repository (`git log` shows the history). Give `AGENTS.md` to Claude, Cursor or Codex, tell it to read the docs it lists, and say "proceed" only when you want the next phase. Use one branch per tool at a time.
+It is a normal git repository (`git log` shows the history). Give `AGENTS.md` to Claude, Cursor or Codex, tell it to read the docs it lists, and say what you want next. Use one branch per tool at a time.
 
 ## Safety notes
 Development passwords and demo accounts are for your own computer only. Never expose this server to the internet as it is: it has no HTTPS, no MFA and no password reset (see `docs/KNOWN_ISSUES.md`).
