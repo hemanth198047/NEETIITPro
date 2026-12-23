@@ -377,8 +377,10 @@ public final class OpsModule {
         ps.addObject().put("id", r.str("id")).put("title", r.str("title")).put("body", r.str("body")).put("author", r.str("display_name")).put("subject", r.str("subject"));
       for (var r : Db.query(c, "SELECT x.*, u.display_name, cp.title FROM community_replies x JOIN community_posts cp ON cp.id = x.post_id JOIN users u ON u.id = x.author_id WHERE cp.tenant_id = ? AND x.status = 'PENDING' ORDER BY x.created_at", p.tenantId()))
         rs.addObject().put("id", r.str("id")).put("post", r.str("title")).put("body", r.str("body")).put("author", r.str("display_name"));
-      for (var r : Db.query(c, "SELECT r.*, u.display_name FROM community_reports r JOIN users u ON u.id = r.reporter_id WHERE NOT r.resolved AND u.tenant_id = ? ORDER BY r.created_at", p.tenantId()))
-        rep.addObject().put("id", ((Number) r.get("id")).longValue()).put("targetType", r.str("target_type")).put("targetId", r.str("target_id")).put("reason", r.str("reason")).put("reporter", r.str("display_name"));
+      for (var r : Db.query(c, """
+          SELECT r.*, u.display_name, left(coalesce((SELECT cp.title || ': ' || cp.body FROM community_posts cp WHERE cp.id = r.target_id), (SELECT x.body FROM community_replies x WHERE x.id = r.target_id)), 300) AS excerpt
+          FROM community_reports r JOIN users u ON u.id = r.reporter_id WHERE NOT r.resolved AND u.tenant_id = ? ORDER BY r.created_at""", p.tenantId()))
+        rep.addObject().put("id", ((Number) r.get("id")).longValue()).put("targetType", r.str("target_type")).put("targetId", r.str("target_id")).put("reason", r.str("reason")).put("reporter", r.str("display_name")).put("excerpt", r.str("excerpt"));
       return out; });
   }
   /** decision: approve | reject | hide. Hiding resolves any open reports on the item. */
