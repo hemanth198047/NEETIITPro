@@ -22,13 +22,21 @@ One server is enough for a pilot: PostgreSQL 16, the NEETIITPro server (Java 21)
 | `MFA_ENCRYPTION_KEY` | required (16+ characters, use `openssl rand -base64 32`); the server **refuses to start** without it. Losing it makes every enrolled authenticator useless (people then need an admin reset) |
 | `MFA_REQUIRED_FOR_PRIVILEGED` | defaults to `true` outside dev: institute admins, platform admins and content staff must use two-step sign-in |
 | `PUBLIC_URL` | the https address; used in password-reset links |
-| `PAYMENT_PROVIDER` | `none` (default outside dev: checkout answers 503 `PAYMENTS_NOT_CONFIGURED`) or `sandbox` (staging rehearsal only, no money moves). Any other value stops the server: no real adapter exists yet |
+| `PAYMENT_PROVIDER` | `none` (default outside dev: checkout answers 503 `PAYMENTS_NOT_CONFIGURED`), `sandbox` (staging rehearsal only, no money moves) or `razorpay` (Payment Links; needs `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `PAYMENT_WEBHOOK_SECRET` = the webhook secret set in the Razorpay dashboard, with the webhook pointed at `/api/v1/billing/webhook/razorpay`). Tested only against a fake server; use only with the owner's account and approval. Any other value stops the server |
 | `PAYMENT_WEBHOOK_SECRET` | 16+ characters when a provider is set; without it webhooks answer 503 |
 | `METRICS_TOKEN` | 16+ characters; without it `/api/v1/metrics` does not exist outside dev |
 | `TRUSTED_PROXIES` | the proxy's address (set by the compose file). Only then is `X-Forwarded-For` believed; otherwise every user would share the proxy's address for rate limits |
 | `SEED_DEMO_USERS` | must stay `false`; demo accounts and the two demo institutes are never created outside dev |
 | `AI_*` | see docs/AI.md: a real model is refused without a passing evaluation report |
 | `GUARDIAN_CONSENT_FOR_MINORS` | defaults to `true` outside dev: students under 18 or with no recorded date of birth need a linked parent's consent first. Set only on legal advice (docs/LEGAL_REVIEW_PACK.md) |
+| `EMAIL_PROVIDER` | `dev` (default: nothing sent) or `smtp` with `SMTP_HOST`, `SMTP_PORT` (587), `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`, `SMTP_TLS` (`starttls` or `implicit`). **Without smtp, password-reset emails are not delivered** |
+| `PUSH_PROVIDER` | `dev` or `expo` (optional `EXPO_ACCESS_TOKEN`); the app must be built with an EAS project id |
+| `SMS_PROVIDER` | `dev` or `http` with `SMS_API_URL` (https), `SMS_API_KEY`, `SMS_SENDER`, `SMS_DLT_TEMPLATE_ID` (DLT registration is required in India) |
+| `LIVE_PROVIDER` | `manual` (teachers paste links) or `jitsi` with `JITSI_BASE_URL` (https; ideally the institute's own Jitsi server with its own security settings) |
+| `MEDIA_ORIGINS` | https origins lesson videos may come from, comma-separated; sent as the page's `media-src` and enforced when lessons are saved |
+| `NOTIFY_EVERY_MINUTES` | background delivery interval (default 5; 0 = off; then only the admin "run" button delivers) |
+| `SOURCE_MONITOR_HOURS` | re-check the official sources every N hours (empty = off); changes wait for an approver |
+| Request sizes | Caddy allows 22 MB bodies; the app allows 21.5 MB for media uploads, 3 MB for doubts with a photo, 1 MB elsewhere (413 above) |
 | Tax and prices | not settings but data: the platform admin enters them on the Platform page. Outside dev, checkout answers 503 `TAX_NOT_CONFIGURED` / `PRICE_NOT_CONFIRMED` until both are confirmed |
 
 ## Staging first

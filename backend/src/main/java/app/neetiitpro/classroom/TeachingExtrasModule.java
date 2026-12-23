@@ -500,17 +500,22 @@ public final class TeachingExtrasModule {
   /** Queues one WEEKLY_SUMMARY notification per approved parent link (deduplicated per ISO week). The parent's preference is checked at delivery. */
   private Object queueWeekly(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN);
-    return db.tx(c -> {
-      LocalDate d = LocalDate.now(IST); String wk = d.getYear() + "-W" + d.get(java.time.temporal.IsoFields.WEEK_OF_WEEK_BASED_YEAR); int n = 0;
-      for (var l : Db.query(c, "SELECT l.parent_id, l.student_id FROM parent_links l WHERE l.tenant_id = ? AND l.status = 'APPROVED'", p.tenantId())) {
+    return db.tx(c -> Json.obj().put("queued", queueWeeklyFor(c, p.tenantId())).put("week", isoWeek()));
+  }
+  static String isoWeek() { LocalDate d = LocalDate.now(IST); return d.get(java.time.temporal.IsoFields.WEEK_BASED_YEAR) + "-W" + d.get(java.time.temporal.IsoFields.WEEK_OF_WEEK_BASED_YEAR); }
+  /** One summary per approved parent link of the institute; at most once per ISO week (dedupe key). Used by the admin button and the scheduler. */
+  public static int queueWeeklyFor(Connection c, UUID tenant) throws Exception {
+    String wk = isoWeek(); int n = 0;
+    {
+      for (var l : Db.query(c, "SELECT l.parent_id, l.student_id FROM parent_links l WHERE l.tenant_id = ? AND l.status = 'APPROVED'", tenant)) {
         ObjectNode s = weeklySummary(c, l.uuid("student_id")); StringBuilder b = new StringBuilder(s.get("name").asText() + " this week:");
         if (s.has("practice")) b.append(" ").append(s.at("/practice/answered").asLong()).append(" practice answers, ").append(s.get("lessonsRead").asLong()).append(" lessons read.");
         if (s.has("tests")) b.append(" ").append(s.get("tests").size()).append(" test(s).");
         if (s.has("attendance")) b.append(" Attended ").append(s.at("/attendance/present").asLong()).append(" of ").append(s.at("/attendance/sessions").asLong()).append(" sessions.");
-        n += Outbox.enqueue(c, p.tenantId(), l.uuid("parent_id"), "WEEKLY_SUMMARY", "Weekly summary", b.toString(), Instant.now(), "WEEKLY:" + wk + ":" + l.uuid("student_id"), "PUSH");
+        n += Outbox.enqueue(c, tenant, l.uuid("parent_id"), "WEEKLY_SUMMARY", "Weekly summary", b.toString(), Instant.now(), "WEEKLY:" + wk + ":" + l.uuid("student_id"), "PUSH");
       }
-      return Json.obj().put("queued", n).put("week", wk);
-    });
+    }
+    return n;
   }
 
   static final class LaunchCount { static long n(Connection c, String sql, Object... a) throws Exception { return ((Number) Db.one(c, sql, a).orElseThrow().get("n")).longValue(); } }

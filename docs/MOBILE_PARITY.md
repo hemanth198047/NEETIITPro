@@ -14,7 +14,7 @@ The mobile app is one Expo / React Native code base for both platforms. "Parity"
 | Mobile automated UI tests / smoke test | **None exist** |
 | Offline engine (download, hash check, queue, sync) on a phone | **NOT run.** Its server half is tested (`OfflineIT`); the client half is only typechecked and bundled |
 | Screen reader (TalkBack, VoiceOver), font scaling, touch-target audit on a device | **NOT done**; labels, roles and 48 dp targets are in the code only |
-| Push notifications | **Not connected** (see NOTIFICATIONS.md) |
+| Push notifications | **Code written, NOT run**: the app asks for permission and registers its Expo push token (`src/push.ts`, `expo-notifications` 57.0.26) on a real device when the build has an EAS project id (not set yet). Never tested on a phone |
 
 ## Parity matrix (web = React app, mobile = Expo app)
 Legend: **Yes** built and tested at least on one side; **Partial**; **No** not built. Mobile column values are "typechecked and bundled, not run on a device".
@@ -53,3 +53,9 @@ No platform-specific code was written, so behaviour should match, but nothing ha
 
 ## How to build for real (not executed here)
 Android: install Android Studio and JDK 17+, then `cd frontend/mobile && npm ci && npx expo run:android` (emulator) or `npx eas build` (cloud build, needs an Expo account). iOS: on a Mac with Xcode, `npx expo run:ios`; store release needs an Apple Developer account and signing. App-store policies and privacy labels need professional review before submission (spec section 9).
+| Study tools: today's set, flashcards, bookmarks | Yes (plus notes, highlights, formulas, search, timer, milestones, previous-year list, effort board) | Today's set, flashcards, bookmarks only (typechecked and bundled) |
+| Deeper scorecard (time, confidence, reasons) | Yes | **No** (web only) |
+| Announcements | Yes | Yes (typechecked and bundled) |
+| Community, support requests | Yes | **No** (web only) |
+| Teacher class tools, exam room, operations, content tools | Yes | **No** (staff use the website) |
+| Interface language (menus) | Yes (approved Hindi/Telugu strings, English fallback) | **No** |

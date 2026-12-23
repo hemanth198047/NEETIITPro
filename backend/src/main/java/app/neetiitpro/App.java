@@ -19,6 +19,37 @@ public final class App implements AutoCloseable {
   public final app.neetiitpro.billing.BillingModule billing;
   public final app.neetiitpro.content.ContentToolsModule contentTools;
   public final app.neetiitpro.classroom.ClassroomModule classroom;
+  public final app.neetiitpro.notify.NotificationModule notifications;
+  private final String monitorHours, notifyMinutes;
+  private java.util.concurrent.ScheduledExecutorService jobs;
+
+  /**
+   * Background jobs (production and dev runs; not in tests): notification delivery every NOTIFY_EVERY_MINUTES (default 5, 0 = off),
+   * reminders for every institute hourly, parents' weekly summaries from Monday 08:00 IST (once per week by dedupe key), and the
+   * optional source monitor every SOURCE_MONITOR_HOURS. Each job logs and carries on after an error.
+   */
+  public void startJobs() {
+    jobs = java.util.concurrent.Executors.newScheduledThreadPool(1, (r) -> { Thread t = new Thread(r, "neetiitpro-jobs"); t.setDaemon(true); return t; });
+    int every = Integer.parseInt(notifyMinutes);
+    if (every > 0) {
+      jobs.scheduleWithFixedDelay(() -> job("notify.deliver", () -> notifications.deliverDue(null, 500)), 1, every, java.util.concurrent.TimeUnit.MINUTES);
+      jobs.scheduleWithFixedDelay(() -> job("notify.reminders", () -> {
+        java.time.ZonedDateTime now = java.time.ZonedDateTime.now(java.time.ZoneId.of("Asia/Kolkata"));
+        boolean weekly = now.getDayOfWeek() == java.time.DayOfWeek.MONDAY && now.getHour() >= 8;
+        for (var t : db.tx(c -> Db.query(c, "SELECT id FROM tenants"))) db.tx(c -> {
+          notifications.queueReminders(c, t.uuid("id"));
+          if (weekly) app.neetiitpro.classroom.TeachingExtrasModule.queueWeeklyFor(c, t.uuid("id"));
+          return null;
+        });
+      }), 2, 60, java.util.concurrent.TimeUnit.MINUTES);
+    }
+    if (!monitorHours.isEmpty())
+      jobs.scheduleWithFixedDelay(() -> job("sources.monitor", () -> contentTools.runSourceChecks(null)), 5, Long.parseLong(monitorHours) * 60, java.util.concurrent.TimeUnit.MINUTES);
+    Log.info("jobs.started", "notifyEveryMinutes", every, "sourceMonitorHours", monitorHours.isEmpty() ? "off" : monitorHours);
+  }
+  private static void job(String name, Runnable r) {
+    try { r.run(); } catch (RuntimeException e) { Log.warn(name + "_failed", "error", e.getClass().getSimpleName() + ": " + (e.getMessage() == null ? "" : e.getMessage().length() > 200 ? e.getMessage().substring(0, 200) : e.getMessage())); }
+  }
   final AssessmentModule assessment;
   private final Config cfg;
 
@@ -106,17 +137,14 @@ public final class App implements AutoCloseable {
     new app.neetiitpro.admin.OpsModule(db, identity).register(http);
     contentTools = new app.neetiitpro.content.ContentToolsModule(db, identity, cfg.seedDir(), app.neetiitpro.content.ContentToolsModule.httpFetcher());
     contentTools.register(http);
-    // CUR-07: optional periodic source checks (SOURCE_MONITOR_HOURS, e.g. 24). Off unless set; results wait for a human decision.
-    String monitorHours = setting(System.getenv(), "SOURCE_MONITOR_HOURS", "");
+    // background jobs are configured here (checked at start-up) and started only by main(), never in tests
+    monitorHours = setting(System.getenv(), "SOURCE_MONITOR_HOURS", "");
     if (!monitorHours.isEmpty() && !monitorHours.matches("[1-9][0-9]{0,3}")) throw new IllegalStateException("SOURCE_MONITOR_HOURS must be a whole number of hours (1-9999), or empty for off");
-    if (!monitorHours.isEmpty()) {
-      var ses = java.util.concurrent.Executors.newSingleThreadScheduledExecutor((r) -> { Thread t = new Thread(r, "source-monitor"); t.setDaemon(true); return t; });
-      ses.scheduleWithFixedDelay(() -> { try { contentTools.runSourceChecks(null); } catch (RuntimeException e) { app.neetiitpro.platform.Log.warn("sources.monitor_failed", "error", e.getClass().getSimpleName()); } },
-          1, Long.parseLong(monitorHours) * 60, java.util.concurrent.TimeUnit.MINUTES);
-    }
+    notifyMinutes = setting(System.getenv(), "NOTIFY_EVERY_MINUTES", "5");
+    if (!notifyMinutes.matches("[0-9]{1,4}")) throw new IllegalStateException("NOTIFY_EVERY_MINUTES must be a whole number of minutes (0 = off)");
     ai = new app.neetiitpro.ai.AiModule(db, identity, app.neetiitpro.ai.AiModule.Config.fromEnv(System.getenv()));
     ai.register(http);
-    new app.neetiitpro.notify.NotificationModule(db, identity, push, email, sms).register(http);
+    notifications = new app.neetiitpro.notify.NotificationModule(db, identity, push, email, sms); notifications.register(http);
     progress.register(http);
     // Prometheus text metrics. Open in development; elsewhere a METRICS_TOKEN (16+ characters) is required as a Bearer token, and without one the endpoint does not exist.
     app.neetiitpro.platform.Http.trustProxies(System.getenv("TRUSTED_PROXIES"));
@@ -153,7 +181,7 @@ public final class App implements AutoCloseable {
 
   public void serve() throws Exception { http.start(cfg.port()); assessment.startSweeper(); Log.info("server.started", "port", http.port(), "env", cfg.appEnv()); }
 
-  @Override public void close() { assessment.stopSweeper(); http.stop(); db.close(); }
+  @Override public void close() { if (jobs != null) jobs.shutdownNow(); assessment.stopSweeper(); http.stop(); db.close(); }
 
   public static void main(String[] args) throws Exception {
     // The JDBC driver sends the JVM zone to PostgreSQL. Windows reports the legacy name "Asia/Calcutta", which current PostgreSQL images reject. Times are stored in UTC anyway.
@@ -168,6 +196,7 @@ public final class App implements AutoCloseable {
     }
     app.migrateAndSeed();
     app.serve();
+    app.startJobs();
     Runtime.getRuntime().addShutdownHook(new Thread(() -> { Log.info("server.stopping"); app.close(); }));
   }
 

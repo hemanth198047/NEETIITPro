@@ -1,13 +1,25 @@
 # Notifications
 
-**Status: preferences, quiet hours, an outbox and a provider seam exist. No notification is delivered to any phone.** The only adapter is `DevLoggingPushAdapter`, which writes a log line (never the device token). Real delivery needs Firebase Cloud Messaging and Apple Push Notification service credentials, the `expo-notifications` native module and a scheduler, none of which exist here. Outbox rows handled by the dev adapter are marked `LOGGED_DEV`, never `SENT`.
+**Status: everything is built; nothing is delivered until the owner configures real providers.** By default every channel uses a development adapter that only logs (outbox rows are marked `LOGGED_DEV`, never `SENT`). The real adapters (Expo push, SMTP email, a JSON SMS gateway) were tested **only against fake local servers** (`ProvidersIT`).
 
-## What exists
-- `POST /me/devices` (platform ANDROID or IOS, push token), idempotent per token; `DELETE /me/devices/{id}` (owner only).
-- `GET/PUT /me/notification-prefs`: revision reminders, test-window reminders, content-report updates (all on by default; a switched-off category is never queued).
-- Quiet hours come from the study profile (IST). They may wrap midnight (22:00-06:00). A notification created during quiet hours stays `PENDING` with `deliver_after` set to the end of the window (`QuietHoursTest`, `NotificationIT`).
-- `POST /admin/notifications/run` (institute or platform admin): queues one revision reminder per student per day (when a topic is due, `revision-rules-v1`) and one reminder for each assigned test closing within 24 hours that the student has not attempted; then hands due rows to the adapter. De-duplicated by key. `GET /me/notifications` is a student's in-app inbox.
-- **No private detail on a lock screen:** text never contains scores, answers or "wrong" (tested).
+## Channels and adapters
+| Channel | Setting | Real adapter | Needs |
+|---|---|---|---|
+| Push | `PUSH_PROVIDER=expo` | `ExpoPushAdapter` (Expo forwards to FCM and APNs); removes a phone that answers DeviceNotRegistered | The app built with an EAS project id; FCM/APNs credentials in the Expo account; optional `EXPO_ACCESS_TOKEN` |
+| Email | `EMAIL_PROVIDER=smtp` | `SmtpEmailProvider` (STARTTLS or implicit TLS, AUTH PLAIN, UTF-8; refuses a password without TLS except to this machine; never stores the body) | An SMTP account (SES, SendGrid, Zoho, own server), `EMAIL_FROM` on a domain with SPF/DKIM |
+| SMS | `SMS_PROVIDER=http` | `SmsProvider.HttpJson` (POST {to, message, sender, templateId} with a Bearer key; message cut to 300 characters) | A gateway account and **DLT registration** of the sender and every template (Indian rules) |
 
-## Not built
-Real adapters; a scheduler (the run endpoint is manual until Phase 8 operations); email and SMS (SMS needs an approved provider and opt-in); parent notifications; per-class announcements; delivery receipts and retry policy; unsubscribe links.
+## Who gets what
+- Students: revision due, test closing within 24 hours, office hours cancelled, paper answers to check, support replies, announcements.
+- Parents: the weekly summary (limited by what the student shares), support replies.
+- Preferences (`GET/PUT /me/notification-prefs`): each category, plus "also by email" (on) and "also by SMS" (off; needs a phone number in international form, `PUT /me/phone`; removing the number switches SMS off).
+- Quiet hours (study profile, IST, may wrap midnight) delay delivery to the end of the window.
+- No private detail on a lock screen: text never contains scores, answers or "wrong" (tested).
+
+## Delivery
+- Background jobs start with the server (`NOTIFY_EVERY_MINUTES`, default 5; 0 = off): delivery every few minutes, reminders for every institute hourly, weekly summaries from Monday 08:00 IST (once per ISO week by dedupe key). `POST /admin/notifications/run` does the same for one institute at once.
+- A due row is **claimed** (`SENDING`) in a short transaction with `SKIP LOCKED`, then sent **outside** any transaction, so overlapping runs never send twice and a slow provider holds no database locks. A failed send is retried up to 3 times (5, then 10 minutes later), then `FAILED`. A row left `SENDING` by a crash is reclaimed after 15 minutes (`NotificationDeliveryIT`).
+- Retention: processed rows are purged after 90 days.
+
+## Not built / not verified
+No delivery receipts beyond the provider's answer; no unsubscribe links in email (people change preferences in the app); nothing has been sent to a real phone, inbox or SMS gateway.

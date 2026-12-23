@@ -99,63 +99,105 @@ public final class NotificationModule {
   }
 
   /** Builds due notifications for the caller's institute and hands them to the adapter. Meant to be run by a scheduler (Phase 8); callable by an admin for now. */
+  /** Admin "run now": queue this institute's reminders, then deliver what is due for it. The background scheduler does the same for every institute. */
   private Object run(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN);
-    return db.tx(c -> {
-      Instant now = Instant.now(); int enqueued = 0;
-      LocalDate today = LocalDate.now(IST);
-      for (var u : Db.query(c, "SELECT u.id, sp.quiet_start, sp.quiet_end, np.revision_due, np.test_window FROM users u JOIN user_roles r ON r.user_id = u.id AND r.role = 'STUDENT' LEFT JOIN student_profiles sp ON sp.user_id = u.id LEFT JOIN notification_prefs np ON np.user_id = u.id WHERE u.tenant_id = ? AND u.status = 'ACTIVE'", p.tenantId())) {
-        UUID uid = u.uuid("id");
-        LocalTime qs = u.get("quiet_start") == null ? null : ((java.sql.Time) u.get("quiet_start")).toLocalTime(), qe = u.get("quiet_end") == null ? null : ((java.sql.Time) u.get("quiet_end")).toLocalTime();
-        Instant when = QuietHours.nextAllowed(now, IST, qs, qe);
-        boolean wantRevision = u.get("revision_due") == null || u.bool("revision_due"), wantTest = u.get("test_window") == null || u.bool("test_window");
-        if (wantRevision) {
-          long due = PlanningModule.dueList(ProgressModule.evidence(c, uid), now).stream().filter(d -> !d.dueAt().isAfter(now)).count();
-          if (due > 0) enqueued += enqueue(c, p, uid, "REVISION_DUE", "Revision is ready", due + (due == 1 ? " topic is" : " topics are") + " ready for a quick review.", when, "REVISION_DUE:" + today);
-        }
-        if (wantTest) for (var a : Db.query(c, "SELECT a.id, t.title FROM test_assignments a JOIN tests t ON t.id = a.test_id WHERE a.tenant_id = ? AND a.opens_at <= ? AND a.closes_at > ? AND a.closes_at < ? AND NOT EXISTS (SELECT 1 FROM test_attempts x WHERE x.assignment_id = a.id AND x.user_id = ?) AND " + app.neetiitpro.assessment.AssignmentModule.visibleTo("a"),
-            p.tenantId(), now, now, now.plus(Duration.ofHours(24)), uid, uid))
-          enqueued += enqueue(c, p, uid, "TEST_WINDOW", "A test closes soon", a.str("title") + " closes within 24 hours. You get one attempt.", when, "TEST_WINDOW:" + a.str("id"));
-      }
-      Map<String, Integer> outcome = new TreeMap<>();
-      for (var o : Db.query(c, "SELECT * FROM notification_outbox WHERE tenant_id = ? AND status = 'PENDING' AND deliver_after <= ? ORDER BY id LIMIT 500", p.tenantId(), now)) {
-        UUID uid = o.uuid("user_id"); String status;
-        var prefs = Db.one(c, "SELECT * FROM notification_prefs WHERE user_id = ?", uid);
-        String cat = o.str("category"), channel = o.str("channel");
-        String prefCol = switch (cat) { case "REVISION_DUE" -> "revision_due"; case "TEST_WINDOW" -> "test_window"; case "CONTENT_REPORT" -> "content_reports"; case "WEEKLY_SUMMARY" -> "weekly_summary"; default -> null; };
-        boolean allowed = prefs.isEmpty() ? !channel.equals("SMS") : (prefCol == null || prefs.get().bool(prefCol))
-            && (!channel.equals("EMAIL") || prefs.get().bool("email_enabled")) && (!channel.equals("SMS") || prefs.get().bool("sms_enabled"));
-        String used = adapter.name();
-        if (!allowed) status = "SKIPPED_PREFERENCE";
-        else if (channel.equals("EMAIL")) {
-          used = email == null ? "none" : email.name();
-          if (email == null) status = "SKIPPED_NO_DEVICE";
-          else { try { email.send(Db.one(c, "SELECT email FROM users WHERE id = ?", uid).orElseThrow().str("email"), o.str("title"), o.str("body")); status = email.real() ? "SENT" : "LOGGED_DEV"; } catch (Exception ex) { status = "FAILED"; } }
-        } else if (channel.equals("SMS")) {
-          used = sms.name(); Object phone = Db.one(c, "SELECT phone FROM users WHERE id = ?", uid).orElseThrow().get("phone");
-          if (phone == null) status = "SKIPPED_NO_DEVICE";
-          else { try { sms.send(phone.toString(), o.str("title") + ": " + o.str("body")); status = sms.realDelivery() ? "SENT" : "LOGGED_DEV"; } catch (Exception ex) { status = "FAILED"; } }
-        } else {
-          var devs = Db.query(c, "SELECT id, platform, push_token FROM devices WHERE user_id = ?", uid);
-          if (devs.isEmpty()) status = "SKIPPED_NO_DEVICE";
-          else { int ok = 0, failed = 0;
-            for (var d : devs) { try { adapter.send(d.str("platform"), d.str("push_token"), o.str("title"), o.str("body")); ok++; }
-              catch (ExpoPushAdapter.DeviceGone gone) { Db.update(c, "DELETE FROM devices WHERE id = ?", d.uuid("id")); failed++; } // the phone uninstalled the app or revoked permission
-              catch (Exception ex) { failed++; } }
-            status = ok == 0 ? "FAILED" : adapter.realDelivery() ? "SENT" : "LOGGED_DEV"; }
-        }
-        Db.update(c, "UPDATE notification_outbox SET status = ?, adapter = ?, processed_at = now() WHERE id = ?", status, used, ((Number) o.get("id")).longValue());
-        outcome.merge(status, 1, Integer::sum);
-      }
-      ObjectNode out = Json.obj(); out.put("enqueued", enqueued); out.put("adapter", adapter.name()); out.put("realDelivery", adapter.realDelivery());
-      ObjectNode oc = out.putObject("processed"); outcome.forEach(oc::put);
-      out.put("note", adapter.realDelivery() ? "Handed to the push provider." : "The development adapter only logs. No notification was delivered to any phone.");
-      return out;
-    });
+    int enqueued = db.tx(c -> queueReminders(c, p.tenantId()));
+    ObjectNode out = deliverDue(p.tenantId(), 500);
+    out.put("enqueued", enqueued);
+    return out;
   }
 
-  private int enqueue(Connection c, Principal p, UUID uid, String cat, String title, String body, Instant when, String dedupe) throws Exception {
+  /** Revision and closing-test reminders for one institute's students. Idempotent per day and per assignment (dedupe keys). */
+  public int queueReminders(Connection c, UUID tenant) throws Exception {
+    Instant now = Instant.now(); int enqueued = 0; LocalDate today = LocalDate.now(IST);
+    for (var u : Db.query(c, "SELECT u.id, sp.quiet_start, sp.quiet_end, np.revision_due, np.test_window FROM users u JOIN user_roles r ON r.user_id = u.id AND r.role = 'STUDENT' LEFT JOIN student_profiles sp ON sp.user_id = u.id LEFT JOIN notification_prefs np ON np.user_id = u.id WHERE u.tenant_id = ? AND u.status = 'ACTIVE'", tenant)) {
+      UUID uid = u.uuid("id");
+      LocalTime qs = u.get("quiet_start") == null ? null : ((java.sql.Time) u.get("quiet_start")).toLocalTime(), qe = u.get("quiet_end") == null ? null : ((java.sql.Time) u.get("quiet_end")).toLocalTime();
+      Instant when = QuietHours.nextAllowed(now, IST, qs, qe);
+      boolean wantRevision = u.get("revision_due") == null || u.bool("revision_due"), wantTest = u.get("test_window") == null || u.bool("test_window");
+      if (wantRevision) {
+        long due = PlanningModule.dueList(ProgressModule.evidence(c, uid), now).stream().filter(d -> !d.dueAt().isAfter(now)).count();
+        if (due > 0) enqueued += enqueue(c, tenant, uid, "REVISION_DUE", "Revision is ready", due + (due == 1 ? " topic is" : " topics are") + " ready for a quick review.", when, "REVISION_DUE:" + today);
+      }
+      if (wantTest) for (var a : Db.query(c, "SELECT a.id, t.title FROM test_assignments a JOIN tests t ON t.id = a.test_id WHERE a.tenant_id = ? AND a.opens_at <= ? AND a.closes_at > ? AND a.closes_at < ? AND NOT EXISTS (SELECT 1 FROM test_attempts x WHERE x.assignment_id = a.id AND x.user_id = ?) AND " + app.neetiitpro.assessment.AssignmentModule.visibleTo("a"),
+          tenant, now, now, now.plus(Duration.ofHours(24)), uid, uid))
+        enqueued += enqueue(c, tenant, uid, "TEST_WINDOW", "A test closes soon", a.str("title") + " closes within 24 hours. You get one attempt.", when, "TEST_WINDOW:" + a.str("id"));
+    }
+    return enqueued;
+  }
+
+  public static final int MAX_ATTEMPTS = 3;
+
+  /**
+   * Delivers due notifications (one institute, or all when tenant is null). Rows are first claimed (SENDING) in a short
+   * transaction with SKIP LOCKED, so two runs never send the same row; sending happens outside any transaction, because a slow
+   * provider must not hold database locks. A failed send is retried up to MAX_ATTEMPTS times, five minutes apart per attempt.
+   * A row left SENDING by a crash is reclaimed after 15 minutes.
+   */
+  public ObjectNode deliverDue(UUID tenant, int max) {
+    List<Db.Row> claimed = db.tx(c -> Db.query(c, """
+        UPDATE notification_outbox SET status = 'SENDING', claimed_at = now(), attempts = attempts + 1
+        WHERE id IN (SELECT id FROM notification_outbox WHERE (status = 'PENDING' AND deliver_after <= now() OR status = 'SENDING' AND claimed_at < now() - interval '15 minutes')
+                     AND (?::uuid IS NULL OR tenant_id = ?::uuid) ORDER BY id LIMIT ? FOR UPDATE SKIP LOCKED)
+        RETURNING *""", tenant, tenant, max));
+    Map<String, Integer> outcome = new TreeMap<>();
+    for (var o : claimed) {
+      long oid = ((Number) o.get("id")).longValue(); UUID uid = o.uuid("user_id");
+      String[] result = db.tx(c -> decide(c, o));  // {status or "SEND", channel target}
+      String status, used = result[1];
+      if (!result[0].equals("SEND")) status = result[0];
+      else status = send(o, uid, result);
+      boolean retry = status.equals("FAILED") && o.integer("attempts") < MAX_ATTEMPTS;
+      final String fs = retry ? "PENDING" : status, fu = used;
+      db.tx(c -> Db.update(c, retry ? "UPDATE notification_outbox SET status = 'PENDING', adapter = ?, deliver_after = now() + make_interval(mins => 5 * attempts), claimed_at = NULL WHERE id = ?"
+          : "UPDATE notification_outbox SET status = ?, adapter = ?, processed_at = now(), claimed_at = NULL WHERE id = ?", retry ? new Object[] {fu, oid} : new Object[] {fs, fu, oid}));
+      outcome.merge(retry ? "RETRY_LATER" : status, 1, Integer::sum);
+    }
+    ObjectNode out = Json.obj(); out.put("adapter", adapter.name()); out.put("realDelivery", adapter.realDelivery());
+    ObjectNode oc = out.putObject("processed"); outcome.forEach(oc::put);
+    out.put("note", adapter.realDelivery() ? "Handed to the providers." : "Development adapters only log. No notification was delivered to any phone.");
+    return out;
+  }
+
+  /** Inside a transaction: preference checks and the address to use. Returns {SEND | SKIPPED_..., adapter name, address}. */
+  private String[] decide(Connection c, Db.Row o) throws Exception {
+    UUID uid = o.uuid("user_id"); var prefs = Db.one(c, "SELECT * FROM notification_prefs WHERE user_id = ?", uid);
+    String cat = o.str("category"), channel = o.str("channel");
+    String prefCol = switch (cat) { case "REVISION_DUE" -> "revision_due"; case "TEST_WINDOW" -> "test_window"; case "CONTENT_REPORT" -> "content_reports"; case "WEEKLY_SUMMARY" -> "weekly_summary"; default -> null; };
+    boolean allowed = prefs.isEmpty() ? !channel.equals("SMS") : (prefCol == null || prefs.get().bool(prefCol))
+        && (!channel.equals("EMAIL") || prefs.get().bool("email_enabled")) && (!channel.equals("SMS") || prefs.get().bool("sms_enabled"));
+    if (!allowed) return new String[] {"SKIPPED_PREFERENCE", channel.equals("EMAIL") ? (email == null ? "none" : email.name()) : channel.equals("SMS") ? sms.name() : adapter.name(), null};
+    return switch (channel) {
+      case "EMAIL" -> email == null ? new String[] {"SKIPPED_NO_DEVICE", "none", null} : new String[] {"SEND", email.name(), Db.one(c, "SELECT email FROM users WHERE id = ?", uid).orElseThrow().str("email")};
+      case "SMS" -> { Object phone = Db.one(c, "SELECT phone FROM users WHERE id = ?", uid).orElseThrow().get("phone");
+        yield phone == null ? new String[] {"SKIPPED_NO_DEVICE", sms.name(), null} : new String[] {"SEND", sms.name(), phone.toString()}; }
+      default -> Db.query(c, "SELECT 1 FROM devices WHERE user_id = ?", uid).isEmpty() ? new String[] {"SKIPPED_NO_DEVICE", adapter.name(), null} : new String[] {"SEND", adapter.name(), null};
+    };
+  }
+
+  /** Outside any transaction: hands one notification to its provider. */
+  private String send(Db.Row o, UUID uid, String[] target) {
+    String channel = o.str("channel");
+    try {
+      switch (channel) {
+        case "EMAIL" -> { email.send(target[2], o.str("title"), o.str("body")); return email.real() ? "SENT" : "LOGGED_DEV"; }
+        case "SMS" -> { sms.send(target[2], o.str("title") + ": " + o.str("body")); return sms.realDelivery() ? "SENT" : "LOGGED_DEV"; }
+        default -> {
+          int ok = 0;
+          for (var d : db.tx(c -> Db.query(c, "SELECT id, platform, push_token FROM devices WHERE user_id = ?", uid))) {
+            try { adapter.send(d.str("platform"), d.str("push_token"), o.str("title"), o.str("body")); ok++; }
+            catch (ExpoPushAdapter.DeviceGone gone) { db.tx(c -> Db.update(c, "DELETE FROM devices WHERE id = ?", d.uuid("id"))); } // the phone uninstalled the app or revoked permission
+            catch (Exception ex) { Log.warn("notify.push_failed", "error", ex.getClass().getSimpleName()); }
+          }
+          return ok == 0 ? "FAILED" : adapter.realDelivery() ? "SENT" : "LOGGED_DEV";
+        }
+      }
+    } catch (Exception ex) { Log.warn("notify.send_failed", "channel", channel, "error", ex.getClass().getSimpleName()); return "FAILED"; }
+  }
+
+  private int enqueue(Connection c, UUID tenant, UUID uid, String cat, String title, String body, Instant when, String dedupe) throws Exception {
     return Db.update(c, "INSERT INTO notification_outbox(tenant_id, user_id, category, title, body, deliver_after, dedupe_key) VALUES (?,?,?,?,?,?,?) ON CONFLICT (user_id, dedupe_key) DO NOTHING",
-        p.tenantId(), uid, cat, title, body, java.sql.Timestamp.from(when), dedupe);
+        tenant, uid, cat, title, body, java.sql.Timestamp.from(when), dedupe);
   }
 }
