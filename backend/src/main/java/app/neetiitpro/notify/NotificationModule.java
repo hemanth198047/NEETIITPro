@@ -45,7 +45,8 @@ public final class NotificationModule {
           did, p.tenantId(), p.userId(), platform, token, ctx.body().path("appVersion").asText(null));
       var d = Db.one(c, "SELECT id FROM devices WHERE user_id = ? AND push_token = ?", p.userId(), token).orElseThrow();
       ctx.status(201);
-      return Json.obj().put("id", d.str("id")).put("note", "Registered. Push delivery is not connected to a provider yet, so nothing will reach this device (see docs/NOTIFICATIONS.md).");
+      return Json.obj().put("id", d.str("id")).put("pushConnected", adapter.realDelivery())
+          .put("note", adapter.realDelivery() ? "Registered for notifications." : "Registered. This server uses the development push adapter, so nothing will reach this device (see docs/NOTIFICATIONS.md).");
     });
   }
 

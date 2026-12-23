@@ -6,6 +6,8 @@ import { api, ApiError, loadToken, setToken, uuid } from "./src/api";
 import { storedLesson, storedLessons } from "./src/offline";
 import { NotebookScreen, OfflineScreen, PlanScreen, SettingsScreen } from "./src/screens";
 import { useSettings } from "./src/settings";
+import { AnnouncementsBar, BookmarkToggle, StudyScreen } from "./src/study";
+import { registerForPush } from "./src/push";
 
 const light = { bg: "#f6f8f9", surface: "#ffffff", ink: "#1a2530", ink2: "#4a5866", rule: "#d6dee4", teal: "#0e5c61", tealInk: "#ffffff", ok: "#24693e", bad: "#a3302f" };
 const contrast = { bg: "#ffffff", surface: "#ffffff", ink: "#000000", ink2: "#1f2933", rule: "#4a5866", teal: "#07393c", tealInk: "#ffffff", ok: "#14502b", bad: "#7c1f1e" };
@@ -28,9 +30,11 @@ export default function App() {
   const [ready, setReady] = useState(false); const [authed, setAuthed] = useState(false);
   // what the account must do before anything else: change a temporary password, or (staff roles) enrol in two-step sign-in on the website
   const [gate, setGate] = useState<"ok" | "password" | "mfa" | "guardian">("ok");
-  const signedIn = async () => { const me = await api<{ mustChangePassword?: boolean; mfaEnrollmentRequired?: boolean; guardianConsentRequired?: boolean }>("GET", "/me"); setGate(me.mustChangePassword ? "password" : me.mfaEnrollmentRequired ? "mfa" : me.guardianConsentRequired ? "guardian" : "ok"); setAuthed(true); };
+  const signedIn = async () => { const me = await api<{ mustChangePassword?: boolean; mfaEnrollmentRequired?: boolean; guardianConsentRequired?: boolean }>("GET", "/me"); setGate(me.mustChangePassword ? "password" : me.mfaEnrollmentRequired ? "mfa" : me.guardianConsentRequired ? "guardian" : "ok"); setAuthed(true);
+    registerForPush().then(setPushNote).catch(() => setPushNote("Could not register this phone for notifications.")); };
+  const [pushNote, setPushNote] = useState("");
   const signOut = async () => { await api("POST", "/auth/logout").catch(() => undefined); await setToken(null); setAuthed(false); setGate("ok"); };
-  const [screen, setScreen] = useState<{ name: "lessons" } | { name: "lesson"; id: string } | { name: "practice"; concept?: string } | { name: "plan" } | { name: "notebook" } | { name: "offline" } | { name: "settings" } | { name: "notices" }>({ name: "lessons" });
+  const [screen, setScreen] = useState<{ name: "lessons" } | { name: "lesson"; id: string } | { name: "practice"; concept?: string; only?: string } | { name: "study" } | { name: "plan" } | { name: "notebook" } | { name: "offline" } | { name: "settings" } | { name: "notices" }>({ name: "lessons" });
   useEffect(() => { loadToken().then(async (tok) => { if (tok) { try { await signedIn(); } catch { await setToken(null); } } setReady(true); }); }, []);
   if (!ready) return <SafeAreaView style={[s.fill, { backgroundColor: t.bg }]}><ActivityIndicator accessibilityLabel="Loading" color={t.teal} /></SafeAreaView>;
   return (
@@ -51,10 +55,11 @@ export default function App() {
           <View style={[s.bar, { borderColor: t.rule, backgroundColor: t.surface }]}>
             <Text accessibilityRole="header" style={{ color: t.ink, fontSize: 20, fontWeight: "700" }}>NEETIITPro</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityRole="tablist">
-              {([["Lessons", { name: "lessons" }], ["Practice", { name: "practice" }], ["Today", { name: "plan" }], ["Notebook", { name: "notebook" }], ["Offline", { name: "offline" }], ["Notices", { name: "notices" }], ["Settings", { name: "settings" }]] as const).map(([l, sc]) => <Btn key={l} t={t} quiet label={l} onPress={() => setScreen(sc as any)} />)}
+              {([["Lessons", { name: "lessons" }], ["Practice", { name: "practice" }], ["Today", { name: "plan" }], ["Study", { name: "study" }], ["Notebook", { name: "notebook" }], ["Offline", { name: "offline" }], ["Notices", { name: "notices" }], ["Settings", { name: "settings" }]] as const).map(([l, sc]) => <Btn key={l} t={t} quiet label={l} onPress={() => setScreen(sc as any)} />)}
               <Btn t={t} quiet label="Sign out" onPress={signOut} />
             </ScrollView>
           </View>
+          <AnnouncementsBar t={t} />
           {screen.name === "lessons" ? <Lessons t={t} open={(id) => setScreen({ name: "lesson", id })} /> : null}
           {screen.name === "lesson" ? <Lesson t={t} id={screen.id} lite={settings.lite} practice={(c) => setScreen({ name: "practice", concept: c })} /> : null}
           {screen.name === "plan" ? <PlanScreen t={t} /> : null}
@@ -62,7 +67,9 @@ export default function App() {
           {screen.name === "offline" ? <OfflineScreen t={t} lite={settings.lite} /> : null}
           {screen.name === "settings" ? <SettingsScreen t={t} s={settings} /> : null}
           {screen.name === "notices" ? <NoticesScreen t={t} /> : null}
-          {screen.name === "practice" ? <Practice t={t} concept={screen.concept} /> : null}
+          {screen.name === "practice" ? <Practice key={screen.only ?? screen.concept ?? "mixed"} t={t} concept={screen.concept} only={screen.only} /> : null}
+          {screen.name === "study" ? <StudyScreen t={t} practise={(id) => setScreen({ name: "practice", only: id })} openLesson={(id) => setScreen({ name: "lesson", id })} /> : null}
+          {screen.name === "settings" && pushNote ? <Text style={{ color: t.ink2, padding: 16 }}>{pushNote}</Text> : null}
         </View>
       )}
     </SafeAreaView>
@@ -246,14 +253,17 @@ function Block({ t, b, figs }: { t: Theme; b: any; figs: Map<string, any> }) {
   }
 }
 
-function Practice({ t, concept }: { t: Theme; concept?: string }) {
+function Practice({ t, concept, only }: { t: Theme; concept?: string; only?: string }) {
   const [q, setQ] = useState<any | null | undefined>(undefined); const [sel, setSel] = useState<string[]>([]); const [num, setNum] = useState(""); const [fb, setFb] = useState<any>(null);
   const [hints, setHints] = useState<string[]>([]); const [err, setErr] = useState(""); const [seen] = useState<string[]>([]); const [eid, setEid] = useState(uuid()); const [t0, setT0] = useState(Date.now());
   const [lang, setLang] = useState("en"); const [clar, setClar] = useState<"ask" | "done">("ask");
   const load = async () => {
     setFb(null); setSel([]); setNum(""); setHints([]); setErr(""); setQ(undefined); setClar("ask");
     const qs = [concept ? `concept=${encodeURIComponent(concept)}` : "", seen.length ? `exclude=${seen.join(",")}` : "", lang !== "en" ? `lang=${lang}` : ""].filter(Boolean).join("&");
-    try { const r = await api("GET", `/practice/next${qs ? "?" + qs : ""}`); setQ(r.question); setEid(uuid()); setT0(Date.now()); } catch (e: any) { setErr(e.message); setQ(null); }
+    try {
+      const r = only && !seen.includes(only) ? await api("GET", `/practice/questions/${encodeURIComponent(only)}${lang !== "en" ? `?lang=${lang}` : ""}`) : await api("GET", `/practice/next${qs ? "?" + qs : ""}`);
+      setQ(r.question); setEid(uuid()); setT0(Date.now());
+    } catch (e: any) { setErr(e.message); setQ(null); }
   };
   useEffect(() => { load(); }, [concept, lang]); // eslint-disable-line react-hooks/exhaustive-deps
   if (q === undefined) return <ActivityIndicator accessibilityLabel="Loading question" color={t.teal} style={{ marginTop: 24 }} />;
@@ -266,7 +276,8 @@ function Practice({ t, concept }: { t: Theme; concept?: string }) {
       <Text accessibilityRole="header" style={[s.h1, { color: t.ink }]}>Practice</Text>
       <View style={{ flexDirection: "row", flexWrap: "wrap", marginBottom: 8 }} accessibilityRole="radiogroup" accessibilityLabel="Language">
         {([["en", "English"], ["hi", "हिन्दी"], ["te", "తెలుగు"]] as const).map(([k, l]) => <Btn key={k} t={t} quiet={lang !== k} label={l} onPress={() => setLang(k)} />)}</View>
-      <Text style={{ color: t.ink2, marginBottom: 8 }}>Difficulty {q.difficulty} of 5{q.academicStatus === "DEMO_REVIEW_PENDING" ? " · Demo content, not expert-reviewed" : ""}</Text>
+      <Text style={{ color: t.ink2, marginBottom: 8 }}>Difficulty {q.difficulty} of 5{q.previousYear ? ` · ${q.previousYear}` : ""}{q.academicStatus === "DEMO_REVIEW_PENDING" ? " · Demo content, not expert-reviewed" : ""}</Text>
+      <BookmarkToggle t={t} itemType="QUESTION" itemId={q.id} />
       {q.translationNote ? <Text style={{ color: t.ink2, marginBottom: 8 }}>{q.translationNote}</Text> : null}
       <Text style={{ color: t.ink, fontSize: 17, lineHeight: 25, marginBottom: 12 }}>{q.stem}</Text>
       {q.qtype === "NUMERIC" ? <TextInput accessibilityLabel="Your answer, a number" keyboardType="numbers-and-punctuation" value={num} editable={!fb} onChangeText={setNum}
