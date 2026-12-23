@@ -18,6 +18,7 @@ public final class App implements AutoCloseable {
   public final app.neetiitpro.ai.AiModule ai;
   public final app.neetiitpro.billing.BillingModule billing;
   public final app.neetiitpro.content.ContentToolsModule contentTools;
+  public final app.neetiitpro.classroom.ClassroomModule classroom;
   final AssessmentModule assessment;
   private final Config cfg;
 
@@ -39,7 +40,11 @@ public final class App implements AutoCloseable {
     new app.neetiitpro.assessment.AssignmentModule(db, identity).register(http);
     new app.neetiitpro.planning.PlanningModule(db, identity).register(http);
     new app.neetiitpro.offline.OfflineModule(db, identity).register(http);
-    new app.neetiitpro.classroom.ClassroomModule(db, identity).register(http);
+    classroom = new app.neetiitpro.classroom.ClassroomModule(db, identity); classroom.register(http);
+    String live = System.getenv("LIVE_PROVIDER"); live = live == null || live.isBlank() ? "manual" : live.trim(); // blank counts as unset
+    if (!live.matches("manual|jitsi")) throw new IllegalStateException("LIVE_PROVIDER must be manual or jitsi");
+    if (live.equals("jitsi")) { String jb = System.getenv("JITSI_BASE_URL"); if (jb == null || jb.isBlank()) throw new IllegalStateException("JITSI_BASE_URL is required for LIVE_PROVIDER=jitsi"); classroom.jitsi(jb.trim()); }
+    app.neetiitpro.platform.Providers.register("live", live.equals("jitsi") ? "jitsi" : "manual-link", live.equals("jitsi"), live.equals("jitsi") ? "Private Jitsi room per session on the configured server" : "Teachers paste a meeting link; nothing is streamed by NEETIITPro");
     new app.neetiitpro.doubts.DoubtsModule(db, identity).register(http);
     new app.neetiitpro.admin.AdminModule(db, identity).register(http);
     app.neetiitpro.security.SecurityPolicy.fromEnv(System.getenv());

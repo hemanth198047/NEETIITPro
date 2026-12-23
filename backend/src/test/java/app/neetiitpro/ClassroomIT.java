@@ -106,6 +106,9 @@ class ClassroomIT {
       if (i == 0) {
         assertEquals(400, call("PUT", "/api/v1/sessions/" + past + "/attendance", TEACHER, o().set("records", Json.arr().add(o().put("studentId", sidStudent).put("status", "SLEEPING")))).status());
         assertEquals(400, call("PUT", "/api/v1/sessions/" + past + "/attendance", TEACHER, o().set("records", Json.arr().add(o().put("studentId", UUID.randomUUID().toString()).put("status", "PRESENT")))).status(), "a student outside the class");
+        // the North teacher is created here too, so this test does not depend on PlanningIT or AssignmentIT running first
+        PlanningIT.sql("INSERT INTO users(id, tenant_id, email, display_name, password_hash, status) SELECT gen_random_uuid(), (SELECT tenant_id FROM users WHERE email = '" + NORTH + "'), 'teacher@north.neetiitpro.local', 'North Teacher', password_hash, 'ACTIVE' FROM users WHERE email = '" + TEACHER + "' ON CONFLICT (email) DO NOTHING");
+        PlanningIT.sql("INSERT INTO user_roles(user_id, role) SELECT id, 'TEACHER' FROM users WHERE email = 'teacher@north.neetiitpro.local' ON CONFLICT DO NOTHING");
         assertEquals(404, call("PUT", "/api/v1/sessions/" + past + "/attendance", "teacher@north.neetiitpro.local", r).status());
         assertEquals(1, call("GET", "/api/v1/sessions/" + past + "/attendance", TEACHER, null).body().get("students").size());
         assertEquals(403, call("GET", "/api/v1/sessions/" + past + "/attendance", s, null).status());
