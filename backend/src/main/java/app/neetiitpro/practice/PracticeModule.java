@@ -32,6 +32,7 @@ public final class PracticeModule {
 
   public void register(Http http) {
     http.route("GET", "/api/v1/practice/next", this::next);
+    http.route("GET", "/api/v1/practice/questions/{id}", this::one);
     http.route("GET", "/api/v1/practice/questions/{id}/hints/{index}", this::hint);
     http.route("POST", "/api/v1/practice/answer", this::answer);
   }
@@ -107,6 +108,17 @@ public final class PracticeModule {
         out.put("message", "You have answered every available question here correctly. More reviewed questions will appear as the bank grows.");
       } else { ObjectNode cq = localize(c, clientQuestion(pick), ctx.query("lang")); cq.put("previousYear", app.neetiitpro.learner.StudyToolsModule.pyqLabel(c, pick.str("question_id"))); out.set("question", cq); }
       return out;
+    });
+  }
+
+  /** One named question (from a bookmark, the daily set, search or the previous-year list). Not while it is part of a test the learner is sitting. */
+  private Object one(Http.Ctx ctx) {
+    Principal p = id.require(ctx).require(Role.STUDENT);
+    return db.tx(c -> {
+      var q = visibleQuestion(c, p, ctx.param("id"));
+      if (inActiveAttempt(c, p.userId(), q.str("question_id"))) throw ApiException.conflict("IN_ACTIVE_TEST", "This question is part of a test you are sitting. Finish the test first.");
+      ObjectNode cq = localize(c, clientQuestion(q), ctx.query("lang")); cq.put("previousYear", app.neetiitpro.learner.StudyToolsModule.pyqLabel(c, q.str("question_id")));
+      ObjectNode out = Json.obj(); out.set("question", cq); return out;
     });
   }
 

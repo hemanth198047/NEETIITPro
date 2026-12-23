@@ -142,4 +142,18 @@ class StudyToolsIT {
       call("PUT", "/api/v1/admin/flags/leaderboard.enabled", ADMIN, o().putNull("instituteOverride"));
     }
   }
+
+  @Test void oneQuestionOpensInPracticeButNotDuringATest() throws Exception {
+    String s = PlanningIT.newStudent("one");
+    var q = call("GET", "/api/v1/practice/questions/q-phy-04", s, null);
+    assertEquals(200, q.status(), q.body().toString());
+    assertNull(q.body().at("/question/answerKey").textValue(), "no key before answering"); assertTrue(q.body().get("question").has("previousYear"));
+    assertEquals(404, call("GET", "/api/v1/practice/questions/q-does-not-exist", s, null).status());
+    assertEquals(403, call("GET", "/api/v1/practice/questions/q-phy-04", "teacher@demo.neetiitpro.local", null).status());
+    String tid = "it-one-" + UUID.randomUUID().toString().substring(0, 6);
+    ApiSupport.createTest(tid, 600, "q-phy-04", "q-chem-04");
+    assertEquals(201, call("POST", "/api/v1/tests/" + tid + "/attempts", s, null).status());
+    var during = call("GET", "/api/v1/practice/questions/q-phy-04", s, null);
+    assertEquals(409, during.status(), "the solution would give the test away"); assertEquals("IN_ACTIVE_TEST", during.body().get("error").asText());
+  }
 }
