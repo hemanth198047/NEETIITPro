@@ -40,6 +40,7 @@ public final class App implements AutoCloseable {
     new app.neetiitpro.assessment.AssignmentModule(db, identity).register(http);
     new app.neetiitpro.planning.PlanningModule(db, identity).register(http);
     new app.neetiitpro.offline.OfflineModule(db, identity).register(http);
+    app.neetiitpro.platform.MediaPolicy.set(System.getenv("MEDIA_ORIGINS")); // lesson video hosts; blank = none
     classroom = new app.neetiitpro.classroom.ClassroomModule(db, identity); classroom.register(http);
     String live = System.getenv("LIVE_PROVIDER"); live = live == null || live.isBlank() ? "manual" : live.trim(); // blank counts as unset
     if (!live.matches("manual|jitsi")) throw new IllegalStateException("LIVE_PROVIDER must be manual or jitsi");

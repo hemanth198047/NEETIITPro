@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, get, post, put, SUBJECT_NAME, uuid } from "../api";
 import { Answer, ClientQuestion, ErrorNote, Loading, QuestionInputs, useLoad } from "../components/ui";
 import { Link, navigate } from "../router";
+import { Scorecard } from "../components/Scorecard";
 
 interface TestRow { id: string; title: string; label: string; durationSec: number; questionCount: number; demo: boolean; schemeLabel: string; assignedOnly?: boolean; assignment?: { opensAt: string; closesAt: string; state: "UPCOMING" | "OPEN" | "CLOSED"; solutionRelease: string };
   attempts: { id: string; status: string; score: string | null; maxScore: string | null; startedAt: string }[] }
@@ -47,8 +48,8 @@ export function TestsPage() {
   );
 }
 
-interface Item { position: number; question: ClientQuestion; answer: Answer; markedForReview: boolean;
-  scored?: { marks: string; max: string; outcome: string }; answerKey?: { correct?: string[]; value?: string }; solution?: string; optionFeedback?: { id: string; explanation?: string }[] }
+interface Item { position: number; question: ClientQuestion; answer: Answer; markedForReview: boolean; confidence?: string | null;
+  scored?: { marks: string; max: string; outcome: string; keyPolicy?: string; keyPolicyApplied?: string | null; keyPolicyReason?: string }; answerKey?: { correct?: string[]; value?: string }; solution?: string; optionFeedback?: { id: string; explanation?: string }[] }
 interface AttemptView { attemptId: string; testId: string; title: string; label: string; status: string; startedAt: string; deadlineAt: string; serverNow: string;
   durationSec: number; schemeLabel: string; items: Item[]; result?: Result; solutionsWithheld?: boolean; solutionsReleaseAt?: string | null;
   regrades?: { questionId: string; fromVersion: number; toVersion: number; oldScore: string; newScore: string; reason: string; at: string }[] }
@@ -75,11 +76,12 @@ function fmt(ms: number) {
 function Runner({ view, onFinished }: { view: AttemptView; onFinished(v: AttemptView): void }) {
   const [answers, setAnswers] = useState<Record<string, Answer>>(() => Object.fromEntries(view.items.map((i) => [i.question.id, i.answer])));
   const [marked, setMarked] = useState<Record<string, boolean>>(() => Object.fromEntries(view.items.map((i) => [i.question.id, i.markedForReview])));
+  const [conf, setConf] = useState<Record<string, string | null>>(() => Object.fromEntries(view.items.map((i) => [i.question.id, i.confidence ?? null])));
   const [pos, setPos] = useState(0);
   const offset = useRef(new Date(view.serverNow).getTime() - Date.now()); // server clock is authoritative
   const deadline = new Date(view.deadlineAt).getTime();
   const [now, setNow] = useState(Date.now() + offset.current);
-  const pending = useRef(new Map<string, { answer: Answer; markedForReview: boolean; clientSeq: number; clientEventId: string }>());
+  const pending = useRef(new Map<string, { answer: Answer; markedForReview: boolean; confidence: string | null; clientSeq: number; clientEventId: string }>());
   const seq = useRef(0);
   const [saveState, setSaveState] = useState<"saved" | "saving" | "offline">("saved");
   const [confirming, setConfirming] = useState(false);
@@ -122,9 +124,9 @@ function Runner({ view, onFinished }: { view: AttemptView; onFinished(v: Attempt
     return () => { clearInterval(t); clearInterval(s); };
   }, [deadline, finish, flush]);
 
-  const record = (qid: string, answer: Answer, mark: boolean) => {
+  const record = (qid: string, answer: Answer, mark: boolean, confidence: string | null = conf[qid] ?? null) => {
     seq.current = Math.max(seq.current + 1, Date.now()); // monotonic across reloads
-    pending.current.set(qid, { answer, markedForReview: mark, clientSeq: seq.current, clientEventId: uuid() });
+    pending.current.set(qid, { answer, markedForReview: mark, confidence: answer == null ? null : confidence, clientSeq: seq.current, clientEventId: uuid() });
     flush();
   };
   const sections = [...new Set(view.items.map((i) => i.question.subject ?? "GENERAL"))];
@@ -161,12 +163,20 @@ function Runner({ view, onFinished }: { view: AttemptView; onFinished(v: Attempt
           <p className="stem" id="qstem">{item.question.stem}</p>
           <QuestionInputs q={item.question} answer={answers[qid] ?? null}
             onChange={(a) => { setAnswers((s) => ({ ...s, [qid]: a })); record(qid, a, !!marked[qid]); }} />
+          {answers[qid] != null ? (
+            <fieldset className="options" style={{ marginTop: ".5rem" }}>
+              <legend>How sure are you? <span className="small muted">(optional, for your scorecard; never affects marks)</span></legend>
+              <div className="confidence">
+                {[["LOW", "Guessing"], ["MEDIUM", "Fairly sure"], ["HIGH", "Certain"]].map(([v, t]) => (
+                  <label key={v}><input type="radio" name={`conf-${qid}`} value={v} checked={conf[qid] === v} onChange={() => { setConf((s) => ({ ...s, [qid]: v })); record(qid, answers[qid] ?? null, !!marked[qid], v); }} />{t}</label>))}
+              </div>
+            </fieldset>) : null}
           <div className="row">
             <button className="btn quiet" disabled={pos === 0} onClick={() => setPos(pos - 1)}>Previous</button>
             <button className="btn quiet" onClick={() => { const m = !marked[qid]; setMarked((s) => ({ ...s, [qid]: m })); record(qid, answers[qid] ?? null, m); }}>
               {marked[qid] ? "Unmark review" : "Mark for review"}
             </button>
-            <button className="btn quiet" disabled={answers[qid] == null} onClick={() => { setAnswers((s) => ({ ...s, [qid]: null })); record(qid, null, !!marked[qid]); }}>Clear answer</button>
+            <button className="btn quiet" disabled={answers[qid] == null} onClick={() => { setAnswers((s) => ({ ...s, [qid]: null })); setConf((s) => ({ ...s, [qid]: null })); record(qid, null, !!marked[qid], null); }}>Clear answer</button>
             <button className="btn" disabled={pos === view.items.length - 1} onClick={() => setPos(pos + 1)}>Save and next</button>
           </div>
         </section>
@@ -242,6 +252,8 @@ function ResultView({ view }: { view: AttemptView }) {
         ))}</tbody>
       </table></div>
 
+      <Scorecard attemptId={view.attemptId} />
+
       <h2>What to do next</h2>
       <ErrorNote error={remError} />
       {view.solutionsWithheld ? <p className="muted small">Your repair plan unlocks together with the solutions.</p> : !rem ? <Loading what="Building your repair plan" /> : rem.steps.length === 0 ? <p className="notice ok">{rem.message}</p> : (
@@ -266,6 +278,7 @@ function ResultView({ view }: { view: AttemptView }) {
       {view.items.map((it) => (
         <section key={it.question.id} className="question" style={{ borderTop: "1px solid var(--rule)", paddingTop: "1rem", marginBottom: "1.5rem" }} aria-label={`Question ${it.position}`}>
           <p className="small"><strong>Question {it.position}.</strong> {it.scored ? `${OUTCOME_TEXT[it.scored.outcome]}, ${it.scored.marks} of ${it.scored.max} marks` : ""}</p>
+          {it.scored?.keyPolicyApplied ? <p className="notice small">{it.scored.keyPolicyApplied === "DROPPED_FULL_MARKS" ? "This question was dropped: everyone gets full marks for it." : it.scored.keyPolicyApplied === "DROPPED_EXCLUDED" ? "This question was dropped: it no longer counts." : "Another answer was also accepted for this question."} Reason: {it.scored.keyPolicyReason}</p> : null}
           <p className="stem">{it.question.stem}</p>
           {it.answerKey ? (
             <>

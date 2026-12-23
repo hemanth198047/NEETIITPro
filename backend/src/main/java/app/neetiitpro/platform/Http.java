@@ -201,7 +201,7 @@ public final class Http {
     h.set("X-Content-Type-Options", "nosniff");
     h.set("Referrer-Policy", "no-referrer");
     h.set("X-Frame-Options", "DENY");
-    h.set("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-ancestors 'none'");
+    h.set("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; " + MediaPolicy.cspDirective() + "; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-ancestors 'none'");
   }
 
   private static final Map<String, String> MIME = Map.of(".html", "text/html; charset=utf-8", ".js", "text/javascript",

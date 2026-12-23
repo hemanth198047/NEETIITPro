@@ -61,6 +61,10 @@ class ContentToolsIT {
     ObjectNode video = sec.putArray("blocks").addObject().put("type", "video").put("title", "Throwing a ball").put("url", "http://videos.example.org/ball.mp4").put("transcript", "A ball is thrown at forty five degrees and lands far away.");
     var r = call("POST", "/api/v1/studio/lessons", AUTHOR, lesson); assertEquals("MEDIA_RULES", r.body().path("error").asText(), r.body().toString());
     video.put("url", "https://videos.example.org/ball.mp4");
+    app.neetiitpro.platform.MediaPolicy.set("");
+    assertTrue(call("POST", "/api/v1/studio/lessons", AUTHOR, lesson).body().path("message").asText().contains("MEDIA_ORIGINS"), "the browser would refuse a host that is not allowed");
+    app.neetiitpro.platform.MediaPolicy.set("https://videos.example.org");
+    try {
     assertEquals("MEDIA_RULES", call("POST", "/api/v1/studio/lessons", AUTHOR, lesson).body().path("error").asText(), "a video needs a captions asset");
     String vtt = Base64.getEncoder().encodeToString(("WEBVTT\n\n00:00.000 --> 00:02.000\nA ball is thrown " + UUID.randomUUID() + "\n").getBytes(StandardCharsets.UTF_8));
     var cap = call("POST", "/api/v1/studio/assets", AUTHOR, o().put("kind", "CAPTIONS").put("contentType", "text/vtt").put("dataBase64", vtt).put("rightsNote", "Written by the author"));
@@ -70,6 +74,14 @@ class ContentToolsIT {
     assertEquals("MEDIA_RULES", call("POST", "/api/v1/studio/lessons", AUTHOR, lesson).body().path("error").asText(), "simulation defaults out of range");
     ((ObjectNode) sec.get("blocks").get(2).get("params")).put("speed", 20);
     var ok = call("POST", "/api/v1/studio/lessons", AUTHOR, lesson); assertEquals(201, ok.status(), ok.body().toString());
+    var csp = HttpClient.newHttpClient().send(HttpRequest.newBuilder(URI.create(ApiSupport.baseUrl() + "/api/v1/health")).GET().build(), HttpResponse.BodyHandlers.discarding()).headers().firstValue("Content-Security-Policy").orElse("");
+    assertTrue(csp.contains("media-src 'self' https://videos.example.org"), csp);
+    } finally { app.neetiitpro.platform.MediaPolicy.set(""); }
+    // the reader gets the image's alt text from the asset
+    ObjectNode b2 = (ObjectNode) Json.parse("{\"sections\":[{\"id\":\"s1\",\"blocks\":[{\"type\":\"image\",\"assetId\":\"" + img + "\"}]}]}");
+    ApiSupport.db().tx(c -> { app.neetiitpro.content.ContentToolsModule.enrichMedia(c, b2); return null; });
+    assertEquals("Trajectory of a ball thrown at 45 degrees", b2.at("/sections/0/blocks/0/alt").asText());
+    assertEquals("/api/v1/assets/" + img, b2.at("/sections/0/blocks/0/src").asText());
   }
 
   @Test void notesImportAndChecks() throws Exception {

@@ -5,7 +5,9 @@ import { Answer, ClientQuestion, DemoTag, ErrorNote, Loading, QuestionInputs } f
 import { Link, query } from "../router";
 import { ReportProblem } from "../components/ReportProblem";
 import { TutorPanel } from "../components/Ai";
+import { AltMethods, BookmarkButton, QuickNote } from "../components/StudyBits";
 
+type PQ = ClientQuestion & { previousYear?: string | null };
 interface Feedback {
   outcome: string; slow: boolean; solution: string; answerKey: { correct?: string[]; value?: string };
   optionFeedback: { id: string; text: string; isCorrect: boolean; explanation?: string }[]; relatedLesson?: { id: string; title: string };
@@ -22,7 +24,8 @@ const OUTCOME: Record<string, [string, string]> = {
 export function PracticePage() {
   const concept = query("concept");
   const subject = query("subject");
-  const [q, setQ] = useState<ClientQuestion | null | undefined>(undefined);
+  const only = query("q"); // one named question: from a bookmark, the daily set, search or the previous-year list
+  const [q, setQ] = useState<PQ | null | undefined>(undefined);
   const [remaining, setRemaining] = useState(0);
   const [message, setMessage] = useState("");
   const [answer, setAnswer] = useState<Answer>(null);
@@ -44,13 +47,18 @@ export function PracticePage() {
     if (seen.current.length) p.set("exclude", seen.current.join(","));
     if (lang !== "en") p.set("lang", lang);
     try {
-      const r = await get<{ question: ClientQuestion | null; remainingNotYetCorrect: number; message?: string }>(`/practice/next?${p}`);
+      if (only && !seen.current.includes(only)) {
+        const r = await get<{ question: PQ }>(`/practice/questions/${encodeURIComponent(only)}${lang !== "en" ? `?lang=${lang}` : ""}`);
+        setQ(r.question); setRemaining(-1); setMessage("");
+        started.current = Date.now(); eventId.current = uuid(); return;
+      }
+      const r = await get<{ question: PQ | null; remainingNotYetCorrect: number; message?: string }>(`/practice/next?${p}`);
       setQ(r.question); setRemaining(r.remainingNotYetCorrect); setMessage(r.message ?? "");
       started.current = Date.now(); eventId.current = uuid();
     } catch (e) { setError(e); setQ(null); }
   };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { loadNext(); }, [concept, subject, lang]);
+  useEffect(() => { loadNext(); }, [concept, subject, lang, only]);
 
   const showHint = async () => {
     if (!q) return;
@@ -91,10 +99,12 @@ export function PracticePage() {
             <span>Difficulty {q.difficulty} of 5</span>
             <span>About {Math.round(q.expectedTimeSec / 60 * 10) / 10} min</span>
             <DemoTag status={q.academicStatus} />
-            <span>{remaining} not yet answered correctly here</span>
+            {remaining >= 0 ? <span>{remaining} not yet answered correctly here</span> : null}
+            {q.previousYear ? <span className="tag neutral">{q.previousYear}</span> : null}
           </div>
           {q.translationNote ? <p className="notice small">{q.translationNote}</p> : null}
           <p className="stem" id="qstem" lang={q.language && q.language !== "en" ? q.language : undefined}>{q.stem}</p>
+          <div className="row small"><BookmarkButton itemType="QUESTION" itemId={q.id} /><QuickNote itemType="QUESTION" itemId={q.id} /></div>
           <QuestionInputs q={q} answer={answer} onChange={setAnswer} disabled={!!fb}
             feedback={fb ? { key: new Set(fb.optionFeedback.filter((o) => o.isCorrect).map((o) => o.id)), notes: Object.fromEntries(fb.optionFeedback.map((o) => [o.id, o.explanation])) } : undefined} />
 
@@ -129,9 +139,10 @@ export function PracticePage() {
               {q.qtype === "NUMERIC" ? <p><strong>Correct answer:</strong> {fb.answerKey.value}</p> : null}
               <h3>Solution</h3>
               <p className="stem">{fb.solution}</p>
+              <AltMethods questionId={q.id} />
               <ReportProblem itemType="QUESTION" itemId={q.id} />
               <div className="row">
-                <button className="btn" onClick={loadNext}>Next question</button>
+                <button className="btn" onClick={loadNext}>{only ? "Continue with practice" : "Next question"}</button>
                 {fb.relatedLesson ? <Link className="btn quiet" to={`/lessons/${fb.relatedLesson.id}`}>Revisit: {fb.relatedLesson.title}</Link> : null}
               </div>
             </div>

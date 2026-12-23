@@ -84,6 +84,7 @@ public final class ContentModule {
         if (t.isPresent()) { body = (ObjectNode) t.get().json("body"); title = t.get().str("title"); servedLang = wanted; }
         else langNote = "There is no reviewed " + wanted + " translation of this lesson yet, so it is shown in English.";
       }
+      ContentToolsModule.enrichMedia(c, body);
       ObjectNode recall = (ObjectNode) body.remove("recallCheck");
       if (recall != null) { // answer key stays on the server
         ObjectNode safe = Json.obj(); safe.put("prompt", recall.get("prompt").asText()); safe.set("options", recall.get("options"));

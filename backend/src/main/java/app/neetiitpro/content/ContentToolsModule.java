@@ -125,6 +125,7 @@ public final class ContentToolsModule {
         case "video" -> {
           String url = blk.path("url").asText("");
           if (!url.startsWith("https://")) throw new ApiException(400, "MEDIA_RULES", "A video needs an https url");
+          if (!app.neetiitpro.platform.MediaPolicy.allowed(url)) throw new ApiException(400, "MEDIA_RULES", "Videos may only come from the hosts in MEDIA_ORIGINS (now: " + (app.neetiitpro.platform.MediaPolicy.origins().isEmpty() ? "none" : String.join(", ", app.neetiitpro.platform.MediaPolicy.origins())) + "). Ask the platform admin to add the host, or the browser would refuse to play it.");
           if (blk.path("transcript").asText("").trim().length() < 20) throw new ApiException(400, "MEDIA_RULES", "Every video needs a full transcript (20+ characters)");
           asset(c, blk.path("captionsAssetId").asText(""), "CAPTIONS", "video captions");
           if (blk.path("title").asText("").isBlank()) throw new ApiException(400, "MEDIA_RULES", "A video needs a title");
@@ -137,6 +138,22 @@ public final class ContentToolsModule {
           double u = pr.path("speed").asDouble(20), ang = pr.path("angleDeg").asDouble(45), g = pr.path("g").asDouble(9.8);
           if (u <= 0 || u > 200 || ang <= 0 || ang >= 90 || g <= 0 || g > 30) throw new ApiException(400, "MEDIA_RULES", "Simulation defaults out of range (speed 0-200 m/s, angle 0-90 degrees, g 0-30 m/s²)");
         }
+        default -> { }
+      }
+    }
+  }
+  /** Adds what the reader needs to the media blocks of a lesson body: the image's alt text and served addresses. Changes the given body. */
+  public static void enrichMedia(Connection c, JsonNode body) throws Exception {
+    for (JsonNode s : body.path("sections")) for (JsonNode blk : s.path("blocks")) {
+      if (!(blk instanceof ObjectNode o)) continue;
+      switch (blk.path("type").asText()) {
+        case "image", "audio" -> {
+          UUID u; try { u = UUID.fromString(blk.path("assetId").asText("")); } catch (IllegalArgumentException e) { continue; }
+          var a = Db.one(c, "SELECT alt_text FROM assets WHERE id = ? AND tenant_id IS NULL", u);
+          if (a.isEmpty()) { o.put("missing", true); continue; }
+          o.put("src", "/api/v1/assets/" + u); if (blk.path("type").asText().equals("image")) o.put("alt", a.get().str("alt_text"));
+        }
+        case "video" -> { if (blk.hasNonNull("captionsAssetId")) o.put("captionsUrl", "/api/v1/assets/" + blk.get("captionsAssetId").asText()); }
         default -> { }
       }
     }
