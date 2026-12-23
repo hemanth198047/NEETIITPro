@@ -170,7 +170,9 @@ public final class TeachingExtrasModule {
   // ------------------------------------------------------------------ concept heatmap
   /** Students x concepts accuracy over the last N days of practice (default 60). Cells with fewer than 3 answers are marked thin. */
   private Object heatmap(Http.Ctx ctx) {
-    Principal p = staff(id, ctx); UUID cid = cid(ctx); int days = Math.max(7, Math.min(365, ctx.query("days") == null ? 60 : Integer.parseInt(ctx.query("days").replaceAll("[^0-9]", "0"))));
+    Principal p = staff(id, ctx); UUID cid = cid(ctx); int days;
+    try { days = ctx.query("days") == null ? 60 : Integer.parseInt(ctx.query("days")); } catch (NumberFormatException e) { throw ApiException.badRequest("days must be a whole number (7-365)"); }
+    if (days < 7 || days > 365) throw ApiException.badRequest("days: 7-365");
     return db.tx(c -> {
       manage(c, p, cid);
       List<Db.Row> rows = Db.query(c, """
@@ -381,8 +383,10 @@ public final class TeachingExtrasModule {
     if (!policy.matches("DROP_AWARD_ALL|DROP_EXCLUDE|ACCEPT_ANY_OF|NONE")) throw ApiException.badRequest("policy must be DROP_AWARD_ALL, DROP_EXCLUDE, ACCEPT_ANY_OF or NONE");
     if (reason.length() < 10) throw ApiException.badRequest("Give a reason of at least 10 characters; students will see it");
     return db.tx(c -> {
-      var t = Db.one(c, "SELECT * FROM tests WHERE id = ? AND (tenant_id = ? OR (tenant_id IS NULL AND ?))", tid, p.tenantId(), p.has(Role.INSTITUTE_ADMIN)).orElseThrow(() -> ApiException.notFound("Test"));
-      if (t.get("tenant_id") != null && !p.has(Role.INSTITUTE_ADMIN) && Db.one(c, "SELECT 1 FROM test_assignments a WHERE a.test_id = ? AND a.class_id IN (SELECT class_id FROM class_teachers WHERE teacher_id = ?)", tid, p.userId()).isEmpty())
+      // Only the institute's own tests: a policy on a shared platform test would change other institutes' marks.
+      // Keys of platform tests are corrected through the content regrade workflow instead.
+      var t = Db.one(c, "SELECT * FROM tests WHERE id = ? AND tenant_id = ?", tid, p.tenantId()).orElseThrow(() -> ApiException.notFound("Test"));
+      if (!p.has(Role.INSTITUTE_ADMIN) && Db.one(c, "SELECT 1 FROM test_assignments a WHERE a.test_id = ? AND a.class_id IN (SELECT class_id FROM class_teachers WHERE teacher_id = ?)", tid, p.userId()).isEmpty())
         throw ApiException.notFound("Test");
       boolean inTest = false; for (JsonNode q : t.json("question_ids")) inTest |= q.asText().equals(qid);
       if (!inTest) throw ApiException.badRequest("That question is not part of this test");

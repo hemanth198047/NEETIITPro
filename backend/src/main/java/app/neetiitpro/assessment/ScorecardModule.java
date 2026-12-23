@@ -164,7 +164,8 @@ public final class ScorecardModule {
         int li = Arrays.asList(levels).indexOf(conf);
         cal[li][0]++; if (outcome.equals("CORRECT")) cal[li][1]++;
       }
-      if (rel.released() && outcome != null && !outcome.equals("CORRECT")) {
+      boolean dropped = scored.containsKey(qid) && scored.get(qid).path("keyPolicyApplied").asText("").startsWith("DROPPED");
+      if (rel.released() && outcome != null && !outcome.equals("CORRECT") && !dropped) {
         ObjectNode li = lost.addObject().put("position", q.integer("position")).put("questionId", qid).put("outcome", outcome)
             .put("subject", q.str("subject")).put("conceptCode", q.str("concept_code")).put("confidence", conf);
         var tag = causes.get(qid);
@@ -215,6 +216,8 @@ public final class ScorecardModule {
       for (JsonNode i : a.json("result").path("items")) if (i.path("questionId").asText().equals(qid)) outcome = i.path("outcome").asText();
       if (outcome == null) throw ApiException.notFound("Question in this attempt");
       if (outcome.equals("CORRECT")) throw ApiException.badRequest("This answer was correct; there is no error to tag.");
+      for (JsonNode i : a.json("result").path("items")) if (i.path("questionId").asText().equals(qid) && i.path("keyPolicyApplied").asText("").startsWith("DROPPED"))
+        throw ApiException.badRequest("This question was dropped from the test; there is no error to tag.");
       Db.update(c, """
           INSERT INTO attempt_error_causes(attempt_id, question_id, cause, note) VALUES (?,?,?,?)
           ON CONFLICT (attempt_id, question_id) DO UPDATE SET cause = EXCLUDED.cause, note = EXCLUDED.note, updated_at = now()""",
