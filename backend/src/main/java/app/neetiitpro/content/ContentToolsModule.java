@@ -40,8 +40,8 @@ public final class ContentToolsModule {
 
   static final Map<String, Integer> MAX_BYTES = Map.of("IMAGE", 2 * 1024 * 1024, "LOGO", 512 * 1024, "CAPTIONS", 512 * 1024, "AUDIO", 15 * 1024 * 1024, "DOCUMENT", 10 * 1024 * 1024);
   public static final Set<String> SIM_KINDS = Set.of("projectile");
-  private final Db db; private final IdentityModule id; private volatile SourceFetcher fetcher;
-  public ContentToolsModule(Db db, IdentityModule id, SourceFetcher fetcher) { this.db = db; this.id = id; this.fetcher = fetcher; }
+  private final Db db; private final IdentityModule id; private final java.nio.file.Path seedDir; private volatile SourceFetcher fetcher;
+  public ContentToolsModule(Db db, IdentityModule id, java.nio.file.Path seedDir, SourceFetcher fetcher) { this.db = db; this.id = id; this.seedDir = seedDir; this.fetcher = fetcher; }
   public void fetcher(SourceFetcher f) { this.fetcher = f; }
 
   public void register(Http http) {
@@ -276,7 +276,7 @@ public final class ContentToolsModule {
   }
   /** decision: REIMPORT_NEEDED (the hash is updated, the source becomes UNVERIFIED and a person must re-import the syllabus) or NO_SYLLABUS_CHANGE (hash updated). */
   private Object decideSourceCheck(Http.Ctx ctx) throws Exception {
-    Principal p = id.require(ctx).require(Role.CONTENT_APPROVER); long cid = Long.parseLong(ctx.param("cid").replaceAll("[^0-9]", "0")); String d = ctx.body().path("decision").asText("");
+    Principal p = id.require(ctx).require(Role.CONTENT_APPROVER); long cid; try { cid = Long.parseLong(ctx.param("cid")); } catch (NumberFormatException e) { throw ApiException.notFound("Check"); } String d = ctx.body().path("decision").asText("");
     if (!d.matches("REIMPORT_NEEDED|NO_SYLLABUS_CHANGE")) throw ApiException.badRequest("decision must be REIMPORT_NEEDED or NO_SYLLABUS_CHANGE");
     return db.tx(c -> {
       var k = Db.one(c, "SELECT * FROM source_checks WHERE id = ? FOR UPDATE", cid).orElseThrow(() -> ApiException.notFound("Check"));
@@ -293,8 +293,9 @@ public final class ContentToolsModule {
   static Set<String> placeholders(String s) { Set<String> o = new TreeSet<>(); var m = PLACEHOLDER.matcher(s); while (m.find()) o.add(m.group()); return o; }
   /** English source strings, shipped as content/seed/ui/en.json (the web app bundles the same file). */
   JsonNode english() throws Exception {
-    java.nio.file.Path f = java.nio.file.Path.of(System.getenv().getOrDefault("SEED_DIR", "content/seed"), "ui", "en.json");
-    return java.nio.file.Files.exists(f) ? Json.parse(java.nio.file.Files.readString(f)) : Json.obj();
+    java.nio.file.Path f = seedDir.resolve("ui").resolve("en.json");
+    if (!java.nio.file.Files.exists(f)) throw new IllegalStateException("Missing English interface strings: " + f.toAbsolutePath());
+    return Json.parse(java.nio.file.Files.readString(f));
   }
   /** Public: approved strings only. Missing keys fall back to English in the client. */
   private Object uiStrings(Http.Ctx ctx) {

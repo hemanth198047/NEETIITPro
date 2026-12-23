@@ -98,7 +98,7 @@ public final class App implements AutoCloseable {
     new app.neetiitpro.classroom.TeachingExtrasModule(db, identity).register(http);
     new app.neetiitpro.assessment.ScorecardModule(db, identity).register(http);
     new app.neetiitpro.admin.OpsModule(db, identity).register(http);
-    contentTools = new app.neetiitpro.content.ContentToolsModule(db, identity, app.neetiitpro.content.ContentToolsModule.httpFetcher());
+    contentTools = new app.neetiitpro.content.ContentToolsModule(db, identity, cfg.seedDir(), app.neetiitpro.content.ContentToolsModule.httpFetcher());
     contentTools.register(http);
     // CUR-07: optional periodic source checks (SOURCE_MONITOR_HOURS, e.g. 24). Off unless set; results wait for a human decision.
     String monitorHours = System.getenv("SOURCE_MONITOR_HOURS");
