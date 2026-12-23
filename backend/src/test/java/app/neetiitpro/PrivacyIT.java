@@ -103,4 +103,23 @@ class PrivacyIT {
     assertTrue(r.body().at("/deleted/emailOutbox").asInt() >= 1); assertTrue(r.body().get("note").asText().contains("placeholders"));
     assertEquals(0, count("SELECT count(*) AS n FROM email_outbox WHERE to_email = ?", old)); assertEquals(1, count("SELECT count(*) AS n FROM email_outbox WHERE to_email = ?", fresh));
   }
+
+  @Test void exportAndErasureCoverStudyToolsCommunityAndSupport() throws Exception {
+    String s = PlanningIT.newStudent("erase-tools");
+    assertEquals(200, call("PUT", "/api/v1/me/bookmarks", s, o().put("itemType", "LESSON").put("itemId", "lesson-phy-projectile")).status());
+    assertEquals(201, call("POST", "/api/v1/me/notes", s, o().put("itemType", "GENERAL").put("body", "My private revision note")).status());
+    assertEquals(201, call("POST", "/api/v1/me/formulas", s, o().put("subject", "PHYSICS").put("title", "Range").put("latex", "R = u^2 sin 2θ / g")).status());
+    assertEquals(201, call("POST", "/api/v1/community/posts", s, o().put("subject", "PHYSICS").put("title", "A question about range").put("body", "Why is 45 degrees the best angle?")).status());
+    assertEquals(201, call("POST", "/api/v1/support/tickets", s, o().put("category", "OTHER").put("subject", "Erasure test request").put("message", "Please help")).status());
+    assertEquals(200, call("PUT", "/api/v1/me/phone", s, o().put("phone", "+919876500000")).status());
+    var ex = call("GET", "/api/v1/me/export", s, null).body();
+    assertEquals(1, ex.get("bookmarks").size()); assertEquals(1, ex.get("privateNotes").size()); assertEquals(1, ex.get("formulaNotebook").size());
+    assertEquals(1, ex.get("communityPosts").size()); assertEquals(1, ex.get("supportRequests").size()); assertEquals("+919876500000", ex.at("/phone/phone").asText());
+    String rid = requestDeletion(s); UUID u = uid(s);
+    var ok = call("POST", "/api/v1/admin/privacy/requests/" + rid + "/decide", ADMIN, o().put("approve", true)); assertEquals(200, ok.status(), ok.body().toString());
+    for (String t : new String[] {"bookmarks", "private_notes", "formula_notebook", "support_tickets"})
+      assertEquals(0, count("SELECT count(*) AS n FROM " + t + " WHERE user_id = ?", u), t + " erased");
+    assertEquals(0, count("SELECT count(*) AS n FROM community_posts WHERE author_id = ?", u), "community posts erased");
+    assertEquals(0, count("SELECT count(*) AS n FROM users WHERE id = ? AND phone IS NOT NULL", u), "phone erased");
+  }
 }

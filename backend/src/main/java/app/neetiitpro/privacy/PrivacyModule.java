@@ -98,6 +98,23 @@ public final class PrivacyModule {
       out.set("securityEvents", rows(c, "SELECT kind, detail, ip, created_at FROM security_events WHERE user_id = ? ORDER BY id", u));
       out.set("devices", rows(c, "SELECT platform, app_version, created_at FROM devices WHERE user_id = ?", u));
       out.set("meetings", rows(c, "SELECT topic, status, proposed_at, created_at FROM meetings WHERE student_id = ? OR parent_id = ? ORDER BY created_at", u, u));
+      // study tools, classes, community and support (V017)
+      out.set("phone", rows(c, "SELECT phone FROM users WHERE id = ?", u).get(0));
+      out.set("bookmarks", rows(c, "SELECT item_type, item_id, collection, created_at FROM bookmarks WHERE user_id = ? ORDER BY created_at", u));
+      out.set("highlights", rows(c, "SELECT lesson_id, lesson_version, section_id, excerpt, colour, created_at FROM highlights WHERE user_id = ? ORDER BY created_at", u));
+      out.set("privateNotes", rows(c, "SELECT item_type, item_id, body, created_at, updated_at FROM private_notes WHERE user_id = ? ORDER BY created_at", u));
+      out.set("formulaNotebook", rows(c, "SELECT subject, title, latex, note, source_lesson_id, created_at FROM formula_notebook WHERE user_id = ? ORDER BY created_at", u));
+      out.set("flashcardReviews", rows(c, "SELECT * FROM flashcard_reviews WHERE user_id = ?", u));
+      out.set("studySessions", rows(c, "SELECT mode, planned_minutes, focus_minutes, interruptions, topic, started_at, ended_at FROM study_sessions WHERE user_id = ? ORDER BY started_at", u));
+      out.set("effortBoard", rows(c, "SELECT alias, opted_in_at FROM leaderboard_optin WHERE user_id = ?", u));
+      out.set("sharingWithParents", rows(c, "SELECT share_progress, share_tests, share_attendance, share_study_time, updated_at FROM sharing_settings WHERE student_id = ?", u));
+      out.set("testErrorCauses", rows(c, "SELECT e.question_id, e.cause, e.note, e.updated_at FROM attempt_error_causes e JOIN test_attempts a ON a.id = e.attempt_id WHERE a.user_id = ?", u));
+      out.set("rubricFeedback", rows(c, "SELECT work_title, scores, total, feedback, scored_at FROM rubric_scores WHERE student_id = ? ORDER BY scored_at", u));
+      out.set("officeHourBookings", rows(c, "SELECT o.starts_at, o.place, b.topic FROM office_hour_bookings b JOIN office_hours o ON o.id = b.slot_id WHERE b.student_id = ?", u));
+      out.set("paperAnswerEntries", rows(c, "SELECT answers, status, student_note, created_at, decided_at FROM omr_entries WHERE student_id = ?", u));
+      out.set("communityPosts", rows(c, "SELECT subject, title, body, status, created_at FROM community_posts WHERE author_id = ? ORDER BY created_at", u));
+      out.set("communityReplies", rows(c, "SELECT body, status, created_at FROM community_replies WHERE author_id = ? ORDER BY created_at", u));
+      out.set("supportRequests", rows(c, "SELECT t.category, t.subject, t.status, t.created_at, (SELECT string_agg(m.body, E'\\n---\\n' ORDER BY m.id) FROM ticket_messages m WHERE m.ticket_id = t.id) AS conversation FROM support_tickets t WHERE t.user_id = ? ORDER BY t.created_at", u));
       Db.audit(c, p.tenantId(), p.userId(), "privacy.export", "USER", u.toString(), null);
       return out;
     });
@@ -152,10 +169,21 @@ public final class PrivacyModule {
         {"devices", "DELETE FROM devices WHERE user_id = ?"}, {"notifications", "DELETE FROM notification_outbox WHERE user_id = ?"}, {"consents", "DELETE FROM consents WHERE user_id = ?"},
         {"classMemberships", "DELETE FROM class_members WHERE student_id = ?"}, {"attendance", "DELETE FROM attendance WHERE student_id = ?"}, {"mfa", "DELETE FROM mfa_credentials WHERE user_id = ?"},
         {"sessions", "DELETE FROM sessions WHERE user_id = ?"}, {"resetLinks", "DELETE FROM password_resets WHERE user_id = ?"}, {"securityEvents", "DELETE FROM security_events WHERE user_id = ?"}, {"meetings", "DELETE FROM meetings WHERE student_id = ? OR parent_id = ?"}, {"parentLinks", "DELETE FROM parent_links WHERE student_id = ? OR parent_id = ?"},
-        {"notificationSettings", "DELETE FROM notification_prefs WHERE user_id = ?"}, {"aiSettings", "DELETE FROM ai_user_prefs WHERE user_id = ?"}};
+        {"notificationSettings", "DELETE FROM notification_prefs WHERE user_id = ?"}, {"aiSettings", "DELETE FROM ai_user_prefs WHERE user_id = ?"},
+        // study tools, classes, community and support (V017). The account row is kept anonymously, so ON DELETE CASCADE never fires: delete explicitly.
+        {"bookmarks", "DELETE FROM bookmarks WHERE user_id = ?"}, {"highlights", "DELETE FROM highlights WHERE user_id = ?"}, {"privateNotes", "DELETE FROM private_notes WHERE user_id = ?"},
+        {"formulaNotebook", "DELETE FROM formula_notebook WHERE user_id = ?"}, {"flashcardReviews", "DELETE FROM flashcard_reviews WHERE user_id = ?"}, {"dailySets", "DELETE FROM daily_sets WHERE user_id = ?"},
+        {"studySessions", "DELETE FROM study_sessions WHERE user_id = ?"}, {"effortBoard", "DELETE FROM leaderboard_optin WHERE user_id = ?"}, {"sharingSettings", "DELETE FROM sharing_settings WHERE student_id = ?"},
+        {"testErrorCauses", "DELETE FROM attempt_error_causes WHERE attempt_id IN (SELECT id FROM test_attempts WHERE user_id = ?)"},
+        {"classGroups", "DELETE FROM class_group_members WHERE student_id = ?"}, {"officeHourBookings", "DELETE FROM office_hour_bookings WHERE student_id = ?"},
+        {"extraTime", "DELETE FROM assignment_accommodations WHERE student_id = ?"}, {"rubricFeedback", "DELETE FROM rubric_scores WHERE student_id = ?"}, {"paperAnswerEntries", "DELETE FROM omr_entries WHERE student_id = ?"},
+        {"communityReportsMade", "DELETE FROM community_reports WHERE reporter_id = ?"},
+        {"communityReportsAbout", "DELETE FROM community_reports WHERE target_id IN (SELECT id FROM community_posts WHERE author_id = ?) OR target_id IN (SELECT id FROM community_replies WHERE author_id = ?)"},
+        {"communityReplies", "DELETE FROM community_replies WHERE author_id = ?"}, {"communityPosts", "DELETE FROM community_posts WHERE author_id = ?"},
+        {"supportRequests", "DELETE FROM support_tickets WHERE user_id = ?"}};
     for (String[] d : deletes) n.put(d[0], d[1].chars().filter((ch) -> ch == '?').count() == 2 ? Db.update(c, d[1], u, u) : Db.update(c, d[1], u));
     Db.update(c, "UPDATE test_attempts SET result = jsonb_set(coalesce(result, '{}'::jsonb), '{note}', '\"learner erased\"'::jsonb) WHERE user_id = ?", u);
-    Db.update(c, "UPDATE users SET email = 'erased-' || replace(id::text, '-', '') || '@erased.invalid', display_name = 'Erased user', password_hash = 'ERASED', status = 'DISABLED', must_change_password = false, date_of_birth = NULL WHERE id = ?", u);
+    Db.update(c, "UPDATE users SET email = 'erased-' || replace(id::text, '-', '') || '@erased.invalid', display_name = 'Erased user', password_hash = 'ERASED', status = 'DISABLED', must_change_password = false, date_of_birth = NULL, phone = NULL WHERE id = ?", u);
     n.put("accountClosed", true); return n;
   }
 
@@ -172,6 +200,7 @@ public final class PrivacyModule {
     n.put("notificationOutbox", Db.update(c, "DELETE FROM notification_outbox WHERE status <> 'PENDING' AND created_at < now() - interval '90 days'"));
     n.put("securityEvents", Db.update(c, "DELETE FROM security_events WHERE created_at < now() - interval '400 days'"));
     n.put("webhookEvents", Db.update(c, "DELETE FROM webhook_events WHERE received_at < now() - interval '400 days'"));
+    n.put("dailySets", Db.update(c, "DELETE FROM daily_sets WHERE set_date < current_date - 30"));
     return n;
   }
 
