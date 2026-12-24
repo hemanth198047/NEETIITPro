@@ -11,6 +11,10 @@
 
 Email notifications go only to addresses the user has confirmed (update 7, ID-06); others are recorded as `SKIPPED_UNVERIFIED`. Password-reset and confirmation links are sent regardless (they are how an address gets confirmed).
 
+## Phones and the in-app inbox
+- `POST /me/devices` registers a phone for push (platform `ANDROID` or `IOS`, the Expo push token). Registering the same token again only refreshes it (one row per person and token). `DELETE /me/devices/{did}` removes a phone; only its owner can.
+- `GET /me/notifications` is a person's in-app inbox: the same notifications, newest first, whether or not a push or email was delivered.
+
 ## Who gets what
 - Students: revision due, test closing within 24 hours, office hours cancelled, paper answers to check, support replies, announcements.
 - Parents: the weekly summary (limited by what the student shares), support replies.
