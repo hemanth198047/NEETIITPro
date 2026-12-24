@@ -1,9 +1,11 @@
 // Thin typed client for the NEETIITPro API. Web uses the HttpOnly session cookie; no token is stored in JS.
+// Paths are checked against the contract at compile time (api.gen.ts, generated from packages/contracts/openapi.json).
+import { createClient, type DeletePath, type GetPath, type Method, type PostPath, type PutPath, type WithQuery } from "./api.gen";
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string, public requestId?: string) { super(message); }
 }
 
-export async function api<T = any>(method: string, path: string, body?: unknown): Promise<T> {
+export async function api<T = any>(method: Method, path: string, body?: unknown): Promise<T> {
   let res: Response;
   try {
     res = await fetch(`/api/v1${path}`, {
@@ -21,11 +23,13 @@ export async function api<T = any>(method: string, path: string, body?: unknown)
   return data as T;
 }
 
-export const get = <T = any>(p: string) => api<T>("GET", p);
-export const post = <T = any>(p: string, b: unknown = {}) => api<T>("POST", p, b);
-export const put = <T = any>(p: string, b: unknown = {}) => api<T>("PUT", p, b);
+export const get = <T = any>(p: WithQuery<GetPath>) => api<T>("GET", p);
+export const post = <T = any>(p: WithQuery<PostPath>, b: unknown = {}) => api<T>("POST", p, b);
+export const put = <T = any>(p: WithQuery<PutPath>, b: unknown = {}) => api<T>("PUT", p, b);
 // a JSON content type is required on every non-GET request (CSRF defence), so DELETE sends an empty JSON body
-export const del = <T = any>(p: string) => api<T>("DELETE", p, {});
+export const del = <T = any>(p: WithQuery<DeletePath>) => api<T>("DELETE", p, {});
+/** One named function per route, e.g. client.getLessonsId({ id }). */
+export const client = createClient(api);
 
 export function uuid(): string {
   return crypto.randomUUID ? crypto.randomUUID() :

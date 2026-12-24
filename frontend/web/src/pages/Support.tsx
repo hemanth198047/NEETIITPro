@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { get, post } from "../api";
+import { client, get, post } from "../api";
 import { useAuth } from "../auth";
 import { ErrorNote, Loading, useLoad } from "../components/ui";
 import { SelectField, Tabs, TextField, useAct, when } from "../components/kit";
@@ -40,7 +40,7 @@ function Mine({ onOpen }: { onOpen(id: string): void }) {
   );
 }
 function Queue({ onOpen }: { onOpen(id: string): void }) {
-  const [status, setStatus] = useState("OPEN"); const [d, err] = useLoad(() => get<any>(`/admin/support/tickets${status ? `?status=${status}` : ""}`), [status]);
+  const [status, setStatus] = useState("OPEN"); const [d, err] = useLoad(() => client.getAdminSupportTickets<any>({ status: status || undefined }), [status]);
   return <><SelectField label={tx("support.show")} value={status} onChange={setStatus} options={[["OPEN", "Open"], ["ANSWERED", "Answered"], ["CLOSED", "Closed"], ["", "All"]]} />
     {err ? <ErrorNote error={err} /> : !d ? <Loading what={tx("support.loading")} /> : <TicketList tickets={d.tickets} onOpen={onOpen} showFrom />}</>;
 }

@@ -114,7 +114,7 @@ function Runner({ t, view, lang, bilingual, onLanguage, onFinished }: { t: Theme
   const finishing = useRef(false);
   const finish = useCallback(async (submit: boolean) => {
     if (finishing.current) return; finishing.current = true;
-    try { onFinished(await api<View_>(submit ? "POST" : "GET", `/attempts/${view.attemptId}${submit ? "/submit" : ""}`)); } catch (e) { finishing.current = false; setErr(msg(e)); }
+    try { onFinished(await (submit ? api<View_>("POST", `/attempts/${view.attemptId}/submit`) : api<View_>("GET", `/attempts/${view.attemptId}`))); } catch (e) { finishing.current = false; setErr(msg(e)); }
   }, [view.attemptId, onFinished]);
   const flush = useCallback(async () => {
     if (!pending.current.size) return true; setSaveState("saving");

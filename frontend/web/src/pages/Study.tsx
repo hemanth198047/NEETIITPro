@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { del, get, post, put, SUBJECT_NAME } from "../api";
+import { client, del, get, post, put, SUBJECT_NAME } from "../api";
 import { Link } from "../router";
 import { ErrorNote, Loading, MathBlock, useLoad } from "../components/ui";
 import { Check, SelectField, Tabs, TextField, day, useAct, when } from "../components/kit";
@@ -197,7 +197,7 @@ function Timer({ enabled }: { enabled: boolean }) {
 }
 
 function Pyq() {
-  const [exam, setExam] = useState(""); const [d, err] = useLoad(() => get<any>(`/me/pyq${exam ? `?exam=${exam}` : ""}`), [exam]);
+  const [exam, setExam] = useState(""); const [d, err] = useLoad(() => client.getMePyq<any>({ exam: exam || undefined }), [exam]);
   return (
     <section aria-labelledby="py"><h2 id="py">{tx("study.previousYearQuestions")}</h2>
       <SelectField label={tx("study.exam")} value={exam} onChange={setExam} options={[["", "All exams"], ["NEET_UG", "NEET-UG"], ["JEE_MAIN_P1", "JEE Main"], ["JEE_ADVANCED", "JEE Advanced"]]} />

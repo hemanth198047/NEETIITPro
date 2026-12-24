@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
 import { api } from "./api";
+import type { GetPath, WithQuery } from "./api.gen";
 import type { Theme } from "./screens";
 
 function Btn({ t, label, onPress, quiet, disabled }: { t: Theme; label: string; onPress(): void; quiet?: boolean; disabled?: boolean }) {
@@ -27,7 +28,7 @@ export function StudyScreen({ t, practise, openLesson }: { t: Theme; practise(qu
   );
 }
 
-function useGet<T>(path: string): [T | undefined, string, () => void] {
+function useGet<T>(path: WithQuery<GetPath>): [T | undefined, string, () => void] {
   const [d, setD] = useState<T>(); const [err, setErr] = useState(""); const [n, setN] = useState(0);
   useEffect(() => { let live = true; setErr(""); api<T>("GET", path).then((r) => live && setD(r)).catch((e) => live && setErr(e.message)); return () => { live = false; }; }, [path, n]);
   return [d, err, () => setN(n + 1)];

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { del, get, put, SUBJECT_NAME } from "../api";
+import { client, get, SUBJECT_NAME } from "../api";
 import { ErrorNote, Loading, useLoad } from "./ui";
 import { SelectField, TextField, useAct } from "./kit";
 import { tx } from "../i18n";
@@ -52,7 +52,7 @@ export function Scorecard({ attemptId, readOnly = false }: { attemptId: string; 
 
 function CauseRow({ attemptId, item, readOnly, onDone }: { attemptId: string; item: any; readOnly: boolean; onDone(): void }) {
   const [cause, setCause] = useState<string>(item.cause ?? item.suggestedCause ?? "CONCEPT_GAP"); const [note, setNote] = useState(item.note ?? ""); const [act, err, busy] = useAct(onDone);
-  const path = `/attempts/${attemptId}/error-causes/${encodeURIComponent(item.questionId)}`;
+  const ids = { id: attemptId, questionId: item.questionId }; // the client URL-encodes both
   return (
     <li style={{ display: "block" }}>
       <p className="title" style={{ margin: 0 }}>{tx("score.question")}{" "}{item.position}: {OUT[item.outcome]} <span className="small muted">({SUBJECT_NAME[item.subject] ?? item.subject})</span></p>
@@ -60,8 +60,8 @@ function CauseRow({ attemptId, item, readOnly, onDone }: { attemptId: string; it
       {readOnly ? null : <div className="row">
         <SelectField label={tx("score.reason")} value={cause} onChange={setCause} options={Object.entries(CAUSE) as [string, string][]} />
         <TextField label={tx("score.noteOptional")} value={note} onChange={setNote} maxLength={500} width="18rem" />
-        <button className="btn quiet" disabled={busy} onClick={() => act(() => put(path, { cause, note: note.trim() || null }))}>{tx("score.save")}</button>
-        {item.cause ? <button className="btn quiet" disabled={busy} onClick={() => act(() => del(path))}>{tx("score.clear")}</button> : null}
+        <button className="btn quiet" disabled={busy} onClick={() => act(() => client.putAttemptsIdErrorCausesQuestionid(ids, { cause, note: note.trim() || null }))}>{tx("score.save")}</button>
+        {item.cause ? <button className="btn quiet" disabled={busy} onClick={() => act(() => client.deleteAttemptsIdErrorCausesQuestionid(ids))}>{tx("score.clear")}</button> : null}
       </div>}
       <ErrorNote error={err} />
     </li>

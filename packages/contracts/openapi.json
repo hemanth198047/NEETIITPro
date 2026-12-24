@@ -3,7 +3,7 @@
  "info": {
   "title": "NEETIITPro API",
   "version": "0.3.0",
-  "description": "Every route registered in backend/src/main/java is listed (checked by scripts/check-contract.py). Request/response schemas are intentionally loose; typed schemas and generated clients are a later task (ARC-04). Login returns the session token in the body only when the request carries header X-NeetIITPro-Client: mobile."
+  "description": "Every route registered in backend/src/main/java is listed (checked by scripts/check-contract.py). Request/response schemas are intentionally loose. The web and mobile apps use a client generated from this file by scripts/gen-api-client.mjs: routes and path parameters are typed, bodies are not (ARC-04). Login returns the session token in the body only when the request carries header X-NeetIITPro-Client: mobile."
  },
  "servers": [
   {
@@ -9581,7 +9581,7 @@
     "tags": [
      "Planning"
     ],
-    "operationId": "getPlanCalendar.Ics",
+    "operationId": "getPlanCalendarIcs",
     "responses": {
      "200": {
       "description": "OK"

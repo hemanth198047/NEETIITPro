@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { WeeklySummary } from "../components/AccountExtras";
-import { ApiError, get, post, SUBJECT_NAME } from "../api";
+import { ApiError, client, get, post, SUBJECT_NAME } from "../api";
 import { useAuth } from "../auth";
 import { DemoTag, ErrorNote, Loading, pct, useLoad } from "../components/ui";
 import { Link } from "../router";
@@ -239,7 +239,7 @@ const NEXT: Record<string, { to: string; label: string; role: string }[]> = {
 export function StudioItems() {
   const { has } = useAuth();
   const [state, setState] = useState("");
-  const [items, error, reload] = useLoad(() => get<{ items: any[] }>(`/studio/items${state ? `?state=${state}` : ""}`), [state]);
+  const [items, error, reload] = useLoad(() => client.getStudioItems<{ items: any[] }>({ state: state || undefined }), [state]);
   const [open, setOpen] = useState<any>(null);
   const [comment, setComment] = useState(""); const [err, setErr] = useState<unknown>();
   const [draft, setDraft] = useState({ title: "", subject: "PHYSICS", conceptCode: "", text: "" });

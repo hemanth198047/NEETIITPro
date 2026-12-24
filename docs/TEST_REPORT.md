@@ -1,5 +1,16 @@
 # Test report - updates 7 and 8
 
+## Update 8, part C (generated API client) - RAN (2026-12-24, final build, fresh databases)
+| Suite | Result |
+|---|---|
+| Backend | **255 passed, 0 failed** (new ApiClientTest; shown to fail when openapi.json changes without regenerating) |
+| Browser | **48 passed, 0 failed**; server log had no errors |
+| Web typecheck and build; mobile typecheck; Android and iOS bundles; mobile equation parser 3/3 | passed |
+| Compile-time path check | a probe file with an unknown route, a GET-only path used with POST, a DELETE without its id and a missing path parameter failed to compile on web and mobile, as intended |
+| API client freshness | `node scripts/gen-api-client.mjs --check`: up to date, 347 routes |
+
+Failure met: one backend run had PostgreSQL stopped (177 connection errors); re-run on a fresh database, 255/255. Not run: the mobile app on a phone.
+
 ## Update 8, part B (Spring Boot) - RAN (2026-12-24, final build, fresh databases)
 | Suite | Result |
 |---|---|

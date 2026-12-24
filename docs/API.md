@@ -1,6 +1,6 @@
 # API (v1)
 
-Base: `/api/v1`. Machine-readable contract: `packages/contracts/openapi.json` (every route; verified against code by `scripts/check-contract.py`). Request/response schemas are intentionally loose; typed schemas and generated clients are a later task (ARC-04).
+Base: `/api/v1`. Machine-readable contract: `packages/contracts/openapi.json` (every route; verified against code by `scripts/check-contract.py`). Request/response schemas are intentionally loose. The web and mobile apps use a client generated from this file by scripts/gen-api-client.mjs: routes and path parameters are typed, bodies are not (ARC-04).
 
 Conventions
 - Auth: web uses the HttpOnly `neetiitpro_session` cookie (the token is never in the login JSON for browsers). Native clients send header `X-NeetIITPro-Client: mobile` at login to receive the token in the body, then `Authorization: Bearer <token>`.

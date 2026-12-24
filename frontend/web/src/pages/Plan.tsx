@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { get, post, put, uuid } from "../api";
+import { client, get, post, put, uuid } from "../api";
 import { Answer, ClientQuestion, ErrorNote, Loading, QuestionInputs, useLoad } from "../components/ui";
 import { Link } from "../router";
 import { applyAccessibility } from "../auth";
@@ -164,7 +164,7 @@ function Outcomes() {
 // ------------------------------------------------------------------ error notebook
 export function NotebookPage() {
   const [show, setShow] = useState("");
-  const [d, e, reload] = useLoad(() => get<any>(`/notebook${show ? `?show=${show}` : ""}`), [show]);
+  const [d, e, reload] = useLoad(() => client.getNotebook<any>({ show: show || undefined }), [show]);
   const [err, setErr] = useState<unknown>(); const [drafts, setDrafts] = useState<Record<number, { cause: string; note: string }>>({});
   const save = async (id: number, entry: any) => { setErr(undefined); const dr = drafts[id] ?? { cause: entry.cause ?? "", note: entry.note ?? "" }; try { await post(`/notebook/${id}`, { cause: dr.cause || null, note: dr.note || null }); reload(); } catch (x) { setErr(x); } };
   const review = async (id: number) => { setErr(undefined); try { await post(`/notebook/${id}/review`); reload(); } catch (x) { setErr(x); } };

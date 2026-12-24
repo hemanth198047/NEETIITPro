@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { get, post, put } from "../api";
+import { client, get, post, put } from "../api";
 import { useAuth } from "../auth";
 import { ErrorNote, Loading, useLoad } from "../components/ui";
 import { tx } from "../i18n";
@@ -26,7 +26,7 @@ function NoticeCard({ n, children }: { n: any; children?: React.ReactNode }) {
 
 /** What students, parents, teachers and admins see. */
 export function NoticesPage() {
-  const [exam, setExam] = useState(""); const [data, err] = useLoad(() => get<any>(`/notices${exam ? `?exam=${exam}` : ""}`), [exam]);
+  const [exam, setExam] = useState(""); const [data, err] = useLoad(() => client.getNotices<any>({ exam: exam || undefined }), [exam]);
   return (
     <div className="page"><h1>{tx("notices.admissionNotices")}</h1>
       {data ? <p className="notice">{data.disclaimer}</p> : null}

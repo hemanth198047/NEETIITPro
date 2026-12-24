@@ -2,10 +2,17 @@
 
 **Tests on the final build (fresh databases):** backend 250/250; browser 47/47, twice in a row; mobile equation parser 3/3; design tokens up to date; web and mobile typecheck; Android and iOS bundles; API contract 345/345. **Not run:** any phone, real AI, real email, ClamAV or OCR, screen readers. NEETIITPro is still **not ready to launch** for the reasons under "What only people, accounts or devices can do now".
 
+## Update 8, part C: generated typed API client (ARC-04 finished; built and tested locally)
+- **One client, generated from the contract:** `node scripts/gen-api-client.mjs` writes `api.gen.ts` into the web and mobile apps from `packages/contracts/openapi.json`: a named function for each of the 347 routes (for example `client.getNotices({ exam })`), required and URL-encoded path parameters, and a query object.
+- **The compiler now checks every call:** the apps' `get/post/put/del` (web) and `api(method, path)` (mobile) accept only a method and path that exist in the contract. A typo, a removed route or the wrong method no longer compiles. Every existing call already matched; 9 calls that built query strings by hand now use the named functions, which also encode the values.
+- **Kept current by a test:** `ApiClientTest` fails if the client is older than `openapi.json` or the two copies differ (checked by changing the spec on purpose). The spec generator also had one invalid operation name (`getPlanCalendar.Ics`), now `getPlanCalendarIcs`.
+- **Not typed:** request and response bodies (the contract has no schemas for them; KI-111).
+- Tests: backend 255/255, browser 48/48, web and mobile typecheck, web build, Android and iOS bundles, mobile equation parser 3/3.
+
 ## Update 8, part B: Spring Boot rewrite (ARC-04; built and tested locally)
 - **All 347 routes are Spring MVC controller methods** on Spring Boot 4.2.1 / Spring Framework 7.1.1 with embedded Tomcat 11.0.30 (virtual threads). Each of the 32 modules is a `@Controller`; health, readiness, system and metrics moved to `SystemController`. The JDK `HttpServer` is gone from the product (test fakes of outside services still use it).
 - **Same API, same rules:** error bodies, status codes, the JSON content-type check, per-route body limits (413), security headers and CSP, ETag/304, gzip, request ids, logging and metrics all behave as before. The existing 252 backend tests and 48 browser tests pass unchanged; new `SpringWebIT` checks the mapped routes equal the OpenAPI file exactly. `scripts/check-contract.py` and `gen-openapi.py` now read the Spring annotations.
-- **Set up by hand, no auto-configuration** (ADR-010). Not adopted: Spring Security, Spring Data, Maven/Gradle (jars stay in `backend/libs`, SHA-1 checked against Maven Central). Typed API clients are still not generated, so ARC-04 is PARTIAL.
+- **Set up by hand, no auto-configuration** (ADR-010). Not adopted: Spring Security, Spring Data, Maven/Gradle (jars stay in `backend/libs`, SHA-1 checked against Maven Central). Typed API clients are still not generated, so ARC-04 was PARTIAL until part C below.
 - **Also fixed:** the production Docker health check used `sh`, which has no `/dev/tcp` in that image, so it could never pass; it now uses `bash` (checked on this machine's bash, not in the image). Tomcat's own error page no longer shows its version.
 - Version 0.12.0. Tests: backend 254/254, browser 48/48, contract 347/347, 21 start-up checks as expected.
 
@@ -75,7 +82,7 @@
 - Web typecheck and build, mobile typecheck and Android/iOS bundles, API contract (320 routes), and 15 production-mode start-up checks: all passed (`docs/TEST_REPORT.md`).
 
 ## Coding still open (after update 8)
-- Generated typed API clients from `packages/contracts/openapi.json` (the other half of ARC-04). Nothing else from the feature list is left as a coding task; the rest needs people, accounts or devices (below).
+- None from the feature list. Optional: schemas for request and response bodies in the contract (KI-111). The rest needs people, accounts or devices (below).
 
 ## What only people, accounts or devices can do now
 1. **Content:** write or license, review and translate the lessons, questions and mock tests for every objective; enter and verify the official 2027 syllabi and exam profiles (`docs/LAUNCH.md`).
@@ -83,7 +90,7 @@
 3. **Accounts (owner's approval):** SMTP mail, Expo/FCM/APNs, an SMS gateway with DLT registration, Razorpay, a Jitsi server, a video host; then a supervised first use of each.
 4. **Devices and platforms:** build and run the mobile app on Android and iOS (EAS project id, signing), screen-reader checks; run the Windows scripts; build and run the Docker production files on a staging server.
 5. **Reviews:** external security test; manual accessibility pass; a pilot with real learners.
-6. **Engineering:** generated typed API clients (ARC-04, optional).
+6. **Engineering (optional):** body schemas in the API contract (KI-111).
 
 
 ## Phase 8 follow-up (owner's decisions of 2026-10-04)

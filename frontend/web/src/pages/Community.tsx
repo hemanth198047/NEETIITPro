@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ApiError, get, post, SUBJECT_NAME } from "../api";
+import { ApiError, client, get, post, SUBJECT_NAME } from "../api";
 import { useAuth } from "../auth";
 import { ErrorNote, Loading, useLoad } from "../components/ui";
 import { SelectField, Tabs, TextField, useAct, when } from "../components/kit";
@@ -21,7 +21,7 @@ export function CommunityPage() {
 }
 
 function PostList({ onOpen, canPost }: { onOpen(id: string): void; canPost: boolean }) {
-  const [subject, setSubject] = useState(""); const [d, err, reload] = useLoad(() => get<any>(`/community/posts${subject ? `?subject=${subject}` : ""}`), [subject]);
+  const [subject, setSubject] = useState(""); const [d, err, reload] = useLoad(() => client.getCommunityPosts<any>({ subject: subject || undefined }), [subject]);
   const [f, setF] = useState({ subject: "GENERAL", title: "", body: "" }); const [note, setNote] = useState(""); const [act, aerr, busy] = useAct(reload);
   if (err instanceof ApiError && err.status === 404) return <p className="notice">{tx("community.theCommunityIsSwitchedOff")}</p>;
   if (err) return <ErrorNote error={err} />; if (!d) return <Loading what={tx("community.loadingPosts")} />;

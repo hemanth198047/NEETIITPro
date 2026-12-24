@@ -23,7 +23,7 @@
 
 ## Added in Phase 2
 - **KI-18 Vendored libraries are old:** `backend/libs` holds the Ubuntu-packaged HikariCP 2.7.9, Jackson 2.14.x, SLF4J 1.7.32 (see THIRD_PARTY_LICENSES.md). They may carry known vulnerabilities; no scanner has been run. Upgrade when Maven Central is reachable (ADR-001 exit).
-- **KI-19 Spring Boot still not adopted:** RESOLVED in update 8 (ADR-010). Typed API clients generated from the OpenAPI file are still not built.
+- **KI-19 Spring Boot still not adopted:** RESOLVED in update 8 (ADR-010), with typed API clients generated from the OpenAPI file (bodies untyped, see KI-111).
 - **KI-20 Versions per save:** every save of a lesson or question creates a new version, and "Start a revision" first copies the published version, so history contains intermediate copies. They are marked as never published and cannot be restored.
 - **KI-21 Duplicate detection** is a word-overlap (Jaccard >= 0.75) linear scan over the visible questions. It catches near-identical wording only, not paraphrases, and will need an index beyond a few thousand questions.
 - **KI-22 Import** supports questions only (CSV/JSON, max 500 rows and 1 MB per request, pasted text). No Markdown/PDF/OCR, lesson or media import. Imported items are never auto-published and need a rights decision by an approver other than the importer.
@@ -145,4 +145,4 @@ KI-59 (parents now have a weekly summary and attendance in it, limited by the st
 - **KI-108 npm audit (mobile), re-checked 2026-12-24:** `npm audit --omit=dev` now reports 18 advisories (1 critical, 6 high, 11 moderate) in packages Expo 57 and react-native-svg pull in (node-forge, ws, semver, glob, minimatch, terser, uuid, zod, cross-spawn, css-what, domutils). The count is the same with and without update 7's two new packages (expo-background-task and expo-task-manager), so they added none. Most are in build and development tooling, not the app bundle; the suggested fix is `npm audit fix --force`, a breaking Expo downgrade, so it was not applied. Upgrade Expo when a release clears them, and re-check before any store build.
 - **KI-109 Machine-read doubt photos** depend on an OCR service (none configured; tested against a fake). Handwriting, symbols and equations are often misread; the text is labelled and must be checked against the photo.
 - **KI-110 AI language help is unreviewed text in front of students** (owner's decision, update 8). It is off by default, labelled, never during tests and never gives the answer early, but its translations and simplifications can be wrong; no real model has been evaluated for it.
-
+- **KI-111 API bodies are not typed:** the generated client types every route and its path parameters, but request and response bodies stay `unknown` in and `any` out, because `openapi.json` has no schemas for them. Writing schemas for 347 routes (or generating them from the Java code) is the way to tighten this; nothing breaks without it.

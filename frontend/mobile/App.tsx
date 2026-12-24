@@ -265,7 +265,7 @@ function Practice({ t, concept, only }: { t: Theme; concept?: string; only?: str
     setFb(null); setSel([]); setNum(""); setHints([]); setErr(""); setQ(undefined); setClar("ask");
     const qs = [concept ? `concept=${encodeURIComponent(concept)}` : "", seen.length ? `exclude=${seen.join(",")}` : "", lang !== "en" ? `lang=${lang}` : ""].filter(Boolean).join("&");
     try {
-      const r = only && !seen.includes(only) ? await api("GET", `/practice/questions/${encodeURIComponent(only)}${lang !== "en" ? `?lang=${lang}` : ""}`) : await api("GET", `/practice/next${qs ? "?" + qs : ""}`);
+      const r = only && !seen.includes(only) ? await api("GET", `/practice/questions/${encodeURIComponent(only)}${lang !== "en" ? `?lang=${lang}` : ""}`) : await api("GET", qs ? `/practice/next?${qs}` : "/practice/next");
       setQ(r.question); setEid(uuid()); setT0(Date.now());
     } catch (e: any) { setErr(e.message); setQ(null); }
   };
