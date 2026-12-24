@@ -1,0 +1,179 @@
+{
+ "lesson": {
+  "id": "notes-che-redox-electro",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.REDOX_ELECTRO",
+  "title": "Redox Reactions and Electrochemistry",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Oxidation is loss of electrons (increase in oxidation number); reduction is gain. A galvanic cell separates the two halves so the electron flow does useful work."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "oxidation and reduction",
+        "oxidation number and its rules",
+        "balancing redox reactions",
+        "electrolytic and metallic conduction",
+        "conductance, specific and molar conductivity and their variation with concentration",
+        "Kohlrausch's law and its applications",
+        "electrochemical cells, electrolytic and galvanic cells",
+        "electrode potential and standard electrode potential",
+        "Nernst equation",
+        "relation between cell potential and Gibbs energy",
+        "dry cell and lead accumulator",
+        "fuel cells",
+        "Faraday's laws of electrolysis"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "E°cell = E°cathode − E°anode (both as reduction potentials).",
+        "ΔG° = −nFE°cell; a positive E°cell means a spontaneous reaction.",
+        "Nernst: E = E° − (0.059/n) log Q at 298 K.",
+        "Molar conductivity rises on dilution: slowly for strong electrolytes, sharply for weak ones.",
+        "Kohlrausch: Λ°m = sum of the limiting ionic conductivities; it gives Λ° for weak electrolytes and their degree of dissociation α = Λm/Λ°m.",
+        "Faraday: mass deposited m = (M/nF) × Q, with Q = It and F = 96500 C/mol."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "E = E^\\circ - \\dfrac{0.059}{n}\\log Q,\\qquad \\Delta G^\\circ = -nFE^\\circ",
+       "plain": "Nernst equation at 298 K ; Gibbs energy and cell potential"
+      },
+      {
+       "type": "equation",
+       "latex": "m = \\dfrac{M\\,I\\,t}{nF}",
+       "plain": "Faraday's first law"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Multiplying E° by the stoichiometric coefficient when balancing a cell.",
+       "fix": "Electrode potentials are intensive; do not scale them."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling the anode positive in a galvanic cell.",
+       "fix": "In a galvanic cell the anode is negative; in an electrolytic cell it is positive. Oxidation happens at the anode in both."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "What is the oxidation number of Cr in K₂Cr₂O₇?",
+       "answer": "+6 (2 × 1 + 2x − 14 = 0)."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "In disproportionation questions, look for one element whose oxidation number both rises and falls in the same reaction."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The charge needed to deposit 1 mol of Al from Al³⁺ is",
+    "options": [
+     {
+      "id": "A",
+      "text": "3 F"
+     },
+     {
+      "id": "B",
+      "text": "1 F"
+     },
+     {
+      "id": "C",
+      "text": "2 F"
+     },
+     {
+      "id": "D",
+      "text": "6 F"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Al³⁺ + 3e⁻ → Al needs 3 mol of electrons, 3 × 96500 C."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

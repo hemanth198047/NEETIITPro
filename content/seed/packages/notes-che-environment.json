@@ -1,0 +1,152 @@
+{
+ "lesson": {
+  "id": "notes-che-environment",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.X.ENVIRONMENT",
+  "title": "Environmental Chemistry",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Human activity releases substances that upset natural cycles. Chemistry explains both the damage (ozone loss, acid rain) and the cleaner alternatives (green chemistry)."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "environmental pollution",
+        "air pollution (gaseous and particulate pollutants, smog)",
+        "acid rain",
+        "ozone layer depletion",
+        "greenhouse effect and global warming",
+        "water pollution and its causes",
+        "soil pollution, pesticides",
+        "green chemistry"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Acid rain has pH below 5.6 because of SO₂ and NOx forming H₂SO₄ and HNO₃.",
+        "CFCs release Cl radicals in the stratosphere that destroy ozone catalytically; the ozone hole forms over Antarctica in spring.",
+        "Classical (London) smog is reducing (smoke + SO₂); photochemical smog is oxidising (NOx, hydrocarbons, O₃, PAN).",
+        "Biochemical oxygen demand (BOD) measures organic pollution; clean water has BOD below 5 ppm.",
+        "Green chemistry reduces waste, avoids toxic reagents and uses safer solvents such as water or supercritical CO₂."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling ozone in the troposphere useful.",
+       "fix": "Ground-level ozone is a pollutant; stratospheric ozone protects us from UV."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying CO₂ causes acid rain.",
+       "fix": "Rain is naturally slightly acidic (pH 5.6) from CO₂; acid rain comes from SO₂ and NOx."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why is photochemical smog worse on sunny afternoons?",
+       "answer": "Sunlight drives the reactions of NOx and hydrocarbons that make ozone and PAN."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Questions are mostly factual: learn the pollutant, its source and its effect for each type of pollution."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The main cause of ozone depletion is",
+    "options": [
+     {
+      "id": "A",
+      "text": "chlorofluorocarbons"
+     },
+     {
+      "id": "B",
+      "text": "carbon dioxide"
+     },
+     {
+      "id": "C",
+      "text": "methane"
+     },
+     {
+      "id": "D",
+      "text": "sulphur dioxide"
+     }
+    ],
+    "correct": "A",
+    "explanation": "CFCs release chlorine radicals that catalytically break down ozone."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

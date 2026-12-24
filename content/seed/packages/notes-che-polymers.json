@@ -1,0 +1,150 @@
+{
+ "lesson": {
+  "id": "notes-che-polymers",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.X.POLYMERS",
+  "title": "Polymers",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Polymers are large molecules made by joining many small monomers. Addition polymers form without losing atoms; condensation polymers form with loss of small molecules such as water."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "classification of polymers",
+        "addition and condensation polymerisation",
+        "copolymerisation",
+        "natural and synthetic rubber, vulcanisation",
+        "preparation and uses of important polymers (polythene, nylon 6,6, nylon 6, polyesters, Bakelite, Teflon, PVC)",
+        "biodegradable polymers"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Addition polymers: polythene, PVC, Teflon, polystyrene, polyacrylonitrile.",
+        "Condensation polymers: nylon 6,6 (hexamethylenediamine + adipic acid), terylene/Dacron (ethylene glycol + terephthalic acid), Bakelite (phenol + formaldehyde).",
+        "Nylon 6 comes from caprolactam by ring-opening polymerisation.",
+        "Natural rubber is cis-polyisoprene; vulcanisation with sulphur forms cross-links that harden it.",
+        "Biodegradable polymers: PHBV and nylon 2-nylon 6."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling nylon 6,6 an addition polymer.",
+       "fix": "It is a condensation polymer (water is lost)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking natural rubber is trans-polyisoprene.",
+       "fix": "Natural rubber is cis; gutta-percha is trans."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "What does the '6,6' in nylon 6,6 mean?",
+       "answer": "Each of the two monomers contains six carbon atoms."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Make a monomer-polymer-use table; almost all questions ask you to match one column to another."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Teflon is a polymer of",
+    "options": [
+     {
+      "id": "A",
+      "text": "tetrafluoroethene"
+     },
+     {
+      "id": "B",
+      "text": "chloroethene"
+     },
+     {
+      "id": "C",
+      "text": "ethene"
+     },
+     {
+      "id": "D",
+      "text": "styrene"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Teflon is poly(tetrafluoroethene), CF₂=CF₂ units."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

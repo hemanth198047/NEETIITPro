@@ -1,0 +1,360 @@
+# Physics chapter notes (NEET-UG and JEE Main units; JEE Advanced maps onto the same chapters).
+# Topic lists are written in our own words from the official unit headings; a teacher checks them against the official PDF.
+
+=== PHY.U.MEASURE | Units and Measurements | 11 | PHYSICS
+topics: SI system and units; fundamental and derived units; least count and significant figures; errors in measurement (absolute, relative, percentage); propagation of errors; dimensions of physical quantities; dimensional analysis and its uses
+idea: Every physical quantity is a number times a unit. The seven SI base quantities (length, mass, time, current, temperature, amount of substance, luminous intensity) build every other unit.
+idea: Dimensional analysis checks equations and derives relations, but it cannot find pure numbers such as 1/2 or 2π, and it fails for sums of terms with different forms or for trigonometric and exponential functions.
+key: Significant figures: all non-zero digits count; zeros between them count; leading zeros never count; trailing zeros count only after a decimal point.
+key: In addition or subtraction, keep the least number of decimal places; in multiplication or division, keep the least number of significant figures.
+key: Relative errors add when quantities are multiplied or divided; absolute errors add when they are added or subtracted.
+key: For Z = A^p B^q / C^r, the fractional error is p(ΔA/A) + q(ΔB/B) + r(ΔC/C).
+key: Least count of a vernier caliper = 1 MSD − 1 VSD; of a screw gauge = pitch / number of circular-scale divisions.
+def: Least count :: The smallest value an instrument can measure reliably.
+def: Dimensional formula :: The expression showing how a quantity depends on M, L, T, A, K, mol and cd, e.g. force = [M L T⁻²].
+def: Percentage error :: (Δa / a) × 100, where Δa is the mean absolute error and a the mean value.
+eq: \dfrac{\Delta Z}{Z} = p\dfrac{\Delta A}{A} + q\dfrac{\Delta B}{B} + r\dfrac{\Delta C}{C} :: ΔZ/Z = p ΔA/A + q ΔB/B + r ΔC/C for Z = A^p B^q / C^r
+eq: \text{LC}_{\text{screw}} = \dfrac{\text{pitch}}{N} :: Least count of screw gauge = pitch / number of circular divisions
+mistake: Subtracting errors when quantities are subtracted. :: Absolute errors always add, whether the quantities are added or subtracted.
+mistake: Counting the leading zeros in 0.00450 as significant. :: Only 4, 5 and the final 0 are significant: three significant figures.
+check: Can dimensional analysis tell you whether the period of a pendulum is 2π√(l/g) or π√(l/g)? :: No. Both have the same dimensions; the constant must come from experiment or theory.
+mcq: The dimensional formula of Planck's constant is :: [M L² T⁻¹] | [M L T⁻¹] | [M L² T⁻²] | [M L⁻¹ T⁻¹] :: A :: E = hν, so h = E/ν = [M L² T⁻²]/[T⁻¹] = [M L² T⁻¹], the same as angular momentum.
+tip: Questions often ask which pair of quantities share dimensions: memorise pairs such as (work, torque), (h, angular momentum), (stress, pressure, Young's modulus).
+
+=== PHY.U.KINEMATICS | Kinematics | 11 | PHYSICS
+topics: frame of reference; motion in a straight line; position-time and velocity-time graphs; speed and velocity, uniform and non-uniform motion; average and instantaneous velocity; uniformly accelerated motion and its equations; relative velocity; scalars and vectors, vector addition and resolution; motion in a plane; projectile motion; uniform circular motion
+idea: Kinematics describes motion without asking what causes it. Position, velocity and acceleration are linked by slopes and areas: velocity is the slope of the position-time graph, and displacement is the area under the velocity-time graph.
+idea: Motion in a plane splits into two independent straight-line motions along perpendicular axes that share the same time.
+key: The equations v = u + at, s = ut + ½at², v² = u² + 2as hold only for constant acceleration.
+key: Distance in the nth second: sₙ = u + a(2n − 1)/2.
+key: Relative velocity of A with respect to B: v_AB = v_A − v_B.
+key: Projectile (level ground): T = 2u sinθ/g, H = u² sin²θ/2g, R = u² sin2θ/g; range is maximum at 45° and equal for θ and 90° − θ.
+key: In uniform circular motion speed is constant but velocity is not; the centripetal acceleration v²/r = ω²r points to the centre.
+eq: v = u + at,\quad s = ut + \tfrac12 at^2,\quad v^2 = u^2 + 2as :: v = u + at ; s = ut + ½at² ; v² = u² + 2as
+eq: R = \dfrac{u^2 \sin 2\theta}{g},\quad H = \dfrac{u^2\sin^2\theta}{2g},\quad T = \dfrac{2u\sin\theta}{g} :: R = u² sin 2θ / g ; H = u² sin²θ / 2g ; T = 2u sin θ / g
+eq: a_c = \dfrac{v^2}{r} = \omega^2 r :: centripetal acceleration = v²/r = ω²r
+mistake: Using s = ut + ½at² when the acceleration changes. :: Integrate a(t) or v(t) instead; the equations need constant acceleration.
+mistake: Taking the velocity at the top of a projectile's path as zero. :: Only the vertical component is zero; the horizontal component u cosθ remains.
+check: A ball is thrown up and returns to the hand. What are its average velocity and average speed? :: Average velocity is zero (zero displacement); average speed is total distance over time, which is positive.
+mcq: Two projectiles are launched at 30° and 60° with the same speed. Their ranges are :: equal | in the ratio 1 : 2 | in the ratio 1 : √3 | in the ratio √3 : 1 :: A :: R depends on sin 2θ, and sin 60° = sin 120°, so complementary angles give equal ranges.
+tip: For graph questions, read slope and area first: slope of x-t is velocity, slope of v-t is acceleration, area under v-t is displacement.
+
+=== PHY.U.LAWS_MOTION | Laws of Motion | 11 | PHYSICS
+topics: force and inertia; Newton's first, second and third laws; momentum and impulse; conservation of linear momentum and its applications; equilibrium of concurrent forces; static and kinetic friction, laws of friction, rolling friction; dynamics of uniform circular motion, centripetal force, vehicle on a level and banked road
+idea: A net force changes momentum: F = dp/dt. With no net external force, the total momentum of a system stays constant, which is why guns recoil and rockets move.
+idea: Free-body diagrams are the main tool: draw each body alone, show every force on it, then apply ΣF = ma along chosen axes.
+key: Impulse = FΔt = change in momentum; a longer stopping time means a smaller force (why we bend our knees on landing).
+key: Action and reaction act on different bodies, so they never cancel each other.
+key: Static friction adjusts up to μₛN; kinetic friction is μₖN and μₖ < μₛ.
+key: Banked road (no friction): tanθ = v²/rg. Maximum speed on a level road: v = √(μrg).
+key: Angle of repose θ satisfies tanθ = μₛ.
+eq: \vec F = \dfrac{d\vec p}{dt} = m\vec a :: F = dp/dt = ma (constant mass)
+eq: v_{max} = \sqrt{rg\,\dfrac{\mu + \tan\theta}{1 - \mu\tan\theta}} :: maximum safe speed on a banked road with friction μ
+mistake: Calling centripetal force a separate force in the free-body diagram. :: It is the net inward force supplied by tension, friction, gravity or a normal force.
+mistake: Writing friction as μN even when the body is at rest. :: Static friction equals the applied force until it reaches its limit μₛN.
+check: A lift accelerates upward at a. What does a weighing scale inside read for a person of mass m? :: m(g + a): the apparent weight increases.
+mcq: A 2 kg block rests on a rough floor (μₛ = 0.5, g = 10 m/s²). A horizontal force of 6 N acts on it. The friction force is :: 6 N | 10 N | 4 N | zero :: A :: Limiting friction is 0.5 × 2 × 10 = 10 N. The applied 6 N is less, so the block stays still and static friction balances it at 6 N.
+tip: For connected bodies (pulleys, blocks in contact) write one equation per body; the shared acceleration and tension come out together.
+
+=== PHY.U.WORK_ENERGY | Work, Energy and Power | 11 | PHYSICS
+topics: work done by a constant and a variable force; kinetic and potential energy; work-energy theorem; power; potential energy of a spring; conservative and non-conservative forces; conservation of mechanical energy; motion in a vertical circle; elastic and inelastic collisions in one and two dimensions
+idea: Work transfers energy: W = F·d = Fd cosθ. The work-energy theorem says the net work on a body equals its change in kinetic energy.
+idea: For conservative forces (gravity, spring) work does not depend on the path, so a potential energy can be defined and mechanical energy is conserved.
+key: Work by a variable force = area under the force-displacement graph.
+key: Spring potential energy = ½kx².
+key: Power P = dW/dt = F·v.
+key: In every collision momentum is conserved; kinetic energy is conserved only in elastic collisions.
+key: Vertical circle (string): minimum speed at the bottom √(5gr), at the top √(gr).
+key: Coefficient of restitution e = relative speed of separation / relative speed of approach; e = 1 elastic, e = 0 perfectly inelastic.
+eq: W_{net} = \Delta K = \tfrac12 mv^2 - \tfrac12 mu^2 :: net work = change in kinetic energy
+eq: v_1 = \dfrac{(m_1 - m_2)u_1 + 2m_2u_2}{m_1 + m_2} :: velocity of body 1 after a 1D elastic collision
+mistake: Assuming kinetic energy is conserved in all collisions. :: Only momentum is always conserved; check whether the collision is elastic.
+mistake: Forgetting that friction can do positive work. :: Friction on a box on an accelerating truck bed points forward and does positive work on the box.
+check: Equal masses collide elastically in one dimension with the second at rest. What happens? :: They exchange velocities: the first stops and the second moves off with the first's velocity.
+mcq: A body of mass 1 kg moves with kinetic energy 50 J. Its momentum is :: 10 kg m/s | 5 kg m/s | 50 kg m/s | 100 kg m/s :: A :: p = √(2mK) = √(2 × 1 × 50) = 10 kg m/s.
+tip: Remember p = √(2mK): for equal kinetic energy the heavier body has more momentum.
+
+=== PHY.U.ROTATION | Rotational Motion | 11 | PHYSICS
+topics: centre of mass of a two-particle system and of a rigid body; basic concepts of rotational motion; moment of a force (torque); angular momentum and its conservation; moment of inertia and radius of gyration; values for simple shapes; parallel and perpendicular axis theorems; equilibrium of rigid bodies; rotational kinematics and dynamics; rolling without slipping
+idea: Rotation mirrors translation: torque plays the role of force, moment of inertia the role of mass, angular momentum the role of momentum.
+idea: With no external torque, angular momentum L = Iω is conserved, which is why a skater spins faster when she pulls her arms in.
+key: τ = r × F and τ = Iα (fixed axis).
+key: Parallel axis: I = I_cm + Md². Perpendicular axis (plane body): I_z = I_x + I_y.
+key: Ring about its axis MR²; disc ½MR²; solid sphere (2/5)MR²; hollow sphere (2/3)MR²; rod about centre ML²/12.
+key: Rolling without slipping: v = ωR and KE = ½mv²(1 + k²/R²).
+key: Acceleration down an incline when rolling: a = g sinθ / (1 + k²/R²); a solid sphere reaches the bottom before a ring.
+eq: \tau = I\alpha,\quad L = I\omega,\quad K = \tfrac12 I\omega^2 :: τ = Iα ; L = Iω ; rotational KE = ½Iω²
+eq: I = I_{cm} + Md^2 :: parallel axis theorem
+mistake: Using the parallel axis theorem between two axes neither of which passes through the centre of mass. :: Go through the centre-of-mass axis: I₂ = I₁ − Md₁² + Md₂².
+mistake: Assuming rotational kinetic energy is conserved when a skater pulls in her arms. :: Angular momentum is conserved; kinetic energy increases because she does work.
+check: Why does a solid cylinder roll down an incline faster than a hollow one of the same mass and radius? :: The solid one has smaller k²/R², so less of the energy goes into rotation and more into translation.
+mcq: The moment of inertia of a thin uniform rod of mass M and length L about an axis through one end, perpendicular to it, is :: ML²/3 | ML²/12 | ML²/2 | ML² :: A :: I = ML²/12 + M(L/2)² = ML²/3.
+tip: Learn the k²/R² values (ring 1, disc ½, solid sphere 2/5, hollow sphere 2/3); they answer most rolling questions quickly.
+
+=== PHY.U.GRAVITATION | Gravitation | 11 | PHYSICS
+topics: universal law of gravitation; acceleration due to gravity and its variation with altitude and depth; Kepler's laws of planetary motion; gravitational potential energy and potential; escape velocity; motion of a satellite, orbital velocity, time period and energy of a satellite
+idea: Every pair of masses attracts with F = Gm₁m₂/r². Near the Earth this gives g = GM/R² ≈ 9.8 m/s².
+idea: A satellite is in continuous free fall: gravity supplies exactly the centripetal force needed for its circular orbit.
+key: Height h (h ≪ R): g' ≈ g(1 − 2h/R). Depth d: g' = g(1 − d/R); g is zero at the centre.
+key: Kepler's third law: T² ∝ r³.
+key: Escape velocity vₑ = √(2GM/R) = √(2gR) ≈ 11.2 km/s for Earth; it does not depend on the mass of the body.
+key: Orbital velocity v₀ = √(GM/r); near the surface vₑ = √2 v₀.
+key: Satellite energy: KE = GMm/2r, PE = −GMm/r, total = −GMm/2r.
+eq: F = \dfrac{Gm_1m_2}{r^2},\qquad g = \dfrac{GM}{R^2} :: F = G m₁ m₂ / r² ; g = GM / R²
+eq: v_e = \sqrt{\dfrac{2GM}{R}},\qquad v_o = \sqrt{\dfrac{GM}{r}} :: escape velocity √(2GM/R) ; orbital velocity √(GM/r)
+mistake: Using g(1 − 2h/R) for large heights. :: For h comparable to R use g' = g R²/(R + h)².
+mistake: Thinking astronauts float because gravity is zero in orbit. :: Gravity is about 90% of surface g there; they float because they and the station fall together.
+check: How does escape velocity change if a planet has the same density as Earth but twice the radius? :: vₑ ∝ R√ρ, so it doubles.
+mcq: If the radius of a satellite's orbit is made four times larger, its period becomes :: 8 times | 4 times | 2 times | 16 times :: A :: T² ∝ r³, so T ∝ r^(3/2) = 4^(3/2) = 8.
+tip: Most numericals reduce to the ratio forms g ∝ M/R², vₑ ∝ √(M/R), T ∝ r^(3/2): work with ratios, not values of G.
+
+=== PHY.U.SOLIDS_LIQUIDS | Properties of Solids and Liquids | 11 | PHYSICS
+topics: elastic behaviour, stress-strain relation, Hooke's law; Young's modulus, bulk modulus, modulus of rigidity; pressure due to a fluid column, Pascal's law and its applications; effect of gravity on fluid pressure; viscosity, Stokes' law, terminal velocity; streamline and turbulent flow, critical velocity; Bernoulli's principle and its applications; surface energy and surface tension, angle of contact, excess pressure across a curved surface, capillary rise; heat, temperature, thermal expansion; specific heat capacity, calorimetry, change of state, latent heat; conduction, convection and radiation
+idea: Solids resist deformation (elasticity), liquids resist flow (viscosity) and their surfaces behave like stretched membranes (surface tension). Energy conservation for flowing fluids gives Bernoulli's equation.
+idea: Heat flows from hot to cold by conduction, convection and radiation; calorimetry is simply heat lost = heat gained.
+key: Young's modulus Y = (F/A)/(Δl/l); elongation of a wire Δl = Fl/(AY).
+key: Terminal velocity of a sphere: v = 2r²(ρ − σ)g / 9η.
+key: Bernoulli: P + ½ρv² + ρgh is constant along a streamline; continuity: A₁v₁ = A₂v₂.
+key: Capillary rise h = 2T cosθ / (rρg); excess pressure inside a drop 2T/r, inside a soap bubble 4T/r.
+key: Heat Q = mcΔT for heating, Q = mL for a change of state at constant temperature.
+key: Conduction rate H = kAΔT/L; Stefan's law: radiated power ∝ T⁴; Wien's law: λ_max T = constant.
+eq: P + \tfrac12\rho v^2 + \rho g h = \text{constant} :: Bernoulli's equation
+eq: v_t = \dfrac{2r^2(\rho - \sigma)g}{9\eta} :: terminal velocity (Stokes' law)
+eq: h = \dfrac{2T\cos\theta}{r\rho g} :: capillary rise
+mistake: Using 2T/r for a soap bubble. :: A bubble has two surfaces, so the excess pressure is 4T/r.
+mistake: Applying Bernoulli's equation between points on different streamlines in a turbulent flow. :: It holds along a streamline for steady, incompressible, non-viscous flow.
+check: Why does a hydraulic lift multiply force? :: Pascal's law: the same pressure acts on both pistons, so F₂ = F₁ A₂/A₁.
+mcq: Two wires of the same material have lengths in the ratio 1 : 2 and radii in the ratio 2 : 1. Under the same load their extensions are in the ratio :: 1 : 8 | 1 : 4 | 8 : 1 | 2 : 1 :: A :: Δl ∝ l/r², so Δl₁/Δl₂ = (1/2) × (1/4) = 1 : 8.
+tip: For calorimetry mixtures, first check whether all the ice melts (compare the heat available with mL) before writing the final equation.
+
+=== PHY.U.THERMODYNAMICS | Thermodynamics | 11 | PHYSICS
+topics: thermal equilibrium and the zeroth law; heat, work and internal energy; first law of thermodynamics; isothermal and adiabatic processes; second law of thermodynamics; reversible and irreversible processes; heat engines and the Carnot engine
+idea: The first law is energy conservation: heat given to a system goes partly into internal energy and partly into work, ΔQ = ΔU + ΔW.
+idea: The second law says heat cannot be fully converted into work in a cycle; every real engine rejects some heat to a cold reservoir.
+key: Work by a gas = area under the P-V curve; positive for expansion.
+key: Isothermal (ideal gas): ΔU = 0, so Q = W = nRT ln(V₂/V₁).
+key: Adiabatic: Q = 0, PV^γ = constant, W = (P₁V₁ − P₂V₂)/(γ − 1).
+key: Isochoric: W = 0, Q = nC_vΔT. Isobaric: W = PΔV, Q = nC_pΔT.
+key: Carnot efficiency η = 1 − T₂/T₁ (kelvin); no engine between the same temperatures can do better.
+eq: \Delta Q = \Delta U + \Delta W :: first law of thermodynamics
+eq: PV^{\gamma} = \text{constant},\quad TV^{\gamma-1} = \text{constant} :: adiabatic process
+eq: \eta = 1 - \dfrac{T_2}{T_1} :: Carnot efficiency
+mistake: Using Celsius temperatures in η = 1 − T₂/T₁. :: Always use kelvin.
+mistake: Thinking an adiabatic process keeps temperature constant. :: No heat flows, so the temperature changes: it falls in expansion and rises in compression.
+check: In a cyclic process, what is ΔU and how is the net work found? :: ΔU = 0; the net work equals the area enclosed by the cycle on the P-V diagram.
+mcq: A Carnot engine works between 500 K and 300 K. Its efficiency is :: 40% | 60% | 25% | 67% :: A :: η = 1 − 300/500 = 0.4.
+tip: Draw the P-V diagram for any multi-step process question; signs of work and heat become obvious from it.
+
+=== PHY.U.KTG | Kinetic Theory of Gases | 11 | PHYSICS
+topics: equation of state of a perfect gas; work done in compressing a gas; assumptions of the kinetic theory; pressure of an ideal gas; kinetic interpretation of temperature; rms speed of gas molecules; degrees of freedom; law of equipartition of energy; specific heat capacities of gases; mean free path; Avogadro's number
+idea: Pressure is the result of countless molecular collisions with the walls. Temperature measures the average translational kinetic energy of the molecules: ½m⟨v²⟩ = (3/2)kT.
+idea: Equipartition: each degree of freedom carries ½kT of energy per molecule, which fixes the specific heats of ideal gases.
+key: P = (1/3)ρ v_rms²; v_rms = √(3RT/M).
+key: v_rms > v_avg > v_mp in the ratio √3 : √(8/π) : √2.
+key: Degrees of freedom: monatomic 3, diatomic 5 (rigid), linear polyatomic 5, non-linear 6.
+key: γ = C_p/C_v = 1 + 2/f: 5/3 monatomic, 7/5 diatomic.
+key: Mayer's relation: C_p − C_v = R.
+key: Mean free path λ = 1/(√2 π d² n).
+eq: PV = nRT,\qquad P = \tfrac13\rho\,v_{rms}^2 :: ideal gas equation ; P = ⅓ ρ v_rms²
+eq: v_{rms} = \sqrt{\dfrac{3RT}{M}} :: rms speed (M in kg/mol)
+mistake: Using M in g/mol in v_rms = √(3RT/M). :: Convert to kg/mol (32 g/mol → 0.032 kg/mol).
+mistake: Thinking temperature doubles the rms speed when it is doubled. :: v_rms ∝ √T; doubling T multiplies it by √2.
+check: Two gases are at the same temperature. Which has the larger average kinetic energy per molecule? :: Neither: average translational KE depends only on temperature.
+mcq: The ratio C_p/C_v for a diatomic ideal gas at room temperature is :: 7/5 | 5/3 | 4/3 | 9/7 :: A :: f = 5, so γ = 1 + 2/5 = 7/5.
+tip: For gas mixtures, add the internal energies: C_v(mix) = (n₁C_v1 + n₂C_v2)/(n₁ + n₂).
+
+=== PHY.U.OSC_WAVES | Oscillations and Waves | 11 | PHYSICS
+topics: periodic motion, time period, frequency; displacement as a function of time; simple harmonic motion and its equation, phase; oscillations of a spring, restoring force and force constant; energy in SHM; simple pendulum and its time period; wave motion, longitudinal and transverse waves; speed of a travelling wave; displacement relation for a progressive wave; principle of superposition; reflection of waves; standing waves in strings and organ pipes, fundamental mode and harmonics; beats
+idea: SHM happens whenever the restoring force is proportional to displacement and opposite to it: a = −ω²x. Its solution is x = A sin(ωt + φ).
+idea: A wave carries energy and momentum without carrying matter. When two waves meet they superpose; equal waves travelling in opposite directions form standing waves.
+key: Spring-mass: T = 2π√(m/k). Simple pendulum: T = 2π√(l/g).
+key: v = ω√(A² − x²); maximum speed ωA at the mean position; maximum acceleration ω²A at the extremes.
+key: Total energy ½kA² stays constant; KE and PE trade off.
+key: Wave speed on a string √(T/μ); speed of sound in a gas √(γP/ρ).
+key: String fixed at both ends and open pipe: fₙ = nv/2L (all harmonics). Closed pipe: fₙ = (2n − 1)v/4L (odd harmonics only).
+key: Beat frequency = |f₁ − f₂|.
+eq: x = A\sin(\omega t + \phi),\quad a = -\omega^2 x :: SHM displacement and acceleration
+eq: T = 2\pi\sqrt{\dfrac{m}{k}},\qquad T = 2\pi\sqrt{\dfrac{l}{g}} :: spring and pendulum periods
+eq: y = A\sin(kx - \omega t),\quad v = \dfrac{\omega}{k} = f\lambda :: progressive wave and its speed
+mistake: Including even harmonics for a pipe closed at one end. :: A closed pipe has only odd harmonics: f, 3f, 5f ...
+mistake: Saying the period of a spring depends on g. :: T = 2π√(m/k) for a vertical spring too; g only shifts the equilibrium position.
+check: Where in SHM is the kinetic energy equal to the potential energy? :: At x = A/√2.
+mcq: A closed organ pipe has fundamental frequency 100 Hz. Which frequency cannot be produced by it? :: 200 Hz | 300 Hz | 500 Hz | 700 Hz :: A :: A closed pipe gives only odd multiples of the fundamental: 100, 300, 500, 700 Hz.
+tip: When a pendulum question involves a lift or a liquid, replace g with the effective g (g ± a, or g(1 − ρ_liquid/ρ_bob)).
+
+=== PHY.U.ELECTROSTATICS | Electrostatics | 12 | PHYSICS
+topics: electric charges and their conservation; Coulomb's law; superposition principle; electric field and field lines; field of a point charge and a dipole; torque on a dipole in a uniform field; electric flux; Gauss's law and fields of an infinite wire, a plane sheet and a spherical shell; electric potential and potential difference; potential of a point charge, dipole and system of charges; equipotential surfaces; potential energy of a system of charges and of a dipole; conductors and insulators, dielectrics and polarisation; capacitors, series and parallel combination; parallel plate capacitor with and without a dielectric; energy stored in a capacitor
+idea: Charges create fields; fields push charges. The field is the force per unit charge, and the potential is the work per unit charge, with E = −dV/dr linking them.
+idea: Gauss's law, flux = q_enclosed/ε₀, turns symmetric field problems into one line of algebra.
+key: Field of a dipole on the axis 2kp/r³, on the equator kp/r³ (opposite to p).
+key: Torque on a dipole τ = p × E; potential energy U = −p·E.
+key: Infinite line: E = λ/2πε₀r. Infinite sheet: E = σ/2ε₀. Inside a conductor or shell: E = 0.
+key: Parallel plate capacitor C = ε₀A/d; with a dielectric slab filling it, C = Kε₀A/d.
+key: Energy stored U = ½CV² = Q²/2C; energy density ½ε₀E².
+key: Series: 1/C = Σ1/Cᵢ (same charge). Parallel: C = ΣCᵢ (same voltage).
+eq: F = \dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r^2} :: Coulomb's law
+eq: \oint \vec E\cdot d\vec A = \dfrac{q_{enc}}{\varepsilon_0} :: Gauss's law
+eq: C = \dfrac{K\varepsilon_0 A}{d},\qquad U = \tfrac12 CV^2 :: parallel plate capacitor and stored energy
+mistake: Thinking the field inside a charged hollow conductor depends on the outside charge. :: The field inside is zero; the potential inside is constant and equal to the surface value.
+mistake: Keeping V constant after the battery is disconnected. :: Disconnected: Q stays constant. Connected: V stays constant.
+check: A dielectric is inserted into a charged capacitor that is disconnected from the battery. What happens to V and stored energy? :: C rises by K, Q is fixed, so V and U both fall by the factor K.
+mcq: The electric flux through a closed surface containing a dipole is :: zero | q/ε₀ | 2q/ε₀ | p/ε₀ :: A :: The net enclosed charge of a dipole is +q − q = 0.
+tip: In capacitor circuits, first find which plates are at the same potential; redraw the circuit before combining.
+
+=== PHY.U.CURRENT | Current Electricity | 12 | PHYSICS
+topics: electric current; drift velocity and mobility, their relation with current; Ohm's law; electrical resistance, V-I characteristics; electrical energy and power; resistivity and conductivity; series and parallel combinations of resistors; temperature dependence of resistance; internal resistance, potential difference and emf of a cell; combination of cells; Kirchhoff's laws and their applications; Wheatstone bridge; metre bridge
+idea: Current is the flow of charge: I = neAv_d. Resistance comes from collisions of drifting electrons with the lattice.
+idea: Kirchhoff's junction rule (charge conservation) and loop rule (energy conservation) solve any circuit.
+key: R = ρl/A; stretching a wire to n times its length multiplies R by n².
+key: Power P = VI = I²R = V²/R.
+key: Terminal voltage V = E − Ir when the cell supplies current.
+key: Maximum power is delivered when the external resistance equals the internal resistance.
+key: Balanced Wheatstone bridge: P/Q = R/S; no current through the galvanometer.
+key: Resistance of metals rises with temperature: R = R₀(1 + αΔT).
+eq: I = neAv_d,\qquad R = \dfrac{\rho l}{A} :: current from drift velocity ; resistance from resistivity
+eq: V = E - Ir :: terminal voltage of a cell
+eq: \dfrac{P}{Q} = \dfrac{R}{S} :: balanced Wheatstone bridge
+mistake: Assuming drift velocity is the speed at which signals travel. :: Drift speed is about mm/s; the electric field that pushes all electrons spreads at nearly the speed of light.
+mistake: Adding parallel resistances directly. :: 1/R = 1/R₁ + 1/R₂; two equal resistors in parallel give R/2.
+check: Two bulbs, 100 W and 60 W (both 220 V), are joined in series across 220 V. Which glows brighter? :: The 60 W bulb: it has the higher resistance, and in series the larger resistance dissipates more power.
+mcq: A wire of resistance 10 Ω is stretched to twice its length. Its new resistance is :: 40 Ω | 20 Ω | 10 Ω | 5 Ω :: A :: Volume is constant, so A halves while l doubles: R becomes 4 × 10 = 40 Ω.
+tip: Look for symmetry and balanced bridges before writing Kirchhoff equations; many 'complex' networks collapse quickly.
+
+=== PHY.U.MAGNETIC | Magnetic Effects of Current and Magnetism | 12 | PHYSICS
+topics: Biot-Savart law and the field of a circular loop; Ampere's law and fields of a straight wire and a solenoid; force on a moving charge in uniform magnetic and electric fields; force on a current-carrying conductor; force between two parallel currents, definition of the ampere; torque on a current loop; moving coil galvanometer, its sensitivity and conversion to ammeter and voltmeter; current loop as a magnetic dipole, magnetic moment; bar magnet as an equivalent solenoid, field lines; magnetic field due to a dipole; torque on a dipole in a uniform field; para-, dia- and ferromagnetic substances; effect of temperature on magnetic properties
+idea: Moving charges create magnetic fields and feel magnetic forces. The force F = q(v × B) is always perpendicular to the velocity, so it bends the path but never changes the speed.
+idea: A current loop behaves like a tiny bar magnet with magnetic moment m = NIA.
+key: Long straight wire B = μ₀I/2πr; centre of a loop B = μ₀I/2R; long solenoid B = μ₀nI.
+key: Radius of a charged particle's circle r = mv/qB; period 2πm/qB does not depend on speed.
+key: Parallel currents attract; antiparallel currents repel: F/l = μ₀I₁I₂/2πd.
+key: Galvanometer to ammeter: small shunt in parallel, S = I_gG/(I − I_g). To voltmeter: large resistance in series, R = V/I_g − G.
+key: Diamagnets are weakly repelled; paramagnets weakly attracted (χ ∝ 1/T, Curie's law); ferromagnets strongly attracted below the Curie temperature.
+eq: \vec F = q(\vec v \times \vec B),\qquad r = \dfrac{mv}{qB} :: magnetic Lorentz force ; radius of circular path
+eq: B = \dfrac{\mu_0 I}{2\pi r},\qquad B = \mu_0 n I :: straight wire ; solenoid
+eq: \vec\tau = \vec m \times \vec B,\quad m = NIA :: torque on a current loop
+mistake: Saying a magnetic field does work on a moving charge. :: The force is perpendicular to the velocity, so the work is zero and the kinetic energy is unchanged.
+mistake: Connecting the shunt in series to make an ammeter. :: The shunt goes in parallel; the series resistance is for a voltmeter.
+check: A proton and an alpha particle enter the same field with equal kinetic energy. Compare their radii. :: r = √(2mK)/qB; the alpha has 4 times the mass and 2 times the charge, so the radii are equal.
+mcq: The magnetic field at the centre of a circular loop of radius R carrying current I is :: μ₀I/2R | μ₀I/2πR | μ₀I/4R | μ₀IR/2 :: A :: From Biot-Savart, every element contributes μ₀I dl/4πR², which sums to μ₀I/2R.
+tip: Use the right-hand rules carefully and write the direction of every field before adding magnitudes; sign errors cost more marks than algebra.
+
+=== PHY.U.EMI_AC | Electromagnetic Induction and Alternating Currents | 12 | PHYSICS
+topics: electromagnetic induction; Faraday's law, induced emf and current; Lenz's law; eddy currents; self and mutual inductance; alternating current, peak and rms values; reactance and impedance; LCR series circuit and resonance; power in AC circuits, wattless current; AC generator and transformer
+idea: A changing magnetic flux induces an emf: ε = −dΦ/dt. The minus sign is Lenz's law: the induced current opposes the change that causes it (energy conservation).
+idea: In AC circuits inductors and capacitors oppose current through reactance, and the phase between voltage and current decides the power used.
+key: Motional emf of a rod: ε = Bvl.
+key: Energy in an inductor ½LI²; self inductance of a solenoid μ₀n²Al.
+key: rms value = peak/√2 for sinusoidal AC.
+key: X_L = ωL, X_C = 1/ωC, Z = √(R² + (X_L − X_C)²).
+key: Resonance when X_L = X_C: ω₀ = 1/√(LC); current is maximum and Z = R.
+key: Average power P = V_rms I_rms cosφ; a pure L or C circuit draws no average power.
+key: Ideal transformer: V_s/V_p = N_s/N_p = I_p/I_s.
+eq: \varepsilon = -\dfrac{d\Phi}{dt},\qquad \varepsilon = Bvl :: Faraday's law ; motional emf
+eq: Z = \sqrt{R^2 + (X_L - X_C)^2},\quad \omega_0 = \dfrac{1}{\sqrt{LC}} :: impedance and resonant angular frequency
+eq: P = V_{rms}I_{rms}\cos\phi :: average power in AC
+mistake: Adding R, X_L and X_C arithmetically. :: They add as phasors: Z = √(R² + (X_L − X_C)²).
+mistake: Thinking a step-up transformer increases power. :: Voltage rises while current falls; output power is at most the input power.
+check: A magnet falls through a copper tube. Why does it fall slowly? :: Eddy currents induced in the tube oppose the change in flux (Lenz's law), producing a retarding force.
+mcq: In a series LCR circuit at resonance, the phase difference between voltage and current is :: zero | 90° | 45° | 180° :: A :: At resonance X_L = X_C, the circuit is purely resistive and V and I are in phase.
+tip: Quality factor Q = ω₀L/R = (1/R)√(L/C): higher Q means a sharper resonance curve, a favourite conceptual question.
+
+=== PHY.U.EM_WAVES | Electromagnetic Waves | 12 | PHYSICS
+topics: displacement current; electromagnetic waves and their characteristics; transverse nature of electromagnetic waves; electromagnetic spectrum (radio waves, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays); applications of electromagnetic waves
+idea: A changing electric field produces a magnetic field (displacement current), and a changing magnetic field produces an electric field. Together they sustain a wave that travels at c = 1/√(μ₀ε₀) in vacuum.
+key: E and B are perpendicular to each other and to the direction of travel: the waves are transverse.
+key: E₀ = cB₀; the energy is shared equally between the electric and magnetic fields.
+key: Displacement current I_d = ε₀ dΦ_E/dt (for example between capacitor plates while charging).
+key: Order of increasing frequency: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.
+key: Uses: microwaves for radar and ovens, infrared for remote controls and heat lamps, UV for sterilising, X-rays for imaging, gamma rays for cancer treatment.
+eq: c = \dfrac{1}{\sqrt{\mu_0\varepsilon_0}},\qquad E_0 = cB_0 :: speed of light ; ratio of field amplitudes
+eq: I_d = \varepsilon_0\dfrac{d\Phi_E}{dt} :: displacement current
+mistake: Thinking electromagnetic waves need a medium. :: They travel through vacuum; a medium only slows them.
+mistake: Placing infrared at a higher frequency than ultraviolet. :: Infrared lies below red; ultraviolet lies above violet.
+check: Which part of the spectrum is produced by sudden deceleration of fast electrons? :: X-rays.
+mcq: The electromagnetic waves used in the treatment of cancer are :: gamma rays | infrared rays | microwaves | radio waves :: A :: High-energy gamma rays destroy cancer cells in radiotherapy.
+tip: Spectrum questions are matching questions: learn one source, one detector and one use for each band.
+
+=== PHY.U.OPTICS | Optics | 12 | PHYSICS
+topics: reflection of light, spherical mirrors, mirror formula; refraction at plane and spherical surfaces; thin lens formula and lens maker's formula; total internal reflection and its applications; magnification, power of a lens, combination of thin lenses in contact; refraction and dispersion through a prism; microscope and astronomical telescope and their magnifying powers; wave optics: wavefront and Huygens' principle; laws of reflection and refraction using Huygens' principle; interference, Young's double-slit experiment and fringe width, coherent sources; diffraction due to a single slit, width of the central maximum; polarisation, plane polarised light, Brewster's law, uses of polarised light and Polaroids
+idea: Ray optics treats light as straight rays: mirrors and lenses follow 1/v ± 1/u = 1/f with the sign convention. Wave optics explains what rays cannot: interference, diffraction and polarisation.
+idea: Interference needs coherent sources; fringes appear where path differences are whole wavelengths (bright) or odd half wavelengths (dark).
+key: Mirror: 1/v + 1/u = 1/f; lens: 1/v − 1/u = 1/f (Cartesian signs).
+key: Lens maker: 1/f = (μ − 1)(1/R₁ − 1/R₂). Power P = 1/f (in metres), in dioptres; powers add for lenses in contact.
+key: Critical angle: sin C = 1/μ. Total internal reflection needs light going from denser to rarer medium beyond C.
+key: Prism: minimum deviation μ = sin((A + δ_m)/2) / sin(A/2); thin prism δ = (μ − 1)A.
+key: Fringe width β = λD/d; width of the central diffraction maximum 2λD/a.
+key: Brewster's law: tan i_p = μ; reflected light is fully polarised. Malus's law: I = I₀cos²θ.
+eq: \dfrac{1}{v} - \dfrac{1}{u} = \dfrac{1}{f},\qquad \dfrac1f = (\mu - 1)\left(\dfrac1{R_1} - \dfrac1{R_2}\right) :: lens formula ; lens maker's formula
+eq: \beta = \dfrac{\lambda D}{d} :: fringe width in Young's experiment
+eq: \tan i_p = \mu,\qquad I = I_0\cos^2\theta :: Brewster's law ; Malus's law
+mistake: Mixing sign conventions within one problem. :: Measure every distance from the pole or optical centre; along the incident light is positive.
+mistake: Thinking the central maximum in single-slit diffraction has the same width as the other maxima. :: It is twice as wide.
+check: What happens to the fringe width if the whole Young's experiment is immersed in water? :: λ falls to λ/μ, so β falls by the factor μ.
+mcq: Two thin lenses of power +5 D and −3 D are in contact. The focal length of the combination is :: 50 cm | 25 cm | 12.5 cm | 20 cm :: A :: P = +5 − 3 = +2 D, so f = 1/2 m = 50 cm.
+tip: For telescopes and microscopes learn the normal-adjustment magnifications (m = f₀/fₑ for a telescope) and the length L = f₀ + fₑ.
+
+=== PHY.U.DUAL | Dual Nature of Matter and Radiation | 12 | PHYSICS
+topics: dual nature of radiation; photoelectric effect; Hertz and Lenard's observations; Einstein's photoelectric equation; particle nature of light; matter waves, wave nature of particles; de Broglie relation
+idea: Light behaves as a stream of photons, each with energy hν. In the photoelectric effect one photon gives all its energy to one electron, which explains why there is a threshold frequency and no time delay.
+idea: Matter also behaves as a wave with wavelength λ = h/p (de Broglie), which is why electrons diffract.
+key: Einstein's equation: hν = φ + K_max, where φ = hν₀ is the work function.
+key: Stopping potential: eV₀ = K_max; it depends on frequency, not on intensity.
+key: Photocurrent is proportional to intensity (number of photons) above the threshold.
+key: de Broglie wavelength of an electron accelerated through V volts: λ = 1.227/√V nm.
+key: λ = h/√(2mK): for equal kinetic energy, the lighter particle has the longer wavelength.
+eq: h\nu = \phi + K_{max},\qquad eV_0 = K_{max} :: Einstein's photoelectric equation ; stopping potential
+eq: \lambda = \dfrac{h}{p} = \dfrac{h}{\sqrt{2mK}} :: de Broglie wavelength
+mistake: Saying brighter light gives faster photoelectrons. :: Intensity changes the number of electrons, not their maximum kinetic energy.
+mistake: Using λ = h/mv for photons with mass. :: A photon has no rest mass; its momentum is p = E/c = h/λ.
+check: Below the threshold frequency, does very intense light cause emission if left on for a long time? :: No. Each photon has too little energy; energy does not accumulate in the electron.
+mcq: The stopping potential in a photoelectric experiment depends on :: the frequency of the light | the intensity of the light | the time of exposure | the area of the plate :: A :: eV₀ = hν − φ, so it depends on frequency (and the metal), not intensity.
+tip: Keep hc = 1240 eV nm ready: photon energy in eV = 1240 / λ(nm).
+
+=== PHY.U.ATOMS_NUCLEI | Atoms and Nuclei | 12 | PHYSICS
+topics: alpha-particle scattering experiment; Rutherford's model of the atom; Bohr model, energy levels; hydrogen spectrum; composition and size of the nucleus, atomic masses; mass-energy relation, mass defect; binding energy per nucleon and its variation with mass number; nuclear fission and fusion
+idea: Rutherford's scattering showed a tiny, dense, positive nucleus. Bohr added quantised orbits, which explain the line spectrum of hydrogen.
+idea: Nuclear binding energy comes from the mass defect, E = Δm c². Light nuclei release energy by fusing and heavy nuclei by splitting, both moving towards iron, where binding energy per nucleon peaks.
+key: Bohr: Eₙ = −13.6 Z²/n² eV; rₙ = 0.529 n²/Z Å; angular momentum mvr = nh/2π.
+key: Spectral series of hydrogen: Lyman (to n = 1, UV), Balmer (to n = 2, visible), Paschen (to n = 3, IR), Brackett, Pfund.
+key: 1/λ = RZ²(1/n₁² − 1/n₂²), R ≈ 1.097 × 10⁷ m⁻¹.
+key: Nuclear radius R = R₀A^(1/3); nuclear density is the same for all nuclei.
+key: 1 u = 931.5 MeV; binding energy per nucleon is about 8.8 MeV at its peak near A = 56.
+eq: E_n = -\dfrac{13.6\,Z^2}{n^2}\ \text{eV} :: energy of the nth Bohr level
+eq: \dfrac1\lambda = RZ^2\left(\dfrac1{n_1^2} - \dfrac1{n_2^2}\right) :: Rydberg formula
+eq: E_b = \Delta m\,c^2 :: binding energy from mass defect
+mistake: Thinking a larger binding energy means a less stable nucleus. :: Higher binding energy per nucleon means a more stable nucleus.
+mistake: Using n₂ < n₁ in the Rydberg formula. :: n₂ is the upper level, so 1/n₁² − 1/n₂² must be positive.
+check: How many spectral lines can a hydrogen atom emit when it falls from n = 4 to the ground state (many atoms)? :: n(n − 1)/2 = 6 lines.
+mcq: The ionisation energy of a hydrogen atom in its first excited state is :: 3.4 eV | 13.6 eV | 10.2 eV | 1.51 eV :: A :: The first excited state is n = 2 with E = −13.6/4 = −3.4 eV, so 3.4 eV removes the electron.
+tip: Radioactivity (half-life, decay constant, N = N₀e^(−λt)) is also asked; keep t½ = 0.693/λ handy.
+
+=== PHY.U.ELECTRONICS | Electronic Devices | 12 | PHYSICS
+topics: semiconductors; semiconductor diode, I-V characteristics in forward and reverse bias; diode as a rectifier; I-V characteristics of LED, photodiode, solar cell and Zener diode; Zener diode as a voltage regulator; logic gates (OR, AND, NOT, NAND, NOR)
+idea: Semiconductors sit between conductors and insulators. Doping adds free electrons (n-type) or holes (p-type), and joining the two makes a p-n junction that conducts mainly in one direction.
+key: Forward bias narrows the depletion layer and current rises sharply after the knee voltage (about 0.7 V for Si).
+key: Half-wave rectifier output frequency equals the input frequency; full-wave output frequency is twice the input.
+key: Zener diode is used in reverse breakdown to hold a constant voltage.
+key: Photodiode and solar cell convert light into current; LED converts current into light (energy gap sets the colour).
+key: NAND and NOR are universal gates: any other gate can be built from them.
+def: Depletion region :: The layer near the junction emptied of free charge carriers, leaving fixed ions that set up a barrier potential.
+def: Intrinsic semiconductor :: A pure semiconductor in which the numbers of free electrons and holes are equal.
+eq: Y = \overline{A\cdot B}\ \ (\text{NAND}),\qquad Y = \overline{A + B}\ \ (\text{NOR}) :: NAND output = NOT(A AND B) ; NOR output = NOT(A OR B)
+mistake: Saying holes are positive ions. :: A hole is a missing electron in a bond that behaves like a mobile positive charge.
+mistake: Operating a photodiode in forward bias. :: Photodiodes work in reverse bias, where the light-generated current is noticeable.
+check: Why is a p-type semiconductor electrically neutral even though holes are the majority carriers? :: Each acceptor atom that creates a hole becomes a negative ion, so the charges balance.
+mcq: The output of a NOR gate is 1 when :: both inputs are 0 | both inputs are 1 | exactly one input is 1 | at least one input is 1 :: A :: NOR is NOT of OR; OR is 0 only when both inputs are 0.
+tip: Write a truth table for any combined logic circuit; it is faster and safer than simplifying in your head.
+
+=== PHY.U.EXPERIMENTS | Experimental Skills | 11 | PHYSICS
+topics: vernier calipers and screw gauge; simple pendulum (dissipation of energy by plotting amplitude against time); metre scale (mass of an object by the principle of moments); Young's modulus of a wire (Searle's method); surface tension by capillary rise; viscosity by terminal velocity; speed of sound by a resonance tube; specific heat by the method of mixtures; resistivity using a metre bridge; resistance using Ohm's law; galvanometer resistance and figure of merit; focal length of mirrors and lenses (u-v method); angle of minimum deviation of a prism; refractive index of a glass slab with a travelling microscope; characteristic curves of p-n junction and Zener diodes; identification of diode, LED, resistor and capacitor
+idea: Experimental questions test whether you know what is measured, which graph is drawn and where the errors come from. Most reduce to reading an instrument correctly and choosing the right formula.
+key: Zero error is subtracted from the reading (positive zero error) or added (negative zero error).
+key: Resonance tube: λ/2 = l₂ − l₁, which removes the end correction e = (l₂ − 3l₁)/2.
+key: Metre bridge: unknown X = R(100 − l)/l; swap the resistances and average to cancel end errors.
+key: u-v method: plot 1/v against 1/u; the intercepts give 1/f.
+key: Searle's method uses a reference wire to cancel temperature and support sag effects.
+mistake: Ignoring the zero error of a screw gauge. :: Always record and correct the zero error before reporting the diameter.
+mistake: Measuring the length of a pendulum to the top of the bob. :: Length is from the point of suspension to the centre of the bob.
+check: In the resonance tube experiment, why is the second resonance length not exactly three times the first? :: Because of the end correction at the open end; the antinode forms slightly above the tube.
+mcq: A screw gauge has pitch 0.5 mm and 50 circular divisions. Its least count is :: 0.01 mm | 0.1 mm | 0.05 mm | 0.001 mm :: A :: LC = pitch / divisions = 0.5/50 = 0.01 mm.
+tip: For each experiment, be able to state the formula, the graph plotted and one source of error; that covers nearly every question.

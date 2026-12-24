@@ -1,0 +1,177 @@
+{
+ "lesson": {
+  "id": "notes-bio-ecosystem",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.ECOSYSTEM",
+  "title": "Ecosystem",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "An ecosystem links living things with their physical environment. Energy flows one way from the sun through food chains, losing most at each step, while nutrients cycle."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "ecosystems: patterns, components",
+        "productivity and decomposition",
+        "energy flow",
+        "pyramids of number, biomass and energy"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Gross primary productivity minus respiration = net primary productivity.",
+        "Ten per cent law (Lindeman): only about 10% of energy passes to the next trophic level.",
+        "Decomposition: fragmentation, leaching, catabolism, humification, mineralisation; faster in warm, moist conditions.",
+        "The pyramid of energy is always upright; pyramids of number (tree ecosystem) and biomass (sea) can be inverted.",
+        "Detritus food chains are the major conduit of energy flow in terrestrial ecosystems."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Standing crop",
+       "text": "The mass of living material at a trophic level at a particular time."
+      },
+      {
+       "type": "definition",
+       "term": "Ecological succession",
+       "text": "The gradual, predictable change in species composition of an area until a climax community forms."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Thinking an energy pyramid can be inverted.",
+       "fix": "Energy decreases at each level, so the energy pyramid is always upright."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying energy cycles in an ecosystem.",
+       "fix": "Energy flows in one direction; nutrients cycle."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "If plants trap 1000 J, how much energy reaches a secondary consumer?",
+       "answer": "About 10 J (1000 → 100 → 10)."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Remember which pyramids can be inverted and why; it is a favourite assertion-reason topic."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The pyramid of biomass in a sea ecosystem is usually",
+    "options": [
+     {
+      "id": "A",
+      "text": "inverted"
+     },
+     {
+      "id": "B",
+      "text": "upright"
+     },
+     {
+      "id": "C",
+      "text": "spindle-shaped"
+     },
+     {
+      "id": "D",
+      "text": "absent"
+     }
+    ],
+    "correct": "A",
+    "explanation": "The small standing crop of phytoplankton supports a larger biomass of consumers because phytoplankton reproduce fast."
+   },
+   "flashcards": [
+    {
+     "front": "Standing crop",
+     "back": "The mass of living material at a trophic level at a particular time."
+    },
+    {
+     "front": "Ecological succession",
+     "back": "The gradual, predictable change in species composition of an area until a climax community forms."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

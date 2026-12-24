@@ -1,0 +1,174 @@
+{
+ "lesson": {
+  "id": "notes-che-gases",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.X.GASES",
+  "title": "States of Matter: Gases and Liquids",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Real gases behave ideally at low pressure and high temperature. At high pressure molecular volume matters, and at low temperature attractions matter; van der Waals' equation corrects for both."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "gas laws (Boyle, Charles, Avogadro)",
+        "ideal gas equation",
+        "Dalton's law of partial pressures",
+        "kinetic theory of gases",
+        "deviation from ideal behaviour, compressibility factor",
+        "van der Waals equation",
+        "critical constants",
+        "intermolecular forces",
+        "liquids: vapour pressure and surface tension"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "PV = nRT with R = 8.314 J mol⁻¹ K⁻¹ = 0.0821 L atm mol⁻¹ K⁻¹.",
+        "Dalton: total pressure = sum of partial pressures; pᵢ = xᵢP.",
+        "Compressibility factor Z = PV/nRT; Z < 1 when attractions dominate, Z > 1 when repulsions dominate.",
+        "van der Waals constant a measures attraction (larger for easily liquefied gases); b measures molecular volume.",
+        "Critical temperature Tc = 8a/27Rb; a gas cannot be liquefied above Tc however much pressure is applied."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\left(P + \\dfrac{an^2}{V^2}\\right)(V - nb) = nRT",
+       "plain": "van der Waals equation"
+      },
+      {
+       "type": "equation",
+       "latex": "Z = \\dfrac{PV}{nRT}",
+       "plain": "compressibility factor"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Using Celsius temperatures in gas laws.",
+       "fix": "Convert to kelvin first."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking a larger b means a gas is easier to liquefy.",
+       "fix": "Ease of liquefaction depends on a (attraction), and on a higher critical temperature."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why does Z exceed 1 for H₂ and He at room temperature?",
+       "answer": "Their attractions are very weak, so the excluded volume (repulsion) dominates."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For gas mixtures with reactions, convert everything to moles at constant V and T: pressure is then proportional to moles."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Which gas has the highest critical temperature?",
+    "options": [
+     {
+      "id": "A",
+      "text": "NH₃"
+     },
+     {
+      "id": "B",
+      "text": "H₂"
+     },
+     {
+      "id": "C",
+      "text": "He"
+     },
+     {
+      "id": "D",
+      "text": "N₂"
+     }
+    ],
+    "correct": "A",
+    "explanation": "NH₃ has strong intermolecular attractions (large a), so it liquefies most easily."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

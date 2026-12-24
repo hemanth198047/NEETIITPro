@@ -1,0 +1,176 @@
+{
+ "lesson": {
+  "id": "notes-che-bonding",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.BONDING",
+  "title": "Chemical Bonding and Molecular Structure",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Atoms bond to reach lower energy, usually a stable octet. VSEPR predicts shape from the number of electron pairs around the central atom; hybridisation describes the orbitals used."
+      },
+      {
+       "type": "p",
+       "text": "Molecular orbital theory explains what Lewis structures cannot, such as the paramagnetism of O₂."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Kossel-Lewis approach",
+        "ionic bond and lattice energy",
+        "covalent bond, its nature and directional properties",
+        "electronegativity, Fajans' rule, dipole moment",
+        "VSEPR theory and shapes of simple molecules",
+        "valence bond theory and hybridisation involving s, p and d orbitals",
+        "resonance",
+        "molecular orbital theory, bond order, bond length and bond energy",
+        "magnetic behaviour of O₂",
+        "metallic bonding",
+        "hydrogen bonding and its applications"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Steric number 2, 3, 4, 5, 6 → sp, sp², sp³, sp³d, sp³d² (linear, trigonal planar, tetrahedral, trigonal bipyramidal, octahedral).",
+        "Lone pairs repel more than bond pairs: CH₄ 109.5°, NH₃ 107°, H₂O 104.5°.",
+        "Bond order = (bonding − antibonding electrons)/2; higher bond order means shorter, stronger bonds.",
+        "O₂ has two unpaired electrons in π* orbitals, so it is paramagnetic; N₂ has bond order 3.",
+        "Fajans' rule: small cations with high charge and large anions give more covalent character.",
+        "Dipole moment is zero for symmetric molecules such as CO₂, BF₃, CH₄ and CCl₄."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\text{Bond order} = \\dfrac{N_b - N_a}{2},\\qquad \\mu = q\\times d",
+       "plain": "bond order ; dipole moment"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Ignoring lone pairs when naming a shape.",
+       "fix": "NH₃ has tetrahedral electron geometry but a trigonal pyramidal shape."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling O₂ diamagnetic because its Lewis structure has all electrons paired.",
+       "fix": "MO theory shows two unpaired electrons: O₂ is paramagnetic."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why does BF₃ have zero dipole moment but NF₃ does not?",
+       "answer": "BF₃ is trigonal planar and symmetric; NF₃ is pyramidal with a lone pair."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn the MO filling order change at N₂ (π2p below σ2p for B₂, C₂, N₂); bond-order and magnetism questions depend on it."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The hybridisation of the central atom in SF₆ is",
+    "options": [
+     {
+      "id": "A",
+      "text": "sp³d²"
+     },
+     {
+      "id": "B",
+      "text": "sp³d"
+     },
+     {
+      "id": "C",
+      "text": "sp³"
+     },
+     {
+      "id": "D",
+      "text": "dsp²"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Six bond pairs and no lone pair give steric number 6: sp³d², octahedral."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

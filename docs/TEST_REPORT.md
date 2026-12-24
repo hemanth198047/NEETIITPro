@@ -1,4 +1,14 @@
-# Test report - updates 7 and 8
+# Test report - updates 7 to 11
+
+## Update 11 (redesign, Settings page, complete syllabus) - RAN (2026-12-24)
+| What | Result |
+|---|---|
+| Backend, fresh test database | 267/267 (new: SettingsIT 4, AiCatalogTest 5, SyllabusSeedTest 3; OfflineIT now compares lesson by lesson) |
+| Browser (Playwright, fresh dev database) | 52/52 (new: landing page axe check, settings-update11, syllabus-update11) |
+| Upgrade of an existing dev database | V023 and V024 applied; old partial syllabus nodes removed; full trees seeded (NEET 612, JEE Main 503, JEE Advanced 565 nodes); 95 notes stored as AI drafts; an imported 2027 map left alone |
+| Generators | `gen-content.py --check`, `gen-tokens.mjs`, OpenAPI and API client (351 routes), feature matrix: up to date |
+| Web typecheck and build | clean |
+| Not run | any real AI service (hosts blocked here; fake service only), Windows, phone app, screen readers |
 
 ## Update 9 (start/stop scripts) - RAN (2026-12-24)
 | What | Result |

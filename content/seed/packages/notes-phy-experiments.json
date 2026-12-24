@@ -1,0 +1,160 @@
+{
+ "lesson": {
+  "id": "notes-phy-experiments",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.EXPERIMENTS",
+  "title": "Experimental Skills",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Experimental questions test whether you know what is measured, which graph is drawn and where the errors come from. Most reduce to reading an instrument correctly and choosing the right formula."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "vernier calipers and screw gauge",
+        "simple pendulum (dissipation of energy by plotting amplitude against time)",
+        "metre scale (mass of an object by the principle of moments)",
+        "Young's modulus of a wire (Searle's method)",
+        "surface tension by capillary rise",
+        "viscosity by terminal velocity",
+        "speed of sound by a resonance tube",
+        "specific heat by the method of mixtures",
+        "resistivity using a metre bridge",
+        "resistance using Ohm's law",
+        "galvanometer resistance and figure of merit",
+        "focal length of mirrors and lenses (u-v method)",
+        "angle of minimum deviation of a prism",
+        "refractive index of a glass slab with a travelling microscope",
+        "characteristic curves of p-n junction and Zener diodes",
+        "identification of diode, LED, resistor and capacitor"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Zero error is subtracted from the reading (positive zero error) or added (negative zero error).",
+        "Resonance tube: λ/2 = l₂ − l₁, which removes the end correction e = (l₂ − 3l₁)/2.",
+        "Metre bridge: unknown X = R(100 − l)/l; swap the resistances and average to cancel end errors.",
+        "u-v method: plot 1/v against 1/u; the intercepts give 1/f.",
+        "Searle's method uses a reference wire to cancel temperature and support sag effects."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Ignoring the zero error of a screw gauge.",
+       "fix": "Always record and correct the zero error before reporting the diameter."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Measuring the length of a pendulum to the top of the bob.",
+       "fix": "Length is from the point of suspension to the centre of the bob."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "In the resonance tube experiment, why is the second resonance length not exactly three times the first?",
+       "answer": "Because of the end correction at the open end; the antinode forms slightly above the tube."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For each experiment, be able to state the formula, the graph plotted and one source of error; that covers nearly every question."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "A screw gauge has pitch 0.5 mm and 50 circular divisions. Its least count is",
+    "options": [
+     {
+      "id": "A",
+      "text": "0.01 mm"
+     },
+     {
+      "id": "B",
+      "text": "0.1 mm"
+     },
+     {
+      "id": "C",
+      "text": "0.05 mm"
+     },
+     {
+      "id": "D",
+      "text": "0.001 mm"
+     }
+    ],
+    "correct": "A",
+    "explanation": "LC = pitch / divisions = 0.5/50 = 0.01 mm."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

@@ -1,0 +1,170 @@
+{
+ "lesson": {
+  "id": "notes-che-hydrocarbons",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.HYDROCARBONS",
+  "title": "Hydrocarbons",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Alkanes react through free radicals, alkenes and alkynes through electrophilic addition, and benzene through electrophilic substitution, because substitution keeps the stable aromatic ring."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "classification of hydrocarbons",
+        "alkanes: nomenclature, isomerism, conformations of ethane, physical properties, halogenation and its free radical mechanism, combustion, pyrolysis",
+        "alkenes: nomenclature, structure, geometrical isomerism, preparation, addition of hydrogen, halogens, water and hydrogen halides (Markovnikov's rule and peroxide effect), ozonolysis and polymerisation",
+        "alkynes: nomenclature, structure, acidic character, addition reactions",
+        "aromatic hydrocarbons: nomenclature, structure of benzene and aromaticity, electrophilic substitution (nitration, sulphonation, halogenation, Friedel-Crafts alkylation and acylation), directive influence of substituents"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Markovnikov: H adds to the carbon with more H atoms; with HBr and peroxide the addition is anti-Markovnikov (HBr only).",
+        "Ozonolysis splits C=C into two carbonyl groups; use it to locate double bonds.",
+        "Terminal alkynes are weakly acidic (sp carbon) and react with sodium or ammoniacal AgNO₃.",
+        "Hückel's rule: a planar, cyclic, fully conjugated system with (4n + 2) π electrons is aromatic.",
+        "−OH, −NH₂ and alkyl groups activate the ring and direct ortho/para; −NO₂, −CHO, −COOH and −CN deactivate it and direct meta; halogens deactivate but direct ortho/para.",
+        "Staggered ethane is more stable than eclipsed (torsional strain)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Conformations",
+       "text": "Different spatial arrangements of a molecule produced by rotation about a single bond."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Applying the peroxide effect to HCl or HI.",
+       "fix": "Only HBr adds anti-Markovnikov in the presence of peroxide."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling cyclooctatetraene aromatic because it is cyclic and conjugated.",
+       "fix": "It has 8 π electrons and is not planar."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "What are the ozonolysis products of 2-butene?",
+       "answer": "Two molecules of ethanal (acetaldehyde)."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Draw the full mechanism for addition to unsymmetrical alkenes; carbocation rearrangement explains 'unexpected' products."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Friedel-Crafts alkylation of benzene uses",
+    "options": [
+     {
+      "id": "A",
+      "text": "CH₃Cl with anhydrous AlCl₃"
+     },
+     {
+      "id": "B",
+      "text": "CH₃Cl with aqueous NaOH"
+     },
+     {
+      "id": "C",
+      "text": "CH₃OH with H₂SO₄ only"
+     },
+     {
+      "id": "D",
+      "text": "CH₃Cl with Zn-Hg"
+     }
+    ],
+    "correct": "A",
+    "explanation": "The Lewis acid AlCl₃ generates the electrophile CH₃⁺ from CH₃Cl."
+   },
+   "flashcards": [
+    {
+     "front": "Conformations",
+     "back": "Different spatial arrangements of a molecule produced by rotation about a single bond."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

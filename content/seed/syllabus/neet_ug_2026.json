@@ -1,0 +1,6347 @@
+{
+ "profileId": "NEET_UG-2026",
+ "depth": "Complete unit, chapter and topic map of the NMC NEET-UG 2026 syllabus (20 Physics, 20 Chemistry, 10 Biology units). Unit titles as in the official document; topic wording paraphrased. Pending subject-expert check against the official PDF.",
+ "nodes": [
+  {
+   "id": "NU26-PHYSICS",
+   "parentId": null,
+   "level": "SUBJECT",
+   "subject": "PHYSICS",
+   "title": "Physics",
+   "ordinal": 0,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U01",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 1: Physics and Measurement",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.MEASURE"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U01-T01",
+   "parentId": "NU26-PHY-U01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "SI system and units",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U01-T02",
+   "parentId": "NU26-PHY-U01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "fundamental and derived units",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U01-T03",
+   "parentId": "NU26-PHY-U01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "least count and significant figures",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U01-T04",
+   "parentId": "NU26-PHY-U01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "errors in measurement (absolute, relative, percentage)",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U01-T05",
+   "parentId": "NU26-PHY-U01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "propagation of errors",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U01-T06",
+   "parentId": "NU26-PHY-U01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "dimensions of physical quantities",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U01-T07",
+   "parentId": "NU26-PHY-U01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "dimensional analysis and its uses",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U02",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 2: Kinematics",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.KINEMATICS",
+    "PHY.KIN.MOTION_1D",
+    "PHY.KIN.PROJECTILE"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U02-T01",
+   "parentId": "NU26-PHY-U02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "frame of reference",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U02-T02",
+   "parentId": "NU26-PHY-U02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "motion in a straight line",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U02-T03",
+   "parentId": "NU26-PHY-U02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "position-time and velocity-time graphs",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U02-T04",
+   "parentId": "NU26-PHY-U02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "speed and velocity, uniform and non-uniform motion",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U02-T05",
+   "parentId": "NU26-PHY-U02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "average and instantaneous velocity",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U02-T06",
+   "parentId": "NU26-PHY-U02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "uniformly accelerated motion and its equations",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U02-T07",
+   "parentId": "NU26-PHY-U02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "relative velocity",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U02-T08",
+   "parentId": "NU26-PHY-U02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "scalars and vectors, vector addition and resolution",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U02-T09",
+   "parentId": "NU26-PHY-U02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "motion in a plane",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U02-T10",
+   "parentId": "NU26-PHY-U02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "projectile motion",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U02-T11",
+   "parentId": "NU26-PHY-U02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "uniform circular motion",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U03",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 3: Laws of Motion",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.LAWS_MOTION"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U03-T01",
+   "parentId": "NU26-PHY-U03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "force and inertia",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U03-T02",
+   "parentId": "NU26-PHY-U03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Newton's first, second and third laws",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U03-T03",
+   "parentId": "NU26-PHY-U03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "momentum and impulse",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U03-T04",
+   "parentId": "NU26-PHY-U03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "conservation of linear momentum and its applications",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U03-T05",
+   "parentId": "NU26-PHY-U03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "equilibrium of concurrent forces",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U03-T06",
+   "parentId": "NU26-PHY-U03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "static and kinetic friction, laws of friction, rolling friction",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U03-T07",
+   "parentId": "NU26-PHY-U03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "dynamics of uniform circular motion, centripetal force, vehicle on a level and banked road",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U04",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 4: Work, Energy and Power",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.WORK_ENERGY"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U04-T01",
+   "parentId": "NU26-PHY-U04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "work done by a constant and a variable force",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U04-T02",
+   "parentId": "NU26-PHY-U04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "kinetic and potential energy",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U04-T03",
+   "parentId": "NU26-PHY-U04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "work-energy theorem",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U04-T04",
+   "parentId": "NU26-PHY-U04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "power",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U04-T05",
+   "parentId": "NU26-PHY-U04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "potential energy of a spring",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U04-T06",
+   "parentId": "NU26-PHY-U04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "conservative and non-conservative forces",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U04-T07",
+   "parentId": "NU26-PHY-U04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "conservation of mechanical energy",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U04-T08",
+   "parentId": "NU26-PHY-U04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "motion in a vertical circle",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U04-T09",
+   "parentId": "NU26-PHY-U04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "elastic and inelastic collisions in one and two dimensions",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U05",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 5: Rotational Motion",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.ROTATION"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U05-T01",
+   "parentId": "NU26-PHY-U05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "centre of mass of a two-particle system and of a rigid body",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U05-T02",
+   "parentId": "NU26-PHY-U05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "basic concepts of rotational motion",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U05-T03",
+   "parentId": "NU26-PHY-U05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "moment of a force (torque)",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U05-T04",
+   "parentId": "NU26-PHY-U05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "angular momentum and its conservation",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U05-T05",
+   "parentId": "NU26-PHY-U05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "moment of inertia and radius of gyration",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U05-T06",
+   "parentId": "NU26-PHY-U05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "values for simple shapes",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U05-T07",
+   "parentId": "NU26-PHY-U05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "parallel and perpendicular axis theorems",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U05-T08",
+   "parentId": "NU26-PHY-U05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "equilibrium of rigid bodies",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U05-T09",
+   "parentId": "NU26-PHY-U05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "rotational kinematics and dynamics",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U05-T10",
+   "parentId": "NU26-PHY-U05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "rolling without slipping",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U06",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 6: Gravitation",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.GRAVITATION"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U06-T01",
+   "parentId": "NU26-PHY-U06",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "universal law of gravitation",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U06-T02",
+   "parentId": "NU26-PHY-U06",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "acceleration due to gravity and its variation with altitude and depth",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U06-T03",
+   "parentId": "NU26-PHY-U06",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Kepler's laws of planetary motion",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U06-T04",
+   "parentId": "NU26-PHY-U06",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "gravitational potential energy and potential",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U06-T05",
+   "parentId": "NU26-PHY-U06",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "escape velocity",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U06-T06",
+   "parentId": "NU26-PHY-U06",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "motion of a satellite, orbital velocity, time period and energy of a satellite",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U07",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 7: Properties of Solids and Liquids",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.SOLIDS_LIQUIDS"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U07-T01",
+   "parentId": "NU26-PHY-U07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "elastic behaviour, stress-strain relation, Hooke's law",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U07-T02",
+   "parentId": "NU26-PHY-U07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Young's modulus, bulk modulus, modulus of rigidity",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U07-T03",
+   "parentId": "NU26-PHY-U07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "pressure due to a fluid column, Pascal's law and its applications",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U07-T04",
+   "parentId": "NU26-PHY-U07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "effect of gravity on fluid pressure",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U07-T05",
+   "parentId": "NU26-PHY-U07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "viscosity, Stokes' law, terminal velocity",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U07-T06",
+   "parentId": "NU26-PHY-U07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "streamline and turbulent flow, critical velocity",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U07-T07",
+   "parentId": "NU26-PHY-U07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Bernoulli's principle and its applications",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U07-T08",
+   "parentId": "NU26-PHY-U07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "surface energy and surface tension, angle of contact, excess pressure across a curved surface, capillary rise",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U07-T09",
+   "parentId": "NU26-PHY-U07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "heat, temperature, thermal expansion",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U07-T10",
+   "parentId": "NU26-PHY-U07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "specific heat capacity, calorimetry, change of state, latent heat",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U07-T11",
+   "parentId": "NU26-PHY-U07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "conduction, convection and radiation",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U08",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 8: Thermodynamics",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.THERMODYNAMICS"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U08-T01",
+   "parentId": "NU26-PHY-U08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "thermal equilibrium and the zeroth law",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U08-T02",
+   "parentId": "NU26-PHY-U08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "heat, work and internal energy",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U08-T03",
+   "parentId": "NU26-PHY-U08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "first law of thermodynamics",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U08-T04",
+   "parentId": "NU26-PHY-U08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "isothermal and adiabatic processes",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U08-T05",
+   "parentId": "NU26-PHY-U08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "second law of thermodynamics",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U08-T06",
+   "parentId": "NU26-PHY-U08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "reversible and irreversible processes",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U08-T07",
+   "parentId": "NU26-PHY-U08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "heat engines and the Carnot engine",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U09",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 9: Kinetic Theory of Gases",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.KTG"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U09-T01",
+   "parentId": "NU26-PHY-U09",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "equation of state of a perfect gas",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U09-T02",
+   "parentId": "NU26-PHY-U09",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "work done in compressing a gas",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U09-T03",
+   "parentId": "NU26-PHY-U09",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "assumptions of the kinetic theory",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U09-T04",
+   "parentId": "NU26-PHY-U09",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "pressure of an ideal gas",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U09-T05",
+   "parentId": "NU26-PHY-U09",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "kinetic interpretation of temperature",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U09-T06",
+   "parentId": "NU26-PHY-U09",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "rms speed of gas molecules",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U09-T07",
+   "parentId": "NU26-PHY-U09",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "degrees of freedom",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U09-T08",
+   "parentId": "NU26-PHY-U09",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "law of equipartition of energy",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U09-T09",
+   "parentId": "NU26-PHY-U09",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "specific heat capacities of gases",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U09-T10",
+   "parentId": "NU26-PHY-U09",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "mean free path",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U09-T11",
+   "parentId": "NU26-PHY-U09",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Avogadro's number",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U10",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 10: Oscillations and Waves",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.OSC_WAVES"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U10-T01",
+   "parentId": "NU26-PHY-U10",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "periodic motion, time period, frequency",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U10-T02",
+   "parentId": "NU26-PHY-U10",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "displacement as a function of time",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U10-T03",
+   "parentId": "NU26-PHY-U10",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "simple harmonic motion and its equation, phase",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U10-T04",
+   "parentId": "NU26-PHY-U10",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "oscillations of a spring, restoring force and force constant",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U10-T05",
+   "parentId": "NU26-PHY-U10",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "energy in SHM",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U10-T06",
+   "parentId": "NU26-PHY-U10",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "simple pendulum and its time period",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U10-T07",
+   "parentId": "NU26-PHY-U10",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "wave motion, longitudinal and transverse waves",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U10-T08",
+   "parentId": "NU26-PHY-U10",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "speed of a travelling wave",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U10-T09",
+   "parentId": "NU26-PHY-U10",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "displacement relation for a progressive wave",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U10-T10",
+   "parentId": "NU26-PHY-U10",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "principle of superposition",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U10-T11",
+   "parentId": "NU26-PHY-U10",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "reflection of waves",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U10-T12",
+   "parentId": "NU26-PHY-U10",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "standing waves in strings and organ pipes, fundamental mode and harmonics",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U10-T13",
+   "parentId": "NU26-PHY-U10",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "beats",
+   "ordinal": 13,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 11: Electrostatics",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.ELECTROSTATICS"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U11-T01",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electric charges and their conservation",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T02",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Coulomb's law",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T03",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "superposition principle",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T04",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electric field and field lines",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T05",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "field of a point charge and a dipole",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T06",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "torque on a dipole in a uniform field",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T07",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electric flux",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T08",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Gauss's law and fields of an infinite wire, a plane sheet and a spherical shell",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T09",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electric potential and potential difference",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T10",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "potential of a point charge, dipole and system of charges",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T11",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "equipotential surfaces",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T12",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "potential energy of a system of charges and of a dipole",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T13",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "conductors and insulators, dielectrics and polarisation",
+   "ordinal": 13,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T14",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "capacitors, series and parallel combination",
+   "ordinal": 14,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T15",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "parallel plate capacitor with and without a dielectric",
+   "ordinal": 15,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U11-T16",
+   "parentId": "NU26-PHY-U11",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "energy stored in a capacitor",
+   "ordinal": 16,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U12",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 12: Current Electricity",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.CURRENT"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U12-T01",
+   "parentId": "NU26-PHY-U12",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electric current",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U12-T02",
+   "parentId": "NU26-PHY-U12",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "drift velocity and mobility, their relation with current",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U12-T03",
+   "parentId": "NU26-PHY-U12",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Ohm's law",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U12-T04",
+   "parentId": "NU26-PHY-U12",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electrical resistance, V-I characteristics",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U12-T05",
+   "parentId": "NU26-PHY-U12",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electrical energy and power",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U12-T06",
+   "parentId": "NU26-PHY-U12",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "resistivity and conductivity",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U12-T07",
+   "parentId": "NU26-PHY-U12",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "series and parallel combinations of resistors",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U12-T08",
+   "parentId": "NU26-PHY-U12",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "temperature dependence of resistance",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U12-T09",
+   "parentId": "NU26-PHY-U12",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "internal resistance, potential difference and emf of a cell",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U12-T10",
+   "parentId": "NU26-PHY-U12",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "combination of cells",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U12-T11",
+   "parentId": "NU26-PHY-U12",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Kirchhoff's laws and their applications",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U12-T12",
+   "parentId": "NU26-PHY-U12",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Wheatstone bridge",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U12-T13",
+   "parentId": "NU26-PHY-U12",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "metre bridge",
+   "ordinal": 13,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U13",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 13: Magnetic Effects of Current and Magnetism",
+   "ordinal": 13,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.MAGNETIC"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U13-T01",
+   "parentId": "NU26-PHY-U13",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Biot-Savart law and the field of a circular loop",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U13-T02",
+   "parentId": "NU26-PHY-U13",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Ampere's law and fields of a straight wire and a solenoid",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U13-T03",
+   "parentId": "NU26-PHY-U13",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "force on a moving charge in uniform magnetic and electric fields",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U13-T04",
+   "parentId": "NU26-PHY-U13",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "force on a current-carrying conductor",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U13-T05",
+   "parentId": "NU26-PHY-U13",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "force between two parallel currents, definition of the ampere",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U13-T06",
+   "parentId": "NU26-PHY-U13",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "torque on a current loop",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U13-T07",
+   "parentId": "NU26-PHY-U13",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "moving coil galvanometer, its sensitivity and conversion to ammeter and voltmeter",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U13-T08",
+   "parentId": "NU26-PHY-U13",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "current loop as a magnetic dipole, magnetic moment",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U13-T09",
+   "parentId": "NU26-PHY-U13",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "bar magnet as an equivalent solenoid, field lines",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U13-T10",
+   "parentId": "NU26-PHY-U13",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "magnetic field due to a dipole",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U13-T11",
+   "parentId": "NU26-PHY-U13",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "torque on a dipole in a uniform field",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U13-T12",
+   "parentId": "NU26-PHY-U13",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "para-, dia- and ferromagnetic substances",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U13-T13",
+   "parentId": "NU26-PHY-U13",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "effect of temperature on magnetic properties",
+   "ordinal": 13,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U14",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 14: Electromagnetic Induction and Alternating Currents",
+   "ordinal": 14,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.EMI_AC"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U14-T01",
+   "parentId": "NU26-PHY-U14",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electromagnetic induction",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U14-T02",
+   "parentId": "NU26-PHY-U14",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Faraday's law, induced emf and current",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U14-T03",
+   "parentId": "NU26-PHY-U14",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Lenz's law",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U14-T04",
+   "parentId": "NU26-PHY-U14",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "eddy currents",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U14-T05",
+   "parentId": "NU26-PHY-U14",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "self and mutual inductance",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U14-T06",
+   "parentId": "NU26-PHY-U14",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "alternating current, peak and rms values",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U14-T07",
+   "parentId": "NU26-PHY-U14",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "reactance and impedance",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U14-T08",
+   "parentId": "NU26-PHY-U14",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "LCR series circuit and resonance",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U14-T09",
+   "parentId": "NU26-PHY-U14",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "power in AC circuits, wattless current",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U14-T10",
+   "parentId": "NU26-PHY-U14",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "AC generator and transformer",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U15",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 15: Electromagnetic Waves",
+   "ordinal": 15,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.EM_WAVES"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U15-T01",
+   "parentId": "NU26-PHY-U15",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "displacement current",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U15-T02",
+   "parentId": "NU26-PHY-U15",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electromagnetic waves and their characteristics",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U15-T03",
+   "parentId": "NU26-PHY-U15",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "transverse nature of electromagnetic waves",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U15-T04",
+   "parentId": "NU26-PHY-U15",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electromagnetic spectrum (radio waves, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays)",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U15-T05",
+   "parentId": "NU26-PHY-U15",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "applications of electromagnetic waves",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U16",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 16: Optics",
+   "ordinal": 16,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.OPTICS"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U16-T01",
+   "parentId": "NU26-PHY-U16",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "reflection of light, spherical mirrors, mirror formula",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U16-T02",
+   "parentId": "NU26-PHY-U16",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "refraction at plane and spherical surfaces",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U16-T03",
+   "parentId": "NU26-PHY-U16",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "thin lens formula and lens maker's formula",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U16-T04",
+   "parentId": "NU26-PHY-U16",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "total internal reflection and its applications",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U16-T05",
+   "parentId": "NU26-PHY-U16",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "magnification, power of a lens, combination of thin lenses in contact",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U16-T06",
+   "parentId": "NU26-PHY-U16",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "refraction and dispersion through a prism",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U16-T07",
+   "parentId": "NU26-PHY-U16",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "microscope and astronomical telescope and their magnifying powers",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U16-T08",
+   "parentId": "NU26-PHY-U16",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "wave optics: wavefront and Huygens' principle",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U16-T09",
+   "parentId": "NU26-PHY-U16",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "laws of reflection and refraction using Huygens' principle",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U16-T10",
+   "parentId": "NU26-PHY-U16",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "interference, Young's double-slit experiment and fringe width, coherent sources",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U16-T11",
+   "parentId": "NU26-PHY-U16",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "diffraction due to a single slit, width of the central maximum",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U16-T12",
+   "parentId": "NU26-PHY-U16",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "polarisation, plane polarised light, Brewster's law, uses of polarised light and Polaroids",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U17",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 17: Dual Nature of Matter and Radiation",
+   "ordinal": 17,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.DUAL"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U17-T01",
+   "parentId": "NU26-PHY-U17",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "dual nature of radiation",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U17-T02",
+   "parentId": "NU26-PHY-U17",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "photoelectric effect",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U17-T03",
+   "parentId": "NU26-PHY-U17",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Hertz and Lenard's observations",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U17-T04",
+   "parentId": "NU26-PHY-U17",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Einstein's photoelectric equation",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U17-T05",
+   "parentId": "NU26-PHY-U17",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "particle nature of light",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U17-T06",
+   "parentId": "NU26-PHY-U17",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "matter waves, wave nature of particles",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U17-T07",
+   "parentId": "NU26-PHY-U17",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "de Broglie relation",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U18",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 18: Atoms and Nuclei",
+   "ordinal": 18,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.ATOMS_NUCLEI"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U18-T01",
+   "parentId": "NU26-PHY-U18",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "alpha-particle scattering experiment",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U18-T02",
+   "parentId": "NU26-PHY-U18",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Rutherford's model of the atom",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U18-T03",
+   "parentId": "NU26-PHY-U18",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Bohr model, energy levels",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U18-T04",
+   "parentId": "NU26-PHY-U18",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "hydrogen spectrum",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U18-T05",
+   "parentId": "NU26-PHY-U18",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "composition and size of the nucleus, atomic masses",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U18-T06",
+   "parentId": "NU26-PHY-U18",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "mass-energy relation, mass defect",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U18-T07",
+   "parentId": "NU26-PHY-U18",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "binding energy per nucleon and its variation with mass number",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U18-T08",
+   "parentId": "NU26-PHY-U18",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "nuclear fission and fusion",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U19",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 19: Electronic Devices",
+   "ordinal": 19,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.ELECTRONICS"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U19-T01",
+   "parentId": "NU26-PHY-U19",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "semiconductors",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U19-T02",
+   "parentId": "NU26-PHY-U19",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "semiconductor diode, I-V characteristics in forward and reverse bias",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U19-T03",
+   "parentId": "NU26-PHY-U19",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "diode as a rectifier",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U19-T04",
+   "parentId": "NU26-PHY-U19",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "I-V characteristics of LED, photodiode, solar cell and Zener diode",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U19-T05",
+   "parentId": "NU26-PHY-U19",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Zener diode as a voltage regulator",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U19-T06",
+   "parentId": "NU26-PHY-U19",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "logic gates (OR, AND, NOT, NAND, NOR)",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20",
+   "parentId": "NU26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 20: Experimental Skills",
+   "ordinal": 20,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "PHY.U.EXPERIMENTS"
+   ]
+  },
+  {
+   "id": "NU26-PHY-U20-T01",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "vernier calipers and screw gauge",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T02",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "simple pendulum (dissipation of energy by plotting amplitude against time)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T03",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "metre scale (mass of an object by the principle of moments)",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T04",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Young's modulus of a wire (Searle's method)",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T05",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "surface tension by capillary rise",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T06",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "viscosity by terminal velocity",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T07",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "speed of sound by a resonance tube",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T08",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "specific heat by the method of mixtures",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T09",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "resistivity using a metre bridge",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T10",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "resistance using Ohm's law",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T11",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "galvanometer resistance and figure of merit",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T12",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "focal length of mirrors and lenses (u-v method)",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T13",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "angle of minimum deviation of a prism",
+   "ordinal": 13,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T14",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "refractive index of a glass slab with a travelling microscope",
+   "ordinal": 14,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T15",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "characteristic curves of p-n junction and Zener diodes",
+   "ordinal": 15,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-PHY-U20-T16",
+   "parentId": "NU26-PHY-U20",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "identification of diode, LED, resistor and capacitor",
+   "ordinal": 16,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHEMISTRY",
+   "parentId": null,
+   "level": "SUBJECT",
+   "subject": "CHEMISTRY",
+   "title": "Chemistry",
+   "ordinal": 0,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U01",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 1: Some Basic Concepts in Chemistry",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.BASIC",
+    "CHEM.ATOM.MASS",
+    "CHEM.MOLE.STOICH"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U01-T01",
+   "parentId": "NU26-CHE-U01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "matter and its nature",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U01-T02",
+   "parentId": "NU26-CHE-U01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Dalton's atomic theory",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U01-T03",
+   "parentId": "NU26-CHE-U01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "atoms, molecules, elements and compounds",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U01-T04",
+   "parentId": "NU26-CHE-U01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "laws of chemical combination",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U01-T05",
+   "parentId": "NU26-CHE-U01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "atomic and molecular masses",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U01-T06",
+   "parentId": "NU26-CHE-U01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "mole concept and molar mass",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U01-T07",
+   "parentId": "NU26-CHE-U01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "percentage composition",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U01-T08",
+   "parentId": "NU26-CHE-U01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "empirical and molecular formulae",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U01-T09",
+   "parentId": "NU26-CHE-U01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "chemical equations and stoichiometry",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U01-T10",
+   "parentId": "NU26-CHE-U01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "limiting reagent",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U01-T11",
+   "parentId": "NU26-CHE-U01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "concentration terms (molarity, molality, mole fraction)",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U02",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 2: Atomic Structure",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.ATOMIC"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U02-T01",
+   "parentId": "NU26-CHE-U02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "nature of electromagnetic radiation",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U02-T02",
+   "parentId": "NU26-CHE-U02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "photoelectric effect",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U02-T03",
+   "parentId": "NU26-CHE-U02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "spectrum of the hydrogen atom",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U02-T04",
+   "parentId": "NU26-CHE-U02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Bohr model, its postulates and limitations",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U02-T05",
+   "parentId": "NU26-CHE-U02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "dual nature of matter, de Broglie relationship",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U02-T06",
+   "parentId": "NU26-CHE-U02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Heisenberg uncertainty principle",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U02-T07",
+   "parentId": "NU26-CHE-U02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "quantum mechanical model",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U02-T08",
+   "parentId": "NU26-CHE-U02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "quantum numbers",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U02-T09",
+   "parentId": "NU26-CHE-U02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "shapes of s, p and d orbitals",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U02-T10",
+   "parentId": "NU26-CHE-U02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "nodes",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U02-T11",
+   "parentId": "NU26-CHE-U02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Aufbau principle, Pauli exclusion principle and Hund's rule",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U02-T12",
+   "parentId": "NU26-CHE-U02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electronic configuration of elements",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U02-T13",
+   "parentId": "NU26-CHE-U02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "extra stability of half-filled and completely filled orbitals",
+   "ordinal": 13,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U03",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 3: Chemical Bonding and Molecular Structure",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.BONDING"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U03-T01",
+   "parentId": "NU26-CHE-U03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Kossel-Lewis approach",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U03-T02",
+   "parentId": "NU26-CHE-U03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "ionic bond and lattice energy",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U03-T03",
+   "parentId": "NU26-CHE-U03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "covalent bond, its nature and directional properties",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U03-T04",
+   "parentId": "NU26-CHE-U03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electronegativity, Fajans' rule, dipole moment",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U03-T05",
+   "parentId": "NU26-CHE-U03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "VSEPR theory and shapes of simple molecules",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U03-T06",
+   "parentId": "NU26-CHE-U03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "valence bond theory and hybridisation involving s, p and d orbitals",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U03-T07",
+   "parentId": "NU26-CHE-U03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "resonance",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U03-T08",
+   "parentId": "NU26-CHE-U03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "molecular orbital theory, bond order, bond length and bond energy",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U03-T09",
+   "parentId": "NU26-CHE-U03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "magnetic behaviour of O₂",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U03-T10",
+   "parentId": "NU26-CHE-U03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "metallic bonding",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U03-T11",
+   "parentId": "NU26-CHE-U03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "hydrogen bonding and its applications",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U04",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 4: Chemical Thermodynamics",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.THERMO"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U04-T01",
+   "parentId": "NU26-CHE-U04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "system and surroundings",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U04-T02",
+   "parentId": "NU26-CHE-U04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "extensive and intensive properties",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U04-T03",
+   "parentId": "NU26-CHE-U04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "state functions",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U04-T04",
+   "parentId": "NU26-CHE-U04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "types of processes",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U04-T05",
+   "parentId": "NU26-CHE-U04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "first law of thermodynamics",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U04-T06",
+   "parentId": "NU26-CHE-U04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "work, heat, internal energy and enthalpy",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U04-T07",
+   "parentId": "NU26-CHE-U04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "heat capacity and molar heat capacity",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U04-T08",
+   "parentId": "NU26-CHE-U04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Hess's law of constant heat summation",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U04-T09",
+   "parentId": "NU26-CHE-U04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "enthalpies of bond dissociation, combustion, formation, atomisation, sublimation, phase transition, hydration, ionisation and solution",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U04-T10",
+   "parentId": "NU26-CHE-U04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "second law, spontaneity, entropy",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U04-T11",
+   "parentId": "NU26-CHE-U04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Gibbs energy change for spontaneous and non-spontaneous processes",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U04-T12",
+   "parentId": "NU26-CHE-U04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Gibbs energy change and equilibrium constant",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U05",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 5: Solutions",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.SOLUTIONS"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U05-T01",
+   "parentId": "NU26-CHE-U05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "methods of expressing concentration",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U05-T02",
+   "parentId": "NU26-CHE-U05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "vapour pressure of solutions and Raoult's law",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U05-T03",
+   "parentId": "NU26-CHE-U05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "ideal and non-ideal solutions, positive and negative deviations",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U05-T04",
+   "parentId": "NU26-CHE-U05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "vapour pressure-composition plots",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U05-T05",
+   "parentId": "NU26-CHE-U05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "colligative properties: relative lowering of vapour pressure, elevation of boiling point, depression of freezing point, osmotic pressure",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U05-T06",
+   "parentId": "NU26-CHE-U05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "determination of molecular mass from colligative properties",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U05-T07",
+   "parentId": "NU26-CHE-U05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "abnormal molar mass and van't Hoff factor",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U06",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 6: Equilibrium",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.EQUILIBRIUM"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U06-T01",
+   "parentId": "NU26-CHE-U06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "equilibrium in physical and chemical processes",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U06-T02",
+   "parentId": "NU26-CHE-U06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "law of mass action",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U06-T03",
+   "parentId": "NU26-CHE-U06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Kp, Kc and their relation",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U06-T04",
+   "parentId": "NU26-CHE-U06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "reaction quotient",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U06-T05",
+   "parentId": "NU26-CHE-U06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "factors affecting equilibrium and Le Chatelier's principle",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U06-T06",
+   "parentId": "NU26-CHE-U06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "ionic equilibrium: weak and strong electrolytes",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U06-T07",
+   "parentId": "NU26-CHE-U06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "acid-base concepts (Arrhenius, Brønsted-Lowry, Lewis)",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U06-T08",
+   "parentId": "NU26-CHE-U06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "ionisation of acids and bases, ionic product of water, pH scale",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U06-T09",
+   "parentId": "NU26-CHE-U06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "common ion effect",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U06-T10",
+   "parentId": "NU26-CHE-U06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "hydrolysis of salts",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U06-T11",
+   "parentId": "NU26-CHE-U06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "buffer solutions",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U06-T12",
+   "parentId": "NU26-CHE-U06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "solubility product",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U07",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 7: Redox Reactions and Electrochemistry",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.REDOX_ELECTRO"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U07-T01",
+   "parentId": "NU26-CHE-U07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "oxidation and reduction",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U07-T02",
+   "parentId": "NU26-CHE-U07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "oxidation number and its rules",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U07-T03",
+   "parentId": "NU26-CHE-U07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "balancing redox reactions",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U07-T04",
+   "parentId": "NU26-CHE-U07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electrolytic and metallic conduction",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U07-T05",
+   "parentId": "NU26-CHE-U07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "conductance, specific and molar conductivity and their variation with concentration",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U07-T06",
+   "parentId": "NU26-CHE-U07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Kohlrausch's law and its applications",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U07-T07",
+   "parentId": "NU26-CHE-U07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electrochemical cells, electrolytic and galvanic cells",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U07-T08",
+   "parentId": "NU26-CHE-U07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electrode potential and standard electrode potential",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U07-T09",
+   "parentId": "NU26-CHE-U07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Nernst equation",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U07-T10",
+   "parentId": "NU26-CHE-U07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "relation between cell potential and Gibbs energy",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U07-T11",
+   "parentId": "NU26-CHE-U07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "dry cell and lead accumulator",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U07-T12",
+   "parentId": "NU26-CHE-U07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "fuel cells",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U07-T13",
+   "parentId": "NU26-CHE-U07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Faraday's laws of electrolysis",
+   "ordinal": 13,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U08",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 8: Chemical Kinetics",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.KINETICS"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U08-T01",
+   "parentId": "NU26-CHE-U08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "rate of a chemical reaction",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U08-T02",
+   "parentId": "NU26-CHE-U08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "factors affecting rate (concentration, temperature, pressure, catalyst)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U08-T03",
+   "parentId": "NU26-CHE-U08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "elementary and complex reactions",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U08-T04",
+   "parentId": "NU26-CHE-U08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "order and molecularity",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U08-T05",
+   "parentId": "NU26-CHE-U08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "rate law and rate constant with its units",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U08-T06",
+   "parentId": "NU26-CHE-U08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "differential and integral forms of zero and first order reactions, their characteristics and half-lives",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U08-T07",
+   "parentId": "NU26-CHE-U08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "effect of temperature, Arrhenius theory, activation energy and its calculation",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U08-T08",
+   "parentId": "NU26-CHE-U08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "collision theory of bimolecular gaseous reactions",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U09",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 9: Classification of Elements and Periodicity in Properties",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.PERIODIC"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U09-T01",
+   "parentId": "NU26-CHE-U09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "modern periodic law and the present form of the periodic table",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U09-T02",
+   "parentId": "NU26-CHE-U09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "s, p, d and f block elements",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U09-T03",
+   "parentId": "NU26-CHE-U09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "periodic trends in atomic and ionic radii, ionisation enthalpy, electron gain enthalpy, valence, oxidation states and chemical reactivity",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U10",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 10: p-Block Elements",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.PBLOCK"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U10-T01",
+   "parentId": "NU26-CHE-U10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "group 13 to group 18 elements",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U10-T02",
+   "parentId": "NU26-CHE-U10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "general introduction, electronic configuration and general trends in physical and chemical properties",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U10-T03",
+   "parentId": "NU26-CHE-U10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "unique behaviour of the first element of each group",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U10-T04",
+   "parentId": "NU26-CHE-U10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "inert pair effect",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U10-T05",
+   "parentId": "NU26-CHE-U10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "important compounds of boron, carbon, nitrogen, phosphorus, sulphur and the halogens",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U10-T06",
+   "parentId": "NU26-CHE-U10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "oxoacids",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U10-T07",
+   "parentId": "NU26-CHE-U10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "interhalogen compounds",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U10-T08",
+   "parentId": "NU26-CHE-U10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "noble gas compounds",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U11",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 11: d- and f-Block Elements",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.DFBLOCK"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U11-T01",
+   "parentId": "NU26-CHE-U11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "transition elements: general introduction, electronic configuration, occurrence and characteristics",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U11-T02",
+   "parentId": "NU26-CHE-U11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "general trends in properties of the first row: physical properties, ionisation enthalpy, oxidation states, atomic radii, colour, catalytic behaviour, magnetic properties, complex formation, interstitial compounds, alloy formation",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U11-T03",
+   "parentId": "NU26-CHE-U11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation, properties and uses of K₂Cr₂O₇ and KMnO₄",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U11-T04",
+   "parentId": "NU26-CHE-U11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "inner transition elements: lanthanoids (configuration, oxidation states, lanthanoid contraction) and actinoids",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U12",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 12: Co-ordination Compounds",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.COORD"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U12-T01",
+   "parentId": "NU26-CHE-U12",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Werner's theory",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U12-T02",
+   "parentId": "NU26-CHE-U12",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "ligands, coordination number, denticity, chelation",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U12-T03",
+   "parentId": "NU26-CHE-U12",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "IUPAC nomenclature of mononuclear coordination compounds",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U12-T04",
+   "parentId": "NU26-CHE-U12",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "isomerism",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U12-T05",
+   "parentId": "NU26-CHE-U12",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "bonding: valence bond approach and basic ideas of crystal field theory",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U12-T06",
+   "parentId": "NU26-CHE-U12",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "colour and magnetic properties",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U12-T07",
+   "parentId": "NU26-CHE-U12",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "importance of coordination compounds in qualitative analysis, extraction of metals and biological systems",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U13",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 13: Purification and Characterisation of Organic Compounds",
+   "ordinal": 13,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.PURIFY"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U13-T01",
+   "parentId": "NU26-CHE-U13",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "purification by crystallisation, sublimation, distillation, differential extraction and chromatography",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U13-T02",
+   "parentId": "NU26-CHE-U13",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "qualitative analysis: detection of nitrogen, sulphur, phosphorus and halogens",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U13-T03",
+   "parentId": "NU26-CHE-U13",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "quantitative analysis (basic principles): estimation of carbon, hydrogen, nitrogen, halogens, sulphur and phosphorus",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U13-T04",
+   "parentId": "NU26-CHE-U13",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "calculation of empirical and molecular formulae",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U13-T05",
+   "parentId": "NU26-CHE-U13",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "numerical problems in organic quantitative analysis",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U14",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 14: Some Basic Principles of Organic Chemistry",
+   "ordinal": 14,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.GOC"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U14-T01",
+   "parentId": "NU26-CHE-U14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "tetravalency of carbon",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U14-T02",
+   "parentId": "NU26-CHE-U14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "shapes of simple molecules and hybridisation",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U14-T03",
+   "parentId": "NU26-CHE-U14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "classification by functional groups",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U14-T04",
+   "parentId": "NU26-CHE-U14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "homologous series",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U14-T05",
+   "parentId": "NU26-CHE-U14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "isomerism, structural and stereoisomerism",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U14-T06",
+   "parentId": "NU26-CHE-U14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "IUPAC nomenclature",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U14-T07",
+   "parentId": "NU26-CHE-U14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "covalent bond fission, homolytic and heterolytic",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U14-T08",
+   "parentId": "NU26-CHE-U14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "free radicals, carbocations and carbanions, their stability",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U14-T09",
+   "parentId": "NU26-CHE-U14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electrophiles and nucleophiles",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U14-T10",
+   "parentId": "NU26-CHE-U14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electronic displacements: inductive effect, electromeric effect, resonance and hyperconjugation",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U14-T11",
+   "parentId": "NU26-CHE-U14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "common types of organic reactions: substitution, addition, elimination and rearrangement",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U15",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 15: Hydrocarbons",
+   "ordinal": 15,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.HYDROCARBONS"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U15-T01",
+   "parentId": "NU26-CHE-U15",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "classification of hydrocarbons",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U15-T02",
+   "parentId": "NU26-CHE-U15",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "alkanes: nomenclature, isomerism, conformations of ethane, physical properties, halogenation and its free radical mechanism, combustion, pyrolysis",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U15-T03",
+   "parentId": "NU26-CHE-U15",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "alkenes: nomenclature, structure, geometrical isomerism, preparation, addition of hydrogen, halogens, water and hydrogen halides (Markovnikov's rule and peroxide effect), ozonolysis and polymerisation",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U15-T04",
+   "parentId": "NU26-CHE-U15",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "alkynes: nomenclature, structure, acidic character, addition reactions",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U15-T05",
+   "parentId": "NU26-CHE-U15",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "aromatic hydrocarbons: nomenclature, structure of benzene and aromaticity, electrophilic substitution (nitration, sulphonation, halogenation, Friedel-Crafts alkylation and acylation), directive influence of substituents",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U16",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 16: Organic Compounds Containing Halogens",
+   "ordinal": 16,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.HALOGEN"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U16-T01",
+   "parentId": "NU26-CHE-U16",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "general methods of preparation, properties and reactions",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U16-T02",
+   "parentId": "NU26-CHE-U16",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "nature of the C-X bond",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U16-T03",
+   "parentId": "NU26-CHE-U16",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "mechanisms of substitution reactions (SN1 and SN2)",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U16-T04",
+   "parentId": "NU26-CHE-U16",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "elimination reactions",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U16-T05",
+   "parentId": "NU26-CHE-U16",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "uses and environmental effects of chloroform, iodoform, freons and DDT",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U17",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 17: Organic Compounds Containing Oxygen",
+   "ordinal": 17,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.OXYGEN"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U17-T01",
+   "parentId": "NU26-CHE-U17",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "alcohols, phenols and ethers: preparation, properties and reactions",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U17-T02",
+   "parentId": "NU26-CHE-U17",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "identification of primary, secondary and tertiary alcohols",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U17-T03",
+   "parentId": "NU26-CHE-U17",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "mechanism of dehydration",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U17-T04",
+   "parentId": "NU26-CHE-U17",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "acidic nature of phenols",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U17-T05",
+   "parentId": "NU26-CHE-U17",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electrophilic substitution of phenols",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U17-T06",
+   "parentId": "NU26-CHE-U17",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "aldehydes and ketones: nature of the carbonyl group, nucleophilic addition, important reactions (with HCN, NaHSO₃, Grignard reagents, hydroxylamine, hydrazine)",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U17-T07",
+   "parentId": "NU26-CHE-U17",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "oxidation and reduction",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U17-T08",
+   "parentId": "NU26-CHE-U17",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "aldol condensation, Cannizzaro reaction, haloform reaction",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U17-T09",
+   "parentId": "NU26-CHE-U17",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "chemical tests to distinguish aldehydes and ketones (Tollens', Fehling's)",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U17-T10",
+   "parentId": "NU26-CHE-U17",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "carboxylic acids: acidic strength and factors affecting it",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U18",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 18: Organic Compounds Containing Nitrogen",
+   "ordinal": 18,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.NITROGEN"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U18-T01",
+   "parentId": "NU26-CHE-U18",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "amines: nomenclature, classification, structure, basic character and identification of primary, secondary and tertiary amines and their basic character",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U18-T02",
+   "parentId": "NU26-CHE-U18",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "diazonium salts: importance in synthetic organic chemistry",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U19",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 19: Biomolecules",
+   "ordinal": 19,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.BIOMOLECULES"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U19-T01",
+   "parentId": "NU26-CHE-U19",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "general introduction and importance of biomolecules",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U19-T02",
+   "parentId": "NU26-CHE-U19",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "carbohydrates: classification (aldoses and ketoses), monosaccharides (glucose and fructose), constituent monosaccharides of oligosaccharides (sucrose, lactose, maltose)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U19-T03",
+   "parentId": "NU26-CHE-U19",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "proteins: elementary idea of α-amino acids, peptide bond, polypeptides, primary, secondary, tertiary and quaternary structure, denaturation, enzymes",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U19-T04",
+   "parentId": "NU26-CHE-U19",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "vitamins: classification and functions",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U19-T05",
+   "parentId": "NU26-CHE-U19",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "nucleic acids: chemical constitution of DNA and RNA, biological functions of nucleic acids",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U19-T06",
+   "parentId": "NU26-CHE-U19",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "hormones: general introduction",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U20",
+   "parentId": "NU26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 20: Principles Related to Practical Chemistry",
+   "ordinal": 20,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "CHE.U.PRACTICAL"
+   ]
+  },
+  {
+   "id": "NU26-CHE-U20-T01",
+   "parentId": "NU26-CHE-U20",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "detection of extra elements (N, S, halogens) in organic compounds",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U20-T02",
+   "parentId": "NU26-CHE-U20",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "detection of functional groups: hydroxyl (alcoholic and phenolic), carbonyl (aldehyde and ketone), carboxyl and amino groups",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U20-T03",
+   "parentId": "NU26-CHE-U20",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "chemistry involved in the preparation of inorganic compounds (Mohr's salt, potash alum) and organic compounds (acetanilide, p-nitroacetanilide, aniline yellow, iodoform)",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U20-T04",
+   "parentId": "NU26-CHE-U20",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "chemistry of titrimetric exercises: acid-base titrations, redox titrations (Mohr's salt and oxalic acid against KMnO₄)",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U20-T05",
+   "parentId": "NU26-CHE-U20",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "chemical principles of qualitative salt analysis: cations Pb²⁺, Cu²⁺, Al³⁺, Fe³⁺, Zn²⁺, Ni²⁺, Ca²⁺, Ba²⁺, Mg²⁺, NH₄⁺",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U20-T06",
+   "parentId": "NU26-CHE-U20",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "anions CO₃²⁻, S²⁻, SO₄²⁻, NO₃⁻, Cl⁻, Br⁻, I⁻ (insoluble salts excluded)",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U20-T07",
+   "parentId": "NU26-CHE-U20",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "enthalpy of solution of CuSO₄, enthalpy of neutralisation of a strong acid and strong base",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U20-T08",
+   "parentId": "NU26-CHE-U20",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation of lyophilic and lyophobic sols",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-CHE-U20-T09",
+   "parentId": "NU26-CHE-U20",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "kinetic study of the reaction of iodide ions with hydrogen peroxide at room temperature",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIOLOGY",
+   "parentId": null,
+   "level": "SUBJECT",
+   "subject": "BIOLOGY",
+   "title": "Biology",
+   "ordinal": 0,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U01",
+   "parentId": "NU26-BIOLOGY",
+   "level": "UNIT",
+   "subject": "BIOLOGY",
+   "title": "Unit 1: Diversity in Living World",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U01-C01",
+   "parentId": "NU26-BIO-U01",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "The Living World",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.LIVING_WORLD"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U01-C01-T01",
+   "parentId": "NU26-BIO-U01-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "what is living",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U01-C01-T02",
+   "parentId": "NU26-BIO-U01-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "biodiversity",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U01-C01-T03",
+   "parentId": "NU26-BIO-U01-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "need for classification",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U01-C01-T04",
+   "parentId": "NU26-BIO-U01-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "three domains of life",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U01-C01-T05",
+   "parentId": "NU26-BIO-U01-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "taxonomy and systematics",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U01-C01-T06",
+   "parentId": "NU26-BIO-U01-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "concept of species and taxonomic hierarchy",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U01-C01-T07",
+   "parentId": "NU26-BIO-U01-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "binomial nomenclature",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U01-C02",
+   "parentId": "NU26-BIO-U01",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Biological Classification",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.BIO_CLASSIFICATION"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U01-C02-T01",
+   "parentId": "NU26-BIO-U01-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "five kingdom classification",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U01-C02-T02",
+   "parentId": "NU26-BIO-U01-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "salient features and classification of Monera, Protista and Fungi",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U01-C02-T03",
+   "parentId": "NU26-BIO-U01-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "lichens",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U01-C02-T04",
+   "parentId": "NU26-BIO-U01-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "viruses and viroids",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U01-C03",
+   "parentId": "NU26-BIO-U01",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Plant Kingdom",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.PLANT_KINGDOM"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U01-C03-T01",
+   "parentId": "NU26-BIO-U01-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "salient features and classification of plants into major groups: algae, bryophytes, pteridophytes, gymnosperms (three to five salient and distinguishing features and at least two examples of each category)",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U01-C04",
+   "parentId": "NU26-BIO-U01",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Animal Kingdom",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.ANIMAL_KINGDOM"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U01-C04-T01",
+   "parentId": "NU26-BIO-U01-C04",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "salient features and classification of animals into phyla (nonchordates up to phyla and chordates up to classes), three to five salient features and at least two examples of each category",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U02",
+   "parentId": "NU26-BIOLOGY",
+   "level": "UNIT",
+   "subject": "BIOLOGY",
+   "title": "Unit 2: Structural Organisation in Animals and Plants",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U02-C01",
+   "parentId": "NU26-BIO-U02",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Morphology of Flowering Plants",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.MORPHOLOGY"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U02-C01-T01",
+   "parentId": "NU26-BIO-U02-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "morphology and modifications of root, stem and leaf",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U02-C01-T02",
+   "parentId": "NU26-BIO-U02-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "inflorescence (racemose and cymose)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U02-C01-T03",
+   "parentId": "NU26-BIO-U02-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "flower",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U02-C01-T04",
+   "parentId": "NU26-BIO-U02-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "fruit and seed",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U02-C01-T05",
+   "parentId": "NU26-BIO-U02-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "families listed in the official syllabus: Malvaceae, Cruciferae, Leguminosae, Compositae and Gramineae (dealt with along with the relevant practical)",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U02-C02",
+   "parentId": "NU26-BIO-U02",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Anatomy of Flowering Plants",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.ANATOMY"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U02-C02-T01",
+   "parentId": "NU26-BIO-U02-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "anatomy and functions of tissues: meristematic and permanent (xylem and phloem)",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U02-C02-T02",
+   "parentId": "NU26-BIO-U02-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "tissue systems",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U02-C02-T03",
+   "parentId": "NU26-BIO-U02-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "anatomy of dicot and monocot root, stem and leaf",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U02-C02-T04",
+   "parentId": "NU26-BIO-U02-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "secondary growth",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U02-C03",
+   "parentId": "NU26-BIO-U02",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Structural Organisation in Animals",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.ANIMAL_ORG"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U02-C03-T01",
+   "parentId": "NU26-BIO-U02-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "animal tissues: epithelial, connective, muscular and neural",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U02-C03-T02",
+   "parentId": "NU26-BIO-U02-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "morphology, anatomy and functions of the digestive, circulatory, respiratory, nervous and reproductive systems of the frog (the official text says \"an insect (Frog)\"",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U02-C03-T03",
+   "parentId": "NU26-BIO-U02-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "NCERT studies the frog), brief account only",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03",
+   "parentId": "NU26-BIOLOGY",
+   "level": "UNIT",
+   "subject": "BIOLOGY",
+   "title": "Unit 3: Cell Structure and Function",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03-C01",
+   "parentId": "NU26-BIO-U03",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Cell: The Unit of Life",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.CELL",
+    "BIO.CELL.STRUCTURE"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U03-C01-T01",
+   "parentId": "NU26-BIO-U03-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "cell theory and the cell as the basic unit of life",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03-C01-T02",
+   "parentId": "NU26-BIO-U03-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "structure of prokaryotic and eukaryotic cells",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03-C01-T03",
+   "parentId": "NU26-BIO-U03-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "plant and animal cells",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03-C01-T04",
+   "parentId": "NU26-BIO-U03-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "cell envelope, cell membrane, cell wall",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03-C01-T05",
+   "parentId": "NU26-BIO-U03-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "cell organelles: structure and function",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03-C01-T06",
+   "parentId": "NU26-BIO-U03-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "endomembrane system (endoplasmic reticulum, Golgi bodies, lysosomes, vacuoles), mitochondria, ribosomes, plastids, microbodies",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03-C01-T07",
+   "parentId": "NU26-BIO-U03-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "cytoskeleton, cilia, flagella, centrioles (ultrastructure and function)",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03-C01-T08",
+   "parentId": "NU26-BIO-U03-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "nucleus",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03-C02",
+   "parentId": "NU26-BIO-U03",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Biomolecules",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.BIOMOLECULES"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U03-C02-T01",
+   "parentId": "NU26-BIO-U03-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "chemical constituents of living cells",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03-C02-T02",
+   "parentId": "NU26-BIO-U03-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "biomolecules: structure and function of proteins, carbohydrates, lipids and nucleic acids",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03-C02-T03",
+   "parentId": "NU26-BIO-U03-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "enzymes: types, properties, enzyme action, classification and nomenclature",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03-C03",
+   "parentId": "NU26-BIO-U03",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Cell Cycle and Cell Division",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.CELL_CYCLE"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U03-C03-T01",
+   "parentId": "NU26-BIO-U03-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "cell cycle",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03-C03-T02",
+   "parentId": "NU26-BIO-U03-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "mitosis",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U03-C03-T03",
+   "parentId": "NU26-BIO-U03-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "meiosis and their significance",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04",
+   "parentId": "NU26-BIOLOGY",
+   "level": "UNIT",
+   "subject": "BIOLOGY",
+   "title": "Unit 4: Plant Physiology",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C01",
+   "parentId": "NU26-BIO-U04",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Photosynthesis in Higher Plants",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.PHOTOSYNTHESIS"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U04-C01-T01",
+   "parentId": "NU26-BIO-U04-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "photosynthesis as a means of autotrophic nutrition",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C01-T02",
+   "parentId": "NU26-BIO-U04-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "site of photosynthesis",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C01-T03",
+   "parentId": "NU26-BIO-U04-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "pigments involved",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C01-T04",
+   "parentId": "NU26-BIO-U04-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "photochemical and biosynthetic phases",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C01-T05",
+   "parentId": "NU26-BIO-U04-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "cyclic and non-cyclic photophosphorylation",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C01-T06",
+   "parentId": "NU26-BIO-U04-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "chemiosmotic hypothesis",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C01-T07",
+   "parentId": "NU26-BIO-U04-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "photorespiration",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C01-T08",
+   "parentId": "NU26-BIO-U04-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "C₃ and C₄ pathways",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C01-T09",
+   "parentId": "NU26-BIO-U04-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "factors affecting photosynthesis",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C02",
+   "parentId": "NU26-BIO-U04",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Respiration in Plants",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.RESPIRATION"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U04-C02-T01",
+   "parentId": "NU26-BIO-U04-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "exchange of gases",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C02-T02",
+   "parentId": "NU26-BIO-U04-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "cellular respiration: glycolysis, fermentation (anaerobic), TCA cycle and electron transport system (aerobic)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C02-T03",
+   "parentId": "NU26-BIO-U04-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "energy relations, number of ATP molecules generated",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C02-T04",
+   "parentId": "NU26-BIO-U04-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "amphibolic pathways",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C02-T05",
+   "parentId": "NU26-BIO-U04-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "respiratory quotient",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U04-C03",
+   "parentId": "NU26-BIO-U04",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Plant Growth and Development",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.PLANT_GROWTH"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U04-C03-T01",
+   "parentId": "NU26-BIO-U04-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "growth regulators: auxin, gibberellin, cytokinin, ethylene and ABA",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05",
+   "parentId": "NU26-BIOLOGY",
+   "level": "UNIT",
+   "subject": "BIOLOGY",
+   "title": "Unit 5: Human Physiology",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C01",
+   "parentId": "NU26-BIO-U05",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Breathing and Exchange of Gases",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.BREATHING"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U05-C01-T01",
+   "parentId": "NU26-BIO-U05-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "respiratory organs in animals (recall only)",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C01-T02",
+   "parentId": "NU26-BIO-U05-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "respiratory system in humans",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C01-T03",
+   "parentId": "NU26-BIO-U05-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "mechanism of breathing and its regulation in humans",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C01-T04",
+   "parentId": "NU26-BIO-U05-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "exchange of gases, transport of gases and regulation of respiration",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C01-T05",
+   "parentId": "NU26-BIO-U05-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "respiratory volumes",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C01-T06",
+   "parentId": "NU26-BIO-U05-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "disorders related to respiration: asthma, emphysema, occupational respiratory disorders",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C02",
+   "parentId": "NU26-BIO-U05",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Body Fluids and Circulation",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.CIRCULATION"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U05-C02-T01",
+   "parentId": "NU26-BIO-U05-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "composition of blood, blood groups, coagulation of blood",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C02-T02",
+   "parentId": "NU26-BIO-U05-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "composition of lymph and its function",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C02-T03",
+   "parentId": "NU26-BIO-U05-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "human circulatory system: structure of the human heart and blood vessels",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C02-T04",
+   "parentId": "NU26-BIO-U05-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "cardiac cycle, cardiac output, ECG",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C02-T05",
+   "parentId": "NU26-BIO-U05-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "double circulation",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C02-T06",
+   "parentId": "NU26-BIO-U05-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "regulation of cardiac activity",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C02-T07",
+   "parentId": "NU26-BIO-U05-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "disorders of the circulatory system: hypertension, coronary artery disease, angina pectoris, heart failure",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C03",
+   "parentId": "NU26-BIO-U05",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Excretory Products and their Elimination",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.EXCRETION"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U05-C03-T01",
+   "parentId": "NU26-BIO-U05-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "modes of excretion: ammonotelism, ureotelism, uricotelism",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C03-T02",
+   "parentId": "NU26-BIO-U05-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "human excretory system: structure and function",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C03-T03",
+   "parentId": "NU26-BIO-U05-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "urine formation, osmoregulation",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C03-T04",
+   "parentId": "NU26-BIO-U05-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "regulation of kidney function: renin-angiotensin, atrial natriuretic factor, ADH and diabetes insipidus",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C03-T05",
+   "parentId": "NU26-BIO-U05-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "role of other organs in excretion",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C03-T06",
+   "parentId": "NU26-BIO-U05-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "disorders: uraemia, renal failure, renal calculi, nephritis",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C03-T07",
+   "parentId": "NU26-BIO-U05-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "dialysis and artificial kidney",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C04",
+   "parentId": "NU26-BIO-U05",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Locomotion and Movement",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.LOCOMOTION"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U05-C04-T01",
+   "parentId": "NU26-BIO-U05-C04",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "types of movement: ciliary, flagellar, muscular",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C04-T02",
+   "parentId": "NU26-BIO-U05-C04",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "skeletal muscle, contractile proteins and muscle contraction",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C04-T03",
+   "parentId": "NU26-BIO-U05-C04",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "skeletal system and its functions",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C04-T04",
+   "parentId": "NU26-BIO-U05-C04",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "joints",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C04-T05",
+   "parentId": "NU26-BIO-U05-C04",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "disorders of the muscular and skeletal system: myasthenia gravis, tetany, muscular dystrophy, arthritis, osteoporosis, gout",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C05",
+   "parentId": "NU26-BIO-U05",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Neural Control and Coordination",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.NEURAL"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U05-C05-T01",
+   "parentId": "NU26-BIO-U05-C05",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "neuron and nerves",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C05-T02",
+   "parentId": "NU26-BIO-U05-C05",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "nervous system in humans: central, peripheral and visceral nervous system",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C05-T03",
+   "parentId": "NU26-BIO-U05-C05",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "generation and conduction of nerve impulse",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C05-T04",
+   "parentId": "NU26-BIO-U05-C05",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "reflex action",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C05-T05",
+   "parentId": "NU26-BIO-U05-C05",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "sensory perception",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C05-T06",
+   "parentId": "NU26-BIO-U05-C05",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "sense organs",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C05-T07",
+   "parentId": "NU26-BIO-U05-C05",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "elementary structure and function of the eye and ear",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C06",
+   "parentId": "NU26-BIO-U05",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Chemical Coordination and Integration",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.CHEMICAL_COORD"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U05-C06-T01",
+   "parentId": "NU26-BIO-U05-C06",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "endocrine glands and hormones",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C06-T02",
+   "parentId": "NU26-BIO-U05-C06",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "human endocrine system: hypothalamus, pituitary, pineal, thyroid, parathyroid, thymus, adrenal, pancreas, gonads",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C06-T03",
+   "parentId": "NU26-BIO-U05-C06",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "mechanism of hormone action (elementary idea)",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C06-T04",
+   "parentId": "NU26-BIO-U05-C06",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "role of hormones as messengers and regulators",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U05-C06-T05",
+   "parentId": "NU26-BIO-U05-C06",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "hypo- and hyperactivity and related disorders: dwarfism, acromegaly, cretinism, goitre, exophthalmic goitre, diabetes, Addison's disease",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06",
+   "parentId": "NU26-BIOLOGY",
+   "level": "UNIT",
+   "subject": "BIOLOGY",
+   "title": "Unit 6: Reproduction",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C01",
+   "parentId": "NU26-BIO-U06",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Sexual Reproduction in Flowering Plants",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.REPRO_PLANTS"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U06-C01-T01",
+   "parentId": "NU26-BIO-U06-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "flower structure",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C01-T02",
+   "parentId": "NU26-BIO-U06-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "development of male and female gametophytes",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C01-T03",
+   "parentId": "NU26-BIO-U06-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "pollination: types, agencies and examples",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C01-T04",
+   "parentId": "NU26-BIO-U06-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "outbreeding devices",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C01-T05",
+   "parentId": "NU26-BIO-U06-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "pollen-pistil interaction",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C01-T06",
+   "parentId": "NU26-BIO-U06-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "double fertilisation",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C01-T07",
+   "parentId": "NU26-BIO-U06-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "post-fertilisation events: development of endosperm and embryo, development of seed and formation of fruit",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C01-T08",
+   "parentId": "NU26-BIO-U06-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "special modes: apomixis, parthenocarpy, polyembryony",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C01-T09",
+   "parentId": "NU26-BIO-U06-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "significance of seed dispersal and fruit formation",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C02",
+   "parentId": "NU26-BIO-U06",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Human Reproduction",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.HUMAN_REPRO"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U06-C02-T01",
+   "parentId": "NU26-BIO-U06-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "male and female reproductive systems",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C02-T02",
+   "parentId": "NU26-BIO-U06-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "microscopic anatomy of testis and ovary",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C02-T03",
+   "parentId": "NU26-BIO-U06-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "gametogenesis: spermatogenesis and oogenesis",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C02-T04",
+   "parentId": "NU26-BIO-U06-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "menstrual cycle",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C02-T05",
+   "parentId": "NU26-BIO-U06-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "fertilisation, embryo development up to blastocyst formation, implantation",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C02-T06",
+   "parentId": "NU26-BIO-U06-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "pregnancy and placenta formation (elementary idea)",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C02-T07",
+   "parentId": "NU26-BIO-U06-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "parturition (elementary idea)",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C02-T08",
+   "parentId": "NU26-BIO-U06-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "lactation (elementary idea)",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C03",
+   "parentId": "NU26-BIO-U06",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Reproductive Health",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.REPRO_HEALTH"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U06-C03-T01",
+   "parentId": "NU26-BIO-U06-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "need for reproductive health and prevention of sexually transmitted infections (STIs)",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C03-T02",
+   "parentId": "NU26-BIO-U06-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "birth control: need and methods, contraception and medical termination of pregnancy (MTP)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C03-T03",
+   "parentId": "NU26-BIO-U06-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "amniocentesis",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U06-C03-T04",
+   "parentId": "NU26-BIO-U06-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "infertility and assisted reproductive technologies: IVF, ZIFT, GIFT (elementary idea for general awareness)",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07",
+   "parentId": "NU26-BIOLOGY",
+   "level": "UNIT",
+   "subject": "BIOLOGY",
+   "title": "Unit 7: Genetics and Evolution",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C01",
+   "parentId": "NU26-BIO-U07",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Principles of Inheritance and Variation",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.INHERITANCE"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U07-C01-T01",
+   "parentId": "NU26-BIO-U07-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "heredity and variation",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C01-T02",
+   "parentId": "NU26-BIO-U07-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "Mendelian inheritance",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C01-T03",
+   "parentId": "NU26-BIO-U07-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "deviations from Mendelism: incomplete dominance, co-dominance, multiple alleles and inheritance of blood groups, pleiotropy",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C01-T04",
+   "parentId": "NU26-BIO-U07-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "elementary idea of polygenic inheritance",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C01-T05",
+   "parentId": "NU26-BIO-U07-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "chromosome theory of inheritance",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C01-T06",
+   "parentId": "NU26-BIO-U07-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "chromosomes and genes",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C01-T07",
+   "parentId": "NU26-BIO-U07-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "sex determination in humans, birds and honey bee",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C01-T08",
+   "parentId": "NU26-BIO-U07-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "linkage and crossing over",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C01-T09",
+   "parentId": "NU26-BIO-U07-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "sex-linked inheritance: haemophilia, colour blindness",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C01-T10",
+   "parentId": "NU26-BIO-U07-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "Mendelian disorders in humans: thalassaemia",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C01-T11",
+   "parentId": "NU26-BIO-U07-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "chromosomal disorders in humans: Down's syndrome, Turner's and Klinefelter's syndromes",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C02",
+   "parentId": "NU26-BIO-U07",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Molecular Basis of Inheritance",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.MOLECULAR_BASIS"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U07-C02-T01",
+   "parentId": "NU26-BIO-U07-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "search for genetic material and DNA as genetic material",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C02-T02",
+   "parentId": "NU26-BIO-U07-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "structure of DNA and RNA",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C02-T03",
+   "parentId": "NU26-BIO-U07-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "DNA packaging",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C02-T04",
+   "parentId": "NU26-BIO-U07-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "DNA replication",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C02-T05",
+   "parentId": "NU26-BIO-U07-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "central dogma",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C02-T06",
+   "parentId": "NU26-BIO-U07-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "transcription, genetic code, translation",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C02-T07",
+   "parentId": "NU26-BIO-U07-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "gene expression and regulation: lac operon",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C02-T08",
+   "parentId": "NU26-BIO-U07-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "genome, Human Genome Project and its goals",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C02-T09",
+   "parentId": "NU26-BIO-U07-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "DNA fingerprinting",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C03",
+   "parentId": "NU26-BIO-U07",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Evolution",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.EVOLUTION"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U07-C03-T01",
+   "parentId": "NU26-BIO-U07-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "origin of life",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C03-T02",
+   "parentId": "NU26-BIO-U07-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "biological evolution and evidence for it (palaeontology, comparative anatomy, embryology and molecular evidence)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C03-T03",
+   "parentId": "NU26-BIO-U07-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "Darwin's contribution, modern synthetic theory of evolution",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C03-T04",
+   "parentId": "NU26-BIO-U07-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "mechanism of evolution: variation (mutation and recombination) and natural selection with examples, types of natural selection",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C03-T05",
+   "parentId": "NU26-BIO-U07-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "gene flow and genetic drift",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C03-T06",
+   "parentId": "NU26-BIO-U07-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "Hardy-Weinberg principle",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C03-T07",
+   "parentId": "NU26-BIO-U07-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "adaptive radiation",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U07-C03-T08",
+   "parentId": "NU26-BIO-U07-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "human evolution",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U08",
+   "parentId": "NU26-BIOLOGY",
+   "level": "UNIT",
+   "subject": "BIOLOGY",
+   "title": "Unit 8: Biology and Human Welfare",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U08-C01",
+   "parentId": "NU26-BIO-U08",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Human Health and Disease",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.HEALTH_DISEASE"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U08-C01-T01",
+   "parentId": "NU26-BIO-U08-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "pathogens",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U08-C01-T02",
+   "parentId": "NU26-BIO-U08-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "parasites causing human diseases (malaria, dengue, chikungunya, filariasis, ascariasis, typhoid, pneumonia, common cold, amoebiasis, ringworm) and their control",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U08-C01-T03",
+   "parentId": "NU26-BIO-U08-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "basic concepts of immunology: vaccines",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U08-C01-T04",
+   "parentId": "NU26-BIO-U08-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "cancer, HIV and AIDS",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U08-C01-T05",
+   "parentId": "NU26-BIO-U08-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "adolescence, drug and alcohol abuse",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U08-C02",
+   "parentId": "NU26-BIO-U08",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Microbes in Human Welfare",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.MICROBES"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U08-C02-T01",
+   "parentId": "NU26-BIO-U08-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "microbes in food processing, industrial production, sewage treatment, energy generation",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U08-C02-T02",
+   "parentId": "NU26-BIO-U08-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "microbes as biocontrol agents and biofertilisers",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U08-C02-T03",
+   "parentId": "NU26-BIO-U08-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "antibiotics: production and judicious use",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U09",
+   "parentId": "NU26-BIOLOGY",
+   "level": "UNIT",
+   "subject": "BIOLOGY",
+   "title": "Unit 9: Biotechnology and its Applications",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U09-C01",
+   "parentId": "NU26-BIO-U09",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Biotechnology: Principles and Processes",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.BIOTECH_PRINCIPLES"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U09-C01-T01",
+   "parentId": "NU26-BIO-U09-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "genetic engineering (recombinant DNA technology)",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U09-C01-T02",
+   "parentId": "NU26-BIO-U09-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "tools: restriction enzymes, cloning vectors, competent hosts",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U09-C01-T03",
+   "parentId": "NU26-BIO-U09-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "processes: isolation of DNA, cutting at specific locations, PCR, gel electrophoresis, insertion into host cells, selection of recombinants, obtaining the foreign gene product, downstream processing",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U09-C02",
+   "parentId": "NU26-BIO-U09",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Biotechnology and its Applications",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.BIOTECH_APPLICATIONS"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U09-C02-T01",
+   "parentId": "NU26-BIO-U09-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "application of biotechnology in health and agriculture: human insulin and vaccine production, stem cell technology, gene therapy",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U09-C02-T02",
+   "parentId": "NU26-BIO-U09-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "genetically modified organisms: Bt crops",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U09-C02-T03",
+   "parentId": "NU26-BIO-U09-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "transgenic animals",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U09-C02-T04",
+   "parentId": "NU26-BIO-U09-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "biosafety issues, biopiracy and patents",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U10",
+   "parentId": "NU26-BIOLOGY",
+   "level": "UNIT",
+   "subject": "BIOLOGY",
+   "title": "Unit 10: Ecology and Environment",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U10-C01",
+   "parentId": "NU26-BIO-U10",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Organisms and Populations",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.ORGANISMS_POPULATIONS"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U10-C01-T01",
+   "parentId": "NU26-BIO-U10-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "population interactions: mutualism, competition, predation, parasitism",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U10-C01-T02",
+   "parentId": "NU26-BIO-U10-C01",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "population attributes: growth, birth rate and death rate, age distribution",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U10-C02",
+   "parentId": "NU26-BIO-U10",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Ecosystem",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.ECOSYSTEM"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U10-C02-T01",
+   "parentId": "NU26-BIO-U10-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "ecosystems: patterns, components",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U10-C02-T02",
+   "parentId": "NU26-BIO-U10-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "productivity and decomposition",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U10-C02-T03",
+   "parentId": "NU26-BIO-U10-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "energy flow",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U10-C02-T04",
+   "parentId": "NU26-BIO-U10-C02",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "pyramids of number, biomass and energy",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U10-C03",
+   "parentId": "NU26-BIO-U10",
+   "level": "CHAPTER",
+   "subject": "BIOLOGY",
+   "title": "Biodiversity and Conservation",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC",
+   "concepts": [
+    "BIO.C.BIODIVERSITY"
+   ]
+  },
+  {
+   "id": "NU26-BIO-U10-C03-T01",
+   "parentId": "NU26-BIO-U10-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "concept of biodiversity",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U10-C03-T02",
+   "parentId": "NU26-BIO-U10-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "patterns of biodiversity",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U10-C03-T03",
+   "parentId": "NU26-BIO-U10-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "importance of biodiversity",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U10-C03-T04",
+   "parentId": "NU26-BIO-U10-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "loss of biodiversity",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U10-C03-T05",
+   "parentId": "NU26-BIO-U10-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "biodiversity conservation",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  },
+  {
+   "id": "NU26-BIO-U10-C03-T06",
+   "parentId": "NU26-BIO-U10-C03",
+   "level": "TOPIC",
+   "subject": "BIOLOGY",
+   "title": "hotspots, endangered organisms, extinction, Red Data Book, biosphere reserves, national parks, wildlife sanctuaries and sacred groves",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-NEET-2026-NMC"
+  }
+ ]
+}

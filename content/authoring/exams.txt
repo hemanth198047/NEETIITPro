@@ -1,0 +1,243 @@
+// The three syllabus trees. Read by scripts/gen-content.py; see its header for the format.
+// Unit titles follow the official documents; topic lists are paraphrased (from the notes unless given after "; topics:").
+// Every node is EXTRACTED_PENDING_REVIEW until a subject expert signs it off in the studio.
+// Sources: NEET-UG 2026 syllabus (NMC/UGMEB, Dec 2025; no 2027 syllabus published yet);
+// JEE Main 2026 syllabus (NTA; the 2027 syllabus released in Oct 2026 is reported unchanged);
+// JEE Advanced 2026 syllabus (IIT Roorkee; 2027 not yet published).
+
+@profile NEET_UG-2026 | NU26 | SRC-NEET-2026-NMC | neet_ug_2026.json | Complete unit, chapter and topic map of the NMC NEET-UG 2026 syllabus (20 Physics, 20 Chemistry, 10 Biology units). Unit titles as in the official document; topic wording paraphrased. Pending subject-expert check against the official PDF.
+# PHYSICS
+U Physics and Measurement = PHY.U.MEASURE
+U Kinematics = PHY.U.KINEMATICS + PHY.KIN.MOTION_1D + PHY.KIN.PROJECTILE
+U Laws of Motion = PHY.U.LAWS_MOTION
+U Work, Energy and Power = PHY.U.WORK_ENERGY
+U Rotational Motion = PHY.U.ROTATION
+U Gravitation = PHY.U.GRAVITATION
+U Properties of Solids and Liquids = PHY.U.SOLIDS_LIQUIDS
+U Thermodynamics = PHY.U.THERMODYNAMICS
+U Kinetic Theory of Gases = PHY.U.KTG
+U Oscillations and Waves = PHY.U.OSC_WAVES
+U Electrostatics = PHY.U.ELECTROSTATICS
+U Current Electricity = PHY.U.CURRENT
+U Magnetic Effects of Current and Magnetism = PHY.U.MAGNETIC
+U Electromagnetic Induction and Alternating Currents = PHY.U.EMI_AC
+U Electromagnetic Waves = PHY.U.EM_WAVES
+U Optics = PHY.U.OPTICS
+U Dual Nature of Matter and Radiation = PHY.U.DUAL
+U Atoms and Nuclei = PHY.U.ATOMS_NUCLEI
+U Electronic Devices = PHY.U.ELECTRONICS
+U Experimental Skills = PHY.U.EXPERIMENTS
+# CHEMISTRY
+U Some Basic Concepts in Chemistry = CHE.U.BASIC + CHEM.ATOM.MASS + CHEM.MOLE.STOICH
+U Atomic Structure = CHE.U.ATOMIC
+U Chemical Bonding and Molecular Structure = CHE.U.BONDING
+U Chemical Thermodynamics = CHE.U.THERMO
+U Solutions = CHE.U.SOLUTIONS
+U Equilibrium = CHE.U.EQUILIBRIUM
+U Redox Reactions and Electrochemistry = CHE.U.REDOX_ELECTRO
+U Chemical Kinetics = CHE.U.KINETICS
+U Classification of Elements and Periodicity in Properties = CHE.U.PERIODIC
+U p-Block Elements = CHE.U.PBLOCK
+U d- and f-Block Elements = CHE.U.DFBLOCK
+U Co-ordination Compounds = CHE.U.COORD
+U Purification and Characterisation of Organic Compounds = CHE.U.PURIFY
+U Some Basic Principles of Organic Chemistry = CHE.U.GOC
+U Hydrocarbons = CHE.U.HYDROCARBONS
+U Organic Compounds Containing Halogens = CHE.U.HALOGEN
+U Organic Compounds Containing Oxygen = CHE.U.OXYGEN
+U Organic Compounds Containing Nitrogen = CHE.U.NITROGEN
+U Biomolecules = CHE.U.BIOMOLECULES
+U Principles Related to Practical Chemistry = CHE.U.PRACTICAL
+# BIOLOGY
+U Diversity in Living World
+  C = BIO.C.LIVING_WORLD
+  C = BIO.C.BIO_CLASSIFICATION
+  C = BIO.C.PLANT_KINGDOM
+  C = BIO.C.ANIMAL_KINGDOM
+U Structural Organisation in Animals and Plants
+  C = BIO.C.MORPHOLOGY
+  C = BIO.C.ANATOMY
+  C = BIO.C.ANIMAL_ORG
+U Cell Structure and Function
+  C = BIO.C.CELL + BIO.CELL.STRUCTURE
+  C = BIO.C.BIOMOLECULES
+  C = BIO.C.CELL_CYCLE
+U Plant Physiology
+  C = BIO.C.PHOTOSYNTHESIS
+  C = BIO.C.RESPIRATION
+  C = BIO.C.PLANT_GROWTH
+U Human Physiology
+  C = BIO.C.BREATHING
+  C = BIO.C.CIRCULATION
+  C = BIO.C.EXCRETION
+  C = BIO.C.LOCOMOTION
+  C = BIO.C.NEURAL
+  C = BIO.C.CHEMICAL_COORD
+U Reproduction
+  C = BIO.C.REPRO_PLANTS
+  C = BIO.C.HUMAN_REPRO
+  C = BIO.C.REPRO_HEALTH
+U Genetics and Evolution
+  C = BIO.C.INHERITANCE
+  C = BIO.C.MOLECULAR_BASIS
+  C = BIO.C.EVOLUTION
+U Biology and Human Welfare
+  C = BIO.C.HEALTH_DISEASE
+  C = BIO.C.MICROBES
+U Biotechnology and its Applications
+  C = BIO.C.BIOTECH_PRINCIPLES
+  C = BIO.C.BIOTECH_APPLICATIONS
+U Ecology and Environment
+  C = BIO.C.ORGANISMS_POPULATIONS
+  C = BIO.C.ECOSYSTEM
+  C = BIO.C.BIODIVERSITY
+
+@profile JEE_MAIN_P1-2026 | JM26 | SRC-JEEMAIN-2026-IB | jee_main_2026.json | Complete unit and topic map of the NTA JEE Main Paper 1 syllabus (20 Physics, 20 Chemistry, 14 Mathematics units), the same in the 2026 and 2027 bulletins as reported. Unit titles as in the official document; topic wording paraphrased. Pending subject-expert check against the official PDF.
+# PHYSICS
+U Units and Measurements = PHY.U.MEASURE
+U Kinematics = PHY.U.KINEMATICS + PHY.KIN.MOTION_1D + PHY.KIN.PROJECTILE
+U Laws of Motion = PHY.U.LAWS_MOTION
+U Work, Energy and Power = PHY.U.WORK_ENERGY
+U Rotational Motion = PHY.U.ROTATION
+U Gravitation = PHY.U.GRAVITATION
+U Properties of Solids and Liquids = PHY.U.SOLIDS_LIQUIDS
+U Thermodynamics = PHY.U.THERMODYNAMICS
+U Kinetic Theory of Gases = PHY.U.KTG
+U Oscillations and Waves = PHY.U.OSC_WAVES
+U Electrostatics = PHY.U.ELECTROSTATICS
+U Current Electricity = PHY.U.CURRENT
+U Magnetic Effects of Current and Magnetism = PHY.U.MAGNETIC
+U Electromagnetic Induction and Alternating Currents = PHY.U.EMI_AC
+U Electromagnetic Waves = PHY.U.EM_WAVES
+U Optics = PHY.U.OPTICS
+U Dual Nature of Matter and Radiation = PHY.U.DUAL
+U Atoms and Nuclei = PHY.U.ATOMS_NUCLEI
+U Electronic Devices = PHY.U.ELECTRONICS
+U Experimental Skills = PHY.U.EXPERIMENTS
+# CHEMISTRY
+U Some Basic Concepts in Chemistry = CHE.U.BASIC + CHEM.ATOM.MASS + CHEM.MOLE.STOICH
+U Atomic Structure = CHE.U.ATOMIC
+U Chemical Bonding and Molecular Structure = CHE.U.BONDING
+U Chemical Thermodynamics = CHE.U.THERMO
+U Solutions = CHE.U.SOLUTIONS
+U Equilibrium = CHE.U.EQUILIBRIUM
+U Redox Reactions and Electrochemistry = CHE.U.REDOX_ELECTRO
+U Chemical Kinetics = CHE.U.KINETICS
+U Classification of Elements and Periodicity in Properties = CHE.U.PERIODIC
+U p-Block Elements = CHE.U.PBLOCK
+U d- and f-Block Elements = CHE.U.DFBLOCK
+U Co-ordination Compounds = CHE.U.COORD
+U Purification and Characterisation of Organic Compounds = CHE.U.PURIFY
+U Some Basic Principles of Organic Chemistry = CHE.U.GOC
+U Hydrocarbons = CHE.U.HYDROCARBONS
+U Organic Compounds Containing Halogens = CHE.U.HALOGEN
+U Organic Compounds Containing Oxygen = CHE.U.OXYGEN
+U Organic Compounds Containing Nitrogen = CHE.U.NITROGEN
+U Biomolecules = CHE.U.BIOMOLECULES
+U Principles Related to Practical Chemistry = CHE.U.PRACTICAL
+# MATHEMATICS
+U Sets, Relations and Functions = MAT.U.SETS_FUNCTIONS
+U Complex Numbers and Quadratic Equations = MAT.U.COMPLEX_QUAD + MATH.ALG.QUADRATIC
+U Matrices and Determinants = MAT.U.MATRICES
+U Permutations and Combinations = MAT.U.PERM_COMB
+U Binomial Theorem and its Simple Applications = MAT.U.BINOMIAL
+U Sequence and Series = MAT.U.SEQUENCES
+U Limit, Continuity and Differentiability = MAT.U.CALCULUS_LIMITS
+U Integral Calculus = MAT.U.INTEGRALS
+U Differential Equations = MAT.U.DIFF_EQ
+U Co-ordinate Geometry = MAT.U.COORD_GEOM
+U Three Dimensional Geometry = MAT.U.THREE_D
+U Vector Algebra = MAT.U.VECTORS
+U Statistics and Probability = MAT.U.STATS_PROB
+U Trigonometry = MAT.U.TRIGONOMETRY + MATH.TRIG.RATIOS
+
+@profile JEE_ADVANCED-2026 | JA26 | SRC-JEEADV-2026-IB | jee_advanced_2026.json | Complete topic map of the JEE (Advanced) 2026 syllabus (IIT Roorkee), grouped under the official headings. Topic wording paraphrased. Pending subject-expert check against the official PDF.
+# PHYSICS
+U General
+  C Units, dimensions and errors = PHY.U.MEASURE; topics: units and dimensions; dimensional analysis; least count; significant figures; methods of measurement and error analysis
+  C Experiments = PHY.U.EXPERIMENTS; topics: experiments on vernier calipers and screw gauge; simple pendulum; Young's modulus by Searle's method; specific heat of a liquid by calorimetry; focal length of a concave mirror and a convex lens by the u-v method; speed of sound by a resonance column; verification of Ohm's law with a voltmeter and ammeter; specific resistance of a wire with a metre bridge and a post office box
+U Mechanics
+  C Kinematics = PHY.U.KINEMATICS + PHY.KIN.MOTION_1D + PHY.KIN.PROJECTILE; topics: kinematics in one and two dimensions (Cartesian coordinates only); projectiles; uniform circular motion; relative velocity
+  C Laws of motion = PHY.U.LAWS_MOTION; topics: Newton's laws of motion; inertial and uniformly accelerated frames of reference; static and dynamic friction
+  C Work, energy and collisions = PHY.U.WORK_ENERGY; topics: kinetic and potential energy; work and power; conservation of linear momentum and mechanical energy; systems of particles; centre of mass and its motion; impulse; elastic and inelastic collisions
+  C Rigid body dynamics = PHY.U.ROTATION; topics: rigid body, moment of inertia, parallel and perpendicular axes theorems; moment of inertia of uniform bodies with simple shapes; angular momentum; torque; conservation of angular momentum; dynamics of rigid bodies with a fixed axis of rotation; rolling without slipping of rings, cylinders and spheres; equilibrium of rigid bodies; collision of point masses with rigid bodies
+  C Gravitation = PHY.U.GRAVITATION; topics: law of gravitation; gravitational potential and field; acceleration due to gravity; Kepler's laws; geostationary orbits; motion of planets and satellites in circular orbits; escape velocity
+  C Oscillations = PHY.U.OSC_WAVES; topics: forced and damped oscillation (in one dimension), resonance; linear and angular simple harmonic motion; Hooke's law
+  C Fluids and elasticity = PHY.U.SOLIDS_LIQUIDS; topics: Young's modulus; pressure in a fluid; Pascal's law; buoyancy; surface energy and surface tension, angle of contact, drops, bubbles and capillary rise; viscosity (Poiseuille's equation excluded); modulus of rigidity and bulk modulus in mechanics; Stokes' law; terminal velocity; streamline flow; equation of continuity; Bernoulli's theorem and its applications
+  C Waves = PHY.U.OSC_WAVES; topics: wave motion (plane waves only); longitudinal and transverse waves; superposition of waves; progressive and stationary waves; vibration of strings and air columns; resonance; beats; speed of sound in gases; Doppler effect (in sound)
+U Thermal Physics
+  C Heat and heat transfer = PHY.U.SOLIDS_LIQUIDS; topics: thermal expansion of solids, liquids and gases; calorimetry, latent heat; heat conduction in one dimension; elementary concepts of convection and radiation; Newton's law of cooling; blackbody radiation: absorptive and emissive powers; Kirchhoff's law; Wien's displacement law; Stefan's law
+  C Kinetic theory of gases = PHY.U.KTG; topics: ideal gas laws; specific heats (Cv and Cp for monatomic and diatomic gases); kinetic theory of gases
+  C Thermodynamics = PHY.U.THERMODYNAMICS; topics: isothermal and adiabatic processes, bulk modulus of gases; equivalence of heat and work; first law of thermodynamics and its applications (only for ideal gases); second law of thermodynamics; reversible and irreversible processes; Carnot engine and its efficiency
+U Electricity and Magnetism
+  C Electrostatics = PHY.U.ELECTROSTATICS; topics: Coulomb's law; electric field and potential; electrical potential energy of a system of point charges and of electrical dipoles in a uniform electrostatic field; electric field lines; flux of the electric field; Gauss's law and its application to an infinitely long straight wire, a uniformly charged infinite plane sheet and a uniformly charged thin spherical shell
+  C Capacitance = PHY.U.ELECTROSTATICS; topics: capacitance; parallel plate capacitor with and without dielectrics; capacitors in series and parallel; energy stored in a capacitor
+  C Current electricity = PHY.U.CURRENT; topics: electric current; Ohm's law; series and parallel arrangements of resistances and cells; Kirchhoff's laws and simple applications; heating effect of current
+  C Magnetic effects of current = PHY.U.MAGNETIC; topics: Biot-Savart's law and Ampere's law; magnetic field near a current-carrying straight wire, along the axis of a circular coil and inside a long straight solenoid; force on a moving charge and on a current-carrying wire in a uniform magnetic field; magnetic moment of a current loop; effect of a uniform magnetic field on a current loop; moving coil galvanometer, voltmeter, ammeter and their conversions
+  C Electromagnetic induction and circuits = PHY.U.EMI_AC; topics: electromagnetic induction: Faraday's law, Lenz's law; self and mutual inductance; RC, LR, LC and LCR (in series) circuits with DC and AC sources
+U Electromagnetic Waves
+  C Electromagnetic waves = PHY.U.EM_WAVES; topics: electromagnetic waves and their characteristics; electromagnetic spectrum (radio waves, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays) including elementary facts about their uses
+U Optics
+  C Ray and wave optics = PHY.U.OPTICS; topics: rectilinear propagation of light; reflection and refraction at plane and spherical surfaces; total internal reflection; deviation and dispersion of light by a prism; thin lenses; combinations of mirrors and thin lenses; magnification; wave nature of light: Huygens' principle, interference limited to Young's double-slit experiment; diffraction due to a single slit; polarization of light, plane polarized light; Brewster's law, Polaroids
+U Modern Physics
+  C Photoelectric effect and matter waves = PHY.U.DUAL; topics: photoelectric effect; de Broglie wavelength of matter waves
+  C Atoms, X-rays and nuclei = PHY.U.ATOMS_NUCLEI; topics: Bohr's theory of hydrogen-like atoms; characteristic and continuous X-rays, Moseley's law; atomic nucleus; alpha, beta and gamma radiations; law of radioactive decay; decay constant; half-life and mean life; binding energy and its calculation; fission and fusion processes; energy calculation in these processes
+# CHEMISTRY
+U Physical Chemistry
+  C General topics = CHE.U.BASIC + CHEM.ATOM.MASS + CHEM.MOLE.STOICH; topics: concept of atoms and molecules; Dalton's atomic theory; mole concept; chemical formulae; balanced chemical equations; calculations (based on mole concept and stoichiometry) involving common oxidation-reduction, neutralisation and displacement reactions; concentration in terms of mole fraction, molarity, molality and normality
+  C = CHE.X.GASES
+  C Atomic structure = CHE.U.ATOMIC; topics: Bohr model, spectrum of the hydrogen atom; wave-particle duality, de Broglie hypothesis; uncertainty principle; quantum mechanical picture of the hydrogen atom; quantum numbers; wave function; shapes of s, p and d orbitals; electronic configurations; Aufbau principle, Pauli's exclusion principle and Hund's rule
+  C Chemical bonding and molecular structure = CHE.U.BONDING; topics: orbital overlap and covalent bond; hybridisation involving s, p and d orbitals; molecular orbital energy diagrams for homonuclear and heteronuclear diatomic species; hydrogen bond; polarity in molecules, dipole moment; VSEPR model and shapes of molecules
+  C Chemical thermodynamics = CHE.U.THERMO; topics: intensive and extensive properties, state functions; first law; internal energy, work and heat; pressure-volume work; enthalpy, Hess's law; heat of reaction, fusion and vaporisation, lattice enthalpy; second law; entropy; Gibbs energy; criteria of equilibrium and spontaneity
+  C Chemical and ionic equilibrium = CHE.U.EQUILIBRIUM; topics: law of mass action; significance of ΔG and ΔG° in chemical equilibrium; equilibrium constant (Kp and Kc) and reaction quotient; Le Chatelier's principle; solubility product and its applications; common ion effect; pH and buffer solutions; acids and bases (Brønsted and Lewis concepts); hydrolysis of salts
+  C Electrochemistry = CHE.U.REDOX_ELECTRO; topics: electrochemical cells and cell reactions; standard electrode potentials; electrochemical work, Nernst equation; electrochemical series, emf of galvanic cells; Faraday's laws of electrolysis; electrolytic conductance, specific, equivalent and molar conductivity, Kohlrausch's law; batteries: primary and secondary, fuel cells; corrosion
+  C Chemical kinetics = CHE.U.KINETICS; topics: rates of chemical reactions; order and molecularity of reactions; rate law, rate constant, half-life; differential and integrated rate expressions for zero and first order reactions; temperature dependence of the rate constant (Arrhenius equation and activation energy); catalysis: homogeneous and heterogeneous, activity and selectivity of solid catalysts, enzyme catalysis and its mechanism
+  C = CHE.X.SOLID_STATE
+  C Solutions = CHE.U.SOLUTIONS; topics: Henry's law; Raoult's law; ideal solutions; colligative properties: lowering of vapour pressure, elevation of boiling point, depression of freezing point and osmotic pressure; van't Hoff factor
+  C = CHE.X.SURFACE
+U Inorganic Chemistry
+  C Classification of elements and periodicity = CHE.U.PERIODIC; topics: modern periodic law and the present form of the periodic table; electronic configuration of elements; periodic trends in atomic radius, ionic radius, ionisation enthalpy, electron gain enthalpy, valence, oxidation states, electronegativity and chemical reactivity
+  C = CHE.X.HYDROGEN
+  C = CHE.X.SBLOCK
+  C p-Block elements = CHE.U.PBLOCK; topics: oxidation state and trends in chemical reactivity of elements of groups 13 to 17; anomalous properties of boron, carbon, nitrogen, oxygen and fluorine; preparation, properties and uses of important compounds: boron (diborane, boric acid, borax), aluminium (alumina, aluminium chloride, alums), carbon (oxides, oxyacid), silicon (silicones, silicates, zeolites, silicon carbide), nitrogen (ammonia, nitric acid, nitrogen oxides), phosphorus (allotropes, oxides, halides, oxyacids, phosphine), oxygen (ozone, hydrogen peroxide), sulphur (hydrogen sulphide, oxides, sulphurous acid, sulphuric acid, sodium thiosulphate), halogens (hydrohalic acids, oxides and oxyacids of chlorine, bleaching powder); xenon fluorides; group 18 trends
+  C d-Block elements = CHE.U.DFBLOCK; topics: oxidation states and their stability; standard electrode potentials; interstitial compounds; alloys; catalytic properties; applications; preparation, structure and reactions of the oxoanions of chromium and manganese
+  C f-Block elements = CHE.U.DFBLOCK; topics: lanthanoid and actinoid contractions; oxidation states; general characteristics
+  C Coordination compounds = CHE.U.COORD; topics: Werner's theory; nomenclature, cis-trans and ionisation isomerism; hybridisation and geometries (linear, tetrahedral, square planar and octahedral) of mononuclear coordination compounds; bonding (VBT and CFT, octahedral and tetrahedral fields); magnetic properties (spin-only) and colour of 3d-series coordination compounds; ligands and spectrochemical series; stability; importance and applications; metal carbonyls
+  C = CHE.X.METALLURGY
+  C Principles of qualitative analysis = CHE.U.PRACTICAL; topics: groups I to V (only Ag⁺, Hg²⁺, Cu²⁺, Pb²⁺, Fe³⁺, Cr³⁺, Al³⁺, Ca²⁺, Ba²⁺, Zn²⁺, Mn²⁺ and Mg²⁺); nitrate, halides (excluding fluoride), carbonate and bicarbonate, sulphate and sulphide
+  C = CHE.X.ENVIRONMENT
+U Organic Chemistry
+  C Basic principles of organic chemistry = CHE.U.GOC; topics: hybridisation of carbon; σ and π bonds; shapes of simple organic molecules; aromaticity; structural and geometrical isomerism; stereoisomers and stereochemical relationship (enantiomers, diastereomers, meso) of compounds with up to two asymmetric centres (R, S and E, Z configurations excluded); conformations of ethane and butane (Newman projections); IUPAC nomenclature of simple organic compounds and polyfunctional compounds; hyperconjugation, inductive, resonance and mesomeric effects; acidity and basicity of organic compounds; reactive intermediates: carbocations, carbanions and free radicals and their stability; determination of empirical and molecular formulae
+  C Alkanes = CHE.U.HYDROCARBONS; topics: homologous series; physical properties (melting points, boiling points and density) and effect of branching; conformations of alkanes (up to four carbons); preparation from alkyl halides and aliphatic carboxylic acids; reactions: oxidation, combustion and free-radical halogenation
+  C Alkenes and alkynes = CHE.U.HYDROCARBONS; topics: physical properties; preparation by elimination; reactions: hydrogenation, halogenation, hydration, hydrohalogenation (Markovnikov and anti-Markovnikov), ozonolysis and oxidation with KMnO₄; acid character of alkynes and their reactions with metals; addition of electrophiles and their mechanisms; polymerisation of ethene
+  C Benzene = CHE.U.HYDROCARBONS; topics: structure; electrophilic substitution (halogenation, nitration, sulphonation, Friedel-Crafts alkylation and acylation); effect of directing groups on electrophilic substitution
+  C Phenols = CHE.U.OXYGEN; topics: physical properties; preparation; electrophilic substitution (halogenation, nitration, sulphonation); Reimer-Tiemann reaction; Kolbe reaction; esterification; etherification; aspirin synthesis; oxidation and reduction
+  C Alkyl halides = CHE.U.HALOGEN; topics: rearrangement reactions of alkyl carbocations; Grignard reactions; nucleophilic substitution reactions and their stereochemical aspects
+  C Alcohols = CHE.U.OXYGEN; topics: physical properties; reactions: esterification, dehydration (formation of alkenes and ethers); reactions with sodium, phosphorus halides, ZnCl₂/conc. HCl and thionyl chloride; conversion of alcohols into aldehydes, ketones and carboxylic acids
+  C Ethers = CHE.U.OXYGEN; topics: preparation by Williamson synthesis; C-O bond cleavage reactions
+  C Aldehydes and ketones = CHE.U.OXYGEN; topics: preparation from alcohols, ozonolysis, nitriles, acid chlorides, Rosenmund reduction, Friedel-Crafts acylation, Gattermann-Koch and Étard reactions; oxidation, reduction (Wolff-Kishner and Clemmensen), acetal and ketal formation; reactions with sodium bisulphite, Grignard reagents, hydrazines, semicarbazides and hydroxylamine; aldol condensation; Cannizzaro reaction; Wittig reaction; haloform reaction; nucleophilic addition
+  C Carboxylic acids = CHE.U.OXYGEN; topics: physical properties; preparation from nitriles, Grignard reagents, hydrolysis of esters and amides; preparation of benzoic acid; reduction; α-halogenation; decarboxylation; formation of esters, acid chlorides and amides; ester hydrolysis
+  C Amines = CHE.U.NITROGEN; topics: preparation from nitro compounds; Hoffmann bromamide degradation; Gabriel phthalimide synthesis; reaction with aldehydes and ketones; Hinsberg test; preparation of diazonium salts and their reactions (Sandmeyer); azo coupling; carbylamine reaction
+  C Haloarenes = CHE.U.HALOGEN; topics: Fittig and Wurtz-Fittig reactions; nucleophilic aromatic substitution in haloarenes and substituted haloarenes (excluding benzyne mechanism and cine substitution)
+  C Biomolecules = CHE.U.BIOMOLECULES; topics: carbohydrates: classification, mono- and disaccharides (glucose and sucrose), oxidation, reduction, glycoside formation and hydrolysis of disaccharides (sucrose, maltose, lactose), anomers; proteins: amino acids, peptide linkage, structure of peptides (primary and secondary), types of proteins (fibrous and globular); nucleic acids: chemical composition and structure of DNA and RNA
+  C = CHE.X.POLYMERS
+  C = CHE.X.EVERYDAY
+  C Practical organic chemistry = CHE.U.PRACTICAL; topics: detection of elements (N, S, halogens); detection and identification of the functional groups hydroxyl (alcoholic and phenolic), carbonyl (aldehyde and ketone), carboxyl, amino and nitro
+# MATHEMATICS
+U Sets, Relations and Functions = MAT.U.SETS_FUNCTIONS; topics: sets and their representations; different kinds of sets (empty, finite and infinite), algebra of sets; intersection, complement, difference and symmetric difference of sets and their algebraic properties; De Morgan's laws and practical problems based on them; Cartesian product of finite sets; ordered pairs, relations, domain and codomain of relations, equivalence relations; functions as special relations, domain, codomain and range; one-one, onto and bijective functions, inverse of a function, composition of functions; sum, difference, product and quotient of two functions
+U Algebra
+  C Complex numbers and quadratic equations = MAT.U.COMPLEX_QUAD + MATH.ALG.QUADRATIC; topics: algebra of complex numbers, addition, multiplication, conjugation; polar representation, properties of modulus and principal argument; triangle inequality; cube roots of unity; geometric interpretations; quadratic equations with real coefficients, relations between roots and coefficients, formation of quadratic equations with given roots, symmetric functions of roots
+  C Sequences, progressions and logarithms = MAT.U.SEQUENCES; topics: arithmetic, geometric and harmonic progressions; arithmetic, geometric and harmonic means; sums of finite arithmetic and geometric progressions; infinite geometric series; sums of squares and cubes of the first n natural numbers; logarithms and their properties
+  C Permutations and combinations = MAT.U.PERM_COMB; topics: problems on permutations and combinations
+  C Binomial theorem = MAT.U.BINOMIAL; topics: binomial theorem for a positive integral index; properties of binomial coefficients
+U Matrices = MAT.U.MATRICES; topics: matrices as a rectangular array of real numbers; equality of matrices; addition, multiplication by a scalar and product of matrices; transpose; elementary row and column transformations; determinant of a square matrix of order up to three; adjoint of a matrix; inverse of a square matrix of order up to three; properties of these operations; diagonal, symmetric and skew-symmetric matrices and their properties; solutions of simultaneous linear equations in two or three variables
+U Probability and Statistics = MAT.U.STATS_PROB; topics: random experiment; sample space; different types of events (impossible, simple, compound); addition and multiplication rules of probability; conditional probability; independence of events; total probability; Bayes' theorem; computation of probability of events using permutations and combinations; measures of central tendency and dispersion; mean, median, mode, mean deviation, standard deviation and variance of grouped and ungrouped data; analytical measure of skewness and kurtosis excluded; random variables and their probability distributions (only discrete)
+U Trigonometry = MAT.U.TRIGONOMETRY + MATH.TRIG.RATIOS; topics: trigonometric functions, their periodicity and graphs; addition and subtraction formulae; formulae involving multiple and sub-multiple angles; general solution of trigonometric equations; inverse trigonometric functions (principal values only) and their elementary properties
+U Analytical Geometry
+  C Two dimensions = MAT.U.COORD_GEOM; topics: equation of a straight line in various forms; angle between two lines; distance of a point from a line; lines through the point of intersection of two given lines; equation of the bisector of the angle between two lines; concurrency of lines; centroid, orthocentre, incentre and circumcentre of a triangle; equation of a circle in various forms; equations of tangent, normal and chord; parametric equations of a circle; intersection of a circle with a straight line or a circle; equation of a circle through the points of intersection of two circles, or of a circle and a straight line; equations of a parabola, ellipse and hyperbola in standard form, their foci, directrices and eccentricity; parametric equations; equations of tangent and normal; locus problems
+  C Three dimensions = MAT.U.THREE_D; topics: distance between two points; direction cosines and direction ratios; equation of a straight line in space; skew lines; shortest distance between two lines; equation of a plane; distance of a point from a plane; angle between two lines, two planes, and a line and a plane; coplanar lines
+U Differential Calculus = MAT.U.CALCULUS_LIMITS; topics: limit of a function at a real number; continuity of a function; limit and continuity of the sum, difference, product and quotient of two functions; L'Hospital's rule for evaluation of limits; even and odd functions; maximum and minimum of a finite collection of functions; continuity of composite functions; intermediate value property of continuous functions; derivative of a function; derivative of the sum, difference, product and quotient of two functions; chain rule; derivatives of polynomial, rational, trigonometric, inverse trigonometric, exponential and logarithmic functions; derivatives of implicit functions; derivatives up to order two; geometrical interpretation of the derivative; tangents and normals; increasing and decreasing functions; maximum and minimum values; Rolle's theorem and Lagrange's mean value theorem; geometric interpretation of the two theorems; derivatives up to order n of products of functions
+U Integral Calculus
+  C Integration and its applications = MAT.U.INTEGRALS; topics: integration as the inverse process of differentiation; indefinite integrals of standard functions; definite integrals as the limit of sums; definite integral and its properties; fundamental theorem of integral calculus; integration by parts; integration by the methods of substitution and partial fractions; application of definite integrals to the determination of areas bounded by simple curves
+  C Differential equations = MAT.U.DIFF_EQ; topics: formation of ordinary differential equations; solution of homogeneous differential equations of first order and first degree; separation of variables method; linear first order differential equations
+U Vectors = MAT.U.VECTORS; topics: addition of vectors; scalar multiplication; dot and cross products; scalar triple product and their geometrical interpretations

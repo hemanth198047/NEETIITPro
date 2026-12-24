@@ -1,0 +1,178 @@
+{
+ "lesson": {
+  "id": "notes-bio-anatomy",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.ANATOMY",
+  "title": "Anatomy of Flowering Plants",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Plant bodies are built from meristems that divide and permanent tissues that do specific jobs. The arrangement of vascular bundles distinguishes dicots from monocots, and secondary growth thickens dicot stems and roots."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "anatomy and functions of tissues: meristematic and permanent (xylem and phloem)",
+        "tissue systems",
+        "anatomy of dicot and monocot root, stem and leaf",
+        "secondary growth"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Apical meristems lengthen; lateral meristems (vascular and cork cambium) thicken.",
+        "Simple tissues: parenchyma, collenchyma (living, thickened corners), sclerenchyma (dead, lignified).",
+        "Xylem: tracheids, vessels, xylem parenchyma, xylem fibres. Phloem: sieve tubes, companion cells, phloem parenchyma, phloem fibres.",
+        "Dicot stem: vascular bundles in a ring, conjoint, collateral and open. Monocot stem: scattered, closed bundles.",
+        "Root: radial vascular bundles; Casparian strips in the endodermis.",
+        "Annual rings form from alternating spring wood (light, wide vessels) and autumn wood (dark, narrow vessels)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Open vascular bundle",
+       "text": "A bundle with cambium between xylem and phloem, capable of secondary growth."
+      },
+      {
+       "type": "definition",
+       "term": "Periderm",
+       "text": "Cork, cork cambium (phellogen) and secondary cortex (phelloderm) together."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Expecting monocot stems to show secondary growth.",
+       "fix": "Their bundles are closed (no cambium), so there is usually no secondary growth."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling sclerenchyma a living tissue.",
+       "fix": "Sclerenchyma cells are usually dead at maturity."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "How can you tell a dicot leaf from a monocot leaf in section?",
+       "answer": "Dicot leaves are dorsiventral with palisade and spongy mesophyll; monocot leaves are isobilateral with undifferentiated mesophyll."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Draw and label one section each of dicot root, dicot stem, monocot stem and dicot leaf; diagram-based questions are common."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The only living component of xylem is",
+    "options": [
+     {
+      "id": "A",
+      "text": "xylem parenchyma"
+     },
+     {
+      "id": "B",
+      "text": "tracheids"
+     },
+     {
+      "id": "C",
+      "text": "vessels"
+     },
+     {
+      "id": "D",
+      "text": "xylem fibres"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Tracheids, vessels and fibres are dead at maturity."
+   },
+   "flashcards": [
+    {
+     "front": "Open vascular bundle",
+     "back": "A bundle with cambium between xylem and phloem, capable of secondary growth."
+    },
+    {
+     "front": "Periderm",
+     "back": "Cork, cork cambium (phellogen) and secondary cortex (phelloderm) together."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

@@ -1,0 +1,165 @@
+{
+ "lesson": {
+  "id": "notes-che-dfblock",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.DFBLOCK",
+  "title": "d- and f-Block Elements",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Transition metals have partly filled d orbitals, which give variable oxidation states, coloured ions, paramagnetism and catalytic activity."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "transition elements: general introduction, electronic configuration, occurrence and characteristics",
+        "general trends in properties of the first row: physical properties, ionisation enthalpy, oxidation states, atomic radii, colour, catalytic behaviour, magnetic properties, complex formation, interstitial compounds, alloy formation",
+        "preparation, properties and uses of K₂Cr₂O₇ and KMnO₄",
+        "inner transition elements: lanthanoids (configuration, oxidation states, lanthanoid contraction) and actinoids"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Spin-only magnetic moment μ = √(n(n + 2)) BM, where n is the number of unpaired electrons.",
+        "Colour comes from d-d transitions; d⁰ (Sc³⁺, Ti⁴⁺) and d¹⁰ (Zn²⁺, Cu⁺) ions are colourless.",
+        "Mn shows the widest range of oxidation states (+2 to +7).",
+        "KMnO₄ is purple and a strong oxidiser; in acid MnO₄⁻ → Mn²⁺ (5 electrons), in neutral or weakly basic medium → MnO₂.",
+        "Dichromate turns from orange (Cr₂O₇²⁻) to yellow (CrO₄²⁻) when the pH rises.",
+        "Lanthanoid contraction makes Zr and Hf almost the same size, so they are hard to separate."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\mu = \\sqrt{n(n+2)}\\ \\text{BM}",
+       "plain": "spin-only magnetic moment"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Removing 3d electrons before 4s when forming ions.",
+       "fix": "Transition metals lose 4s electrons first: Fe²⁺ is [Ar]3d⁶."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling Zn a typical transition element.",
+       "fix": "Zn, Cd and Hg have full d¹⁰ in the ground state and in their usual ions."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "What is the spin-only magnetic moment of Fe³⁺?",
+       "answer": "3d⁵ has 5 unpaired electrons: √35 ≈ 5.92 BM."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Memorise the main oxidation states and colours of Cr and Mn compounds; they appear in both inorganic and titration questions."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Which ion is colourless in aqueous solution?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Sc³⁺"
+     },
+     {
+      "id": "B",
+      "text": "Ti³⁺"
+     },
+     {
+      "id": "C",
+      "text": "V³⁺"
+     },
+     {
+      "id": "D",
+      "text": "Cr³⁺"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Sc³⁺ is 3d⁰; with no d electrons there is no d-d transition."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

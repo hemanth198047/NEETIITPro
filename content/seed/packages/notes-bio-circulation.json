@@ -1,0 +1,181 @@
+{
+ "lesson": {
+  "id": "notes-bio-circulation",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.CIRCULATION",
+  "title": "Body Fluids and Circulation",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Blood carries gases, nutrients, hormones and wastes. The human four-chambered heart keeps oxygenated and deoxygenated blood apart in a double circulation, driven by the heart's own pacemaker."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "composition of blood, blood groups, coagulation of blood",
+        "composition of lymph and its function",
+        "human circulatory system: structure of the human heart and blood vessels",
+        "cardiac cycle, cardiac output, ECG",
+        "double circulation",
+        "regulation of cardiac activity",
+        "disorders of the circulatory system: hypertension, coronary artery disease, angina pectoris, heart failure"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Plasma is about 55% of blood; formed elements are RBCs, WBCs and platelets.",
+        "ABO groups: A has antigen A and anti-B; AB is the universal recipient; O is the universal donor.",
+        "Rh incompatibility can cause erythroblastosis foetalis in a second Rh⁺ baby of an Rh⁻ mother.",
+        "The SA node is the pacemaker; impulses pass to the AV node, bundle of His and Purkinje fibres.",
+        "Cardiac output = stroke volume × heart rate ≈ 70 mL × 72 per minute ≈ 5 L per minute.",
+        "ECG: P wave = atrial depolarisation; QRS = ventricular depolarisation; T wave = ventricular repolarisation."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Cardiac cycle",
+       "text": "The sequence of events in one heartbeat: atrial systole, ventricular systole and joint diastole (about 0.8 s)."
+      },
+      {
+       "type": "definition",
+       "term": "Double circulation",
+       "text": "Blood passes twice through the heart in one full circuit: pulmonary and systemic."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling AB the universal donor.",
+       "fix": "AB is the universal recipient; O is the universal donor."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Reading the T wave as atrial repolarisation.",
+       "fix": "The T wave shows ventricular repolarisation; atrial repolarisation is hidden in the QRS."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why is the wall of the left ventricle thicker than the right?",
+       "answer": "It pumps blood around the whole body against higher pressure."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn the clotting cascade in outline (thromboplastin → thrombin → fibrin) and the roles of Ca²⁺; it is a regular question."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The pacemaker of the human heart is the",
+    "options": [
+     {
+      "id": "A",
+      "text": "SA node"
+     },
+     {
+      "id": "B",
+      "text": "AV node"
+     },
+     {
+      "id": "C",
+      "text": "bundle of His"
+     },
+     {
+      "id": "D",
+      "text": "Purkinje fibres"
+     }
+    ],
+    "correct": "A",
+    "explanation": "The sinoatrial node starts each heartbeat."
+   },
+   "flashcards": [
+    {
+     "front": "Cardiac cycle",
+     "back": "The sequence of events in one heartbeat: atrial systole, ventricular systole and joint diastole (about 0.8 s)."
+    },
+    {
+     "front": "Double circulation",
+     "back": "Blood passes twice through the heart in one full circuit: pulmonary and systemic."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

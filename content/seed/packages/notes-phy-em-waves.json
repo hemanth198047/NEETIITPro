@@ -1,0 +1,170 @@
+{
+ "lesson": {
+  "id": "notes-phy-em-waves",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.EM_WAVES",
+  "title": "Electromagnetic Waves",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A changing electric field produces a magnetic field (displacement current), and a changing magnetic field produces an electric field. Together they sustain a wave that travels at c = 1/√(μ₀ε₀) in vacuum."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "displacement current",
+        "electromagnetic waves and their characteristics",
+        "transverse nature of electromagnetic waves",
+        "electromagnetic spectrum (radio waves, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays)",
+        "applications of electromagnetic waves"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "E and B are perpendicular to each other and to the direction of travel: the waves are transverse.",
+        "E₀ = cB₀; the energy is shared equally between the electric and magnetic fields.",
+        "Displacement current I_d = ε₀ dΦ_E/dt (for example between capacitor plates while charging).",
+        "Order of increasing frequency: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.",
+        "Uses: microwaves for radar and ovens, infrared for remote controls and heat lamps, UV for sterilising, X-rays for imaging, gamma rays for cancer treatment."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "c = \\dfrac{1}{\\sqrt{\\mu_0\\varepsilon_0}},\\qquad E_0 = cB_0",
+       "plain": "speed of light ; ratio of field amplitudes"
+      },
+      {
+       "type": "equation",
+       "latex": "I_d = \\varepsilon_0\\dfrac{d\\Phi_E}{dt}",
+       "plain": "displacement current"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Thinking electromagnetic waves need a medium.",
+       "fix": "They travel through vacuum; a medium only slows them."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Placing infrared at a higher frequency than ultraviolet.",
+       "fix": "Infrared lies below red; ultraviolet lies above violet."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which part of the spectrum is produced by sudden deceleration of fast electrons?",
+       "answer": "X-rays."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Spectrum questions are matching questions: learn one source, one detector and one use for each band."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The electromagnetic waves used in the treatment of cancer are",
+    "options": [
+     {
+      "id": "A",
+      "text": "gamma rays"
+     },
+     {
+      "id": "B",
+      "text": "infrared rays"
+     },
+     {
+      "id": "C",
+      "text": "microwaves"
+     },
+     {
+      "id": "D",
+      "text": "radio waves"
+     }
+    ],
+    "correct": "A",
+    "explanation": "High-energy gamma rays destroy cancer cells in radiotherapy."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

@@ -1,0 +1,174 @@
+{
+ "lesson": {
+  "id": "notes-bio-plant-growth",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.PLANT_GROWTH",
+  "title": "Plant Growth and Development",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Plant growth is controlled by plant growth regulators (hormones). Auxins, gibberellins and cytokinins mostly promote growth; ethylene and abscisic acid mostly inhibit it or manage stress."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "growth regulators: auxin, gibberellin, cytokinin, ethylene and ABA"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Auxin (IAA): apical dominance, rooting of cuttings, parthenocarpy, weedicide 2,4-D for dicot weeds.",
+        "Gibberellins: stem elongation (bolting), increase in grape stalk length, malting, sugarcane yield.",
+        "Cytokinins: cell division, delay of senescence (Richmond-Lang effect), break apical dominance.",
+        "Ethylene: fruit ripening, climacteric rise in respiration, leaf fall; ethephon releases ethylene.",
+        "Abscisic acid (ABA): stress hormone; closes stomata, induces dormancy; antagonises gibberellins."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Apical dominance",
+       "text": "Suppression of lateral bud growth by the shoot apex, controlled by auxin."
+      },
+      {
+       "type": "definition",
+       "term": "Plasticity",
+       "text": "The ability of plants to follow different pathways and form different structures in response to the environment (heterophylly)."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling ethylene a growth promoter for all processes.",
+       "fix": "Ethylene mainly promotes ripening, senescence and abscission."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using auxin to break apical dominance.",
+       "fix": "Auxin maintains it; removing the apex or adding cytokinin breaks it."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why are tea bushes pruned (decapitated) regularly?",
+       "answer": "Removing the apex removes apical dominance, so lateral branches grow and the bush becomes dense."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn each regulator's discovery (Darwin and Went for auxin, Kurosawa for gibberellin, Skoog and Miller for kinetin) and two uses."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The hormone known as the stress hormone is",
+    "options": [
+     {
+      "id": "A",
+      "text": "abscisic acid"
+     },
+     {
+      "id": "B",
+      "text": "auxin"
+     },
+     {
+      "id": "C",
+      "text": "gibberellin"
+     },
+     {
+      "id": "D",
+      "text": "cytokinin"
+     }
+    ],
+    "correct": "A",
+    "explanation": "ABA helps plants survive stress, for example by closing stomata."
+   },
+   "flashcards": [
+    {
+     "front": "Apical dominance",
+     "back": "Suppression of lateral bud growth by the shoot apex, controlled by auxin."
+    },
+    {
+     "front": "Plasticity",
+     "back": "The ability of plants to follow different pathways and form different structures in response to the environment (heterophylly)."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

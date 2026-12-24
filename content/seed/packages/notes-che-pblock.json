@@ -1,0 +1,186 @@
+{
+ "lesson": {
+  "id": "notes-che-pblock",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.PBLOCK",
+  "title": "p-Block Elements",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Across groups 13 to 18 the outer configuration goes from ns²np¹ to ns²np⁶. Down a group the lower oxidation state becomes more stable because of the inert pair effect."
+      },
+      {
+       "type": "p",
+       "text": "The first element of each group (B, C, N, O, F) behaves unusually: small size, high electronegativity and no d orbitals."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "group 13 to group 18 elements",
+        "general introduction, electronic configuration and general trends in physical and chemical properties",
+        "unique behaviour of the first element of each group",
+        "inert pair effect",
+        "important compounds of boron, carbon, nitrogen, phosphorus, sulphur and the halogens",
+        "oxoacids",
+        "interhalogen compounds",
+        "noble gas compounds"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Inert pair effect: Tl⁺ more stable than Tl³⁺, Pb²⁺ more stable than Pb⁴⁺.",
+        "Boron forms electron-deficient compounds; diborane has two 3-centre 2-electron (banana) bonds.",
+        "Nitrogen forms pπ-pπ multiple bonds (N₂ triple bond); phosphorus prefers single bonds (P₄).",
+        "Acidity of hydrides increases down a group: HF < HCl < HBr < HI; thermal stability decreases.",
+        "Oxidising power of halogens: F₂ > Cl₂ > Br₂ > I₂.",
+        "Xenon forms XeF₂ (linear), XeF₄ (square planar) and XeF₆ (distorted octahedral)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Inert pair effect",
+       "text": "The reluctance of the ns² electrons to take part in bonding in the heavier p-block elements."
+      },
+      {
+       "type": "definition",
+       "term": "Interhalogen compound",
+       "text": "A compound of two different halogens, such as ClF₃ or IF₇."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Expecting HF to be the strongest hydrohalic acid because F is most electronegative.",
+       "fix": "HF is the weakest; the H-F bond is the strongest and hardest to break."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing the shape of XeF₄ as tetrahedral.",
+       "fix": "Four bond pairs and two lone pairs give a square planar shape."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why is nitrogen gas so unreactive?",
+       "answer": "The N≡N triple bond has a very high bond enthalpy (about 946 kJ/mol)."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Make a table of oxoacids (structure, basicity, oxidation state); H₃PO₃ is dibasic and H₃PO₂ monobasic, a frequent trap."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The shape of XeF₂ is",
+    "options": [
+     {
+      "id": "A",
+      "text": "linear"
+     },
+     {
+      "id": "B",
+      "text": "bent"
+     },
+     {
+      "id": "C",
+      "text": "trigonal planar"
+     },
+     {
+      "id": "D",
+      "text": "T-shaped"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Two bond pairs and three lone pairs on Xe give sp³d hybridisation with a linear shape."
+   },
+   "flashcards": [
+    {
+     "front": "Inert pair effect",
+     "back": "The reluctance of the ns² electrons to take part in bonding in the heavier p-block elements."
+    },
+    {
+     "front": "Interhalogen compound",
+     "back": "A compound of two different halogens, such as ClF₃ or IF₇."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

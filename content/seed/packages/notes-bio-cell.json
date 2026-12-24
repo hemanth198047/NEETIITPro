@@ -1,0 +1,182 @@
+{
+ "lesson": {
+  "id": "notes-bio-cell",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.CELL",
+  "title": "Cell: The Unit of Life",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "All organisms are made of cells, and all cells come from pre-existing cells. Eukaryotic cells divide their work among membrane-bound organelles; prokaryotic cells have no nucleus or membrane-bound organelles."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "cell theory and the cell as the basic unit of life",
+        "structure of prokaryotic and eukaryotic cells",
+        "plant and animal cells",
+        "cell envelope, cell membrane, cell wall",
+        "cell organelles: structure and function",
+        "endomembrane system (endoplasmic reticulum, Golgi bodies, lysosomes, vacuoles), mitochondria, ribosomes, plastids, microbodies",
+        "cytoskeleton, cilia, flagella, centrioles (ultrastructure and function)",
+        "nucleus"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Cell theory: Schleiden and Schwann; 'omnis cellula-e cellula' added by Rudolf Virchow.",
+        "Fluid mosaic model of the membrane: Singer and Nicolson (1972).",
+        "Mitochondria and chloroplasts have their own circular DNA and 70S ribosomes.",
+        "Ribosomes: 70S (50S + 30S) in prokaryotes, 80S (60S + 40S) in eukaryotes.",
+        "Golgi apparatus packages proteins; lysosomes contain hydrolytic enzymes active at acidic pH.",
+        "Cilia and flagella have a 9 + 2 microtubule arrangement; centrioles and basal bodies have 9 + 0 (triplets)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Endomembrane system",
+       "text": "ER, Golgi complex, lysosomes and vacuoles, whose functions are coordinated."
+      },
+      {
+       "type": "definition",
+       "term": "Mesosome",
+       "text": "An infolding of the bacterial plasma membrane that helps in wall formation, DNA replication and respiration."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Adding Svedberg units: 60S + 40S = 100S.",
+       "fix": "S units depend on shape and size, so they do not add; the result is 80S."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying prokaryotes have no ribosomes.",
+       "fix": "They have 70S ribosomes; they lack membrane-bound organelles."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which organelle is called the 'suicide bag' of the cell, and why?",
+       "answer": "The lysosome: its enzymes can digest the cell itself."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Compare organelles in a table (membrane, DNA, function); prokaryote versus eukaryote comparisons are a staple NEET question."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The site of protein synthesis in a cell is",
+    "options": [
+     {
+      "id": "A",
+      "text": "ribosome"
+     },
+     {
+      "id": "B",
+      "text": "lysosome"
+     },
+     {
+      "id": "C",
+      "text": "Golgi apparatus"
+     },
+     {
+      "id": "D",
+      "text": "smooth ER"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Ribosomes translate mRNA into proteins."
+   },
+   "flashcards": [
+    {
+     "front": "Endomembrane system",
+     "back": "ER, Golgi complex, lysosomes and vacuoles, whose functions are coordinated."
+    },
+    {
+     "front": "Mesosome",
+     "back": "An infolding of the bacterial plasma membrane that helps in wall formation, DNA replication and respiration."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

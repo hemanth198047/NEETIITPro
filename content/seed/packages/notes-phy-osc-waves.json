@@ -1,0 +1,188 @@
+{
+ "lesson": {
+  "id": "notes-phy-osc-waves",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.OSC_WAVES",
+  "title": "Oscillations and Waves",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "SHM happens whenever the restoring force is proportional to displacement and opposite to it: a = −ω²x. Its solution is x = A sin(ωt + φ)."
+      },
+      {
+       "type": "p",
+       "text": "A wave carries energy and momentum without carrying matter. When two waves meet they superpose; equal waves travelling in opposite directions form standing waves."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "periodic motion, time period, frequency",
+        "displacement as a function of time",
+        "simple harmonic motion and its equation, phase",
+        "oscillations of a spring, restoring force and force constant",
+        "energy in SHM",
+        "simple pendulum and its time period",
+        "wave motion, longitudinal and transverse waves",
+        "speed of a travelling wave",
+        "displacement relation for a progressive wave",
+        "principle of superposition",
+        "reflection of waves",
+        "standing waves in strings and organ pipes, fundamental mode and harmonics",
+        "beats"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Spring-mass: T = 2π√(m/k). Simple pendulum: T = 2π√(l/g).",
+        "v = ω√(A² − x²); maximum speed ωA at the mean position; maximum acceleration ω²A at the extremes.",
+        "Total energy ½kA² stays constant; KE and PE trade off.",
+        "Wave speed on a string √(T/μ); speed of sound in a gas √(γP/ρ).",
+        "String fixed at both ends and open pipe: fₙ = nv/2L (all harmonics). Closed pipe: fₙ = (2n − 1)v/4L (odd harmonics only).",
+        "Beat frequency = |f₁ − f₂|."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "x = A\\sin(\\omega t + \\phi),\\quad a = -\\omega^2 x",
+       "plain": "SHM displacement and acceleration"
+      },
+      {
+       "type": "equation",
+       "latex": "T = 2\\pi\\sqrt{\\dfrac{m}{k}},\\qquad T = 2\\pi\\sqrt{\\dfrac{l}{g}}",
+       "plain": "spring and pendulum periods"
+      },
+      {
+       "type": "equation",
+       "latex": "y = A\\sin(kx - \\omega t),\\quad v = \\dfrac{\\omega}{k} = f\\lambda",
+       "plain": "progressive wave and its speed"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Including even harmonics for a pipe closed at one end.",
+       "fix": "A closed pipe has only odd harmonics: f, 3f, 5f ..."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying the period of a spring depends on g.",
+       "fix": "T = 2π√(m/k) for a vertical spring too; g only shifts the equilibrium position."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Where in SHM is the kinetic energy equal to the potential energy?",
+       "answer": "At x = A/√2."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "When a pendulum question involves a lift or a liquid, replace g with the effective g (g ± a, or g(1 − ρ_liquid/ρ_bob))."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "A closed organ pipe has fundamental frequency 100 Hz. Which frequency cannot be produced by it?",
+    "options": [
+     {
+      "id": "A",
+      "text": "200 Hz"
+     },
+     {
+      "id": "B",
+      "text": "300 Hz"
+     },
+     {
+      "id": "C",
+      "text": "500 Hz"
+     },
+     {
+      "id": "D",
+      "text": "700 Hz"
+     }
+    ],
+    "correct": "A",
+    "explanation": "A closed pipe gives only odd multiples of the fundamental: 100, 300, 500, 700 Hz."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

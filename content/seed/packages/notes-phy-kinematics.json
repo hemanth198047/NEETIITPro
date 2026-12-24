@@ -1,0 +1,185 @@
+{
+ "lesson": {
+  "id": "notes-phy-kinematics",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.KINEMATICS",
+  "title": "Kinematics",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Kinematics describes motion without asking what causes it. Position, velocity and acceleration are linked by slopes and areas: velocity is the slope of the position-time graph, and displacement is the area under the velocity-time graph."
+      },
+      {
+       "type": "p",
+       "text": "Motion in a plane splits into two independent straight-line motions along perpendicular axes that share the same time."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "frame of reference",
+        "motion in a straight line",
+        "position-time and velocity-time graphs",
+        "speed and velocity, uniform and non-uniform motion",
+        "average and instantaneous velocity",
+        "uniformly accelerated motion and its equations",
+        "relative velocity",
+        "scalars and vectors, vector addition and resolution",
+        "motion in a plane",
+        "projectile motion",
+        "uniform circular motion"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "The equations v = u + at, s = ut + ½at², v² = u² + 2as hold only for constant acceleration.",
+        "Distance in the nth second: sₙ = u + a(2n − 1)/2.",
+        "Relative velocity of A with respect to B: v_AB = v_A − v_B.",
+        "Projectile (level ground): T = 2u sinθ/g, H = u² sin²θ/2g, R = u² sin2θ/g; range is maximum at 45° and equal for θ and 90° − θ.",
+        "In uniform circular motion speed is constant but velocity is not; the centripetal acceleration v²/r = ω²r points to the centre."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "v = u + at,\\quad s = ut + \\tfrac12 at^2,\\quad v^2 = u^2 + 2as",
+       "plain": "v = u + at ; s = ut + ½at² ; v² = u² + 2as"
+      },
+      {
+       "type": "equation",
+       "latex": "R = \\dfrac{u^2 \\sin 2\\theta}{g},\\quad H = \\dfrac{u^2\\sin^2\\theta}{2g},\\quad T = \\dfrac{2u\\sin\\theta}{g}",
+       "plain": "R = u² sin 2θ / g ; H = u² sin²θ / 2g ; T = 2u sin θ / g"
+      },
+      {
+       "type": "equation",
+       "latex": "a_c = \\dfrac{v^2}{r} = \\omega^2 r",
+       "plain": "centripetal acceleration = v²/r = ω²r"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Using s = ut + ½at² when the acceleration changes.",
+       "fix": "Integrate a(t) or v(t) instead; the equations need constant acceleration."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Taking the velocity at the top of a projectile's path as zero.",
+       "fix": "Only the vertical component is zero; the horizontal component u cosθ remains."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "A ball is thrown up and returns to the hand. What are its average velocity and average speed?",
+       "answer": "Average velocity is zero (zero displacement); average speed is total distance over time, which is positive."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For graph questions, read slope and area first: slope of x-t is velocity, slope of v-t is acceleration, area under v-t is displacement."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Two projectiles are launched at 30° and 60° with the same speed. Their ranges are",
+    "options": [
+     {
+      "id": "A",
+      "text": "equal"
+     },
+     {
+      "id": "B",
+      "text": "in the ratio 1 : 2"
+     },
+     {
+      "id": "C",
+      "text": "in the ratio 1 : √3"
+     },
+     {
+      "id": "D",
+      "text": "in the ratio √3 : 1"
+     }
+    ],
+    "correct": "A",
+    "explanation": "R depends on sin 2θ, and sin 60° = sin 120°, so complementary angles give equal ranges."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

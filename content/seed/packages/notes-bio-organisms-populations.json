@@ -1,0 +1,175 @@
+{
+ "lesson": {
+  "id": "notes-bio-organisms-populations",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.ORGANISMS_POPULATIONS",
+  "title": "Organisms and Populations",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A population is a group of the same species in an area. Its size changes with births, deaths, immigration and emigration, and its members interact with other species in ways that help, harm or have no effect."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "population interactions: mutualism, competition, predation, parasitism",
+        "population attributes: growth, birth rate and death rate, age distribution"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Exponential growth: dN/dt = rN (J-shaped curve) when resources are unlimited.",
+        "Logistic growth: dN/dt = rN(K − N)/K (S-shaped curve), levelling off at the carrying capacity K.",
+        "Age pyramids: expanding (triangular), stable (bell-shaped), declining (urn-shaped).",
+        "Mutualism (+,+): lichens, mycorrhizae; commensalism (+,0): orchid on mango, barnacles on whale; amensalism (−,0); competition (−,−); predation and parasitism (+,−).",
+        "Gause's competitive exclusion principle: two closely related species competing for the same resource cannot coexist indefinitely."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Carrying capacity",
+       "text": "The maximum population an environment can support."
+      },
+      {
+       "type": "definition",
+       "term": "Brood parasitism",
+       "text": "A parasitic bird lays eggs in a host's nest so the host raises its young (cuckoo and crow)."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling the orchid on a mango tree a parasite.",
+       "fix": "It is an epiphyte using the tree for support: commensalism."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting exponential growth forever in nature.",
+       "fix": "Limited resources make growth logistic, levelling at K."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "A population of 20 lotus plants grows by 8 in a year. What is its birth rate?",
+       "answer": "8/20 = 0.4 per plant per year."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Make a (+, −, 0) table of interactions with two examples each; it covers the most common question types."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The interaction in which one species benefits and the other is neither harmed nor benefited is",
+    "options": [
+     {
+      "id": "A",
+      "text": "commensalism"
+     },
+     {
+      "id": "B",
+      "text": "mutualism"
+     },
+     {
+      "id": "C",
+      "text": "amensalism"
+     },
+     {
+      "id": "D",
+      "text": "parasitism"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Commensalism is (+, 0), as with barnacles on a whale."
+   },
+   "flashcards": [
+    {
+     "front": "Carrying capacity",
+     "back": "The maximum population an environment can support."
+    },
+    {
+     "front": "Brood parasitism",
+     "back": "A parasitic bird lays eggs in a host's nest so the host raises its young (cuckoo and crow)."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

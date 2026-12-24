@@ -1,0 +1,178 @@
+{
+ "lesson": {
+  "id": "notes-che-thermo",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.THERMO",
+  "title": "Chemical Thermodynamics",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Enthalpy tracks heat at constant pressure; entropy measures the spread of energy. Gibbs energy ΔG = ΔH − TΔS combines both and decides spontaneity: a process is spontaneous when ΔG < 0."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "system and surroundings",
+        "extensive and intensive properties",
+        "state functions",
+        "types of processes",
+        "first law of thermodynamics",
+        "work, heat, internal energy and enthalpy",
+        "heat capacity and molar heat capacity",
+        "Hess's law of constant heat summation",
+        "enthalpies of bond dissociation, combustion, formation, atomisation, sublimation, phase transition, hydration, ionisation and solution",
+        "second law, spontaneity, entropy",
+        "Gibbs energy change for spontaneous and non-spontaneous processes",
+        "Gibbs energy change and equilibrium constant"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "ΔU = q + w (chemistry sign convention: work done on the system is positive).",
+        "ΔH = ΔU + Δn_g RT for reactions with gases.",
+        "Hess's law: ΔH for a reaction is the same whatever the path; add and subtract equations like algebra.",
+        "ΔH(reaction) = Σ bond energies broken − Σ bond energies formed.",
+        "ΔH < 0 and ΔS > 0: spontaneous at all temperatures; ΔH > 0 and ΔS < 0: never spontaneous.",
+        "ΔG° = −RT ln K = −2.303 RT log K."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\Delta G = \\Delta H - T\\Delta S,\\qquad \\Delta G^\\circ = -RT\\ln K",
+       "plain": "Gibbs energy ; relation with K"
+      },
+      {
+       "type": "equation",
+       "latex": "\\Delta H = \\Delta U + \\Delta n_g RT",
+       "plain": "enthalpy and internal energy"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Using the physics sign convention for work.",
+       "fix": "In chemistry, ΔU = q + w with w positive when work is done on the system."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Counting liquid and solid moles in Δn_g.",
+       "fix": "Δn_g counts only gaseous moles."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Is a reaction with ΔH = +40 kJ and ΔS = +100 J/K spontaneous at 300 K?",
+       "answer": "ΔG = 40 − 300 × 0.1 = +10 kJ, so no; it becomes spontaneous above 400 K."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Standard enthalpy of formation of an element in its standard state is zero; use this to spot traps in ΔH_f data tables."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "For the reaction N₂(g) + 3H₂(g) → 2NH₃(g), Δn_g is",
+    "options": [
+     {
+      "id": "A",
+      "text": "−2"
+     },
+     {
+      "id": "B",
+      "text": "+2"
+     },
+     {
+      "id": "C",
+      "text": "−4"
+     },
+     {
+      "id": "D",
+      "text": "0"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Δn_g = 2 − (1 + 3) = −2."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

@@ -1,0 +1,178 @@
+{
+ "lesson": {
+  "id": "notes-bio-morphology",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.MORPHOLOGY",
+  "title": "Morphology of Flowering Plants",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Roots, stems and leaves are modified for storage, support and protection, and flowers are modified shoots for reproduction. Floral formulae and diagrams summarise a flower's structure."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "morphology and modifications of root, stem and leaf",
+        "inflorescence (racemose and cymose)",
+        "flower",
+        "fruit and seed",
+        "families listed in the official syllabus: Malvaceae, Cruciferae, Leguminosae, Compositae and Gramineae (dealt with along with the relevant practical)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Tap root in dicots, fibrous root in monocots; modified roots: storage (carrot), prop (banyan), stilt (maize), pneumatophores (Rhizophora).",
+        "Stem modifications: tuber (potato), rhizome (ginger), corm (Colocasia), tendril (cucumber), thorn (Bougainvillea).",
+        "Phyllotaxy: alternate, opposite, whorled. Venation: reticulate in dicots, parallel in monocots.",
+        "Placentation types: marginal (pea), axile (tomato), parietal (mustard), free central (Dianthus), basal (sunflower).",
+        "Leguminosae (Fabaceae): zygomorphic flowers, papilionaceous corolla, diadelphous stamens (9 + 1). Cruciferae (Brassicaceae): four petals in a cross, tetradynamous stamens. Malvaceae: monadelphous stamens. Compositae (Asteraceae): head inflorescence of ray and disc florets. Gramineae (Poaceae): spikelets, a single-seeded caryopsis fruit."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Hypogynous flower",
+       "text": "A flower with a superior ovary, the other parts attached below it (mustard)."
+      },
+      {
+       "type": "definition",
+       "term": "Inflorescence",
+       "text": "The arrangement of flowers on the floral axis: racemose (growing apex) or cymose (apex ends in a flower)."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling potato a modified root.",
+       "fix": "It is a stem tuber; the 'eyes' are nodes with buds."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling sweet potato a stem.",
+       "fix": "Sweet potato is a storage root."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "What is aestivation and which type is seen in pea?",
+       "answer": "The arrangement of sepals or petals in the bud; pea shows vexillary aestivation."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Practise the distinguishing feature of each listed family (stamens, corolla, fruit); questions often give a feature and ask for the family."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Axile placentation is found in",
+    "options": [
+     {
+      "id": "A",
+      "text": "tomato"
+     },
+     {
+      "id": "B",
+      "text": "pea"
+     },
+     {
+      "id": "C",
+      "text": "mustard"
+     },
+     {
+      "id": "D",
+      "text": "sunflower"
+     }
+    ],
+    "correct": "A",
+    "explanation": "In tomato the placenta is central and ovules attach to it in a multilocular ovary."
+   },
+   "flashcards": [
+    {
+     "front": "Hypogynous flower",
+     "back": "A flower with a superior ovary, the other parts attached below it (mustard)."
+    },
+    {
+     "front": "Inflorescence",
+     "back": "The arrangement of flowers on the floral axis: racemose (growing apex) or cymose (apex ends in a flower)."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

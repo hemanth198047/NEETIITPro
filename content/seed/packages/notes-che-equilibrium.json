@@ -1,0 +1,187 @@
+{
+ "lesson": {
+  "id": "notes-che-equilibrium",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.EQUILIBRIUM",
+  "title": "Equilibrium",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "At equilibrium the forward and reverse rates are equal and concentrations stop changing. Le Chatelier's principle predicts how the position shifts when conditions change."
+      },
+      {
+       "type": "p",
+       "text": "Ionic equilibrium applies the same law to acids, bases and sparingly soluble salts."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "equilibrium in physical and chemical processes",
+        "law of mass action",
+        "Kp, Kc and their relation",
+        "reaction quotient",
+        "factors affecting equilibrium and Le Chatelier's principle",
+        "ionic equilibrium: weak and strong electrolytes",
+        "acid-base concepts (Arrhenius, Brønsted-Lowry, Lewis)",
+        "ionisation of acids and bases, ionic product of water, pH scale",
+        "common ion effect",
+        "hydrolysis of salts",
+        "buffer solutions",
+        "solubility product"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Kp = Kc(RT)^Δn_g.",
+        "Q < K: reaction goes forward; Q > K: it goes backward.",
+        "Only temperature changes the value of K; pressure, concentration and catalysts do not.",
+        "Kw = [H⁺][OH⁻] = 10⁻¹⁴ at 298 K; pH + pOH = 14.",
+        "Buffer pH (Henderson): pH = pKa + log([salt]/[acid]).",
+        "Precipitation occurs when the ionic product exceeds Ksp; for AB₂, Ksp = 4s³."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "K_p = K_c(RT)^{\\Delta n_g}",
+       "plain": "relation between Kp and Kc"
+      },
+      {
+       "type": "equation",
+       "latex": "\\text{pH} = \\text{p}K_a + \\log\\dfrac{[\\text{salt}]}{[\\text{acid}]}",
+       "plain": "Henderson-Hasselbalch equation"
+      },
+      {
+       "type": "equation",
+       "latex": "K_{sp}(AB_2) = 4s^3",
+       "plain": "solubility product of an AB₂ salt"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Thinking a catalyst shifts equilibrium.",
+       "fix": "A catalyst speeds both directions equally; equilibrium is reached sooner but at the same position."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Taking pH of 10⁻⁸ M HCl as 8.",
+       "fix": "Water's own 10⁻⁷ M H⁺ dominates: pH is slightly below 7 (about 6.98)."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "What happens to the solubility of AgCl if NaCl is added?",
+       "answer": "It falls because of the common ion effect."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For salt hydrolysis remember: strong acid + weak base gives an acidic solution, weak acid + strong base a basic one."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The pH of a 0.001 M NaOH solution at 298 K is",
+    "options": [
+     {
+      "id": "A",
+      "text": "11"
+     },
+     {
+      "id": "B",
+      "text": "3"
+     },
+     {
+      "id": "C",
+      "text": "10"
+     },
+     {
+      "id": "D",
+      "text": "12"
+     }
+    ],
+    "correct": "A",
+    "explanation": "pOH = 3, so pH = 14 − 3 = 11."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

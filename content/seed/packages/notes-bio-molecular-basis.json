@@ -1,0 +1,183 @@
+{
+ "lesson": {
+  "id": "notes-bio-molecular-basis",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.MOLECULAR_BASIS",
+  "title": "Molecular Basis of Inheritance",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "DNA stores genetic information in its base sequence. It copies itself semi-conservatively, is transcribed into RNA and translated into protein (the central dogma), and genes are switched on and off as needed."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "search for genetic material and DNA as genetic material",
+        "structure of DNA and RNA",
+        "DNA packaging",
+        "DNA replication",
+        "central dogma",
+        "transcription, genetic code, translation",
+        "gene expression and regulation: lac operon",
+        "genome, Human Genome Project and its goals",
+        "DNA fingerprinting"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Griffith (transformation), Avery-MacLeod-McCarty (DNA is the transforming principle), Hershey-Chase (radioactive phage experiment) proved DNA is genetic material.",
+        "Watson-Crick double helix: antiparallel strands, A-T (2 H bonds), G-C (3 H bonds), 10 base pairs per turn, 3.4 nm pitch.",
+        "Meselson and Stahl proved semi-conservative replication using ¹⁵N.",
+        "Genetic code: triplet, degenerate, unambiguous, nearly universal; AUG starts; UAA, UAG, UGA stop.",
+        "Lac operon is inducible: lactose (allolactose) binds the repressor so the structural genes z, y, a are transcribed.",
+        "DNA fingerprinting uses VNTRs (repetitive DNA) to compare individuals."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Okazaki fragments",
+       "text": "Short DNA pieces made on the lagging strand during replication, later joined by DNA ligase."
+      },
+      {
+       "type": "definition",
+       "term": "Nucleosome",
+       "text": "DNA wrapped around a histone octamer; about 200 bp per nucleosome."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying the code is ambiguous because one amino acid has several codons.",
+       "fix": "That is degeneracy; the code is unambiguous because each codon codes for only one amino acid."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking DNA polymerase works 3'→5'.",
+       "fix": "DNA polymerase adds nucleotides only in the 5'→3' direction."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "If a double-stranded DNA has 20% adenine, what is its cytosine content?",
+       "answer": "A = T = 20%, so G + C = 60% and C = 30%."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Use Chargaff's rule (A = T, G = C) for base composition numericals, and count bonds as 2 per A-T and 3 per G-C pair."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Which experiment proved that DNA replicates semi-conservatively?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Meselson and Stahl"
+     },
+     {
+      "id": "B",
+      "text": "Hershey and Chase"
+     },
+     {
+      "id": "C",
+      "text": "Griffith"
+     },
+     {
+      "id": "D",
+      "text": "Avery, MacLeod and McCarty"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Using ¹⁵N and ¹⁴N DNA in E. coli, they found hybrid DNA after one generation."
+   },
+   "flashcards": [
+    {
+     "front": "Okazaki fragments",
+     "back": "Short DNA pieces made on the lagging strand during replication, later joined by DNA ligase."
+    },
+    {
+     "front": "Nucleosome",
+     "back": "DNA wrapped around a histone octamer; about 200 bp per nucleosome."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

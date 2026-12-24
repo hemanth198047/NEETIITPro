@@ -1,0 +1,181 @@
+{
+ "lesson": {
+  "id": "notes-phy-thermodynamics",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.THERMODYNAMICS",
+  "title": "Thermodynamics",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The first law is energy conservation: heat given to a system goes partly into internal energy and partly into work, ΔQ = ΔU + ΔW."
+      },
+      {
+       "type": "p",
+       "text": "The second law says heat cannot be fully converted into work in a cycle; every real engine rejects some heat to a cold reservoir."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "thermal equilibrium and the zeroth law",
+        "heat, work and internal energy",
+        "first law of thermodynamics",
+        "isothermal and adiabatic processes",
+        "second law of thermodynamics",
+        "reversible and irreversible processes",
+        "heat engines and the Carnot engine"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Work by a gas = area under the P-V curve; positive for expansion.",
+        "Isothermal (ideal gas): ΔU = 0, so Q = W = nRT ln(V₂/V₁).",
+        "Adiabatic: Q = 0, PV^γ = constant, W = (P₁V₁ − P₂V₂)/(γ − 1).",
+        "Isochoric: W = 0, Q = nC_vΔT. Isobaric: W = PΔV, Q = nC_pΔT.",
+        "Carnot efficiency η = 1 − T₂/T₁ (kelvin); no engine between the same temperatures can do better."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\Delta Q = \\Delta U + \\Delta W",
+       "plain": "first law of thermodynamics"
+      },
+      {
+       "type": "equation",
+       "latex": "PV^{\\gamma} = \\text{constant},\\quad TV^{\\gamma-1} = \\text{constant}",
+       "plain": "adiabatic process"
+      },
+      {
+       "type": "equation",
+       "latex": "\\eta = 1 - \\dfrac{T_2}{T_1}",
+       "plain": "Carnot efficiency"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Using Celsius temperatures in η = 1 − T₂/T₁.",
+       "fix": "Always use kelvin."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking an adiabatic process keeps temperature constant.",
+       "fix": "No heat flows, so the temperature changes: it falls in expansion and rises in compression."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "In a cyclic process, what is ΔU and how is the net work found?",
+       "answer": "ΔU = 0; the net work equals the area enclosed by the cycle on the P-V diagram."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Draw the P-V diagram for any multi-step process question; signs of work and heat become obvious from it."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "A Carnot engine works between 500 K and 300 K. Its efficiency is",
+    "options": [
+     {
+      "id": "A",
+      "text": "40%"
+     },
+     {
+      "id": "B",
+      "text": "60%"
+     },
+     {
+      "id": "C",
+      "text": "25%"
+     },
+     {
+      "id": "D",
+      "text": "67%"
+     }
+    ],
+    "correct": "A",
+    "explanation": "η = 1 − 300/500 = 0.4."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

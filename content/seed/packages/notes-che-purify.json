@@ -1,0 +1,185 @@
+{
+ "lesson": {
+  "id": "notes-che-purify",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.PURIFY",
+  "title": "Purification and Characterisation of Organic Compounds",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "An organic compound must be pure before its formula can be found. The method depends on the physical property that differs between the compound and its impurities."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "purification by crystallisation, sublimation, distillation, differential extraction and chromatography",
+        "qualitative analysis: detection of nitrogen, sulphur, phosphorus and halogens",
+        "quantitative analysis (basic principles): estimation of carbon, hydrogen, nitrogen, halogens, sulphur and phosphorus",
+        "calculation of empirical and molecular formulae",
+        "numerical problems in organic quantitative analysis"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Sublimation for substances that pass directly from solid to vapour (camphor, naphthalene).",
+        "Steam distillation for steam-volatile, water-immiscible substances (aniline).",
+        "Lassaigne's test fuses the compound with sodium; N gives Prussian blue, S gives a violet colour with sodium nitroprusside, halogens give precipitates with AgNO₃.",
+        "Dumas method: % N from the volume of N₂; Kjeldahl method: % N from ammonia, but it fails for nitro, azo and ring-nitrogen compounds.",
+        "Carius method estimates halogens and sulphur."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Rf value",
+       "text": "Distance moved by the compound divided by the distance moved by the solvent front in chromatography."
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\%\\,\\text{N (Kjeldahl)} = \\dfrac{1.4\\times M\\times 2\\left(V - \\dfrac{V_1}{2}\\right)}{m}",
+       "plain": "% nitrogen from the acid used (M molarity of H₂SO₄, V its volume in mL, V₁ volume of NaOH of the same molarity used for the excess, m mass in g)"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Using the Kjeldahl method for nitrobenzene.",
+       "fix": "Nitrogen in nitro and azo groups is not converted to ammonia; use Dumas."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting Lassaigne's test to detect N in hydrazine.",
+       "fix": "There is no carbon to form cyanide, so the test fails."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which purification method separates the components of a mixture of liquids with close boiling points?",
+       "answer": "Fractional distillation."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For percentage problems write the mass of the element in the measured product (CO₂ has 12/44 carbon, H₂O has 2/18 hydrogen) and divide by the sample mass."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The Prussian blue colour in Lassaigne's test indicates",
+    "options": [
+     {
+      "id": "A",
+      "text": "nitrogen"
+     },
+     {
+      "id": "B",
+      "text": "sulphur"
+     },
+     {
+      "id": "C",
+      "text": "chlorine"
+     },
+     {
+      "id": "D",
+      "text": "phosphorus"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Sodium cyanide forms ferrocyanide, which gives ferric ferrocyanide (Prussian blue)."
+   },
+   "flashcards": [
+    {
+     "front": "Rf value",
+     "back": "Distance moved by the compound divided by the distance moved by the solvent front in chromatography."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

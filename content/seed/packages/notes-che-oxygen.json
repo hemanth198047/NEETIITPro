@@ -1,0 +1,155 @@
+{
+ "lesson": {
+  "id": "notes-che-oxygen",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.OXYGEN",
+  "title": "Organic Compounds Containing Oxygen",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The polar C=O group is attacked by nucleophiles at carbon. Aldehydes are more reactive than ketones because they are less hindered and less electron-rich at the carbonyl carbon."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "alcohols, phenols and ethers: preparation, properties and reactions",
+        "identification of primary, secondary and tertiary alcohols",
+        "mechanism of dehydration",
+        "acidic nature of phenols",
+        "electrophilic substitution of phenols",
+        "aldehydes and ketones: nature of the carbonyl group, nucleophilic addition, important reactions (with HCN, NaHSO₃, Grignard reagents, hydroxylamine, hydrazine)",
+        "oxidation and reduction",
+        "aldol condensation, Cannizzaro reaction, haloform reaction",
+        "chemical tests to distinguish aldehydes and ketones (Tollens', Fehling's)",
+        "carboxylic acids: acidic strength and factors affecting it"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Lucas test: tertiary alcohols turn cloudy at once, secondary in about 5 minutes, primary not at room temperature.",
+        "Phenol is acidic (resonance-stabilised phenoxide); −NO₂ at ortho/para makes it more acidic.",
+        "Aldol condensation needs an α-hydrogen; Cannizzaro needs no α-hydrogen (HCHO, PhCHO) and strong base.",
+        "Iodoform test is positive for CH₃CO− groups and for CH₃CH(OH)− (ethanol, isopropanol, acetone).",
+        "Tollens' and Fehling's reagents are reduced by aldehydes, not by ketones (Fehling's not by aromatic aldehydes).",
+        "Carboxylic acid strength rises with electron-withdrawing groups: CF₃COOH > CCl₃COOH > CH₃COOH."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Expecting benzaldehyde to give aldol condensation with itself.",
+       "fix": "It has no α-hydrogen; with strong base it gives the Cannizzaro reaction."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling phenol a stronger acid than acetic acid.",
+       "fix": "Acetic acid (pKa ≈ 4.8) is stronger than phenol (pKa ≈ 10)."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which test distinguishes ethanol from methanol?",
+       "answer": "The iodoform test: ethanol gives yellow CHI₃, methanol does not."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Build a one-page map of named reactions (aldol, Cannizzaro, Reimer-Tiemann, Kolbe, Clemmensen, Wolff-Kishner, HVZ) with reagent and product."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Which compound gives a positive iodoform test?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Propan-2-ol"
+     },
+     {
+      "id": "B",
+      "text": "Propan-1-ol"
+     },
+     {
+      "id": "C",
+      "text": "Methanol"
+     },
+     {
+      "id": "D",
+      "text": "Benzyl alcohol"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Propan-2-ol has the CH₃CH(OH)− group, which is oxidised to CH₃CO− and then gives iodoform."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

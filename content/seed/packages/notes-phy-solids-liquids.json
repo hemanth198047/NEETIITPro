@@ -1,0 +1,186 @@
+{
+ "lesson": {
+  "id": "notes-phy-solids-liquids",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.SOLIDS_LIQUIDS",
+  "title": "Properties of Solids and Liquids",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Solids resist deformation (elasticity), liquids resist flow (viscosity) and their surfaces behave like stretched membranes (surface tension). Energy conservation for flowing fluids gives Bernoulli's equation."
+      },
+      {
+       "type": "p",
+       "text": "Heat flows from hot to cold by conduction, convection and radiation; calorimetry is simply heat lost = heat gained."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "elastic behaviour, stress-strain relation, Hooke's law",
+        "Young's modulus, bulk modulus, modulus of rigidity",
+        "pressure due to a fluid column, Pascal's law and its applications",
+        "effect of gravity on fluid pressure",
+        "viscosity, Stokes' law, terminal velocity",
+        "streamline and turbulent flow, critical velocity",
+        "Bernoulli's principle and its applications",
+        "surface energy and surface tension, angle of contact, excess pressure across a curved surface, capillary rise",
+        "heat, temperature, thermal expansion",
+        "specific heat capacity, calorimetry, change of state, latent heat",
+        "conduction, convection and radiation"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Young's modulus Y = (F/A)/(Δl/l); elongation of a wire Δl = Fl/(AY).",
+        "Terminal velocity of a sphere: v = 2r²(ρ − σ)g / 9η.",
+        "Bernoulli: P + ½ρv² + ρgh is constant along a streamline; continuity: A₁v₁ = A₂v₂.",
+        "Capillary rise h = 2T cosθ / (rρg); excess pressure inside a drop 2T/r, inside a soap bubble 4T/r.",
+        "Heat Q = mcΔT for heating, Q = mL for a change of state at constant temperature.",
+        "Conduction rate H = kAΔT/L; Stefan's law: radiated power ∝ T⁴; Wien's law: λ_max T = constant."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "P + \\tfrac12\\rho v^2 + \\rho g h = \\text{constant}",
+       "plain": "Bernoulli's equation"
+      },
+      {
+       "type": "equation",
+       "latex": "v_t = \\dfrac{2r^2(\\rho - \\sigma)g}{9\\eta}",
+       "plain": "terminal velocity (Stokes' law)"
+      },
+      {
+       "type": "equation",
+       "latex": "h = \\dfrac{2T\\cos\\theta}{r\\rho g}",
+       "plain": "capillary rise"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Using 2T/r for a soap bubble.",
+       "fix": "A bubble has two surfaces, so the excess pressure is 4T/r."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Applying Bernoulli's equation between points on different streamlines in a turbulent flow.",
+       "fix": "It holds along a streamline for steady, incompressible, non-viscous flow."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why does a hydraulic lift multiply force?",
+       "answer": "Pascal's law: the same pressure acts on both pistons, so F₂ = F₁ A₂/A₁."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For calorimetry mixtures, first check whether all the ice melts (compare the heat available with mL) before writing the final equation."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Two wires of the same material have lengths in the ratio 1 : 2 and radii in the ratio 2 : 1. Under the same load their extensions are in the ratio",
+    "options": [
+     {
+      "id": "A",
+      "text": "1 : 8"
+     },
+     {
+      "id": "B",
+      "text": "1 : 4"
+     },
+     {
+      "id": "C",
+      "text": "8 : 1"
+     },
+     {
+      "id": "D",
+      "text": "2 : 1"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Δl ∝ l/r², so Δl₁/Δl₂ = (1/2) × (1/4) = 1 : 8."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

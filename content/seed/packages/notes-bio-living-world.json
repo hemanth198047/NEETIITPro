@@ -1,0 +1,189 @@
+{
+ "lesson": {
+  "id": "notes-bio-living-world",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.LIVING_WORLD",
+  "title": "The Living World",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Living things grow, reproduce, respond and, above all, carry out metabolism. Classification groups the huge diversity of organisms into a hierarchy so they can be named and studied."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "what is living",
+        "biodiversity",
+        "need for classification",
+        "three domains of life",
+        "taxonomy and systematics",
+        "concept of species and taxonomic hierarchy",
+        "binomial nomenclature"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Taxonomic hierarchy: kingdom → phylum (division in plants) → class → order → family → genus → species.",
+        "Binomial nomenclature (Linnaeus): genus name capitalised, species name in lower case, both italicised or underlined (Mangifera indica).",
+        "Metabolism and cellular organisation are defining features of life; growth and reproduction are not, since they have exceptions (mules, worker bees).",
+        "Taxonomic aids: herbarium, botanical garden, museum, zoological park, key.",
+        "The three domains are Bacteria, Archaea and Eukarya."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Species",
+       "text": "A group of individuals with fundamental similarities that can interbreed to produce fertile offspring."
+      },
+      {
+       "type": "definition",
+       "term": "Taxon",
+       "text": "Any unit of classification at any level, such as a genus or a family."
+      },
+      {
+       "type": "definition",
+       "term": "Key",
+       "text": "A taxonomic aid of paired contrasting statements (couplets) used to identify organisms."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling growth a defining property of living things.",
+       "fix": "Crystals and mountains 'grow' by accumulation; metabolism is the defining property."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing the species name with a capital letter.",
+       "fix": "Only the genus starts with a capital letter: Homo sapiens."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which taxonomic category has the greatest number of common characteristics?",
+       "answer": "Species (the lowest category)."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn the families and orders of the standard examples in the NCERT table (man, housefly, mango, wheat); they are asked directly."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Which is the correct way to write the scientific name of the mango?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Mangifera indica"
+     },
+     {
+      "id": "B",
+      "text": "Mangifera Indica"
+     },
+     {
+      "id": "C",
+      "text": "mangifera indica"
+     },
+     {
+      "id": "D",
+      "text": "MANGIFERA INDICA"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Genus capitalised, species in lower case, the whole name italicised."
+   },
+   "flashcards": [
+    {
+     "front": "Species",
+     "back": "A group of individuals with fundamental similarities that can interbreed to produce fertile offspring."
+    },
+    {
+     "front": "Taxon",
+     "back": "Any unit of classification at any level, such as a genus or a family."
+    },
+    {
+     "front": "Key",
+     "back": "A taxonomic aid of paired contrasting statements (couplets) used to identify organisms."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

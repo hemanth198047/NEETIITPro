@@ -1,0 +1,187 @@
+{
+ "lesson": {
+  "id": "notes-phy-magnetic",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.MAGNETIC",
+  "title": "Magnetic Effects of Current and Magnetism",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Moving charges create magnetic fields and feel magnetic forces. The force F = q(v × B) is always perpendicular to the velocity, so it bends the path but never changes the speed."
+      },
+      {
+       "type": "p",
+       "text": "A current loop behaves like a tiny bar magnet with magnetic moment m = NIA."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Biot-Savart law and the field of a circular loop",
+        "Ampere's law and fields of a straight wire and a solenoid",
+        "force on a moving charge in uniform magnetic and electric fields",
+        "force on a current-carrying conductor",
+        "force between two parallel currents, definition of the ampere",
+        "torque on a current loop",
+        "moving coil galvanometer, its sensitivity and conversion to ammeter and voltmeter",
+        "current loop as a magnetic dipole, magnetic moment",
+        "bar magnet as an equivalent solenoid, field lines",
+        "magnetic field due to a dipole",
+        "torque on a dipole in a uniform field",
+        "para-, dia- and ferromagnetic substances",
+        "effect of temperature on magnetic properties"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Long straight wire B = μ₀I/2πr; centre of a loop B = μ₀I/2R; long solenoid B = μ₀nI.",
+        "Radius of a charged particle's circle r = mv/qB; period 2πm/qB does not depend on speed.",
+        "Parallel currents attract; antiparallel currents repel: F/l = μ₀I₁I₂/2πd.",
+        "Galvanometer to ammeter: small shunt in parallel, S = I_gG/(I − I_g). To voltmeter: large resistance in series, R = V/I_g − G.",
+        "Diamagnets are weakly repelled; paramagnets weakly attracted (χ ∝ 1/T, Curie's law); ferromagnets strongly attracted below the Curie temperature."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\vec F = q(\\vec v \\times \\vec B),\\qquad r = \\dfrac{mv}{qB}",
+       "plain": "magnetic Lorentz force ; radius of circular path"
+      },
+      {
+       "type": "equation",
+       "latex": "B = \\dfrac{\\mu_0 I}{2\\pi r},\\qquad B = \\mu_0 n I",
+       "plain": "straight wire ; solenoid"
+      },
+      {
+       "type": "equation",
+       "latex": "\\vec\\tau = \\vec m \\times \\vec B,\\quad m = NIA",
+       "plain": "torque on a current loop"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying a magnetic field does work on a moving charge.",
+       "fix": "The force is perpendicular to the velocity, so the work is zero and the kinetic energy is unchanged."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Connecting the shunt in series to make an ammeter.",
+       "fix": "The shunt goes in parallel; the series resistance is for a voltmeter."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "A proton and an alpha particle enter the same field with equal kinetic energy. Compare their radii.",
+       "answer": "r = √(2mK)/qB; the alpha has 4 times the mass and 2 times the charge, so the radii are equal."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Use the right-hand rules carefully and write the direction of every field before adding magnitudes; sign errors cost more marks than algebra."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The magnetic field at the centre of a circular loop of radius R carrying current I is",
+    "options": [
+     {
+      "id": "A",
+      "text": "μ₀I/2R"
+     },
+     {
+      "id": "B",
+      "text": "μ₀I/2πR"
+     },
+     {
+      "id": "C",
+      "text": "μ₀I/4R"
+     },
+     {
+      "id": "D",
+      "text": "μ₀IR/2"
+     }
+    ],
+    "correct": "A",
+    "explanation": "From Biot-Savart, every element contributes μ₀I dl/4πR², which sums to μ₀I/2R."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

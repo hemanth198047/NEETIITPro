@@ -1,0 +1,175 @@
+{
+ "lesson": {
+  "id": "notes-phy-gravitation",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.GRAVITATION",
+  "title": "Gravitation",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Every pair of masses attracts with F = Gm₁m₂/r². Near the Earth this gives g = GM/R² ≈ 9.8 m/s²."
+      },
+      {
+       "type": "p",
+       "text": "A satellite is in continuous free fall: gravity supplies exactly the centripetal force needed for its circular orbit."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "universal law of gravitation",
+        "acceleration due to gravity and its variation with altitude and depth",
+        "Kepler's laws of planetary motion",
+        "gravitational potential energy and potential",
+        "escape velocity",
+        "motion of a satellite, orbital velocity, time period and energy of a satellite"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Height h (h ≪ R): g' ≈ g(1 − 2h/R). Depth d: g' = g(1 − d/R); g is zero at the centre.",
+        "Kepler's third law: T² ∝ r³.",
+        "Escape velocity vₑ = √(2GM/R) = √(2gR) ≈ 11.2 km/s for Earth; it does not depend on the mass of the body.",
+        "Orbital velocity v₀ = √(GM/r); near the surface vₑ = √2 v₀.",
+        "Satellite energy: KE = GMm/2r, PE = −GMm/r, total = −GMm/2r."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "F = \\dfrac{Gm_1m_2}{r^2},\\qquad g = \\dfrac{GM}{R^2}",
+       "plain": "F = G m₁ m₂ / r² ; g = GM / R²"
+      },
+      {
+       "type": "equation",
+       "latex": "v_e = \\sqrt{\\dfrac{2GM}{R}},\\qquad v_o = \\sqrt{\\dfrac{GM}{r}}",
+       "plain": "escape velocity √(2GM/R) ; orbital velocity √(GM/r)"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Using g(1 − 2h/R) for large heights.",
+       "fix": "For h comparable to R use g' = g R²/(R + h)²."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking astronauts float because gravity is zero in orbit.",
+       "fix": "Gravity is about 90% of surface g there; they float because they and the station fall together."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "How does escape velocity change if a planet has the same density as Earth but twice the radius?",
+       "answer": "vₑ ∝ R√ρ, so it doubles."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Most numericals reduce to the ratio forms g ∝ M/R², vₑ ∝ √(M/R), T ∝ r^(3/2): work with ratios, not values of G."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "If the radius of a satellite's orbit is made four times larger, its period becomes",
+    "options": [
+     {
+      "id": "A",
+      "text": "8 times"
+     },
+     {
+      "id": "B",
+      "text": "4 times"
+     },
+     {
+      "id": "C",
+      "text": "2 times"
+     },
+     {
+      "id": "D",
+      "text": "16 times"
+     }
+    ],
+    "correct": "A",
+    "explanation": "T² ∝ r³, so T ∝ r^(3/2) = 4^(3/2) = 8."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

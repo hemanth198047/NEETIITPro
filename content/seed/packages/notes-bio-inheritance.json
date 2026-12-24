@@ -1,0 +1,185 @@
+{
+ "lesson": {
+  "id": "notes-bio-inheritance",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.INHERITANCE",
+  "title": "Principles of Inheritance and Variation",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Genes come in alleles that segregate into gametes (law of segregation) and, if on different chromosomes, assort independently. Many traits deviate from Mendel's simple ratios through dominance relationships, linkage and multiple genes."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "heredity and variation",
+        "Mendelian inheritance",
+        "deviations from Mendelism: incomplete dominance, co-dominance, multiple alleles and inheritance of blood groups, pleiotropy",
+        "elementary idea of polygenic inheritance",
+        "chromosome theory of inheritance",
+        "chromosomes and genes",
+        "sex determination in humans, birds and honey bee",
+        "linkage and crossing over",
+        "sex-linked inheritance: haemophilia, colour blindness",
+        "Mendelian disorders in humans: thalassaemia",
+        "chromosomal disorders in humans: Down's syndrome, Turner's and Klinefelter's syndromes"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Monohybrid F₂: 3 : 1 phenotype, 1 : 2 : 1 genotype. Dihybrid F₂: 9 : 3 : 3 : 1.",
+        "Incomplete dominance (snapdragon flower colour) gives 1 : 2 : 1 phenotypes; co-dominance (ABO blood group, IA IB) shows both alleles.",
+        "Linked genes on the same chromosome are inherited together; recombination frequency measures the distance between them (Morgan, Sturtevant).",
+        "Haemophilia and colour blindness are X-linked recessive: more common in males, passed from carrier mothers.",
+        "Down's syndrome: trisomy 21; Klinefelter's: XXY; Turner's: XO.",
+        "Sex determination: XX-XY in humans; ZW-ZZ in birds (females ZW); haplodiploidy in honey bees."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Test cross",
+       "text": "Crossing an organism of dominant phenotype with a homozygous recessive to find its genotype."
+      },
+      {
+       "type": "definition",
+       "term": "Pleiotropy",
+       "text": "One gene affecting several traits, as in phenylketonuria."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying a son can inherit X-linked colour blindness from his father.",
+       "fix": "A son gets his X chromosome from his mother."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting a 3 : 1 ratio in incomplete dominance.",
+       "fix": "The F₂ phenotype ratio is 1 : 2 : 1, the same as the genotype ratio."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "A man with blood group A and a woman with blood group B have a child with group O. What are the parents' genotypes?",
+       "answer": "IAi and IBi."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For pedigree questions, first decide whether the trait is dominant or recessive, then autosomal or X-linked; two clear families usually settle it."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The genotypic ratio in the F₂ of a monohybrid cross is",
+    "options": [
+     {
+      "id": "A",
+      "text": "1 : 2 : 1"
+     },
+     {
+      "id": "B",
+      "text": "3 : 1"
+     },
+     {
+      "id": "C",
+      "text": "9 : 3 : 3 : 1"
+     },
+     {
+      "id": "D",
+      "text": "1 : 1"
+     }
+    ],
+    "correct": "A",
+    "explanation": "TT : Tt : tt = 1 : 2 : 1."
+   },
+   "flashcards": [
+    {
+     "front": "Test cross",
+     "back": "Crossing an organism of dominant phenotype with a homozygous recessive to find its genotype."
+    },
+    {
+     "front": "Pleiotropy",
+     "back": "One gene affecting several traits, as in phenylketonuria."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

@@ -1,0 +1,168 @@
+{
+ "lesson": {
+  "id": "notes-mat-sequences",
+  "version": 1,
+  "subject": "MATHEMATICS",
+  "conceptCode": "MAT.U.SEQUENCES",
+  "title": "Sequence and Series",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "In an AP consecutive terms differ by a constant; in a GP they have a constant ratio. Their sum formulas answer most series questions, and AM ≥ GM gives quick bounds."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "arithmetic and geometric progressions",
+        "insertion of arithmetic and geometric means between two numbers",
+        "relation between AM and GM"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "AP: aₙ = a + (n − 1)d; Sₙ = n/2 [2a + (n − 1)d].",
+        "GP: aₙ = arⁿ⁻¹; Sₙ = a(rⁿ − 1)/(r − 1); infinite sum a/(1 − r) when |r| < 1.",
+        "AM ≥ GM ≥ HM for positive numbers; equality only when the numbers are equal.",
+        "For two numbers, G² = A × H.",
+        "Σk = n(n + 1)/2; Σk² = n(n + 1)(2n + 1)/6; Σk³ = [n(n + 1)/2]²."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "S_n = \\dfrac n2\\,[2a + (n-1)d],\\qquad S_n = \\dfrac{a(r^n-1)}{r-1}",
+       "plain": "sum of an AP ; sum of a GP"
+      },
+      {
+       "type": "equation",
+       "latex": "\\dfrac{a+b}{2} \\ge \\sqrt{ab}",
+       "plain": "AM-GM inequality for positive a, b"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Using a/(1 − r) when |r| ≥ 1.",
+       "fix": "An infinite GP converges only for |r| < 1."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Applying AM ≥ GM to negative numbers.",
+       "fix": "The inequality needs non-negative numbers."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "What is the minimum value of x + 1/x for x > 0?",
+       "answer": "2, by AM ≥ GM, reached at x = 1."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "When three numbers are in AP, take them as a − d, a, a + d; in GP, as a/r, a, ar; the sums and products simplify at once."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The sum of the infinite GP 1 + 1/3 + 1/9 + ... is",
+    "options": [
+     {
+      "id": "A",
+      "text": "3/2"
+     },
+     {
+      "id": "B",
+      "text": "3"
+     },
+     {
+      "id": "C",
+      "text": "2"
+     },
+     {
+      "id": "D",
+      "text": "4/3"
+     }
+    ],
+    "correct": "A",
+    "explanation": "a/(1 − r) = 1/(1 − 1/3) = 3/2."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

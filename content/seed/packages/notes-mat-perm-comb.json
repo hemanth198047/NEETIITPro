@@ -1,0 +1,164 @@
+{
+ "lesson": {
+  "id": "notes-mat-perm-comb",
+  "version": 1,
+  "subject": "MATHEMATICS",
+  "conceptCode": "MAT.U.PERM_COMB",
+  "title": "Permutations and Combinations",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Order matters for permutations and not for combinations. Most counting problems are solved by breaking the task into stages and multiplying, or into cases and adding."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "fundamental principle of counting",
+        "permutation as an arrangement and combination as a selection",
+        "meaning of P(n, r) and C(n, r)",
+        "simple applications"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "ⁿPᵣ = n!/(n − r)!; ⁿCᵣ = n!/(r!(n − r)!).",
+        "ⁿCᵣ = ⁿC₍ₙ₋ᵣ₎; ⁿCᵣ + ⁿC₍ᵣ₋₁₎ = ⁽ⁿ⁺¹⁾Cᵣ.",
+        "Arrangements of n objects with p alike of one kind, q of another: n!/(p! q!).",
+        "Circular arrangements of n distinct objects: (n − 1)!; necklace (flip allowed): (n − 1)!/2.",
+        "Number of ways to distribute n identical objects among r people: ⁽ⁿ⁺ʳ⁻¹⁾C₍ᵣ₋₁₎."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "{}^nP_r = \\dfrac{n!}{(n-r)!},\\qquad {}^nC_r = \\dfrac{n!}{r!\\,(n-r)!}",
+       "plain": "permutations and combinations"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Multiplying when the cases are alternatives.",
+       "fix": "Use 'and' → multiply, 'or' → add."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Counting circular arrangements as n!.",
+       "fix": "Rotations are the same arrangement: (n − 1)!."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "How many diagonals does a polygon with n sides have?",
+       "answer": "ⁿC₂ − n = n(n − 3)/2."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For 'at least one' questions, subtract the 'none' case from the total; it is usually far shorter."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The number of ways to arrange the letters of the word LEVEL is",
+    "options": [
+     {
+      "id": "A",
+      "text": "30"
+     },
+     {
+      "id": "B",
+      "text": "120"
+     },
+     {
+      "id": "C",
+      "text": "60"
+     },
+     {
+      "id": "D",
+      "text": "20"
+     }
+    ],
+    "correct": "A",
+    "explanation": "5!/(2! 2!) = 30 (two Ls and two Es)."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

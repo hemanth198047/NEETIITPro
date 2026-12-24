@@ -3,6 +3,9 @@
 ## Rename and launcher (read first)
 The project name is **NEETIITPro** (identifiers `neetiitpro`). Start everything with `node scripts/run.mjs start` (see `docs/RUNBOOK.md` section 3). Windows wrappers are untested here. Databases created under the previous project name are not used; old dumps are not compatible because migration text changed.
 
+## Update 11 in one paragraph
+Design tokens (`packages/design-tokens/tokens.json`, `node scripts/gen-tokens.mjs`) carry the brand sheet; `components/Brand.tsx` has the logo, subject badges and the progress ring; `pages/Home.tsx` holds the landing page, sign-in and student dashboard. Settings: table `platform_settings` (V023), `platform/Settings.java` (definitions, sealing, validation), `admin/SettingsModule.java` (routes), `ai/AiCatalog.java` (providers, model lists, default free model), `pages/Settings.tsx`; `App` merges saved settings over the environment at start-up. Content: edit `content/authoring/notes-*.txt` and `exams.txt`, then run `python3 scripts/gen-content.py` (writes the seed syllabi, `notes-*.json` lessons, concepts and `docs/CONTENT_COVERAGE.csv`); bump `| vN` on a note's header when it changes, because published lesson versions are never edited. V024 removed the old partial syllabus nodes. Student page: `pages/Syllabus.tsx`.
+
 ## Update 10 in one line
 Compose projects are named in the files (`name:`); `adoptOldProject` in run.mjs moves pre-update-10 stacks ("infra", "prod") once. Ports: `portFree`/`findFreePort` in run.mjs; chosen dev ports live in `.run/dev-port` and `.run/dev-db-port`.
 

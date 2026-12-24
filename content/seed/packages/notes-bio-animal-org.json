@@ -1,0 +1,178 @@
+{
+ "lesson": {
+  "id": "notes-bio-animal-org",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.ANIMAL_ORG",
+  "title": "Structural Organisation in Animals",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Animal bodies are made of four tissue types: epithelial, connective, muscular and neural. The frog shows how these tissues build organ systems in a vertebrate that lives both in water and on land."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "animal tissues: epithelial, connective, muscular and neural",
+        "morphology, anatomy and functions of the digestive, circulatory, respiratory, nervous and reproductive systems of the frog (the official text says \"an insect (Frog)\"",
+        "NCERT studies the frog), brief account only"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Epithelium: squamous (air sacs of lungs), cuboidal (kidney tubules), columnar (stomach lining), ciliated (bronchioles); glands are modified epithelium.",
+        "Connective tissue includes loose and dense connective tissue, cartilage, bone and blood; muscle is skeletal (striated, voluntary), smooth or cardiac (striated, involuntary, intercalated discs).",
+        "The Indian bullfrog (Hoplobatrachus tigerinus) is cold-blooded and shows aestivation in summer and hibernation in winter.",
+        "Frogs breathe through the skin in water (cutaneous respiration) and through lungs and the buccal cavity on land.",
+        "The heart has three chambers (two atria, one ventricle) with a sinus venosus and conus arteriosus; hepatic and renal portal systems are present; red blood cells are nucleated.",
+        "Excretion is ureotelic through kidneys; the cloaca receives the gut, urinary and reproductive ducts. Males have vocal sacs and a copulatory pad on the first digit of each forelimb.",
+        "Fertilisation is external, and the tadpole larva changes into the adult by metamorphosis."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Tight junction",
+       "text": "A junction that stops substances leaking between neighbouring epithelial cells."
+      },
+      {
+       "type": "definition",
+       "term": "Cutaneous respiration",
+       "text": "Gas exchange through the moist skin, the main mode of breathing for a frog in water."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling the frog a warm-blooded animal.",
+       "fix": "Frogs are cold-blooded (poikilothermic): body temperature follows the surroundings."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Giving the frog a four-chambered heart.",
+       "fix": "The frog heart has three chambers: two atria and one ventricle."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "How can a male frog be told apart from a female?",
+       "answer": "The male has vocal sacs and a copulatory pad on the first digit of each forelimb."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Questions here are mostly direct recall: learn tissue types with locations, and the frog facts (heart, respiration, excretion, sex differences)."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The frog heart has",
+    "options": [
+     {
+      "id": "A",
+      "text": "two atria and one ventricle"
+     },
+     {
+      "id": "B",
+      "text": "one atrium and one ventricle"
+     },
+     {
+      "id": "C",
+      "text": "two atria and two ventricles"
+     },
+     {
+      "id": "D",
+      "text": "one atrium and two ventricles"
+     }
+    ],
+    "correct": "A",
+    "explanation": "The frog heart is three-chambered; mixing of blood in the single ventricle is reduced by its spongy wall and the spiral valve."
+   },
+   "flashcards": [
+    {
+     "front": "Tight junction",
+     "back": "A junction that stops substances leaking between neighbouring epithelial cells."
+    },
+    {
+     "front": "Cutaneous respiration",
+     "back": "Gas exchange through the moist skin, the main mode of breathing for a frog in water."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

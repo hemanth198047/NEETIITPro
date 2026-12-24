@@ -1,0 +1,187 @@
+{
+ "lesson": {
+  "id": "notes-phy-optics",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.OPTICS",
+  "title": "Optics",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Ray optics treats light as straight rays: mirrors and lenses follow 1/v ± 1/u = 1/f with the sign convention. Wave optics explains what rays cannot: interference, diffraction and polarisation."
+      },
+      {
+       "type": "p",
+       "text": "Interference needs coherent sources; fringes appear where path differences are whole wavelengths (bright) or odd half wavelengths (dark)."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "reflection of light, spherical mirrors, mirror formula",
+        "refraction at plane and spherical surfaces",
+        "thin lens formula and lens maker's formula",
+        "total internal reflection and its applications",
+        "magnification, power of a lens, combination of thin lenses in contact",
+        "refraction and dispersion through a prism",
+        "microscope and astronomical telescope and their magnifying powers",
+        "wave optics: wavefront and Huygens' principle",
+        "laws of reflection and refraction using Huygens' principle",
+        "interference, Young's double-slit experiment and fringe width, coherent sources",
+        "diffraction due to a single slit, width of the central maximum",
+        "polarisation, plane polarised light, Brewster's law, uses of polarised light and Polaroids"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Mirror: 1/v + 1/u = 1/f; lens: 1/v − 1/u = 1/f (Cartesian signs).",
+        "Lens maker: 1/f = (μ − 1)(1/R₁ − 1/R₂). Power P = 1/f (in metres), in dioptres; powers add for lenses in contact.",
+        "Critical angle: sin C = 1/μ. Total internal reflection needs light going from denser to rarer medium beyond C.",
+        "Prism: minimum deviation μ = sin((A + δ_m)/2) / sin(A/2); thin prism δ = (μ − 1)A.",
+        "Fringe width β = λD/d; width of the central diffraction maximum 2λD/a.",
+        "Brewster's law: tan i_p = μ; reflected light is fully polarised. Malus's law: I = I₀cos²θ."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\dfrac{1}{v} - \\dfrac{1}{u} = \\dfrac{1}{f},\\qquad \\dfrac1f = (\\mu - 1)\\left(\\dfrac1{R_1} - \\dfrac1{R_2}\\right)",
+       "plain": "lens formula ; lens maker's formula"
+      },
+      {
+       "type": "equation",
+       "latex": "\\beta = \\dfrac{\\lambda D}{d}",
+       "plain": "fringe width in Young's experiment"
+      },
+      {
+       "type": "equation",
+       "latex": "\\tan i_p = \\mu,\\qquad I = I_0\\cos^2\\theta",
+       "plain": "Brewster's law ; Malus's law"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Mixing sign conventions within one problem.",
+       "fix": "Measure every distance from the pole or optical centre; along the incident light is positive."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking the central maximum in single-slit diffraction has the same width as the other maxima.",
+       "fix": "It is twice as wide."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "What happens to the fringe width if the whole Young's experiment is immersed in water?",
+       "answer": "λ falls to λ/μ, so β falls by the factor μ."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For telescopes and microscopes learn the normal-adjustment magnifications (m = f₀/fₑ for a telescope) and the length L = f₀ + fₑ."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Two thin lenses of power +5 D and −3 D are in contact. The focal length of the combination is",
+    "options": [
+     {
+      "id": "A",
+      "text": "50 cm"
+     },
+     {
+      "id": "B",
+      "text": "25 cm"
+     },
+     {
+      "id": "C",
+      "text": "12.5 cm"
+     },
+     {
+      "id": "D",
+      "text": "20 cm"
+     }
+    ],
+    "correct": "A",
+    "explanation": "P = +5 − 3 = +2 D, so f = 1/2 m = 50 cm."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

@@ -38,7 +38,7 @@ public final class ContentModule {
     return db.tx(c -> {
       List<Object> params = new ArrayList<>(List.of(p.userId(), p.tenantId(), p.demoContentEnabled()));
       String sql = """
-          SELECT ci.item_id, ci.subject, ci.concept_code, ci.academic_status, ci.published_version, lv.title,
+          SELECT ci.item_id, ci.subject, ci.concept_code, ci.academic_status, ci.provenance, ci.published_version, lv.title,
                  lp.status AS progress
           FROM content_items ci JOIN lesson_versions lv ON lv.lesson_id = ci.item_id AND lv.version = ci.published_version
           LEFT JOIN lesson_progress lp ON lp.lesson_id = ci.item_id AND lp.user_id = ?
@@ -50,7 +50,7 @@ public final class ContentModule {
         ObjectNode n = arr.addObject();
         n.put("id", r.str("item_id")); n.put("title", r.str("title")); n.put("subject", r.str("subject"));
         n.put("conceptCode", r.str("concept_code")); n.put("version", r.integer("published_version"));
-        n.put("academicStatus", r.str("academic_status")); n.put("progress", r.str("progress"));
+        n.put("academicStatus", r.str("academic_status")); n.put("provenance", r.str("provenance")); n.put("progress", r.str("progress"));
       }
       return Json.obj().set("lessons", arr);
     });
@@ -59,7 +59,7 @@ public final class ContentModule {
   /** Returns a learner-visible lesson version or throws 404 (never reveals invisible content). */
   public static Db.Row visibleLesson(Connection c, Principal p, String lessonId) throws Exception {
     return Db.one(c, """
-        SELECT ci.item_id, ci.subject, ci.concept_code, ci.academic_status, ci.published_version, ci.author_label, ci.license,
+        SELECT ci.item_id, ci.subject, ci.concept_code, ci.academic_status, ci.provenance, ci.published_version, ci.author_label, ci.license,
                lv.title, lv.body, lv.language
         FROM content_items ci JOIN lesson_versions lv ON lv.lesson_id = ci.item_id AND lv.version = ci.published_version
         WHERE ci.item_type = 'LESSON' AND ci.item_id = ? AND""" + VISIBLE, lessonId, p.tenantId(), p.demoContentEnabled())
@@ -96,7 +96,7 @@ public final class ContentModule {
       ObjectNode n = Json.obj();
       n.put("id", r.str("item_id")); n.put("version", r.integer("published_version")); n.put("title", title);
       n.put("subject", r.str("subject")); n.put("conceptCode", r.str("concept_code")); n.put("language", servedLang); n.put("translationNote", langNote);
-      n.put("academicStatus", r.str("academic_status")); n.put("authorLabel", r.str("author_label")); n.put("license", r.str("license"));
+      n.put("academicStatus", r.str("academic_status")); n.put("provenance", r.str("provenance")); n.put("authorLabel", r.str("author_label")); n.put("license", r.str("license"));
       n.set("body", body);
       if (english != null) n.set("english", english);
       // figures referenced by the body

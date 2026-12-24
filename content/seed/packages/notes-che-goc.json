@@ -1,0 +1,184 @@
+{
+ "lesson": {
+  "id": "notes-che-goc",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.GOC",
+  "title": "Some Basic Principles of Organic Chemistry",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Organic reactions are electrons moving from electron-rich sites (nucleophiles) to electron-poor sites (electrophiles). Inductive, resonance and hyperconjugation effects decide where electrons are and how stable intermediates are."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "tetravalency of carbon",
+        "shapes of simple molecules and hybridisation",
+        "classification by functional groups",
+        "homologous series",
+        "isomerism, structural and stereoisomerism",
+        "IUPAC nomenclature",
+        "covalent bond fission, homolytic and heterolytic",
+        "free radicals, carbocations and carbanions, their stability",
+        "electrophiles and nucleophiles",
+        "electronic displacements: inductive effect, electromeric effect, resonance and hyperconjugation",
+        "common types of organic reactions: substitution, addition, elimination and rearrangement"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Carbocation stability: 3° > 2° > 1° > methyl; benzyl and allyl cations are stabilised by resonance.",
+        "Free radical stability follows the same order; carbanion stability is the reverse.",
+        "−I groups (NO₂, CN, halogens) increase acidity of carboxylic acids; +I groups (alkyl) decrease it.",
+        "Resonance needs conjugation and planarity; resonance structures differ only in electron positions.",
+        "Hyperconjugation: more α-hydrogens means more stabilisation of carbocations and alkenes."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Electrophile",
+       "text": "An electron-deficient species that accepts an electron pair (H⁺, NO₂⁺, carbocations)."
+      },
+      {
+       "type": "definition",
+       "term": "Nucleophile",
+       "text": "An electron-rich species that donates an electron pair (OH⁻, CN⁻, NH₃)."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Taking resonance structures as real species in equilibrium.",
+       "fix": "The real molecule is a single hybrid; the structures are only representations."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Ranking carbanion stability like carbocations.",
+       "fix": "Alkyl groups destabilise carbanions; methyl carbanion is the most stable simple one."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which is the stronger acid, chloroacetic acid or acetic acid?",
+       "answer": "Chloroacetic acid: the −I effect of Cl stabilises the carboxylate."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Before memorising reactions, practise ranking acidity, basicity and intermediate stability; those skills answer many questions directly."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The most stable carbocation among these is",
+    "options": [
+     {
+      "id": "A",
+      "text": "(CH₃)₃C⁺"
+     },
+     {
+      "id": "B",
+      "text": "CH₃CH₂⁺"
+     },
+     {
+      "id": "C",
+      "text": "CH₃⁺"
+     },
+     {
+      "id": "D",
+      "text": "(CH₃)₂CH⁺"
+     }
+    ],
+    "correct": "A",
+    "explanation": "The tertiary cation has the most hyperconjugation and +I stabilisation."
+   },
+   "flashcards": [
+    {
+     "front": "Electrophile",
+     "back": "An electron-deficient species that accepts an electron pair (H⁺, NO₂⁺, carbocations)."
+    },
+    {
+     "front": "Nucleophile",
+     "back": "An electron-rich species that donates an electron pair (OH⁻, CN⁻, NH₃)."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

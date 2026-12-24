@@ -1,0 +1,175 @@
+{
+ "lesson": {
+  "id": "notes-bio-animal-kingdom",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.ANIMAL_KINGDOM",
+  "title": "Animal Kingdom",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Animals are classified by level of organisation, symmetry, germ layers, body cavity (coelom), segmentation and the notochord. These basic features place every phylum."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "salient features and classification of animals into phyla (nonchordates up to phyla and chordates up to classes), three to five salient features and at least two examples of each category"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Porifera: cellular level, canal system, choanocytes (Sycon, Spongilla).",
+        "Cnidaria: tissue level, radial symmetry, cnidoblasts, polyp and medusa forms (Hydra, Aurelia); Ctenophora: comb plates, bioluminescence.",
+        "Platyhelminthes: acoelomate, flame cells (Taenia, Fasciola); Aschelminthes: pseudocoelomate (Ascaris).",
+        "Annelida: metameric segmentation, nephridia (earthworm, leech); Arthropoda: largest phylum, jointed legs, exoskeleton; Mollusca: mantle, radula; Echinodermata: water vascular system, radial symmetry in adults.",
+        "Chordates have a notochord, dorsal hollow nerve cord and pharyngeal gill slits at some stage.",
+        "Classes of vertebrates: Cyclostomata, Chondrichthyes, Osteichthyes, Amphibia, Reptilia, Aves, Mammalia."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Coelom",
+       "text": "A body cavity lined by mesoderm."
+      },
+      {
+       "type": "definition",
+       "term": "Metamerism",
+       "text": "Division of the body into repeated segments, as in earthworms."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling echinoderm larvae radially symmetrical.",
+       "fix": "The larvae are bilaterally symmetrical; adults are radial."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Placing Ascaris in Annelida.",
+       "fix": "Ascaris is an aschelminth (roundworm) without true segments."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which phylum has a water vascular system?",
+       "answer": "Echinodermata."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn one or two NCERT examples for each phylum with their common names; example-to-phylum matching appears every year."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Flame cells are the excretory structures of",
+    "options": [
+     {
+      "id": "A",
+      "text": "Platyhelminthes"
+     },
+     {
+      "id": "B",
+      "text": "Annelida"
+     },
+     {
+      "id": "C",
+      "text": "Arthropoda"
+     },
+     {
+      "id": "D",
+      "text": "Mollusca"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Flame cells help in osmoregulation and excretion in flatworms."
+   },
+   "flashcards": [
+    {
+     "front": "Coelom",
+     "back": "A body cavity lined by mesoderm."
+    },
+    {
+     "front": "Metamerism",
+     "back": "Division of the body into repeated segments, as in earthworms."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

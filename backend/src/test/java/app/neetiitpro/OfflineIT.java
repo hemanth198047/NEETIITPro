@@ -72,12 +72,22 @@ class OfflineIT {
   }
 
   @Test void textFirstModeDropsFigureBytesAndSavesSpace() throws Exception {
-    long full = 0, lite = 0;
-    for (JsonNode it : call("GET", "/api/v1/offline/manifest", STUDENT, null).body().get("items")) if (it.get("type").asText().equals("LESSON")) full += it.get("bytes").asLong();
+    // Update 11: most lessons are now text-only chapter notes, so compare lesson by lesson: lessons with figures must shrink by
+    // more than half in text-first mode, and text-only lessons must keep every byte (text-first never drops text).
+    java.util.Map<String, Long> fullBytes = new java.util.HashMap<>(), liteBytes = new java.util.HashMap<>();
+    for (JsonNode it : call("GET", "/api/v1/offline/manifest", STUDENT, null).body().get("items")) if (it.get("type").asText().equals("LESSON")) fullBytes.put(it.get("id").asText(), it.get("bytes").asLong());
     var liteM = call("GET", "/api/v1/offline/manifest?lite=1", STUDENT, null).body();
-    for (JsonNode it : liteM.get("items")) if (it.get("type").asText().equals("LESSON")) lite += it.get("bytes").asLong();
-    assertTrue(liteM.get("lite").asBoolean()); assertTrue(lite < full / 2, "lite " + lite + " vs full " + full);
-    String lessonId = call("GET", "/api/v1/lessons", STUDENT, null).body().get("lessons").get(0).get("id").asText();
+    for (JsonNode it : liteM.get("items")) if (it.get("type").asText().equals("LESSON")) liteBytes.put(it.get("id").asText(), it.get("bytes").asLong());
+    assertTrue(liteM.get("lite").asBoolean()); assertEquals(fullBytes.keySet(), liteBytes.keySet(), "the same lessons in both modes");
+    long full = 0, lite = 0; int withFigures = 0;
+    for (String id : fullBytes.keySet()) {
+      boolean figures = call("GET", "/api/v1/lessons/" + id, STUDENT, null).body().get("figures").size() > 0;
+      if (figures) { withFigures++; full += fullBytes.get(id); lite += liteBytes.get(id); }
+      else assertEquals(fullBytes.get(id), liteBytes.get(id), id + " has no figures, so text-first keeps it whole");
+    }
+    assertTrue(withFigures > 0, "some lessons have figures");
+    assertTrue(lite < full / 2, "lessons with figures: lite " + lite + " vs full " + full);
+    String lessonId = "lesson-phy-projectile"; // a lesson with figures
     for (JsonNode f : call("GET", "/api/v1/lessons/" + lessonId + "?lite=1", STUDENT, null).body().get("figures")) { assertTrue(f.get("omitted").asBoolean()); assertFalse(f.has("svg")); }
     assertTrue(call("GET", "/api/v1/lessons/" + lessonId, STUDENT, null).body().get("figures").get(0).has("svg"));
   }

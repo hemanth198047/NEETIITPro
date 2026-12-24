@@ -1,0 +1,178 @@
+{
+ "lesson": {
+  "id": "notes-che-atomic",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.ATOMIC",
+  "title": "Atomic Structure",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Electrons in atoms occupy orbitals described by four quantum numbers. Orbitals fill in order of increasing (n + l), and half-filled or completely filled subshells are extra stable."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "nature of electromagnetic radiation",
+        "photoelectric effect",
+        "spectrum of the hydrogen atom",
+        "Bohr model, its postulates and limitations",
+        "dual nature of matter, de Broglie relationship",
+        "Heisenberg uncertainty principle",
+        "quantum mechanical model",
+        "quantum numbers",
+        "shapes of s, p and d orbitals",
+        "nodes",
+        "Aufbau principle, Pauli exclusion principle and Hund's rule",
+        "electronic configuration of elements",
+        "extra stability of half-filled and completely filled orbitals"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "n (shell) = 1, 2, 3 ...; l (subshell) = 0 to n − 1; mₗ = −l to +l; mₛ = ±½.",
+        "Number of orbitals in a shell n²; maximum electrons 2n².",
+        "Radial nodes n − l − 1; angular nodes l; total nodes n − 1.",
+        "Cr is [Ar] 3d⁵4s¹ and Cu is [Ar] 3d¹⁰4s¹ because half-filled and filled d subshells are more stable.",
+        "Uncertainty principle: Δx·Δp ≥ h/4π."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "E_n = -2.18\\times10^{-18}\\dfrac{Z^2}{n^2}\\ \\text{J},\\qquad \\lambda = \\dfrac{h}{mv}",
+       "plain": "Bohr energy levels ; de Broglie wavelength"
+      },
+      {
+       "type": "equation",
+       "latex": "\\Delta x\\,\\Delta p \\ge \\dfrac{h}{4\\pi}",
+       "plain": "Heisenberg uncertainty principle"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Filling 3d before 4s when writing the configuration of K or Ca.",
+       "fix": "4s (n + l = 4) fills before 3d (n + l = 5)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Taking the number of radial nodes of 3p as 2.",
+       "fix": "Radial nodes = n − l − 1 = 3 − 1 − 1 = 1."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which quantum number distinguishes the two electrons in a 1s orbital?",
+       "answer": "The spin quantum number mₛ (+½ and −½)."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Exceptions in electronic configuration (Cr, Cu, and ions of transition metals losing 4s first) are asked almost every year."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The total number of orbitals with n = 3 is",
+    "options": [
+     {
+      "id": "A",
+      "text": "9"
+     },
+     {
+      "id": "B",
+      "text": "3"
+     },
+     {
+      "id": "C",
+      "text": "18"
+     },
+     {
+      "id": "D",
+      "text": "6"
+     }
+    ],
+    "correct": "A",
+    "explanation": "n² = 9 orbitals (one 3s, three 3p, five 3d)."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

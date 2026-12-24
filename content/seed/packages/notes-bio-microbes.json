@@ -1,0 +1,177 @@
+{
+ "lesson": {
+  "id": "notes-bio-microbes",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.MICROBES",
+  "title": "Microbes in Human Welfare",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Microbes are used to make food, medicines, enzymes and fuels, to clean sewage and to protect and feed crops."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "microbes in food processing, industrial production, sewage treatment, energy generation",
+        "microbes as biocontrol agents and biofertilisers",
+        "antibiotics: production and judicious use"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Lactobacillus turns milk into curd; Saccharomyces cerevisiae (baker's yeast) makes bread rise and ferments drinks.",
+        "Penicillin (Penicillium notatum, discovered by Fleming); streptokinase (Streptococcus) dissolves clots; cyclosporin A (Trichoderma) suppresses immunity; statins (Monascus) lower cholesterol.",
+        "Sewage treatment: primary (physical settling) and secondary (aerobic microbes in flocs, then anaerobic digestion of sludge making biogas).",
+        "Biogas (mainly methane) is made by methanogens such as Methanobacterium.",
+        "Biocontrol: Bacillus thuringiensis (Bt) against caterpillars, Trichoderma against plant pathogens, baculoviruses against insects.",
+        "Biofertilisers: Rhizobium (nodules of legumes), Azotobacter and Azospirillum (free-living), Anabaena and Nostoc (cyanobacteria), mycorrhizae."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "BOD",
+       "text": "Biochemical oxygen demand: the oxygen needed by microbes to oxidise organic matter in a litre of water; a measure of organic pollution."
+      },
+      {
+       "type": "definition",
+       "term": "Flocs",
+       "text": "Masses of bacteria and fungal filaments that digest organic matter in secondary sewage treatment."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying penicillin is made by bacteria.",
+       "fix": "It is made by the fungus Penicillium."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling streptokinase an antibiotic.",
+       "fix": "It is a clot-busting enzyme."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why does BOD fall during secondary sewage treatment?",
+       "answer": "Microbes consume the organic matter, so less oxygen is needed to oxidise what remains."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn microbe-product pairs (organism, product, use) as a list; they appear as matching questions."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Cyclosporin A, used in organ transplants, is produced by",
+    "options": [
+     {
+      "id": "A",
+      "text": "Trichoderma polysporum"
+     },
+     {
+      "id": "B",
+      "text": "Monascus purpureus"
+     },
+     {
+      "id": "C",
+      "text": "Streptococcus"
+     },
+     {
+      "id": "D",
+      "text": "Aspergillus niger"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Cyclosporin A from Trichoderma polysporum suppresses the immune response."
+   },
+   "flashcards": [
+    {
+     "front": "BOD",
+     "back": "Biochemical oxygen demand: the oxygen needed by microbes to oxidise organic matter in a litre of water; a measure of organic pollution."
+    },
+    {
+     "front": "Flocs",
+     "back": "Masses of bacteria and fungal filaments that digest organic matter in secondary sewage treatment."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

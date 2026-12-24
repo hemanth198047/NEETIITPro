@@ -1,0 +1,180 @@
+{
+ "lesson": {
+  "id": "notes-bio-biodiversity",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.BIODIVERSITY",
+  "title": "Biodiversity and Conservation",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Biodiversity exists at three levels: genetic, species and ecological. It is being lost quickly, mainly through habitat loss, and conservation protects it in place (in situ) and outside natural habitats (ex situ)."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "concept of biodiversity",
+        "patterns of biodiversity",
+        "importance of biodiversity",
+        "loss of biodiversity",
+        "biodiversity conservation",
+        "hotspots, endangered organisms, extinction, Red Data Book, biosphere reserves, national parks, wildlife sanctuaries and sacred groves"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Species richness is highest in the tropics and falls towards the poles.",
+        "Species-area relationship (Humboldt): log S = log C + Z log A; Z is 0.1-0.2 for small areas and 0.6-1.2 for whole continents.",
+        "The 'evil quartet' causing loss: habitat loss and fragmentation, over-exploitation, alien species invasion, co-extinctions.",
+        "India has about 2.4% of the world's land but 8.1% of its species diversity; it is one of 12 mega-diversity countries.",
+        "In situ: biosphere reserves, national parks, sanctuaries, sacred groves. Ex situ: zoos, botanical gardens, seed banks, cryopreservation.",
+        "There are 34 biodiversity hotspots worldwide; three cover India (Western Ghats and Sri Lanka, Indo-Burma, Himalaya)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Hotspot",
+       "text": "A region with very high species richness and endemism that is under severe threat."
+      },
+      {
+       "type": "definition",
+       "term": "Co-extinction",
+       "text": "Extinction of one species because a species it depends on goes extinct."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling zoos in situ conservation.",
+       "fix": "Zoos and seed banks are ex situ (outside the natural habitat)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking over-exploitation is the main cause of biodiversity loss.",
+       "fix": "Habitat loss and fragmentation is the main cause."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Name two animals that became extinct because of over-exploitation.",
+       "answer": "Steller's sea cow and the passenger pigeon."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn the species-area equation and the meaning of Z; graph-based questions on it are common."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The main cause of biodiversity loss is",
+    "options": [
+     {
+      "id": "A",
+      "text": "habitat loss and fragmentation"
+     },
+     {
+      "id": "B",
+      "text": "alien species"
+     },
+     {
+      "id": "C",
+      "text": "over-exploitation"
+     },
+     {
+      "id": "D",
+      "text": "co-extinction"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Destruction and fragmentation of habitats is the most important cause."
+   },
+   "flashcards": [
+    {
+     "front": "Hotspot",
+     "back": "A region with very high species richness and endemism that is under severe threat."
+    },
+    {
+     "front": "Co-extinction",
+     "back": "Extinction of one species because a species it depends on goes extinct."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

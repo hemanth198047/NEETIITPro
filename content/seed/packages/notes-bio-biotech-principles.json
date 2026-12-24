@@ -1,0 +1,177 @@
+{
+ "lesson": {
+  "id": "notes-bio-biotech-principles",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.BIOTECH_PRINCIPLES",
+  "title": "Biotechnology: Principles and Processes",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Recombinant DNA technology cuts a gene out with restriction enzymes, joins it into a vector with DNA ligase, puts it into a host and lets the host make many copies or the gene's product."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "genetic engineering (recombinant DNA technology)",
+        "tools: restriction enzymes, cloning vectors, competent hosts",
+        "processes: isolation of DNA, cutting at specific locations, PCR, gel electrophoresis, insertion into host cells, selection of recombinants, obtaining the foreign gene product, downstream processing"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Restriction enzymes recognise palindromic sequences; EcoRI cuts GAATTC to leave sticky ends.",
+        "A cloning vector needs an origin of replication (ori), a selectable marker and cloning sites; pBR322 is a common plasmid.",
+        "Insertional inactivation: inserting a gene into the lacZ gene stops blue colour (blue-white screening).",
+        "PCR steps: denaturation, primer annealing, extension by Taq polymerase (thermostable).",
+        "Gel electrophoresis separates DNA by size; DNA moves to the anode; smaller fragments move faster; stained with ethidium bromide under UV.",
+        "Agrobacterium tumefaciens (Ti plasmid) is a natural vector for plants."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Palindromic sequence",
+       "text": "A DNA sequence that reads the same on both strands in the 5'→3' direction."
+      },
+      {
+       "type": "definition",
+       "term": "Downstream processing",
+       "text": "Separation and purification of the product after biosynthesis, before it is marketed."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Thinking DNA moves towards the cathode in electrophoresis.",
+       "fix": "DNA is negatively charged and moves towards the anode."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling DNA ligase a 'molecular scissor'.",
+       "fix": "Restriction enzymes are the scissors; ligase is the 'glue'."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why is Taq polymerase used in PCR?",
+       "answer": "It comes from Thermus aquaticus and stays active at the high temperatures used to separate DNA strands."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn the naming rule of restriction enzymes (genus, species, strain, order); EcoRI and BamHI questions follow it."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The restriction enzyme EcoRI is obtained from",
+    "options": [
+     {
+      "id": "A",
+      "text": "Escherichia coli"
+     },
+     {
+      "id": "B",
+      "text": "Bacillus amyloliquefaciens"
+     },
+     {
+      "id": "C",
+      "text": "Haemophilus influenzae"
+     },
+     {
+      "id": "D",
+      "text": "Thermus aquaticus"
+     }
+    ],
+    "correct": "A",
+    "explanation": "E = Escherichia, co = coli, R = strain RY13, I = first enzyme found."
+   },
+   "flashcards": [
+    {
+     "front": "Palindromic sequence",
+     "back": "A DNA sequence that reads the same on both strands in the 5'→3' direction."
+    },
+    {
+     "front": "Downstream processing",
+     "back": "Separation and purification of the product after biosynthesis, before it is marketed."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

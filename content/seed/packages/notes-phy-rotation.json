@@ -1,0 +1,179 @@
+{
+ "lesson": {
+  "id": "notes-phy-rotation",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.ROTATION",
+  "title": "Rotational Motion",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Rotation mirrors translation: torque plays the role of force, moment of inertia the role of mass, angular momentum the role of momentum."
+      },
+      {
+       "type": "p",
+       "text": "With no external torque, angular momentum L = Iω is conserved, which is why a skater spins faster when she pulls her arms in."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "centre of mass of a two-particle system and of a rigid body",
+        "basic concepts of rotational motion",
+        "moment of a force (torque)",
+        "angular momentum and its conservation",
+        "moment of inertia and radius of gyration",
+        "values for simple shapes",
+        "parallel and perpendicular axis theorems",
+        "equilibrium of rigid bodies",
+        "rotational kinematics and dynamics",
+        "rolling without slipping"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "τ = r × F and τ = Iα (fixed axis).",
+        "Parallel axis: I = I_cm + Md². Perpendicular axis (plane body): I_z = I_x + I_y.",
+        "Ring about its axis MR²; disc ½MR²; solid sphere (2/5)MR²; hollow sphere (2/3)MR²; rod about centre ML²/12.",
+        "Rolling without slipping: v = ωR and KE = ½mv²(1 + k²/R²).",
+        "Acceleration down an incline when rolling: a = g sinθ / (1 + k²/R²); a solid sphere reaches the bottom before a ring."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\tau = I\\alpha,\\quad L = I\\omega,\\quad K = \\tfrac12 I\\omega^2",
+       "plain": "τ = Iα ; L = Iω ; rotational KE = ½Iω²"
+      },
+      {
+       "type": "equation",
+       "latex": "I = I_{cm} + Md^2",
+       "plain": "parallel axis theorem"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Using the parallel axis theorem between two axes neither of which passes through the centre of mass.",
+       "fix": "Go through the centre-of-mass axis: I₂ = I₁ − Md₁² + Md₂²."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Assuming rotational kinetic energy is conserved when a skater pulls in her arms.",
+       "fix": "Angular momentum is conserved; kinetic energy increases because she does work."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why does a solid cylinder roll down an incline faster than a hollow one of the same mass and radius?",
+       "answer": "The solid one has smaller k²/R², so less of the energy goes into rotation and more into translation."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn the k²/R² values (ring 1, disc ½, solid sphere 2/5, hollow sphere 2/3); they answer most rolling questions quickly."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The moment of inertia of a thin uniform rod of mass M and length L about an axis through one end, perpendicular to it, is",
+    "options": [
+     {
+      "id": "A",
+      "text": "ML²/3"
+     },
+     {
+      "id": "B",
+      "text": "ML²/12"
+     },
+     {
+      "id": "C",
+      "text": "ML²/2"
+     },
+     {
+      "id": "D",
+      "text": "ML²"
+     }
+    ],
+    "correct": "A",
+    "explanation": "I = ML²/12 + M(L/2)² = ML²/3."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

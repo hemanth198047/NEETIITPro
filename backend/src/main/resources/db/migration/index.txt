@@ -21,3 +21,4 @@ V020__teaching_content_assessment.sql
 V021__planning_accounts_ai.sql
 V022__finishing.sql
 V023__platform_settings.sql
+V024__full_syllabus.sql

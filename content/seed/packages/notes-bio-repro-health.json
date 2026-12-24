@@ -1,0 +1,178 @@
+{
+ "lesson": {
+  "id": "notes-bio-repro-health",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.REPRO_HEALTH",
+  "title": "Reproductive Health",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Reproductive health covers physical, emotional and social wellbeing in all aspects of reproduction. Contraception, safe practices and assisted technologies help people plan families and treat infertility."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "need for reproductive health and prevention of sexually transmitted infections (STIs)",
+        "birth control: need and methods, contraception and medical termination of pregnancy (MTP)",
+        "amniocentesis",
+        "infertility and assisted reproductive technologies: IVF, ZIFT, GIFT (elementary idea for general awareness)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Natural methods: periodic abstinence, withdrawal, lactational amenorrhoea.",
+        "Barrier methods: condoms, diaphragms, cervical caps; condoms also protect against STIs.",
+        "IUDs: non-medicated (Lippes loop), copper-releasing (CuT, Multiload 375), hormone-releasing (LNG-20).",
+        "Oral pills contain progestogens or progestogen-oestrogen combinations; Saheli is a non-steroidal weekly pill.",
+        "Surgical methods: vasectomy (men) and tubectomy (women) are terminal methods.",
+        "ART: IVF-ET, ZIFT (zygote into fallopian tube), IUT (embryo with more than 8 blastomeres into uterus), GIFT (gamete into fallopian tube), ICSI, AI/IUI."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Amniocentesis",
+       "text": "Testing amniotic fluid cells to detect genetic disorders in the foetus; misused for sex determination, which is banned in India."
+      },
+      {
+       "type": "definition",
+       "term": "MTP",
+       "text": "Medical termination of pregnancy, considered relatively safe during the first trimester."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying IUDs protect against STIs.",
+       "fix": "Only barrier methods such as condoms give protection against STIs."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Confusing ZIFT and GIFT.",
+       "fix": "ZIFT transfers a zygote or early embryo; GIFT transfers an ovum so fertilisation happens inside the body."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "How do copper IUDs prevent pregnancy?",
+       "answer": "Copper ions reduce sperm motility and their ability to fertilise."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Match each contraceptive to its type and mode of action; most questions here are classification questions."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Saheli, the oral contraceptive developed in India, is",
+    "options": [
+     {
+      "id": "A",
+      "text": "a non-steroidal weekly pill"
+     },
+     {
+      "id": "B",
+      "text": "a daily steroidal pill"
+     },
+     {
+      "id": "C",
+      "text": "an injectable"
+     },
+     {
+      "id": "D",
+      "text": "an IUD"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Saheli was developed at CDRI Lucknow and is taken once a week."
+   },
+   "flashcards": [
+    {
+     "front": "Amniocentesis",
+     "back": "Testing amniotic fluid cells to detect genetic disorders in the foetus; misused for sex determination, which is banned in India."
+    },
+    {
+     "front": "MTP",
+     "back": "Medical termination of pregnancy, considered relatively safe during the first trimester."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

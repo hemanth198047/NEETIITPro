@@ -1,0 +1,168 @@
+{
+ "lesson": {
+  "id": "notes-mat-trigonometry",
+  "version": 1,
+  "subject": "MATHEMATICS",
+  "conceptCode": "MAT.U.TRIGONOMETRY",
+  "title": "Trigonometry",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Trigonometric functions describe ratios in right triangles and, through the unit circle, periodic behaviour for any angle. Inverse functions undo them, but only on restricted principal-value ranges."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "trigonometric identities and trigonometric functions",
+        "inverse trigonometric functions and their properties"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "sin²θ + cos²θ = 1; 1 + tan²θ = sec²θ; 1 + cot²θ = cosec²θ.",
+        "sin(A ± B) = sinA cosB ± cosA sinB; cos(A ± B) = cosA cosB ∓ sinA sinB.",
+        "sin2θ = 2 sinθ cosθ; cos2θ = cos²θ − sin²θ = 1 − 2sin²θ = 2cos²θ − 1.",
+        "Principal values: sin⁻¹ in [−π/2, π/2]; cos⁻¹ in [0, π]; tan⁻¹ in (−π/2, π/2).",
+        "sin⁻¹x + cos⁻¹x = π/2; tan⁻¹x + tan⁻¹y = tan⁻¹((x + y)/(1 − xy)) when xy < 1.",
+        "General solution of sinθ = sinα: θ = nπ + (−1)ⁿα."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\sin(A\\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B",
+       "plain": "compound angle formula"
+      },
+      {
+       "type": "equation",
+       "latex": "\\sin^{-1}x + \\cos^{-1}x = \\dfrac{\\pi}{2}",
+       "plain": "complementary inverse functions"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Writing sin⁻¹(sin(3π/4)) = 3π/4.",
+       "fix": "3π/4 is outside [−π/2, π/2]; the answer is π/4."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Cancelling a factor such as sinθ when solving an equation.",
+       "fix": "Set it equal to zero separately, or roots are lost."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "What is the maximum value of 3 sinθ + 4 cosθ?",
+       "answer": "√(3² + 4²) = 5."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "a sinθ + b cosθ always lies between −√(a² + b²) and √(a² + b²); this answers range questions in one line."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The principal value of cos⁻¹(−1/2) is",
+    "options": [
+     {
+      "id": "A",
+      "text": "2π/3"
+     },
+     {
+      "id": "B",
+      "text": "π/3"
+     },
+     {
+      "id": "C",
+      "text": "−π/3"
+     },
+     {
+      "id": "D",
+      "text": "4π/3"
+     }
+    ],
+    "correct": "A",
+    "explanation": "The range of cos⁻¹ is [0, π], and cos(2π/3) = −1/2."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

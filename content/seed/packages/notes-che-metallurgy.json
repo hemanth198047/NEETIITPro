@@ -1,0 +1,151 @@
+{
+ "lesson": {
+  "id": "notes-che-metallurgy",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.X.METALLURGY",
+  "title": "Isolation of Metals",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Extracting a metal means concentrating the ore, converting it to an oxide, reducing the oxide and refining the product. The Ellingham diagram shows which reducing agent works at which temperature."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "occurrence of metals",
+        "concentration of ores (gravity separation, froth flotation, leaching)",
+        "calcination and roasting",
+        "Ellingham diagrams and thermodynamic principles of reduction",
+        "extraction of iron, copper, zinc and aluminium",
+        "cyanide process for silver and gold",
+        "refining (electrolytic, zone refining, distillation, van Arkel, Mond)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Froth flotation is used for sulphide ores (pine oil as frother, xanthates as collectors).",
+        "Calcination heats carbonates and hydrates without air; roasting heats sulphides in air.",
+        "A metal whose ΔG°f line lies lower on the Ellingham diagram can reduce the oxide of a metal whose line lies above it.",
+        "Aluminium is made by electrolysis of alumina dissolved in molten cryolite (Hall-Héroult).",
+        "Zone refining gives ultrapure Si and Ge; Mond process purifies Ni via Ni(CO)₄; van Arkel purifies Zr and Ti via iodides."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Using carbon to reduce Al₂O₃.",
+       "fix": "Al is too reactive; electrolysis is needed."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Applying froth flotation to oxide ores in general.",
+       "fix": "It is mainly for sulphide ores."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why is cryolite added in aluminium extraction?",
+       "answer": "It lowers the melting point of alumina and improves conductivity."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Match ore names to metals (haematite Fe₂O₃, bauxite Al₂O₃·xH₂O, zinc blende ZnS, copper pyrites CuFeS₂); matching questions are common."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The process used to refine nickel is",
+    "options": [
+     {
+      "id": "A",
+      "text": "Mond process"
+     },
+     {
+      "id": "B",
+      "text": "van Arkel process"
+     },
+     {
+      "id": "C",
+      "text": "zone refining"
+     },
+     {
+      "id": "D",
+      "text": "cupellation"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Ni forms volatile Ni(CO)₄, which decomposes on heating to give pure nickel."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

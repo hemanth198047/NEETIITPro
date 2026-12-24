@@ -1,0 +1,214 @@
+{
+ "lesson": {
+  "id": "notes-phy-measure",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.MEASURE",
+  "title": "Units and Measurements",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Every physical quantity is a number times a unit. The seven SI base quantities (length, mass, time, current, temperature, amount of substance, luminous intensity) build every other unit."
+      },
+      {
+       "type": "p",
+       "text": "Dimensional analysis checks equations and derives relations, but it cannot find pure numbers such as 1/2 or 2π, and it fails for sums of terms with different forms or for trigonometric and exponential functions."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "SI system and units",
+        "fundamental and derived units",
+        "least count and significant figures",
+        "errors in measurement (absolute, relative, percentage)",
+        "propagation of errors",
+        "dimensions of physical quantities",
+        "dimensional analysis and its uses"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Significant figures: all non-zero digits count; zeros between them count; leading zeros never count; trailing zeros count only after a decimal point.",
+        "In addition or subtraction, keep the least number of decimal places; in multiplication or division, keep the least number of significant figures.",
+        "Relative errors add when quantities are multiplied or divided; absolute errors add when they are added or subtracted.",
+        "For Z = A^p B^q / C^r, the fractional error is p(ΔA/A) + q(ΔB/B) + r(ΔC/C).",
+        "Least count of a vernier caliper = 1 MSD − 1 VSD; of a screw gauge = pitch / number of circular-scale divisions."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Least count",
+       "text": "The smallest value an instrument can measure reliably."
+      },
+      {
+       "type": "definition",
+       "term": "Dimensional formula",
+       "text": "The expression showing how a quantity depends on M, L, T, A, K, mol and cd, e.g. force = [M L T⁻²]."
+      },
+      {
+       "type": "definition",
+       "term": "Percentage error",
+       "text": "(Δa / a) × 100, where Δa is the mean absolute error and a the mean value."
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\dfrac{\\Delta Z}{Z} = p\\dfrac{\\Delta A}{A} + q\\dfrac{\\Delta B}{B} + r\\dfrac{\\Delta C}{C}",
+       "plain": "ΔZ/Z = p ΔA/A + q ΔB/B + r ΔC/C for Z = A^p B^q / C^r"
+      },
+      {
+       "type": "equation",
+       "latex": "\\text{LC}_{\\text{screw}} = \\dfrac{\\text{pitch}}{N}",
+       "plain": "Least count of screw gauge = pitch / number of circular divisions"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Subtracting errors when quantities are subtracted.",
+       "fix": "Absolute errors always add, whether the quantities are added or subtracted."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Counting the leading zeros in 0.00450 as significant.",
+       "fix": "Only 4, 5 and the final 0 are significant: three significant figures."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Can dimensional analysis tell you whether the period of a pendulum is 2π√(l/g) or π√(l/g)?",
+       "answer": "No. Both have the same dimensions; the constant must come from experiment or theory."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Questions often ask which pair of quantities share dimensions: memorise pairs such as (work, torque), (h, angular momentum), (stress, pressure, Young's modulus)."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The dimensional formula of Planck's constant is",
+    "options": [
+     {
+      "id": "A",
+      "text": "[M L² T⁻¹]"
+     },
+     {
+      "id": "B",
+      "text": "[M L T⁻¹]"
+     },
+     {
+      "id": "C",
+      "text": "[M L² T⁻²]"
+     },
+     {
+      "id": "D",
+      "text": "[M L⁻¹ T⁻¹]"
+     }
+    ],
+    "correct": "A",
+    "explanation": "E = hν, so h = E/ν = [M L² T⁻²]/[T⁻¹] = [M L² T⁻¹], the same as angular momentum."
+   },
+   "flashcards": [
+    {
+     "front": "Least count",
+     "back": "The smallest value an instrument can measure reliably."
+    },
+    {
+     "front": "Dimensional formula",
+     "back": "The expression showing how a quantity depends on M, L, T, A, K, mol and cd, e.g. force = [M L T⁻²]."
+    },
+    {
+     "front": "Percentage error",
+     "back": "(Δa / a) × 100, where Δa is the mean absolute error and a the mean value."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

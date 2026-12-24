@@ -1,0 +1,179 @@
+{
+ "lesson": {
+  "id": "notes-phy-work-energy",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.WORK_ENERGY",
+  "title": "Work, Energy and Power",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Work transfers energy: W = F·d = Fd cosθ. The work-energy theorem says the net work on a body equals its change in kinetic energy."
+      },
+      {
+       "type": "p",
+       "text": "For conservative forces (gravity, spring) work does not depend on the path, so a potential energy can be defined and mechanical energy is conserved."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "work done by a constant and a variable force",
+        "kinetic and potential energy",
+        "work-energy theorem",
+        "power",
+        "potential energy of a spring",
+        "conservative and non-conservative forces",
+        "conservation of mechanical energy",
+        "motion in a vertical circle",
+        "elastic and inelastic collisions in one and two dimensions"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Work by a variable force = area under the force-displacement graph.",
+        "Spring potential energy = ½kx².",
+        "Power P = dW/dt = F·v.",
+        "In every collision momentum is conserved; kinetic energy is conserved only in elastic collisions.",
+        "Vertical circle (string): minimum speed at the bottom √(5gr), at the top √(gr).",
+        "Coefficient of restitution e = relative speed of separation / relative speed of approach; e = 1 elastic, e = 0 perfectly inelastic."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "W_{net} = \\Delta K = \\tfrac12 mv^2 - \\tfrac12 mu^2",
+       "plain": "net work = change in kinetic energy"
+      },
+      {
+       "type": "equation",
+       "latex": "v_1 = \\dfrac{(m_1 - m_2)u_1 + 2m_2u_2}{m_1 + m_2}",
+       "plain": "velocity of body 1 after a 1D elastic collision"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Assuming kinetic energy is conserved in all collisions.",
+       "fix": "Only momentum is always conserved; check whether the collision is elastic."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Forgetting that friction can do positive work.",
+       "fix": "Friction on a box on an accelerating truck bed points forward and does positive work on the box."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Equal masses collide elastically in one dimension with the second at rest. What happens?",
+       "answer": "They exchange velocities: the first stops and the second moves off with the first's velocity."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Remember p = √(2mK): for equal kinetic energy the heavier body has more momentum."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "A body of mass 1 kg moves with kinetic energy 50 J. Its momentum is",
+    "options": [
+     {
+      "id": "A",
+      "text": "10 kg m/s"
+     },
+     {
+      "id": "B",
+      "text": "5 kg m/s"
+     },
+     {
+      "id": "C",
+      "text": "50 kg m/s"
+     },
+     {
+      "id": "D",
+      "text": "100 kg m/s"
+     }
+    ],
+    "correct": "A",
+    "explanation": "p = √(2mK) = √(2 × 1 × 50) = 10 kg m/s."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

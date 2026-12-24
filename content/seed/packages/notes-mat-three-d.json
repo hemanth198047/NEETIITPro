@@ -1,0 +1,167 @@
+{
+ "lesson": {
+  "id": "notes-mat-three-d",
+  "version": 1,
+  "subject": "MATHEMATICS",
+  "conceptCode": "MAT.U.THREE_D",
+  "title": "Three Dimensional Geometry",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "In space a line is fixed by a point and a direction. Direction cosines are the cosines of the angles the line makes with the axes, and vectors make angle and distance calculations routine."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "coordinates of a point in space",
+        "distance between two points",
+        "section formula",
+        "direction ratios and direction cosines",
+        "angle between two intersecting lines",
+        "skew lines, the shortest distance between them and its equation",
+        "equations of a line"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "l² + m² + n² = 1 for direction cosines.",
+        "Line through a with direction b: r = a + λb; Cartesian form (x − x₁)/a = (y − y₁)/b = (z − z₁)/c.",
+        "Angle between lines: cosθ = |b₁·b₂|/(|b₁||b₂|).",
+        "Shortest distance between skew lines: |(a₂ − a₁)·(b₁ × b₂)|/|b₁ × b₂|.",
+        "Lines intersect when the shortest distance is zero and they are not parallel."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "d = \\dfrac{|(\\vec a_2 - \\vec a_1)\\cdot(\\vec b_1\\times\\vec b_2)|}{|\\vec b_1\\times\\vec b_2|}",
+       "plain": "shortest distance between skew lines"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Treating direction ratios as direction cosines.",
+       "fix": "Divide the ratios by √(a² + b² + c²) to get cosines."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using the skew-line formula for parallel lines.",
+       "fix": "For parallel lines b₁ × b₂ = 0; use |(a₂ − a₁) × b|/|b|."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Can a line make angles of 45°, 60° and 120° with the axes?",
+       "answer": "Yes: cos²45° + cos²60° + cos²120° = ½ + ¼ + ¼ = 1."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Convert every line to vector form first; the dot and cross products then give angles, distances and intersection tests mechanically."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The distance between the points (1, 2, 3) and (4, 6, 3) is",
+    "options": [
+     {
+      "id": "A",
+      "text": "5"
+     },
+     {
+      "id": "B",
+      "text": "7"
+     },
+     {
+      "id": "C",
+      "text": "√7"
+     },
+     {
+      "id": "D",
+      "text": "25"
+     }
+    ],
+    "correct": "A",
+    "explanation": "√(3² + 4² + 0²) = 5."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

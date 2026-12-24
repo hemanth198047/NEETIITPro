@@ -1,0 +1,180 @@
+{
+ "lesson": {
+  "id": "notes-bio-breathing",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.BREATHING",
+  "title": "Breathing and Exchange of Gases",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Breathing moves air in and out by changing the volume of the chest. Gases move between alveoli and blood by diffusion down partial-pressure gradients, and haemoglobin carries most of the oxygen."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "respiratory organs in animals (recall only)",
+        "respiratory system in humans",
+        "mechanism of breathing and its regulation in humans",
+        "exchange of gases, transport of gases and regulation of respiration",
+        "respiratory volumes",
+        "disorders related to respiration: asthma, emphysema, occupational respiratory disorders"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Inspiration is active (diaphragm and external intercostals contract); normal expiration is passive.",
+        "Tidal volume about 500 mL; vital capacity = TV + IRV + ERV; total lung capacity = vital capacity + residual volume.",
+        "pO₂ in alveoli about 104 mm Hg, in deoxygenated blood 40 mm Hg; pCO₂ 40 and 45 mm Hg.",
+        "About 97% of O₂ travels bound to haemoglobin; 20-25% of CO₂ travels as carbaminohaemoglobin and about 70% as bicarbonate.",
+        "High pCO₂, high H⁺, high temperature shift the oxygen dissociation curve right (Bohr effect).",
+        "The respiratory rhythm centre is in the medulla; the pneumotaxic centre is in the pons."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Residual volume",
+       "text": "Air left in the lungs even after a forceful expiration (about 1100-1200 mL)."
+      },
+      {
+       "type": "definition",
+       "term": "Emphysema",
+       "text": "A chronic disorder in which alveolar walls are damaged, reducing the surface for gas exchange (often from smoking)."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying most CO₂ is carried by haemoglobin.",
+       "fix": "About 70% is carried as bicarbonate in plasma."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Including residual volume in vital capacity.",
+       "fix": "Vital capacity excludes residual volume."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why does CO poisoning cause oxygen starvation?",
+       "answer": "CO binds haemoglobin far more strongly than O₂, forming carboxyhaemoglobin."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn the respiratory volume values and how capacities are built from them; calculation-type questions are common."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The volume of air inspired or expired in a normal breath is called",
+    "options": [
+     {
+      "id": "A",
+      "text": "tidal volume"
+     },
+     {
+      "id": "B",
+      "text": "vital capacity"
+     },
+     {
+      "id": "C",
+      "text": "residual volume"
+     },
+     {
+      "id": "D",
+      "text": "inspiratory reserve volume"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Tidal volume is about 500 mL in a healthy adult."
+   },
+   "flashcards": [
+    {
+     "front": "Residual volume",
+     "back": "Air left in the lungs even after a forceful expiration (about 1100-1200 mL)."
+    },
+    {
+     "front": "Emphysema",
+     "back": "A chronic disorder in which alveolar walls are damaged, reducing the surface for gas exchange (often from smoking)."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

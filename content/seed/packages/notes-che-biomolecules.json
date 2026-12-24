@@ -1,0 +1,181 @@
+{
+ "lesson": {
+  "id": "notes-che-biomolecules",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.BIOMOLECULES",
+  "title": "Biomolecules",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Living cells run on four big classes of molecules: carbohydrates for energy and structure, proteins for structure and catalysis, nucleic acids for information, and lipids for membranes and storage."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "general introduction and importance of biomolecules",
+        "carbohydrates: classification (aldoses and ketoses), monosaccharides (glucose and fructose), constituent monosaccharides of oligosaccharides (sucrose, lactose, maltose)",
+        "proteins: elementary idea of α-amino acids, peptide bond, polypeptides, primary, secondary, tertiary and quaternary structure, denaturation, enzymes",
+        "vitamins: classification and functions",
+        "nucleic acids: chemical constitution of DNA and RNA, biological functions of nucleic acids",
+        "hormones: general introduction"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Glucose is an aldohexose; fructose a ketohexose; both exist mainly as cyclic forms (pyranose and furanose).",
+        "Sucrose = glucose + fructose (non-reducing); maltose = 2 glucose (reducing); lactose = glucose + galactose (reducing).",
+        "Starch = amylose + amylopectin; cellulose has β-1,4 links that humans cannot digest.",
+        "Peptide bond: −CO−NH− formed by condensation of amino acids.",
+        "Secondary structure: α-helix and β-pleated sheet held by hydrogen bonds; denaturation destroys secondary and tertiary structure but not the primary sequence.",
+        "Vitamins A, D, E and K are fat-soluble; B and C are water-soluble.",
+        "DNA has deoxyribose and bases A, G, C, T; RNA has ribose and U in place of T."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Anomers",
+       "text": "Cyclic sugars that differ only in configuration at C-1 (α and β glucose)."
+      },
+      {
+       "type": "definition",
+       "term": "Zwitterion",
+       "text": "The dipolar form of an amino acid with −NH₃⁺ and −COO⁻ in the same molecule."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling sucrose a reducing sugar.",
+       "fix": "Both anomeric carbons are tied up in the glycosidic bond, so it is non-reducing."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Listing thymine as an RNA base.",
+       "fix": "RNA contains uracil instead."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why does boiling an egg change it irreversibly?",
+       "answer": "Heat denatures the proteins, breaking the bonds that hold their folded shapes."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Keep a vitamin table (name, solubility, deficiency disease); it is a guaranteed source of quick marks in NEET."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Deficiency of vitamin C causes",
+    "options": [
+     {
+      "id": "A",
+      "text": "scurvy"
+     },
+     {
+      "id": "B",
+      "text": "rickets"
+     },
+     {
+      "id": "C",
+      "text": "beriberi"
+     },
+     {
+      "id": "D",
+      "text": "night blindness"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Vitamin C (ascorbic acid) deficiency causes scurvy; D causes rickets, B₁ beriberi, A night blindness."
+   },
+   "flashcards": [
+    {
+     "front": "Anomers",
+     "back": "Cyclic sugars that differ only in configuration at C-1 (α and β glucose)."
+    },
+    {
+     "front": "Zwitterion",
+     "back": "The dipolar form of an amino acid with −NH₃⁺ and −COO⁻ in the same molecule."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

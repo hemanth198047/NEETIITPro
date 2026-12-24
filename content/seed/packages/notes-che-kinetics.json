@@ -1,0 +1,173 @@
+{
+ "lesson": {
+  "id": "notes-che-kinetics",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.KINETICS",
+  "title": "Chemical Kinetics",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Rate laws are found by experiment, not from the balanced equation. Temperature speeds reactions mainly because a larger fraction of molecules has energy above the activation energy."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "rate of a chemical reaction",
+        "factors affecting rate (concentration, temperature, pressure, catalyst)",
+        "elementary and complex reactions",
+        "order and molecularity",
+        "rate law and rate constant with its units",
+        "differential and integral forms of zero and first order reactions, their characteristics and half-lives",
+        "effect of temperature, Arrhenius theory, activation energy and its calculation",
+        "collision theory of bimolecular gaseous reactions"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Units of k: (mol L⁻¹)^(1−n) s⁻¹; first order s⁻¹, zero order mol L⁻¹ s⁻¹.",
+        "Zero order: [A] = [A]₀ − kt, t½ = [A]₀/2k.",
+        "First order: k = (2.303/t) log([A]₀/[A]), t½ = 0.693/k (independent of concentration).",
+        "Molecularity is whole and only for elementary steps; order can be zero or fractional.",
+        "Arrhenius: k = A e^(−Ea/RT); a catalyst lowers Ea without changing ΔH."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "k = \\dfrac{2.303}{t}\\log\\dfrac{[A]_0}{[A]},\\qquad t_{1/2} = \\dfrac{0.693}{k}",
+       "plain": "first order integrated rate law ; half-life"
+      },
+      {
+       "type": "equation",
+       "latex": "\\log\\dfrac{k_2}{k_1} = \\dfrac{E_a}{2.303R}\\left(\\dfrac{1}{T_1} - \\dfrac{1}{T_2}\\right)",
+       "plain": "Arrhenius equation for two temperatures"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Reading the order from the coefficients of the overall equation.",
+       "fix": "Order is experimental; only for an elementary step does it equal the coefficients."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking a catalyst changes ΔH or the equilibrium constant.",
+       "fix": "It lowers the activation energy of both directions only."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "How long does a first order reaction take to reach 99.9% completion compared with its half-life?",
+       "answer": "About 10 half-lives."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Radioactive decay is first order; the same half-life formulas answer nuclear chemistry questions."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The unit of the rate constant of a zero order reaction is",
+    "options": [
+     {
+      "id": "A",
+      "text": "mol L⁻¹ s⁻¹"
+     },
+     {
+      "id": "B",
+      "text": "s⁻¹"
+     },
+     {
+      "id": "C",
+      "text": "L mol⁻¹ s⁻¹"
+     },
+     {
+      "id": "D",
+      "text": "L² mol⁻² s⁻¹"
+     }
+    ],
+    "correct": "A",
+    "explanation": "For n = 0, the unit is (mol L⁻¹)¹ s⁻¹."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

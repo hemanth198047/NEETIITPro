@@ -1,0 +1,171 @@
+{
+ "lesson": {
+  "id": "notes-mat-matrices",
+  "version": 1,
+  "subject": "MATHEMATICS",
+  "conceptCode": "MAT.U.MATRICES",
+  "title": "Matrices and Determinants",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A matrix is a linear transformation in a table; its determinant measures how it scales area or volume. A square matrix is invertible exactly when its determinant is not zero."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "matrices, algebra of matrices, types of matrices",
+        "determinants of order two and three",
+        "evaluation of determinants",
+        "area of triangles using determinants",
+        "adjoint and evaluation of the inverse of a square matrix using determinants",
+        "test of consistency and solution of simultaneous linear equations in two or three variables using matrices"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Matrix multiplication is associative but not commutative: AB ≠ BA in general.",
+        "A⁻¹ = adj(A)/|A|; |adj A| = |A|^(n − 1) for an n × n matrix.",
+        "|AB| = |A||B|; |kA| = kⁿ|A|; |Aᵀ| = |A|.",
+        "AX = B: if |A| ≠ 0 there is a unique solution X = A⁻¹B; if |A| = 0 and (adj A)B ≠ 0 there is no solution; if both are zero, look further (infinitely many or none).",
+        "Area of a triangle = ½|det of the vertex coordinates with a column of 1s|; zero area means collinear points."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "A^{-1} = \\dfrac{\\operatorname{adj}A}{|A|}",
+       "plain": "inverse of a square matrix"
+      },
+      {
+       "type": "equation",
+       "latex": "|kA| = k^n|A|,\\qquad |\\operatorname{adj}A| = |A|^{n-1}",
+       "plain": "scaling and adjoint determinants (n × n)"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Writing |2A| = 2|A| for a 3 × 3 matrix.",
+       "fix": "|2A| = 2³|A| = 8|A|."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Assuming AB = 0 means A = 0 or B = 0.",
+       "fix": "Non-zero matrices can multiply to the zero matrix."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "When is a system of three homogeneous equations guaranteed a non-trivial solution?",
+       "answer": "When the determinant of the coefficient matrix is zero."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Use row and column operations to create zeros before expanding a determinant; it saves both time and errors."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "If A is a 3 × 3 matrix with |A| = 4, then |adj A| is",
+    "options": [
+     {
+      "id": "A",
+      "text": "16"
+     },
+     {
+      "id": "B",
+      "text": "4"
+     },
+     {
+      "id": "C",
+      "text": "64"
+     },
+     {
+      "id": "D",
+      "text": "12"
+     }
+    ],
+    "correct": "A",
+    "explanation": "|adj A| = |A|^(3 − 1) = 4² = 16."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

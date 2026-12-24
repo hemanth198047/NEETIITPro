@@ -1,0 +1,168 @@
+{
+ "lesson": {
+  "id": "notes-mat-sets-functions",
+  "version": 1,
+  "subject": "MATHEMATICS",
+  "conceptCode": "MAT.U.SETS_FUNCTIONS",
+  "title": "Sets, Relations and Functions",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A function assigns exactly one output to each input. Whether it is one-one, onto, or invertible depends on both the rule and the chosen domain and codomain."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "sets and their representation",
+        "union, intersection and complement and their algebraic properties",
+        "power set",
+        "relations, types of relations, equivalence relations",
+        "functions: one-one, into and onto functions",
+        "composition of functions",
+        "inverse of a function"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "n(A ∪ B) = n(A) + n(B) − n(A ∩ B).",
+        "A set with n elements has 2ⁿ subsets; the number of relations from A (m elements) to B (n elements) is 2^(mn).",
+        "Equivalence relation = reflexive + symmetric + transitive.",
+        "A function has an inverse exactly when it is one-one and onto (bijective).",
+        "Number of functions from A (m) to B (n) is nᵐ; one-one functions exist only if m ≤ n.",
+        "(g ∘ f)(x) = g(f(x)); composition is associative but not commutative in general."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "n(A\\cup B) = n(A) + n(B) - n(A\\cap B)",
+       "plain": "inclusion-exclusion for two sets"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling a relation transitive because one example works.",
+       "fix": "Every pair (a, b), (b, c) in the relation must give (a, c)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling f(x) = x² one-one on all real numbers.",
+       "fix": "f(−1) = f(1); it is one-one only on a restricted domain such as x ≥ 0."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Is the relation 'is a sibling of' an equivalence relation on a set of people?",
+       "answer": "No. It is symmetric but not reflexive (no one is their own sibling)."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For domain and range questions, start with what makes the expression undefined (denominators, square roots, logarithms)."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The number of subsets of a set with 4 elements is",
+    "options": [
+     {
+      "id": "A",
+      "text": "16"
+     },
+     {
+      "id": "B",
+      "text": "8"
+     },
+     {
+      "id": "C",
+      "text": "4"
+     },
+     {
+      "id": "D",
+      "text": "15"
+     }
+    ],
+    "correct": "A",
+    "explanation": "2⁴ = 16, including the empty set and the set itself."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

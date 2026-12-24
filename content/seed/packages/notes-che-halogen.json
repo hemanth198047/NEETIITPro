@@ -1,0 +1,170 @@
+{
+ "lesson": {
+  "id": "notes-che-halogen",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.HALOGEN",
+  "title": "Organic Compounds Containing Halogens",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The polar C-X bond makes carbon electrophilic. Nucleophiles replace the halogen by SN1 (through a carbocation) or SN2 (one step, from the back side), and strong bases cause elimination."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "general methods of preparation, properties and reactions",
+        "nature of the C-X bond",
+        "mechanisms of substitution reactions (SN1 and SN2)",
+        "elimination reactions",
+        "uses and environmental effects of chloroform, iodoform, freons and DDT"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "SN2 rate: methyl > 1° > 2° > 3° (steric hindrance); it inverts configuration.",
+        "SN1 rate: 3° > 2° > 1°; it goes through a planar carbocation and gives racemisation.",
+        "Polar protic solvents favour SN1; polar aprotic solvents favour SN2.",
+        "Saytzeff's rule: elimination gives the more substituted alkene mainly.",
+        "Aryl halides resist nucleophilic substitution because of partial double-bond character of C-X; electron-withdrawing groups at ortho/para help.",
+        "Chloroform is stored in dark bottles because air and light oxidise it to poisonous phosgene."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Racemisation",
+       "text": "Conversion of an optically active compound into an equal mixture of its two enantiomers."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Expecting SN2 for tertiary halides.",
+       "fix": "Crowding blocks the back-side attack; tertiary halides react by SN1 or E1."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking chlorobenzene reacts with aqueous NaOH as easily as chloroethane.",
+       "fix": "It needs harsh conditions (about 623 K and high pressure)."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which gives an alkene mainly with alcoholic KOH: 2-bromobutane gives which alkene?",
+       "answer": "But-2-ene (the more substituted alkene, Saytzeff)."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Ask two questions for each substitution problem: how hindered is the carbon, and how stable would the carbocation be."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "SN2 reactions occur with",
+    "options": [
+     {
+      "id": "A",
+      "text": "inversion of configuration"
+     },
+     {
+      "id": "B",
+      "text": "retention of configuration"
+     },
+     {
+      "id": "C",
+      "text": "racemisation"
+     },
+     {
+      "id": "D",
+      "text": "no stereochemical change"
+     }
+    ],
+    "correct": "A",
+    "explanation": "The nucleophile attacks from the side opposite the leaving group (Walden inversion)."
+   },
+   "flashcards": [
+    {
+     "front": "Racemisation",
+     "back": "Conversion of an optically active compound into an equal mixture of its two enantiomers."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

@@ -1,0 +1,167 @@
+{
+ "lesson": {
+  "id": "notes-che-surface",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.X.SURFACE",
+  "title": "Surface Chemistry",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Surfaces hold molecules by adsorption. Colloids are particles of 1-1000 nm spread through a medium; their huge surface area and surface charge explain their special properties."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "adsorption: physical and chemical adsorption",
+        "Freundlich adsorption isotherm",
+        "catalysis: homogeneous and heterogeneous, enzyme catalysis",
+        "colloids: classification, preparation and properties (Tyndall effect, Brownian movement, electrophoresis, coagulation)",
+        "Hardy-Schulze rule",
+        "emulsions",
+        "micelles and surfactants"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Physisorption: weak van der Waals forces, reversible, falls with temperature. Chemisorption: chemical bonds, specific, may rise with temperature at first.",
+        "Freundlich: x/m = kP^(1/n), so log(x/m) = log k + (1/n) log P (a straight line).",
+        "Tyndall effect: colloids scatter light; true solutions do not.",
+        "Hardy-Schulze rule: the higher the charge on the oppositely charged ion, the greater its coagulating power (Al³⁺ > Ba²⁺ > Na⁺ for a negative sol).",
+        "Micelles form above the critical micelle concentration and the Kraft temperature."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\dfrac{x}{m} = kP^{1/n}",
+       "plain": "Freundlich adsorption isotherm"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Assuming the coagulating ion has the same charge as the sol.",
+       "fix": "It is the oppositely charged ion that coagulates the sol."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking physisorption increases with temperature.",
+       "fix": "It is exothermic and decreases as temperature rises."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why does alum purify muddy water?",
+       "answer": "Al³⁺ ions coagulate the negatively charged clay particles, which then settle."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Lyophilic sols are stable and reversible; lyophobic sols need stabilisers and are easily coagulated: a common true/false trap."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Which ion is most effective in coagulating a negatively charged arsenic sulphide sol?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Al³⁺"
+     },
+     {
+      "id": "B",
+      "text": "Na⁺"
+     },
+     {
+      "id": "C",
+      "text": "Ba²⁺"
+     },
+     {
+      "id": "D",
+      "text": "Cl⁻"
+     }
+    ],
+    "correct": "A",
+    "explanation": "By the Hardy-Schulze rule, the cation with the highest charge coagulates best."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

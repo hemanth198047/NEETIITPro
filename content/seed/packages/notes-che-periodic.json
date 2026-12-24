@@ -1,0 +1,176 @@
+{
+ "lesson": {
+  "id": "notes-che-periodic",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.PERIODIC",
+  "title": "Classification of Elements and Periodicity in Properties",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Properties repeat because outer electronic configurations repeat. Across a period the effective nuclear charge rises, so atoms shrink and hold electrons more tightly; down a group new shells make atoms larger."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "modern periodic law and the present form of the periodic table",
+        "s, p, d and f block elements",
+        "periodic trends in atomic and ionic radii, ionisation enthalpy, electron gain enthalpy, valence, oxidation states and chemical reactivity"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Atomic radius decreases across a period and increases down a group.",
+        "Ionisation enthalpy generally increases across a period; exceptions: Be > B and N > O because of filled and half-filled subshells.",
+        "Electron gain enthalpy is most negative for Cl, not F (F is small and its electrons repel the incoming one).",
+        "Isoelectronic ions: more protons means smaller size (O²⁻ > F⁻ > Na⁺ > Mg²⁺).",
+        "Metallic character increases down a group and decreases across a period."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Effective nuclear charge",
+       "text": "The net positive charge an outer electron feels after shielding by inner electrons."
+      },
+      {
+       "type": "definition",
+       "term": "Diagonal relationship",
+       "text": "Similarity between elements diagonally placed in periods 2 and 3, such as Li-Mg and Be-Al."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Assuming fluorine has the most negative electron gain enthalpy.",
+       "fix": "Chlorine's is more negative."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting O to have a higher first ionisation enthalpy than N.",
+       "fix": "N has a stable half-filled 2p³; O loses a paired electron more easily."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which is larger, Na or Na⁺, and why?",
+       "answer": "Na; Na⁺ has lost its entire third shell."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn the exceptions (Be/B, N/O, Cl/F, Ga radius) as a list; questions target exceptions rather than trends."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Which of these has the highest first ionisation enthalpy?",
+    "options": [
+     {
+      "id": "A",
+      "text": "N"
+     },
+     {
+      "id": "B",
+      "text": "O"
+     },
+     {
+      "id": "C",
+      "text": "C"
+     },
+     {
+      "id": "D",
+      "text": "B"
+     }
+    ],
+    "correct": "A",
+    "explanation": "N's half-filled 2p subshell makes it harder to ionise than O; C and B are lower still."
+   },
+   "flashcards": [
+    {
+     "front": "Effective nuclear charge",
+     "back": "The net positive charge an outer electron feels after shielding by inner electrons."
+    },
+    {
+     "front": "Diagonal relationship",
+     "back": "Similarity between elements diagonally placed in periods 2 and 3, such as Li-Mg and Be-Al."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

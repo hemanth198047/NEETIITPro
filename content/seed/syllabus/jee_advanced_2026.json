@@ -1,548 +1,5881 @@
 {
-  "profileId": "JEE_ADVANCED-2026",
-  "depth": "UNIT headings only; topic/objective extraction pending (Phase 2)",
-  "nodes": [
-    {
-      "id": "JA26-CHEMISTRY",
-      "parentId": null,
-      "level": "SUBJECT",
-      "subject": "CHEMISTRY",
-      "title": "Chemistry",
-      "ordinal": 0,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-MATHEMATICS",
-      "parentId": null,
-      "level": "SUBJECT",
-      "subject": "MATHEMATICS",
-      "title": "Mathematics",
-      "ordinal": 0,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-PHYSICS",
-      "parentId": null,
-      "level": "SUBJECT",
-      "subject": "PHYSICS",
-      "title": "Physics (unit list incomplete: brochure text truncated after Electricity and Magnetism)",
-      "ordinal": 0,
-      "verification": "UNVERIFIED_PARTIAL",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U01",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "General topics",
-      "ordinal": 1,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB",
-      "concepts": [
-        "CHEM.MOLE.STOICH"
-      ]
-    },
-    {
-      "id": "JA26-CHEM-U02",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "States of Matter: Gases and Liquids",
-      "ordinal": 2,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U03",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Atomic Structure",
-      "ordinal": 3,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U04",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Chemical Bonding and Molecular Structure",
-      "ordinal": 4,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U05",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Chemical Thermodynamics",
-      "ordinal": 5,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U06",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Chemical and Ionic Equilibrium",
-      "ordinal": 6,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U07",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Electrochemistry",
-      "ordinal": 7,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U08",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Chemical Kinetics",
-      "ordinal": 8,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U09",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Solid State",
-      "ordinal": 9,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U10",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Solutions",
-      "ordinal": 10,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U11",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Surface Chemistry",
-      "ordinal": 11,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U12",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Classification of Elements and Periodicity in Properties",
-      "ordinal": 12,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U13",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Hydrogen",
-      "ordinal": 13,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U14",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "s-Block Elements",
-      "ordinal": 14,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U15",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "p-Block Elements",
-      "ordinal": 15,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U16",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "d-Block Elements",
-      "ordinal": 16,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U17",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "f-Block Elements",
-      "ordinal": 17,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U18",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Coordination Compounds",
-      "ordinal": 18,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U19",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Isolation of Metals",
-      "ordinal": 19,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U20",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Principles of Qualitative Analysis",
-      "ordinal": 20,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U21",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Environmental Chemistry",
-      "ordinal": 21,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U22",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Basic Principles of Organic Chemistry",
-      "ordinal": 22,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U23",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Alkanes",
-      "ordinal": 23,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U24",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Alkenes and Alkynes",
-      "ordinal": 24,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U25",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Benzene",
-      "ordinal": 25,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U26",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Phenols",
-      "ordinal": 26,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U27",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Alkyl Halides",
-      "ordinal": 27,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U28",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Alcohols",
-      "ordinal": 28,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U29",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Ethers",
-      "ordinal": 29,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U30",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Aldehydes and Ketones",
-      "ordinal": 30,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U31",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Carboxylic Acids",
-      "ordinal": 31,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U32",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Amines",
-      "ordinal": 32,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U33",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Haloarenes",
-      "ordinal": 33,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U34",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Biomolecules",
-      "ordinal": 34,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U35",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Polymers",
-      "ordinal": 35,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U36",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Chemistry in Everyday Life",
-      "ordinal": 36,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-CHEM-U37",
-      "parentId": "JA26-CHEMISTRY",
-      "level": "UNIT",
-      "subject": "CHEMISTRY",
-      "title": "Practical Organic Chemistry",
-      "ordinal": 37,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-MATH-U01",
-      "parentId": "JA26-MATHEMATICS",
-      "level": "UNIT",
-      "subject": "MATHEMATICS",
-      "title": "Sets, Relations and Functions",
-      "ordinal": 1,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-MATH-U02",
-      "parentId": "JA26-MATHEMATICS",
-      "level": "UNIT",
-      "subject": "MATHEMATICS",
-      "title": "Algebra",
-      "ordinal": 2,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB",
-      "concepts": [
-        "MATH.ALG.QUADRATIC"
-      ]
-    },
-    {
-      "id": "JA26-MATH-U03",
-      "parentId": "JA26-MATHEMATICS",
-      "level": "UNIT",
-      "subject": "MATHEMATICS",
-      "title": "Matrices",
-      "ordinal": 3,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-MATH-U04",
-      "parentId": "JA26-MATHEMATICS",
-      "level": "UNIT",
-      "subject": "MATHEMATICS",
-      "title": "Probability and Statistics",
-      "ordinal": 4,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-MATH-U05",
-      "parentId": "JA26-MATHEMATICS",
-      "level": "UNIT",
-      "subject": "MATHEMATICS",
-      "title": "Trigonometry",
-      "ordinal": 5,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB",
-      "concepts": [
-        "MATH.TRIG.RATIOS"
-      ]
-    },
-    {
-      "id": "JA26-MATH-U06",
-      "parentId": "JA26-MATHEMATICS",
-      "level": "UNIT",
-      "subject": "MATHEMATICS",
-      "title": "Analytical Geometry",
-      "ordinal": 6,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-MATH-U07",
-      "parentId": "JA26-MATHEMATICS",
-      "level": "UNIT",
-      "subject": "MATHEMATICS",
-      "title": "Differential Calculus",
-      "ordinal": 7,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-MATH-U08",
-      "parentId": "JA26-MATHEMATICS",
-      "level": "UNIT",
-      "subject": "MATHEMATICS",
-      "title": "Integral Calculus",
-      "ordinal": 8,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-MATH-U09",
-      "parentId": "JA26-MATHEMATICS",
-      "level": "UNIT",
-      "subject": "MATHEMATICS",
-      "title": "Vectors",
-      "ordinal": 9,
-      "verification": "EXTRACTED_PENDING_REVIEW",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-PHYS-U01",
-      "parentId": "JA26-PHYSICS",
-      "level": "UNIT",
-      "subject": "PHYSICS",
-      "title": "General",
-      "ordinal": 1,
-      "verification": "UNVERIFIED_PARTIAL",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-PHYS-U02",
-      "parentId": "JA26-PHYSICS",
-      "level": "UNIT",
-      "subject": "PHYSICS",
-      "title": "Mechanics",
-      "ordinal": 2,
-      "verification": "UNVERIFIED_PARTIAL",
-      "sourceId": "SRC-JEEADV-2026-IB",
-      "concepts": [
-        "PHY.KIN.PROJECTILE"
-      ]
-    },
-    {
-      "id": "JA26-PHYS-U03",
-      "parentId": "JA26-PHYSICS",
-      "level": "UNIT",
-      "subject": "PHYSICS",
-      "title": "Thermal Physics",
-      "ordinal": 3,
-      "verification": "UNVERIFIED_PARTIAL",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    },
-    {
-      "id": "JA26-PHYS-U04",
-      "parentId": "JA26-PHYSICS",
-      "level": "UNIT",
-      "subject": "PHYSICS",
-      "title": "Electricity and Magnetism",
-      "ordinal": 4,
-      "verification": "UNVERIFIED_PARTIAL",
-      "sourceId": "SRC-JEEADV-2026-IB"
-    }
-  ]
+ "profileId": "JEE_ADVANCED-2026",
+ "depth": "Complete topic map of the JEE (Advanced) 2026 syllabus (IIT Roorkee), grouped under the official headings. Topic wording paraphrased. Pending subject-expert check against the official PDF.",
+ "nodes": [
+  {
+   "id": "JA26-PHYSICS",
+   "parentId": null,
+   "level": "SUBJECT",
+   "subject": "PHYSICS",
+   "title": "Physics",
+   "ordinal": 0,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U01",
+   "parentId": "JA26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 1: General",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U01-C01",
+   "parentId": "JA26-PHY-U01",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Units, dimensions and errors",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.MEASURE"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U01-C01-T01",
+   "parentId": "JA26-PHY-U01-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "units and dimensions",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U01-C01-T02",
+   "parentId": "JA26-PHY-U01-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "dimensional analysis",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U01-C01-T03",
+   "parentId": "JA26-PHY-U01-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "least count",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U01-C01-T04",
+   "parentId": "JA26-PHY-U01-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "significant figures",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U01-C01-T05",
+   "parentId": "JA26-PHY-U01-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "methods of measurement and error analysis",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U01-C02",
+   "parentId": "JA26-PHY-U01",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Experiments",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.EXPERIMENTS"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U01-C02-T01",
+   "parentId": "JA26-PHY-U01-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "experiments on vernier calipers and screw gauge",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U01-C02-T02",
+   "parentId": "JA26-PHY-U01-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "simple pendulum",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U01-C02-T03",
+   "parentId": "JA26-PHY-U01-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Young's modulus by Searle's method",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U01-C02-T04",
+   "parentId": "JA26-PHY-U01-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "specific heat of a liquid by calorimetry",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U01-C02-T05",
+   "parentId": "JA26-PHY-U01-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "focal length of a concave mirror and a convex lens by the u-v method",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U01-C02-T06",
+   "parentId": "JA26-PHY-U01-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "speed of sound by a resonance column",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U01-C02-T07",
+   "parentId": "JA26-PHY-U01-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "verification of Ohm's law with a voltmeter and ammeter",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U01-C02-T08",
+   "parentId": "JA26-PHY-U01-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "specific resistance of a wire with a metre bridge and a post office box",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02",
+   "parentId": "JA26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 2: Mechanics",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C01",
+   "parentId": "JA26-PHY-U02",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Kinematics",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.KINEMATICS",
+    "PHY.KIN.MOTION_1D",
+    "PHY.KIN.PROJECTILE"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U02-C01-T01",
+   "parentId": "JA26-PHY-U02-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "kinematics in one and two dimensions (Cartesian coordinates only)",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C01-T02",
+   "parentId": "JA26-PHY-U02-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "projectiles",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C01-T03",
+   "parentId": "JA26-PHY-U02-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "uniform circular motion",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C01-T04",
+   "parentId": "JA26-PHY-U02-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "relative velocity",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C02",
+   "parentId": "JA26-PHY-U02",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Laws of motion",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.LAWS_MOTION"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U02-C02-T01",
+   "parentId": "JA26-PHY-U02-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Newton's laws of motion",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C02-T02",
+   "parentId": "JA26-PHY-U02-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "inertial and uniformly accelerated frames of reference",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C02-T03",
+   "parentId": "JA26-PHY-U02-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "static and dynamic friction",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C03",
+   "parentId": "JA26-PHY-U02",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Work, energy and collisions",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.WORK_ENERGY"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U02-C03-T01",
+   "parentId": "JA26-PHY-U02-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "kinetic and potential energy",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C03-T02",
+   "parentId": "JA26-PHY-U02-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "work and power",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C03-T03",
+   "parentId": "JA26-PHY-U02-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "conservation of linear momentum and mechanical energy",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C03-T04",
+   "parentId": "JA26-PHY-U02-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "systems of particles",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C03-T05",
+   "parentId": "JA26-PHY-U02-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "centre of mass and its motion",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C03-T06",
+   "parentId": "JA26-PHY-U02-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "impulse",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C03-T07",
+   "parentId": "JA26-PHY-U02-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "elastic and inelastic collisions",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C04",
+   "parentId": "JA26-PHY-U02",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Rigid body dynamics",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.ROTATION"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U02-C04-T01",
+   "parentId": "JA26-PHY-U02-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "rigid body, moment of inertia, parallel and perpendicular axes theorems",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C04-T02",
+   "parentId": "JA26-PHY-U02-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "moment of inertia of uniform bodies with simple shapes",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C04-T03",
+   "parentId": "JA26-PHY-U02-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "angular momentum",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C04-T04",
+   "parentId": "JA26-PHY-U02-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "torque",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C04-T05",
+   "parentId": "JA26-PHY-U02-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "conservation of angular momentum",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C04-T06",
+   "parentId": "JA26-PHY-U02-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "dynamics of rigid bodies with a fixed axis of rotation",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C04-T07",
+   "parentId": "JA26-PHY-U02-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "rolling without slipping of rings, cylinders and spheres",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C04-T08",
+   "parentId": "JA26-PHY-U02-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "equilibrium of rigid bodies",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C04-T09",
+   "parentId": "JA26-PHY-U02-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "collision of point masses with rigid bodies",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C05",
+   "parentId": "JA26-PHY-U02",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Gravitation",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.GRAVITATION"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U02-C05-T01",
+   "parentId": "JA26-PHY-U02-C05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "law of gravitation",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C05-T02",
+   "parentId": "JA26-PHY-U02-C05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "gravitational potential and field",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C05-T03",
+   "parentId": "JA26-PHY-U02-C05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "acceleration due to gravity",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C05-T04",
+   "parentId": "JA26-PHY-U02-C05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Kepler's laws",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C05-T05",
+   "parentId": "JA26-PHY-U02-C05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "geostationary orbits",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C05-T06",
+   "parentId": "JA26-PHY-U02-C05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "motion of planets and satellites in circular orbits",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C05-T07",
+   "parentId": "JA26-PHY-U02-C05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "escape velocity",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C06",
+   "parentId": "JA26-PHY-U02",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Oscillations",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.OSC_WAVES"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U02-C06-T01",
+   "parentId": "JA26-PHY-U02-C06",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "forced and damped oscillation (in one dimension), resonance",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C06-T02",
+   "parentId": "JA26-PHY-U02-C06",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "linear and angular simple harmonic motion",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C06-T03",
+   "parentId": "JA26-PHY-U02-C06",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Hooke's law",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C07",
+   "parentId": "JA26-PHY-U02",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Fluids and elasticity",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.SOLIDS_LIQUIDS"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U02-C07-T01",
+   "parentId": "JA26-PHY-U02-C07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Young's modulus",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C07-T02",
+   "parentId": "JA26-PHY-U02-C07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "pressure in a fluid",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C07-T03",
+   "parentId": "JA26-PHY-U02-C07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Pascal's law",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C07-T04",
+   "parentId": "JA26-PHY-U02-C07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "buoyancy",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C07-T05",
+   "parentId": "JA26-PHY-U02-C07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "surface energy and surface tension, angle of contact, drops, bubbles and capillary rise",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C07-T06",
+   "parentId": "JA26-PHY-U02-C07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "viscosity (Poiseuille's equation excluded)",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C07-T07",
+   "parentId": "JA26-PHY-U02-C07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "modulus of rigidity and bulk modulus in mechanics",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C07-T08",
+   "parentId": "JA26-PHY-U02-C07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Stokes' law",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C07-T09",
+   "parentId": "JA26-PHY-U02-C07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "terminal velocity",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C07-T10",
+   "parentId": "JA26-PHY-U02-C07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "streamline flow",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C07-T11",
+   "parentId": "JA26-PHY-U02-C07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "equation of continuity",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C07-T12",
+   "parentId": "JA26-PHY-U02-C07",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Bernoulli's theorem and its applications",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C08",
+   "parentId": "JA26-PHY-U02",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Waves",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.OSC_WAVES"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U02-C08-T01",
+   "parentId": "JA26-PHY-U02-C08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "wave motion (plane waves only)",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C08-T02",
+   "parentId": "JA26-PHY-U02-C08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "longitudinal and transverse waves",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C08-T03",
+   "parentId": "JA26-PHY-U02-C08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "superposition of waves",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C08-T04",
+   "parentId": "JA26-PHY-U02-C08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "progressive and stationary waves",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C08-T05",
+   "parentId": "JA26-PHY-U02-C08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "vibration of strings and air columns",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C08-T06",
+   "parentId": "JA26-PHY-U02-C08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "resonance",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C08-T07",
+   "parentId": "JA26-PHY-U02-C08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "beats",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C08-T08",
+   "parentId": "JA26-PHY-U02-C08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "speed of sound in gases",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U02-C08-T09",
+   "parentId": "JA26-PHY-U02-C08",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Doppler effect (in sound)",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03",
+   "parentId": "JA26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 3: Thermal Physics",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C01",
+   "parentId": "JA26-PHY-U03",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Heat and heat transfer",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.SOLIDS_LIQUIDS"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U03-C01-T01",
+   "parentId": "JA26-PHY-U03-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "thermal expansion of solids, liquids and gases",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C01-T02",
+   "parentId": "JA26-PHY-U03-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "calorimetry, latent heat",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C01-T03",
+   "parentId": "JA26-PHY-U03-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "heat conduction in one dimension",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C01-T04",
+   "parentId": "JA26-PHY-U03-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "elementary concepts of convection and radiation",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C01-T05",
+   "parentId": "JA26-PHY-U03-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Newton's law of cooling",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C01-T06",
+   "parentId": "JA26-PHY-U03-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "blackbody radiation: absorptive and emissive powers",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C01-T07",
+   "parentId": "JA26-PHY-U03-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Kirchhoff's law",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C01-T08",
+   "parentId": "JA26-PHY-U03-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Wien's displacement law",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C01-T09",
+   "parentId": "JA26-PHY-U03-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Stefan's law",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C02",
+   "parentId": "JA26-PHY-U03",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Kinetic theory of gases",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.KTG"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U03-C02-T01",
+   "parentId": "JA26-PHY-U03-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "ideal gas laws",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C02-T02",
+   "parentId": "JA26-PHY-U03-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "specific heats (Cv and Cp for monatomic and diatomic gases)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C02-T03",
+   "parentId": "JA26-PHY-U03-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "kinetic theory of gases",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C03",
+   "parentId": "JA26-PHY-U03",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Thermodynamics",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.THERMODYNAMICS"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U03-C03-T01",
+   "parentId": "JA26-PHY-U03-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "isothermal and adiabatic processes, bulk modulus of gases",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C03-T02",
+   "parentId": "JA26-PHY-U03-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "equivalence of heat and work",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C03-T03",
+   "parentId": "JA26-PHY-U03-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "first law of thermodynamics and its applications (only for ideal gases)",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C03-T04",
+   "parentId": "JA26-PHY-U03-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "second law of thermodynamics",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C03-T05",
+   "parentId": "JA26-PHY-U03-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "reversible and irreversible processes",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U03-C03-T06",
+   "parentId": "JA26-PHY-U03-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Carnot engine and its efficiency",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04",
+   "parentId": "JA26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 4: Electricity and Magnetism",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C01",
+   "parentId": "JA26-PHY-U04",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Electrostatics",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.ELECTROSTATICS"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U04-C01-T01",
+   "parentId": "JA26-PHY-U04-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Coulomb's law",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C01-T02",
+   "parentId": "JA26-PHY-U04-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electric field and potential",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C01-T03",
+   "parentId": "JA26-PHY-U04-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electrical potential energy of a system of point charges and of electrical dipoles in a uniform electrostatic field",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C01-T04",
+   "parentId": "JA26-PHY-U04-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electric field lines",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C01-T05",
+   "parentId": "JA26-PHY-U04-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "flux of the electric field",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C01-T06",
+   "parentId": "JA26-PHY-U04-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Gauss's law and its application to an infinitely long straight wire, a uniformly charged infinite plane sheet and a uniformly charged thin spherical shell",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C02",
+   "parentId": "JA26-PHY-U04",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Capacitance",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.ELECTROSTATICS"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U04-C02-T01",
+   "parentId": "JA26-PHY-U04-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "capacitance",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C02-T02",
+   "parentId": "JA26-PHY-U04-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "parallel plate capacitor with and without dielectrics",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C02-T03",
+   "parentId": "JA26-PHY-U04-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "capacitors in series and parallel",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C02-T04",
+   "parentId": "JA26-PHY-U04-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "energy stored in a capacitor",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C03",
+   "parentId": "JA26-PHY-U04",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Current electricity",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.CURRENT"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U04-C03-T01",
+   "parentId": "JA26-PHY-U04-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electric current",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C03-T02",
+   "parentId": "JA26-PHY-U04-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Ohm's law",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C03-T03",
+   "parentId": "JA26-PHY-U04-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "series and parallel arrangements of resistances and cells",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C03-T04",
+   "parentId": "JA26-PHY-U04-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Kirchhoff's laws and simple applications",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C03-T05",
+   "parentId": "JA26-PHY-U04-C03",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "heating effect of current",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C04",
+   "parentId": "JA26-PHY-U04",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Magnetic effects of current",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.MAGNETIC"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U04-C04-T01",
+   "parentId": "JA26-PHY-U04-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Biot-Savart's law and Ampere's law",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C04-T02",
+   "parentId": "JA26-PHY-U04-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "magnetic field near a current-carrying straight wire, along the axis of a circular coil and inside a long straight solenoid",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C04-T03",
+   "parentId": "JA26-PHY-U04-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "force on a moving charge and on a current-carrying wire in a uniform magnetic field",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C04-T04",
+   "parentId": "JA26-PHY-U04-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "magnetic moment of a current loop",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C04-T05",
+   "parentId": "JA26-PHY-U04-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "effect of a uniform magnetic field on a current loop",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C04-T06",
+   "parentId": "JA26-PHY-U04-C04",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "moving coil galvanometer, voltmeter, ammeter and their conversions",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C05",
+   "parentId": "JA26-PHY-U04",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Electromagnetic induction and circuits",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.EMI_AC"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U04-C05-T01",
+   "parentId": "JA26-PHY-U04-C05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electromagnetic induction: Faraday's law, Lenz's law",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C05-T02",
+   "parentId": "JA26-PHY-U04-C05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "self and mutual inductance",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U04-C05-T03",
+   "parentId": "JA26-PHY-U04-C05",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "RC, LR, LC and LCR (in series) circuits with DC and AC sources",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U05",
+   "parentId": "JA26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 5: Electromagnetic Waves",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U05-C01",
+   "parentId": "JA26-PHY-U05",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Electromagnetic waves",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.EM_WAVES"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U05-C01-T01",
+   "parentId": "JA26-PHY-U05-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electromagnetic waves and their characteristics",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U05-C01-T02",
+   "parentId": "JA26-PHY-U05-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "electromagnetic spectrum (radio waves, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays) including elementary facts about their uses",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U06",
+   "parentId": "JA26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 6: Optics",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U06-C01",
+   "parentId": "JA26-PHY-U06",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Ray and wave optics",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.OPTICS"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U06-C01-T01",
+   "parentId": "JA26-PHY-U06-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "rectilinear propagation of light",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U06-C01-T02",
+   "parentId": "JA26-PHY-U06-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "reflection and refraction at plane and spherical surfaces",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U06-C01-T03",
+   "parentId": "JA26-PHY-U06-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "total internal reflection",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U06-C01-T04",
+   "parentId": "JA26-PHY-U06-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "deviation and dispersion of light by a prism",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U06-C01-T05",
+   "parentId": "JA26-PHY-U06-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "thin lenses",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U06-C01-T06",
+   "parentId": "JA26-PHY-U06-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "combinations of mirrors and thin lenses",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U06-C01-T07",
+   "parentId": "JA26-PHY-U06-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "magnification",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U06-C01-T08",
+   "parentId": "JA26-PHY-U06-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "wave nature of light: Huygens' principle, interference limited to Young's double-slit experiment",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U06-C01-T09",
+   "parentId": "JA26-PHY-U06-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "diffraction due to a single slit",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U06-C01-T10",
+   "parentId": "JA26-PHY-U06-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "polarization of light, plane polarized light",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U06-C01-T11",
+   "parentId": "JA26-PHY-U06-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Brewster's law, Polaroids",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U07",
+   "parentId": "JA26-PHYSICS",
+   "level": "UNIT",
+   "subject": "PHYSICS",
+   "title": "Unit 7: Modern Physics",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U07-C01",
+   "parentId": "JA26-PHY-U07",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Photoelectric effect and matter waves",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.DUAL"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U07-C01-T01",
+   "parentId": "JA26-PHY-U07-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "photoelectric effect",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U07-C01-T02",
+   "parentId": "JA26-PHY-U07-C01",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "de Broglie wavelength of matter waves",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U07-C02",
+   "parentId": "JA26-PHY-U07",
+   "level": "CHAPTER",
+   "subject": "PHYSICS",
+   "title": "Atoms, X-rays and nuclei",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "PHY.U.ATOMS_NUCLEI"
+   ]
+  },
+  {
+   "id": "JA26-PHY-U07-C02-T01",
+   "parentId": "JA26-PHY-U07-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "Bohr's theory of hydrogen-like atoms",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U07-C02-T02",
+   "parentId": "JA26-PHY-U07-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "characteristic and continuous X-rays, Moseley's law",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U07-C02-T03",
+   "parentId": "JA26-PHY-U07-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "atomic nucleus",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U07-C02-T04",
+   "parentId": "JA26-PHY-U07-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "alpha, beta and gamma radiations",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U07-C02-T05",
+   "parentId": "JA26-PHY-U07-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "law of radioactive decay",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U07-C02-T06",
+   "parentId": "JA26-PHY-U07-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "decay constant",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U07-C02-T07",
+   "parentId": "JA26-PHY-U07-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "half-life and mean life",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U07-C02-T08",
+   "parentId": "JA26-PHY-U07-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "binding energy and its calculation",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U07-C02-T09",
+   "parentId": "JA26-PHY-U07-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "fission and fusion processes",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-PHY-U07-C02-T10",
+   "parentId": "JA26-PHY-U07-C02",
+   "level": "TOPIC",
+   "subject": "PHYSICS",
+   "title": "energy calculation in these processes",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHEMISTRY",
+   "parentId": null,
+   "level": "SUBJECT",
+   "subject": "CHEMISTRY",
+   "title": "Chemistry",
+   "ordinal": 0,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01",
+   "parentId": "JA26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 1: Physical Chemistry",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C01",
+   "parentId": "JA26-CHE-U01",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "General topics",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.BASIC",
+    "CHEM.ATOM.MASS",
+    "CHEM.MOLE.STOICH"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U01-C01-T01",
+   "parentId": "JA26-CHE-U01-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "concept of atoms and molecules",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C01-T02",
+   "parentId": "JA26-CHE-U01-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Dalton's atomic theory",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C01-T03",
+   "parentId": "JA26-CHE-U01-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "mole concept",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C01-T04",
+   "parentId": "JA26-CHE-U01-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "chemical formulae",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C01-T05",
+   "parentId": "JA26-CHE-U01-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "balanced chemical equations",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C01-T06",
+   "parentId": "JA26-CHE-U01-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "calculations (based on mole concept and stoichiometry) involving common oxidation-reduction, neutralisation and displacement reactions",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C01-T07",
+   "parentId": "JA26-CHE-U01-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "concentration in terms of mole fraction, molarity, molality and normality",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C02",
+   "parentId": "JA26-CHE-U01",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "States of Matter: Gases and Liquids",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.X.GASES"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U01-C02-T01",
+   "parentId": "JA26-CHE-U01-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "gas laws (Boyle, Charles, Avogadro)",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C02-T02",
+   "parentId": "JA26-CHE-U01-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "ideal gas equation",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C02-T03",
+   "parentId": "JA26-CHE-U01-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Dalton's law of partial pressures",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C02-T04",
+   "parentId": "JA26-CHE-U01-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "kinetic theory of gases",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C02-T05",
+   "parentId": "JA26-CHE-U01-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "deviation from ideal behaviour, compressibility factor",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C02-T06",
+   "parentId": "JA26-CHE-U01-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "van der Waals equation",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C02-T07",
+   "parentId": "JA26-CHE-U01-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "critical constants",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C02-T08",
+   "parentId": "JA26-CHE-U01-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "intermolecular forces",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C02-T09",
+   "parentId": "JA26-CHE-U01-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "liquids: vapour pressure and surface tension",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C03",
+   "parentId": "JA26-CHE-U01",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Atomic structure",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.ATOMIC"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U01-C03-T01",
+   "parentId": "JA26-CHE-U01-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Bohr model, spectrum of the hydrogen atom",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C03-T02",
+   "parentId": "JA26-CHE-U01-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "wave-particle duality, de Broglie hypothesis",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C03-T03",
+   "parentId": "JA26-CHE-U01-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "uncertainty principle",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C03-T04",
+   "parentId": "JA26-CHE-U01-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "quantum mechanical picture of the hydrogen atom",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C03-T05",
+   "parentId": "JA26-CHE-U01-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "quantum numbers",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C03-T06",
+   "parentId": "JA26-CHE-U01-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "wave function",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C03-T07",
+   "parentId": "JA26-CHE-U01-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "shapes of s, p and d orbitals",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C03-T08",
+   "parentId": "JA26-CHE-U01-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electronic configurations",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C03-T09",
+   "parentId": "JA26-CHE-U01-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Aufbau principle, Pauli's exclusion principle and Hund's rule",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C04",
+   "parentId": "JA26-CHE-U01",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Chemical bonding and molecular structure",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.BONDING"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U01-C04-T01",
+   "parentId": "JA26-CHE-U01-C04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "orbital overlap and covalent bond",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C04-T02",
+   "parentId": "JA26-CHE-U01-C04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "hybridisation involving s, p and d orbitals",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C04-T03",
+   "parentId": "JA26-CHE-U01-C04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "molecular orbital energy diagrams for homonuclear and heteronuclear diatomic species",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C04-T04",
+   "parentId": "JA26-CHE-U01-C04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "hydrogen bond",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C04-T05",
+   "parentId": "JA26-CHE-U01-C04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "polarity in molecules, dipole moment",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C04-T06",
+   "parentId": "JA26-CHE-U01-C04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "VSEPR model and shapes of molecules",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C05",
+   "parentId": "JA26-CHE-U01",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Chemical thermodynamics",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.THERMO"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U01-C05-T01",
+   "parentId": "JA26-CHE-U01-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "intensive and extensive properties, state functions",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C05-T02",
+   "parentId": "JA26-CHE-U01-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "first law",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C05-T03",
+   "parentId": "JA26-CHE-U01-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "internal energy, work and heat",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C05-T04",
+   "parentId": "JA26-CHE-U01-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "pressure-volume work",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C05-T05",
+   "parentId": "JA26-CHE-U01-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "enthalpy, Hess's law",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C05-T06",
+   "parentId": "JA26-CHE-U01-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "heat of reaction, fusion and vaporisation, lattice enthalpy",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C05-T07",
+   "parentId": "JA26-CHE-U01-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "second law",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C05-T08",
+   "parentId": "JA26-CHE-U01-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "entropy",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C05-T09",
+   "parentId": "JA26-CHE-U01-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Gibbs energy",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C05-T10",
+   "parentId": "JA26-CHE-U01-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "criteria of equilibrium and spontaneity",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C06",
+   "parentId": "JA26-CHE-U01",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Chemical and ionic equilibrium",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.EQUILIBRIUM"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U01-C06-T01",
+   "parentId": "JA26-CHE-U01-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "law of mass action",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C06-T02",
+   "parentId": "JA26-CHE-U01-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "significance of ΔG and ΔG° in chemical equilibrium",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C06-T03",
+   "parentId": "JA26-CHE-U01-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "equilibrium constant (Kp and Kc) and reaction quotient",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C06-T04",
+   "parentId": "JA26-CHE-U01-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Le Chatelier's principle",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C06-T05",
+   "parentId": "JA26-CHE-U01-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "solubility product and its applications",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C06-T06",
+   "parentId": "JA26-CHE-U01-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "common ion effect",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C06-T07",
+   "parentId": "JA26-CHE-U01-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "pH and buffer solutions",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C06-T08",
+   "parentId": "JA26-CHE-U01-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "acids and bases (Brønsted and Lewis concepts)",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C06-T09",
+   "parentId": "JA26-CHE-U01-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "hydrolysis of salts",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C07",
+   "parentId": "JA26-CHE-U01",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Electrochemistry",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.REDOX_ELECTRO"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U01-C07-T01",
+   "parentId": "JA26-CHE-U01-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electrochemical cells and cell reactions",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C07-T02",
+   "parentId": "JA26-CHE-U01-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "standard electrode potentials",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C07-T03",
+   "parentId": "JA26-CHE-U01-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electrochemical work, Nernst equation",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C07-T04",
+   "parentId": "JA26-CHE-U01-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electrochemical series, emf of galvanic cells",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C07-T05",
+   "parentId": "JA26-CHE-U01-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Faraday's laws of electrolysis",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C07-T06",
+   "parentId": "JA26-CHE-U01-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electrolytic conductance, specific, equivalent and molar conductivity, Kohlrausch's law",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C07-T07",
+   "parentId": "JA26-CHE-U01-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "batteries: primary and secondary, fuel cells",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C07-T08",
+   "parentId": "JA26-CHE-U01-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "corrosion",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C08",
+   "parentId": "JA26-CHE-U01",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Chemical kinetics",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.KINETICS"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U01-C08-T01",
+   "parentId": "JA26-CHE-U01-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "rates of chemical reactions",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C08-T02",
+   "parentId": "JA26-CHE-U01-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "order and molecularity of reactions",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C08-T03",
+   "parentId": "JA26-CHE-U01-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "rate law, rate constant, half-life",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C08-T04",
+   "parentId": "JA26-CHE-U01-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "differential and integrated rate expressions for zero and first order reactions",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C08-T05",
+   "parentId": "JA26-CHE-U01-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "temperature dependence of the rate constant (Arrhenius equation and activation energy)",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C08-T06",
+   "parentId": "JA26-CHE-U01-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "catalysis: homogeneous and heterogeneous, activity and selectivity of solid catalysts, enzyme catalysis and its mechanism",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C09",
+   "parentId": "JA26-CHE-U01",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Solid State",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.X.SOLID_STATE"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U01-C09-T01",
+   "parentId": "JA26-CHE-U01-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "classification of solids",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C09-T02",
+   "parentId": "JA26-CHE-U01-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "crystal systems and unit cells",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C09-T03",
+   "parentId": "JA26-CHE-U01-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "close packing (fcc, bcc, hcp)",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C09-T04",
+   "parentId": "JA26-CHE-U01-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "packing efficiency",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C09-T05",
+   "parentId": "JA26-CHE-U01-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "number of atoms per unit cell",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C09-T06",
+   "parentId": "JA26-CHE-U01-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "density of a unit cell",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C09-T07",
+   "parentId": "JA26-CHE-U01-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "voids (tetrahedral and octahedral)",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C09-T08",
+   "parentId": "JA26-CHE-U01-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "point defects",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C10",
+   "parentId": "JA26-CHE-U01",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Solutions",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.SOLUTIONS"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U01-C10-T01",
+   "parentId": "JA26-CHE-U01-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Henry's law",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C10-T02",
+   "parentId": "JA26-CHE-U01-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Raoult's law",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C10-T03",
+   "parentId": "JA26-CHE-U01-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "ideal solutions",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C10-T04",
+   "parentId": "JA26-CHE-U01-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "colligative properties: lowering of vapour pressure, elevation of boiling point, depression of freezing point and osmotic pressure",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C10-T05",
+   "parentId": "JA26-CHE-U01-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "van't Hoff factor",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C11",
+   "parentId": "JA26-CHE-U01",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Surface Chemistry",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.X.SURFACE"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U01-C11-T01",
+   "parentId": "JA26-CHE-U01-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "adsorption: physical and chemical adsorption",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C11-T02",
+   "parentId": "JA26-CHE-U01-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Freundlich adsorption isotherm",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C11-T03",
+   "parentId": "JA26-CHE-U01-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "catalysis: homogeneous and heterogeneous, enzyme catalysis",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C11-T04",
+   "parentId": "JA26-CHE-U01-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "colloids: classification, preparation and properties (Tyndall effect, Brownian movement, electrophoresis, coagulation)",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C11-T05",
+   "parentId": "JA26-CHE-U01-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Hardy-Schulze rule",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C11-T06",
+   "parentId": "JA26-CHE-U01-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "emulsions",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U01-C11-T07",
+   "parentId": "JA26-CHE-U01-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "micelles and surfactants",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02",
+   "parentId": "JA26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 2: Inorganic Chemistry",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C01",
+   "parentId": "JA26-CHE-U02",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Classification of elements and periodicity",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.PERIODIC"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U02-C01-T01",
+   "parentId": "JA26-CHE-U02-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "modern periodic law and the present form of the periodic table",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C01-T02",
+   "parentId": "JA26-CHE-U02-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electronic configuration of elements",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C01-T03",
+   "parentId": "JA26-CHE-U02-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "periodic trends in atomic radius, ionic radius, ionisation enthalpy, electron gain enthalpy, valence, oxidation states, electronegativity and chemical reactivity",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C02",
+   "parentId": "JA26-CHE-U02",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Hydrogen",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.X.HYDROGEN"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U02-C02-T01",
+   "parentId": "JA26-CHE-U02-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "position of hydrogen in the periodic table",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C02-T02",
+   "parentId": "JA26-CHE-U02-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "occurrence and isotopes",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C02-T03",
+   "parentId": "JA26-CHE-U02-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation, properties and uses of hydrogen",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C02-T04",
+   "parentId": "JA26-CHE-U02-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "hydrides (ionic, covalent and interstitial)",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C02-T05",
+   "parentId": "JA26-CHE-U02-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "physical and chemical properties of water and heavy water",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C02-T06",
+   "parentId": "JA26-CHE-U02-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "hydrogen peroxide: preparation, reactions, structure and uses",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C02-T07",
+   "parentId": "JA26-CHE-U02-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "hydrogen as a fuel",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C03",
+   "parentId": "JA26-CHE-U02",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "s-Block Elements",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.X.SBLOCK"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U02-C03-T01",
+   "parentId": "JA26-CHE-U02-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "alkali and alkaline earth metals: general trends",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C03-T02",
+   "parentId": "JA26-CHE-U02-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "anomalous behaviour of lithium and beryllium",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C03-T03",
+   "parentId": "JA26-CHE-U02-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "diagonal relationships",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C03-T04",
+   "parentId": "JA26-CHE-U02-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation and properties of sodium hydroxide, sodium carbonate and sodium bicarbonate",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C03-T05",
+   "parentId": "JA26-CHE-U02-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "calcium oxide, calcium hydroxide, calcium carbonate and plaster of Paris",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C03-T06",
+   "parentId": "JA26-CHE-U02-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "biological importance of sodium, potassium, magnesium and calcium",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C04",
+   "parentId": "JA26-CHE-U02",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "p-Block elements",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.PBLOCK"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U02-C04-T01",
+   "parentId": "JA26-CHE-U02-C04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "oxidation state and trends in chemical reactivity of elements of groups 13 to 17",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C04-T02",
+   "parentId": "JA26-CHE-U02-C04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "anomalous properties of boron, carbon, nitrogen, oxygen and fluorine",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C04-T03",
+   "parentId": "JA26-CHE-U02-C04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation, properties and uses of important compounds: boron (diborane, boric acid, borax), aluminium (alumina, aluminium chloride, alums), carbon (oxides, oxyacid), silicon (silicones, silicates, zeolites, silicon carbide), nitrogen (ammonia, nitric acid, nitrogen oxides), phosphorus (allotropes, oxides, halides, oxyacids, phosphine), oxygen (ozone, hydrogen peroxide), sulphur (hydrogen sulphide, oxides, sulphurous acid, sulphuric acid, sodium thiosulphate), halogens (hydrohalic acids, oxides and oxyacids of chlorine, bleaching powder)",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C04-T04",
+   "parentId": "JA26-CHE-U02-C04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "xenon fluorides",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C04-T05",
+   "parentId": "JA26-CHE-U02-C04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "group 18 trends",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C05",
+   "parentId": "JA26-CHE-U02",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "d-Block elements",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.DFBLOCK"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U02-C05-T01",
+   "parentId": "JA26-CHE-U02-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "oxidation states and their stability",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C05-T02",
+   "parentId": "JA26-CHE-U02-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "standard electrode potentials",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C05-T03",
+   "parentId": "JA26-CHE-U02-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "interstitial compounds",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C05-T04",
+   "parentId": "JA26-CHE-U02-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "alloys",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C05-T05",
+   "parentId": "JA26-CHE-U02-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "catalytic properties",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C05-T06",
+   "parentId": "JA26-CHE-U02-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "applications",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C05-T07",
+   "parentId": "JA26-CHE-U02-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation, structure and reactions of the oxoanions of chromium and manganese",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C06",
+   "parentId": "JA26-CHE-U02",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "f-Block elements",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.DFBLOCK"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U02-C06-T01",
+   "parentId": "JA26-CHE-U02-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "lanthanoid and actinoid contractions",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C06-T02",
+   "parentId": "JA26-CHE-U02-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "oxidation states",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C06-T03",
+   "parentId": "JA26-CHE-U02-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "general characteristics",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C07",
+   "parentId": "JA26-CHE-U02",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Coordination compounds",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.COORD"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U02-C07-T01",
+   "parentId": "JA26-CHE-U02-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Werner's theory",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C07-T02",
+   "parentId": "JA26-CHE-U02-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "nomenclature, cis-trans and ionisation isomerism",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C07-T03",
+   "parentId": "JA26-CHE-U02-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "hybridisation and geometries (linear, tetrahedral, square planar and octahedral) of mononuclear coordination compounds",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C07-T04",
+   "parentId": "JA26-CHE-U02-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "bonding (VBT and CFT, octahedral and tetrahedral fields)",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C07-T05",
+   "parentId": "JA26-CHE-U02-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "magnetic properties (spin-only) and colour of 3d-series coordination compounds",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C07-T06",
+   "parentId": "JA26-CHE-U02-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "ligands and spectrochemical series",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C07-T07",
+   "parentId": "JA26-CHE-U02-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "stability",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C07-T08",
+   "parentId": "JA26-CHE-U02-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "importance and applications",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C07-T09",
+   "parentId": "JA26-CHE-U02-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "metal carbonyls",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C08",
+   "parentId": "JA26-CHE-U02",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Isolation of Metals",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.X.METALLURGY"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U02-C08-T01",
+   "parentId": "JA26-CHE-U02-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "occurrence of metals",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C08-T02",
+   "parentId": "JA26-CHE-U02-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "concentration of ores (gravity separation, froth flotation, leaching)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C08-T03",
+   "parentId": "JA26-CHE-U02-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "calcination and roasting",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C08-T04",
+   "parentId": "JA26-CHE-U02-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Ellingham diagrams and thermodynamic principles of reduction",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C08-T05",
+   "parentId": "JA26-CHE-U02-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "extraction of iron, copper, zinc and aluminium",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C08-T06",
+   "parentId": "JA26-CHE-U02-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "cyanide process for silver and gold",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C08-T07",
+   "parentId": "JA26-CHE-U02-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "refining (electrolytic, zone refining, distillation, van Arkel, Mond)",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C09",
+   "parentId": "JA26-CHE-U02",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Principles of qualitative analysis",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.PRACTICAL"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U02-C09-T01",
+   "parentId": "JA26-CHE-U02-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "groups I to V (only Ag⁺, Hg²⁺, Cu²⁺, Pb²⁺, Fe³⁺, Cr³⁺, Al³⁺, Ca²⁺, Ba²⁺, Zn²⁺, Mn²⁺ and Mg²⁺)",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C09-T02",
+   "parentId": "JA26-CHE-U02-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "nitrate, halides (excluding fluoride), carbonate and bicarbonate, sulphate and sulphide",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C10",
+   "parentId": "JA26-CHE-U02",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Environmental Chemistry",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.X.ENVIRONMENT"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U02-C10-T01",
+   "parentId": "JA26-CHE-U02-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "environmental pollution",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C10-T02",
+   "parentId": "JA26-CHE-U02-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "air pollution (gaseous and particulate pollutants, smog)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C10-T03",
+   "parentId": "JA26-CHE-U02-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "acid rain",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C10-T04",
+   "parentId": "JA26-CHE-U02-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "ozone layer depletion",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C10-T05",
+   "parentId": "JA26-CHE-U02-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "greenhouse effect and global warming",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C10-T06",
+   "parentId": "JA26-CHE-U02-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "water pollution and its causes",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C10-T07",
+   "parentId": "JA26-CHE-U02-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "soil pollution, pesticides",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U02-C10-T08",
+   "parentId": "JA26-CHE-U02-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "green chemistry",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03",
+   "parentId": "JA26-CHEMISTRY",
+   "level": "UNIT",
+   "subject": "CHEMISTRY",
+   "title": "Unit 3: Organic Chemistry",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C01",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Basic principles of organic chemistry",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.GOC"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C01-T01",
+   "parentId": "JA26-CHE-U03-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "hybridisation of carbon",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C01-T02",
+   "parentId": "JA26-CHE-U03-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "σ and π bonds",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C01-T03",
+   "parentId": "JA26-CHE-U03-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "shapes of simple organic molecules",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C01-T04",
+   "parentId": "JA26-CHE-U03-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "aromaticity",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C01-T05",
+   "parentId": "JA26-CHE-U03-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "structural and geometrical isomerism",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C01-T06",
+   "parentId": "JA26-CHE-U03-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "stereoisomers and stereochemical relationship (enantiomers, diastereomers, meso) of compounds with up to two asymmetric centres (R, S and E, Z configurations excluded)",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C01-T07",
+   "parentId": "JA26-CHE-U03-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "conformations of ethane and butane (Newman projections)",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C01-T08",
+   "parentId": "JA26-CHE-U03-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "IUPAC nomenclature of simple organic compounds and polyfunctional compounds",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C01-T09",
+   "parentId": "JA26-CHE-U03-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "hyperconjugation, inductive, resonance and mesomeric effects",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C01-T10",
+   "parentId": "JA26-CHE-U03-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "acidity and basicity of organic compounds",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C01-T11",
+   "parentId": "JA26-CHE-U03-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "reactive intermediates: carbocations, carbanions and free radicals and their stability",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C01-T12",
+   "parentId": "JA26-CHE-U03-C01",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "determination of empirical and molecular formulae",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C02",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Alkanes",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.HYDROCARBONS"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C02-T01",
+   "parentId": "JA26-CHE-U03-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "homologous series",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C02-T02",
+   "parentId": "JA26-CHE-U03-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "physical properties (melting points, boiling points and density) and effect of branching",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C02-T03",
+   "parentId": "JA26-CHE-U03-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "conformations of alkanes (up to four carbons)",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C02-T04",
+   "parentId": "JA26-CHE-U03-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation from alkyl halides and aliphatic carboxylic acids",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C02-T05",
+   "parentId": "JA26-CHE-U03-C02",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "reactions: oxidation, combustion and free-radical halogenation",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C03",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Alkenes and alkynes",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.HYDROCARBONS"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C03-T01",
+   "parentId": "JA26-CHE-U03-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "physical properties",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C03-T02",
+   "parentId": "JA26-CHE-U03-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation by elimination",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C03-T03",
+   "parentId": "JA26-CHE-U03-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "reactions: hydrogenation, halogenation, hydration, hydrohalogenation (Markovnikov and anti-Markovnikov), ozonolysis and oxidation with KMnO₄",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C03-T04",
+   "parentId": "JA26-CHE-U03-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "acid character of alkynes and their reactions with metals",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C03-T05",
+   "parentId": "JA26-CHE-U03-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "addition of electrophiles and their mechanisms",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C03-T06",
+   "parentId": "JA26-CHE-U03-C03",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "polymerisation of ethene",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C04",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Benzene",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.HYDROCARBONS"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C04-T01",
+   "parentId": "JA26-CHE-U03-C04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "structure",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C04-T02",
+   "parentId": "JA26-CHE-U03-C04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electrophilic substitution (halogenation, nitration, sulphonation, Friedel-Crafts alkylation and acylation)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C04-T03",
+   "parentId": "JA26-CHE-U03-C04",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "effect of directing groups on electrophilic substitution",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C05",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Phenols",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.OXYGEN"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C05-T01",
+   "parentId": "JA26-CHE-U03-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "physical properties",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C05-T02",
+   "parentId": "JA26-CHE-U03-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C05-T03",
+   "parentId": "JA26-CHE-U03-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "electrophilic substitution (halogenation, nitration, sulphonation)",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C05-T04",
+   "parentId": "JA26-CHE-U03-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Reimer-Tiemann reaction",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C05-T05",
+   "parentId": "JA26-CHE-U03-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Kolbe reaction",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C05-T06",
+   "parentId": "JA26-CHE-U03-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "esterification",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C05-T07",
+   "parentId": "JA26-CHE-U03-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "etherification",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C05-T08",
+   "parentId": "JA26-CHE-U03-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "aspirin synthesis",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C05-T09",
+   "parentId": "JA26-CHE-U03-C05",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "oxidation and reduction",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C06",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Alkyl halides",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.HALOGEN"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C06-T01",
+   "parentId": "JA26-CHE-U03-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "rearrangement reactions of alkyl carbocations",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C06-T02",
+   "parentId": "JA26-CHE-U03-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Grignard reactions",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C06-T03",
+   "parentId": "JA26-CHE-U03-C06",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "nucleophilic substitution reactions and their stereochemical aspects",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C07",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Alcohols",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.OXYGEN"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C07-T01",
+   "parentId": "JA26-CHE-U03-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "physical properties",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C07-T02",
+   "parentId": "JA26-CHE-U03-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "reactions: esterification, dehydration (formation of alkenes and ethers)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C07-T03",
+   "parentId": "JA26-CHE-U03-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "reactions with sodium, phosphorus halides, ZnCl₂/conc. HCl and thionyl chloride",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C07-T04",
+   "parentId": "JA26-CHE-U03-C07",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "conversion of alcohols into aldehydes, ketones and carboxylic acids",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C08",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Ethers",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.OXYGEN"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C08-T01",
+   "parentId": "JA26-CHE-U03-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation by Williamson synthesis",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C08-T02",
+   "parentId": "JA26-CHE-U03-C08",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "C-O bond cleavage reactions",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C09",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Aldehydes and ketones",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.OXYGEN"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C09-T01",
+   "parentId": "JA26-CHE-U03-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation from alcohols, ozonolysis, nitriles, acid chlorides, Rosenmund reduction, Friedel-Crafts acylation, Gattermann-Koch and Étard reactions",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C09-T02",
+   "parentId": "JA26-CHE-U03-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "oxidation, reduction (Wolff-Kishner and Clemmensen), acetal and ketal formation",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C09-T03",
+   "parentId": "JA26-CHE-U03-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "reactions with sodium bisulphite, Grignard reagents, hydrazines, semicarbazides and hydroxylamine",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C09-T04",
+   "parentId": "JA26-CHE-U03-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "aldol condensation",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C09-T05",
+   "parentId": "JA26-CHE-U03-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Cannizzaro reaction",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C09-T06",
+   "parentId": "JA26-CHE-U03-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Wittig reaction",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C09-T07",
+   "parentId": "JA26-CHE-U03-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "haloform reaction",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C09-T08",
+   "parentId": "JA26-CHE-U03-C09",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "nucleophilic addition",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C10",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Carboxylic acids",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.OXYGEN"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C10-T01",
+   "parentId": "JA26-CHE-U03-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "physical properties",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C10-T02",
+   "parentId": "JA26-CHE-U03-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation from nitriles, Grignard reagents, hydrolysis of esters and amides",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C10-T03",
+   "parentId": "JA26-CHE-U03-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation of benzoic acid",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C10-T04",
+   "parentId": "JA26-CHE-U03-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "reduction",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C10-T05",
+   "parentId": "JA26-CHE-U03-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "α-halogenation",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C10-T06",
+   "parentId": "JA26-CHE-U03-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "decarboxylation",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C10-T07",
+   "parentId": "JA26-CHE-U03-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "formation of esters, acid chlorides and amides",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C10-T08",
+   "parentId": "JA26-CHE-U03-C10",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "ester hydrolysis",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C11",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Amines",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.NITROGEN"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C11-T01",
+   "parentId": "JA26-CHE-U03-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation from nitro compounds",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C11-T02",
+   "parentId": "JA26-CHE-U03-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Hoffmann bromamide degradation",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C11-T03",
+   "parentId": "JA26-CHE-U03-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Gabriel phthalimide synthesis",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C11-T04",
+   "parentId": "JA26-CHE-U03-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "reaction with aldehydes and ketones",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C11-T05",
+   "parentId": "JA26-CHE-U03-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Hinsberg test",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C11-T06",
+   "parentId": "JA26-CHE-U03-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation of diazonium salts and their reactions (Sandmeyer)",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C11-T07",
+   "parentId": "JA26-CHE-U03-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "azo coupling",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C11-T08",
+   "parentId": "JA26-CHE-U03-C11",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "carbylamine reaction",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C12",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Haloarenes",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.HALOGEN"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C12-T01",
+   "parentId": "JA26-CHE-U03-C12",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "Fittig and Wurtz-Fittig reactions",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C12-T02",
+   "parentId": "JA26-CHE-U03-C12",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "nucleophilic aromatic substitution in haloarenes and substituted haloarenes (excluding benzyne mechanism and cine substitution)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C13",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Biomolecules",
+   "ordinal": 13,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.BIOMOLECULES"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C13-T01",
+   "parentId": "JA26-CHE-U03-C13",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "carbohydrates: classification, mono- and disaccharides (glucose and sucrose), oxidation, reduction, glycoside formation and hydrolysis of disaccharides (sucrose, maltose, lactose), anomers",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C13-T02",
+   "parentId": "JA26-CHE-U03-C13",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "proteins: amino acids, peptide linkage, structure of peptides (primary and secondary), types of proteins (fibrous and globular)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C13-T03",
+   "parentId": "JA26-CHE-U03-C13",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "nucleic acids: chemical composition and structure of DNA and RNA",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C14",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Polymers",
+   "ordinal": 14,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.X.POLYMERS"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C14-T01",
+   "parentId": "JA26-CHE-U03-C14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "classification of polymers",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C14-T02",
+   "parentId": "JA26-CHE-U03-C14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "addition and condensation polymerisation",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C14-T03",
+   "parentId": "JA26-CHE-U03-C14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "copolymerisation",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C14-T04",
+   "parentId": "JA26-CHE-U03-C14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "natural and synthetic rubber, vulcanisation",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C14-T05",
+   "parentId": "JA26-CHE-U03-C14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "preparation and uses of important polymers (polythene, nylon 6,6, nylon 6, polyesters, Bakelite, Teflon, PVC)",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C14-T06",
+   "parentId": "JA26-CHE-U03-C14",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "biodegradable polymers",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C15",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Chemistry in Everyday Life",
+   "ordinal": 15,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.X.EVERYDAY"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C15-T01",
+   "parentId": "JA26-CHE-U03-C15",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "drugs and their classification",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C15-T02",
+   "parentId": "JA26-CHE-U03-C15",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "drug-target interaction (enzymes and receptors)",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C15-T03",
+   "parentId": "JA26-CHE-U03-C15",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "therapeutic action of drugs: antacids, antihistamines, tranquilisers, analgesics, antimicrobials, antiseptics, disinfectants, antibiotics, antifertility drugs",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C15-T04",
+   "parentId": "JA26-CHE-U03-C15",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "chemicals in food: preservatives, artificial sweeteners, antioxidants",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C15-T05",
+   "parentId": "JA26-CHE-U03-C15",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "cleansing agents: soaps and detergents and their cleansing action",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C16",
+   "parentId": "JA26-CHE-U03",
+   "level": "CHAPTER",
+   "subject": "CHEMISTRY",
+   "title": "Practical organic chemistry",
+   "ordinal": 16,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "CHE.U.PRACTICAL"
+   ]
+  },
+  {
+   "id": "JA26-CHE-U03-C16-T01",
+   "parentId": "JA26-CHE-U03-C16",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "detection of elements (N, S, halogens)",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-CHE-U03-C16-T02",
+   "parentId": "JA26-CHE-U03-C16",
+   "level": "TOPIC",
+   "subject": "CHEMISTRY",
+   "title": "detection and identification of the functional groups hydroxyl (alcoholic and phenolic), carbonyl (aldehyde and ketone), carboxyl, amino and nitro",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MATHEMATICS",
+   "parentId": null,
+   "level": "SUBJECT",
+   "subject": "MATHEMATICS",
+   "title": "Mathematics",
+   "ordinal": 0,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U01",
+   "parentId": "JA26-MATHEMATICS",
+   "level": "UNIT",
+   "subject": "MATHEMATICS",
+   "title": "Unit 1: Sets, Relations and Functions",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "MAT.U.SETS_FUNCTIONS"
+   ]
+  },
+  {
+   "id": "JA26-MAT-U01-T01",
+   "parentId": "JA26-MAT-U01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "sets and their representations",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U01-T02",
+   "parentId": "JA26-MAT-U01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "different kinds of sets (empty, finite and infinite), algebra of sets",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U01-T03",
+   "parentId": "JA26-MAT-U01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "intersection, complement, difference and symmetric difference of sets and their algebraic properties",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U01-T04",
+   "parentId": "JA26-MAT-U01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "De Morgan's laws and practical problems based on them",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U01-T05",
+   "parentId": "JA26-MAT-U01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "Cartesian product of finite sets",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U01-T06",
+   "parentId": "JA26-MAT-U01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "ordered pairs, relations, domain and codomain of relations, equivalence relations",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U01-T07",
+   "parentId": "JA26-MAT-U01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "functions as special relations, domain, codomain and range",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U01-T08",
+   "parentId": "JA26-MAT-U01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "one-one, onto and bijective functions, inverse of a function, composition of functions",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U01-T09",
+   "parentId": "JA26-MAT-U01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "sum, difference, product and quotient of two functions",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02",
+   "parentId": "JA26-MATHEMATICS",
+   "level": "UNIT",
+   "subject": "MATHEMATICS",
+   "title": "Unit 2: Algebra",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C01",
+   "parentId": "JA26-MAT-U02",
+   "level": "CHAPTER",
+   "subject": "MATHEMATICS",
+   "title": "Complex numbers and quadratic equations",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "MAT.U.COMPLEX_QUAD",
+    "MATH.ALG.QUADRATIC"
+   ]
+  },
+  {
+   "id": "JA26-MAT-U02-C01-T01",
+   "parentId": "JA26-MAT-U02-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "algebra of complex numbers, addition, multiplication, conjugation",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C01-T02",
+   "parentId": "JA26-MAT-U02-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "polar representation, properties of modulus and principal argument",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C01-T03",
+   "parentId": "JA26-MAT-U02-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "triangle inequality",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C01-T04",
+   "parentId": "JA26-MAT-U02-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "cube roots of unity",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C01-T05",
+   "parentId": "JA26-MAT-U02-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "geometric interpretations",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C01-T06",
+   "parentId": "JA26-MAT-U02-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "quadratic equations with real coefficients, relations between roots and coefficients, formation of quadratic equations with given roots, symmetric functions of roots",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C02",
+   "parentId": "JA26-MAT-U02",
+   "level": "CHAPTER",
+   "subject": "MATHEMATICS",
+   "title": "Sequences, progressions and logarithms",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "MAT.U.SEQUENCES"
+   ]
+  },
+  {
+   "id": "JA26-MAT-U02-C02-T01",
+   "parentId": "JA26-MAT-U02-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "arithmetic, geometric and harmonic progressions",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C02-T02",
+   "parentId": "JA26-MAT-U02-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "arithmetic, geometric and harmonic means",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C02-T03",
+   "parentId": "JA26-MAT-U02-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "sums of finite arithmetic and geometric progressions",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C02-T04",
+   "parentId": "JA26-MAT-U02-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "infinite geometric series",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C02-T05",
+   "parentId": "JA26-MAT-U02-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "sums of squares and cubes of the first n natural numbers",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C02-T06",
+   "parentId": "JA26-MAT-U02-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "logarithms and their properties",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C03",
+   "parentId": "JA26-MAT-U02",
+   "level": "CHAPTER",
+   "subject": "MATHEMATICS",
+   "title": "Permutations and combinations",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "MAT.U.PERM_COMB"
+   ]
+  },
+  {
+   "id": "JA26-MAT-U02-C03-T01",
+   "parentId": "JA26-MAT-U02-C03",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "problems on permutations and combinations",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C04",
+   "parentId": "JA26-MAT-U02",
+   "level": "CHAPTER",
+   "subject": "MATHEMATICS",
+   "title": "Binomial theorem",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "MAT.U.BINOMIAL"
+   ]
+  },
+  {
+   "id": "JA26-MAT-U02-C04-T01",
+   "parentId": "JA26-MAT-U02-C04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "binomial theorem for a positive integral index",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U02-C04-T02",
+   "parentId": "JA26-MAT-U02-C04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "properties of binomial coefficients",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U03",
+   "parentId": "JA26-MATHEMATICS",
+   "level": "UNIT",
+   "subject": "MATHEMATICS",
+   "title": "Unit 3: Matrices",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "MAT.U.MATRICES"
+   ]
+  },
+  {
+   "id": "JA26-MAT-U03-T01",
+   "parentId": "JA26-MAT-U03",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "matrices as a rectangular array of real numbers",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U03-T02",
+   "parentId": "JA26-MAT-U03",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "equality of matrices",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U03-T03",
+   "parentId": "JA26-MAT-U03",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "addition, multiplication by a scalar and product of matrices",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U03-T04",
+   "parentId": "JA26-MAT-U03",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "transpose",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U03-T05",
+   "parentId": "JA26-MAT-U03",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "elementary row and column transformations",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U03-T06",
+   "parentId": "JA26-MAT-U03",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "determinant of a square matrix of order up to three",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U03-T07",
+   "parentId": "JA26-MAT-U03",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "adjoint of a matrix",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U03-T08",
+   "parentId": "JA26-MAT-U03",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "inverse of a square matrix of order up to three",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U03-T09",
+   "parentId": "JA26-MAT-U03",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "properties of these operations",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U03-T10",
+   "parentId": "JA26-MAT-U03",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "diagonal, symmetric and skew-symmetric matrices and their properties",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U03-T11",
+   "parentId": "JA26-MAT-U03",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "solutions of simultaneous linear equations in two or three variables",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U04",
+   "parentId": "JA26-MATHEMATICS",
+   "level": "UNIT",
+   "subject": "MATHEMATICS",
+   "title": "Unit 4: Probability and Statistics",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "MAT.U.STATS_PROB"
+   ]
+  },
+  {
+   "id": "JA26-MAT-U04-T01",
+   "parentId": "JA26-MAT-U04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "random experiment",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U04-T02",
+   "parentId": "JA26-MAT-U04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "sample space",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U04-T03",
+   "parentId": "JA26-MAT-U04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "different types of events (impossible, simple, compound)",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U04-T04",
+   "parentId": "JA26-MAT-U04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "addition and multiplication rules of probability",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U04-T05",
+   "parentId": "JA26-MAT-U04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "conditional probability",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U04-T06",
+   "parentId": "JA26-MAT-U04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "independence of events",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U04-T07",
+   "parentId": "JA26-MAT-U04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "total probability",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U04-T08",
+   "parentId": "JA26-MAT-U04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "Bayes' theorem",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U04-T09",
+   "parentId": "JA26-MAT-U04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "computation of probability of events using permutations and combinations",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U04-T10",
+   "parentId": "JA26-MAT-U04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "measures of central tendency and dispersion",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U04-T11",
+   "parentId": "JA26-MAT-U04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "mean, median, mode, mean deviation, standard deviation and variance of grouped and ungrouped data",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U04-T12",
+   "parentId": "JA26-MAT-U04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "analytical measure of skewness and kurtosis excluded",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U04-T13",
+   "parentId": "JA26-MAT-U04",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "random variables and their probability distributions (only discrete)",
+   "ordinal": 13,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U05",
+   "parentId": "JA26-MATHEMATICS",
+   "level": "UNIT",
+   "subject": "MATHEMATICS",
+   "title": "Unit 5: Trigonometry",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "MAT.U.TRIGONOMETRY",
+    "MATH.TRIG.RATIOS"
+   ]
+  },
+  {
+   "id": "JA26-MAT-U05-T01",
+   "parentId": "JA26-MAT-U05",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "trigonometric functions, their periodicity and graphs",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U05-T02",
+   "parentId": "JA26-MAT-U05",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "addition and subtraction formulae",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U05-T03",
+   "parentId": "JA26-MAT-U05",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "formulae involving multiple and sub-multiple angles",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U05-T04",
+   "parentId": "JA26-MAT-U05",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "general solution of trigonometric equations",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U05-T05",
+   "parentId": "JA26-MAT-U05",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "inverse trigonometric functions (principal values only) and their elementary properties",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06",
+   "parentId": "JA26-MATHEMATICS",
+   "level": "UNIT",
+   "subject": "MATHEMATICS",
+   "title": "Unit 6: Analytical Geometry",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01",
+   "parentId": "JA26-MAT-U06",
+   "level": "CHAPTER",
+   "subject": "MATHEMATICS",
+   "title": "Two dimensions",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "MAT.U.COORD_GEOM"
+   ]
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T01",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "equation of a straight line in various forms",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T02",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "angle between two lines",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T03",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "distance of a point from a line",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T04",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "lines through the point of intersection of two given lines",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T05",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "equation of the bisector of the angle between two lines",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T06",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "concurrency of lines",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T07",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "centroid, orthocentre, incentre and circumcentre of a triangle",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T08",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "equation of a circle in various forms",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T09",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "equations of tangent, normal and chord",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T10",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "parametric equations of a circle",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T11",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "intersection of a circle with a straight line or a circle",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T12",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "equation of a circle through the points of intersection of two circles, or of a circle and a straight line",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T13",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "equations of a parabola, ellipse and hyperbola in standard form, their foci, directrices and eccentricity",
+   "ordinal": 13,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T14",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "parametric equations",
+   "ordinal": 14,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T15",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "equations of tangent and normal",
+   "ordinal": 15,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C01-T16",
+   "parentId": "JA26-MAT-U06-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "locus problems",
+   "ordinal": 16,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C02",
+   "parentId": "JA26-MAT-U06",
+   "level": "CHAPTER",
+   "subject": "MATHEMATICS",
+   "title": "Three dimensions",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "MAT.U.THREE_D"
+   ]
+  },
+  {
+   "id": "JA26-MAT-U06-C02-T01",
+   "parentId": "JA26-MAT-U06-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "distance between two points",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C02-T02",
+   "parentId": "JA26-MAT-U06-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "direction cosines and direction ratios",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C02-T03",
+   "parentId": "JA26-MAT-U06-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "equation of a straight line in space",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C02-T04",
+   "parentId": "JA26-MAT-U06-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "skew lines",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C02-T05",
+   "parentId": "JA26-MAT-U06-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "shortest distance between two lines",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C02-T06",
+   "parentId": "JA26-MAT-U06-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "equation of a plane",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C02-T07",
+   "parentId": "JA26-MAT-U06-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "distance of a point from a plane",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C02-T08",
+   "parentId": "JA26-MAT-U06-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "angle between two lines, two planes, and a line and a plane",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U06-C02-T09",
+   "parentId": "JA26-MAT-U06-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "coplanar lines",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07",
+   "parentId": "JA26-MATHEMATICS",
+   "level": "UNIT",
+   "subject": "MATHEMATICS",
+   "title": "Unit 7: Differential Calculus",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "MAT.U.CALCULUS_LIMITS"
+   ]
+  },
+  {
+   "id": "JA26-MAT-U07-T01",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "limit of a function at a real number",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T02",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "continuity of a function",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T03",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "limit and continuity of the sum, difference, product and quotient of two functions",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T04",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "L'Hospital's rule for evaluation of limits",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T05",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "even and odd functions",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T06",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "maximum and minimum of a finite collection of functions",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T07",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "continuity of composite functions",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T08",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "intermediate value property of continuous functions",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T09",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "derivative of a function",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T10",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "derivative of the sum, difference, product and quotient of two functions",
+   "ordinal": 10,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T11",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "chain rule",
+   "ordinal": 11,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T12",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "derivatives of polynomial, rational, trigonometric, inverse trigonometric, exponential and logarithmic functions",
+   "ordinal": 12,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T13",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "derivatives of implicit functions",
+   "ordinal": 13,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T14",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "derivatives up to order two",
+   "ordinal": 14,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T15",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "geometrical interpretation of the derivative",
+   "ordinal": 15,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T16",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "tangents and normals",
+   "ordinal": 16,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T17",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "increasing and decreasing functions",
+   "ordinal": 17,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T18",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "maximum and minimum values",
+   "ordinal": 18,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T19",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "Rolle's theorem and Lagrange's mean value theorem",
+   "ordinal": 19,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T20",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "geometric interpretation of the two theorems",
+   "ordinal": 20,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U07-T21",
+   "parentId": "JA26-MAT-U07",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "derivatives up to order n of products of functions",
+   "ordinal": 21,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U08",
+   "parentId": "JA26-MATHEMATICS",
+   "level": "UNIT",
+   "subject": "MATHEMATICS",
+   "title": "Unit 8: Integral Calculus",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U08-C01",
+   "parentId": "JA26-MAT-U08",
+   "level": "CHAPTER",
+   "subject": "MATHEMATICS",
+   "title": "Integration and its applications",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "MAT.U.INTEGRALS"
+   ]
+  },
+  {
+   "id": "JA26-MAT-U08-C01-T01",
+   "parentId": "JA26-MAT-U08-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "integration as the inverse process of differentiation",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U08-C01-T02",
+   "parentId": "JA26-MAT-U08-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "indefinite integrals of standard functions",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U08-C01-T03",
+   "parentId": "JA26-MAT-U08-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "definite integrals as the limit of sums",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U08-C01-T04",
+   "parentId": "JA26-MAT-U08-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "definite integral and its properties",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U08-C01-T05",
+   "parentId": "JA26-MAT-U08-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "fundamental theorem of integral calculus",
+   "ordinal": 5,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U08-C01-T06",
+   "parentId": "JA26-MAT-U08-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "integration by parts",
+   "ordinal": 6,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U08-C01-T07",
+   "parentId": "JA26-MAT-U08-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "integration by the methods of substitution and partial fractions",
+   "ordinal": 7,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U08-C01-T08",
+   "parentId": "JA26-MAT-U08-C01",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "application of definite integrals to the determination of areas bounded by simple curves",
+   "ordinal": 8,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U08-C02",
+   "parentId": "JA26-MAT-U08",
+   "level": "CHAPTER",
+   "subject": "MATHEMATICS",
+   "title": "Differential equations",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "MAT.U.DIFF_EQ"
+   ]
+  },
+  {
+   "id": "JA26-MAT-U08-C02-T01",
+   "parentId": "JA26-MAT-U08-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "formation of ordinary differential equations",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U08-C02-T02",
+   "parentId": "JA26-MAT-U08-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "solution of homogeneous differential equations of first order and first degree",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U08-C02-T03",
+   "parentId": "JA26-MAT-U08-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "separation of variables method",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U08-C02-T04",
+   "parentId": "JA26-MAT-U08-C02",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "linear first order differential equations",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U09",
+   "parentId": "JA26-MATHEMATICS",
+   "level": "UNIT",
+   "subject": "MATHEMATICS",
+   "title": "Unit 9: Vectors",
+   "ordinal": 9,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB",
+   "concepts": [
+    "MAT.U.VECTORS"
+   ]
+  },
+  {
+   "id": "JA26-MAT-U09-T01",
+   "parentId": "JA26-MAT-U09",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "addition of vectors",
+   "ordinal": 1,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U09-T02",
+   "parentId": "JA26-MAT-U09",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "scalar multiplication",
+   "ordinal": 2,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U09-T03",
+   "parentId": "JA26-MAT-U09",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "dot and cross products",
+   "ordinal": 3,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  },
+  {
+   "id": "JA26-MAT-U09-T04",
+   "parentId": "JA26-MAT-U09",
+   "level": "TOPIC",
+   "subject": "MATHEMATICS",
+   "title": "scalar triple product and their geometrical interpretations",
+   "ordinal": 4,
+   "verification": "EXTRACTED_PENDING_REVIEW",
+   "sourceId": "SRC-JEEADV-2026-IB"
+  }
+ ]
 }

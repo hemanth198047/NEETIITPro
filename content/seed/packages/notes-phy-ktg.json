@@ -1,0 +1,181 @@
+{
+ "lesson": {
+  "id": "notes-phy-ktg",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.KTG",
+  "title": "Kinetic Theory of Gases",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Pressure is the result of countless molecular collisions with the walls. Temperature measures the average translational kinetic energy of the molecules: ½m⟨v²⟩ = (3/2)kT."
+      },
+      {
+       "type": "p",
+       "text": "Equipartition: each degree of freedom carries ½kT of energy per molecule, which fixes the specific heats of ideal gases."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "equation of state of a perfect gas",
+        "work done in compressing a gas",
+        "assumptions of the kinetic theory",
+        "pressure of an ideal gas",
+        "kinetic interpretation of temperature",
+        "rms speed of gas molecules",
+        "degrees of freedom",
+        "law of equipartition of energy",
+        "specific heat capacities of gases",
+        "mean free path",
+        "Avogadro's number"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "P = (1/3)ρ v_rms²; v_rms = √(3RT/M).",
+        "v_rms > v_avg > v_mp in the ratio √3 : √(8/π) : √2.",
+        "Degrees of freedom: monatomic 3, diatomic 5 (rigid), linear polyatomic 5, non-linear 6.",
+        "γ = C_p/C_v = 1 + 2/f: 5/3 monatomic, 7/5 diatomic.",
+        "Mayer's relation: C_p − C_v = R.",
+        "Mean free path λ = 1/(√2 π d² n)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "PV = nRT,\\qquad P = \\tfrac13\\rho\\,v_{rms}^2",
+       "plain": "ideal gas equation ; P = ⅓ ρ v_rms²"
+      },
+      {
+       "type": "equation",
+       "latex": "v_{rms} = \\sqrt{\\dfrac{3RT}{M}}",
+       "plain": "rms speed (M in kg/mol)"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Using M in g/mol in v_rms = √(3RT/M).",
+       "fix": "Convert to kg/mol (32 g/mol → 0.032 kg/mol)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking temperature doubles the rms speed when it is doubled.",
+       "fix": "v_rms ∝ √T; doubling T multiplies it by √2."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Two gases are at the same temperature. Which has the larger average kinetic energy per molecule?",
+       "answer": "Neither: average translational KE depends only on temperature."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For gas mixtures, add the internal energies: C_v(mix) = (n₁C_v1 + n₂C_v2)/(n₁ + n₂)."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The ratio C_p/C_v for a diatomic ideal gas at room temperature is",
+    "options": [
+     {
+      "id": "A",
+      "text": "7/5"
+     },
+     {
+      "id": "B",
+      "text": "5/3"
+     },
+     {
+      "id": "C",
+      "text": "4/3"
+     },
+     {
+      "id": "D",
+      "text": "9/7"
+     }
+    ],
+    "correct": "A",
+    "explanation": "f = 5, so γ = 1 + 2/5 = 7/5."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

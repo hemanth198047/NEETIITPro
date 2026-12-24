@@ -1,0 +1,168 @@
+{
+ "lesson": {
+  "id": "notes-che-solid-state",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.X.SOLID_STATE",
+  "title": "Solid State",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Crystalline solids are built by repeating a unit cell. Counting the atoms per cell and relating the edge length to the atomic radius gives density and packing efficiency."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "classification of solids",
+        "crystal systems and unit cells",
+        "close packing (fcc, bcc, hcp)",
+        "packing efficiency",
+        "number of atoms per unit cell",
+        "density of a unit cell",
+        "voids (tetrahedral and octahedral)",
+        "point defects"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Atoms per cell: simple cubic 1, bcc 2, fcc 4.",
+        "Relation between edge a and radius r: simple cubic a = 2r; bcc √3a = 4r; fcc √2a = 4r.",
+        "Packing efficiency: simple cubic 52.4%, bcc 68%, fcc and hcp 74%.",
+        "In close packing with N spheres there are N octahedral and 2N tetrahedral voids.",
+        "Schottky defect lowers density (cation-anion pairs missing); Frenkel defect does not change density (ion moves to an interstitial site)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\rho = \\dfrac{Z\\,M}{a^3 N_A}",
+       "plain": "density of a cubic unit cell (Z atoms per cell, a in cm for g/cm³)"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Using a = 2r for an fcc lattice.",
+       "fix": "Atoms touch along the face diagonal: √2a = 4r."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying a Frenkel defect lowers density.",
+       "fix": "No ion leaves the crystal, so the density is unchanged."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "NaCl has which structure and coordination number?",
+       "answer": "Rock salt (fcc of Cl⁻ with Na⁺ in all octahedral voids); 6 : 6."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Write Z, the a-r relation and the packing efficiency for each cubic lattice in one table; nearly every solid-state numerical uses it."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The number of atoms in a body-centred cubic unit cell is",
+    "options": [
+     {
+      "id": "A",
+      "text": "2"
+     },
+     {
+      "id": "B",
+      "text": "1"
+     },
+     {
+      "id": "C",
+      "text": "4"
+     },
+     {
+      "id": "D",
+      "text": "6"
+     }
+    ],
+    "correct": "A",
+    "explanation": "8 corners × 1/8 + 1 body centre = 2."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

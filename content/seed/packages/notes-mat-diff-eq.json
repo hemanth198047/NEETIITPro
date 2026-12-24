@@ -1,0 +1,163 @@
+{
+ "lesson": {
+  "id": "notes-mat-diff-eq",
+  "version": 1,
+  "subject": "MATHEMATICS",
+  "conceptCode": "MAT.U.DIFF_EQ",
+  "title": "Differential Equations",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A differential equation relates a function to its derivatives. First-order equations in the syllabus are solved by separating variables, by the substitution y = vx for homogeneous equations, or by an integrating factor for linear ones."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "ordinary differential equations, their order and degree",
+        "solution of differential equations by the method of separation of variables",
+        "solution of homogeneous and linear differential equations of the form dy/dx + p(x)y = q(x)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Order = highest derivative; degree = power of that derivative once the equation is a polynomial in derivatives.",
+        "Separable: write g(y) dy = f(x) dx and integrate both sides.",
+        "Homogeneous (dy/dx = F(y/x)): put y = vx, so dy/dx = v + x dv/dx.",
+        "Linear dy/dx + Py = Q: integrating factor e^(∫P dx); solution y·IF = ∫Q·IF dx + C.",
+        "The general solution of an nth order equation has n arbitrary constants."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "y\\,e^{\\int P\\,dx} = \\int Q\\,e^{\\int P\\,dx}\\,dx + C",
+       "plain": "solution of a linear first-order equation"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Stating a degree for an equation that is not a polynomial in its derivatives.",
+       "fix": "If a derivative appears inside sin, e^ or a log, the degree is not defined."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Dropping the constant of integration.",
+       "fix": "Keep C until the initial condition fixes it."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "What is the order and degree of (d²y/dx²)³ + (dy/dx)⁴ = x?",
+       "answer": "Order 2, degree 3."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "When a linear equation in y fails, try reading it as linear in x (dx/dy + Px = Q)."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The integrating factor of dy/dx + y/x = x² is",
+    "options": [
+     {
+      "id": "A",
+      "text": "x"
+     },
+     {
+      "id": "B",
+      "text": "1/x"
+     },
+     {
+      "id": "C",
+      "text": "e^x"
+     },
+     {
+      "id": "D",
+      "text": "log x"
+     }
+    ],
+    "correct": "A",
+    "explanation": "IF = e^(∫(1/x)dx) = e^(ln x) = x."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

@@ -1,0 +1,183 @@
+{
+ "lesson": {
+  "id": "notes-bio-photosynthesis",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.PHOTOSYNTHESIS",
+  "title": "Photosynthesis in Higher Plants",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Plants capture light energy to make ATP and NADPH in the light reactions (thylakoids), then use them to fix CO₂ into sugar in the Calvin cycle (stroma)."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "photosynthesis as a means of autotrophic nutrition",
+        "site of photosynthesis",
+        "pigments involved",
+        "photochemical and biosynthetic phases",
+        "cyclic and non-cyclic photophosphorylation",
+        "chemiosmotic hypothesis",
+        "photorespiration",
+        "C₃ and C₄ pathways",
+        "factors affecting photosynthesis"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Chlorophyll a is the main pigment; accessory pigments (chlorophyll b, carotenoids) widen the absorption range.",
+        "Non-cyclic photophosphorylation uses PS II and PS I, splits water and makes ATP and NADPH; cyclic uses only PS I and makes only ATP.",
+        "ATP is made by ATP synthase as protons flow out of the thylakoid lumen (chemiosmosis).",
+        "Calvin cycle: carboxylation (RuBisCO), reduction, regeneration; 18 ATP and 12 NADPH make one glucose.",
+        "C₄ plants (maize, sugarcane) fix CO₂ first by PEP carboxylase in mesophyll cells and have Kranz anatomy; they avoid photorespiration.",
+        "Blackman's law of limiting factors: the slowest factor sets the rate."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Photorespiration",
+       "text": "The wasteful pathway in which RuBisCO binds O₂ instead of CO₂, releasing CO₂ without making ATP or sugar."
+      },
+      {
+       "type": "definition",
+       "term": "Kranz anatomy",
+       "text": "Large bundle sheath cells around the vascular bundles of C₄ leaves."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying the oxygen released in photosynthesis comes from CO₂.",
+       "fix": "It comes from the splitting of water."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking C₄ plants skip the Calvin cycle.",
+       "fix": "They still run the Calvin cycle in bundle sheath cells."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "What is the first stable product of CO₂ fixation in C₃ and in C₄ plants?",
+       "answer": "C₃: 3-phosphoglyceric acid (3-PGA); C₄: oxaloacetic acid (OAA)."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Draw the Z-scheme once; questions on electron flow, water splitting and NADP reduction come straight from it."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The primary CO₂ acceptor in C₄ plants is",
+    "options": [
+     {
+      "id": "A",
+      "text": "phosphoenolpyruvate"
+     },
+     {
+      "id": "B",
+      "text": "ribulose bisphosphate"
+     },
+     {
+      "id": "C",
+      "text": "3-phosphoglycerate"
+     },
+     {
+      "id": "D",
+      "text": "oxaloacetate"
+     }
+    ],
+    "correct": "A",
+    "explanation": "PEP accepts CO₂ in mesophyll cells to form oxaloacetate."
+   },
+   "flashcards": [
+    {
+     "front": "Photorespiration",
+     "back": "The wasteful pathway in which RuBisCO binds O₂ instead of CO₂, releasing CO₂ without making ATP or sugar."
+    },
+    {
+     "front": "Kranz anatomy",
+     "back": "Large bundle sheath cells around the vascular bundles of C₄ leaves."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

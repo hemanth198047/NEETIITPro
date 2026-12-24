@@ -1,0 +1,179 @@
+{
+ "lesson": {
+  "id": "notes-bio-respiration",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.RESPIRATION",
+  "title": "Respiration in Plants",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Respiration breaks glucose down in steps to release energy as ATP. Glycolysis happens in the cytoplasm; the Krebs cycle and the electron transport chain in mitochondria give most of the ATP when oxygen is present."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "exchange of gases",
+        "cellular respiration: glycolysis, fermentation (anaerobic), TCA cycle and electron transport system (aerobic)",
+        "energy relations, number of ATP molecules generated",
+        "amphibolic pathways",
+        "respiratory quotient"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Glycolysis (EMP pathway): glucose → 2 pyruvate, net 2 ATP and 2 NADH.",
+        "Without oxygen, pyruvate forms ethanol + CO₂ (yeast) or lactic acid (muscle).",
+        "Krebs cycle: acetyl CoA + oxaloacetate → citrate; each turn gives 3 NADH, 1 FADH₂ and 1 ATP (GTP).",
+        "Oxygen is the final electron acceptor in the ETS; oxidative phosphorylation makes ATP via ATP synthase.",
+        "Net gain is about 38 ATP per glucose in theory (NCERT figure); real yields are lower.",
+        "RQ = CO₂ released / O₂ used: carbohydrate 1, fat about 0.7, protein about 0.9, organic acids more than 1."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Amphibolic pathway",
+       "text": "A pathway used both for breakdown (catabolism) and for building molecules (anabolism), like the Krebs cycle."
+      },
+      {
+       "type": "definition",
+       "term": "Respiratory quotient",
+       "text": "Ratio of the volume of CO₂ evolved to the volume of O₂ consumed in respiration."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Placing glycolysis inside the mitochondria.",
+       "fix": "Glycolysis takes place in the cytoplasm."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying fermentation produces lots of ATP.",
+       "fix": "Fermentation yields only the 2 ATP from glycolysis."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why is the Krebs cycle called amphibolic?",
+       "answer": "Its intermediates feed both respiration and the synthesis of amino acids and fats."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Know where each step happens (cytoplasm, matrix, inner membrane) and its products; location questions are easy marks."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The RQ of tripalmitin (a fat) is about",
+    "options": [
+     {
+      "id": "A",
+      "text": "0.7"
+     },
+     {
+      "id": "B",
+      "text": "1"
+     },
+     {
+      "id": "C",
+      "text": "1.3"
+     },
+     {
+      "id": "D",
+      "text": "0"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Fats need more O₂ per CO₂ released: 102 CO₂ / 145 O₂ ≈ 0.7."
+   },
+   "flashcards": [
+    {
+     "front": "Amphibolic pathway",
+     "back": "A pathway used both for breakdown (catabolism) and for building molecules (anabolism), like the Krebs cycle."
+    },
+    {
+     "front": "Respiratory quotient",
+     "back": "Ratio of the volume of CO₂ evolved to the volume of O₂ consumed in respiration."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

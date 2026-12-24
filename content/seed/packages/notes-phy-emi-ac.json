@@ -1,0 +1,186 @@
+{
+ "lesson": {
+  "id": "notes-phy-emi-ac",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.EMI_AC",
+  "title": "Electromagnetic Induction and Alternating Currents",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A changing magnetic flux induces an emf: ε = −dΦ/dt. The minus sign is Lenz's law: the induced current opposes the change that causes it (energy conservation)."
+      },
+      {
+       "type": "p",
+       "text": "In AC circuits inductors and capacitors oppose current through reactance, and the phase between voltage and current decides the power used."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "electromagnetic induction",
+        "Faraday's law, induced emf and current",
+        "Lenz's law",
+        "eddy currents",
+        "self and mutual inductance",
+        "alternating current, peak and rms values",
+        "reactance and impedance",
+        "LCR series circuit and resonance",
+        "power in AC circuits, wattless current",
+        "AC generator and transformer"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Motional emf of a rod: ε = Bvl.",
+        "Energy in an inductor ½LI²; self inductance of a solenoid μ₀n²Al.",
+        "rms value = peak/√2 for sinusoidal AC.",
+        "X_L = ωL, X_C = 1/ωC, Z = √(R² + (X_L − X_C)²).",
+        "Resonance when X_L = X_C: ω₀ = 1/√(LC); current is maximum and Z = R.",
+        "Average power P = V_rms I_rms cosφ; a pure L or C circuit draws no average power.",
+        "Ideal transformer: V_s/V_p = N_s/N_p = I_p/I_s."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\varepsilon = -\\dfrac{d\\Phi}{dt},\\qquad \\varepsilon = Bvl",
+       "plain": "Faraday's law ; motional emf"
+      },
+      {
+       "type": "equation",
+       "latex": "Z = \\sqrt{R^2 + (X_L - X_C)^2},\\quad \\omega_0 = \\dfrac{1}{\\sqrt{LC}}",
+       "plain": "impedance and resonant angular frequency"
+      },
+      {
+       "type": "equation",
+       "latex": "P = V_{rms}I_{rms}\\cos\\phi",
+       "plain": "average power in AC"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Adding R, X_L and X_C arithmetically.",
+       "fix": "They add as phasors: Z = √(R² + (X_L − X_C)²)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking a step-up transformer increases power.",
+       "fix": "Voltage rises while current falls; output power is at most the input power."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "A magnet falls through a copper tube. Why does it fall slowly?",
+       "answer": "Eddy currents induced in the tube oppose the change in flux (Lenz's law), producing a retarding force."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Quality factor Q = ω₀L/R = (1/R)√(L/C): higher Q means a sharper resonance curve, a favourite conceptual question."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "In a series LCR circuit at resonance, the phase difference between voltage and current is",
+    "options": [
+     {
+      "id": "A",
+      "text": "zero"
+     },
+     {
+      "id": "B",
+      "text": "90°"
+     },
+     {
+      "id": "C",
+      "text": "45°"
+     },
+     {
+      "id": "D",
+      "text": "180°"
+     }
+    ],
+    "correct": "A",
+    "explanation": "At resonance X_L = X_C, the circuit is purely resistive and V and I are in phase."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

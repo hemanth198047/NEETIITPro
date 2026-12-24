@@ -1,0 +1,178 @@
+{
+ "lesson": {
+  "id": "notes-bio-biotech-applications",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.BIOTECH_APPLICATIONS",
+  "title": "Biotechnology and its Applications",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Biotechnology improves crops (pest resistance, nutrition) and medicine (insulin, vaccines, gene therapy). It also raises questions of safety, ethics and ownership of biological resources."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "application of biotechnology in health and agriculture: human insulin and vaccine production, stem cell technology, gene therapy",
+        "genetically modified organisms: Bt crops",
+        "transgenic animals",
+        "biosafety issues, biopiracy and patents"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Bt cotton: cry genes from Bacillus thuringiensis make a protoxin activated in the alkaline insect gut; cryIAc and cryIIAb control bollworms, cryIAb corn borer.",
+        "RNA interference (RNAi) protects tobacco from the nematode Meloidogyne incognita.",
+        "Human insulin (Humulin) was made by Eli Lilly in 1983: A and B chains made separately in E. coli and joined by disulphide bonds.",
+        "First gene therapy (1990): ADA deficiency treated by putting a functional ADA gene into lymphocytes.",
+        "Transgenic animals are used for studying disease, biological products (α-1-antitrypsin; Rosie the cow), vaccine and chemical safety testing.",
+        "GEAC (Genetic Engineering Appraisal Committee) regulates GM research in India; basmati and turmeric patents are examples of biopiracy concerns."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Golden rice",
+       "text": "Rice genetically modified to make β-carotene (provitamin A)."
+      },
+      {
+       "type": "definition",
+       "term": "Biopiracy",
+       "text": "Use of bio-resources or traditional knowledge by companies without proper authorisation or compensation."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying the Bt toxin is active inside the bacterium.",
+       "fix": "It is an inactive protoxin that becomes active only in the alkaline gut of the insect."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking insulin is made as a single chain in E. coli by Eli Lilly's method.",
+       "fix": "The A and B chains were made separately and then joined."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why does the Bt toxin not kill the bacterium that makes it?",
+       "answer": "It is stored as an inactive protoxin crystal."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Remember dates and firsts (Humulin 1983, gene therapy 1990, Rosie 1997); they appear as direct one-liners."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Which nematode is controlled in tobacco plants by RNA interference?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Meloidogyne incognita"
+     },
+     {
+      "id": "B",
+      "text": "Ascaris lumbricoides"
+     },
+     {
+      "id": "C",
+      "text": "Wuchereria bancrofti"
+     },
+     {
+      "id": "D",
+      "text": "Ancylostoma"
+     }
+    ],
+    "correct": "A",
+    "explanation": "RNAi silences a specific mRNA of the parasite so it cannot survive."
+   },
+   "flashcards": [
+    {
+     "front": "Golden rice",
+     "back": "Rice genetically modified to make β-carotene (provitamin A)."
+    },
+    {
+     "front": "Biopiracy",
+     "back": "Use of bio-resources or traditional knowledge by companies without proper authorisation or compensation."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

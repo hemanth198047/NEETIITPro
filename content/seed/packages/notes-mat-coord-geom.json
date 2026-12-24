@@ -1,0 +1,181 @@
+{
+ "lesson": {
+  "id": "notes-mat-coord-geom",
+  "version": 1,
+  "subject": "MATHEMATICS",
+  "conceptCode": "MAT.U.COORD_GEOM",
+  "title": "Co-ordinate Geometry",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Coordinate geometry turns shapes into equations. Lines are first degree; circles, parabolas, ellipses and hyperbolas are second degree, each with a standard form whose parameters give focus, directrix, eccentricity and latus rectum."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Cartesian system of rectangular coordinates",
+        "distance formula",
+        "section formula",
+        "locus and its equation",
+        "slope of a line",
+        "parallel and perpendicular lines",
+        "intercepts of a line on the axes",
+        "various forms of the equation of a line",
+        "intersection of lines",
+        "angles between two lines",
+        "conditions for concurrence of three lines",
+        "distance of a point from a line",
+        "coordinates of centroid, orthocentre and circumcentre of a triangle",
+        "circle: standard and general forms, equation of a circle with given end points of a diameter, points of intersection of a line and a circle with the centre at the origin",
+        "conic sections: standard forms of parabola, ellipse and hyperbola"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Slopes: parallel m₁ = m₂, perpendicular m₁m₂ = −1; angle tanθ = |(m₁ − m₂)/(1 + m₁m₂)|.",
+        "Distance from (x₁, y₁) to ax + by + c = 0: |ax₁ + by₁ + c|/√(a² + b²).",
+        "Circle x² + y² + 2gx + 2fy + c = 0: centre (−g, −f), radius √(g² + f² − c).",
+        "Parabola y² = 4ax: focus (a, 0), directrix x = −a, latus rectum 4a.",
+        "Ellipse x²/a² + y²/b² = 1 (a > b): b² = a²(1 − e²), e < 1. Hyperbola x²/a² − y²/b² = 1: b² = a²(e² − 1), e > 1.",
+        "Condition for y = mx + c to touch x² + y² = a²: c² = a²(1 + m²)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "d = \\dfrac{|ax_1 + by_1 + c|}{\\sqrt{a^2+b^2}}",
+       "plain": "distance of a point from a line"
+      },
+      {
+       "type": "equation",
+       "latex": "\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1,\\quad b^2 = a^2(1 - e^2)",
+       "plain": "ellipse and its eccentricity"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Reading the centre of x² + y² − 4x + 6y = 0 as (4, −6).",
+       "fix": "The centre is (−g, −f) = (2, −3)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using b² = a²(1 − e²) for a hyperbola.",
+       "fix": "For a hyperbola b² = a²(e² − 1)."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "What is the eccentricity of a rectangular hyperbola?",
+       "answer": "√2."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For locus problems, call the moving point (h, k), write the given condition, eliminate the parameter, then replace h, k by x, y."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The radius of the circle x² + y² − 6x + 8y = 0 is",
+    "options": [
+     {
+      "id": "A",
+      "text": "5"
+     },
+     {
+      "id": "B",
+      "text": "10"
+     },
+     {
+      "id": "C",
+      "text": "25"
+     },
+     {
+      "id": "D",
+      "text": "√7"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Centre (3, −4), radius √(9 + 16 − 0) = 5."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

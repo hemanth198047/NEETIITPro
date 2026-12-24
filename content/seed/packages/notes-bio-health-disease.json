@@ -1,0 +1,179 @@
+{
+ "lesson": {
+  "id": "notes-bio-health-disease",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.HEALTH_DISEASE",
+  "title": "Human Health and Disease",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Infectious diseases spread through pathogens; the immune system defends the body through innate barriers and acquired, specific responses that vaccines train in advance."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "pathogens",
+        "parasites causing human diseases (malaria, dengue, chikungunya, filariasis, ascariasis, typhoid, pneumonia, common cold, amoebiasis, ringworm) and their control",
+        "basic concepts of immunology: vaccines",
+        "cancer, HIV and AIDS",
+        "adolescence, drug and alcohol abuse"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Malaria: Plasmodium, transmitted by female Anopheles; haemozoin causes the chills and fever.",
+        "Typhoid: Salmonella typhi (Widal test); pneumonia: Streptococcus pneumoniae and Haemophilus influenzae.",
+        "Filariasis (elephantiasis): Wuchereria, spread by Culex mosquitoes.",
+        "Antibody structure: two heavy and two light chains (H₂L₂); IgA, IgM, IgE, IgG.",
+        "Active immunity: from infection or vaccination (slow, long-lasting); passive immunity: ready-made antibodies (colostrum, antitoxins).",
+        "HIV attacks helper T-cells (T_H); diagnosis by ELISA."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Interferons",
+       "text": "Proteins released by virus-infected cells that protect nearby cells from infection."
+      },
+      {
+       "type": "definition",
+       "term": "Metastasis",
+       "text": "Spread of cancer cells from a tumour to distant parts of the body."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying malaria is spread by Culex.",
+       "fix": "Malaria is spread by female Anopheles; Culex spreads filariasis."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling colostrum active immunity.",
+       "fix": "Colostrum supplies IgA antibodies to the baby: passive immunity."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which cells are the main targets of HIV?",
+       "answer": "Helper T lymphocytes (CD4⁺ T_H cells)."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Make a disease table with pathogen, vector or route, symptoms and test; most questions are direct recall."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The infective stage of Plasmodium that enters the human body is",
+    "options": [
+     {
+      "id": "A",
+      "text": "sporozoite"
+     },
+     {
+      "id": "B",
+      "text": "gametocyte"
+     },
+     {
+      "id": "C",
+      "text": "merozoite"
+     },
+     {
+      "id": "D",
+      "text": "trophozoite"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Sporozoites are injected by the bite of an infected female Anopheles."
+   },
+   "flashcards": [
+    {
+     "front": "Interferons",
+     "back": "Proteins released by virus-infected cells that protect nearby cells from infection."
+    },
+    {
+     "front": "Metastasis",
+     "back": "Spread of cancer cells from a tumour to distant parts of the body."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

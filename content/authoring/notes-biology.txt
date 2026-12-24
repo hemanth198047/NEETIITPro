@@ -1,0 +1,537 @@
+# Biology chapter notes (NEET-UG). Chapters follow the NCERT chapters inside each official unit.
+
+=== BIO.C.LIVING_WORLD | The Living World | 11 | BIOLOGY
+topics: what is living; biodiversity; need for classification; three domains of life; taxonomy and systematics; concept of species and taxonomic hierarchy; binomial nomenclature
+idea: Living things grow, reproduce, respond and, above all, carry out metabolism. Classification groups the huge diversity of organisms into a hierarchy so they can be named and studied.
+key: Taxonomic hierarchy: kingdom → phylum (division in plants) → class → order → family → genus → species.
+key: Binomial nomenclature (Linnaeus): genus name capitalised, species name in lower case, both italicised or underlined (Mangifera indica).
+key: Metabolism and cellular organisation are defining features of life; growth and reproduction are not, since they have exceptions (mules, worker bees).
+key: Taxonomic aids: herbarium, botanical garden, museum, zoological park, key.
+key: The three domains are Bacteria, Archaea and Eukarya.
+def: Species :: A group of individuals with fundamental similarities that can interbreed to produce fertile offspring.
+def: Taxon :: Any unit of classification at any level, such as a genus or a family.
+def: Key :: A taxonomic aid of paired contrasting statements (couplets) used to identify organisms.
+mistake: Calling growth a defining property of living things. :: Crystals and mountains 'grow' by accumulation; metabolism is the defining property.
+mistake: Writing the species name with a capital letter. :: Only the genus starts with a capital letter: Homo sapiens.
+check: Which taxonomic category has the greatest number of common characteristics? :: Species (the lowest category).
+mcq: Which is the correct way to write the scientific name of the mango? :: Mangifera indica | Mangifera Indica | mangifera indica | MANGIFERA INDICA :: A :: Genus capitalised, species in lower case, the whole name italicised.
+tip: Learn the families and orders of the standard examples in the NCERT table (man, housefly, mango, wheat); they are asked directly.
+
+=== BIO.C.BIO_CLASSIFICATION | Biological Classification | 11 | BIOLOGY
+topics: five kingdom classification; salient features and classification of Monera, Protista and Fungi; lichens; viruses and viroids
+idea: Whittaker's five kingdoms (Monera, Protista, Fungi, Plantae, Animalia) use cell type, body organisation, nutrition and reproduction. Viruses, viroids and lichens do not fit any kingdom neatly.
+key: Monera: prokaryotes (bacteria); archaebacteria live in extreme habitats (halophiles, thermoacidophiles, methanogens).
+key: Protista: single-celled eukaryotes such as diatoms, dinoflagellates, euglenoids, slime moulds and protozoans.
+key: Fungi: heterotrophs with chitin cell walls; classes Phycomycetes, Ascomycetes, Basidiomycetes and Deuteromycetes.
+key: Viruses are nucleoprotein particles that are inert outside a host cell; viroids are free RNA without a protein coat.
+key: Lichens are a symbiosis between algae and fungi and are good indicators of air pollution (they do not grow in polluted areas).
+def: Mycoplasma :: The smallest living cells; bacteria with no cell wall that can survive without oxygen.
+def: Deuteromycetes :: 'Imperfect fungi': only the asexual or vegetative phase is known.
+mistake: Placing viruses in Monera. :: Viruses are not included in the five kingdoms because they are not cellular.
+mistake: Thinking all fungi are multicellular. :: Yeast is a unicellular fungus.
+check: Who discovered viroids and what disease do they cause? :: T. O. Diener (1971); potato spindle tuber disease.
+mcq: The cell wall of fungi is made of :: chitin | cellulose | peptidoglycan | pectin only :: A :: Fungal walls contain chitin and polysaccharides; bacterial walls contain peptidoglycan.
+tip: Make a table of the five kingdoms with cell type, wall, nutrition and examples; it answers most matching questions.
+
+=== BIO.C.PLANT_KINGDOM | Plant Kingdom | 11 | BIOLOGY
+topics: salient features and classification of plants into major groups: algae, bryophytes, pteridophytes, gymnosperms (three to five salient and distinguishing features and at least two examples of each category)
+idea: Plants are grouped by body organisation and reproduction: algae (thallus, mostly aquatic), bryophytes (amphibians of the plant kingdom), pteridophytes (first vascular plants), gymnosperms (naked seeds) and angiosperms (seeds in fruits).
+key: Algae: Chlorophyceae (green, starch, e.g. Chlamydomonas), Phaeophyceae (brown, mannitol and laminarin, e.g. Laminaria), Rhodophyceae (red, floridean starch, e.g. Polysiphonia).
+key: Bryophytes: the dominant plant body is the gametophyte; the sporophyte depends on it (Marchantia, Funaria).
+key: Pteridophytes: dominant sporophyte with true roots, stems, leaves and vascular tissue; Selaginella and Salvinia are heterosporous.
+key: Gymnosperms: ovules not enclosed in an ovary (Cycas, Pinus); Cycas has coralloid roots with cyanobacteria.
+key: Life cycles: haplontic (most algae), diplontic (seed plants, Fucus), haplo-diplontic (bryophytes, pteridophytes).
+def: Heterospory :: Production of two kinds of spores, small microspores and large megaspores.
+def: Protonema :: The first, creeping, filamentous stage of the moss gametophyte, formed from a spore.
+mistake: Calling bryophytes vascular plants. :: They lack xylem and phloem; pteridophytes are the first vascular plants.
+mistake: Saying the dominant generation in mosses is the sporophyte. :: In bryophytes the gametophyte dominates.
+check: Why are bryophytes called the amphibians of the plant kingdom? :: They live on land but need water for fertilisation (motile sperm).
+mcq: Agar is obtained from :: red algae | brown algae | green algae | blue-green algae :: A :: Agar comes from red algae such as Gelidium and Gracilaria.
+tip: For algae, memorise the pigment, stored food and wall material of each class; one-line comparisons are common in NEET.
+
+=== BIO.C.ANIMAL_KINGDOM | Animal Kingdom | 11 | BIOLOGY
+topics: salient features and classification of animals into phyla (nonchordates up to phyla and chordates up to classes), three to five salient features and at least two examples of each category
+idea: Animals are classified by level of organisation, symmetry, germ layers, body cavity (coelom), segmentation and the notochord. These basic features place every phylum.
+key: Porifera: cellular level, canal system, choanocytes (Sycon, Spongilla).
+key: Cnidaria: tissue level, radial symmetry, cnidoblasts, polyp and medusa forms (Hydra, Aurelia); Ctenophora: comb plates, bioluminescence.
+key: Platyhelminthes: acoelomate, flame cells (Taenia, Fasciola); Aschelminthes: pseudocoelomate (Ascaris).
+key: Annelida: metameric segmentation, nephridia (earthworm, leech); Arthropoda: largest phylum, jointed legs, exoskeleton; Mollusca: mantle, radula; Echinodermata: water vascular system, radial symmetry in adults.
+key: Chordates have a notochord, dorsal hollow nerve cord and pharyngeal gill slits at some stage.
+key: Classes of vertebrates: Cyclostomata, Chondrichthyes, Osteichthyes, Amphibia, Reptilia, Aves, Mammalia.
+def: Coelom :: A body cavity lined by mesoderm.
+def: Metamerism :: Division of the body into repeated segments, as in earthworms.
+mistake: Calling echinoderm larvae radially symmetrical. :: The larvae are bilaterally symmetrical; adults are radial.
+mistake: Placing Ascaris in Annelida. :: Ascaris is an aschelminth (roundworm) without true segments.
+check: Which phylum has a water vascular system? :: Echinodermata.
+mcq: Flame cells are the excretory structures of :: Platyhelminthes | Annelida | Arthropoda | Mollusca :: A :: Flame cells help in osmoregulation and excretion in flatworms.
+tip: Learn one or two NCERT examples for each phylum with their common names; example-to-phylum matching appears every year.
+
+=== BIO.C.MORPHOLOGY | Morphology of Flowering Plants | 11 | BIOLOGY
+topics: morphology and modifications of root, stem and leaf; inflorescence (racemose and cymose); flower; fruit and seed; families listed in the official syllabus: Malvaceae, Cruciferae, Leguminosae, Compositae and Gramineae (dealt with along with the relevant practical)
+idea: Roots, stems and leaves are modified for storage, support and protection, and flowers are modified shoots for reproduction. Floral formulae and diagrams summarise a flower's structure.
+key: Tap root in dicots, fibrous root in monocots; modified roots: storage (carrot), prop (banyan), stilt (maize), pneumatophores (Rhizophora).
+key: Stem modifications: tuber (potato), rhizome (ginger), corm (Colocasia), tendril (cucumber), thorn (Bougainvillea).
+key: Phyllotaxy: alternate, opposite, whorled. Venation: reticulate in dicots, parallel in monocots.
+key: Placentation types: marginal (pea), axile (tomato), parietal (mustard), free central (Dianthus), basal (sunflower).
+key: Leguminosae (Fabaceae): zygomorphic flowers, papilionaceous corolla, diadelphous stamens (9 + 1). Cruciferae (Brassicaceae): four petals in a cross, tetradynamous stamens. Malvaceae: monadelphous stamens. Compositae (Asteraceae): head inflorescence of ray and disc florets. Gramineae (Poaceae): spikelets, a single-seeded caryopsis fruit.
+def: Hypogynous flower :: A flower with a superior ovary, the other parts attached below it (mustard).
+def: Inflorescence :: The arrangement of flowers on the floral axis: racemose (growing apex) or cymose (apex ends in a flower).
+mistake: Calling potato a modified root. :: It is a stem tuber; the 'eyes' are nodes with buds.
+mistake: Calling sweet potato a stem. :: Sweet potato is a storage root.
+check: What is aestivation and which type is seen in pea? :: The arrangement of sepals or petals in the bud; pea shows vexillary aestivation.
+mcq: Axile placentation is found in :: tomato | pea | mustard | sunflower :: A :: In tomato the placenta is central and ovules attach to it in a multilocular ovary.
+tip: Practise the distinguishing feature of each listed family (stamens, corolla, fruit); questions often give a feature and ask for the family.
+
+=== BIO.C.ANATOMY | Anatomy of Flowering Plants | 11 | BIOLOGY
+topics: anatomy and functions of tissues: meristematic and permanent (xylem and phloem); tissue systems; anatomy of dicot and monocot root, stem and leaf; secondary growth
+idea: Plant bodies are built from meristems that divide and permanent tissues that do specific jobs. The arrangement of vascular bundles distinguishes dicots from monocots, and secondary growth thickens dicot stems and roots.
+key: Apical meristems lengthen; lateral meristems (vascular and cork cambium) thicken.
+key: Simple tissues: parenchyma, collenchyma (living, thickened corners), sclerenchyma (dead, lignified).
+key: Xylem: tracheids, vessels, xylem parenchyma, xylem fibres. Phloem: sieve tubes, companion cells, phloem parenchyma, phloem fibres.
+key: Dicot stem: vascular bundles in a ring, conjoint, collateral and open. Monocot stem: scattered, closed bundles.
+key: Root: radial vascular bundles; Casparian strips in the endodermis.
+key: Annual rings form from alternating spring wood (light, wide vessels) and autumn wood (dark, narrow vessels).
+def: Open vascular bundle :: A bundle with cambium between xylem and phloem, capable of secondary growth.
+def: Periderm :: Cork, cork cambium (phellogen) and secondary cortex (phelloderm) together.
+mistake: Expecting monocot stems to show secondary growth. :: Their bundles are closed (no cambium), so there is usually no secondary growth.
+mistake: Calling sclerenchyma a living tissue. :: Sclerenchyma cells are usually dead at maturity.
+check: How can you tell a dicot leaf from a monocot leaf in section? :: Dicot leaves are dorsiventral with palisade and spongy mesophyll; monocot leaves are isobilateral with undifferentiated mesophyll.
+mcq: The only living component of xylem is :: xylem parenchyma | tracheids | vessels | xylem fibres :: A :: Tracheids, vessels and fibres are dead at maturity.
+tip: Draw and label one section each of dicot root, dicot stem, monocot stem and dicot leaf; diagram-based questions are common.
+
+=== BIO.C.ANIMAL_ORG | Structural Organisation in Animals | 11 | BIOLOGY
+topics: animal tissues: epithelial, connective, muscular and neural; morphology, anatomy and functions of the digestive, circulatory, respiratory, nervous and reproductive systems of the frog (the official text says "an insect (Frog)"; NCERT studies the frog), brief account only
+idea: Animal bodies are made of four tissue types: epithelial, connective, muscular and neural. The frog shows how these tissues build organ systems in a vertebrate that lives both in water and on land.
+key: Epithelium: squamous (air sacs of lungs), cuboidal (kidney tubules), columnar (stomach lining), ciliated (bronchioles); glands are modified epithelium.
+key: Connective tissue includes loose and dense connective tissue, cartilage, bone and blood; muscle is skeletal (striated, voluntary), smooth or cardiac (striated, involuntary, intercalated discs).
+key: The Indian bullfrog (Hoplobatrachus tigerinus) is cold-blooded and shows aestivation in summer and hibernation in winter.
+key: Frogs breathe through the skin in water (cutaneous respiration) and through lungs and the buccal cavity on land.
+key: The heart has three chambers (two atria, one ventricle) with a sinus venosus and conus arteriosus; hepatic and renal portal systems are present; red blood cells are nucleated.
+key: Excretion is ureotelic through kidneys; the cloaca receives the gut, urinary and reproductive ducts. Males have vocal sacs and a copulatory pad on the first digit of each forelimb.
+key: Fertilisation is external, and the tadpole larva changes into the adult by metamorphosis.
+def: Tight junction :: A junction that stops substances leaking between neighbouring epithelial cells.
+def: Cutaneous respiration :: Gas exchange through the moist skin, the main mode of breathing for a frog in water.
+mistake: Calling the frog a warm-blooded animal. :: Frogs are cold-blooded (poikilothermic): body temperature follows the surroundings.
+mistake: Giving the frog a four-chambered heart. :: The frog heart has three chambers: two atria and one ventricle.
+check: How can a male frog be told apart from a female? :: The male has vocal sacs and a copulatory pad on the first digit of each forelimb.
+mcq: The frog heart has :: two atria and one ventricle | one atrium and one ventricle | two atria and two ventricles | one atrium and two ventricles :: A :: The frog heart is three-chambered; mixing of blood in the single ventricle is reduced by its spongy wall and the spiral valve.
+tip: Questions here are mostly direct recall: learn tissue types with locations, and the frog facts (heart, respiration, excretion, sex differences).
+
+=== BIO.C.CELL | Cell: The Unit of Life | 11 | BIOLOGY
+topics: cell theory and the cell as the basic unit of life; structure of prokaryotic and eukaryotic cells; plant and animal cells; cell envelope, cell membrane, cell wall; cell organelles: structure and function; endomembrane system (endoplasmic reticulum, Golgi bodies, lysosomes, vacuoles), mitochondria, ribosomes, plastids, microbodies; cytoskeleton, cilia, flagella, centrioles (ultrastructure and function); nucleus
+idea: All organisms are made of cells, and all cells come from pre-existing cells. Eukaryotic cells divide their work among membrane-bound organelles; prokaryotic cells have no nucleus or membrane-bound organelles.
+key: Cell theory: Schleiden and Schwann; 'omnis cellula-e cellula' added by Rudolf Virchow.
+key: Fluid mosaic model of the membrane: Singer and Nicolson (1972).
+key: Mitochondria and chloroplasts have their own circular DNA and 70S ribosomes.
+key: Ribosomes: 70S (50S + 30S) in prokaryotes, 80S (60S + 40S) in eukaryotes.
+key: Golgi apparatus packages proteins; lysosomes contain hydrolytic enzymes active at acidic pH.
+key: Cilia and flagella have a 9 + 2 microtubule arrangement; centrioles and basal bodies have 9 + 0 (triplets).
+def: Endomembrane system :: ER, Golgi complex, lysosomes and vacuoles, whose functions are coordinated.
+def: Mesosome :: An infolding of the bacterial plasma membrane that helps in wall formation, DNA replication and respiration.
+mistake: Adding Svedberg units: 60S + 40S = 100S. :: S units depend on shape and size, so they do not add; the result is 80S.
+mistake: Saying prokaryotes have no ribosomes. :: They have 70S ribosomes; they lack membrane-bound organelles.
+check: Which organelle is called the 'suicide bag' of the cell, and why? :: The lysosome: its enzymes can digest the cell itself.
+mcq: The site of protein synthesis in a cell is :: ribosome | lysosome | Golgi apparatus | smooth ER :: A :: Ribosomes translate mRNA into proteins.
+tip: Compare organelles in a table (membrane, DNA, function); prokaryote versus eukaryote comparisons are a staple NEET question.
+
+=== BIO.C.BIOMOLECULES | Biomolecules | 11 | BIOLOGY
+topics: chemical constituents of living cells; biomolecules: structure and function of proteins, carbohydrates, lipids and nucleic acids; enzymes: types, properties, enzyme action, classification and nomenclature
+idea: Cells are made of small molecules (amino acids, sugars, nucleotides) that join into large polymers (proteins, polysaccharides, nucleic acids). Enzymes are biological catalysts that lower activation energy.
+key: The acid-insoluble fraction contains macromolecules (proteins, nucleic acids, polysaccharides); lipids appear there because membranes break into vesicles.
+key: Protein structure: primary (sequence), secondary (helix), tertiary (folding), quaternary (subunits, e.g. haemoglobin).
+key: Enzymes are mostly proteins; ribozymes are RNA enzymes.
+key: Competitive inhibitors resemble the substrate (malonate inhibits succinic dehydrogenase).
+key: Enzyme classes: oxidoreductases, transferases, hydrolases, lyases, isomerases, ligases.
+key: Cofactors: prosthetic groups (haem), coenzymes (NAD, NADP), metal ions (Zn²⁺ for carboxypeptidase).
+def: Km :: The substrate concentration at which the reaction rate is half its maximum.
+def: Apoenzyme :: The protein part of an enzyme without its cofactor.
+mistake: Calling lipids polymers. :: Lipids are small molecules; they appear in the acid-insoluble fraction only because membranes form vesicles.
+mistake: Saying a competitive inhibitor binds to a different site from the substrate. :: It competes for the active site.
+check: Why does enzyme activity fall at very high temperatures? :: The protein denatures and the active site loses its shape.
+mcq: The most abundant protein in the animal world is :: collagen | RuBisCO | haemoglobin | insulin :: A :: Collagen is the most abundant animal protein; RuBisCO is the most abundant in the whole biosphere.
+tip: Learn the six enzyme classes with one example each; class-identification questions are frequent.
+
+=== BIO.C.CELL_CYCLE | Cell Cycle and Cell Division | 11 | BIOLOGY
+topics: cell cycle; mitosis; meiosis and their significance
+idea: The cell cycle alternates growth (interphase) with division (M phase). Mitosis makes two identical diploid cells; meiosis makes four genetically different haploid cells and halves the chromosome number.
+key: Interphase: G₁, S (DNA replication), G₂; cells that stop dividing enter G₀.
+key: Mitosis: prophase, metaphase (chromosomes at the equator), anaphase (chromatids separate), telophase; cytokinesis follows.
+key: Prophase I of meiosis: leptotene, zygotene (synapsis), pachytene (crossing over), diplotene (chiasmata), diakinesis.
+key: Crossing over between non-sister chromatids, and independent assortment, create genetic variation.
+key: Meiosis I is the reductional division; meiosis II resembles mitosis.
+key: In S phase the DNA content doubles but the chromosome number stays the same.
+def: Synaptonemal complex :: The protein structure that holds homologous chromosomes together during synapsis.
+def: Recombinase :: The enzyme involved in crossing over during pachytene.
+mistake: Saying the chromosome number doubles in S phase. :: The DNA doubles; the chromosome number stays the same (each chromosome now has two chromatids).
+mistake: Placing crossing over in diplotene. :: Crossing over happens in pachytene; chiasmata become visible in diplotene.
+check: If a cell has 16 chromosomes at G₁, how many chromatids does it have at metaphase of mitosis? :: 32 chromatids (16 chromosomes of two chromatids each).
+mcq: Synapsis of homologous chromosomes occurs in :: zygotene | leptotene | pachytene | diakinesis :: A :: Homologues pair during zygotene, forming bivalents.
+tip: Track chromosome number and DNA amount (2C, 4C) through each phase in a table; numerical questions on this are common.
+
+=== BIO.C.PHOTOSYNTHESIS | Photosynthesis in Higher Plants | 11 | BIOLOGY
+topics: photosynthesis as a means of autotrophic nutrition; site of photosynthesis; pigments involved; photochemical and biosynthetic phases; cyclic and non-cyclic photophosphorylation; chemiosmotic hypothesis; photorespiration; C₃ and C₄ pathways; factors affecting photosynthesis
+idea: Plants capture light energy to make ATP and NADPH in the light reactions (thylakoids), then use them to fix CO₂ into sugar in the Calvin cycle (stroma).
+key: Chlorophyll a is the main pigment; accessory pigments (chlorophyll b, carotenoids) widen the absorption range.
+key: Non-cyclic photophosphorylation uses PS II and PS I, splits water and makes ATP and NADPH; cyclic uses only PS I and makes only ATP.
+key: ATP is made by ATP synthase as protons flow out of the thylakoid lumen (chemiosmosis).
+key: Calvin cycle: carboxylation (RuBisCO), reduction, regeneration; 18 ATP and 12 NADPH make one glucose.
+key: C₄ plants (maize, sugarcane) fix CO₂ first by PEP carboxylase in mesophyll cells and have Kranz anatomy; they avoid photorespiration.
+key: Blackman's law of limiting factors: the slowest factor sets the rate.
+def: Photorespiration :: The wasteful pathway in which RuBisCO binds O₂ instead of CO₂, releasing CO₂ without making ATP or sugar.
+def: Kranz anatomy :: Large bundle sheath cells around the vascular bundles of C₄ leaves.
+mistake: Saying the oxygen released in photosynthesis comes from CO₂. :: It comes from the splitting of water.
+mistake: Thinking C₄ plants skip the Calvin cycle. :: They still run the Calvin cycle in bundle sheath cells.
+check: What is the first stable product of CO₂ fixation in C₃ and in C₄ plants? :: C₃: 3-phosphoglyceric acid (3-PGA); C₄: oxaloacetic acid (OAA).
+mcq: The primary CO₂ acceptor in C₄ plants is :: phosphoenolpyruvate | ribulose bisphosphate | 3-phosphoglycerate | oxaloacetate :: A :: PEP accepts CO₂ in mesophyll cells to form oxaloacetate.
+tip: Draw the Z-scheme once; questions on electron flow, water splitting and NADP reduction come straight from it.
+
+=== BIO.C.RESPIRATION | Respiration in Plants | 11 | BIOLOGY
+topics: exchange of gases; cellular respiration: glycolysis, fermentation (anaerobic), TCA cycle and electron transport system (aerobic); energy relations, number of ATP molecules generated; amphibolic pathways; respiratory quotient
+idea: Respiration breaks glucose down in steps to release energy as ATP. Glycolysis happens in the cytoplasm; the Krebs cycle and the electron transport chain in mitochondria give most of the ATP when oxygen is present.
+key: Glycolysis (EMP pathway): glucose → 2 pyruvate, net 2 ATP and 2 NADH.
+key: Without oxygen, pyruvate forms ethanol + CO₂ (yeast) or lactic acid (muscle).
+key: Krebs cycle: acetyl CoA + oxaloacetate → citrate; each turn gives 3 NADH, 1 FADH₂ and 1 ATP (GTP).
+key: Oxygen is the final electron acceptor in the ETS; oxidative phosphorylation makes ATP via ATP synthase.
+key: Net gain is about 38 ATP per glucose in theory (NCERT figure); real yields are lower.
+key: RQ = CO₂ released / O₂ used: carbohydrate 1, fat about 0.7, protein about 0.9, organic acids more than 1.
+def: Amphibolic pathway :: A pathway used both for breakdown (catabolism) and for building molecules (anabolism), like the Krebs cycle.
+def: Respiratory quotient :: Ratio of the volume of CO₂ evolved to the volume of O₂ consumed in respiration.
+mistake: Placing glycolysis inside the mitochondria. :: Glycolysis takes place in the cytoplasm.
+mistake: Saying fermentation produces lots of ATP. :: Fermentation yields only the 2 ATP from glycolysis.
+check: Why is the Krebs cycle called amphibolic? :: Its intermediates feed both respiration and the synthesis of amino acids and fats.
+mcq: The RQ of tripalmitin (a fat) is about :: 0.7 | 1 | 1.3 | 0 :: A :: Fats need more O₂ per CO₂ released: 102 CO₂ / 145 O₂ ≈ 0.7.
+tip: Know where each step happens (cytoplasm, matrix, inner membrane) and its products; location questions are easy marks.
+
+=== BIO.C.PLANT_GROWTH | Plant Growth and Development | 11 | BIOLOGY
+topics: growth regulators: auxin, gibberellin, cytokinin, ethylene and ABA
+idea: Plant growth is controlled by plant growth regulators (hormones). Auxins, gibberellins and cytokinins mostly promote growth; ethylene and abscisic acid mostly inhibit it or manage stress.
+key: Auxin (IAA): apical dominance, rooting of cuttings, parthenocarpy, weedicide 2,4-D for dicot weeds.
+key: Gibberellins: stem elongation (bolting), increase in grape stalk length, malting, sugarcane yield.
+key: Cytokinins: cell division, delay of senescence (Richmond-Lang effect), break apical dominance.
+key: Ethylene: fruit ripening, climacteric rise in respiration, leaf fall; ethephon releases ethylene.
+key: Abscisic acid (ABA): stress hormone; closes stomata, induces dormancy; antagonises gibberellins.
+def: Apical dominance :: Suppression of lateral bud growth by the shoot apex, controlled by auxin.
+def: Plasticity :: The ability of plants to follow different pathways and form different structures in response to the environment (heterophylly).
+mistake: Calling ethylene a growth promoter for all processes. :: Ethylene mainly promotes ripening, senescence and abscission.
+mistake: Using auxin to break apical dominance. :: Auxin maintains it; removing the apex or adding cytokinin breaks it.
+check: Why are tea bushes pruned (decapitated) regularly? :: Removing the apex removes apical dominance, so lateral branches grow and the bush becomes dense.
+mcq: The hormone known as the stress hormone is :: abscisic acid | auxin | gibberellin | cytokinin :: A :: ABA helps plants survive stress, for example by closing stomata.
+tip: Learn each regulator's discovery (Darwin and Went for auxin, Kurosawa for gibberellin, Skoog and Miller for kinetin) and two uses.
+
+=== BIO.C.BREATHING | Breathing and Exchange of Gases | 11 | BIOLOGY
+topics: respiratory organs in animals (recall only); respiratory system in humans; mechanism of breathing and its regulation in humans; exchange of gases, transport of gases and regulation of respiration; respiratory volumes; disorders related to respiration: asthma, emphysema, occupational respiratory disorders
+idea: Breathing moves air in and out by changing the volume of the chest. Gases move between alveoli and blood by diffusion down partial-pressure gradients, and haemoglobin carries most of the oxygen.
+key: Inspiration is active (diaphragm and external intercostals contract); normal expiration is passive.
+key: Tidal volume about 500 mL; vital capacity = TV + IRV + ERV; total lung capacity = vital capacity + residual volume.
+key: pO₂ in alveoli about 104 mm Hg, in deoxygenated blood 40 mm Hg; pCO₂ 40 and 45 mm Hg.
+key: About 97% of O₂ travels bound to haemoglobin; 20-25% of CO₂ travels as carbaminohaemoglobin and about 70% as bicarbonate.
+key: High pCO₂, high H⁺, high temperature shift the oxygen dissociation curve right (Bohr effect).
+key: The respiratory rhythm centre is in the medulla; the pneumotaxic centre is in the pons.
+def: Residual volume :: Air left in the lungs even after a forceful expiration (about 1100-1200 mL).
+def: Emphysema :: A chronic disorder in which alveolar walls are damaged, reducing the surface for gas exchange (often from smoking).
+mistake: Saying most CO₂ is carried by haemoglobin. :: About 70% is carried as bicarbonate in plasma.
+mistake: Including residual volume in vital capacity. :: Vital capacity excludes residual volume.
+check: Why does CO poisoning cause oxygen starvation? :: CO binds haemoglobin far more strongly than O₂, forming carboxyhaemoglobin.
+mcq: The volume of air inspired or expired in a normal breath is called :: tidal volume | vital capacity | residual volume | inspiratory reserve volume :: A :: Tidal volume is about 500 mL in a healthy adult.
+tip: Learn the respiratory volume values and how capacities are built from them; calculation-type questions are common.
+
+=== BIO.C.CIRCULATION | Body Fluids and Circulation | 11 | BIOLOGY
+topics: composition of blood, blood groups, coagulation of blood; composition of lymph and its function; human circulatory system: structure of the human heart and blood vessels; cardiac cycle, cardiac output, ECG; double circulation; regulation of cardiac activity; disorders of the circulatory system: hypertension, coronary artery disease, angina pectoris, heart failure
+idea: Blood carries gases, nutrients, hormones and wastes. The human four-chambered heart keeps oxygenated and deoxygenated blood apart in a double circulation, driven by the heart's own pacemaker.
+key: Plasma is about 55% of blood; formed elements are RBCs, WBCs and platelets.
+key: ABO groups: A has antigen A and anti-B; AB is the universal recipient; O is the universal donor.
+key: Rh incompatibility can cause erythroblastosis foetalis in a second Rh⁺ baby of an Rh⁻ mother.
+key: The SA node is the pacemaker; impulses pass to the AV node, bundle of His and Purkinje fibres.
+key: Cardiac output = stroke volume × heart rate ≈ 70 mL × 72 per minute ≈ 5 L per minute.
+key: ECG: P wave = atrial depolarisation; QRS = ventricular depolarisation; T wave = ventricular repolarisation.
+def: Cardiac cycle :: The sequence of events in one heartbeat: atrial systole, ventricular systole and joint diastole (about 0.8 s).
+def: Double circulation :: Blood passes twice through the heart in one full circuit: pulmonary and systemic.
+mistake: Calling AB the universal donor. :: AB is the universal recipient; O is the universal donor.
+mistake: Reading the T wave as atrial repolarisation. :: The T wave shows ventricular repolarisation; atrial repolarisation is hidden in the QRS.
+check: Why is the wall of the left ventricle thicker than the right? :: It pumps blood around the whole body against higher pressure.
+mcq: The pacemaker of the human heart is the :: SA node | AV node | bundle of His | Purkinje fibres :: A :: The sinoatrial node starts each heartbeat.
+tip: Learn the clotting cascade in outline (thromboplastin → thrombin → fibrin) and the roles of Ca²⁺; it is a regular question.
+
+=== BIO.C.EXCRETION | Excretory Products and their Elimination | 11 | BIOLOGY
+topics: modes of excretion: ammonotelism, ureotelism, uricotelism; human excretory system: structure and function; urine formation, osmoregulation; regulation of kidney function: renin-angiotensin, atrial natriuretic factor, ADH and diabetes insipidus; role of other organs in excretion; disorders: uraemia, renal failure, renal calculi, nephritis; dialysis and artificial kidney
+idea: The kidneys filter blood, take back what the body needs and excrete the rest as urine. Hormones such as ADH and aldosterone adjust how much water and salt is reabsorbed.
+key: Ammonotelic (bony fish), ureotelic (mammals), uricotelic (birds, reptiles, insects).
+key: Nephron: glomerulus and Bowman's capsule (filtration), PCT (most reabsorption), loop of Henle (counter-current concentration), DCT and collecting duct (fine-tuning).
+key: GFR is about 125 mL per minute (about 180 L per day); only about 1.5 L of urine is excreted.
+key: ADH increases water reabsorption in the DCT and collecting duct; its lack causes diabetes insipidus.
+key: Renin-angiotensin-aldosterone system raises blood pressure and Na⁺ reabsorption; ANF does the opposite.
+def: Counter-current mechanism :: Opposite flows in the loop of Henle and vasa recta that build a concentration gradient in the medulla.
+def: Uraemia :: Accumulation of urea in the blood, usually because of kidney failure.
+mistake: Saying most reabsorption happens in the loop of Henle. :: The PCT reabsorbs most of the filtrate (about 70-80% of electrolytes and water).
+mistake: Calling the ascending limb permeable to water. :: The ascending limb is impermeable to water but transports salts.
+check: Why is urine more concentrated after drinking little water? :: More ADH is released, so more water is reabsorbed in the DCT and collecting ducts.
+mcq: Juxtaglomerular apparatus secretes :: renin | ADH | aldosterone | ANF :: A :: JGA cells release renin when glomerular blood flow or pressure falls.
+tip: Draw the nephron and mark which part reabsorbs what; most questions are 'which part does this' questions.
+
+=== BIO.C.LOCOMOTION | Locomotion and Movement | 11 | BIOLOGY
+topics: types of movement: ciliary, flagellar, muscular; skeletal muscle, contractile proteins and muscle contraction; skeletal system and its functions; joints; disorders of the muscular and skeletal system: myasthenia gravis, tetany, muscular dystrophy, arthritis, osteoporosis, gout
+idea: Skeletal muscles move bones at joints. Contraction happens when actin filaments slide over myosin filaments using ATP, triggered by Ca²⁺ released after a nerve signal (sliding filament theory).
+key: Sarcomere: Z line to Z line; the A band (myosin) stays constant, the I band and H zone shorten during contraction.
+key: Ca²⁺ binds troponin, moving tropomyosin and exposing the myosin-binding sites on actin.
+key: Human skeleton has 206 bones: 80 axial and 126 appendicular.
+key: There are 12 pairs of ribs: 7 true, 3 false, 2 floating.
+key: Joints: fibrous (skull sutures), cartilaginous (between vertebrae), synovial (ball and socket, hinge, pivot, gliding, saddle).
+def: Sarcomere :: The functional unit of muscle contraction between two Z lines.
+def: Myasthenia gravis :: An autoimmune disorder affecting the neuromuscular junction, causing fatigue and paralysis of skeletal muscle.
+mistake: Saying the A band shortens during contraction. :: The A band stays the same; the I band and H zone shorten.
+mistake: Counting 12 pairs of true ribs. :: Only the first 7 pairs are true ribs.
+check: Where is a pivot joint found in humans? :: Between the atlas and axis vertebrae.
+mcq: The protein that binds Ca²⁺ in skeletal muscle to begin contraction is :: troponin | myosin | actin | tropomyosin :: A :: Ca²⁺ binds troponin, which shifts tropomyosin off the active sites.
+tip: Memorise bone counts per region (skull 22, vertebrae 26, ribs 24, limbs 30 each) as they come up in numerical questions.
+
+=== BIO.C.NEURAL | Neural Control and Coordination | 11 | BIOLOGY
+topics: neuron and nerves; nervous system in humans: central, peripheral and visceral nervous system; generation and conduction of nerve impulse; reflex action; sensory perception; sense organs; elementary structure and function of the eye and ear
+idea: Neurons carry electrical signals as action potentials and pass them across synapses chemically. The brain and spinal cord integrate information; reflexes give fast responses without conscious thought.
+key: Resting potential about −70 mV, maintained by the Na⁺/K⁺ pump (3 Na⁺ out, 2 K⁺ in).
+key: Depolarisation: Na⁺ rushes in; repolarisation: K⁺ moves out.
+key: Myelinated fibres conduct faster by saltatory conduction between nodes of Ranvier.
+key: Forebrain: cerebrum, thalamus, hypothalamus; midbrain; hindbrain: pons, cerebellum, medulla.
+key: Eye: rods (dim light, rhodopsin) and cones (colour, bright light); the fovea has only cones; the blind spot has no photoreceptors.
+key: Ear: cochlea (organ of Corti) for hearing; vestibular apparatus (semicircular canals, utricle, saccule) for balance.
+def: Synapse :: The junction between two neurons, where a neurotransmitter carries the signal across the cleft.
+def: Reflex arc :: The pathway of a reflex: receptor, sensory neuron, spinal cord, motor neuron, effector.
+mistake: Thinking the hypothalamus is part of the hindbrain. :: The hypothalamus is in the forebrain.
+mistake: Saying an impulse can travel both ways across a chemical synapse. :: Transmission is one-way: transmitter is released only from the presynaptic side.
+check: Which part of the brain controls balance and posture? :: The cerebellum.
+mcq: During depolarisation of a neuron the membrane becomes highly permeable to :: Na⁺ | K⁺ | Cl⁻ | Ca²⁺ only :: A :: Voltage-gated Na⁺ channels open and Na⁺ rushes in.
+tip: Learn brain regions with one function each; 'match the region to the function' is the most common question format.
+
+=== BIO.C.CHEMICAL_COORD | Chemical Coordination and Integration | 11 | BIOLOGY
+topics: endocrine glands and hormones; human endocrine system: hypothalamus, pituitary, pineal, thyroid, parathyroid, thymus, adrenal, pancreas, gonads; mechanism of hormone action (elementary idea); role of hormones as messengers and regulators; hypo- and hyperactivity and related disorders: dwarfism, acromegaly, cretinism, goitre, exophthalmic goitre, diabetes, Addison's disease
+idea: Hormones are chemical messengers carried in blood to target cells. The hypothalamus controls the pituitary, which in turn controls many other glands, linking the nervous and endocrine systems.
+key: Anterior pituitary: GH, TSH, ACTH, FSH, LH, prolactin, MSH. Posterior pituitary stores oxytocin and vasopressin (ADH) made by the hypothalamus.
+key: Thyroid: T₃, T₄ (need iodine) and thyrocalcitonin; parathyroid hormone raises blood Ca²⁺.
+key: Insulin (β cells) lowers blood glucose; glucagon (α cells) raises it.
+key: Adrenal cortex: cortisol (glucocorticoid), aldosterone (mineralocorticoid); medulla: adrenaline and noradrenaline (fight or flight).
+key: Protein hormones act through membrane receptors and second messengers (cAMP); steroid hormones enter the cell and act on genes.
+def: Hormone :: A non-nutrient chemical that acts as an intercellular messenger and is produced in trace amounts.
+def: Exophthalmic goitre :: A form of hyperthyroidism (Graves' disease) with enlarged thyroid and protruding eyeballs.
+mistake: Saying the posterior pituitary makes oxytocin. :: The hypothalamus makes it; the posterior pituitary stores and releases it.
+mistake: Linking excess growth hormone in adults with gigantism. :: In adults it causes acromegaly; in children it causes gigantism.
+check: Why is iodised salt recommended? :: Iodine is needed to make thyroid hormones; its lack causes goitre and, in children, cretinism.
+mcq: Addison's disease results from deficiency of hormones of the :: adrenal cortex | adrenal medulla | thyroid | pancreas :: A :: Low cortisol and aldosterone from the adrenal cortex cause Addison's disease.
+tip: Build a gland-hormone-function-disorder table; it covers nearly every question in this chapter.
+
+=== BIO.C.REPRO_PLANTS | Sexual Reproduction in Flowering Plants | 12 | BIOLOGY
+topics: flower structure; development of male and female gametophytes; pollination: types, agencies and examples; outbreeding devices; pollen-pistil interaction; double fertilisation; post-fertilisation events: development of endosperm and embryo, development of seed and formation of fruit; special modes: apomixis, parthenocarpy, polyembryony; significance of seed dispersal and fruit formation
+idea: In flowering plants the pollen grain carries the male gametes to the ovule. Double fertilisation, unique to angiosperms, forms both the zygote and the triploid endosperm that feeds the embryo.
+key: Anther is tetrasporangiate; microspore mother cells form pollen tetrads by meiosis.
+key: The typical embryo sac (Polygonum type) is 7-celled and 8-nucleate: egg apparatus (egg + 2 synergids), 3 antipodals, central cell with 2 polar nuclei.
+key: Double fertilisation: one male gamete + egg → zygote (2n); the other + two polar nuclei → primary endosperm nucleus (3n).
+key: Outbreeding devices: dichogamy, self-incompatibility, unisexual flowers, position of anther and stigma.
+key: Apomixis forms seeds without fertilisation; parthenocarpy forms fruits without fertilisation (banana).
+key: Perisperm is persistent nucellus (black pepper, beet).
+def: Geitonogamy :: Transfer of pollen to the stigma of another flower on the same plant; genetically like self-pollination.
+def: Polyembryony :: Occurrence of more than one embryo in a seed (citrus, mango).
+mistake: Saying the endosperm is diploid. :: In angiosperms the endosperm is triploid (3n).
+mistake: Calling geitonogamy cross-pollination genetically. :: It needs an agent like cross-pollination but is genetically self-pollination.
+check: Which part of the pollen wall makes pollen grains resistant, and of what is it made? :: The exine, made of sporopollenin.
+mcq: The number of nuclei in a mature typical embryo sac is :: 8 | 7 | 6 | 4 :: A :: It has 7 cells but 8 nuclei, because the central cell has 2 polar nuclei.
+tip: Learn the ploidy of every structure (nucellus 2n, egg n, endosperm 3n, embryo 2n); ploidy questions are very common.
+
+=== BIO.C.HUMAN_REPRO | Human Reproduction | 12 | BIOLOGY
+topics: male and female reproductive systems; microscopic anatomy of testis and ovary; gametogenesis: spermatogenesis and oogenesis; menstrual cycle; fertilisation, embryo development up to blastocyst formation, implantation; pregnancy and placenta formation (elementary idea); parturition (elementary idea); lactation (elementary idea)
+idea: Humans reproduce sexually with internal fertilisation. Hormones from the hypothalamus, pituitary and gonads control gamete formation, the menstrual cycle and pregnancy.
+key: Spermatogenesis in seminiferous tubules: one primary spermatocyte gives four sperms; Sertoli cells nourish them; Leydig cells make testosterone.
+key: Oogenesis: one primary oocyte gives one ovum and polar bodies; it begins before birth and pauses in prophase I.
+key: Menstrual cycle (about 28 days): menstrual, follicular (proliferative), ovulation around day 14 (LH surge), luteal (secretory) phases.
+key: Fertilisation occurs in the ampullary region of the fallopian tube.
+key: The blastocyst implants in the endometrium; the placenta secretes hCG, hPL, oestrogen and progesterone.
+key: Parturition is triggered by a neuroendocrine reflex; oxytocin causes uterine contractions.
+def: Corpus luteum :: The structure left after ovulation that secretes progesterone to maintain the endometrium.
+def: Spermiogenesis :: Transformation of spermatids into sperms.
+mistake: Saying fertilisation happens in the uterus. :: It happens in the ampulla of the fallopian tube.
+mistake: Thinking one primary oocyte gives four ova. :: It gives one ovum; the other products are polar bodies.
+check: Which hormone surge causes ovulation? :: The mid-cycle LH surge.
+mcq: The hormone detected in pregnancy tests is :: hCG | FSH | prolactin | oxytocin :: A :: Human chorionic gonadotropin is made by the developing placenta.
+tip: Draw the menstrual cycle with the four hormone curves (FSH, LH, oestrogen, progesterone); questions are often graph-based.
+
+=== BIO.C.REPRO_HEALTH | Reproductive Health | 12 | BIOLOGY
+topics: need for reproductive health and prevention of sexually transmitted infections (STIs); birth control: need and methods, contraception and medical termination of pregnancy (MTP); amniocentesis; infertility and assisted reproductive technologies: IVF, ZIFT, GIFT (elementary idea for general awareness)
+idea: Reproductive health covers physical, emotional and social wellbeing in all aspects of reproduction. Contraception, safe practices and assisted technologies help people plan families and treat infertility.
+key: Natural methods: periodic abstinence, withdrawal, lactational amenorrhoea.
+key: Barrier methods: condoms, diaphragms, cervical caps; condoms also protect against STIs.
+key: IUDs: non-medicated (Lippes loop), copper-releasing (CuT, Multiload 375), hormone-releasing (LNG-20).
+key: Oral pills contain progestogens or progestogen-oestrogen combinations; Saheli is a non-steroidal weekly pill.
+key: Surgical methods: vasectomy (men) and tubectomy (women) are terminal methods.
+key: ART: IVF-ET, ZIFT (zygote into fallopian tube), IUT (embryo with more than 8 blastomeres into uterus), GIFT (gamete into fallopian tube), ICSI, AI/IUI.
+def: Amniocentesis :: Testing amniotic fluid cells to detect genetic disorders in the foetus; misused for sex determination, which is banned in India.
+def: MTP :: Medical termination of pregnancy, considered relatively safe during the first trimester.
+mistake: Saying IUDs protect against STIs. :: Only barrier methods such as condoms give protection against STIs.
+mistake: Confusing ZIFT and GIFT. :: ZIFT transfers a zygote or early embryo; GIFT transfers an ovum so fertilisation happens inside the body.
+check: How do copper IUDs prevent pregnancy? :: Copper ions reduce sperm motility and their ability to fertilise.
+mcq: Saheli, the oral contraceptive developed in India, is :: a non-steroidal weekly pill | a daily steroidal pill | an injectable | an IUD :: A :: Saheli was developed at CDRI Lucknow and is taken once a week.
+tip: Match each contraceptive to its type and mode of action; most questions here are classification questions.
+
+=== BIO.C.INHERITANCE | Principles of Inheritance and Variation | 12 | BIOLOGY
+topics: heredity and variation; Mendelian inheritance; deviations from Mendelism: incomplete dominance, co-dominance, multiple alleles and inheritance of blood groups, pleiotropy; elementary idea of polygenic inheritance; chromosome theory of inheritance; chromosomes and genes; sex determination in humans, birds and honey bee; linkage and crossing over; sex-linked inheritance: haemophilia, colour blindness; Mendelian disorders in humans: thalassaemia; chromosomal disorders in humans: Down's syndrome, Turner's and Klinefelter's syndromes
+idea: Genes come in alleles that segregate into gametes (law of segregation) and, if on different chromosomes, assort independently. Many traits deviate from Mendel's simple ratios through dominance relationships, linkage and multiple genes.
+key: Monohybrid F₂: 3 : 1 phenotype, 1 : 2 : 1 genotype. Dihybrid F₂: 9 : 3 : 3 : 1.
+key: Incomplete dominance (snapdragon flower colour) gives 1 : 2 : 1 phenotypes; co-dominance (ABO blood group, IA IB) shows both alleles.
+key: Linked genes on the same chromosome are inherited together; recombination frequency measures the distance between them (Morgan, Sturtevant).
+key: Haemophilia and colour blindness are X-linked recessive: more common in males, passed from carrier mothers.
+key: Down's syndrome: trisomy 21; Klinefelter's: XXY; Turner's: XO.
+key: Sex determination: XX-XY in humans; ZW-ZZ in birds (females ZW); haplodiploidy in honey bees.
+def: Test cross :: Crossing an organism of dominant phenotype with a homozygous recessive to find its genotype.
+def: Pleiotropy :: One gene affecting several traits, as in phenylketonuria.
+mistake: Saying a son can inherit X-linked colour blindness from his father. :: A son gets his X chromosome from his mother.
+mistake: Expecting a 3 : 1 ratio in incomplete dominance. :: The F₂ phenotype ratio is 1 : 2 : 1, the same as the genotype ratio.
+check: A man with blood group A and a woman with blood group B have a child with group O. What are the parents' genotypes? :: IAi and IBi.
+mcq: The genotypic ratio in the F₂ of a monohybrid cross is :: 1 : 2 : 1 | 3 : 1 | 9 : 3 : 3 : 1 | 1 : 1 :: A :: TT : Tt : tt = 1 : 2 : 1.
+tip: For pedigree questions, first decide whether the trait is dominant or recessive, then autosomal or X-linked; two clear families usually settle it.
+
+=== BIO.C.MOLECULAR_BASIS | Molecular Basis of Inheritance | 12 | BIOLOGY
+topics: search for genetic material and DNA as genetic material; structure of DNA and RNA; DNA packaging; DNA replication; central dogma; transcription, genetic code, translation; gene expression and regulation: lac operon; genome, Human Genome Project and its goals; DNA fingerprinting
+idea: DNA stores genetic information in its base sequence. It copies itself semi-conservatively, is transcribed into RNA and translated into protein (the central dogma), and genes are switched on and off as needed.
+key: Griffith (transformation), Avery-MacLeod-McCarty (DNA is the transforming principle), Hershey-Chase (radioactive phage experiment) proved DNA is genetic material.
+key: Watson-Crick double helix: antiparallel strands, A-T (2 H bonds), G-C (3 H bonds), 10 base pairs per turn, 3.4 nm pitch.
+key: Meselson and Stahl proved semi-conservative replication using ¹⁵N.
+key: Genetic code: triplet, degenerate, unambiguous, nearly universal; AUG starts; UAA, UAG, UGA stop.
+key: Lac operon is inducible: lactose (allolactose) binds the repressor so the structural genes z, y, a are transcribed.
+key: DNA fingerprinting uses VNTRs (repetitive DNA) to compare individuals.
+def: Okazaki fragments :: Short DNA pieces made on the lagging strand during replication, later joined by DNA ligase.
+def: Nucleosome :: DNA wrapped around a histone octamer; about 200 bp per nucleosome.
+mistake: Saying the code is ambiguous because one amino acid has several codons. :: That is degeneracy; the code is unambiguous because each codon codes for only one amino acid.
+mistake: Thinking DNA polymerase works 3'→5'. :: DNA polymerase adds nucleotides only in the 5'→3' direction.
+check: If a double-stranded DNA has 20% adenine, what is its cytosine content? :: A = T = 20%, so G + C = 60% and C = 30%.
+mcq: Which experiment proved that DNA replicates semi-conservatively? :: Meselson and Stahl | Hershey and Chase | Griffith | Avery, MacLeod and McCarty :: A :: Using ¹⁵N and ¹⁴N DNA in E. coli, they found hybrid DNA after one generation.
+tip: Use Chargaff's rule (A = T, G = C) for base composition numericals, and count bonds as 2 per A-T and 3 per G-C pair.
+
+=== BIO.C.EVOLUTION | Evolution | 12 | BIOLOGY
+topics: origin of life; biological evolution and evidence for it (palaeontology, comparative anatomy, embryology and molecular evidence); Darwin's contribution, modern synthetic theory of evolution; mechanism of evolution: variation (mutation and recombination) and natural selection with examples, types of natural selection; gene flow and genetic drift; Hardy-Weinberg principle; adaptive radiation; human evolution
+idea: Populations change over generations because heritable variation exists and natural selection favours some variants. The Hardy-Weinberg principle describes a population that is not evolving, so departures from it show evolution in action.
+key: Homologous organs (same origin, different functions: forelimbs of whale, bat, human) show divergent evolution.
+key: Analogous organs (different origin, same function: wings of bird and butterfly) show convergent evolution.
+key: Industrial melanism in peppered moths shows natural selection.
+key: Hardy-Weinberg: p² + 2pq + q² = 1; changed by gene flow, genetic drift, mutation, recombination and natural selection.
+key: Types of selection: stabilising, directional, disruptive.
+key: Darwin's finches and Australian marsupials are examples of adaptive radiation.
+def: Genetic drift :: Random change in allele frequency, strongest in small populations (founder effect).
+def: Adaptive radiation :: Evolution of many different forms from one ancestor in a geographical area.
+mistake: Calling the wings of a bat and a bird analogous. :: Both are modified forelimbs: they are homologous as limbs (analogous only as wings).
+mistake: Thinking Hardy-Weinberg means alleles never change. :: It describes a non-evolving population; real populations deviate when the conditions are not met.
+check: In a population, 16% show a recessive trait. What is the frequency of the dominant allele? :: q² = 0.16, so q = 0.4 and p = 0.6.
+mcq: Wings of a butterfly and a bird are an example of :: analogous organs | homologous organs | vestigial organs | atavism :: A :: They do the same job but evolved from different structures (convergent evolution).
+tip: Hardy-Weinberg calculations are reliable marks: always start from q² for the recessive phenotype.
+
+=== BIO.C.HEALTH_DISEASE | Human Health and Disease | 12 | BIOLOGY
+topics: pathogens; parasites causing human diseases (malaria, dengue, chikungunya, filariasis, ascariasis, typhoid, pneumonia, common cold, amoebiasis, ringworm) and their control; basic concepts of immunology: vaccines; cancer, HIV and AIDS; adolescence, drug and alcohol abuse
+idea: Infectious diseases spread through pathogens; the immune system defends the body through innate barriers and acquired, specific responses that vaccines train in advance.
+key: Malaria: Plasmodium, transmitted by female Anopheles; haemozoin causes the chills and fever.
+key: Typhoid: Salmonella typhi (Widal test); pneumonia: Streptococcus pneumoniae and Haemophilus influenzae.
+key: Filariasis (elephantiasis): Wuchereria, spread by Culex mosquitoes.
+key: Antibody structure: two heavy and two light chains (H₂L₂); IgA, IgM, IgE, IgG.
+key: Active immunity: from infection or vaccination (slow, long-lasting); passive immunity: ready-made antibodies (colostrum, antitoxins).
+key: HIV attacks helper T-cells (T_H); diagnosis by ELISA.
+def: Interferons :: Proteins released by virus-infected cells that protect nearby cells from infection.
+def: Metastasis :: Spread of cancer cells from a tumour to distant parts of the body.
+mistake: Saying malaria is spread by Culex. :: Malaria is spread by female Anopheles; Culex spreads filariasis.
+mistake: Calling colostrum active immunity. :: Colostrum supplies IgA antibodies to the baby: passive immunity.
+check: Which cells are the main targets of HIV? :: Helper T lymphocytes (CD4⁺ T_H cells).
+mcq: The infective stage of Plasmodium that enters the human body is :: sporozoite | gametocyte | merozoite | trophozoite :: A :: Sporozoites are injected by the bite of an infected female Anopheles.
+tip: Make a disease table with pathogen, vector or route, symptoms and test; most questions are direct recall.
+
+=== BIO.C.MICROBES | Microbes in Human Welfare | 12 | BIOLOGY
+topics: microbes in food processing, industrial production, sewage treatment, energy generation; microbes as biocontrol agents and biofertilisers; antibiotics: production and judicious use
+idea: Microbes are used to make food, medicines, enzymes and fuels, to clean sewage and to protect and feed crops.
+key: Lactobacillus turns milk into curd; Saccharomyces cerevisiae (baker's yeast) makes bread rise and ferments drinks.
+key: Penicillin (Penicillium notatum, discovered by Fleming); streptokinase (Streptococcus) dissolves clots; cyclosporin A (Trichoderma) suppresses immunity; statins (Monascus) lower cholesterol.
+key: Sewage treatment: primary (physical settling) and secondary (aerobic microbes in flocs, then anaerobic digestion of sludge making biogas).
+key: Biogas (mainly methane) is made by methanogens such as Methanobacterium.
+key: Biocontrol: Bacillus thuringiensis (Bt) against caterpillars, Trichoderma against plant pathogens, baculoviruses against insects.
+key: Biofertilisers: Rhizobium (nodules of legumes), Azotobacter and Azospirillum (free-living), Anabaena and Nostoc (cyanobacteria), mycorrhizae.
+def: BOD :: Biochemical oxygen demand: the oxygen needed by microbes to oxidise organic matter in a litre of water; a measure of organic pollution.
+def: Flocs :: Masses of bacteria and fungal filaments that digest organic matter in secondary sewage treatment.
+mistake: Saying penicillin is made by bacteria. :: It is made by the fungus Penicillium.
+mistake: Calling streptokinase an antibiotic. :: It is a clot-busting enzyme.
+check: Why does BOD fall during secondary sewage treatment? :: Microbes consume the organic matter, so less oxygen is needed to oxidise what remains.
+mcq: Cyclosporin A, used in organ transplants, is produced by :: Trichoderma polysporum | Monascus purpureus | Streptococcus | Aspergillus niger :: A :: Cyclosporin A from Trichoderma polysporum suppresses the immune response.
+tip: Learn microbe-product pairs (organism, product, use) as a list; they appear as matching questions.
+
+=== BIO.C.BIOTECH_PRINCIPLES | Biotechnology: Principles and Processes | 12 | BIOLOGY
+topics: genetic engineering (recombinant DNA technology); tools: restriction enzymes, cloning vectors, competent hosts; processes: isolation of DNA, cutting at specific locations, PCR, gel electrophoresis, insertion into host cells, selection of recombinants, obtaining the foreign gene product, downstream processing
+idea: Recombinant DNA technology cuts a gene out with restriction enzymes, joins it into a vector with DNA ligase, puts it into a host and lets the host make many copies or the gene's product.
+key: Restriction enzymes recognise palindromic sequences; EcoRI cuts GAATTC to leave sticky ends.
+key: A cloning vector needs an origin of replication (ori), a selectable marker and cloning sites; pBR322 is a common plasmid.
+key: Insertional inactivation: inserting a gene into the lacZ gene stops blue colour (blue-white screening).
+key: PCR steps: denaturation, primer annealing, extension by Taq polymerase (thermostable).
+key: Gel electrophoresis separates DNA by size; DNA moves to the anode; smaller fragments move faster; stained with ethidium bromide under UV.
+key: Agrobacterium tumefaciens (Ti plasmid) is a natural vector for plants.
+def: Palindromic sequence :: A DNA sequence that reads the same on both strands in the 5'→3' direction.
+def: Downstream processing :: Separation and purification of the product after biosynthesis, before it is marketed.
+mistake: Thinking DNA moves towards the cathode in electrophoresis. :: DNA is negatively charged and moves towards the anode.
+mistake: Calling DNA ligase a 'molecular scissor'. :: Restriction enzymes are the scissors; ligase is the 'glue'.
+check: Why is Taq polymerase used in PCR? :: It comes from Thermus aquaticus and stays active at the high temperatures used to separate DNA strands.
+mcq: The restriction enzyme EcoRI is obtained from :: Escherichia coli | Bacillus amyloliquefaciens | Haemophilus influenzae | Thermus aquaticus :: A :: E = Escherichia, co = coli, R = strain RY13, I = first enzyme found.
+tip: Learn the naming rule of restriction enzymes (genus, species, strain, order); EcoRI and BamHI questions follow it.
+
+=== BIO.C.BIOTECH_APPLICATIONS | Biotechnology and its Applications | 12 | BIOLOGY
+topics: application of biotechnology in health and agriculture: human insulin and vaccine production, stem cell technology, gene therapy; genetically modified organisms: Bt crops; transgenic animals; biosafety issues, biopiracy and patents
+idea: Biotechnology improves crops (pest resistance, nutrition) and medicine (insulin, vaccines, gene therapy). It also raises questions of safety, ethics and ownership of biological resources.
+key: Bt cotton: cry genes from Bacillus thuringiensis make a protoxin activated in the alkaline insect gut; cryIAc and cryIIAb control bollworms, cryIAb corn borer.
+key: RNA interference (RNAi) protects tobacco from the nematode Meloidogyne incognita.
+key: Human insulin (Humulin) was made by Eli Lilly in 1983: A and B chains made separately in E. coli and joined by disulphide bonds.
+key: First gene therapy (1990): ADA deficiency treated by putting a functional ADA gene into lymphocytes.
+key: Transgenic animals are used for studying disease, biological products (α-1-antitrypsin; Rosie the cow), vaccine and chemical safety testing.
+key: GEAC (Genetic Engineering Appraisal Committee) regulates GM research in India; basmati and turmeric patents are examples of biopiracy concerns.
+def: Golden rice :: Rice genetically modified to make β-carotene (provitamin A).
+def: Biopiracy :: Use of bio-resources or traditional knowledge by companies without proper authorisation or compensation.
+mistake: Saying the Bt toxin is active inside the bacterium. :: It is an inactive protoxin that becomes active only in the alkaline gut of the insect.
+mistake: Thinking insulin is made as a single chain in E. coli by Eli Lilly's method. :: The A and B chains were made separately and then joined.
+check: Why does the Bt toxin not kill the bacterium that makes it? :: It is stored as an inactive protoxin crystal.
+mcq: Which nematode is controlled in tobacco plants by RNA interference? :: Meloidogyne incognita | Ascaris lumbricoides | Wuchereria bancrofti | Ancylostoma :: A :: RNAi silences a specific mRNA of the parasite so it cannot survive.
+tip: Remember dates and firsts (Humulin 1983, gene therapy 1990, Rosie 1997); they appear as direct one-liners.
+
+=== BIO.C.ORGANISMS_POPULATIONS | Organisms and Populations | 12 | BIOLOGY
+topics: population interactions: mutualism, competition, predation, parasitism; population attributes: growth, birth rate and death rate, age distribution
+idea: A population is a group of the same species in an area. Its size changes with births, deaths, immigration and emigration, and its members interact with other species in ways that help, harm or have no effect.
+key: Exponential growth: dN/dt = rN (J-shaped curve) when resources are unlimited.
+key: Logistic growth: dN/dt = rN(K − N)/K (S-shaped curve), levelling off at the carrying capacity K.
+key: Age pyramids: expanding (triangular), stable (bell-shaped), declining (urn-shaped).
+key: Mutualism (+,+): lichens, mycorrhizae; commensalism (+,0): orchid on mango, barnacles on whale; amensalism (−,0); competition (−,−); predation and parasitism (+,−).
+key: Gause's competitive exclusion principle: two closely related species competing for the same resource cannot coexist indefinitely.
+def: Carrying capacity :: The maximum population an environment can support.
+def: Brood parasitism :: A parasitic bird lays eggs in a host's nest so the host raises its young (cuckoo and crow).
+mistake: Calling the orchid on a mango tree a parasite. :: It is an epiphyte using the tree for support: commensalism.
+mistake: Expecting exponential growth forever in nature. :: Limited resources make growth logistic, levelling at K.
+check: A population of 20 lotus plants grows by 8 in a year. What is its birth rate? :: 8/20 = 0.4 per plant per year.
+mcq: The interaction in which one species benefits and the other is neither harmed nor benefited is :: commensalism | mutualism | amensalism | parasitism :: A :: Commensalism is (+, 0), as with barnacles on a whale.
+tip: Make a (+, −, 0) table of interactions with two examples each; it covers the most common question types.
+
+=== BIO.C.ECOSYSTEM | Ecosystem | 12 | BIOLOGY
+topics: ecosystems: patterns, components; productivity and decomposition; energy flow; pyramids of number, biomass and energy
+idea: An ecosystem links living things with their physical environment. Energy flows one way from the sun through food chains, losing most at each step, while nutrients cycle.
+key: Gross primary productivity minus respiration = net primary productivity.
+key: Ten per cent law (Lindeman): only about 10% of energy passes to the next trophic level.
+key: Decomposition: fragmentation, leaching, catabolism, humification, mineralisation; faster in warm, moist conditions.
+key: The pyramid of energy is always upright; pyramids of number (tree ecosystem) and biomass (sea) can be inverted.
+key: Detritus food chains are the major conduit of energy flow in terrestrial ecosystems.
+def: Standing crop :: The mass of living material at a trophic level at a particular time.
+def: Ecological succession :: The gradual, predictable change in species composition of an area until a climax community forms.
+mistake: Thinking an energy pyramid can be inverted. :: Energy decreases at each level, so the energy pyramid is always upright.
+mistake: Saying energy cycles in an ecosystem. :: Energy flows in one direction; nutrients cycle.
+check: If plants trap 1000 J, how much energy reaches a secondary consumer? :: About 10 J (1000 → 100 → 10).
+mcq: The pyramid of biomass in a sea ecosystem is usually :: inverted | upright | spindle-shaped | absent :: A :: The small standing crop of phytoplankton supports a larger biomass of consumers because phytoplankton reproduce fast.
+tip: Remember which pyramids can be inverted and why; it is a favourite assertion-reason topic.
+
+=== BIO.C.BIODIVERSITY | Biodiversity and Conservation | 12 | BIOLOGY
+topics: concept of biodiversity; patterns of biodiversity; importance of biodiversity; loss of biodiversity; biodiversity conservation; hotspots, endangered organisms, extinction, Red Data Book, biosphere reserves, national parks, wildlife sanctuaries and sacred groves
+idea: Biodiversity exists at three levels: genetic, species and ecological. It is being lost quickly, mainly through habitat loss, and conservation protects it in place (in situ) and outside natural habitats (ex situ).
+key: Species richness is highest in the tropics and falls towards the poles.
+key: Species-area relationship (Humboldt): log S = log C + Z log A; Z is 0.1-0.2 for small areas and 0.6-1.2 for whole continents.
+key: The 'evil quartet' causing loss: habitat loss and fragmentation, over-exploitation, alien species invasion, co-extinctions.
+key: India has about 2.4% of the world's land but 8.1% of its species diversity; it is one of 12 mega-diversity countries.
+key: In situ: biosphere reserves, national parks, sanctuaries, sacred groves. Ex situ: zoos, botanical gardens, seed banks, cryopreservation.
+key: There are 34 biodiversity hotspots worldwide; three cover India (Western Ghats and Sri Lanka, Indo-Burma, Himalaya).
+def: Hotspot :: A region with very high species richness and endemism that is under severe threat.
+def: Co-extinction :: Extinction of one species because a species it depends on goes extinct.
+mistake: Calling zoos in situ conservation. :: Zoos and seed banks are ex situ (outside the natural habitat).
+mistake: Thinking over-exploitation is the main cause of biodiversity loss. :: Habitat loss and fragmentation is the main cause.
+check: Name two animals that became extinct because of over-exploitation. :: Steller's sea cow and the passenger pigeon.
+mcq: The main cause of biodiversity loss is :: habitat loss and fragmentation | alien species | over-exploitation | co-extinction :: A :: Destruction and fragmentation of habitats is the most important cause.
+tip: Learn the species-area equation and the meaning of Z; graph-based questions on it are common.

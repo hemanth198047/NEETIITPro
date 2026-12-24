@@ -1,71 +1,641 @@
 {
-  "concepts": [
-    {
-      "code": "PHY.KIN.MOTION_1D",
-      "subject": "PHYSICS",
-      "title": "Motion in a straight line with constant acceleration"
-    },
-    {
-      "code": "PHY.KIN.PROJECTILE",
-      "subject": "PHYSICS",
-      "title": "Projectile motion"
-    },
-    {
-      "code": "MATH.TRIG.RATIOS",
-      "subject": "MATHEMATICS",
-      "title": "Trigonometric ratios and identities (basic)"
-    },
-    {
-      "code": "CHEM.ATOM.MASS",
-      "subject": "CHEMISTRY",
-      "title": "Atomic and molecular mass"
-    },
-    {
-      "code": "CHEM.MOLE.STOICH",
-      "subject": "CHEMISTRY",
-      "title": "Mole concept, stoichiometry and limiting reagent"
-    },
-    {
-      "code": "BIO.BRIDGE.CELL9",
-      "subject": "BIOLOGY",
-      "title": "Bridge (Class 9): the cell as the basic unit of life"
-    },
-    {
-      "code": "BIO.CELL.STRUCTURE",
-      "subject": "BIOLOGY",
-      "title": "Cell: structure of prokaryotic and eukaryotic cells"
-    },
-    {
-      "code": "MATH.BRIDGE.POLY10",
-      "subject": "MATHEMATICS",
-      "title": "Bridge (Class 10): polynomials and factorisation"
-    },
-    {
-      "code": "MATH.ALG.QUADRATIC",
-      "subject": "MATHEMATICS",
-      "title": "Quadratic equations"
-    }
-  ],
-  "prerequisites": [
-    {
-      "concept": "PHY.KIN.PROJECTILE",
-      "requires": "PHY.KIN.MOTION_1D"
-    },
-    {
-      "concept": "PHY.KIN.PROJECTILE",
-      "requires": "MATH.TRIG.RATIOS"
-    },
-    {
-      "concept": "CHEM.MOLE.STOICH",
-      "requires": "CHEM.ATOM.MASS"
-    },
-    {
-      "concept": "BIO.CELL.STRUCTURE",
-      "requires": "BIO.BRIDGE.CELL9"
-    },
-    {
-      "concept": "MATH.ALG.QUADRATIC",
-      "requires": "MATH.BRIDGE.POLY10"
-    }
-  ]
+ "concepts": [
+  {
+   "code": "PHY.KIN.MOTION_1D",
+   "subject": "PHYSICS",
+   "title": "Motion in a straight line with constant acceleration"
+  },
+  {
+   "code": "PHY.KIN.PROJECTILE",
+   "subject": "PHYSICS",
+   "title": "Projectile motion"
+  },
+  {
+   "code": "MATH.TRIG.RATIOS",
+   "subject": "MATHEMATICS",
+   "title": "Trigonometric ratios and identities (basic)"
+  },
+  {
+   "code": "CHEM.ATOM.MASS",
+   "subject": "CHEMISTRY",
+   "title": "Atomic and molecular mass"
+  },
+  {
+   "code": "CHEM.MOLE.STOICH",
+   "subject": "CHEMISTRY",
+   "title": "Mole concept, stoichiometry and limiting reagent"
+  },
+  {
+   "code": "BIO.BRIDGE.CELL9",
+   "subject": "BIOLOGY",
+   "title": "Bridge (Class 9): the cell as the basic unit of life"
+  },
+  {
+   "code": "BIO.CELL.STRUCTURE",
+   "subject": "BIOLOGY",
+   "title": "Cell: structure of prokaryotic and eukaryotic cells"
+  },
+  {
+   "code": "MATH.BRIDGE.POLY10",
+   "subject": "MATHEMATICS",
+   "title": "Bridge (Class 10): polynomials and factorisation"
+  },
+  {
+   "code": "MATH.ALG.QUADRATIC",
+   "subject": "MATHEMATICS",
+   "title": "Quadratic equations"
+  },
+  {
+   "code": "BIO.C.LIVING_WORLD",
+   "subject": "BIOLOGY",
+   "title": "The Living World",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.BIO_CLASSIFICATION",
+   "subject": "BIOLOGY",
+   "title": "Biological Classification",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.PLANT_KINGDOM",
+   "subject": "BIOLOGY",
+   "title": "Plant Kingdom",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.ANIMAL_KINGDOM",
+   "subject": "BIOLOGY",
+   "title": "Animal Kingdom",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.MORPHOLOGY",
+   "subject": "BIOLOGY",
+   "title": "Morphology of Flowering Plants",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.ANATOMY",
+   "subject": "BIOLOGY",
+   "title": "Anatomy of Flowering Plants",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.ANIMAL_ORG",
+   "subject": "BIOLOGY",
+   "title": "Structural Organisation in Animals",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.CELL",
+   "subject": "BIOLOGY",
+   "title": "Cell: The Unit of Life",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.BIOMOLECULES",
+   "subject": "BIOLOGY",
+   "title": "Biomolecules",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.CELL_CYCLE",
+   "subject": "BIOLOGY",
+   "title": "Cell Cycle and Cell Division",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.PHOTOSYNTHESIS",
+   "subject": "BIOLOGY",
+   "title": "Photosynthesis in Higher Plants",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.RESPIRATION",
+   "subject": "BIOLOGY",
+   "title": "Respiration in Plants",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.PLANT_GROWTH",
+   "subject": "BIOLOGY",
+   "title": "Plant Growth and Development",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.BREATHING",
+   "subject": "BIOLOGY",
+   "title": "Breathing and Exchange of Gases",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.CIRCULATION",
+   "subject": "BIOLOGY",
+   "title": "Body Fluids and Circulation",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.EXCRETION",
+   "subject": "BIOLOGY",
+   "title": "Excretory Products and their Elimination",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.LOCOMOTION",
+   "subject": "BIOLOGY",
+   "title": "Locomotion and Movement",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.NEURAL",
+   "subject": "BIOLOGY",
+   "title": "Neural Control and Coordination",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.CHEMICAL_COORD",
+   "subject": "BIOLOGY",
+   "title": "Chemical Coordination and Integration",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.REPRO_PLANTS",
+   "subject": "BIOLOGY",
+   "title": "Sexual Reproduction in Flowering Plants",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.HUMAN_REPRO",
+   "subject": "BIOLOGY",
+   "title": "Human Reproduction",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.REPRO_HEALTH",
+   "subject": "BIOLOGY",
+   "title": "Reproductive Health",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.INHERITANCE",
+   "subject": "BIOLOGY",
+   "title": "Principles of Inheritance and Variation",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.MOLECULAR_BASIS",
+   "subject": "BIOLOGY",
+   "title": "Molecular Basis of Inheritance",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.EVOLUTION",
+   "subject": "BIOLOGY",
+   "title": "Evolution",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.HEALTH_DISEASE",
+   "subject": "BIOLOGY",
+   "title": "Human Health and Disease",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.MICROBES",
+   "subject": "BIOLOGY",
+   "title": "Microbes in Human Welfare",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.BIOTECH_PRINCIPLES",
+   "subject": "BIOLOGY",
+   "title": "Biotechnology: Principles and Processes",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.BIOTECH_APPLICATIONS",
+   "subject": "BIOLOGY",
+   "title": "Biotechnology and its Applications",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.ORGANISMS_POPULATIONS",
+   "subject": "BIOLOGY",
+   "title": "Organisms and Populations",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.ECOSYSTEM",
+   "subject": "BIOLOGY",
+   "title": "Ecosystem",
+   "generated": true
+  },
+  {
+   "code": "BIO.C.BIODIVERSITY",
+   "subject": "BIOLOGY",
+   "title": "Biodiversity and Conservation",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.BASIC",
+   "subject": "CHEMISTRY",
+   "title": "Some Basic Concepts in Chemistry",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.ATOMIC",
+   "subject": "CHEMISTRY",
+   "title": "Atomic Structure",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.BONDING",
+   "subject": "CHEMISTRY",
+   "title": "Chemical Bonding and Molecular Structure",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.THERMO",
+   "subject": "CHEMISTRY",
+   "title": "Chemical Thermodynamics",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.SOLUTIONS",
+   "subject": "CHEMISTRY",
+   "title": "Solutions",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.EQUILIBRIUM",
+   "subject": "CHEMISTRY",
+   "title": "Equilibrium",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.REDOX_ELECTRO",
+   "subject": "CHEMISTRY",
+   "title": "Redox Reactions and Electrochemistry",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.KINETICS",
+   "subject": "CHEMISTRY",
+   "title": "Chemical Kinetics",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.PERIODIC",
+   "subject": "CHEMISTRY",
+   "title": "Classification of Elements and Periodicity in Properties",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.PBLOCK",
+   "subject": "CHEMISTRY",
+   "title": "p-Block Elements",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.DFBLOCK",
+   "subject": "CHEMISTRY",
+   "title": "d- and f-Block Elements",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.COORD",
+   "subject": "CHEMISTRY",
+   "title": "Co-ordination Compounds",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.PURIFY",
+   "subject": "CHEMISTRY",
+   "title": "Purification and Characterisation of Organic Compounds",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.GOC",
+   "subject": "CHEMISTRY",
+   "title": "Some Basic Principles of Organic Chemistry",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.HYDROCARBONS",
+   "subject": "CHEMISTRY",
+   "title": "Hydrocarbons",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.HALOGEN",
+   "subject": "CHEMISTRY",
+   "title": "Organic Compounds Containing Halogens",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.OXYGEN",
+   "subject": "CHEMISTRY",
+   "title": "Organic Compounds Containing Oxygen",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.NITROGEN",
+   "subject": "CHEMISTRY",
+   "title": "Organic Compounds Containing Nitrogen",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.BIOMOLECULES",
+   "subject": "CHEMISTRY",
+   "title": "Biomolecules",
+   "generated": true
+  },
+  {
+   "code": "CHE.U.PRACTICAL",
+   "subject": "CHEMISTRY",
+   "title": "Principles Related to Practical Chemistry",
+   "generated": true
+  },
+  {
+   "code": "CHE.X.GASES",
+   "subject": "CHEMISTRY",
+   "title": "States of Matter: Gases and Liquids",
+   "generated": true
+  },
+  {
+   "code": "CHE.X.SOLID_STATE",
+   "subject": "CHEMISTRY",
+   "title": "Solid State",
+   "generated": true
+  },
+  {
+   "code": "CHE.X.SURFACE",
+   "subject": "CHEMISTRY",
+   "title": "Surface Chemistry",
+   "generated": true
+  },
+  {
+   "code": "CHE.X.HYDROGEN",
+   "subject": "CHEMISTRY",
+   "title": "Hydrogen",
+   "generated": true
+  },
+  {
+   "code": "CHE.X.SBLOCK",
+   "subject": "CHEMISTRY",
+   "title": "s-Block Elements",
+   "generated": true
+  },
+  {
+   "code": "CHE.X.METALLURGY",
+   "subject": "CHEMISTRY",
+   "title": "Isolation of Metals",
+   "generated": true
+  },
+  {
+   "code": "CHE.X.ENVIRONMENT",
+   "subject": "CHEMISTRY",
+   "title": "Environmental Chemistry",
+   "generated": true
+  },
+  {
+   "code": "CHE.X.POLYMERS",
+   "subject": "CHEMISTRY",
+   "title": "Polymers",
+   "generated": true
+  },
+  {
+   "code": "CHE.X.EVERYDAY",
+   "subject": "CHEMISTRY",
+   "title": "Chemistry in Everyday Life",
+   "generated": true
+  },
+  {
+   "code": "MAT.U.SETS_FUNCTIONS",
+   "subject": "MATHEMATICS",
+   "title": "Sets, Relations and Functions",
+   "generated": true
+  },
+  {
+   "code": "MAT.U.COMPLEX_QUAD",
+   "subject": "MATHEMATICS",
+   "title": "Complex Numbers and Quadratic Equations",
+   "generated": true
+  },
+  {
+   "code": "MAT.U.MATRICES",
+   "subject": "MATHEMATICS",
+   "title": "Matrices and Determinants",
+   "generated": true
+  },
+  {
+   "code": "MAT.U.PERM_COMB",
+   "subject": "MATHEMATICS",
+   "title": "Permutations and Combinations",
+   "generated": true
+  },
+  {
+   "code": "MAT.U.BINOMIAL",
+   "subject": "MATHEMATICS",
+   "title": "Binomial Theorem and its Simple Applications",
+   "generated": true
+  },
+  {
+   "code": "MAT.U.SEQUENCES",
+   "subject": "MATHEMATICS",
+   "title": "Sequence and Series",
+   "generated": true
+  },
+  {
+   "code": "MAT.U.CALCULUS_LIMITS",
+   "subject": "MATHEMATICS",
+   "title": "Limit, Continuity and Differentiability",
+   "generated": true
+  },
+  {
+   "code": "MAT.U.INTEGRALS",
+   "subject": "MATHEMATICS",
+   "title": "Integral Calculus",
+   "generated": true
+  },
+  {
+   "code": "MAT.U.DIFF_EQ",
+   "subject": "MATHEMATICS",
+   "title": "Differential Equations",
+   "generated": true
+  },
+  {
+   "code": "MAT.U.COORD_GEOM",
+   "subject": "MATHEMATICS",
+   "title": "Co-ordinate Geometry",
+   "generated": true
+  },
+  {
+   "code": "MAT.U.THREE_D",
+   "subject": "MATHEMATICS",
+   "title": "Three Dimensional Geometry",
+   "generated": true
+  },
+  {
+   "code": "MAT.U.VECTORS",
+   "subject": "MATHEMATICS",
+   "title": "Vector Algebra",
+   "generated": true
+  },
+  {
+   "code": "MAT.U.STATS_PROB",
+   "subject": "MATHEMATICS",
+   "title": "Statistics and Probability",
+   "generated": true
+  },
+  {
+   "code": "MAT.U.TRIGONOMETRY",
+   "subject": "MATHEMATICS",
+   "title": "Trigonometry",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.MEASURE",
+   "subject": "PHYSICS",
+   "title": "Units and Measurements",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.KINEMATICS",
+   "subject": "PHYSICS",
+   "title": "Kinematics",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.LAWS_MOTION",
+   "subject": "PHYSICS",
+   "title": "Laws of Motion",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.WORK_ENERGY",
+   "subject": "PHYSICS",
+   "title": "Work, Energy and Power",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.ROTATION",
+   "subject": "PHYSICS",
+   "title": "Rotational Motion",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.GRAVITATION",
+   "subject": "PHYSICS",
+   "title": "Gravitation",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.SOLIDS_LIQUIDS",
+   "subject": "PHYSICS",
+   "title": "Properties of Solids and Liquids",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.THERMODYNAMICS",
+   "subject": "PHYSICS",
+   "title": "Thermodynamics",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.KTG",
+   "subject": "PHYSICS",
+   "title": "Kinetic Theory of Gases",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.OSC_WAVES",
+   "subject": "PHYSICS",
+   "title": "Oscillations and Waves",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.ELECTROSTATICS",
+   "subject": "PHYSICS",
+   "title": "Electrostatics",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.CURRENT",
+   "subject": "PHYSICS",
+   "title": "Current Electricity",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.MAGNETIC",
+   "subject": "PHYSICS",
+   "title": "Magnetic Effects of Current and Magnetism",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.EMI_AC",
+   "subject": "PHYSICS",
+   "title": "Electromagnetic Induction and Alternating Currents",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.EM_WAVES",
+   "subject": "PHYSICS",
+   "title": "Electromagnetic Waves",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.OPTICS",
+   "subject": "PHYSICS",
+   "title": "Optics",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.DUAL",
+   "subject": "PHYSICS",
+   "title": "Dual Nature of Matter and Radiation",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.ATOMS_NUCLEI",
+   "subject": "PHYSICS",
+   "title": "Atoms and Nuclei",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.ELECTRONICS",
+   "subject": "PHYSICS",
+   "title": "Electronic Devices",
+   "generated": true
+  },
+  {
+   "code": "PHY.U.EXPERIMENTS",
+   "subject": "PHYSICS",
+   "title": "Experimental Skills",
+   "generated": true
+  }
+ ],
+ "prerequisites": [
+  {
+   "concept": "PHY.KIN.PROJECTILE",
+   "requires": "PHY.KIN.MOTION_1D"
+  },
+  {
+   "concept": "PHY.KIN.PROJECTILE",
+   "requires": "MATH.TRIG.RATIOS"
+  },
+  {
+   "concept": "CHEM.MOLE.STOICH",
+   "requires": "CHEM.ATOM.MASS"
+  },
+  {
+   "concept": "BIO.CELL.STRUCTURE",
+   "requires": "BIO.BRIDGE.CELL9"
+  },
+  {
+   "concept": "MATH.ALG.QUADRATIC",
+   "requires": "MATH.BRIDGE.POLY10"
+  }
+ ]
 }

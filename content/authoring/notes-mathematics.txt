@@ -1,0 +1,226 @@
+# Mathematics chapter notes (JEE Main units; JEE Advanced maps onto the same chapters).
+
+=== MAT.U.SETS_FUNCTIONS | Sets, Relations and Functions | 11-12 | MATHEMATICS
+topics: sets and their representation; union, intersection and complement and their algebraic properties; power set; relations, types of relations, equivalence relations; functions: one-one, into and onto functions; composition of functions; inverse of a function
+idea: A function assigns exactly one output to each input. Whether it is one-one, onto, or invertible depends on both the rule and the chosen domain and codomain.
+key: n(A ∪ B) = n(A) + n(B) − n(A ∩ B).
+key: A set with n elements has 2ⁿ subsets; the number of relations from A (m elements) to B (n elements) is 2^(mn).
+key: Equivalence relation = reflexive + symmetric + transitive.
+key: A function has an inverse exactly when it is one-one and onto (bijective).
+key: Number of functions from A (m) to B (n) is nᵐ; one-one functions exist only if m ≤ n.
+key: (g ∘ f)(x) = g(f(x)); composition is associative but not commutative in general.
+eq: n(A\cup B) = n(A) + n(B) - n(A\cap B) :: inclusion-exclusion for two sets
+mistake: Calling a relation transitive because one example works. :: Every pair (a, b), (b, c) in the relation must give (a, c).
+mistake: Calling f(x) = x² one-one on all real numbers. :: f(−1) = f(1); it is one-one only on a restricted domain such as x ≥ 0.
+check: Is the relation 'is a sibling of' an equivalence relation on a set of people? :: No. It is symmetric but not reflexive (no one is their own sibling).
+mcq: The number of subsets of a set with 4 elements is :: 16 | 8 | 4 | 15 :: A :: 2⁴ = 16, including the empty set and the set itself.
+tip: For domain and range questions, start with what makes the expression undefined (denominators, square roots, logarithms).
+
+=== MAT.U.COMPLEX_QUAD | Complex Numbers and Quadratic Equations | 11 | MATHEMATICS
+topics: complex numbers as ordered pairs of reals; representation in the form a + ib and in the Argand plane; algebra of complex numbers; modulus and argument; quadratic equations in real and complex number systems and their solutions; relations between roots and coefficients; nature of roots; formation of quadratic equations with given roots
+idea: Every quadratic has two roots in the complex numbers. The discriminant D = b² − 4ac decides their nature, and the sum and product of roots come straight from the coefficients.
+key: |z₁z₂| = |z₁||z₂|; arg(z₁z₂) = arg z₁ + arg z₂.
+key: z z̄ = |z|²; i² = −1, i⁴ = 1.
+key: Roots of ax² + bx + c = 0: α + β = −b/a, αβ = c/a.
+key: D > 0 real distinct, D = 0 real equal, D < 0 complex conjugate pair.
+key: The sign of ax² + bx + c is the sign of a for all x when D < 0.
+key: Cube roots of unity: 1 + ω + ω² = 0, ω³ = 1.
+eq: x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a} :: quadratic formula
+eq: z = r(\cos\theta + i\sin\theta),\quad |z| = \sqrt{a^2 + b^2} :: polar form and modulus
+mistake: Writing √(−4) × √(−9) = √36 = 6. :: √(−4)√(−9) = (2i)(3i) = −6; the product rule for roots holds only for non-negative numbers.
+mistake: Taking arg(−1 − i) as π/4. :: The point is in the third quadrant: arg = −3π/4.
+check: For which k does x² + kx + 9 = 0 have equal roots? :: k² − 36 = 0, so k = ±6.
+mcq: If α and β are roots of x² − 5x + 6 = 0, then α² + β² equals :: 13 | 25 | 12 | 37 :: A :: α² + β² = (α + β)² − 2αβ = 25 − 12 = 13.
+tip: Location-of-roots problems (both roots greater than k, and so on) are solved with three conditions: D ≥ 0, the sign of f(k), and the position of the vertex.
+
+=== MAT.U.MATRICES | Matrices and Determinants | 12 | MATHEMATICS
+topics: matrices, algebra of matrices, types of matrices; determinants of order two and three; evaluation of determinants; area of triangles using determinants; adjoint and evaluation of the inverse of a square matrix using determinants; test of consistency and solution of simultaneous linear equations in two or three variables using matrices
+idea: A matrix is a linear transformation in a table; its determinant measures how it scales area or volume. A square matrix is invertible exactly when its determinant is not zero.
+key: Matrix multiplication is associative but not commutative: AB ≠ BA in general.
+key: A⁻¹ = adj(A)/|A|; |adj A| = |A|^(n − 1) for an n × n matrix.
+key: |AB| = |A||B|; |kA| = kⁿ|A|; |Aᵀ| = |A|.
+key: AX = B: if |A| ≠ 0 there is a unique solution X = A⁻¹B; if |A| = 0 and (adj A)B ≠ 0 there is no solution; if both are zero, look further (infinitely many or none).
+key: Area of a triangle = ½|det of the vertex coordinates with a column of 1s|; zero area means collinear points.
+eq: A^{-1} = \dfrac{\operatorname{adj}A}{|A|} :: inverse of a square matrix
+eq: |kA| = k^n|A|,\qquad |\operatorname{adj}A| = |A|^{n-1} :: scaling and adjoint determinants (n × n)
+mistake: Writing |2A| = 2|A| for a 3 × 3 matrix. :: |2A| = 2³|A| = 8|A|.
+mistake: Assuming AB = 0 means A = 0 or B = 0. :: Non-zero matrices can multiply to the zero matrix.
+check: When is a system of three homogeneous equations guaranteed a non-trivial solution? :: When the determinant of the coefficient matrix is zero.
+mcq: If A is a 3 × 3 matrix with |A| = 4, then |adj A| is :: 16 | 4 | 64 | 12 :: A :: |adj A| = |A|^(3 − 1) = 4² = 16.
+tip: Use row and column operations to create zeros before expanding a determinant; it saves both time and errors.
+
+=== MAT.U.PERM_COMB | Permutations and Combinations | 11 | MATHEMATICS
+topics: fundamental principle of counting; permutation as an arrangement and combination as a selection; meaning of P(n, r) and C(n, r); simple applications
+idea: Order matters for permutations and not for combinations. Most counting problems are solved by breaking the task into stages and multiplying, or into cases and adding.
+key: ⁿPᵣ = n!/(n − r)!; ⁿCᵣ = n!/(r!(n − r)!).
+key: ⁿCᵣ = ⁿC₍ₙ₋ᵣ₎; ⁿCᵣ + ⁿC₍ᵣ₋₁₎ = ⁽ⁿ⁺¹⁾Cᵣ.
+key: Arrangements of n objects with p alike of one kind, q of another: n!/(p! q!).
+key: Circular arrangements of n distinct objects: (n − 1)!; necklace (flip allowed): (n − 1)!/2.
+key: Number of ways to distribute n identical objects among r people: ⁽ⁿ⁺ʳ⁻¹⁾C₍ᵣ₋₁₎.
+eq: {}^nP_r = \dfrac{n!}{(n-r)!},\qquad {}^nC_r = \dfrac{n!}{r!\,(n-r)!} :: permutations and combinations
+mistake: Multiplying when the cases are alternatives. :: Use 'and' → multiply, 'or' → add.
+mistake: Counting circular arrangements as n!. :: Rotations are the same arrangement: (n − 1)!.
+check: How many diagonals does a polygon with n sides have? :: ⁿC₂ − n = n(n − 3)/2.
+mcq: The number of ways to arrange the letters of the word LEVEL is :: 30 | 120 | 60 | 20 :: A :: 5!/(2! 2!) = 30 (two Ls and two Es).
+tip: For 'at least one' questions, subtract the 'none' case from the total; it is usually far shorter.
+
+=== MAT.U.BINOMIAL | Binomial Theorem and its Simple Applications | 11 | MATHEMATICS
+topics: binomial theorem for a positive integral index; general term and middle term; simple applications
+idea: (a + b)ⁿ expands into n + 1 terms whose coefficients are ⁿC₀, ⁿC₁, ..., ⁿCₙ, the rows of Pascal's triangle.
+key: General term T₍ᵣ₊₁₎ = ⁿCᵣ aⁿ⁻ʳ bʳ.
+key: Middle term: T₍ₙ/₂₊₁₎ when n is even; two middle terms when n is odd.
+key: Sum of all coefficients = 2ⁿ (put a = b = 1); sum of odd-position coefficients = sum of even-position = 2ⁿ⁻¹.
+key: For the term independent of x, set the total power of x in the general term to zero.
+key: (1 + x)ⁿ ≈ 1 + nx for small x.
+eq: (a+b)^n = \sum_{r=0}^{n}\binom{n}{r}a^{n-r}b^r,\qquad T_{r+1} = \binom{n}{r}a^{n-r}b^r :: binomial theorem and general term
+mistake: Calling ⁿCᵣ aⁿ⁻ʳ bʳ the rth term. :: It is the (r + 1)th term.
+mistake: Forgetting the sign in (a − b)ⁿ. :: The general term carries (−1)ʳ.
+check: How many terms are in the expansion of (x + y)¹⁰? :: 11.
+mcq: The coefficient of x³ in (1 + x)⁵ is :: 10 | 5 | 20 | 15 :: A :: ⁵C₃ = 10.
+tip: For remainder problems such as 7¹⁰⁰ mod 48, rewrite 7² = 49 = 48 + 1 and expand.
+
+=== MAT.U.SEQUENCES | Sequence and Series | 11 | MATHEMATICS
+topics: arithmetic and geometric progressions; insertion of arithmetic and geometric means between two numbers; relation between AM and GM
+idea: In an AP consecutive terms differ by a constant; in a GP they have a constant ratio. Their sum formulas answer most series questions, and AM ≥ GM gives quick bounds.
+key: AP: aₙ = a + (n − 1)d; Sₙ = n/2 [2a + (n − 1)d].
+key: GP: aₙ = arⁿ⁻¹; Sₙ = a(rⁿ − 1)/(r − 1); infinite sum a/(1 − r) when |r| < 1.
+key: AM ≥ GM ≥ HM for positive numbers; equality only when the numbers are equal.
+key: For two numbers, G² = A × H.
+key: Σk = n(n + 1)/2; Σk² = n(n + 1)(2n + 1)/6; Σk³ = [n(n + 1)/2]².
+eq: S_n = \dfrac n2\,[2a + (n-1)d],\qquad S_n = \dfrac{a(r^n-1)}{r-1} :: sum of an AP ; sum of a GP
+eq: \dfrac{a+b}{2} \ge \sqrt{ab} :: AM-GM inequality for positive a, b
+mistake: Using a/(1 − r) when |r| ≥ 1. :: An infinite GP converges only for |r| < 1.
+mistake: Applying AM ≥ GM to negative numbers. :: The inequality needs non-negative numbers.
+check: What is the minimum value of x + 1/x for x > 0? :: 2, by AM ≥ GM, reached at x = 1.
+mcq: The sum of the infinite GP 1 + 1/3 + 1/9 + ... is :: 3/2 | 3 | 2 | 4/3 :: A :: a/(1 − r) = 1/(1 − 1/3) = 3/2.
+tip: When three numbers are in AP, take them as a − d, a, a + d; in GP, as a/r, a, ar; the sums and products simplify at once.
+
+=== MAT.U.CALCULUS_LIMITS | Limit, Continuity and Differentiability | 11-12 | MATHEMATICS
+topics: real-valued functions, algebra of functions; polynomial, rational, trigonometric, logarithmic and exponential functions; inverse functions; graphs of simple functions; limits, continuity and differentiability; differentiation of the sum, difference, product and quotient of two functions; differentiation of trigonometric, inverse trigonometric, logarithmic, exponential, composite and implicit functions; derivatives of order up to two; applications of derivatives: rate of change, monotonic functions, maxima and minima of functions of one variable
+idea: A limit describes where a function is heading; continuity means it actually gets there; differentiability means the graph has a well-defined tangent. Derivatives measure rates of change and find maxima and minima.
+key: Standard limits: lim (sin x)/x = 1, lim (eˣ − 1)/x = 1, lim (1 + x)^(1/x) = e as x → 0.
+key: Differentiable ⇒ continuous, but not conversely (|x| at 0 is continuous but not differentiable).
+key: Chain rule: d/dx f(g(x)) = f'(g(x)) g'(x).
+key: f increasing where f' > 0, decreasing where f' < 0.
+key: Local maximum: f' = 0 and f'' < 0; local minimum: f' = 0 and f'' > 0.
+key: L'Hospital's rule for 0/0 or ∞/∞ forms: lim f/g = lim f'/g'.
+eq: \lim_{x\to0}\dfrac{\sin x}{x} = 1,\qquad \lim_{x\to0}(1+x)^{1/x} = e :: standard limits
+eq: \dfrac{d}{dx}\left(\dfrac uv\right) = \dfrac{u'v - uv'}{v^2} :: quotient rule
+mistake: Concluding a maximum from f'(c) = 0 alone. :: Check the sign change of f' or the sign of f''; it may be a point of inflection (x³ at 0).
+mistake: Using L'Hospital's rule when the form is not 0/0 or ∞/∞. :: Check the form first; otherwise the rule gives wrong answers.
+check: Is f(x) = |x − 2| differentiable at x = 2? :: No: the left derivative is −1 and the right derivative is +1.
+mcq: The value of lim (x → 0) (1 − cos x)/x² is :: 1/2 | 1 | 0 | 2 :: A :: 1 − cos x = 2 sin²(x/2), and 2 sin²(x/2)/x² → 2 × (1/4) = 1/2.
+tip: For 1^∞ limits use lim f^g = e^(lim g(f − 1)); it handles most exponential limit questions directly.
+
+=== MAT.U.INTEGRALS | Integral Calculus | 12 | MATHEMATICS
+topics: integral as an anti-derivative; fundamental integrals of algebraic, trigonometric, exponential and logarithmic functions; integration by substitution, by parts and by partial fractions; integration using trigonometric identities; evaluation of simple integrals of standard forms; fundamental theorem of calculus; properties of definite integrals; evaluation of definite integrals; determining areas of regions bounded by simple curves in standard form
+idea: Integration reverses differentiation, and the definite integral adds up infinitely many thin strips to give area. The fundamental theorem links the two: ∫ₐᵇ f(x) dx = F(b) − F(a).
+key: Integration by parts: ∫u v dx = u∫v dx − ∫(u' ∫v dx) dx; choose u by ILATE (inverse trig, log, algebraic, trig, exponential).
+key: ∫ₐᵇ f(x) dx = ∫ₐᵇ f(a + b − x) dx (the king property).
+key: ∫₋ₐᵃ f(x) dx = 2∫₀ᵃ f(x) dx for even f and 0 for odd f.
+key: ∫ dx/(x² + a²) = (1/a) tan⁻¹(x/a) + C; ∫ dx/√(a² − x²) = sin⁻¹(x/a) + C.
+key: Area between curves = ∫ (upper − lower) dx between their intersection points.
+eq: \int_a^b f(x)\,dx = \int_a^b f(a+b-x)\,dx :: king property of definite integrals
+eq: \int u\,v\,dx = u\int v\,dx - \int\left(u'\int v\,dx\right)dx :: integration by parts
+mistake: Forgetting to change the limits after a substitution in a definite integral. :: Change the limits to the new variable, or substitute back before evaluating.
+mistake: Taking area as the plain integral when the curve goes below the axis. :: Split the interval and take the absolute value of each part.
+check: What is ∫₀^(π/2) sin x/(sin x + cos x) dx? :: π/4: adding it to its king-property twin gives ∫₀^(π/2) 1 dx = π/2.
+mcq: The value of ∫₋₁¹ x³ dx is :: 0 | 1/2 | 1 | 2 :: A :: x³ is odd, so the integral over a symmetric interval is zero.
+tip: Before integrating a definite integral, check symmetry (odd/even) and the king property; many JEE integrals collapse that way.
+
+=== MAT.U.DIFF_EQ | Differential Equations | 12 | MATHEMATICS
+topics: ordinary differential equations, their order and degree; solution of differential equations by the method of separation of variables; solution of homogeneous and linear differential equations of the form dy/dx + p(x)y = q(x)
+idea: A differential equation relates a function to its derivatives. First-order equations in the syllabus are solved by separating variables, by the substitution y = vx for homogeneous equations, or by an integrating factor for linear ones.
+key: Order = highest derivative; degree = power of that derivative once the equation is a polynomial in derivatives.
+key: Separable: write g(y) dy = f(x) dx and integrate both sides.
+key: Homogeneous (dy/dx = F(y/x)): put y = vx, so dy/dx = v + x dv/dx.
+key: Linear dy/dx + Py = Q: integrating factor e^(∫P dx); solution y·IF = ∫Q·IF dx + C.
+key: The general solution of an nth order equation has n arbitrary constants.
+eq: y\,e^{\int P\,dx} = \int Q\,e^{\int P\,dx}\,dx + C :: solution of a linear first-order equation
+mistake: Stating a degree for an equation that is not a polynomial in its derivatives. :: If a derivative appears inside sin, e^ or a log, the degree is not defined.
+mistake: Dropping the constant of integration. :: Keep C until the initial condition fixes it.
+check: What is the order and degree of (d²y/dx²)³ + (dy/dx)⁴ = x? :: Order 2, degree 3.
+mcq: The integrating factor of dy/dx + y/x = x² is :: x | 1/x | e^x | log x :: A :: IF = e^(∫(1/x)dx) = e^(ln x) = x.
+tip: When a linear equation in y fails, try reading it as linear in x (dx/dy + Px = Q).
+
+=== MAT.U.COORD_GEOM | Co-ordinate Geometry | 11 | MATHEMATICS
+topics: Cartesian system of rectangular coordinates; distance formula; section formula; locus and its equation; slope of a line; parallel and perpendicular lines; intercepts of a line on the axes; various forms of the equation of a line; intersection of lines; angles between two lines; conditions for concurrence of three lines; distance of a point from a line; coordinates of centroid, orthocentre and circumcentre of a triangle; circle: standard and general forms, equation of a circle with given end points of a diameter, points of intersection of a line and a circle with the centre at the origin; conic sections: standard forms of parabola, ellipse and hyperbola
+idea: Coordinate geometry turns shapes into equations. Lines are first degree; circles, parabolas, ellipses and hyperbolas are second degree, each with a standard form whose parameters give focus, directrix, eccentricity and latus rectum.
+key: Slopes: parallel m₁ = m₂, perpendicular m₁m₂ = −1; angle tanθ = |(m₁ − m₂)/(1 + m₁m₂)|.
+key: Distance from (x₁, y₁) to ax + by + c = 0: |ax₁ + by₁ + c|/√(a² + b²).
+key: Circle x² + y² + 2gx + 2fy + c = 0: centre (−g, −f), radius √(g² + f² − c).
+key: Parabola y² = 4ax: focus (a, 0), directrix x = −a, latus rectum 4a.
+key: Ellipse x²/a² + y²/b² = 1 (a > b): b² = a²(1 − e²), e < 1. Hyperbola x²/a² − y²/b² = 1: b² = a²(e² − 1), e > 1.
+key: Condition for y = mx + c to touch x² + y² = a²: c² = a²(1 + m²).
+eq: d = \dfrac{|ax_1 + by_1 + c|}{\sqrt{a^2+b^2}} :: distance of a point from a line
+eq: \dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1,\quad b^2 = a^2(1 - e^2) :: ellipse and its eccentricity
+mistake: Reading the centre of x² + y² − 4x + 6y = 0 as (4, −6). :: The centre is (−g, −f) = (2, −3).
+mistake: Using b² = a²(1 − e²) for a hyperbola. :: For a hyperbola b² = a²(e² − 1).
+check: What is the eccentricity of a rectangular hyperbola? :: √2.
+mcq: The radius of the circle x² + y² − 6x + 8y = 0 is :: 5 | 10 | 25 | √7 :: A :: Centre (3, −4), radius √(9 + 16 − 0) = 5.
+tip: For locus problems, call the moving point (h, k), write the given condition, eliminate the parameter, then replace h, k by x, y.
+
+=== MAT.U.THREE_D | Three Dimensional Geometry | 12 | MATHEMATICS
+topics: coordinates of a point in space; distance between two points; section formula; direction ratios and direction cosines; angle between two intersecting lines; skew lines, the shortest distance between them and its equation; equations of a line
+idea: In space a line is fixed by a point and a direction. Direction cosines are the cosines of the angles the line makes with the axes, and vectors make angle and distance calculations routine.
+key: l² + m² + n² = 1 for direction cosines.
+key: Line through a with direction b: r = a + λb; Cartesian form (x − x₁)/a = (y − y₁)/b = (z − z₁)/c.
+key: Angle between lines: cosθ = |b₁·b₂|/(|b₁||b₂|).
+key: Shortest distance between skew lines: |(a₂ − a₁)·(b₁ × b₂)|/|b₁ × b₂|.
+key: Lines intersect when the shortest distance is zero and they are not parallel.
+eq: d = \dfrac{|(\vec a_2 - \vec a_1)\cdot(\vec b_1\times\vec b_2)|}{|\vec b_1\times\vec b_2|} :: shortest distance between skew lines
+mistake: Treating direction ratios as direction cosines. :: Divide the ratios by √(a² + b² + c²) to get cosines.
+mistake: Using the skew-line formula for parallel lines. :: For parallel lines b₁ × b₂ = 0; use |(a₂ − a₁) × b|/|b|.
+check: Can a line make angles of 45°, 60° and 120° with the axes? :: Yes: cos²45° + cos²60° + cos²120° = ½ + ¼ + ¼ = 1.
+mcq: The distance between the points (1, 2, 3) and (4, 6, 3) is :: 5 | 7 | √7 | 25 :: A :: √(3² + 4² + 0²) = 5.
+tip: Convert every line to vector form first; the dot and cross products then give angles, distances and intersection tests mechanically.
+
+=== MAT.U.VECTORS | Vector Algebra | 12 | MATHEMATICS
+topics: vectors and scalars; addition of vectors; components of a vector in two and three dimensions; scalar and vector products
+idea: Vectors carry magnitude and direction. The dot product measures how much two vectors point the same way; the cross product gives a vector perpendicular to both, with magnitude equal to the area of their parallelogram.
+key: a·b = |a||b|cosθ; a·b = 0 means perpendicular.
+key: |a × b| = |a||b|sinθ; a × b = 0 means parallel.
+key: Projection of a on b = (a·b)/|b|.
+key: Scalar triple product [a b c] = a·(b × c) is the volume of the parallelepiped; it is zero for coplanar vectors.
+key: Area of a triangle with sides a and b = ½|a × b|.
+eq: \vec a\cdot\vec b = |\vec a||\vec b|\cos\theta,\qquad |\vec a\times\vec b| = |\vec a||\vec b|\sin\theta :: dot and cross products
+eq: [\vec a\ \vec b\ \vec c] = \vec a\cdot(\vec b\times\vec c) :: scalar triple product
+mistake: Writing a × b = b × a. :: The cross product is anti-commutative: a × b = −(b × a).
+mistake: Dividing vectors. :: Division by a vector is not defined; use dot or cross products instead.
+check: If |a + b| = |a − b|, what is the angle between a and b? :: 90°, because the condition gives a·b = 0.
+mcq: The area of the parallelogram with adjacent sides î + ĵ and ĵ + k̂ is :: √3 | 1 | 3 | √2 :: A :: (î + ĵ) × (ĵ + k̂) = î − ĵ + k̂, whose magnitude is √3.
+tip: For questions on coplanarity or volume, set up the 3 × 3 determinant of components; it is the scalar triple product.
+
+=== MAT.U.STATS_PROB | Statistics and Probability | 11-12 | MATHEMATICS
+topics: measures of dispersion: mean, median and mode of grouped and ungrouped data; standard deviation, variance and mean deviation for grouped and ungrouped data; probability of an event; addition and multiplication theorems of probability; Bayes' theorem; probability distribution of a random variable
+idea: Statistics summarises data by centre and spread; probability measures how likely events are. Conditional probability and Bayes' theorem update chances when new information arrives.
+key: Variance σ² = (Σx²/n) − x̄²; standard deviation σ = √variance.
+key: Adding a constant to every value shifts the mean but leaves the variance unchanged; multiplying by k multiplies the SD by |k|.
+key: P(A ∪ B) = P(A) + P(B) − P(A ∩ B).
+key: Independent events: P(A ∩ B) = P(A)P(B); mutually exclusive events: P(A ∩ B) = 0.
+key: Bayes: P(Eᵢ|A) = P(Eᵢ)P(A|Eᵢ) / Σ P(Eⱼ)P(A|Eⱼ).
+key: Random variable: mean μ = Σ xᵢpᵢ; variance Σ xᵢ²pᵢ − μ².
+eq: \sigma^2 = \dfrac{\sum x_i^2}{n} - \bar x^2 :: variance
+eq: P(E_i\mid A) = \dfrac{P(E_i)\,P(A\mid E_i)}{\sum_j P(E_j)\,P(A\mid E_j)} :: Bayes' theorem
+mistake: Treating mutually exclusive events as independent. :: If both have non-zero probability, mutually exclusive events are dependent.
+mistake: Thinking variance changes when a constant is added to all values. :: Only multiplication changes the spread.
+check: Two fair dice are thrown. What is the probability that the sum is 7? :: 6/36 = 1/6.
+mcq: If P(A) = 0.4, P(B) = 0.5 and A, B are independent, P(A ∪ B) is :: 0.7 | 0.9 | 0.2 | 0.1 :: A :: P(A ∪ B) = 0.4 + 0.5 − 0.4 × 0.5 = 0.7.
+tip: In Bayes questions, draw the tree first: first branch for the cause, second for the observed result.
+
+=== MAT.U.TRIGONOMETRY | Trigonometry | 11-12 | MATHEMATICS
+topics: trigonometric identities and trigonometric functions; inverse trigonometric functions and their properties
+idea: Trigonometric functions describe ratios in right triangles and, through the unit circle, periodic behaviour for any angle. Inverse functions undo them, but only on restricted principal-value ranges.
+key: sin²θ + cos²θ = 1; 1 + tan²θ = sec²θ; 1 + cot²θ = cosec²θ.
+key: sin(A ± B) = sinA cosB ± cosA sinB; cos(A ± B) = cosA cosB ∓ sinA sinB.
+key: sin2θ = 2 sinθ cosθ; cos2θ = cos²θ − sin²θ = 1 − 2sin²θ = 2cos²θ − 1.
+key: Principal values: sin⁻¹ in [−π/2, π/2]; cos⁻¹ in [0, π]; tan⁻¹ in (−π/2, π/2).
+key: sin⁻¹x + cos⁻¹x = π/2; tan⁻¹x + tan⁻¹y = tan⁻¹((x + y)/(1 − xy)) when xy < 1.
+key: General solution of sinθ = sinα: θ = nπ + (−1)ⁿα.
+eq: \sin(A\pm B) = \sin A\cos B \pm \cos A\sin B :: compound angle formula
+eq: \sin^{-1}x + \cos^{-1}x = \dfrac{\pi}{2} :: complementary inverse functions
+mistake: Writing sin⁻¹(sin(3π/4)) = 3π/4. :: 3π/4 is outside [−π/2, π/2]; the answer is π/4.
+mistake: Cancelling a factor such as sinθ when solving an equation. :: Set it equal to zero separately, or roots are lost.
+check: What is the maximum value of 3 sinθ + 4 cosθ? :: √(3² + 4²) = 5.
+mcq: The principal value of cos⁻¹(−1/2) is :: 2π/3 | π/3 | −π/3 | 4π/3 :: A :: The range of cos⁻¹ is [0, π], and cos(2π/3) = −1/2.
+tip: a sinθ + b cosθ always lies between −√(a² + b²) and √(a² + b²); this answers range questions in one line.

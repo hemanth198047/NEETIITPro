@@ -57,8 +57,9 @@ export function ErrorNote({ error }: { error: unknown }) {
   return <div className="notice bad" role="alert"><p>{msg}{ref}</p></div>;
 }
 
-export function DemoTag({ status }: { status?: string }) {
+export function DemoTag({ status, provenance }: { status?: string; provenance?: string }) {
   if (status === "HUMAN_REVIEWED") return <span className="tag ok">{tx("ui.reviewed")}</span>;
+  if (provenance === "AI_DRAFT") return <span className="tag demo" title={tx("ui.aiDraftNotesTitle")}>{tx("ui.aiDraftNotes")}</span>;
   return <span className="tag demo" title={tx("ui.originalDemoContentWrittenFor")}>{tx("ui.demoReviewPending")}</span>;
 }
 

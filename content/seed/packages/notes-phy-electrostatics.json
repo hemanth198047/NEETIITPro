@@ -1,0 +1,191 @@
+{
+ "lesson": {
+  "id": "notes-phy-electrostatics",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.ELECTROSTATICS",
+  "title": "Electrostatics",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Charges create fields; fields push charges. The field is the force per unit charge, and the potential is the work per unit charge, with E = −dV/dr linking them."
+      },
+      {
+       "type": "p",
+       "text": "Gauss's law, flux = q_enclosed/ε₀, turns symmetric field problems into one line of algebra."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "electric charges and their conservation",
+        "Coulomb's law",
+        "superposition principle",
+        "electric field and field lines",
+        "field of a point charge and a dipole",
+        "torque on a dipole in a uniform field",
+        "electric flux",
+        "Gauss's law and fields of an infinite wire, a plane sheet and a spherical shell",
+        "electric potential and potential difference",
+        "potential of a point charge, dipole and system of charges",
+        "equipotential surfaces",
+        "potential energy of a system of charges and of a dipole",
+        "conductors and insulators, dielectrics and polarisation",
+        "capacitors, series and parallel combination",
+        "parallel plate capacitor with and without a dielectric",
+        "energy stored in a capacitor"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Field of a dipole on the axis 2kp/r³, on the equator kp/r³ (opposite to p).",
+        "Torque on a dipole τ = p × E; potential energy U = −p·E.",
+        "Infinite line: E = λ/2πε₀r. Infinite sheet: E = σ/2ε₀. Inside a conductor or shell: E = 0.",
+        "Parallel plate capacitor C = ε₀A/d; with a dielectric slab filling it, C = Kε₀A/d.",
+        "Energy stored U = ½CV² = Q²/2C; energy density ½ε₀E².",
+        "Series: 1/C = Σ1/Cᵢ (same charge). Parallel: C = ΣCᵢ (same voltage)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "F = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q_1q_2}{r^2}",
+       "plain": "Coulomb's law"
+      },
+      {
+       "type": "equation",
+       "latex": "\\oint \\vec E\\cdot d\\vec A = \\dfrac{q_{enc}}{\\varepsilon_0}",
+       "plain": "Gauss's law"
+      },
+      {
+       "type": "equation",
+       "latex": "C = \\dfrac{K\\varepsilon_0 A}{d},\\qquad U = \\tfrac12 CV^2",
+       "plain": "parallel plate capacitor and stored energy"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Thinking the field inside a charged hollow conductor depends on the outside charge.",
+       "fix": "The field inside is zero; the potential inside is constant and equal to the surface value."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Keeping V constant after the battery is disconnected.",
+       "fix": "Disconnected: Q stays constant. Connected: V stays constant."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "A dielectric is inserted into a charged capacitor that is disconnected from the battery. What happens to V and stored energy?",
+       "answer": "C rises by K, Q is fixed, so V and U both fall by the factor K."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "In capacitor circuits, first find which plates are at the same potential; redraw the circuit before combining."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The electric flux through a closed surface containing a dipole is",
+    "options": [
+     {
+      "id": "A",
+      "text": "zero"
+     },
+     {
+      "id": "B",
+      "text": "q/ε₀"
+     },
+     {
+      "id": "C",
+      "text": "2q/ε₀"
+     },
+     {
+      "id": "D",
+      "text": "p/ε₀"
+     }
+    ],
+    "correct": "A",
+    "explanation": "The net enclosed charge of a dipole is +q − q = 0."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

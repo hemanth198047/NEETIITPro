@@ -1,0 +1,182 @@
+{
+ "lesson": {
+  "id": "notes-bio-human-repro",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.HUMAN_REPRO",
+  "title": "Human Reproduction",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Humans reproduce sexually with internal fertilisation. Hormones from the hypothalamus, pituitary and gonads control gamete formation, the menstrual cycle and pregnancy."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "male and female reproductive systems",
+        "microscopic anatomy of testis and ovary",
+        "gametogenesis: spermatogenesis and oogenesis",
+        "menstrual cycle",
+        "fertilisation, embryo development up to blastocyst formation, implantation",
+        "pregnancy and placenta formation (elementary idea)",
+        "parturition (elementary idea)",
+        "lactation (elementary idea)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Spermatogenesis in seminiferous tubules: one primary spermatocyte gives four sperms; Sertoli cells nourish them; Leydig cells make testosterone.",
+        "Oogenesis: one primary oocyte gives one ovum and polar bodies; it begins before birth and pauses in prophase I.",
+        "Menstrual cycle (about 28 days): menstrual, follicular (proliferative), ovulation around day 14 (LH surge), luteal (secretory) phases.",
+        "Fertilisation occurs in the ampullary region of the fallopian tube.",
+        "The blastocyst implants in the endometrium; the placenta secretes hCG, hPL, oestrogen and progesterone.",
+        "Parturition is triggered by a neuroendocrine reflex; oxytocin causes uterine contractions."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Corpus luteum",
+       "text": "The structure left after ovulation that secretes progesterone to maintain the endometrium."
+      },
+      {
+       "type": "definition",
+       "term": "Spermiogenesis",
+       "text": "Transformation of spermatids into sperms."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying fertilisation happens in the uterus.",
+       "fix": "It happens in the ampulla of the fallopian tube."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking one primary oocyte gives four ova.",
+       "fix": "It gives one ovum; the other products are polar bodies."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which hormone surge causes ovulation?",
+       "answer": "The mid-cycle LH surge."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Draw the menstrual cycle with the four hormone curves (FSH, LH, oestrogen, progesterone); questions are often graph-based."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The hormone detected in pregnancy tests is",
+    "options": [
+     {
+      "id": "A",
+      "text": "hCG"
+     },
+     {
+      "id": "B",
+      "text": "FSH"
+     },
+     {
+      "id": "C",
+      "text": "prolactin"
+     },
+     {
+      "id": "D",
+      "text": "oxytocin"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Human chorionic gonadotropin is made by the developing placenta."
+   },
+   "flashcards": [
+    {
+     "front": "Corpus luteum",
+     "back": "The structure left after ovulation that secretes progesterone to maintain the endometrium."
+    },
+    {
+     "front": "Spermiogenesis",
+     "back": "Transformation of spermatids into sperms."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

@@ -1,0 +1,149 @@
+{
+ "lesson": {
+  "id": "notes-che-everyday",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.X.EVERYDAY",
+  "title": "Chemistry in Everyday Life",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Drugs work by binding to targets such as enzymes and receptors. Soaps and detergents clean because their molecules have a water-loving head and an oil-loving tail."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "drugs and their classification",
+        "drug-target interaction (enzymes and receptors)",
+        "therapeutic action of drugs: antacids, antihistamines, tranquilisers, analgesics, antimicrobials, antiseptics, disinfectants, antibiotics, antifertility drugs",
+        "chemicals in food: preservatives, artificial sweeteners, antioxidants",
+        "cleansing agents: soaps and detergents and their cleansing action"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Antacids (Mg(OH)₂, ranitidine) reduce stomach acidity; antihistamines block histamine receptors.",
+        "Analgesics: non-narcotic (aspirin, paracetamol) and narcotic (morphine).",
+        "Antiseptics are applied to living tissue (Dettol); disinfectants to non-living objects; the same chemical can be both at different concentrations.",
+        "Artificial sweeteners: saccharin, aspartame (unstable when heated), sucralose (heat-stable), alitame.",
+        "Soaps are sodium salts of fatty acids and form scum with hard water; synthetic detergents work in hard water too."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Using aspartame in cooked foods.",
+       "fix": "It breaks down on heating; sucralose is heat-stable."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling antiseptics and disinfectants the same thing.",
+       "fix": "Antiseptics are for living tissue, disinfectants for objects."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why do soaps not work well in hard water?",
+       "answer": "Ca²⁺ and Mg²⁺ form insoluble salts (scum) with the soap."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "This chapter rewards rote learning of examples: one or two named drugs per class is usually enough."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Which is a narcotic analgesic?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Morphine"
+     },
+     {
+      "id": "B",
+      "text": "Aspirin"
+     },
+     {
+      "id": "C",
+      "text": "Paracetamol"
+     },
+     {
+      "id": "D",
+      "text": "Ibuprofen"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Morphine is an opiate (narcotic); the others are non-narcotic."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

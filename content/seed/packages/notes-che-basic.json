@@ -1,0 +1,171 @@
+{
+ "lesson": {
+  "id": "notes-che-basic",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.BASIC",
+  "title": "Some Basic Concepts in Chemistry",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Chemists count particles in moles: one mole is 6.022 × 10²³ entities. Balanced equations give mole ratios, and every stoichiometry problem starts by converting the given data into moles."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "matter and its nature",
+        "Dalton's atomic theory",
+        "atoms, molecules, elements and compounds",
+        "laws of chemical combination",
+        "atomic and molecular masses",
+        "mole concept and molar mass",
+        "percentage composition",
+        "empirical and molecular formulae",
+        "chemical equations and stoichiometry",
+        "limiting reagent",
+        "concentration terms (molarity, molality, mole fraction)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "n = m/M = N/N_A = V/22.7 L for a gas at STP (1 bar, 273 K); 22.4 L is used with the older 1 atm definition.",
+        "Limiting reagent: the reactant with the smallest moles divided by its coefficient.",
+        "Empirical formula from percentages: divide by atomic mass, then by the smallest value, then make whole numbers.",
+        "Molarity (mol per litre of solution) changes with temperature; molality (mol per kg of solvent) does not.",
+        "Law of multiple proportions: masses of one element that combine with a fixed mass of another are in simple whole-number ratios."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "n = \\dfrac{m}{M},\\qquad M = \\dfrac{n_{solute}}{V_{solution}\\,(\\text{L})},\\qquad m = \\dfrac{n_{solute}}{w_{solvent}\\,(\\text{kg})}",
+       "plain": "moles ; molarity ; molality"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Comparing masses to find the limiting reagent.",
+       "fix": "Compare moles divided by stoichiometric coefficients."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using the volume of solvent in molarity.",
+       "fix": "Molarity uses the volume of the whole solution."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which contains more atoms: 1 g of H₂ or 1 g of O₂?",
+       "answer": "1 g of H₂ (0.5 mol of molecules, 1 mol of atoms) versus 1 g of O₂ (1/32 mol, 1/16 mol of atoms)."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Write units at every step in stoichiometry; most wrong answers come from mixing grams, moles and litres."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The number of moles of oxygen atoms in 0.5 mol of CaCO₃ is",
+    "options": [
+     {
+      "id": "A",
+      "text": "1.5"
+     },
+     {
+      "id": "B",
+      "text": "0.5"
+     },
+     {
+      "id": "C",
+      "text": "3"
+     },
+     {
+      "id": "D",
+      "text": "1"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Each formula unit has 3 O atoms: 0.5 × 3 = 1.5 mol."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

@@ -1,0 +1,177 @@
+{
+ "lesson": {
+  "id": "notes-bio-cell-cycle",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.CELL_CYCLE",
+  "title": "Cell Cycle and Cell Division",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The cell cycle alternates growth (interphase) with division (M phase). Mitosis makes two identical diploid cells; meiosis makes four genetically different haploid cells and halves the chromosome number."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "cell cycle",
+        "mitosis",
+        "meiosis and their significance"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Interphase: G₁, S (DNA replication), G₂; cells that stop dividing enter G₀.",
+        "Mitosis: prophase, metaphase (chromosomes at the equator), anaphase (chromatids separate), telophase; cytokinesis follows.",
+        "Prophase I of meiosis: leptotene, zygotene (synapsis), pachytene (crossing over), diplotene (chiasmata), diakinesis.",
+        "Crossing over between non-sister chromatids, and independent assortment, create genetic variation.",
+        "Meiosis I is the reductional division; meiosis II resembles mitosis.",
+        "In S phase the DNA content doubles but the chromosome number stays the same."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Synaptonemal complex",
+       "text": "The protein structure that holds homologous chromosomes together during synapsis."
+      },
+      {
+       "type": "definition",
+       "term": "Recombinase",
+       "text": "The enzyme involved in crossing over during pachytene."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying the chromosome number doubles in S phase.",
+       "fix": "The DNA doubles; the chromosome number stays the same (each chromosome now has two chromatids)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Placing crossing over in diplotene.",
+       "fix": "Crossing over happens in pachytene; chiasmata become visible in diplotene."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "If a cell has 16 chromosomes at G₁, how many chromatids does it have at metaphase of mitosis?",
+       "answer": "32 chromatids (16 chromosomes of two chromatids each)."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Track chromosome number and DNA amount (2C, 4C) through each phase in a table; numerical questions on this are common."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Synapsis of homologous chromosomes occurs in",
+    "options": [
+     {
+      "id": "A",
+      "text": "zygotene"
+     },
+     {
+      "id": "B",
+      "text": "leptotene"
+     },
+     {
+      "id": "C",
+      "text": "pachytene"
+     },
+     {
+      "id": "D",
+      "text": "diakinesis"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Homologues pair during zygotene, forming bivalents."
+   },
+   "flashcards": [
+    {
+     "front": "Synaptonemal complex",
+     "back": "The protein structure that holds homologous chromosomes together during synapsis."
+    },
+    {
+     "front": "Recombinase",
+     "back": "The enzyme involved in crossing over during pachytene."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

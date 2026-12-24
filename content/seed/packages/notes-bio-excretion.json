@@ -1,0 +1,180 @@
+{
+ "lesson": {
+  "id": "notes-bio-excretion",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.EXCRETION",
+  "title": "Excretory Products and their Elimination",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The kidneys filter blood, take back what the body needs and excrete the rest as urine. Hormones such as ADH and aldosterone adjust how much water and salt is reabsorbed."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "modes of excretion: ammonotelism, ureotelism, uricotelism",
+        "human excretory system: structure and function",
+        "urine formation, osmoregulation",
+        "regulation of kidney function: renin-angiotensin, atrial natriuretic factor, ADH and diabetes insipidus",
+        "role of other organs in excretion",
+        "disorders: uraemia, renal failure, renal calculi, nephritis",
+        "dialysis and artificial kidney"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Ammonotelic (bony fish), ureotelic (mammals), uricotelic (birds, reptiles, insects).",
+        "Nephron: glomerulus and Bowman's capsule (filtration), PCT (most reabsorption), loop of Henle (counter-current concentration), DCT and collecting duct (fine-tuning).",
+        "GFR is about 125 mL per minute (about 180 L per day); only about 1.5 L of urine is excreted.",
+        "ADH increases water reabsorption in the DCT and collecting duct; its lack causes diabetes insipidus.",
+        "Renin-angiotensin-aldosterone system raises blood pressure and Na⁺ reabsorption; ANF does the opposite."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Counter-current mechanism",
+       "text": "Opposite flows in the loop of Henle and vasa recta that build a concentration gradient in the medulla."
+      },
+      {
+       "type": "definition",
+       "term": "Uraemia",
+       "text": "Accumulation of urea in the blood, usually because of kidney failure."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying most reabsorption happens in the loop of Henle.",
+       "fix": "The PCT reabsorbs most of the filtrate (about 70-80% of electrolytes and water)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling the ascending limb permeable to water.",
+       "fix": "The ascending limb is impermeable to water but transports salts."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why is urine more concentrated after drinking little water?",
+       "answer": "More ADH is released, so more water is reabsorbed in the DCT and collecting ducts."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Draw the nephron and mark which part reabsorbs what; most questions are 'which part does this' questions."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Juxtaglomerular apparatus secretes",
+    "options": [
+     {
+      "id": "A",
+      "text": "renin"
+     },
+     {
+      "id": "B",
+      "text": "ADH"
+     },
+     {
+      "id": "C",
+      "text": "aldosterone"
+     },
+     {
+      "id": "D",
+      "text": "ANF"
+     }
+    ],
+    "correct": "A",
+    "explanation": "JGA cells release renin when glomerular blood flow or pressure falls."
+   },
+   "flashcards": [
+    {
+     "front": "Counter-current mechanism",
+     "back": "Opposite flows in the loop of Henle and vasa recta that build a concentration gradient in the medulla."
+    },
+    {
+     "front": "Uraemia",
+     "back": "Accumulation of urea in the blood, usually because of kidney failure."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

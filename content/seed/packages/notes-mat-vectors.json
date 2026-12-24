@@ -1,0 +1,169 @@
+{
+ "lesson": {
+  "id": "notes-mat-vectors",
+  "version": 1,
+  "subject": "MATHEMATICS",
+  "conceptCode": "MAT.U.VECTORS",
+  "title": "Vector Algebra",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Vectors carry magnitude and direction. The dot product measures how much two vectors point the same way; the cross product gives a vector perpendicular to both, with magnitude equal to the area of their parallelogram."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "vectors and scalars",
+        "addition of vectors",
+        "components of a vector in two and three dimensions",
+        "scalar and vector products"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "a·b = |a||b|cosθ; a·b = 0 means perpendicular.",
+        "|a × b| = |a||b|sinθ; a × b = 0 means parallel.",
+        "Projection of a on b = (a·b)/|b|.",
+        "Scalar triple product [a b c] = a·(b × c) is the volume of the parallelepiped; it is zero for coplanar vectors.",
+        "Area of a triangle with sides a and b = ½|a × b|."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\vec a\\cdot\\vec b = |\\vec a||\\vec b|\\cos\\theta,\\qquad |\\vec a\\times\\vec b| = |\\vec a||\\vec b|\\sin\\theta",
+       "plain": "dot and cross products"
+      },
+      {
+       "type": "equation",
+       "latex": "[\\vec a\\ \\vec b\\ \\vec c] = \\vec a\\cdot(\\vec b\\times\\vec c)",
+       "plain": "scalar triple product"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Writing a × b = b × a.",
+       "fix": "The cross product is anti-commutative: a × b = −(b × a)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Dividing vectors.",
+       "fix": "Division by a vector is not defined; use dot or cross products instead."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "If |a + b| = |a − b|, what is the angle between a and b?",
+       "answer": "90°, because the condition gives a·b = 0."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For questions on coplanarity or volume, set up the 3 × 3 determinant of components; it is the scalar triple product."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The area of the parallelogram with adjacent sides î + ĵ and ĵ + k̂ is",
+    "options": [
+     {
+      "id": "A",
+      "text": "√3"
+     },
+     {
+      "id": "B",
+      "text": "1"
+     },
+     {
+      "id": "C",
+      "text": "3"
+     },
+     {
+      "id": "D",
+      "text": "√2"
+     }
+    ],
+    "correct": "A",
+    "explanation": "(î + ĵ) × (ĵ + k̂) = î − ĵ + k̂, whose magnitude is √3."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

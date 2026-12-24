@@ -1,0 +1,176 @@
+{
+ "lesson": {
+  "id": "notes-phy-laws-motion",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.LAWS_MOTION",
+  "title": "Laws of Motion",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A net force changes momentum: F = dp/dt. With no net external force, the total momentum of a system stays constant, which is why guns recoil and rockets move."
+      },
+      {
+       "type": "p",
+       "text": "Free-body diagrams are the main tool: draw each body alone, show every force on it, then apply ΣF = ma along chosen axes."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "force and inertia",
+        "Newton's first, second and third laws",
+        "momentum and impulse",
+        "conservation of linear momentum and its applications",
+        "equilibrium of concurrent forces",
+        "static and kinetic friction, laws of friction, rolling friction",
+        "dynamics of uniform circular motion, centripetal force, vehicle on a level and banked road"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Impulse = FΔt = change in momentum; a longer stopping time means a smaller force (why we bend our knees on landing).",
+        "Action and reaction act on different bodies, so they never cancel each other.",
+        "Static friction adjusts up to μₛN; kinetic friction is μₖN and μₖ < μₛ.",
+        "Banked road (no friction): tanθ = v²/rg. Maximum speed on a level road: v = √(μrg).",
+        "Angle of repose θ satisfies tanθ = μₛ."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\vec F = \\dfrac{d\\vec p}{dt} = m\\vec a",
+       "plain": "F = dp/dt = ma (constant mass)"
+      },
+      {
+       "type": "equation",
+       "latex": "v_{max} = \\sqrt{rg\\,\\dfrac{\\mu + \\tan\\theta}{1 - \\mu\\tan\\theta}}",
+       "plain": "maximum safe speed on a banked road with friction μ"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling centripetal force a separate force in the free-body diagram.",
+       "fix": "It is the net inward force supplied by tension, friction, gravity or a normal force."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing friction as μN even when the body is at rest.",
+       "fix": "Static friction equals the applied force until it reaches its limit μₛN."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "A lift accelerates upward at a. What does a weighing scale inside read for a person of mass m?",
+       "answer": "m(g + a): the apparent weight increases."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For connected bodies (pulleys, blocks in contact) write one equation per body; the shared acceleration and tension come out together."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "A 2 kg block rests on a rough floor (μₛ = 0.5, g = 10 m/s²). A horizontal force of 6 N acts on it. The friction force is",
+    "options": [
+     {
+      "id": "A",
+      "text": "6 N"
+     },
+     {
+      "id": "B",
+      "text": "10 N"
+     },
+     {
+      "id": "C",
+      "text": "4 N"
+     },
+     {
+      "id": "D",
+      "text": "zero"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Limiting friction is 0.5 × 2 × 10 = 10 N. The applied 6 N is less, so the block stays still and static friction balances it at 6 N."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

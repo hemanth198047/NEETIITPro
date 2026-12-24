@@ -1,0 +1,174 @@
+{
+ "lesson": {
+  "id": "notes-mat-integrals",
+  "version": 1,
+  "subject": "MATHEMATICS",
+  "conceptCode": "MAT.U.INTEGRALS",
+  "title": "Integral Calculus",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Integration reverses differentiation, and the definite integral adds up infinitely many thin strips to give area. The fundamental theorem links the two: ∫ₐᵇ f(x) dx = F(b) − F(a)."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "integral as an anti-derivative",
+        "fundamental integrals of algebraic, trigonometric, exponential and logarithmic functions",
+        "integration by substitution, by parts and by partial fractions",
+        "integration using trigonometric identities",
+        "evaluation of simple integrals of standard forms",
+        "fundamental theorem of calculus",
+        "properties of definite integrals",
+        "evaluation of definite integrals",
+        "determining areas of regions bounded by simple curves in standard form"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Integration by parts: ∫u v dx = u∫v dx − ∫(u' ∫v dx) dx; choose u by ILATE (inverse trig, log, algebraic, trig, exponential).",
+        "∫ₐᵇ f(x) dx = ∫ₐᵇ f(a + b − x) dx (the king property).",
+        "∫₋ₐᵃ f(x) dx = 2∫₀ᵃ f(x) dx for even f and 0 for odd f.",
+        "∫ dx/(x² + a²) = (1/a) tan⁻¹(x/a) + C; ∫ dx/√(a² − x²) = sin⁻¹(x/a) + C.",
+        "Area between curves = ∫ (upper − lower) dx between their intersection points."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\int_a^b f(x)\\,dx = \\int_a^b f(a+b-x)\\,dx",
+       "plain": "king property of definite integrals"
+      },
+      {
+       "type": "equation",
+       "latex": "\\int u\\,v\\,dx = u\\int v\\,dx - \\int\\left(u'\\int v\\,dx\\right)dx",
+       "plain": "integration by parts"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Forgetting to change the limits after a substitution in a definite integral.",
+       "fix": "Change the limits to the new variable, or substitute back before evaluating."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Taking area as the plain integral when the curve goes below the axis.",
+       "fix": "Split the interval and take the absolute value of each part."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "What is ∫₀^(π/2) sin x/(sin x + cos x) dx?",
+       "answer": "π/4: adding it to its king-property twin gives ∫₀^(π/2) 1 dx = π/2."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Before integrating a definite integral, check symmetry (odd/even) and the king property; many JEE integrals collapse that way."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The value of ∫₋₁¹ x³ dx is",
+    "options": [
+     {
+      "id": "A",
+      "text": "0"
+     },
+     {
+      "id": "B",
+      "text": "1/2"
+     },
+     {
+      "id": "C",
+      "text": "1"
+     },
+     {
+      "id": "D",
+      "text": "2"
+     }
+    ],
+    "correct": "A",
+    "explanation": "x³ is odd, so the integral over a symmetric interval is zero."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

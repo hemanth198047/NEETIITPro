@@ -1,0 +1,175 @@
+{
+ "lesson": {
+  "id": "notes-mat-calculus-limits",
+  "version": 1,
+  "subject": "MATHEMATICS",
+  "conceptCode": "MAT.U.CALCULUS_LIMITS",
+  "title": "Limit, Continuity and Differentiability",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A limit describes where a function is heading; continuity means it actually gets there; differentiability means the graph has a well-defined tangent. Derivatives measure rates of change and find maxima and minima."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "real-valued functions, algebra of functions",
+        "polynomial, rational, trigonometric, logarithmic and exponential functions",
+        "inverse functions",
+        "graphs of simple functions",
+        "limits, continuity and differentiability",
+        "differentiation of the sum, difference, product and quotient of two functions",
+        "differentiation of trigonometric, inverse trigonometric, logarithmic, exponential, composite and implicit functions",
+        "derivatives of order up to two",
+        "applications of derivatives: rate of change, monotonic functions, maxima and minima of functions of one variable"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Standard limits: lim (sin x)/x = 1, lim (eˣ − 1)/x = 1, lim (1 + x)^(1/x) = e as x → 0.",
+        "Differentiable ⇒ continuous, but not conversely (|x| at 0 is continuous but not differentiable).",
+        "Chain rule: d/dx f(g(x)) = f'(g(x)) g'(x).",
+        "f increasing where f' > 0, decreasing where f' < 0.",
+        "Local maximum: f' = 0 and f'' < 0; local minimum: f' = 0 and f'' > 0.",
+        "L'Hospital's rule for 0/0 or ∞/∞ forms: lim f/g = lim f'/g'."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\lim_{x\\to0}\\dfrac{\\sin x}{x} = 1,\\qquad \\lim_{x\\to0}(1+x)^{1/x} = e",
+       "plain": "standard limits"
+      },
+      {
+       "type": "equation",
+       "latex": "\\dfrac{d}{dx}\\left(\\dfrac uv\\right) = \\dfrac{u'v - uv'}{v^2}",
+       "plain": "quotient rule"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Concluding a maximum from f'(c) = 0 alone.",
+       "fix": "Check the sign change of f' or the sign of f''; it may be a point of inflection (x³ at 0)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using L'Hospital's rule when the form is not 0/0 or ∞/∞.",
+       "fix": "Check the form first; otherwise the rule gives wrong answers."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Is f(x) = |x − 2| differentiable at x = 2?",
+       "answer": "No: the left derivative is −1 and the right derivative is +1."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For 1^∞ limits use lim f^g = e^(lim g(f − 1)); it handles most exponential limit questions directly."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The value of lim (x → 0) (1 − cos x)/x² is",
+    "options": [
+     {
+      "id": "A",
+      "text": "1/2"
+     },
+     {
+      "id": "B",
+      "text": "1"
+     },
+     {
+      "id": "C",
+      "text": "0"
+     },
+     {
+      "id": "D",
+      "text": "2"
+     }
+    ],
+    "correct": "A",
+    "explanation": "1 − cos x = 2 sin²(x/2), and 2 sin²(x/2)/x² → 2 × (1/4) = 1/2."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

@@ -58,11 +58,11 @@
     "publisher": "NMC / NTA",
     "examCode": "NEET_UG",
     "editionYear": 2027,
-    "retrievedOn": "2026-10-02",
+    "retrievedOn": "2026-12-24",
     "sha256": null,
     "retrievalStatus": "NOT_RETRIEVED",
     "verificationStatus": "UNVERIFIED",
-    "extractionNotes": "Not published as of retrieval date according to multiple secondary sources."
+    "extractionNotes": "Not published as of 24 Dec 2026 according to several secondary sources; the NMC usually issues it in December. The seed uses the NEET (UG) 2026 syllabus (SRC-NEET-2026-NMC), reported unchanged from 2025."
   },
   {
     "id": "SRC-NEET-2026-PATTERN-SECONDARY",
@@ -110,11 +110,11 @@
     "publisher": "National Testing Agency",
     "examCode": "JEE_MAIN_P1",
     "editionYear": 2027,
-    "retrievedOn": "2026-10-02",
+    "retrievedOn": "2026-12-24",
     "sha256": null,
     "retrievalStatus": "NOT_RETRIEVED",
     "verificationStatus": "UNVERIFIED",
-    "extractionNotes": "Secondary sources (Sept 2026) report the 2027 bulletin as not yet released; expected Oct-Nov 2026."
+    "extractionNotes": "Secondary sources (careerindia, collegedekho, careers360; Oct-Dec 2026) report that NTA released the JEE (Main) 2027 syllabus on jeemain.nta.nic.in with no change from 2026 (20 Physics, 20 Chemistry, 14 Mathematics units). The official PDF was not downloaded from the build sandbox, so the seed keeps the 2026 map until a reviewer compares it with the 2027 PDF."
   },
   {
     "id": "SRC-JEEMAIN-2026-PATTERN-SECONDARY",

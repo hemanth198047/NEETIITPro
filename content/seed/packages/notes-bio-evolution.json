@@ -1,0 +1,182 @@
+{
+ "lesson": {
+  "id": "notes-bio-evolution",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.EVOLUTION",
+  "title": "Evolution",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Populations change over generations because heritable variation exists and natural selection favours some variants. The Hardy-Weinberg principle describes a population that is not evolving, so departures from it show evolution in action."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "origin of life",
+        "biological evolution and evidence for it (palaeontology, comparative anatomy, embryology and molecular evidence)",
+        "Darwin's contribution, modern synthetic theory of evolution",
+        "mechanism of evolution: variation (mutation and recombination) and natural selection with examples, types of natural selection",
+        "gene flow and genetic drift",
+        "Hardy-Weinberg principle",
+        "adaptive radiation",
+        "human evolution"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Homologous organs (same origin, different functions: forelimbs of whale, bat, human) show divergent evolution.",
+        "Analogous organs (different origin, same function: wings of bird and butterfly) show convergent evolution.",
+        "Industrial melanism in peppered moths shows natural selection.",
+        "Hardy-Weinberg: p² + 2pq + q² = 1; changed by gene flow, genetic drift, mutation, recombination and natural selection.",
+        "Types of selection: stabilising, directional, disruptive.",
+        "Darwin's finches and Australian marsupials are examples of adaptive radiation."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Genetic drift",
+       "text": "Random change in allele frequency, strongest in small populations (founder effect)."
+      },
+      {
+       "type": "definition",
+       "term": "Adaptive radiation",
+       "text": "Evolution of many different forms from one ancestor in a geographical area."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling the wings of a bat and a bird analogous.",
+       "fix": "Both are modified forelimbs: they are homologous as limbs (analogous only as wings)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking Hardy-Weinberg means alleles never change.",
+       "fix": "It describes a non-evolving population; real populations deviate when the conditions are not met."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "In a population, 16% show a recessive trait. What is the frequency of the dominant allele?",
+       "answer": "q² = 0.16, so q = 0.4 and p = 0.6."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Hardy-Weinberg calculations are reliable marks: always start from q² for the recessive phenotype."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Wings of a butterfly and a bird are an example of",
+    "options": [
+     {
+      "id": "A",
+      "text": "analogous organs"
+     },
+     {
+      "id": "B",
+      "text": "homologous organs"
+     },
+     {
+      "id": "C",
+      "text": "vestigial organs"
+     },
+     {
+      "id": "D",
+      "text": "atavism"
+     }
+    ],
+    "correct": "A",
+    "explanation": "They do the same job but evolved from different structures (convergent evolution)."
+   },
+   "flashcards": [
+    {
+     "front": "Genetic drift",
+     "back": "Random change in allele frequency, strongest in small populations (founder effect)."
+    },
+    {
+     "front": "Adaptive radiation",
+     "back": "Evolution of many different forms from one ancestor in a geographical area."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

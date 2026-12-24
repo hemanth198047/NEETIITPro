@@ -1,0 +1,147 @@
+{
+ "lesson": {
+  "id": "notes-che-nitrogen",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.NITROGEN",
+  "title": "Organic Compounds Containing Nitrogen",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Amines are bases because of the lone pair on nitrogen. Diazonium salts from aromatic amines are versatile intermediates: N₂ is an excellent leaving group, so it can be replaced by many groups."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "amines: nomenclature, classification, structure, basic character and identification of primary, secondary and tertiary amines and their basic character",
+        "diazonium salts: importance in synthetic organic chemistry"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Basicity in water: (C₂H₅)₂NH > (C₂H₅)₃N > C₂H₅NH₂ > NH₃; aromatic amines are weaker bases than NH₃ (lone pair delocalised into the ring).",
+        "Hinsberg test: primary amines give a sulphonamide soluble in alkali; secondary give an insoluble one; tertiary do not react.",
+        "Carbylamine test (CHCl₃ + KOH): only primary amines give the foul-smelling isocyanide.",
+        "Benzenediazonium chloride is made from aniline with NaNO₂ and HCl at 273-278 K.",
+        "Sandmeyer: Cu₂Cl₂/HCl → chlorobenzene; CuCN → benzonitrile; coupling with phenol gives an orange azo dye.",
+        "Gabriel phthalimide synthesis gives pure primary aliphatic amines (not aniline)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Expecting aniline to be more basic than methylamine.",
+       "fix": "The lone pair of aniline is delocalised into the ring; methylamine is much more basic."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Making aniline by the Gabriel synthesis.",
+       "fix": "Aryl halides do not undergo SN2 with phthalimide."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why is the diazotisation of aniline carried out at 0-5 °C?",
+       "answer": "Diazonium salts decompose at higher temperatures."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn conversions through the diazonium salt (to −Cl, −Br, −CN, −I, −F, −OH, −H); they appear in multi-step conversion questions."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Which amine gives a positive carbylamine test?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Aniline"
+     },
+     {
+      "id": "B",
+      "text": "N-methylaniline"
+     },
+     {
+      "id": "C",
+      "text": "N,N-dimethylaniline"
+     },
+     {
+      "id": "D",
+      "text": "Triethylamine"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Only primary amines (aliphatic or aromatic) form isocyanides."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

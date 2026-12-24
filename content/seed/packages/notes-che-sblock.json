@@ -1,0 +1,151 @@
+{
+ "lesson": {
+  "id": "notes-che-sblock",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.X.SBLOCK",
+  "title": "s-Block Elements",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Group 1 and 2 metals lose their s electrons easily, so they are strong reducing agents and form ionic compounds. Lithium and beryllium are small and behave differently from the rest of their groups."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "alkali and alkaline earth metals: general trends",
+        "anomalous behaviour of lithium and beryllium",
+        "diagonal relationships",
+        "preparation and properties of sodium hydroxide, sodium carbonate and sodium bicarbonate",
+        "calcium oxide, calcium hydroxide, calcium carbonate and plaster of Paris",
+        "biological importance of sodium, potassium, magnesium and calcium"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Reactivity rises down group 1; Li is the strongest reducing agent in water because of its very high hydration enthalpy.",
+        "Flame colours: Li crimson, Na yellow, K violet, Ca brick red, Sr crimson, Ba apple green; Be and Mg give none.",
+        "Solubility of hydroxides of group 2 increases down the group; solubility of sulphates decreases.",
+        "Washing soda Na₂CO₃·10H₂O is made by the Solvay process.",
+        "Plaster of Paris is CaSO₄·½H₂O; it sets to gypsum CaSO₄·2H₂O with water.",
+        "Li resembles Mg and Be resembles Al (diagonal relationship)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Expecting the sulphates of group 2 to become more soluble down the group.",
+       "fix": "BaSO₄ is the least soluble; sulphate solubility falls down the group."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Making K₂CO₃ by the Solvay process.",
+       "fix": "KHCO₃ is too soluble to precipitate, so the process fails for potassium."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why does Be not give a flame colour?",
+       "answer": "Its electrons are held too tightly for the flame to excite them."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn the anomalous properties of Li (forms Li₃N, Li₂O only, LiCl covalent) as a list; they make favourite assertion-reason questions."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The formula of plaster of Paris is",
+    "options": [
+     {
+      "id": "A",
+      "text": "CaSO₄·½H₂O"
+     },
+     {
+      "id": "B",
+      "text": "CaSO₄·2H₂O"
+     },
+     {
+      "id": "C",
+      "text": "CaSO₄"
+     },
+     {
+      "id": "D",
+      "text": "CaCO₃"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Heating gypsum to about 393 K gives the hemihydrate CaSO₄·½H₂O."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

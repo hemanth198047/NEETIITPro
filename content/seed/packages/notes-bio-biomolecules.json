@@ -1,0 +1,177 @@
+{
+ "lesson": {
+  "id": "notes-bio-biomolecules",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.BIOMOLECULES",
+  "title": "Biomolecules",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Cells are made of small molecules (amino acids, sugars, nucleotides) that join into large polymers (proteins, polysaccharides, nucleic acids). Enzymes are biological catalysts that lower activation energy."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "chemical constituents of living cells",
+        "biomolecules: structure and function of proteins, carbohydrates, lipids and nucleic acids",
+        "enzymes: types, properties, enzyme action, classification and nomenclature"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "The acid-insoluble fraction contains macromolecules (proteins, nucleic acids, polysaccharides); lipids appear there because membranes break into vesicles.",
+        "Protein structure: primary (sequence), secondary (helix), tertiary (folding), quaternary (subunits, e.g. haemoglobin).",
+        "Enzymes are mostly proteins; ribozymes are RNA enzymes.",
+        "Competitive inhibitors resemble the substrate (malonate inhibits succinic dehydrogenase).",
+        "Enzyme classes: oxidoreductases, transferases, hydrolases, lyases, isomerases, ligases.",
+        "Cofactors: prosthetic groups (haem), coenzymes (NAD, NADP), metal ions (Zn²⁺ for carboxypeptidase)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Km",
+       "text": "The substrate concentration at which the reaction rate is half its maximum."
+      },
+      {
+       "type": "definition",
+       "term": "Apoenzyme",
+       "text": "The protein part of an enzyme without its cofactor."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling lipids polymers.",
+       "fix": "Lipids are small molecules; they appear in the acid-insoluble fraction only because membranes form vesicles."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying a competitive inhibitor binds to a different site from the substrate.",
+       "fix": "It competes for the active site."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why does enzyme activity fall at very high temperatures?",
+       "answer": "The protein denatures and the active site loses its shape."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn the six enzyme classes with one example each; class-identification questions are frequent."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The most abundant protein in the animal world is",
+    "options": [
+     {
+      "id": "A",
+      "text": "collagen"
+     },
+     {
+      "id": "B",
+      "text": "RuBisCO"
+     },
+     {
+      "id": "C",
+      "text": "haemoglobin"
+     },
+     {
+      "id": "D",
+      "text": "insulin"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Collagen is the most abundant animal protein; RuBisCO is the most abundant in the whole biosphere."
+   },
+   "flashcards": [
+    {
+     "front": "Km",
+     "back": "The substrate concentration at which the reaction rate is half its maximum."
+    },
+    {
+     "front": "Apoenzyme",
+     "back": "The protein part of an enzyme without its cofactor."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

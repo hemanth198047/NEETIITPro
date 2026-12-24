@@ -1,0 +1,183 @@
+{
+ "lesson": {
+  "id": "notes-bio-repro-plants",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.REPRO_PLANTS",
+  "title": "Sexual Reproduction in Flowering Plants",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "In flowering plants the pollen grain carries the male gametes to the ovule. Double fertilisation, unique to angiosperms, forms both the zygote and the triploid endosperm that feeds the embryo."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "flower structure",
+        "development of male and female gametophytes",
+        "pollination: types, agencies and examples",
+        "outbreeding devices",
+        "pollen-pistil interaction",
+        "double fertilisation",
+        "post-fertilisation events: development of endosperm and embryo, development of seed and formation of fruit",
+        "special modes: apomixis, parthenocarpy, polyembryony",
+        "significance of seed dispersal and fruit formation"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Anther is tetrasporangiate; microspore mother cells form pollen tetrads by meiosis.",
+        "The typical embryo sac (Polygonum type) is 7-celled and 8-nucleate: egg apparatus (egg + 2 synergids), 3 antipodals, central cell with 2 polar nuclei.",
+        "Double fertilisation: one male gamete + egg → zygote (2n); the other + two polar nuclei → primary endosperm nucleus (3n).",
+        "Outbreeding devices: dichogamy, self-incompatibility, unisexual flowers, position of anther and stigma.",
+        "Apomixis forms seeds without fertilisation; parthenocarpy forms fruits without fertilisation (banana).",
+        "Perisperm is persistent nucellus (black pepper, beet)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Geitonogamy",
+       "text": "Transfer of pollen to the stigma of another flower on the same plant; genetically like self-pollination."
+      },
+      {
+       "type": "definition",
+       "term": "Polyembryony",
+       "text": "Occurrence of more than one embryo in a seed (citrus, mango)."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying the endosperm is diploid.",
+       "fix": "In angiosperms the endosperm is triploid (3n)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling geitonogamy cross-pollination genetically.",
+       "fix": "It needs an agent like cross-pollination but is genetically self-pollination."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which part of the pollen wall makes pollen grains resistant, and of what is it made?",
+       "answer": "The exine, made of sporopollenin."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn the ploidy of every structure (nucellus 2n, egg n, endosperm 3n, embryo 2n); ploidy questions are very common."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The number of nuclei in a mature typical embryo sac is",
+    "options": [
+     {
+      "id": "A",
+      "text": "8"
+     },
+     {
+      "id": "B",
+      "text": "7"
+     },
+     {
+      "id": "C",
+      "text": "6"
+     },
+     {
+      "id": "D",
+      "text": "4"
+     }
+    ],
+    "correct": "A",
+    "explanation": "It has 7 cells but 8 nuclei, because the central cell has 2 polar nuclei."
+   },
+   "flashcards": [
+    {
+     "front": "Geitonogamy",
+     "back": "Transfer of pollen to the stigma of another flower on the same plant; genetically like self-pollination."
+    },
+    {
+     "front": "Polyembryony",
+     "back": "Occurrence of more than one embryo in a seed (citrus, mango)."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

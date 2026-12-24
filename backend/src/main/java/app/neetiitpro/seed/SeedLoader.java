@@ -18,6 +18,7 @@ public final class SeedLoader {
   public static final UUID NORTH_TENANT = UUID.fromString("00000000-0000-0000-0000-00000000a003");
   private static final String DEMO_AUTHOR = "NEETIITPro demo content (agent-authored; academic review pending)";
   private static final String DEMO_LICENSE = "Original demo content; intended licence CC BY-NC-SA 4.0 (pending legal confirmation)";
+  private static final String AI_DRAFT_AUTHOR = "NEETIITPro chapter notes (AI-drafted with Claude; teacher review pending)";
 
   private SeedLoader() {}
 
@@ -143,7 +144,7 @@ public final class SeedLoader {
     String lid = l.get("id").asText();
     int lv = l.get("version").asInt();
     String lsha = Migrator.sha256(l.get("title").asText() + Json.write(l.get("body")));
-    item(c, "LESSON", lid, l.get("subject").asText(), l.get("conceptCode").asText(), lv);
+    item(c, "LESSON", lid, l.get("subject").asText(), l.get("conceptCode").asText(), lv, l.path("provenance").asText("DEMO"));
     var ex = Db.one(c, "SELECT content_sha256 FROM lesson_versions WHERE lesson_id = ? AND version = ?", lid, lv);
     if (ex.isEmpty()) Db.update(c, "INSERT INTO lesson_versions(lesson_id, version, title, body, content_sha256) VALUES (?,?,?,?::jsonb,?)", lid, lv, l.get("title").asText(), l.get("body"), lsha);
     else if (!ex.get().str("content_sha256").equals(lsha)) throw new IllegalStateException("Seed lesson " + lid + " v" + lv + " changed; bump its version.");
@@ -151,7 +152,7 @@ public final class SeedLoader {
       String qid = q.get("id").asText();
       int qv = q.get("version").asInt();
       String qsha = Migrator.sha256(Json.write(q));
-      item(c, "QUESTION", qid, l.get("subject").asText(), q.path("conceptCode").asText(l.get("conceptCode").asText()), qv);
+      item(c, "QUESTION", qid, l.get("subject").asText(), q.path("conceptCode").asText(l.get("conceptCode").asText()), qv, "DEMO");
       var qe = Db.one(c, "SELECT content_sha256 FROM question_versions WHERE question_id = ? AND version = ?", qid, qv);
       if (qe.isPresent()) {
         if (!qe.get().str("content_sha256").equals(qsha)) throw new IllegalStateException("Seed question " + qid + " v" + qv + " changed; bump its version.");
@@ -166,12 +167,14 @@ public final class SeedLoader {
     }
   }
 
-  private static void item(Connection c, String type, String id, String subject, String concept, int version) throws Exception {
+  /** provenance DEMO: hand-written demo content; AI_DRAFT: chapter notes drafted with AI help (update 11), both awaiting teacher review. */
+  private static void item(Connection c, String type, String id, String subject, String concept, int version, String provenance) throws Exception {
     Db.update(c, """
         INSERT INTO content_items(item_type, item_id, tenant_id, subject, concept_code, latest_version, published_version, workflow_state,
           academic_status, author_id, author_label, license, rights_status, provenance)
-        VALUES (?,?,NULL,?,?,?,?,'PUBLISHED_DEMO','DEMO_REVIEW_PENDING',NULL,?,?,'ORIGINAL','DEMO')
-        ON CONFLICT (item_type, item_id) DO NOTHING""", type, id, subject, concept, version, version, DEMO_AUTHOR, DEMO_LICENSE);
+        VALUES (?,?,NULL,?,?,?,?,'PUBLISHED_DEMO','DEMO_REVIEW_PENDING',NULL,?,?,'ORIGINAL',?)
+        ON CONFLICT (item_type, item_id) DO NOTHING""", type, id, subject, concept, version, version,
+        "AI_DRAFT".equals(provenance) ? AI_DRAFT_AUTHOR : DEMO_AUTHOR, DEMO_LICENSE, provenance);
     if (Db.update(c, "UPDATE content_items SET latest_version = ? WHERE item_type = ? AND item_id = ? AND latest_version < ?", version, type, id, version) > 0)
       Log.info("seed.version_added", "type", type, "id", id, "version", version);
   }

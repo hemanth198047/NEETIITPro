@@ -1,0 +1,195 @@
+{
+ "lesson": {
+  "id": "notes-phy-electronics",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.ELECTRONICS",
+  "title": "Electronic Devices",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Semiconductors sit between conductors and insulators. Doping adds free electrons (n-type) or holes (p-type), and joining the two makes a p-n junction that conducts mainly in one direction."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "semiconductors",
+        "semiconductor diode, I-V characteristics in forward and reverse bias",
+        "diode as a rectifier",
+        "I-V characteristics of LED, photodiode, solar cell and Zener diode",
+        "Zener diode as a voltage regulator",
+        "logic gates (OR, AND, NOT, NAND, NOR)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Forward bias narrows the depletion layer and current rises sharply after the knee voltage (about 0.7 V for Si).",
+        "Half-wave rectifier output frequency equals the input frequency; full-wave output frequency is twice the input.",
+        "Zener diode is used in reverse breakdown to hold a constant voltage.",
+        "Photodiode and solar cell convert light into current; LED converts current into light (energy gap sets the colour).",
+        "NAND and NOR are universal gates: any other gate can be built from them."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Depletion region",
+       "text": "The layer near the junction emptied of free charge carriers, leaving fixed ions that set up a barrier potential."
+      },
+      {
+       "type": "definition",
+       "term": "Intrinsic semiconductor",
+       "text": "A pure semiconductor in which the numbers of free electrons and holes are equal."
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "Y = \\overline{A\\cdot B}\\ \\ (\\text{NAND}),\\qquad Y = \\overline{A + B}\\ \\ (\\text{NOR})",
+       "plain": "NAND output = NOT(A AND B) ; NOR output = NOT(A OR B)"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying holes are positive ions.",
+       "fix": "A hole is a missing electron in a bond that behaves like a mobile positive charge."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Operating a photodiode in forward bias.",
+       "fix": "Photodiodes work in reverse bias, where the light-generated current is noticeable."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why is a p-type semiconductor electrically neutral even though holes are the majority carriers?",
+       "answer": "Each acceptor atom that creates a hole becomes a negative ion, so the charges balance."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Write a truth table for any combined logic circuit; it is faster and safer than simplifying in your head."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The output of a NOR gate is 1 when",
+    "options": [
+     {
+      "id": "A",
+      "text": "both inputs are 0"
+     },
+     {
+      "id": "B",
+      "text": "both inputs are 1"
+     },
+     {
+      "id": "C",
+      "text": "exactly one input is 1"
+     },
+     {
+      "id": "D",
+      "text": "at least one input is 1"
+     }
+    ],
+    "correct": "A",
+    "explanation": "NOR is NOT of OR; OR is 0 only when both inputs are 0."
+   },
+   "flashcards": [
+    {
+     "front": "Depletion region",
+     "back": "The layer near the junction emptied of free charge carriers, leaving fixed ions that set up a barrier potential."
+    },
+    {
+     "front": "Intrinsic semiconductor",
+     "back": "A pure semiconductor in which the numbers of free electrons and holes are equal."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

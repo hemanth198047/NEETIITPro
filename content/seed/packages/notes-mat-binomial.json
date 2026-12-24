@@ -1,0 +1,163 @@
+{
+ "lesson": {
+  "id": "notes-mat-binomial",
+  "version": 1,
+  "subject": "MATHEMATICS",
+  "conceptCode": "MAT.U.BINOMIAL",
+  "title": "Binomial Theorem and its Simple Applications",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "(a + b)ⁿ expands into n + 1 terms whose coefficients are ⁿC₀, ⁿC₁, ..., ⁿCₙ, the rows of Pascal's triangle."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "binomial theorem for a positive integral index",
+        "general term and middle term",
+        "simple applications"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "General term T₍ᵣ₊₁₎ = ⁿCᵣ aⁿ⁻ʳ bʳ.",
+        "Middle term: T₍ₙ/₂₊₁₎ when n is even; two middle terms when n is odd.",
+        "Sum of all coefficients = 2ⁿ (put a = b = 1); sum of odd-position coefficients = sum of even-position = 2ⁿ⁻¹.",
+        "For the term independent of x, set the total power of x in the general term to zero.",
+        "(1 + x)ⁿ ≈ 1 + nx for small x."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "(a+b)^n = \\sum_{r=0}^{n}\\binom{n}{r}a^{n-r}b^r,\\qquad T_{r+1} = \\binom{n}{r}a^{n-r}b^r",
+       "plain": "binomial theorem and general term"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling ⁿCᵣ aⁿ⁻ʳ bʳ the rth term.",
+       "fix": "It is the (r + 1)th term."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Forgetting the sign in (a − b)ⁿ.",
+       "fix": "The general term carries (−1)ʳ."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "How many terms are in the expansion of (x + y)¹⁰?",
+       "answer": "11."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For remainder problems such as 7¹⁰⁰ mod 48, rewrite 7² = 49 = 48 + 1 and expand."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The coefficient of x³ in (1 + x)⁵ is",
+    "options": [
+     {
+      "id": "A",
+      "text": "10"
+     },
+     {
+      "id": "B",
+      "text": "5"
+     },
+     {
+      "id": "C",
+      "text": "20"
+     },
+     {
+      "id": "D",
+      "text": "15"
+     }
+    ],
+    "correct": "A",
+    "explanation": "⁵C₃ = 10."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

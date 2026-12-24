@@ -443,3 +443,29 @@ button.linkish { background: none; border: 0; padding: 0; color: var(--ink); tex
 .setting-head label { margin: 0 .25rem 0 0; }
 .setting input, .setting select { max-width: none; }
 .setting code, .list code { font-size: .78rem; color: var(--ink-2); }
+
+/* ---------- Syllabus (update 11) ---------- */
+.btn.sm { padding: .35rem .8rem; font-size: .85rem; min-height: 2.25rem; }
+.syl-summary { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1rem; }
+.syl-summary .ring { margin: 0; flex: none; }
+.unit-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.unit-card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
+.unit-card > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-radius: var(--r-lg); }
+.unit-card > summary::-webkit-details-marker { display: none; }
+.unit-card > summary::before { content: "›"; font-weight: 700; color: var(--primary); margin-right: .25rem; transition: transform .15s; display: inline-block; }
+.unit-card[open] > summary::before { transform: rotate(90deg); }
+.unit-card > summary:hover { background: var(--grid); }
+.unit-card > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.unit-title { font: 700 1.02rem/1.35 var(--display); flex: 1 1 16rem; }
+.chapter { border-top: 1px solid var(--rule); padding: .9rem 1.25rem 1rem; }
+.chapter-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+.chapter-head h3 { margin: 0; font-size: 1rem; }
+.topic-list { margin: 0; padding-left: 1.1rem; columns: 2 18rem; column-gap: 2rem; }
+.topic-list li { margin: 0 0 .3rem; break-inside: avoid; color: var(--ink); font-size: .93rem; }
+.topic-list li.hit { background: var(--amber-soft, var(--marigold-soft)); border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .unit-card > summary::before { transition: none; } }
+.hl-bar { position: sticky; top: .5rem; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; box-shadow: var(--shadow-sm); padding: .4rem .5rem .4rem 1rem; margin: 0 0 1rem; max-width: var(--measure); }
+.swatch { width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--rule); cursor: pointer; padding: 0; }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--primary); }
+.swatch:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

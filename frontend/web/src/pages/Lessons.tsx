@@ -12,7 +12,7 @@ import { useAct } from "../components/kit";
 import { ExplainButton } from "../components/Ai";
 import { Key, useI18n, tx } from "../i18n";
 
-interface LessonRow { id: string; title: string; subject: string; conceptCode: string; version: number; academicStatus: string; progress: string | null }
+interface LessonRow { id: string; title: string; subject: string; conceptCode: string; version: number; academicStatus: string; provenance?: string; progress: string | null }
 const PROGRESS: Record<string, Key> = { OPENED: "lessons.started", READ: "lessons.read", RECALL_CHECKED: "lessons.recallChecked" };
 
 export function LessonsPage() {
@@ -49,7 +49,7 @@ export function LessonsPage() {
                 <Link to={`/lessons/${l.id}`} className="title">{l.title}</Link>
                 <div className="row" style={{ gap: ".4rem" }}>
                   <span className={"tag " + (l.progress === "COMPLETED" ? "ok" : l.progress ? "info" : "neutral")}>{l.progress ? t(PROGRESS[l.progress]) : t("lessons.notStarted")}</span>
-                  <DemoTag status={l.academicStatus} />
+                  <DemoTag status={l.academicStatus} provenance={l.provenance} />
                 </div>
               </li>
             ))}
@@ -64,7 +64,7 @@ type Mode = "quick" | "standard" | "deep";
 interface Block { type: string; [k: string]: any }
 interface Lesson {
   english?: { title: string; body: { sections: { id: string; title: string; modes: Mode[]; blocks: Block[] }[] } };
-  id: string; version: number; title: string; subject: string; conceptCode: string; academicStatus: string; authorLabel: string; license: string; language?: string; translationNote?: string | null;
+  id: string; version: number; title: string; subject: string; conceptCode: string; academicStatus: string; provenance?: string; authorLabel: string; license: string; language?: string; translationNote?: string | null;
   progress?: string; recallCorrect?: boolean; figures: FigureData[];
   body: {
     objectives?: string[]; prerequisites?: { conceptCode: string; title: string }[];
@@ -153,10 +153,10 @@ export function LessonPage({ id }: { id: string }) {
       <p className="small"><Link to="/lessons">{t("nav.lessons")}</Link> / {SUBJECT_NAME[lesson.subject]}</p>
       <h1>{lesson.title}</h1>
       <div className="row small muted" style={{ marginBottom: "1rem" }}>
-        <DemoTag status={lesson.academicStatus} /> <span>{t("lessons.version", { n: lesson.version })}</span> <span>{lesson.authorLabel}</span>
+        <DemoTag status={lesson.academicStatus} provenance={lesson.provenance} /> <span>{t("lessons.version", { n: lesson.version })}</span> <span>{lesson.authorLabel}</span>
       </div>
       {lesson.academicStatus !== "HUMAN_REVIEWED" ? (
-        <div className="notice warn"><p>{t("lessons.demoWarning")}</p></div>
+        <div className="notice warn"><p>{lesson.provenance === "AI_DRAFT" ? t("lessons.aiDraftWarning") : t("lessons.demoWarning")}</p></div>
       ) : null}
 
       <div className="row">
@@ -189,6 +189,7 @@ export function LessonPage({ id }: { id: string }) {
             {lesson.body.prerequisites?.length ? <p className="small muted">{t("lessons.buildsOn")} {lesson.body.prerequisites.map((p) => p.title).join("; ")}</p> : null}
           </div>
         ) : null}
+        {isStudent ? <HighlightBar lessonId={lesson.id} onSaved={() => setHlTick((t) => t + 1)} /> : null}
         {sections.map((s) => (
           <section key={s.id} aria-labelledby={`sec-${s.id}`}>
             <h2 id={`sec-${s.id}`}>{s.title}</h2>
@@ -198,7 +199,6 @@ export function LessonPage({ id }: { id: string }) {
                 <div className="en" lang="en"><p className="small muted">{englishOf(s.id)!.title}</p>{englishOf(s.id)!.blocks.map((b, i) => <BlockView key={i} b={b} figures={figures} />)}</div>
               </div>
             ) : <div data-section={s.id}>{s.blocks.map((b, i) => <BlockView key={i} b={b} figures={figures} />)}</div>}
-            {isStudent ? <HighlightButton lessonId={lesson.id} sectionId={s.id} onSaved={() => setHlTick((t) => t + 1)} /> : null}
             {isStudent ? <ExplainButton lessonId={lesson.id} sectionId={s.id} /> : null}
           </section>
         ))}
@@ -275,20 +275,29 @@ function CopyFormulas({ lessonId }: { lessonId: string }) {
     {msg ? <span role="status" className="small"> {msg}</span> : null}<ErrorNote error={err} /></span>;
 }
 
-/** Saves the text selected inside one section as a private highlight. */
-function HighlightButton({ lessonId, sectionId, onSaved }: { lessonId: string; sectionId: string; onSaved(): void }) {
+/** One highlighter for the whole lesson (update 11; it used to repeat under every section): saves the selected text as a
+ *  private highlight of the section it was selected in. */
+function HighlightBar({ lessonId, onSaved }: { lessonId: string; onSaved(): void }) {
   const [colour, setColour] = useState("YELLOW"); const [msg, setMsg] = useState(""); const [act, err, busy] = useAct(onSaved);
+  const swatch: Record<string, string> = { YELLOW: "#fde68a", GREEN: "#bbf7d0", BLUE: "#bfdbfe", PINK: "#fbcfe8" };
   const save = () => {
     const sel = window.getSelection(); const text = sel?.toString().trim() ?? "";
-    const root = document.querySelector(`[data-section="${CSS.escape(sectionId)}"]`);
-    if (!text || !sel || !root || !sel.anchorNode || !root.contains(sel.anchorNode)) { setMsg("Select some text in this section first, then press the button."); return; }
-    act(async () => { await post("/me/highlights", { lessonId, sectionId, excerpt: text.slice(0, 500), colour }); setMsg("Highlight saved."); sel.removeAllRanges(); });
+    const node = sel?.anchorNode; const el = node ? (node.nodeType === 1 ? (node as Element) : node.parentElement) : null;
+    const sectionId = el?.closest("[data-section]")?.getAttribute("data-section");
+    if (!text || !sel || !sectionId) { setMsg(tx("lessons.selectTextFirst")); return; }
+    act(async () => { await post("/me/highlights", { lessonId, sectionId, excerpt: text.slice(0, 500), colour }); setMsg(tx("lessons.highlightSaved")); sel.removeAllRanges(); });
   };
   return (
-    <div className="row small no-print">
-      <label>{tx("lessons.colour")}{" "}<select value={colour} onChange={(e) => setColour(e.target.value)}>{["YELLOW", "GREEN", "BLUE", "PINK"].map((c) => <option key={c} value={c}>{c[0] + c.slice(1).toLowerCase()}</option>)}</select></label>
-      <button className="btn quiet" disabled={busy} onMouseDown={(e) => e.preventDefault()} onClick={save}>{tx("lessons.highlightSelectedText")}</button>
-      {msg ? <span role="status">{msg}</span> : null}<ErrorNote error={err} />
+    <div className="hl-bar no-print" role="group" aria-label={tx("lessons.highlighter")}>
+      <span className="small muted">{tx("lessons.highlightHelp")}</span>
+      <span className="row" style={{ gap: ".35rem" }}>
+        {Object.keys(swatch).map((c) => (
+          <button key={c} type="button" className="swatch" style={{ background: swatch[c] }} aria-pressed={colour === c} aria-label={c[0] + c.slice(1).toLowerCase()}
+            onMouseDown={(e) => e.preventDefault()} onClick={() => setColour(c)} />
+        ))}
+        <button className="btn quiet sm" disabled={busy} onMouseDown={(e) => e.preventDefault()} onClick={save}>{tx("lessons.highlightSelectedText")}</button>
+      </span>
+      {msg ? <span role="status" className="small">{msg}</span> : null}<ErrorNote error={err} />
     </div>
   );
 }

@@ -1,0 +1,176 @@
+{
+ "lesson": {
+  "id": "notes-phy-dual",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.DUAL",
+  "title": "Dual Nature of Matter and Radiation",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Light behaves as a stream of photons, each with energy hν. In the photoelectric effect one photon gives all its energy to one electron, which explains why there is a threshold frequency and no time delay."
+      },
+      {
+       "type": "p",
+       "text": "Matter also behaves as a wave with wavelength λ = h/p (de Broglie), which is why electrons diffract."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "dual nature of radiation",
+        "photoelectric effect",
+        "Hertz and Lenard's observations",
+        "Einstein's photoelectric equation",
+        "particle nature of light",
+        "matter waves, wave nature of particles",
+        "de Broglie relation"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Einstein's equation: hν = φ + K_max, where φ = hν₀ is the work function.",
+        "Stopping potential: eV₀ = K_max; it depends on frequency, not on intensity.",
+        "Photocurrent is proportional to intensity (number of photons) above the threshold.",
+        "de Broglie wavelength of an electron accelerated through V volts: λ = 1.227/√V nm.",
+        "λ = h/√(2mK): for equal kinetic energy, the lighter particle has the longer wavelength."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "h\\nu = \\phi + K_{max},\\qquad eV_0 = K_{max}",
+       "plain": "Einstein's photoelectric equation ; stopping potential"
+      },
+      {
+       "type": "equation",
+       "latex": "\\lambda = \\dfrac{h}{p} = \\dfrac{h}{\\sqrt{2mK}}",
+       "plain": "de Broglie wavelength"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying brighter light gives faster photoelectrons.",
+       "fix": "Intensity changes the number of electrons, not their maximum kinetic energy."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using λ = h/mv for photons with mass.",
+       "fix": "A photon has no rest mass; its momentum is p = E/c = h/λ."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Below the threshold frequency, does very intense light cause emission if left on for a long time?",
+       "answer": "No. Each photon has too little energy; energy does not accumulate in the electron."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Keep hc = 1240 eV nm ready: photon energy in eV = 1240 / λ(nm)."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The stopping potential in a photoelectric experiment depends on",
+    "options": [
+     {
+      "id": "A",
+      "text": "the frequency of the light"
+     },
+     {
+      "id": "B",
+      "text": "the intensity of the light"
+     },
+     {
+      "id": "C",
+      "text": "the time of exposure"
+     },
+     {
+      "id": "D",
+      "text": "the area of the plate"
+     }
+    ],
+    "correct": "A",
+    "explanation": "eV₀ = hν − φ, so it depends on frequency (and the metal), not intensity."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

@@ -1,0 +1,172 @@
+{
+ "lesson": {
+  "id": "notes-mat-stats-prob",
+  "version": 1,
+  "subject": "MATHEMATICS",
+  "conceptCode": "MAT.U.STATS_PROB",
+  "title": "Statistics and Probability",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Statistics summarises data by centre and spread; probability measures how likely events are. Conditional probability and Bayes' theorem update chances when new information arrives."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "measures of dispersion: mean, median and mode of grouped and ungrouped data",
+        "standard deviation, variance and mean deviation for grouped and ungrouped data",
+        "probability of an event",
+        "addition and multiplication theorems of probability",
+        "Bayes' theorem",
+        "probability distribution of a random variable"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Variance σ² = (Σx²/n) − x̄²; standard deviation σ = √variance.",
+        "Adding a constant to every value shifts the mean but leaves the variance unchanged; multiplying by k multiplies the SD by |k|.",
+        "P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+        "Independent events: P(A ∩ B) = P(A)P(B); mutually exclusive events: P(A ∩ B) = 0.",
+        "Bayes: P(Eᵢ|A) = P(Eᵢ)P(A|Eᵢ) / Σ P(Eⱼ)P(A|Eⱼ).",
+        "Random variable: mean μ = Σ xᵢpᵢ; variance Σ xᵢ²pᵢ − μ²."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\sigma^2 = \\dfrac{\\sum x_i^2}{n} - \\bar x^2",
+       "plain": "variance"
+      },
+      {
+       "type": "equation",
+       "latex": "P(E_i\\mid A) = \\dfrac{P(E_i)\\,P(A\\mid E_i)}{\\sum_j P(E_j)\\,P(A\\mid E_j)}",
+       "plain": "Bayes' theorem"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Treating mutually exclusive events as independent.",
+       "fix": "If both have non-zero probability, mutually exclusive events are dependent."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking variance changes when a constant is added to all values.",
+       "fix": "Only multiplication changes the spread."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Two fair dice are thrown. What is the probability that the sum is 7?",
+       "answer": "6/36 = 1/6."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "In Bayes questions, draw the tree first: first branch for the cause, second for the observed result."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "If P(A) = 0.4, P(B) = 0.5 and A, B are independent, P(A ∪ B) is",
+    "options": [
+     {
+      "id": "A",
+      "text": "0.7"
+     },
+     {
+      "id": "B",
+      "text": "0.9"
+     },
+     {
+      "id": "C",
+      "text": "0.2"
+     },
+     {
+      "id": "D",
+      "text": "0.1"
+     }
+    ],
+    "correct": "A",
+    "explanation": "P(A ∪ B) = 0.4 + 0.5 − 0.4 × 0.5 = 0.7."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

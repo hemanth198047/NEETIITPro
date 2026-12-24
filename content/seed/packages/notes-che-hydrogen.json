@@ -1,0 +1,171 @@
+{
+ "lesson": {
+  "id": "notes-che-hydrogen",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.X.HYDROGEN",
+  "title": "Hydrogen",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Hydrogen resembles both alkali metals (one electron, forms H⁺) and halogens (one short of a noble gas, forms H⁻), so it has a unique place in the table."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "position of hydrogen in the periodic table",
+        "occurrence and isotopes",
+        "preparation, properties and uses of hydrogen",
+        "hydrides (ionic, covalent and interstitial)",
+        "physical and chemical properties of water and heavy water",
+        "hydrogen peroxide: preparation, reactions, structure and uses",
+        "hydrogen as a fuel"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Isotopes: protium, deuterium and tritium (radioactive).",
+        "Ionic hydrides with s-block metals (NaH), covalent with p-block (CH₄, NH₃), interstitial with d- and f-block metals.",
+        "Heavy water D₂O is used as a moderator in nuclear reactors.",
+        "H₂O₂ has an open-book, non-planar structure and acts as both oxidant and reductant.",
+        "Hard water: temporary hardness (bicarbonates) removed by boiling; permanent hardness (chlorides, sulphates) needs washing soda or ion exchange."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Volume strength of H₂O₂",
+       "text": "The volume of O₂ at STP given by one volume of the solution; '10 volume' ≈ 3% H₂O₂."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Thinking boiling removes all hardness.",
+       "fix": "Boiling removes only temporary (bicarbonate) hardness."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Drawing H₂O₂ as planar.",
+       "fix": "It has an open-book structure with a dihedral angle of about 111° in the gas phase."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why is H₂O₂ stored in dark plastic bottles with a little urea?",
+       "answer": "Light and metal surfaces speed its decomposition; urea acts as a stabiliser."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Know the volume-strength conversion: molarity = volume strength / 11.35 (at STP with 22.7 L)."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Heavy water is used in nuclear reactors as",
+    "options": [
+     {
+      "id": "A",
+      "text": "a moderator"
+     },
+     {
+      "id": "B",
+      "text": "a fuel"
+     },
+     {
+      "id": "C",
+      "text": "a coolant only"
+     },
+     {
+      "id": "D",
+      "text": "a control rod"
+     }
+    ],
+    "correct": "A",
+    "explanation": "D₂O slows down fast neutrons without absorbing many of them."
+   },
+   "flashcards": [
+    {
+     "front": "Volume strength of H₂O₂",
+     "back": "The volume of O₂ at STP given by one volume of the solution; '10 volume' ≈ 3% H₂O₂."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

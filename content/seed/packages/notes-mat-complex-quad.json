@@ -1,0 +1,174 @@
+{
+ "lesson": {
+  "id": "notes-mat-complex-quad",
+  "version": 1,
+  "subject": "MATHEMATICS",
+  "conceptCode": "MAT.U.COMPLEX_QUAD",
+  "title": "Complex Numbers and Quadratic Equations",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Every quadratic has two roots in the complex numbers. The discriminant D = b² − 4ac decides their nature, and the sum and product of roots come straight from the coefficients."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "complex numbers as ordered pairs of reals",
+        "representation in the form a + ib and in the Argand plane",
+        "algebra of complex numbers",
+        "modulus and argument",
+        "quadratic equations in real and complex number systems and their solutions",
+        "relations between roots and coefficients",
+        "nature of roots",
+        "formation of quadratic equations with given roots"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "|z₁z₂| = |z₁||z₂|; arg(z₁z₂) = arg z₁ + arg z₂.",
+        "z z̄ = |z|²; i² = −1, i⁴ = 1.",
+        "Roots of ax² + bx + c = 0: α + β = −b/a, αβ = c/a.",
+        "D > 0 real distinct, D = 0 real equal, D < 0 complex conjugate pair.",
+        "The sign of ax² + bx + c is the sign of a for all x when D < 0.",
+        "Cube roots of unity: 1 + ω + ω² = 0, ω³ = 1."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+       "plain": "quadratic formula"
+      },
+      {
+       "type": "equation",
+       "latex": "z = r(\\cos\\theta + i\\sin\\theta),\\quad |z| = \\sqrt{a^2 + b^2}",
+       "plain": "polar form and modulus"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Writing √(−4) × √(−9) = √36 = 6.",
+       "fix": "√(−4)√(−9) = (2i)(3i) = −6; the product rule for roots holds only for non-negative numbers."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Taking arg(−1 − i) as π/4.",
+       "fix": "The point is in the third quadrant: arg = −3π/4."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "For which k does x² + kx + 9 = 0 have equal roots?",
+       "answer": "k² − 36 = 0, so k = ±6."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Location-of-roots problems (both roots greater than k, and so on) are solved with three conditions: D ≥ 0, the sign of f(k), and the position of the vertex."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "If α and β are roots of x² − 5x + 6 = 0, then α² + β² equals",
+    "options": [
+     {
+      "id": "A",
+      "text": "13"
+     },
+     {
+      "id": "B",
+      "text": "25"
+     },
+     {
+      "id": "C",
+      "text": "12"
+     },
+     {
+      "id": "D",
+      "text": "37"
+     }
+    ],
+    "correct": "A",
+    "explanation": "α² + β² = (α + β)² − 2αβ = 25 − 12 = 13."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

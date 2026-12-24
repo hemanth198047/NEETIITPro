@@ -1,0 +1,178 @@
+{
+ "lesson": {
+  "id": "notes-bio-chemical-coord",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.CHEMICAL_COORD",
+  "title": "Chemical Coordination and Integration",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Hormones are chemical messengers carried in blood to target cells. The hypothalamus controls the pituitary, which in turn controls many other glands, linking the nervous and endocrine systems."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "endocrine glands and hormones",
+        "human endocrine system: hypothalamus, pituitary, pineal, thyroid, parathyroid, thymus, adrenal, pancreas, gonads",
+        "mechanism of hormone action (elementary idea)",
+        "role of hormones as messengers and regulators",
+        "hypo- and hyperactivity and related disorders: dwarfism, acromegaly, cretinism, goitre, exophthalmic goitre, diabetes, Addison's disease"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Anterior pituitary: GH, TSH, ACTH, FSH, LH, prolactin, MSH. Posterior pituitary stores oxytocin and vasopressin (ADH) made by the hypothalamus.",
+        "Thyroid: T₃, T₄ (need iodine) and thyrocalcitonin; parathyroid hormone raises blood Ca²⁺.",
+        "Insulin (β cells) lowers blood glucose; glucagon (α cells) raises it.",
+        "Adrenal cortex: cortisol (glucocorticoid), aldosterone (mineralocorticoid); medulla: adrenaline and noradrenaline (fight or flight).",
+        "Protein hormones act through membrane receptors and second messengers (cAMP); steroid hormones enter the cell and act on genes."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Hormone",
+       "text": "A non-nutrient chemical that acts as an intercellular messenger and is produced in trace amounts."
+      },
+      {
+       "type": "definition",
+       "term": "Exophthalmic goitre",
+       "text": "A form of hyperthyroidism (Graves' disease) with enlarged thyroid and protruding eyeballs."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Saying the posterior pituitary makes oxytocin.",
+       "fix": "The hypothalamus makes it; the posterior pituitary stores and releases it."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Linking excess growth hormone in adults with gigantism.",
+       "fix": "In adults it causes acromegaly; in children it causes gigantism."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why is iodised salt recommended?",
+       "answer": "Iodine is needed to make thyroid hormones; its lack causes goitre and, in children, cretinism."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Build a gland-hormone-function-disorder table; it covers nearly every question in this chapter."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Addison's disease results from deficiency of hormones of the",
+    "options": [
+     {
+      "id": "A",
+      "text": "adrenal cortex"
+     },
+     {
+      "id": "B",
+      "text": "adrenal medulla"
+     },
+     {
+      "id": "C",
+      "text": "thyroid"
+     },
+     {
+      "id": "D",
+      "text": "pancreas"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Low cortisol and aldosterone from the adrenal cortex cause Addison's disease."
+   },
+   "flashcards": [
+    {
+     "front": "Hormone",
+     "back": "A non-nutrient chemical that acts as an intercellular messenger and is produced in trace amounts."
+    },
+    {
+     "front": "Exophthalmic goitre",
+     "back": "A form of hyperthyroidism (Graves' disease) with enlarged thyroid and protruding eyeballs."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

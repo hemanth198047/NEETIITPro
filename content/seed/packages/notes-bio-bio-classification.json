@@ -1,0 +1,177 @@
+{
+ "lesson": {
+  "id": "notes-bio-bio-classification",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.BIO_CLASSIFICATION",
+  "title": "Biological Classification",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Whittaker's five kingdoms (Monera, Protista, Fungi, Plantae, Animalia) use cell type, body organisation, nutrition and reproduction. Viruses, viroids and lichens do not fit any kingdom neatly."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "five kingdom classification",
+        "salient features and classification of Monera, Protista and Fungi",
+        "lichens",
+        "viruses and viroids"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Monera: prokaryotes (bacteria); archaebacteria live in extreme habitats (halophiles, thermoacidophiles, methanogens).",
+        "Protista: single-celled eukaryotes such as diatoms, dinoflagellates, euglenoids, slime moulds and protozoans.",
+        "Fungi: heterotrophs with chitin cell walls; classes Phycomycetes, Ascomycetes, Basidiomycetes and Deuteromycetes.",
+        "Viruses are nucleoprotein particles that are inert outside a host cell; viroids are free RNA without a protein coat.",
+        "Lichens are a symbiosis between algae and fungi and are good indicators of air pollution (they do not grow in polluted areas)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Mycoplasma",
+       "text": "The smallest living cells; bacteria with no cell wall that can survive without oxygen."
+      },
+      {
+       "type": "definition",
+       "term": "Deuteromycetes",
+       "text": "'Imperfect fungi': only the asexual or vegetative phase is known."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Placing viruses in Monera.",
+       "fix": "Viruses are not included in the five kingdoms because they are not cellular."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking all fungi are multicellular.",
+       "fix": "Yeast is a unicellular fungus."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Who discovered viroids and what disease do they cause?",
+       "answer": "T. O. Diener (1971); potato spindle tuber disease."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Make a table of the five kingdoms with cell type, wall, nutrition and examples; it answers most matching questions."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The cell wall of fungi is made of",
+    "options": [
+     {
+      "id": "A",
+      "text": "chitin"
+     },
+     {
+      "id": "B",
+      "text": "cellulose"
+     },
+     {
+      "id": "C",
+      "text": "peptidoglycan"
+     },
+     {
+      "id": "D",
+      "text": "pectin only"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Fungal walls contain chitin and polysaccharides; bacterial walls contain peptidoglycan."
+   },
+   "flashcards": [
+    {
+     "front": "Mycoplasma",
+     "back": "The smallest living cells; bacteria with no cell wall that can survive without oxygen."
+    },
+    {
+     "front": "Deuteromycetes",
+     "back": "'Imperfect fungi': only the asexual or vegetative phase is known."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

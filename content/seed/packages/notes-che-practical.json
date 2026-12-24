@@ -1,0 +1,154 @@
+{
+ "lesson": {
+  "id": "notes-che-practical",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.PRACTICAL",
+  "title": "Principles Related to Practical Chemistry",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Practical chemistry tests whether you understand why a test works: which ion or group reacts, what colour or precipitate forms, and which indicator or condition is needed."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "detection of extra elements (N, S, halogens) in organic compounds",
+        "detection of functional groups: hydroxyl (alcoholic and phenolic), carbonyl (aldehyde and ketone), carboxyl and amino groups",
+        "chemistry involved in the preparation of inorganic compounds (Mohr's salt, potash alum) and organic compounds (acetanilide, p-nitroacetanilide, aniline yellow, iodoform)",
+        "chemistry of titrimetric exercises: acid-base titrations, redox titrations (Mohr's salt and oxalic acid against KMnO₄)",
+        "chemical principles of qualitative salt analysis: cations Pb²⁺, Cu²⁺, Al³⁺, Fe³⁺, Zn²⁺, Ni²⁺, Ca²⁺, Ba²⁺, Mg²⁺, NH₄⁺",
+        "anions CO₃²⁻, S²⁻, SO₄²⁻, NO₃⁻, Cl⁻, Br⁻, I⁻ (insoluble salts excluded)",
+        "enthalpy of solution of CuSO₄, enthalpy of neutralisation of a strong acid and strong base",
+        "preparation of lyophilic and lyophobic sols",
+        "kinetic study of the reaction of iodide ions with hydrogen peroxide at room temperature"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Phenol gives a violet colour with neutral FeCl₃; carboxylic acids give effervescence with NaHCO₃.",
+        "2,4-DNP gives an orange precipitate with aldehydes and ketones.",
+        "In KMnO₄ titrations no indicator is needed: KMnO₄ is its own indicator (pink end point); dilute H₂SO₄ is used, never HCl.",
+        "Group reagents: I dil. HCl (Pb²⁺); II H₂S in acid (Cu²⁺); III NH₄OH + NH₄Cl (Fe³⁺, Al³⁺); IV H₂S in ammoniacal medium (Zn²⁺, Ni²⁺); V (NH₄)₂CO₃ (Ca²⁺, Ba²⁺); VI Mg²⁺.",
+        "Brown ring test for NO₃⁻ uses FeSO₄ and conc. H₂SO₄.",
+        "Prussian blue in Lassaigne's test shows N; Ag⁺ gives white AgCl, pale yellow AgBr and yellow AgI."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Acidifying KMnO₄ titrations with HCl.",
+       "fix": "KMnO₄ oxidises Cl⁻ to Cl₂, which spoils the titre; use dilute H₂SO₄."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking Group III hydroxides need H₂S.",
+       "fix": "Group III is precipitated by NH₄OH in the presence of NH₄Cl."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why is NH₄Cl added before NH₄OH in Group III?",
+       "answer": "Common ion effect lowers [OH⁻] so that only Group III hydroxides (low Ksp) precipitate."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Group the salt-analysis facts into one table (group, reagent, precipitate colour); recall then becomes a lookup."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Which reagent is used to detect a carbonyl group?",
+    "options": [
+     {
+      "id": "A",
+      "text": "2,4-dinitrophenylhydrazine"
+     },
+     {
+      "id": "B",
+      "text": "neutral FeCl₃"
+     },
+     {
+      "id": "C",
+      "text": "NaHCO₃"
+     },
+     {
+      "id": "D",
+      "text": "Lucas reagent"
+     }
+    ],
+    "correct": "A",
+    "explanation": "2,4-DNP forms an orange-yellow hydrazone with aldehydes and ketones."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

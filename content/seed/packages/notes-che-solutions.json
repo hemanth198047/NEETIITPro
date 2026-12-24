@@ -1,0 +1,172 @@
+{
+ "lesson": {
+  "id": "notes-che-solutions",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.SOLUTIONS",
+  "title": "Solutions",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Colligative properties depend on the number of solute particles, not on what they are. Dissolving a non-volatile solute lowers the vapour pressure, which raises the boiling point and lowers the freezing point."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "methods of expressing concentration",
+        "vapour pressure of solutions and Raoult's law",
+        "ideal and non-ideal solutions, positive and negative deviations",
+        "vapour pressure-composition plots",
+        "colligative properties: relative lowering of vapour pressure, elevation of boiling point, depression of freezing point, osmotic pressure",
+        "determination of molecular mass from colligative properties",
+        "abnormal molar mass and van't Hoff factor"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Raoult's law: p = x p° for each component of an ideal solution.",
+        "Positive deviation (weaker A-B attraction, e.g. ethanol-water) gives minimum-boiling azeotropes; negative deviation (stronger A-B, e.g. chloroform-acetone) gives maximum-boiling azeotropes.",
+        "ΔT_b = iK_b m; ΔT_f = iK_f m; π = iCRT.",
+        "van't Hoff factor i > 1 for dissociation (NaCl ≈ 2), i < 1 for association (acetic acid dimer in benzene).",
+        "Osmotic pressure is preferred for macromolecules because it is measurable at room temperature with small concentrations."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\dfrac{p^\\circ - p}{p^\\circ} = x_{solute}",
+       "plain": "relative lowering of vapour pressure"
+      },
+      {
+       "type": "equation",
+       "latex": "\\Delta T_b = iK_bm,\\quad \\Delta T_f = iK_fm,\\quad \\pi = iCRT",
+       "plain": "colligative properties with van't Hoff factor"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Forgetting the van't Hoff factor for electrolytes.",
+       "fix": "0.1 m CaCl₂ gives about three times the effect of 0.1 m glucose (i ≈ 3)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using molarity in ΔT_f = K_f m.",
+       "fix": "Boiling and freezing point changes use molality."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which has the lowest freezing point: 0.1 m glucose, 0.1 m NaCl or 0.1 m K₂SO₄?",
+       "answer": "0.1 m K₂SO₄ (i ≈ 3 gives the largest depression)."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Rank colligative effects by i × m first; that settles most comparison questions without any calculation."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "A solution showing negative deviation from Raoult's law has",
+    "options": [
+     {
+      "id": "A",
+      "text": "ΔH_mix < 0 and ΔV_mix < 0"
+     },
+     {
+      "id": "B",
+      "text": "ΔH_mix > 0 and ΔV_mix > 0"
+     },
+     {
+      "id": "C",
+      "text": "ΔH_mix = 0"
+     },
+     {
+      "id": "D",
+      "text": "ΔV_mix > 0 only"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Stronger A-B attractions release heat and draw the molecules closer."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

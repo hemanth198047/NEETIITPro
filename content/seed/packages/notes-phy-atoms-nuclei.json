@@ -1,0 +1,182 @@
+{
+ "lesson": {
+  "id": "notes-phy-atoms-nuclei",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.ATOMS_NUCLEI",
+  "title": "Atoms and Nuclei",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Rutherford's scattering showed a tiny, dense, positive nucleus. Bohr added quantised orbits, which explain the line spectrum of hydrogen."
+      },
+      {
+       "type": "p",
+       "text": "Nuclear binding energy comes from the mass defect, E = Δm c². Light nuclei release energy by fusing and heavy nuclei by splitting, both moving towards iron, where binding energy per nucleon peaks."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "alpha-particle scattering experiment",
+        "Rutherford's model of the atom",
+        "Bohr model, energy levels",
+        "hydrogen spectrum",
+        "composition and size of the nucleus, atomic masses",
+        "mass-energy relation, mass defect",
+        "binding energy per nucleon and its variation with mass number",
+        "nuclear fission and fusion"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Bohr: Eₙ = −13.6 Z²/n² eV; rₙ = 0.529 n²/Z Å; angular momentum mvr = nh/2π.",
+        "Spectral series of hydrogen: Lyman (to n = 1, UV), Balmer (to n = 2, visible), Paschen (to n = 3, IR), Brackett, Pfund.",
+        "1/λ = RZ²(1/n₁² − 1/n₂²), R ≈ 1.097 × 10⁷ m⁻¹.",
+        "Nuclear radius R = R₀A^(1/3); nuclear density is the same for all nuclei.",
+        "1 u = 931.5 MeV; binding energy per nucleon is about 8.8 MeV at its peak near A = 56."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "E_n = -\\dfrac{13.6\\,Z^2}{n^2}\\ \\text{eV}",
+       "plain": "energy of the nth Bohr level"
+      },
+      {
+       "type": "equation",
+       "latex": "\\dfrac1\\lambda = RZ^2\\left(\\dfrac1{n_1^2} - \\dfrac1{n_2^2}\\right)",
+       "plain": "Rydberg formula"
+      },
+      {
+       "type": "equation",
+       "latex": "E_b = \\Delta m\\,c^2",
+       "plain": "binding energy from mass defect"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Thinking a larger binding energy means a less stable nucleus.",
+       "fix": "Higher binding energy per nucleon means a more stable nucleus."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using n₂ < n₁ in the Rydberg formula.",
+       "fix": "n₂ is the upper level, so 1/n₁² − 1/n₂² must be positive."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "How many spectral lines can a hydrogen atom emit when it falls from n = 4 to the ground state (many atoms)?",
+       "answer": "n(n − 1)/2 = 6 lines."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Radioactivity (half-life, decay constant, N = N₀e^(−λt)) is also asked; keep t½ = 0.693/λ handy."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The ionisation energy of a hydrogen atom in its first excited state is",
+    "options": [
+     {
+      "id": "A",
+      "text": "3.4 eV"
+     },
+     {
+      "id": "B",
+      "text": "13.6 eV"
+     },
+     {
+      "id": "C",
+      "text": "10.2 eV"
+     },
+     {
+      "id": "D",
+      "text": "1.51 eV"
+     }
+    ],
+    "correct": "A",
+    "explanation": "The first excited state is n = 2 with E = −13.6/4 = −3.4 eV, so 3.4 eV removes the electron."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}

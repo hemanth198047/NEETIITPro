@@ -1,0 +1,181 @@
+{
+ "lesson": {
+  "id": "notes-che-coord",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.COORD",
+  "title": "Co-ordination Compounds",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A central metal ion accepts lone pairs from ligands. Crystal field theory explains colour and magnetism through the splitting of d orbitals by the ligands."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Werner's theory",
+        "ligands, coordination number, denticity, chelation",
+        "IUPAC nomenclature of mononuclear coordination compounds",
+        "isomerism",
+        "bonding: valence bond approach and basic ideas of crystal field theory",
+        "colour and magnetic properties",
+        "importance of coordination compounds in qualitative analysis, extraction of metals and biological systems"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Coordination number = number of donor atoms bonded to the metal.",
+        "Spectrochemical series (weak to strong): I⁻ < Br⁻ < Cl⁻ < F⁻ < OH⁻ < H₂O < NH₃ < en < CN⁻ < CO.",
+        "Strong field ligands cause pairing (low spin); weak field ligands give high spin.",
+        "Tetrahedral splitting Δt ≈ (4/9)Δo, so tetrahedral complexes are almost always high spin.",
+        "Isomerism: structural (ionisation, linkage, coordination, hydrate) and stereo (geometrical, optical).",
+        "Uses: EDTA titration of Ca²⁺ and Mg²⁺, cisplatin as an anticancer drug, haemoglobin (Fe) and chlorophyll (Mg)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Chelate",
+       "text": "A complex in which a polydentate ligand binds the metal through two or more donor atoms, forming a ring."
+      },
+      {
+       "type": "definition",
+       "term": "Ambidentate ligand",
+       "text": "A ligand that can bind through either of two atoms, such as NO₂⁻ (N or O) and SCN⁻ (S or N)."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Counting ligands instead of donor atoms for the coordination number.",
+       "fix": "[Co(en)₃]³⁺ has three ligands but coordination number 6."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting square planar [MA₂B₂] to be optically active.",
+       "fix": "It shows cis-trans isomerism; the plane is a mirror plane."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why is [Ni(CN)₄]²⁻ diamagnetic while [NiCl₄]²⁻ is paramagnetic?",
+       "answer": "CN⁻ is strong field, so the d⁸ electrons pair and the complex is square planar (dsp²); Cl⁻ is weak field and the complex is tetrahedral with two unpaired electrons."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Practise naming: ligands in alphabetical order, then the metal with its oxidation state in Roman numerals, '-ate' for anionic complexes."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "The coordination number of Fe in K₃[Fe(C₂O₄)₃] is",
+    "options": [
+     {
+      "id": "A",
+      "text": "6"
+     },
+     {
+      "id": "B",
+      "text": "3"
+     },
+     {
+      "id": "C",
+      "text": "4"
+     },
+     {
+      "id": "D",
+      "text": "9"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Oxalate is bidentate: 3 × 2 = 6."
+   },
+   "flashcards": [
+    {
+     "front": "Chelate",
+     "back": "A complex in which a polydentate ligand binds the metal through two or more donor atoms, forming a ring."
+    },
+    {
+     "front": "Ambidentate ligand",
+     "back": "A ligand that can bind through either of two atoms, such as NO₂⁻ (N or O) and SCN⁻ (S or N)."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

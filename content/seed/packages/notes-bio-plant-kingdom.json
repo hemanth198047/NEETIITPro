@@ -1,0 +1,174 @@
+{
+ "lesson": {
+  "id": "notes-bio-plant-kingdom",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.PLANT_KINGDOM",
+  "title": "Plant Kingdom",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Plants are grouped by body organisation and reproduction: algae (thallus, mostly aquatic), bryophytes (amphibians of the plant kingdom), pteridophytes (first vascular plants), gymnosperms (naked seeds) and angiosperms (seeds in fruits)."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "salient features and classification of plants into major groups: algae, bryophytes, pteridophytes, gymnosperms (three to five salient and distinguishing features and at least two examples of each category)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Algae: Chlorophyceae (green, starch, e.g. Chlamydomonas), Phaeophyceae (brown, mannitol and laminarin, e.g. Laminaria), Rhodophyceae (red, floridean starch, e.g. Polysiphonia).",
+        "Bryophytes: the dominant plant body is the gametophyte; the sporophyte depends on it (Marchantia, Funaria).",
+        "Pteridophytes: dominant sporophyte with true roots, stems, leaves and vascular tissue; Selaginella and Salvinia are heterosporous.",
+        "Gymnosperms: ovules not enclosed in an ovary (Cycas, Pinus); Cycas has coralloid roots with cyanobacteria.",
+        "Life cycles: haplontic (most algae), diplontic (seed plants, Fucus), haplo-diplontic (bryophytes, pteridophytes)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Heterospory",
+       "text": "Production of two kinds of spores, small microspores and large megaspores."
+      },
+      {
+       "type": "definition",
+       "term": "Protonema",
+       "text": "The first, creeping, filamentous stage of the moss gametophyte, formed from a spore."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Calling bryophytes vascular plants.",
+       "fix": "They lack xylem and phloem; pteridophytes are the first vascular plants."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying the dominant generation in mosses is the sporophyte.",
+       "fix": "In bryophytes the gametophyte dominates."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Why are bryophytes called the amphibians of the plant kingdom?",
+       "answer": "They live on land but need water for fertilisation (motile sperm)."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For algae, memorise the pigment, stored food and wall material of each class; one-line comparisons are common in NEET."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "Agar is obtained from",
+    "options": [
+     {
+      "id": "A",
+      "text": "red algae"
+     },
+     {
+      "id": "B",
+      "text": "brown algae"
+     },
+     {
+      "id": "C",
+      "text": "green algae"
+     },
+     {
+      "id": "D",
+      "text": "blue-green algae"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Agar comes from red algae such as Gelidium and Gracilaria."
+   },
+   "flashcards": [
+    {
+     "front": "Heterospory",
+     "back": "Production of two kinds of spores, small microspores and large megaspores."
+    },
+    {
+     "front": "Protonema",
+     "back": "The first, creeping, filamentous stage of the moss gametophyte, formed from a spore."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

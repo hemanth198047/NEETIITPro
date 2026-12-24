@@ -1,0 +1,181 @@
+{
+ "lesson": {
+  "id": "notes-bio-neural",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.NEURAL",
+  "title": "Neural Control and Coordination",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Neurons carry electrical signals as action potentials and pass them across synapses chemically. The brain and spinal cord integrate information; reflexes give fast responses without conscious thought."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "neuron and nerves",
+        "nervous system in humans: central, peripheral and visceral nervous system",
+        "generation and conduction of nerve impulse",
+        "reflex action",
+        "sensory perception",
+        "sense organs",
+        "elementary structure and function of the eye and ear"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Resting potential about −70 mV, maintained by the Na⁺/K⁺ pump (3 Na⁺ out, 2 K⁺ in).",
+        "Depolarisation: Na⁺ rushes in; repolarisation: K⁺ moves out.",
+        "Myelinated fibres conduct faster by saltatory conduction between nodes of Ranvier.",
+        "Forebrain: cerebrum, thalamus, hypothalamus; midbrain; hindbrain: pons, cerebellum, medulla.",
+        "Eye: rods (dim light, rhodopsin) and cones (colour, bright light); the fovea has only cones; the blind spot has no photoreceptors.",
+        "Ear: cochlea (organ of Corti) for hearing; vestibular apparatus (semicircular canals, utricle, saccule) for balance."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defs",
+     "title": "Definitions",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Synapse",
+       "text": "The junction between two neurons, where a neurotransmitter carries the signal across the cleft."
+      },
+      {
+       "type": "definition",
+       "term": "Reflex arc",
+       "text": "The pathway of a reflex: receptor, sensory neuron, spinal cord, motor neuron, effector."
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Thinking the hypothalamus is part of the hindbrain.",
+       "fix": "The hypothalamus is in the forebrain."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying an impulse can travel both ways across a chemical synapse.",
+       "fix": "Transmission is one-way: transmitter is released only from the presynaptic side."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Which part of the brain controls balance and posture?",
+       "answer": "The cerebellum."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn brain regions with one function each; 'match the region to the function' is the most common question format."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "During depolarisation of a neuron the membrane becomes highly permeable to",
+    "options": [
+     {
+      "id": "A",
+      "text": "Na⁺"
+     },
+     {
+      "id": "B",
+      "text": "K⁺"
+     },
+     {
+      "id": "C",
+      "text": "Cl⁻"
+     },
+     {
+      "id": "D",
+      "text": "Ca²⁺ only"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Voltage-gated Na⁺ channels open and Na⁺ rushes in."
+   },
+   "flashcards": [
+    {
+     "front": "Synapse",
+     "back": "The junction between two neurons, where a neurotransmitter carries the signal across the cleft."
+    },
+    {
+     "front": "Reflex arc",
+     "back": "The pathway of a reflex: receptor, sensory neuron, spinal cord, motor neuron, effector."
+    }
+   ]
+  }
+ },
+ "questions": []
+}

@@ -23,3 +23,12 @@ PDFBox and Commons Logging (update 7) and the Spring, Tomcat, Micrometer, Jakart
 Web (`frontend/web`), mobile (`frontend/mobile`) and e2e (`tests/e2e`) dependencies are declared in their `package.json`/`package-lock.json` and installed with `npm ci`. Notable: React (MIT), Vite (MIT), KaTeX (MIT), Expo and React Native (MIT), Playwright (Apache-2.0), axe-core (MPL-2.0).
 
 Original lessons, questions and figures in `content/` are demo content authored for this project; their licence field says "CC BY-NC-SA 4.0 (original), pending legal confirmation" and no third-party material is included.
+
+## Web app fonts and icons (update 11; bundled with the web build, no CDN)
+| Component | Version | Licence |
+|---|---|---|
+| @fontsource-variable/plus-jakarta-sans (Plus Jakarta Sans) | 5.3.1 | SIL Open Font License 1.1 (font), MIT (package) |
+| @fontsource-variable/inter (Inter) | 5.3.2 | SIL Open Font License 1.1 (font), MIT (package) |
+| @fontsource/stix-two-math (STIX Two Math) | 5.3.1 | SIL Open Font License 1.1 (font), MIT (package) |
+| lucide-react (icons) | 1.96.0 | ISC |
+

@@ -10,10 +10,10 @@ import { AiStudentCard } from "../components/Ai";
 
 // ------------------------------------------------------------------ public landing page (signed out)
 const JOURNEY: [Key, Key, React.ReactNode][] = [
-  ["home.j1", "home.j1s", <Search aria-hidden />], ["home.j2", "home.j2s", <BookOpen aria-hidden />], ["home.j3", "home.j3s", <Eye aria-hidden />],
-  ["home.j4", "home.j4s", <Target aria-hidden />], ["home.j5", "home.j5s", <PenTool aria-hidden />], ["home.j6", "home.j6s", <RefreshCw aria-hidden />],
-  ["home.j7", "home.j7s", <ClipboardList aria-hidden />], ["home.j8", "home.j8s", <BarChart3 aria-hidden />], ["home.j9", "home.j9s", <TrendingUp aria-hidden />],
-  ["home.j10", "home.j10s", <Trophy aria-hidden />],
+  ["home.jOne", "home.jOneS", <Search aria-hidden />], ["home.jTwo", "home.jTwoS", <BookOpen aria-hidden />], ["home.jThree", "home.jThreeS", <Eye aria-hidden />],
+  ["home.jFour", "home.jFourS", <Target aria-hidden />], ["home.jFive", "home.jFiveS", <PenTool aria-hidden />], ["home.jSix", "home.jSixS", <RefreshCw aria-hidden />],
+  ["home.jSeven", "home.jSevenS", <ClipboardList aria-hidden />], ["home.jEight", "home.jEightS", <BarChart3 aria-hidden />], ["home.jNine", "home.jNineS", <TrendingUp aria-hidden />],
+  ["home.jTen", "home.jTenS", <Trophy aria-hidden />],
 ];
 
 export function LandingPage() {
@@ -29,7 +29,7 @@ export function LandingPage() {
         <section className="land-hero">
           <div>
             <p className="pill"><Sparkles aria-hidden />{t("home.pill")}</p>
-            <h1>{t("home.title1")}<br />{t("home.title2")}</h1>
+            <h1>{t("home.titleOne")}<br />{t("home.titleTwo")}</h1>
             <p className="lede">{t("home.lede")}</p>
             <div className="row"><Link to="/login" className="btn lg">{t("home.cta")}<ArrowRight aria-hidden /></Link><a href="#features" className="btn quiet lg">{t("home.explore")}</a></div>
             <p className="small muted" style={{ marginTop: "1rem" }}><Check aria-hidden style={{ width: "1rem", verticalAlign: "-3px" }} /> {t("home.ctaNote")}</p>
@@ -60,23 +60,23 @@ export function LandingPage() {
         </section>
 
         <section className="land-sec grid two">
-          <div className="panel"><p className="eyebrow">{t("home.f1Eyebrow")}</p><h2>{t("home.f1Title")}</h2><p className="muted">{t("home.f1Body")}</p>
+          <div className="panel"><p className="eyebrow">{t("home.fOneEyebrow")}</p><h2>{t("home.fOneTitle")}</h2><p className="muted">{t("home.fOneBody")}</p>
             <div className="equation"><MathBlock latex={"\\int (3x^2 + \\sin x)\\,dx = x^3 - \\cos x + C"} plain="∫(3x² + sin x) dx = x³ − cos x + C" /><MathBlock latex={"F = G\\,\\dfrac{m_1 m_2}{r^2}"} plain="F = G·m₁m₂/r²" /></div>
-            <ul className="ticks"><li>{t("home.f1a")}</li><li>{t("home.f1b")}</li><li>{t("home.f1c")}</li></ul></div>
-          <div className="panel"><p className="eyebrow">{t("home.f2Eyebrow")}</p><h2>{t("home.f2Title")}</h2><p className="muted">{t("home.f2Body")}</p>
-            <div className="chat"><p className="bubble ai"><Bot aria-hidden />{t("home.chat1")}</p><p className="bubble me">{t("home.chat2")}</p><p className="bubble ai"><Bot aria-hidden />{t("home.chat3")}</p></div>
-            <p className="small muted">{t("home.f2Note")}</p></div>
+            <ul className="ticks"><li>{t("home.fOneA")}</li><li>{t("home.fOneB")}</li><li>{t("home.fOneC")}</li></ul></div>
+          <div className="panel"><p className="eyebrow">{t("home.fTwoEyebrow")}</p><h2>{t("home.fTwoTitle")}</h2><p className="muted">{t("home.fTwoBody")}</p>
+            <div className="chat"><p className="bubble ai"><Bot aria-hidden />{t("home.chatOne")}</p><p className="bubble me">{t("home.chatTwo")}</p><p className="bubble ai"><Bot aria-hidden />{t("home.chatThree")}</p></div>
+            <p className="small muted">{t("home.fTwoNote")}</p></div>
         </section>
 
         <section id="parents" className="land-sec"><h2 className="sec-title">{t("home.whyTitle")}</h2>
           <div className="grid three">
-            {([[<Languages aria-hidden />, "home.w1", "home.w1s"], [<WifiOff aria-hidden />, "home.w2", "home.w2s"], [<HeartHandshake aria-hidden />, "home.w3", "home.w3s"], [<Users aria-hidden />, "home.w4", "home.w4s"], [<ShieldCheck aria-hidden />, "home.w5", "home.w5s"], [<Smartphone aria-hidden />, "home.w6", "home.w6s"]] as [React.ReactNode, Key, Key][]).map(([ic, a, b]) => (
+            {([[<Languages aria-hidden />, "home.wOne", "home.wOneS"], [<WifiOff aria-hidden />, "home.wTwo", "home.wTwoS"], [<HeartHandshake aria-hidden />, "home.wThree", "home.wThreeS"], [<Users aria-hidden />, "home.wFour", "home.wFourS"], [<ShieldCheck aria-hidden />, "home.wFive", "home.wFiveS"], [<Smartphone aria-hidden />, "home.wSix", "home.wSixS"]] as [React.ReactNode, Key, Key][]).map(([ic, a, b]) => (
               <div className="kpi" key={a}><span className="ic blue">{ic}</span><div><b style={{ fontSize: "1rem" }}>{t(a)}</b><span>{t(b)}</span></div></div>))}
           </div>
         </section>
 
         <section id="faq" className="land-sec"><h2 className="sec-title">{t("home.faqTitle")}</h2>
-          <div className="faq">{(["1", "2", "3", "4"] as const).map((n) => <details key={n} className="check"><summary>{t(`home.q${n}` as Key)}</summary><p>{t(`home.a${n}` as Key)}</p></details>)}</div>
+          <div className="faq">{(["One", "Two", "Three", "Four"] as const).map((n) => <details key={n} className="check"><summary>{t(`home.q${n}` as Key)}</summary><p>{t(`home.a${n}` as Key)}</p></details>)}</div>
         </section>
 
         <section className="land-cta"><h2>{t("home.ctaTitle")}</h2><p>{t("home.ctaBody")}</p><Link to="/login" className="btn lg">{t("home.cta")}<ArrowRight aria-hidden /></Link></section>
@@ -104,7 +104,7 @@ function AuthFrame({ children }: { children: React.ReactNode }) {
         <Link to="/" className="logo-link light"><span className="logo"><Mark /><b>Neet<em>IIT</em>Pro</b></span></Link>
         <div>
           <h1>{t("home.tagline")}</h1>
-          <ul className="ticks light"><li>{t("home.loginP1")}</li><li>{t("home.loginP2")}</li><li>{t("home.loginP3")}</li></ul>
+          <ul className="ticks light"><li>{t("home.loginPOne")}</li><li>{t("home.loginPTwo")}</li><li>{t("home.loginPThree")}</li></ul>
         </div>
         <div className="row" style={{ gap: ".5rem" }}>{["PHYSICS", "CHEMISTRY", "MATHEMATICS", "BOTANY", "ZOOLOGY"].map((s) => <span key={s} className="art-chip">{subjectIcon(s)}{SUBJECT_NAME[s] ?? s}</span>)}</div>
       </div>

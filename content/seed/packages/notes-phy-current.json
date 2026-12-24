@@ -1,0 +1,188 @@
+{
+ "lesson": {
+  "id": "notes-phy-current",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.CURRENT",
+  "title": "Current Electricity",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "authorNote": "Draft chapter notes written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; check against NCERT and the official syllabus before relying on them.",
+   "sections": [
+    {
+     "id": "idea",
+     "title": "The big idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Current is the flow of charge: I = neAv_d. Resistance comes from collisions of drifting electrons with the lattice."
+      },
+      {
+       "type": "p",
+       "text": "Kirchhoff's junction rule (charge conservation) and loop rule (energy conservation) solve any circuit."
+      }
+     ]
+    },
+    {
+     "id": "syllabus",
+     "title": "What the syllabus covers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "electric current",
+        "drift velocity and mobility, their relation with current",
+        "Ohm's law",
+        "electrical resistance, V-I characteristics",
+        "electrical energy and power",
+        "resistivity and conductivity",
+        "series and parallel combinations of resistors",
+        "temperature dependence of resistance",
+        "internal resistance, potential difference and emf of a cell",
+        "combination of cells",
+        "Kirchhoff's laws and their applications",
+        "Wheatstone bridge",
+        "metre bridge"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "title": "Key points",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "R = ρl/A; stretching a wire to n times its length multiplies R by n².",
+        "Power P = VI = I²R = V²/R.",
+        "Terminal voltage V = E − Ir when the cell supplies current.",
+        "Maximum power is delivered when the external resistance equals the internal resistance.",
+        "Balanced Wheatstone bridge: P/Q = R/S; no current through the galvanometer.",
+        "Resistance of metals rises with temperature: R = R₀(1 + αΔT)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "Key formulas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "I = neAv_d,\\qquad R = \\dfrac{\\rho l}{A}",
+       "plain": "current from drift velocity ; resistance from resistivity"
+      },
+      {
+       "type": "equation",
+       "latex": "V = E - Ir",
+       "plain": "terminal voltage of a cell"
+      },
+      {
+       "type": "equation",
+       "latex": "\\dfrac{P}{Q} = \\dfrac{R}{S}",
+       "plain": "balanced Wheatstone bridge"
+      }
+     ]
+    },
+    {
+     "id": "mistakes",
+     "title": "Common mistakes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "mistake",
+       "mistake": "Assuming drift velocity is the speed at which signals travel.",
+       "fix": "Drift speed is about mm/s; the electric field that pushes all electrons spreads at nearly the speed of light."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Adding parallel resistances directly.",
+       "fix": "1/R = 1/R₁ + 1/R₂; two equal resistors in parallel give R/2."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Check yourself",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "check",
+       "prompt": "Two bulbs, 100 W and 60 W (both 220 V), are joined in series across 220 V. Which glows brighter?",
+       "answer": "The 60 W bulb: it has the higher resistance, and in series the larger resistance dissipates more power."
+      }
+     ]
+    },
+    {
+     "id": "tip",
+     "title": "Exam tip",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Look for symmetry and balanced bridges before writing Kirchhoff equations; many 'complex' networks collapse quickly."
+      }
+     ]
+    }
+   ],
+   "recallCheck": {
+    "prompt": "A wire of resistance 10 Ω is stretched to twice its length. Its new resistance is",
+    "options": [
+     {
+      "id": "A",
+      "text": "40 Ω"
+     },
+     {
+      "id": "B",
+      "text": "20 Ω"
+     },
+     {
+      "id": "C",
+      "text": "10 Ω"
+     },
+     {
+      "id": "D",
+      "text": "5 Ω"
+     }
+    ],
+    "correct": "A",
+    "explanation": "Volume is constant, so A halves while l doubles: R becomes 4 × 10 = 40 Ω."
+   },
+   "flashcards": []
+  }
+ },
+ "questions": []
+}
