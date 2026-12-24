@@ -1,4 +1,16 @@
-# Test report - update 7
+# Test report - updates 7 and 8
+
+## Update 8, part A - RAN (2026-12-24, fresh databases)
+| Suite | Result |
+|---|---|
+| Backend | **252 passed, 0 failed** (new FinishingIT 2: doubt-photo OCR with a fake OCR server, student language help with the rule-based adapter and a fake AI server) |
+| Browser | **48 passed, 0 failed** (new `update8.spec.ts`: an approved Hindi string replaces the page heading, the rest stays English) with all ~1,760 extracted page strings in place |
+| Web typecheck and build; mobile typecheck; Android and iOS bundles | passed |
+| API contract | 347 = 347 |
+
+Failure met and fixed: the lesson-section explanation looked the section up in the search index, which skips very short sections; it now reads the lesson itself.
+NOT run: the mobile test runner and calendar on a phone, a real OCR service or AI model, a translated page read by a native speaker.
+
 
 ## Batch 2 and final runs - RAN (2026-12-24, final build, fresh databases)
 | Suite | Result |

@@ -8,7 +8,8 @@ import { ReportProblem } from "../components/ReportProblem";
 import { AudioBlock, ImageBlock, ProjectileSim, VideoBlock } from "../components/Media";
 import { BookmarkButton, QuickNote } from "../components/StudyBits";
 import { useAct } from "../components/kit";
-import { Key, useI18n } from "../i18n";
+import { ExplainButton } from "../components/Ai";
+import { Key, useI18n, tx } from "../i18n";
 
 interface LessonRow { id: string; title: string; subject: string; conceptCode: string; version: number; academicStatus: string; progress: string | null }
 const PROGRESS: Record<string, Key> = { OPENED: "lessons.started", READ: "lessons.read", RECALL_CHECKED: "lessons.recallChecked" };
@@ -64,35 +65,35 @@ function BlockView({ b, figures }: { b: Block; figures: Map<string, FigureData> 
     case "p": return <p>{b.text}</p>;
     case "list": return <ul>{b.items.map((t: string, i: number) => <li key={i}>{t}</li>)}</ul>;
     case "definition": return <dl className="definition"><dt>{b.term}</dt><dd>{b.text}</dd></dl>;
-    case "analogy": return <aside className="analogy" aria-label="Analogy"><p style={{ margin: 0 }}>{b.text}</p><small>{b.label ?? "Analogy: a way to picture the idea, not a scientific statement."}</small></aside>;
+    case "analogy": return <aside className="analogy" aria-label={tx("lessons.analogy")}><p style={{ margin: 0 }}>{b.text}</p><small>{b.label ?? tx("lessons.analogyAWayToPicture")}</small></aside>;
     case "equation":
       return (
         <div className="equation">
           <MathBlock latex={b.latex} plain={b.plain} />
-          {b.plain ? <p className="visually-hidden">Plain form: {b.plain}</p> : null}
+          {b.plain ? <p className="visually-hidden">{tx("lessons.plainForm")}{" "}{b.plain}</p> : null}
           {b.symbols?.length ? (
             <div className="table-wrap"><table>
-              <caption className="visually-hidden">Symbols, meanings and units</caption>
-              <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead>
+              <caption className="visually-hidden">{tx("lessons.symbolsMeaningsAndUnits")}</caption>
+              <thead><tr><th scope="col">{tx("lessons.symbol")}</th><th scope="col">{tx("lessons.meaning")}</th><th scope="col">{tx("lessons.unit")}</th></tr></thead>
               <tbody>{b.symbols.map((s: any, i: number) => <tr key={i}><td>{s.symbol}</td><td>{s.meaning}</td><td>{s.unit}</td></tr>)}</tbody>
             </table></div>
           ) : null}
-          {b.assumptions ? <p className="assume"><strong>Assumptions:</strong> {b.assumptions}</p> : null}
+          {b.assumptions ? <p className="assume"><strong>{tx("lessons.assumptions")}</strong> {b.assumptions}</p> : null}
         </div>
       );
-    case "figure": { const f = figures.get(b.figureId); return f ? <Figure f={f} /> : <p className="notice warn">Figure {b.figureId} is unavailable.</p>; }
+    case "figure": { const f = figures.get(b.figureId); return f ? <Figure f={f} /> : <p className="notice warn">{tx("lessons.figure")}{" "}{b.figureId} {tx("lessons.isUnavailable")}</p>; }
     case "example":
       return (
         <section className="example" aria-label={b.title}>
           <h3>{b.title}</h3>
-          <p><strong>Problem.</strong> {b.problem}</p>
+          <p><strong>{tx("lessons.problem")}</strong> {b.problem}</p>
           <ol>{b.steps.map((s: string, i: number) => <li key={i}>{s}</li>)}</ol>
-          <p className="answer">Answer: {b.answer}</p>
+          <p className="answer">{tx("lessons.answer")}{" "}{b.answer}</p>
         </section>
       );
     case "derivation":
       return <section aria-label={b.title}><h3>{b.title}</h3><ol>{b.steps.map((s: string, i: number) => <li key={i}>{s}</li>)}</ol></section>;
-    case "mistake": return <div className="mistake"><p><b>Mistake:</b> {b.mistake}</p><p><b style={{ color: "var(--ok)" }}>Instead:</b> {b.fix}</p></div>;
+    case "mistake": return <div className="mistake"><p><b>{tx("lessons.mistake")}</b> {b.mistake}</p><p><b style={{ color: "var(--ok)" }}>{tx("lessons.instead")}</b> {b.fix}</p></div>;
     case "check": return <details className="check"><summary>{b.prompt}</summary><p>{b.answer}</p></details>;
     case "image": return <ImageBlock b={b} />;
     case "video": return <VideoBlock b={b} />;
@@ -147,7 +148,7 @@ export function LessonPage({ id }: { id: string }) {
       <div className="row">
         <div className="field" style={{ maxWidth: "18rem" }}>
           <label htmlFor="lang">{t("common.contentLanguage")}</label>
-          <select id="lang" value={lang} onChange={(e) => setLang(e.target.value)}><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="te">తెలుగు (Telugu)</option></select>
+          <select id="lang" value={lang} onChange={(e) => setLang(e.target.value)}><option value="en">{tx("lessons.english")}</option><option value="hi">{tx("lessons.hindi")}</option><option value="te">{tx("lessons.telugu")}</option></select>
         </div>
         {lang !== "en" ? <label className="check"><input type="checkbox" checked={bilingual} onChange={(e) => setBilingual(e.target.checked)} /> {t("cbt.showEnglish")}</label> : null}
       </div>
@@ -184,6 +185,7 @@ export function LessonPage({ id }: { id: string }) {
               </div>
             ) : <div data-section={s.id}>{s.blocks.map((b, i) => <BlockView key={i} b={b} figures={figures} />)}</div>}
             {isStudent ? <HighlightButton lessonId={lesson.id} sectionId={s.id} onSaved={() => setHlTick((t) => t + 1)} /> : null}
+            {isStudent ? <ExplainButton lessonId={lesson.id} sectionId={s.id} /> : null}
           </section>
         ))}
 
@@ -196,7 +198,7 @@ export function LessonPage({ id }: { id: string }) {
               {lesson.body.flashcards.map((c, i) => (
                 <button key={i} type="button" className="flashcard" aria-pressed={flipped.has(i)}
                         onClick={() => setFlipped((f) => { const n = new Set(f); n.has(i) ? n.delete(i) : n.add(i); return n; })}>
-                  {flipped.has(i) ? <><span className="visually-hidden">Answer: </span>{c.back}</> : c.front}
+                  {flipped.has(i) ? <><span className="visually-hidden">{tx("lessons.answer")}{" "}</span>{c.back}</> : c.front}
                 </button>
               ))}
             </div>
@@ -210,7 +212,7 @@ export function LessonPage({ id }: { id: string }) {
           <>
             <p className="stem">{lesson.body.recallCheck.prompt}</p>
             <fieldset className="options">
-              <legend className="visually-hidden">Recall options</legend>
+              <legend className="visually-hidden">{tx("lessons.recallOptions")}</legend>
               {lesson.body.recallCheck.options.map((o) => (
                 <label key={o.id} className={"opt" + (recallResult ? (o.id === recallResult.correctOption ? " correct" : o.id === recall ? " wrong" : "") : "")}>
                   <input type="radio" name="recall" value={o.id} checked={recall === o.id} disabled={!!recallResult} onChange={() => setRecall(o.id)} />
@@ -231,11 +233,11 @@ export function LessonPage({ id }: { id: string }) {
         <h2 id="next">{t("lessons.nextStep")}</h2>
         <p className="muted small">{t("lessons.readNote")}</p>
         <div className="field" style={{ maxWidth: "20rem" }}>
-          <label htmlFor="rating">How well do you feel you understood it? (optional)</label>
+          <label htmlFor="rating">{tx("lessons.howWellDoYouFeel")}</label>
           <select id="rating" value={rating ?? ""} onChange={(e) => setRating(e.target.value ? Number(e.target.value) : null)}>
-            <option value="">Prefer not to say</option>
-            <option value="1">1: lost</option><option value="2">2: shaky</option><option value="3">3: getting there</option>
-            <option value="4">4: mostly clear</option><option value="5">5: very clear</option>
+            <option value="">{tx("lessons.preferNotToSay")}</option>
+            <option value="1">{tx("lessons.lost")}</option><option value="2">{tx("lessons.shaky")}</option><option value="3">{tx("lessons.gettingThere")}</option>
+            <option value="4">{tx("lessons.mostlyClear")}</option><option value="5">{tx("lessons.veryClear")}</option>
           </select>
         </div>
         <div className="row">
@@ -247,7 +249,7 @@ export function LessonPage({ id }: { id: string }) {
         <ErrorNote error={actionError} />
         {isStudent ? <ClarityAsk itemType="LESSON" itemId={lesson.id} /> : null}
         <ReportProblem itemType="LESSON" itemId={lesson.id} />
-        <p className="small muted" style={{ marginTop: "1.5rem" }}>Licence: {lesson.license}</p>
+        <p className="small muted" style={{ marginTop: "1.5rem" }}>{tx("lessons.licence")}{" "}{lesson.license}</p>
       </section>
     </article>
   );
@@ -255,7 +257,7 @@ export function LessonPage({ id }: { id: string }) {
 
 function CopyFormulas({ lessonId }: { lessonId: string }) {
   const [msg, setMsg] = useState(""); const [act, err, busy] = useAct();
-  return <span><button className="btn quiet" disabled={busy} onClick={() => act(async () => { const r = await post<{ equationsInLesson: number; added: number }>("/me/formulas/from-lesson", { lessonId }); setMsg(r.equationsInLesson === 0 ? "This lesson has no formulas." : r.added ? `Copied ${r.added} formula(s) to your notebook.` : "Already in your notebook."); })}>Copy formulas</button>
+  return <span><button className="btn quiet" disabled={busy} onClick={() => act(async () => { const r = await post<{ equationsInLesson: number; added: number }>("/me/formulas/from-lesson", { lessonId }); setMsg(r.equationsInLesson === 0 ? "This lesson has no formulas." : r.added ? `Copied ${r.added} formula(s) to your notebook.` : "Already in your notebook."); })}>{tx("lessons.copyFormulas")}</button>
     {msg ? <span role="status" className="small"> {msg}</span> : null}<ErrorNote error={err} /></span>;
 }
 
@@ -270,8 +272,8 @@ function HighlightButton({ lessonId, sectionId, onSaved }: { lessonId: string; s
   };
   return (
     <div className="row small no-print">
-      <label>Colour <select value={colour} onChange={(e) => setColour(e.target.value)}>{["YELLOW", "GREEN", "BLUE", "PINK"].map((c) => <option key={c} value={c}>{c[0] + c.slice(1).toLowerCase()}</option>)}</select></label>
-      <button className="btn quiet" disabled={busy} onMouseDown={(e) => e.preventDefault()} onClick={save}>Highlight selected text</button>
+      <label>{tx("lessons.colour")}{" "}<select value={colour} onChange={(e) => setColour(e.target.value)}>{["YELLOW", "GREEN", "BLUE", "PINK"].map((c) => <option key={c} value={c}>{c[0] + c.slice(1).toLowerCase()}</option>)}</select></label>
+      <button className="btn quiet" disabled={busy} onMouseDown={(e) => e.preventDefault()} onClick={save}>{tx("lessons.highlightSelectedText")}</button>
       {msg ? <span role="status">{msg}</span> : null}<ErrorNote error={err} />
     </div>
   );
@@ -283,9 +285,9 @@ function MyHighlights({ lessonId, tick }: { lessonId: string; tick: number }) {
   if (!d || d.highlights.length === 0) return null;
   const bg: Record<string, string> = { YELLOW: "#fff3b0", GREEN: "#d6f5d6", BLUE: "#d6e8ff", PINK: "#ffd9ec" };
   return (
-    <section aria-labelledby="hl"><h2 id="hl">Your highlights</h2>
+    <section aria-labelledby="hl"><h2 id="hl">{tx("lessons.yourHighlights")}</h2>
       <ul className="list">{d.highlights.map((h) => <li key={h.id}><mark style={{ background: bg[h.colour], color: "#1a2530" }}>{h.excerpt}</mark>
-        <button className="btn quiet" onClick={() => act(() => del(`/me/highlights/${h.id}`))}>Remove</button></li>)}</ul>
+        <button className="btn quiet" onClick={() => act(() => del(`/me/highlights/${h.id}`))}>{tx("lessons.remove")}</button></li>)}</ul>
       <ErrorNote error={err} />
     </section>
   );

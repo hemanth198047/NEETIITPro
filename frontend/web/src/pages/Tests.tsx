@@ -4,7 +4,7 @@ import { Answer, ClientQuestion, ErrorNote, Loading, QuestionInputs, useLoad } f
 import { Link, navigate } from "../router";
 import { Scorecard } from "../components/Scorecard";
 import { Instructions, Keypad, Legend, PaletteState, paletteState, QuestionText, STATE_KEYS } from "../components/Cbt";
-import { useI18n } from "../i18n";
+import { useI18n, tx } from "../i18n";
 
 interface TestRow { id: string; title: string; label: string; durationSec: number; questionCount: number; demo: boolean; schemeLabel: string; assignedOnly?: boolean; assignment?: { opensAt: string; closesAt: string; state: "UPCOMING" | "OPEN" | "CLOSED"; solutionRelease: string };
   attempts: { id: string; status: string; score: string | null; maxScore: string | null; startedAt: string }[] }
@@ -66,10 +66,10 @@ export function TestsPage() {
             <li key={t.id}>
               <div style={{ maxWidth: "40rem" }}>
                 <div className="title">{t.title}</div>
-                <div className="small muted">{t.questionCount} questions, {Math.round(t.durationSec / 60)} minutes. Marking: {t.schemeLabel}</div>
+                <div className="small muted">{t.questionCount} {tx("tests.questions")}{" "}{Math.round(t.durationSec / 60)} {tx("tests.minutesMarking")}{" "}{t.schemeLabel}</div>
                 <div className="small muted">{t.label}</div>
-                {t.assignment ? <div className="small"><span className={"tag " + (t.assignment.state === "OPEN" ? "ok" : "neutral")}>{t.assignment.state === "OPEN" ? "Open now" : t.assignment.state === "UPCOMING" ? "Not open yet" : "Closed"}</span> Window: {when(t.assignment.opensAt)} to {when(t.assignment.closesAt)}. One attempt. Solutions {t.assignment.solutionRelease === "AFTER_WINDOW" ? "are released when the window closes" : "are shown after you submit"}.</div> : null}
-                {done.length ? <div className="small">Past attempts: {done.map((a, i) => <span key={a.id}>{i ? ", " : ""}<Link to={`/attempts/${a.id}`}>{a.score} / {a.maxScore}</Link></span>)}</div> : null}
+                {t.assignment ? <div className="small"><span className={"tag " + (t.assignment.state === "OPEN" ? "ok" : "neutral")}>{t.assignment.state === "OPEN" ? tx("tests.openNow") : t.assignment.state === "UPCOMING" ? tx("tests.notOpenYet") : tx("tests.closed")}</span> {tx("tests.window")}{" "}{when(t.assignment.opensAt)} {tx("tests.to")}{" "}{when(t.assignment.closesAt)}{tx("tests.oneAttemptSolutions")}{" "}{t.assignment.solutionRelease === "AFTER_WINDOW" ? tx("tests.areReleasedWhenTheWindow") : tx("tests.areShownAfterYouSubmit")}.</div> : null}
+                {done.length ? <div className="small">{tx("tests.pastAttempts")}{" "}{done.map((a, i) => <span key={a.id}>{i ? ", " : ""}<Link to={`/attempts/${a.id}`}>{a.score} / {a.maxScore}</Link></span>)}</div> : null}
               </div>
               <button className="btn" disabled={!!busy || (!!t.assignedOnly && !open && t.assignment?.state !== "OPEN") || (t.assignment?.state === "OPEN" && !open && done.length > 0 && !!t.assignedOnly)} onClick={() => (open ? start(t.id) : setReady(t))}>{open ? tr("tests.resume") : done.length ? tr("tests.again") : tr("tests.start")}</button>
             </li>
@@ -96,7 +96,7 @@ export function AttemptPage({ id }: { id: string }) {
   const load = useCallback(async () => { try { setView(await get<AttemptView>(`/attempts/${id}${new URLSearchParams(location.search).get("bilingual") === "1" ? "?bilingual=1" : ""}`)); } catch (e) { setError(e); } }, [id]);
   useEffect(() => { load(); }, [load]);
   if (error) return <ErrorNote error={error} />;
-  if (!view) return <Loading what="Loading test" />;
+  if (!view) return <Loading what={tx("tests.loadingTest")} />;
   return view.status === "IN_PROGRESS" ? <Runner view={view} onFinished={setView} /> : <ResultView view={view} />;
 }
 
@@ -200,7 +200,7 @@ function Runner({ view, onFinished }: { view: AttemptView; onFinished(v: Attempt
         <div className="row">
           <label className="small">{t("cbt.viewIn")}{" "}
             <select value={lang} onChange={(e) => switchLanguage(e.target.value, bilingual && e.target.value !== "en")} aria-label={t("cbt.paperLanguage")}>
-              <option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option>
+              <option value="en">{tx("tests.english")}</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option>
             </select></label>
           {lang !== "en" ? <label className="small check"><input type="checkbox" checked={bilingual} onChange={(e) => switchLanguage(lang, e.target.checked)} /> {t("cbt.showEnglish")}</label> : null}
           <span className="save-state" role="status" aria-live="polite">{saveState === "saved" ? t("cbt.saved") : saveState === "saving" ? t("cbt.saving") : t("cbt.offline")}</span>
@@ -285,27 +285,27 @@ function ResultView({ view }: { view: AttemptView }) {
   const [rem, remError] = useLoad(() => (view.solutionsWithheld ? Promise.resolve(null) : get<Remediation>(`/attempts/${view.attemptId}/remediation`)), [view.attemptId, view.solutionsWithheld]);
   return (
     <div className="page">
-      <p className="small"><Link to="/tests">Tests</Link></p>
-      <h1>{view.title}: your result</h1>
-      {view.status === "AUTO_SUBMITTED" ? <div className="notice warn"><p>Time ran out, so your saved answers were submitted automatically.</p></div> : null}
+      <p className="small"><Link to="/tests">{tx("tests.tests")}</Link></p>
+      <h1>{view.title}{tx("tests.yourResult")}</h1>
+      {view.status === "AUTO_SUBMITTED" ? <div className="notice warn"><p>{tx("tests.timeRanOutSoYour")}</p></div> : null}
       <div className="stats">
-        <div className="stat"><b>{r.total.score} / {r.total.max}</b><span>Marks</span></div>
-        <div className="stat"><b>{r.total.correct}</b><span>Correct</span></div>
-        <div className="stat"><b>{r.total.wrong}</b><span>Wrong</span></div>
-        <div className="stat"><b>{r.total.unanswered}</b><span>Not answered</span></div>
-        <div className="stat"><b>{r.total.negativeMarksLost}</b><span>Marks lost to negative marking</span></div>
+        <div className="stat"><b>{r.total.score} / {r.total.max}</b><span>{tx("tests.marks")}</span></div>
+        <div className="stat"><b>{r.total.correct}</b><span>{tx("tests.correct")}</span></div>
+        <div className="stat"><b>{r.total.wrong}</b><span>{tx("tests.wrong")}</span></div>
+        <div className="stat"><b>{r.total.unanswered}</b><span>{tx("tests.notAnswered")}</span></div>
+        <div className="stat"><b>{r.total.negativeMarksLost}</b><span>{tx("tests.marksLostToNegativeMarking")}</span></div>
       </div>
-      <p className="small muted">{r.interpretation} Scheme: {r.schemeLabel}.</p>
+      <p className="small muted">{r.interpretation} {tx("tests.scheme")}{" "}{r.schemeLabel}.</p>
       {view.regrades?.length ? (
-        <section aria-labelledby="rg-h"><h2 id="rg-h">Your score was updated</h2>
-          <p className="small muted">Your teacher corrected a question after you submitted. Here is what changed and why.</p>
-          <ul className="list">{view.regrades.map((g, i) => <li key={i} style={{ display: "block" }}><div className="title">Marks changed from {g.oldScore} to {g.newScore}</div><div className="small">Reason: {g.reason}</div><div className="small muted">{when(g.at)}</div></li>)}</ul>
+        <section aria-labelledby="rg-h"><h2 id="rg-h">{tx("tests.yourScoreWasUpdated")}</h2>
+          <p className="small muted">{tx("tests.yourTeacherCorrectedAQuestion")}</p>
+          <ul className="list">{view.regrades.map((g, i) => <li key={i} style={{ display: "block" }}><div className="title">{tx("tests.marksChangedFrom")}{" "}{g.oldScore} {tx("tests.to")}{" "}{g.newScore}</div><div className="small">{tx("tests.reason")}{" "}{g.reason}</div><div className="small muted">{when(g.at)}</div></li>)}</ul>
         </section>) : null}
-      {view.solutionsWithheld ? <div className="notice" role="status"><p>Your total is shown above. Solutions, question-by-question results and your repair plan are released {view.solutionsReleaseAt ? "when the test window closes, at " + when(view.solutionsReleaseAt) : "later"}. This keeps the paper fair for classmates who have not taken it yet.</p></div> : null}
+      {view.solutionsWithheld ? <div className="notice" role="status"><p>{tx("tests.yourTotalIsShownAbove")}{" "}{view.solutionsReleaseAt ? "when the test window closes, at " + when(view.solutionsReleaseAt) : tx("tests.later")}{tx("tests.thisKeepsThePaperFair")}</p></div> : null}
 
-      <h2>By subject</h2>
+      <h2>{tx("tests.bySubject")}</h2>
       <div className="table-wrap"><table>
-        <thead><tr><th scope="col">Subject</th><th className="num" scope="col">Marks</th><th className="num" scope="col">Correct</th><th className="num" scope="col">Wrong</th><th className="num" scope="col">Not answered</th><th className="num" scope="col">Negative marks</th></tr></thead>
+        <thead><tr><th scope="col">{tx("tests.subject")}</th><th className="num" scope="col">{tx("tests.marks")}</th><th className="num" scope="col">{tx("tests.correct")}</th><th className="num" scope="col">{tx("tests.wrong")}</th><th className="num" scope="col">{tx("tests.notAnswered")}</th><th className="num" scope="col">{tx("tests.negativeMarks")}</th></tr></thead>
         <tbody>{Object.entries(r.bySubject).map(([s, v]) => (
           <tr key={s}><th scope="row">{SUBJECT_NAME[s] ?? s}</th><td className="num">{v.score} / {v.max}</td><td className="num">{v.correct ?? 0}</td><td className="num">{v.wrong ?? 0}</td><td className="num">{v.unanswered ?? 0}</td><td className="num">{v.negativeMarksLost}</td></tr>
         ))}</tbody>
@@ -313,19 +313,19 @@ function ResultView({ view }: { view: AttemptView }) {
 
       <Scorecard attemptId={view.attemptId} />
 
-      <h2>What to do next</h2>
+      <h2>{tx("tests.whatToDoNext")}</h2>
       <ErrorNote error={remError} />
-      {view.solutionsWithheld ? <p className="muted small">Your repair plan unlocks together with the solutions.</p> : !rem ? <Loading what="Building your repair plan" /> : rem.steps.length === 0 ? <p className="notice ok">{rem.message}</p> : (
+      {view.solutionsWithheld ? <p className="muted small">{tx("tests.yourRepairPlanUnlocksTogether")}</p> : !rem ? <Loading what={tx("tests.buildingYourRepairPlan")} /> : rem.steps.length === 0 ? <p className="notice ok">{rem.message}</p> : (
         <>
           <p className="small muted">{rem.method}</p>
           <ol className="list" style={{ listStyle: "none" }}>
             {rem.steps.map((s) => (
               <li key={s.conceptCode} style={{ display: "block" }}>
-                <div className="title">{s.priority}. {s.conceptTitle ?? s.conceptCode} <span className="small muted">({SUBJECT_NAME[s.subject ?? ""] ?? ""}, {s.marksLost} marks lost)</span></div>
+                <div className="title">{s.priority}. {s.conceptTitle ?? s.conceptCode} <span className="small muted">({SUBJECT_NAME[s.subject ?? ""] ?? ""}, {s.marksLost} {tx("tests.marksLost")}</span></div>
                 <p className="small" style={{ margin: ".25rem 0" }}>{s.why}</p>
                 <div className="row">
-                  {s.lesson ? <Link className="btn quiet" to={`/lessons/${s.lesson.id}`}>Re-read: {s.lesson.title}</Link> : null}
-                  {s.freshPracticeQuestionIds.length ? <Link className="btn" to={`/practice?concept=${encodeURIComponent(s.conceptCode)}`}>Practise {s.freshPracticeQuestionIds.length} fresh questions</Link> : <span className="small muted">{s.note}</span>}
+                  {s.lesson ? <Link className="btn quiet" to={`/lessons/${s.lesson.id}`}>{tx("tests.reRead")}{" "}{s.lesson.title}</Link> : null}
+                  {s.freshPracticeQuestionIds.length ? <Link className="btn" to={`/practice?concept=${encodeURIComponent(s.conceptCode)}`}>{tx("tests.practise")}{" "}{s.freshPracticeQuestionIds.length} {tx("tests.freshQuestions")}</Link> : <span className="small muted">{s.note}</span>}
                 </div>
               </li>
             ))}
@@ -333,20 +333,20 @@ function ResultView({ view }: { view: AttemptView }) {
         </>
       )}
 
-      <h2>Review every question</h2>
+      <h2>{tx("tests.reviewEveryQuestion")}</h2>
       {view.items.map((it) => (
         <section key={it.question.id} className="question" style={{ borderTop: "1px solid var(--rule)", paddingTop: "1rem", marginBottom: "1.5rem" }} aria-label={`Question ${it.position}`}>
-          <p className="small"><strong>Question {it.position}.</strong> {it.scored ? `${OUTCOME_TEXT[it.scored.outcome]}, ${it.scored.marks} of ${it.scored.max} marks` : ""}</p>
-          {it.scored?.keyPolicyApplied ? <p className="notice small">{it.scored.keyPolicyApplied === "DROPPED_FULL_MARKS" ? "This question was dropped: everyone gets full marks for it." : it.scored.keyPolicyApplied === "DROPPED_EXCLUDED" ? "This question was dropped: it no longer counts." : "Another answer was also accepted for this question."} Reason: {it.scored.keyPolicyReason}</p> : null}
+          <p className="small"><strong>{tx("tests.question")}{" "}{it.position}.</strong> {it.scored ? `${OUTCOME_TEXT[it.scored.outcome]}, ${it.scored.marks} of ${it.scored.max} marks` : ""}</p>
+          {it.scored?.keyPolicyApplied ? <p className="notice small">{it.scored.keyPolicyApplied === "DROPPED_FULL_MARKS" ? tx("tests.thisQuestionWasDroppedEveryone") : it.scored.keyPolicyApplied === "DROPPED_EXCLUDED" ? tx("tests.thisQuestionWasDroppedIt") : tx("tests.anotherAnswerWasAlsoAccepted")} {tx("tests.reason")}{" "}{it.scored.keyPolicyReason}</p> : null}
           <QuestionText q={it.question} />
           {it.answerKey ? (
             <>
               <QuestionInputs q={it.question} answer={it.answer} onChange={() => undefined} disabled
                 feedback={{ key: new Set(it.answerKey.correct ?? []), notes: Object.fromEntries((it.optionFeedback ?? []).map((o) => [o.id, o.explanation])) }} />
-              {it.question.qtype === "NUMERIC" ? <p>Your answer: {it.answer && "value" in it.answer ? it.answer.value : "none"}. Correct answer: {it.answerKey.value}</p> : null}
-              <p><strong>Solution.</strong> {it.solution}</p>
+              {it.question.qtype === "NUMERIC" ? <p>{tx("tests.yourAnswer")}{" "}{it.answer && "value" in it.answer ? it.answer.value : tx("tests.noneB")}{tx("tests.correctAnswer")}{" "}{it.answerKey.value}</p> : null}
+              <p><strong>{tx("tests.solution")}</strong> {it.solution}</p>
             </>
-          ) : <p className="muted">Solutions for this test are released later{view.solutionsReleaseAt ? ", at " + when(view.solutionsReleaseAt) : ""}.</p>}
+          ) : <p className="muted">{tx("tests.solutionsForThisTestAre")}{view.solutionsReleaseAt ? ", at " + when(view.solutionsReleaseAt) : ""}.</p>}
         </section>
       ))}
     </div>

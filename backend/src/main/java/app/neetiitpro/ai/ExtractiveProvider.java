@@ -33,6 +33,10 @@ public final class ExtractiveProvider implements AiProvider {
         if (ev.isEmpty()) { sb.append("INSUFFICIENT_EVIDENCE"); break; }
         sb.append("This is in your plan because: ").append(ev.get(0).text()).append(" [").append(ev.get(0).id()).append("]");
       }
+      case "LANGUAGE_HELP" -> { // not a model: restates the approved text with its citation and says it did not translate
+        if (ev.isEmpty()) { sb.append("INSUFFICIENT_EVIDENCE"); break; }
+        sb.append("In short (the development helper cannot translate or simplify): ").append(ev.get(0).text()).append(" [").append(ev.get(0).id()).append("]");
+      }
       case "TRANSLATE_DRAFT" -> sb.append(r.studentMessage()); // not a translator: returns the strings unchanged, so the pipeline can be exercised honestly
       case "QUESTION_DRAFT" -> {
         if (ev.isEmpty()) { sb.append("INSUFFICIENT_EVIDENCE"); break; }

@@ -13,6 +13,7 @@ export default async function globalSetup() {
     DELETE FROM rubric_scores WHERE class_id IN (SELECT id FROM classes WHERE name LIKE 'E2E class %') OR student_id = 'b0000000-0000-0000-0000-000000000002' OR student_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
     DELETE FROM rubrics WHERE title LIKE 'E2E%';
     DELETE FROM test_pairs WHERE title LIKE 'E2E%';
+    DELETE FROM ui_strings WHERE key IN ('study.studyTools', 'study.yourOwnNotesBookmarksAnd');
     DELETE FROM timetable_entries WHERE label LIKE 'E2E%';
     DELETE FROM calendar_blocks WHERE label LIKE 'E2E%';
     DELETE FROM passage_translations WHERE passage_id IN (SELECT id FROM question_passages WHERE title LIKE 'E2E%');

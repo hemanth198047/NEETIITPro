@@ -5,6 +5,7 @@ import { ApiError, get, post, put, uuid } from "../api";
 import { useAuth } from "../auth";
 import { ErrorNote, Loading, useLoad } from "../components/ui";
 import { Link, navigate, query } from "../router";
+import { tx } from "../i18n";
 
 const when = (s?: string | null) => s ? new Date(s).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST" : "—";
 function Field({ label, value, onChange, type = "text", hint, inputMode, autoComplete }: { label: string; value: string; onChange(v: string): void; type?: string; hint?: string; inputMode?: "numeric"; autoComplete?: string }) {
@@ -21,20 +22,20 @@ function useAct(reload?: () => void): [(fn: () => Promise<unknown>) => Promise<b
 
 // ------------------------------------------------------------------ signed-out: forgot / reset password
 function Plain({ title, children }: { title: string; children: React.ReactNode }) {
-  return <div className="login"><div className="login-art"><h1>NEETIITPro</h1><p>Account recovery</p></div><main className="login-form" id="main"><h2 style={{ marginTop: 0 }}>{title}</h2>{children}</main></div>;
+  return <div className="login"><div className="login-art"><h1>NEETIITPro</h1><p>{tx("account.accountRecovery")}</p></div><main className="login-form" id="main"><h2 style={{ marginTop: 0 }}>{title}</h2>{children}</main></div>;
 }
 
 export function ForgotPage() {
   const [email, setEmail] = useState(""); const [msg, setMsg] = useState<string>(); const [act, err, busy] = useAct();
   const send = (e: React.FormEvent) => { e.preventDefault(); act(async () => setMsg((await post<any>("/auth/forgot", { email })).message)); };
   return (
-    <Plain title="Reset your password">
+    <Plain title={tx("account.resetYourPassword")}>
       {msg ? <><p className="notice" role="status">{msg}</p>
-        {location.hostname === "localhost" ? <p className="small muted">Development: no email is really sent. The message is recorded in the development outbox (<code>/api/v1/dev/outbox?to=…</code>).</p> : null}</> : (
-        <form onSubmit={send}><p>Enter the email address you sign in with. If it has an account, we send a link that works for 30 minutes.</p>
-          <Field label="Email" type="email" autoComplete="username" value={email} onChange={setEmail} /><ErrorNote error={err} />
-          <button className="btn" disabled={busy || !email.includes("@")}>Send the link</button></form>)}
-      <p><Link to="/">Back to sign in</Link></p>
+        {location.hostname === "localhost" ? <p className="small muted">{tx("account.developmentNoEmailIsReally")}<code>/api/v1/dev/outbox?to=…</code>).</p> : null}</> : (
+        <form onSubmit={send}><p>{tx("account.enterTheEmailAddressYou")}</p>
+          <Field label={tx("account.email")} type="email" autoComplete="username" value={email} onChange={setEmail} /><ErrorNote error={err} />
+          <button className="btn" disabled={busy || !email.includes("@")}>{tx("account.sendTheLink")}</button></form>)}
+      <p><Link to="/">{tx("account.backToSignIn")}</Link></p>
     </Plain>
   );
 }
@@ -43,10 +44,10 @@ export function ForgotPage() {
 export function VerifyEmailPage({ onDone }: { onDone(): void }) {
   const token = query("token") ?? ""; const [done, setDone] = useState<string>(); const [act, err, busy] = useAct(onDone);
   return (
-    <Plain title="Confirm your email address">
-      {done ? <><p className="notice ok" role="status">{done}</p><p><a href="/" className="btn">Continue</a></p></> : !token ? <p>This link is incomplete. Sign in and ask for a new one on your Account page.</p> : (
-        <><p>Press the button to confirm that this email address belongs to you.</p>
-          <button className="btn" disabled={busy} onClick={() => act(async () => setDone((await post<any>("/auth/verify-email", { token })).message))}>Confirm my email address</button>
+    <Plain title={tx("account.confirmYourEmailAddress")}>
+      {done ? <><p className="notice ok" role="status">{done}</p><p><a href="/" className="btn">{tx("account.continue")}</a></p></> : !token ? <p>{tx("account.thisLinkIsIncompleteSign")}</p> : (
+        <><p>{tx("account.pressTheButtonToConfirm")}</p>
+          <button className="btn" disabled={busy} onClick={() => act(async () => setDone((await post<any>("/auth/verify-email", { token })).message))}>{tx("account.confirmMyEmailAddress")}</button>
           <ErrorNote error={err} /></>)}
     </Plain>
   );
@@ -56,11 +57,11 @@ function EmailVerification() {
   const [me, , reload] = useLoad(() => get<any>("/me"), []); const [msg, setMsg] = useState<string>(); const [act, err, busy] = useAct(reload);
   if (!me) return null;
   return (
-    <section aria-labelledby="ev-h"><h2 id="ev-h">Email address</h2>
-      <p><strong>{me.email}</strong>: {me.emailVerified ? <span className="tag ok">Confirmed</span> : <span className="tag neutral">Not confirmed yet</span>}</p>
-      {me.emailVerified ? <p className="small muted">Email reminders and summaries go to this address.</p> : <>
-        <p className="small">Until you confirm it, no reminder or summary is emailed to this address (password-reset links still are, and using one also confirms it).</p>
-        <button className="btn quiet" disabled={busy} onClick={() => act(async () => { const r = await post<any>("/me/email/verify-request"); setMsg(r.message + (r.deliveryNote ? " " + r.deliveryNote : "")); })}>Send me a confirmation link</button>
+    <section aria-labelledby="ev-h"><h2 id="ev-h">{tx("account.emailAddress")}</h2>
+      <p><strong>{me.email}</strong>: {me.emailVerified ? <span className="tag ok">{tx("account.confirmed")}</span> : <span className="tag neutral">{tx("account.notConfirmedYet")}</span>}</p>
+      {me.emailVerified ? <p className="small muted">{tx("account.emailRemindersAndSummariesGo")}</p> : <>
+        <p className="small">{tx("account.untilYouConfirmItNo")}</p>
+        <button className="btn quiet" disabled={busy} onClick={() => act(async () => { const r = await post<any>("/me/email/verify-request"); setMsg(r.message + (r.deliveryNote ? " " + r.deliveryNote : "")); })}>{tx("account.sendMeAConfirmationLink")}</button>
         {msg ? <p className="notice" role="status">{msg}</p> : null}<ErrorNote error={err} /></>}
     </section>
   );
@@ -70,15 +71,15 @@ export function ResetPage() {
   const token = query("token") ?? ""; const [pw, setPw] = useState(""); const [pw2, setPw2] = useState(""); const [done, setDone] = useState<string>(); const [act, err, busy] = useAct();
   const save = (e: React.FormEvent) => { e.preventDefault(); act(async () => setDone((await post<any>("/auth/reset", { token, newPassword: pw })).message)); };
   return (
-    <Plain title="Choose a new password">
-      {done ? <><p className="notice" role="status">{done}</p><p><a href="/" className="btn">Sign in</a></p></> : !token ? <p>This link is incomplete. <Link to="/forgot">Ask for a new one</Link>.</p> : (
-        <form onSubmit={save}><p>At least 10 characters, with a letter and a number. Every device signed in to your account will be signed out.</p>
-          <Field label="New password" type="password" autoComplete="new-password" value={pw} onChange={setPw} />
-          <Field label="Type it again" type="password" autoComplete="new-password" value={pw2} onChange={setPw2} />
-          {pw2 && pw !== pw2 ? <p className="small" role="alert">The two passwords are different.</p> : null}
+    <Plain title={tx("account.chooseANewPassword")}>
+      {done ? <><p className="notice" role="status">{done}</p><p><a href="/" className="btn">{tx("account.signIn")}</a></p></> : !token ? <p>{tx("account.thisLinkIsIncomplete")}{" "}<Link to="/forgot">{tx("account.askForANewOne")}</Link>.</p> : (
+        <form onSubmit={save}><p>{tx("account.atLeastCharactersWithA")}</p>
+          <Field label={tx("account.newPassword")} type="password" autoComplete="new-password" value={pw} onChange={setPw} />
+          <Field label={tx("account.typeItAgain")} type="password" autoComplete="new-password" value={pw2} onChange={setPw2} />
+          {pw2 && pw !== pw2 ? <p className="small" role="alert">{tx("account.theTwoPasswordsAreDifferent")}</p> : null}
           <ErrorNote error={err} />
-          {err instanceof ApiError && err.code === "RESET_LINK_INVALID" ? <p><Link to="/forgot">Ask for a new link</Link></p> : null}
-          <button className="btn" disabled={busy || pw.length < 10 || pw !== pw2}>Save the new password</button></form>)}
+          {err instanceof ApiError && err.code === "RESET_LINK_INVALID" ? <p><Link to="/forgot">{tx("account.askForANewLink")}</Link></p> : null}
+          <button className="btn" disabled={busy || pw.length < 10 || pw !== pw2}>{tx("account.saveTheNewPassword")}</button></form>)}
     </Plain>
   );
 }
@@ -88,31 +89,31 @@ export function MfaSetup({ onDone, forced }: { onDone(): void; forced?: boolean 
   const [setup, setSetup] = useState<{ secret: string; otpauthUri: string; note: string }>(); const [code, setCode] = useState(""); const [codes, setCodes] = useState<string[]>();
   const [act, err, busy] = useAct(); const { signOut } = useAuth();
   if (codes) return (
-    <section aria-labelledby="bc-h"><h2 id="bc-h">Save your backup codes</h2>
-      <p>Two-step sign-in is on. Each backup code works once if you lose your phone. <strong>They are shown only now.</strong> Print them or keep them in a password manager.</p>
-      <ul className="list" aria-label="Backup codes" style={{ fontFamily: "monospace", columns: 2, maxWidth: "24rem" }}>{codes.map((c) => <li key={c}>{c}</li>)}</ul>
-      <button className="btn" onClick={onDone}>I have saved them</button></section>
+    <section aria-labelledby="bc-h"><h2 id="bc-h">{tx("account.saveYourBackupCodes")}</h2>
+      <p>{tx("account.twoStepSignInIs")}{" "}<strong>{tx("account.theyAreShownOnlyNow")}</strong> {tx("account.printThemOrKeepThem")}</p>
+      <ul className="list" aria-label={tx("account.backupCodes")} style={{ fontFamily: "monospace", columns: 2, maxWidth: "24rem" }}>{codes.map((c) => <li key={c}>{c}</li>)}</ul>
+      <button className="btn" onClick={onDone}>{tx("account.iHaveSavedThem")}</button></section>
   );
   return (
-    <section aria-labelledby="mfa-h"><h2 id="mfa-h">Set up two-step sign-in</h2>
-      {forced ? <p className="notice">Your role can see other people's data, so your institute requires a second sign-in step before you continue.</p> : null}
-      {!setup ? <><p>You will need an authenticator app on your phone (for example Google Authenticator, Microsoft Authenticator, Authy or 1Password).</p>
-        <button className="btn" disabled={busy} onClick={() => act(async () => setSetup(await post<any>("/me/mfa/setup")))}>Start</button></> : (
+    <section aria-labelledby="mfa-h"><h2 id="mfa-h">{tx("account.setUpTwoStepSign")}</h2>
+      {forced ? <p className="notice">{tx("account.yourRoleCanSeeOther")}</p> : null}
+      {!setup ? <><p>{tx("account.youWillNeedAnAuthenticator")}</p>
+        <button className="btn" disabled={busy} onClick={() => act(async () => setSetup(await post<any>("/me/mfa/setup")))}>{tx("account.start")}</button></> : (
         <form onSubmit={(e) => { e.preventDefault(); act(async () => setCodes((await post<any>("/me/mfa/enable", { code: code.trim() })).backupCodes)); }}>
-          <ol><li>In the app, choose "add account" and "enter a setup key".</li>
-            <li>Account name: your email. Key: <code data-testid="mfa-secret" style={{ wordBreak: "break-all" }}>{setup.secret}</code> (time-based).</li>
-            <li>Type the 6-digit code the app shows.</li></ol>
-          <details><summary className="small">Setup link for apps that accept one</summary><code className="small" style={{ wordBreak: "break-all" }}>{setup.otpauthUri}</code></details>
-          <Field label="6-digit code" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={setCode} />
-          <button className="btn" disabled={busy || code.trim().length !== 6}>Turn it on</button></form>)}
+          <ol><li>{tx("account.inTheAppChooseAdd")}</li>
+            <li>{tx("account.accountNameYourEmailKey")}{" "}<code data-testid="mfa-secret" style={{ wordBreak: "break-all" }}>{setup.secret}</code> {tx("account.timeBased")}</li>
+            <li>{tx("account.typeTheDigitCodeThe")}</li></ol>
+          <details><summary className="small">{tx("account.setupLinkForAppsThat")}</summary><code className="small" style={{ wordBreak: "break-all" }}>{setup.otpauthUri}</code></details>
+          <Field label={tx("account.digitCode")} inputMode="numeric" autoComplete="one-time-code" value={code} onChange={setCode} />
+          <button className="btn" disabled={busy || code.trim().length !== 6}>{tx("account.turnItOn")}</button></form>)}
       <ErrorNote error={err} />
-      {forced ? <p><button className="btn quiet" onClick={signOut}>Sign out</button></p> : null}
+      {forced ? <p><button className="btn quiet" onClick={signOut}>{tx("account.signOut")}</button></p> : null}
     </section>
   );
 }
 
 export function MfaRequiredPage({ onDone }: { onDone(): void }) {
-  return <main className="page" id="main" style={{ padding: "2rem" }}><h1>One more step</h1><MfaSetup forced onDone={onDone} /></main>;
+  return <main className="page" id="main" style={{ padding: "2rem" }}><h1>{tx("account.oneMoreStep")}</h1><MfaSetup forced onDone={onDone} /></main>;
 }
 
 // ------------------------------------------------------------------ account: security and privacy
@@ -139,47 +140,47 @@ export function AccountPage() {
     const a = document.createElement("a"); a.href = url; a.download = "neetiitpro-my-data.json"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   if (secErr || consErr) return <ErrorNote error={secErr ?? consErr} />;
-  if (!sec || !cons) return <Loading what="Loading your account" />;
+  if (!sec || !cons) return <Loading what={tx("account.loadingYourAccount")} />;
   return (
-    <div className="page"><h1>Account, security and privacy</h1>
+    <div className="page"><h1>{tx("account.accountSecurityAndPrivacy")}</h1>
       <ErrorNote error={err} />
       <EmailVerification />
       {has("STUDENT") ? <SharingSettings /> : null}
       <ChannelSettings student={has("STUDENT")} />
-      <section aria-labelledby="s-h"><h2 id="s-h">Two-step sign-in</h2>
-        {sec.mfaEnabled ? <><p>On. Backup codes left: <strong>{sec.backupCodesLeft}</strong>.{sec.backupCodesLeft <= 3 ? " Turn it off and on again to get new codes." : ""}</p>
-          {sec.mfaRequiredForYou ? <p className="small muted">Your role requires it, so it cannot be turned off.</p> : (
-            <details><summary>Turn it off</summary><form onSubmit={(e) => { e.preventDefault(); act(() => post("/me/mfa/disable", off)).then((ok) => ok && setOff({ password: "", code: "" })); }}>
-              <Field label="Your password" type="password" autoComplete="current-password" value={off.password} onChange={(v) => setOff({ ...off, password: v })} />
-              <Field label="Current code or a backup code" value={off.code} onChange={(v) => setOff({ ...off, code: v })} />
-              <button className="btn quiet" disabled={busy || !off.password || !off.code}>Turn off two-step sign-in</button></form></details>)}</>
+      <section aria-labelledby="s-h"><h2 id="s-h">{tx("account.twoStepSignIn")}</h2>
+        {sec.mfaEnabled ? <><p>{tx("account.onBackupCodesLeft")}{" "}<strong>{sec.backupCodesLeft}</strong>.{sec.backupCodesLeft <= 3 ? (" " + tx("account.turnItOffAndOn")) : ""}</p>
+          {sec.mfaRequiredForYou ? <p className="small muted">{tx("account.yourRoleRequiresItSo")}</p> : (
+            <details><summary>{tx("account.turnItOff")}</summary><form onSubmit={(e) => { e.preventDefault(); act(() => post("/me/mfa/disable", off)).then((ok) => ok && setOff({ password: "", code: "" })); }}>
+              <Field label={tx("account.yourPassword")} type="password" autoComplete="current-password" value={off.password} onChange={(v) => setOff({ ...off, password: v })} />
+              <Field label={tx("account.currentCodeOrABackup")} value={off.code} onChange={(v) => setOff({ ...off, code: v })} />
+              <button className="btn quiet" disabled={busy || !off.password || !off.code}>{tx("account.turnOffTwoStepSign")}</button></form></details>)}</>
           : setupOpen ? <MfaSetup onDone={() => { setSetupOpen(false); reloadSec(); }} />
-          : <><p>Off. A code from your phone after your password makes it much harder for someone else to get in.</p><button className="btn" onClick={() => setSetupOpen(true)}>Set up two-step sign-in</button></>}
+          : <><p>{tx("account.offACodeFromYour")}</p><button className="btn" onClick={() => setSetupOpen(true)}>{tx("account.setUpTwoStepSign")}</button></>}
       </section>
-      <section aria-labelledby="h-h"><h2 id="h-h">Recent sign-in activity</h2>
-        <p>Signed in on <strong>{sec.activeSessions}</strong> device(s) or browser(s). <button className="btn quiet" disabled={busy} onClick={() => act(async () => { await post("/auth/sessions/revoke-all"); await signOut(); })}>Sign out everywhere</button></p>
-        {sec.events.length === 0 ? <p className="muted">No activity recorded yet.</p> : (
-          <div className="table-wrap"><table><caption className="visually-hidden">Security events, newest first</caption><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">From</th></tr></thead>
+      <section aria-labelledby="h-h"><h2 id="h-h">{tx("account.recentSignInActivity")}</h2>
+        <p>{tx("account.signedInOn")}{" "}<strong>{sec.activeSessions}</strong> {tx("account.deviceSOrBrowserS")}{" "}<button className="btn quiet" disabled={busy} onClick={() => act(async () => { await post("/auth/sessions/revoke-all"); await signOut(); })}>{tx("account.signOutEverywhere")}</button></p>
+        {sec.events.length === 0 ? <p className="muted">{tx("account.noActivityRecordedYet")}</p> : (
+          <div className="table-wrap"><table><caption className="visually-hidden">{tx("account.securityEventsNewestFirst")}</caption><thead><tr><th scope="col">{tx("account.when")}</th><th scope="col">{tx("account.what")}</th><th scope="col">{tx("account.from")}</th></tr></thead>
             <tbody>{sec.events.map((e: any, i: number) => <tr key={i}><td>{when(e.at)}</td><td>{EVENT[e.kind] ?? e.kind}{e.detail ? ` (${e.detail})` : ""}</td><td>{e.ip ?? "—"}</td></tr>)}</tbody></table></div>)}
-        <p className="small muted">Something you don't recognise? Change your password now and tell your institute administrator.</p>
+        <p className="small muted">{tx("account.somethingYouDonTRecognise")}</p>
       </section>
-      <section aria-labelledby="c-h"><h2 id="c-h">Your choices</h2>
-        <p className="small muted">The notice texts are drafts awaiting legal review. Each change is recorded with the notice version and time.</p>
+      <section aria-labelledby="c-h"><h2 id="c-h">{tx("account.yourChoices")}</h2>
+        <p className="small muted">{tx("account.theNoticeTextsAreDrafts")}</p>
         <ul className="list">{CONSENT.map(([k, label]) => { const c = cons.consents[k]; const on = k in pending ? pending[k] : !!c?.granted; return (
           <li key={k}><label><input type="checkbox" checked={on} disabled={busy} onChange={(e) => { const v = e.target.checked; setPending((x) => ({ ...x, [k]: v })); // shows the choice at once; reverted if saving fails
             act(() => post("/me/consents", { kind: k, version: ver(k), granted: v })).then((ok) => { if (!ok) setPending((x) => { const y = { ...x }; delete y[k]; return y; }); }); }} /> {label}</label>
-            <span className="small muted"> {c?.at ? `· ${c.granted ? "agreed" : "withdrawn"} ${when(c.at)}` : "· not answered"}</span></li>); })}</ul>
-        {has("STUDENT") ? <p className="small">Parent or guardian consent: <strong>{cons.consents.GUARDIAN?.granted ? `given ${when(cons.consents.GUARDIAN.at)}` : "not recorded"}</strong>. A linked parent records it from their own account.</p> : null}
+            <span className="small muted"> {c?.at ? `· ${c.granted ? "agreed" : "withdrawn"} ${when(c.at)}` : tx("account.notAnswered")}</span></li>); })}</ul>
+        {has("STUDENT") ? <p className="small">{tx("account.parentOrGuardianConsent")}{" "}<strong>{cons.consents.GUARDIAN?.granted ? `given ${when(cons.consents.GUARDIAN.at)}` : tx("account.notRecorded")}</strong>{tx("account.aLinkedParentRecordsIt")}</p> : null}
       </section>
       {has("PARENT") ? <GuardianConsent /> : null}
-      <section aria-labelledby="e-h"><h2 id="e-h">Your data</h2>
-        <p>Download a copy of everything linked to your account (only your own data, as a JSON file).</p>
-        <button className="btn quiet" disabled={busy} onClick={download}>Download my data</button>
-        <h3>Delete my account</h3>
+      <section aria-labelledby="e-h"><h2 id="e-h">{tx("account.yourData")}</h2>
+        <p>{tx("account.downloadACopyOfEverything")}</p>
+        <button className="btn quiet" disabled={busy} onClick={download}>{tx("account.downloadMyData")}</button>
+        <h3>{tx("account.deleteMyAccount")}</h3>
         {delMsg ? <p className="notice" role="status">{delMsg}</p> : <>
-          <p>Your institute administrator reviews the request. When approved, your learning data is erased and your account is closed. Payment records are kept as the law may require, without your name.</p>
-          <Field label="Reason (optional)" value={delReason} onChange={setDelReason} />
-          <button className="btn quiet" disabled={busy} onClick={() => { if (confirm("Ask your institute to delete your account and learning data? This cannot be undone once approved.")) act(async () => setDelMsg((await post<any>("/me/deletion-request", { reason: delReason })).note)); }}>Request deletion</button></>}
+          <p>{tx("account.yourInstituteAdministratorReviewsThe")}</p>
+          <Field label={tx("account.reasonOptional")} value={delReason} onChange={setDelReason} />
+          <button className="btn quiet" disabled={busy} onClick={() => { if (confirm("Ask your institute to delete your account and learning data? This cannot be undone once approved.")) act(async () => setDelMsg((await post<any>("/me/deletion-request", { reason: delReason })).note)); }}>{tx("account.requestDeletion")}</button></>}
       </section>
     </div>
   );
@@ -191,12 +192,12 @@ function GuardianConsent() {
   if (e) return <ErrorNote error={e} />; if (!links) return null;
   const kids = links.links.filter((l: any) => l.status === "APPROVED" && l.studentId);
   return (
-    <section aria-labelledby="g-h"><h2 id="g-h">Consent for your children</h2>
-      {kids.length === 0 ? <p className="muted">No approved child links yet (see Family access).</p> : <ul className="list">{kids.map((k: any) => (
+    <section aria-labelledby="g-h"><h2 id="g-h">{tx("account.consentForYourChildren")}</h2>
+      {kids.length === 0 ? <p className="muted">{tx("account.noApprovedChildLinksYet")}</p> : <ul className="list">{kids.map((k: any) => (
         <li key={k.studentId}>{k.studentName}{" "}
-          <button className="btn quiet" disabled={busy} onClick={() => act(async () => { const r = await post<any>(`/parent/children/${k.studentId}/consent`, { version: ver("GUARDIAN"), granted: true }); setState((s) => ({ ...s, [k.studentId]: r.consents.GUARDIAN.granted })); })}>I consent as parent or guardian</button>{" "}
-          <button className="btn quiet" disabled={busy} onClick={() => act(async () => { const r = await post<any>(`/parent/children/${k.studentId}/consent`, { version: ver("GUARDIAN"), granted: false }); setState((s) => ({ ...s, [k.studentId]: r.consents.GUARDIAN.granted })); })}>Withdraw</button>
-          {k.studentId in state ? <span className="small" role="status"> {state[k.studentId] ? "Consent recorded." : "Consent withdrawn."}</span> : null}</li>))}</ul>}
+          <button className="btn quiet" disabled={busy} onClick={() => act(async () => { const r = await post<any>(`/parent/children/${k.studentId}/consent`, { version: ver("GUARDIAN"), granted: true }); setState((s) => ({ ...s, [k.studentId]: r.consents.GUARDIAN.granted })); })}>{tx("account.iConsentAsParentOr")}</button>{" "}
+          <button className="btn quiet" disabled={busy} onClick={() => act(async () => { const r = await post<any>(`/parent/children/${k.studentId}/consent`, { version: ver("GUARDIAN"), granted: false }); setState((s) => ({ ...s, [k.studentId]: r.consents.GUARDIAN.granted })); })}>{tx("account.withdraw")}</button>
+          {k.studentId in state ? <span className="small" role="status"> {state[k.studentId] ? tx("account.consentRecorded") : tx("account.consentWithdrawn")}</span> : null}</li>))}</ul>}
       <ErrorNote error={err} />
     </section>
   );
@@ -211,42 +212,42 @@ export function BillingPage() {
   const [coupon, setCoupon] = useState(""); const [reason, setReason] = useState<Record<string, string>>({}); const [state, setState] = useState("");
   const [act, err, busy] = useAct(() => { reloadEnt(); reloadOrders(); });
   if (pe || ee || oe) return <ErrorNote error={pe ?? ee ?? oe} />;
-  if (!plans || !ent || !orders) return <Loading what="Loading plans" />;
+  if (!plans || !ent || !orders) return <Loading what={tx("account.loadingPlans")} />;
   const buy = (planId: string) => act(async () => {
     const r = await post<any>("/billing/checkout", { planId, idempotencyKey: uuid(), couponCode: coupon.trim() || undefined, billingState: state || undefined });
     if (r.status === "PAID") return; // a full-discount coupon needs no payment
     if (r.checkoutUrl) navigate(new URL(r.checkoutUrl, location.origin).pathname); else navigate(`/billing/sandbox/${r.orderId}`);
   });
   return (
-    <div className="page"><h1>Plans</h1>
-      <p className="notice"><strong>Test mode.</strong> {plans.note} Payments go to a sandbox: no money moves.</p>
-      <section aria-labelledby="st-h"><h2 id="st-h">Your access</h2>
+    <div className="page"><h1>{tx("account.plans")}</h1>
+      <p className="notice"><strong>{tx("account.testMode")}</strong> {plans.note} {tx("account.paymentsGoToASandbox")}</p>
+      <section aria-labelledby="st-h"><h2 id="st-h">{tx("account.yourAccess")}</h2>
         <p>{ent.note}</p>
-        {ent.enforced ? <p>{ent.entitled ? <>Active: <strong>{ent.planId}</strong> until {when(ent.endsAt)}.</> : <>The extras ({ent.paidFeatures}) need a plan.</>}</p> : null}
-        {ent.trialAvailable ? <button className="btn quiet" disabled={busy} onClick={() => act(() => post("/billing/trial"))}>Start the free 14-day trial</button> : null}
+        {ent.enforced ? <p>{ent.entitled ? <>{tx("account.active")}{" "}<strong>{ent.planId}</strong> {tx("account.until")}{" "}{when(ent.endsAt)}.</> : <>{tx("account.theExtras")}{ent.paidFeatures}{tx("account.needAPlan")}</>}</p> : null}
+        {ent.trialAvailable ? <button className="btn quiet" disabled={busy} onClick={() => act(() => post("/billing/trial"))}>{tx("account.startTheFreeDayTrial")}</button> : null}
       </section>
-      <section aria-labelledby="p-h"><h2 id="p-h">Choose a plan</h2>
-        <Field label="Coupon code (optional)" value={coupon} onChange={(v) => setCoupon(v.toUpperCase())} />
-        {plans.taxMode === "REGISTERED" ? <div className="field"><label htmlFor="bill-state">Your state (for the tax invoice)</label>
-          <select id="bill-state" value={state} onChange={(e) => setState(e.target.value)}><option value="">Choose your state</option>{GST_STATES.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</select></div> : null}
+      <section aria-labelledby="p-h"><h2 id="p-h">{tx("account.chooseAPlan")}</h2>
+        <Field label={tx("account.couponCodeOptional")} value={coupon} onChange={(v) => setCoupon(v.toUpperCase())} />
+        {plans.taxMode === "REGISTERED" ? <div className="field"><label htmlFor="bill-state">{tx("account.yourStateForTheTax")}</label>
+          <select id="bill-state" value={state} onChange={(e) => setState(e.target.value)}><option value="">{tx("account.chooseYourState")}</option>{GST_STATES.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</select></div> : null}
         <ul className="list">{plans.plans.filter((p: any) => p.audience !== "FREE" && p.audience !== "INSTITUTE").map((p: any) => (
           <li key={p.id}><strong>{p.name}</strong> · {p.price}{p.description ? <span className="muted"> · {p.description}</span> : null}{" "}
-            {(p.audience === "FAMILY" ? has("PARENT") : has("STUDENT")) ? <button className="btn" disabled={busy} onClick={() => buy(p.id)}>Buy</button> : <span className="small muted">({p.audience === "FAMILY" ? "for parents" : "for students"})</span>}</li>))}</ul>
-        {has("PARENT") ? <p className="small muted">A family plan covers your children with approved links. Plans do not renew by themselves.</p> : null}
+            {(p.audience === "FAMILY" ? has("PARENT") : has("STUDENT")) ? <button className="btn" disabled={busy} onClick={() => buy(p.id)}>{tx("account.buy")}</button> : <span className="small muted">({p.audience === "FAMILY" ? tx("account.forParents") : tx("account.forStudents")})</span>}</li>))}</ul>
+        {has("PARENT") ? <p className="small muted">{tx("account.aFamilyPlanCoversYour")}</p> : null}
       </section>
       <ErrorNote error={err} />
-      <section aria-labelledby="o-h"><h2 id="o-h">Orders and receipts</h2>
-        {orders.orders.length === 0 ? <p className="muted">No orders yet.</p> : <div className="table-wrap"><table><caption className="visually-hidden">Your orders</caption>
-          <thead><tr><th scope="col">Date</th><th scope="col">Plan</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Receipt</th><th scope="col">Refund</th></tr></thead>
+      <section aria-labelledby="o-h"><h2 id="o-h">{tx("account.ordersAndReceipts")}</h2>
+        {orders.orders.length === 0 ? <p className="muted">{tx("account.noOrdersYet")}</p> : <div className="table-wrap"><table><caption className="visually-hidden">{tx("account.yourOrders")}</caption>
+          <thead><tr><th scope="col">{tx("account.date")}</th><th scope="col">{tx("account.plan")}</th><th scope="col">{tx("account.amount")}</th><th scope="col">{tx("account.status")}</th><th scope="col">{tx("account.receipt")}</th><th scope="col">{tx("account.refund")}</th></tr></thead>
           <tbody>{orders.orders.map((o: any) => (
             <tr key={o.orderId}><td>{when(o.createdAt)}</td><td>{o.planId}</td><td>{o.amount}</td><td>{o.status}</td>
-              <td>{o.invoiceNumber ? <>{o.documentKind === "TAX_INVOICE" ? "Tax invoice " : "Receipt "}{o.invoiceNumber}<br /><span className="small muted">{o.taxNote}</span>
-                {o.tax ? <><br /><span className="small">Taxable ₹{(o.tax.taxableMinor / 100).toFixed(2)}{o.tax.igstMinor ? ` · IGST ₹${(o.tax.igstMinor / 100).toFixed(2)}` : ` · CGST ₹${(o.tax.cgstMinor / 100).toFixed(2)} · SGST ₹${(o.tax.sgstMinor / 100).toFixed(2)}`} ({o.tax.ratePercent}%, SAC {o.tax.sacCode}) · Place of supply {o.tax.placeOfSupply} · {o.tax.supplier?.legalName}, GSTIN {o.tax.supplier?.gstin}</span></> : null}
-                {o.creditNote ? <><br /><span className="small">Credit note {o.creditNote}</span></> : null}</> : "—"}</td>
+              <td>{o.invoiceNumber ? <>{o.documentKind === "TAX_INVOICE" ? (tx("account.taxInvoice") + " ") : (tx("account.receipt") + " ")}{o.invoiceNumber}<br /><span className="small muted">{o.taxNote}</span>
+                {o.tax ? <><br /><span className="small">{tx("account.taxable")}{(o.tax.taxableMinor / 100).toFixed(2)}{o.tax.igstMinor ? ` · IGST ₹${(o.tax.igstMinor / 100).toFixed(2)}` : ` · CGST ₹${(o.tax.cgstMinor / 100).toFixed(2)} · SGST ₹${(o.tax.sgstMinor / 100).toFixed(2)}`} ({o.tax.ratePercent}{tx("account.sac")}{" "}{o.tax.sacCode}{tx("account.placeOfSupply")}{" "}{o.tax.placeOfSupply} · {o.tax.supplier?.legalName}{tx("account.gstin")}{" "}{o.tax.supplier?.gstin}</span></> : null}
+                {o.creditNote ? <><br /><span className="small">{tx("account.creditNote")}{" "}{o.creditNote}</span></> : null}</> : "—"}</td>
               <td>{o.refundStatus ? o.refundStatus : o.status === "PAID" && o.amountMinor > 0 && new Date(o.refundableUntil) > new Date() ? (
                 <form onSubmit={(e) => { e.preventDefault(); act(() => post(`/billing/orders/${o.orderId}/refund-request`, { reason: reason[o.orderId] ?? "" })); }}>
-                  <label className="small">Reason <input value={reason[o.orderId] ?? ""} onChange={(e) => setReason({ ...reason, [o.orderId]: e.target.value })} /></label>{" "}
-                  <button className="btn quiet" disabled={busy || (reason[o.orderId] ?? "").trim().length < 5}>Ask for a refund</button></form>) : o.status === "CREATED" ? <Link to={`/billing/sandbox/${o.orderId}`}>Finish payment</Link> : "—"}</td></tr>))}</tbody></table></div>}
+                  <label className="small">{tx("account.reason")}{" "}<input value={reason[o.orderId] ?? ""} onChange={(e) => setReason({ ...reason, [o.orderId]: e.target.value })} /></label>{" "}
+                  <button className="btn quiet" disabled={busy || (reason[o.orderId] ?? "").trim().length < 5}>{tx("account.askForARefund")}</button></form>) : o.status === "CREATED" ? <Link to={`/billing/sandbox/${o.orderId}`}>{tx("account.finishPayment")}</Link> : "—"}</td></tr>))}</tbody></table></div>}
       </section>
     </div>
   );
@@ -257,15 +258,15 @@ export function SandboxCheckoutPage({ orderId }: { orderId: string }) {
   const [orders, e] = useLoad(() => get<any>("/billing/orders"), [orderId]); const [result, setResult] = useState<string>(); const [act, err, busy] = useAct();
   if (e) return <ErrorNote error={e} />; if (!orders) return <Loading />;
   const o = orders.orders.find((x: any) => x.orderId === orderId);
-  if (!o) return <div className="page"><h1>Order not found</h1><p><Link to="/billing">Back to plans</Link></p></div>;
+  if (!o) return <div className="page"><h1>{tx("account.orderNotFound")}</h1><p><Link to="/billing">{tx("account.backToPlans")}</Link></p></div>;
   const send = (outcome: string) => act(async () => { const r = await post<any>(`/billing/sandbox/${orderId}/${outcome}`); setResult(r.webhookResult?.outcome ?? r.sent); });
   return (
-    <div className="page"><h1>Sandbox payment</h1>
-      <p className="notice"><strong>This is not a real payment page.</strong> In production the payment provider shows its own page. Here you choose what the provider reports. No money moves.</p>
-      <p>Order for <strong>{o.planId}</strong>: <strong>{o.amount}</strong>. Status: {o.status}.</p>
-      {result ? <><p role="status">Provider reported: <strong>{result === "PAID_AND_GRANTED" ? "payment succeeded, access granted" : result === "FAILED_RECORDED" ? "payment failed" : result}</strong>.</p><p><Link to="/billing">Back to plans and receipts</Link></p></> : o.status !== "CREATED" ? <p><Link to="/billing">Back to plans</Link></p> : <>
-        <button className="btn" disabled={busy} onClick={() => send("succeed")}>Simulate a successful payment</button>{" "}
-        <button className="btn quiet" disabled={busy} onClick={() => send("fail")}>Simulate a failed payment</button></>}
+    <div className="page"><h1>{tx("account.sandboxPayment")}</h1>
+      <p className="notice"><strong>{tx("account.thisIsNotAReal")}</strong> {tx("account.inProductionThePaymentProvider")}</p>
+      <p>{tx("account.orderFor")}{" "}<strong>{o.planId}</strong>: <strong>{o.amount}</strong>{tx("account.statusB")}{" "}{o.status}.</p>
+      {result ? <><p role="status">{tx("account.providerReported")}{" "}<strong>{result === "PAID_AND_GRANTED" ? tx("account.paymentSucceededAccessGranted") : result === "FAILED_RECORDED" ? tx("account.paymentFailed") : result}</strong>.</p><p><Link to="/billing">{tx("account.backToPlansAndReceipts")}</Link></p></> : o.status !== "CREATED" ? <p><Link to="/billing">{tx("account.backToPlans")}</Link></p> : <>
+        <button className="btn" disabled={busy} onClick={() => send("succeed")}>{tx("account.simulateASuccessfulPayment")}</button>{" "}
+        <button className="btn quiet" disabled={busy} onClick={() => send("fail")}>{tx("account.simulateAFailedPayment")}</button></>}
       <ErrorNote error={err} />
     </div>
   );
@@ -280,47 +281,47 @@ export function AdminBillingPage() {
   const [act, err, busy] = useAct(() => { reloadSum(); reloadC(); reloadR(); reloadP(); });
   const [cp, setCp] = useState({ code: "", percentOff: "", maxRedemptions: "" }); const [sch, setSch] = useState({ studentEmail: "", months: "12", reason: "" }); const [msg, setMsg] = useState<string>();
   if (se || ce || re || pe) return <ErrorNote error={se ?? ce ?? re ?? pe} />;
-  if (!sum || !coupons || !refunds || !priv) return <Loading what="Loading billing" />;
+  if (!sum || !coupons || !refunds || !priv) return <Loading what={tx("account.loadingBilling")} />;
   return (
-    <div className="page"><h1>Billing and privacy requests</h1>
-      <p className="notice">Payment provider: <strong>{sum.provider}</strong>{sum.realPayments ? "" : " (sandbox, no real payments)"}. Prices are placeholders and tax is not configured.</p>
+    <div className="page"><h1>{tx("account.billingAndPrivacyRequests")}</h1>
+      <p className="notice">{tx("account.paymentProvider")}{" "}<strong>{sum.provider}</strong>{sum.realPayments ? "" : (" " + tx("account.sandboxNoRealPayments"))}{tx("account.pricesArePlaceholdersAndTax")}</p>
       <ErrorNote error={err} />{msg ? <p role="status" className="notice">{msg}</p> : null}
-      <section aria-labelledby="sum-h"><h2 id="sum-h">Summary</h2><p className="small muted">{sum.note}</p>
+      <section aria-labelledby="sum-h"><h2 id="sum-h">{tx("account.summary")}</h2><p className="small muted">{sum.note}</p>
         <div className="stats">
-          <div className="stat"><strong>{sum.ordersPaid}</strong> paid orders</div><div className="stat"><strong>{sum.ordersRefunded}</strong> refunded</div>
-          <div className="stat"><strong>₹{(sum.revenueMinor / 100).toLocaleString("en-IN")}</strong> collected</div><div className="stat"><strong>{sum.payingSubscriptions}</strong> paying</div>
-          <div className="stat"><strong>{sum.trialsRunning}</strong> trials</div><div className="stat"><strong>{sum.scholarshipsRunning}</strong> scholarships</div></div>
-        <p><label><input type="checkbox" checked={sum.enforced} disabled={busy} onChange={(e) => act(() => put("/admin/billing/enforcement", { enforced: e.target.checked }))} /> Limit the paid extras (offline downloads, AI tutor) to people with a plan</label></p>
-        <p className="small muted">Lessons, practice, tests, doubts and classes are never limited.</p>
+          <div className="stat"><strong>{sum.ordersPaid}</strong> {tx("account.paidOrders")}</div><div className="stat"><strong>{sum.ordersRefunded}</strong> {tx("account.refunded")}</div>
+          <div className="stat"><strong>₹{(sum.revenueMinor / 100).toLocaleString("en-IN")}</strong> {tx("account.collected")}</div><div className="stat"><strong>{sum.payingSubscriptions}</strong> {tx("account.paying")}</div>
+          <div className="stat"><strong>{sum.trialsRunning}</strong> {tx("account.trials")}</div><div className="stat"><strong>{sum.scholarshipsRunning}</strong> {tx("account.scholarships")}</div></div>
+        <p><label><input type="checkbox" checked={sum.enforced} disabled={busy} onChange={(e) => act(() => put("/admin/billing/enforcement", { enforced: e.target.checked }))} /> {tx("account.limitThePaidExtrasOffline")}</label></p>
+        <p className="small muted">{tx("account.lessonsPracticeTestsDoubtsAnd")}</p>
       </section>
-      <section aria-labelledby="rf-h"><h2 id="rf-h">Refund requests</h2>
-        {refunds.refunds.length === 0 ? <p className="muted">None.</p> : <ul className="list">{refunds.refunds.map((r: any) => (
+      <section aria-labelledby="rf-h"><h2 id="rf-h">{tx("account.refundRequests")}</h2>
+        {refunds.refunds.length === 0 ? <p className="muted">{tx("account.none")}</p> : <ul className="list">{refunds.refunds.map((r: any) => (
           <li key={r.refundId}><strong>{r.requestedBy}</strong> · {r.planId} · ₹{(r.amountMinor / 100).toLocaleString("en-IN")} · {r.status}<br /><span className="small">“{r.reason}”</span>
-            {r.status === "REQUESTED" ? <> <button className="btn" disabled={busy} onClick={() => act(() => post(`/admin/billing/refunds/${r.refundId}/decide`, { approve: true }))}>Approve refund</button>{" "}
-              <button className="btn quiet" disabled={busy} onClick={() => act(() => post(`/admin/billing/refunds/${r.refundId}/decide`, { approve: false }))}>Reject</button></> : null}</li>))}</ul>}
+            {r.status === "REQUESTED" ? <> <button className="btn" disabled={busy} onClick={() => act(() => post(`/admin/billing/refunds/${r.refundId}/decide`, { approve: true }))}>{tx("account.approveRefund")}</button>{" "}
+              <button className="btn quiet" disabled={busy} onClick={() => act(() => post(`/admin/billing/refunds/${r.refundId}/decide`, { approve: false }))}>{tx("account.reject")}</button></> : null}</li>))}</ul>}
       </section>
-      <section aria-labelledby="cp-h"><h2 id="cp-h">Coupons</h2>
+      <section aria-labelledby="cp-h"><h2 id="cp-h">{tx("account.coupons")}</h2>
         <form onSubmit={(e) => { e.preventDefault(); act(async () => { await post("/admin/billing/coupons", { code: cp.code, percentOff: Number(cp.percentOff), maxRedemptions: cp.maxRedemptions ? Number(cp.maxRedemptions) : undefined }); setCp({ code: "", percentOff: "", maxRedemptions: "" }); }); }}>
-          <Field label="Code" hint="3-32 capital letters, digits, - or _" value={cp.code} onChange={(v) => setCp({ ...cp, code: v.toUpperCase() })} />
-          <Field label="Percent off (1-100)" inputMode="numeric" value={cp.percentOff} onChange={(v) => setCp({ ...cp, percentOff: v })} />
-          <Field label="Maximum uses (optional)" inputMode="numeric" value={cp.maxRedemptions} onChange={(v) => setCp({ ...cp, maxRedemptions: v })} />
-          <button className="btn quiet" disabled={busy || !cp.code || !cp.percentOff}>Create coupon</button></form>
-        {coupons.coupons.length ? <ul className="list">{coupons.coupons.map((c: any) => <li key={c.code}><code>{c.code}</code> · {c.percentOff != null ? `${c.percentOff}% off` : `₹${c.amountOffMinor / 100} off`} · used {c.redeemed}{c.maxRedemptions ? ` of ${c.maxRedemptions}` : ""}</li>)}</ul> : null}
+          <Field label={tx("account.code")} hint={tx("account.capitalLettersDigitsOr")} value={cp.code} onChange={(v) => setCp({ ...cp, code: v.toUpperCase() })} />
+          <Field label={tx("account.percentOff")} inputMode="numeric" value={cp.percentOff} onChange={(v) => setCp({ ...cp, percentOff: v })} />
+          <Field label={tx("account.maximumUsesOptional")} inputMode="numeric" value={cp.maxRedemptions} onChange={(v) => setCp({ ...cp, maxRedemptions: v })} />
+          <button className="btn quiet" disabled={busy || !cp.code || !cp.percentOff}>{tx("account.createCoupon")}</button></form>
+        {coupons.coupons.length ? <ul className="list">{coupons.coupons.map((c: any) => <li key={c.code}><code>{c.code}</code> · {c.percentOff != null ? `${c.percentOff}% off` : `₹${c.amountOffMinor / 100} off`} {tx("account.used")}{" "}{c.redeemed}{c.maxRedemptions ? ` of ${c.maxRedemptions}` : ""}</li>)}</ul> : null}
       </section>
-      <section aria-labelledby="sc-h"><h2 id="sc-h">Scholarships</h2><p className="small muted">Free access for a student in your institute. The reason is recorded in the audit log.</p>
+      <section aria-labelledby="sc-h"><h2 id="sc-h">{tx("account.scholarshipsB")}</h2><p className="small muted">{tx("account.freeAccessForAStudent")}</p>
         <form onSubmit={(e) => { e.preventDefault(); act(async () => { const r = await post<any>("/admin/billing/scholarships", { ...sch, months: Number(sch.months) }); setMsg(`Scholarship granted until ${when(r.endsAt)}.`); setSch({ studentEmail: "", months: "12", reason: "" }); }); }}>
-          <Field label="Student email" type="email" value={sch.studentEmail} onChange={(v) => setSch({ ...sch, studentEmail: v })} />
-          <Field label="Months (1-24)" inputMode="numeric" value={sch.months} onChange={(v) => setSch({ ...sch, months: v })} />
-          <Field label="Reason" value={sch.reason} onChange={(v) => setSch({ ...sch, reason: v })} />
-          <button className="btn quiet" disabled={busy || !sch.studentEmail || sch.reason.trim().length < 5}>Grant scholarship</button></form>
+          <Field label={tx("account.studentEmail")} type="email" value={sch.studentEmail} onChange={(v) => setSch({ ...sch, studentEmail: v })} />
+          <Field label={tx("account.months")} inputMode="numeric" value={sch.months} onChange={(v) => setSch({ ...sch, months: v })} />
+          <Field label={tx("account.reason")} value={sch.reason} onChange={(v) => setSch({ ...sch, reason: v })} />
+          <button className="btn quiet" disabled={busy || !sch.studentEmail || sch.reason.trim().length < 5}>{tx("account.grantScholarship")}</button></form>
       </section>
       <BirthDates />
-      <section aria-labelledby="pr-h"><h2 id="pr-h">Account deletion requests</h2>
-        <p className="small muted">Approving erases the person's learning data and closes the account. For a minor, confirm with the parent or guardian first. Administrator accounts cannot be erased here.</p>
-        {priv.requests.length === 0 ? <p className="muted">None.</p> : <ul className="list">{priv.requests.map((r: any) => (
+      <section aria-labelledby="pr-h"><h2 id="pr-h">{tx("account.accountDeletionRequests")}</h2>
+        <p className="small muted">{tx("account.approvingErasesThePersonS")}</p>
+        {priv.requests.length === 0 ? <p className="muted">{tx("account.none")}</p> : <ul className="list">{priv.requests.map((r: any) => (
           <li key={r.requestId}><strong>{r.person}</strong> · {when(r.requestedAt)} · {r.status}{r.reason ? <><br /><span className="small">“{r.reason}”</span></> : null}
-            {r.status === "REQUESTED" ? <> <button className="btn" disabled={busy} onClick={() => { if (confirm(`Erase ${r.person}'s learning data and close the account? This cannot be undone.`)) act(() => post(`/admin/privacy/requests/${r.requestId}/decide`, { approve: true })); }}>Approve and erase</button>{" "}
-              <button className="btn quiet" disabled={busy} onClick={() => act(() => post(`/admin/privacy/requests/${r.requestId}/decide`, { approve: false }))}>Reject</button></> : null}</li>))}</ul>}
+            {r.status === "REQUESTED" ? <> <button className="btn" disabled={busy} onClick={() => { if (confirm(`Erase ${r.person}'s learning data and close the account? This cannot be undone.`)) act(() => post(`/admin/privacy/requests/${r.requestId}/decide`, { approve: true })); }}>{tx("account.approveAndErase")}</button>{" "}
+              <button className="btn quiet" disabled={busy} onClick={() => act(() => post(`/admin/privacy/requests/${r.requestId}/decide`, { approve: false }))}>{tx("account.reject")}</button></> : null}</li>))}</ul>}
       </section>
     </div>
   );
@@ -330,14 +331,14 @@ export function AdminBillingPage() {
 export function PlatformPage() {
   const [res, setRes] = useState<any>(); const [act, err, busy] = useAct();
   return (
-    <div className="page"><h1>Platform</h1>
+    <div className="page"><h1>{tx("account.platform")}</h1>
       <AiAdminCard />
       <TaxSettings />
       <PlanPrices />
       <LegalNotices />
-      <section aria-labelledby="rt-h"><h2 id="rt-h">Data retention</h2>
-        <p>Deletes expired sessions, old reset links, cached AI replies, old outbox messages and old security events across every institute. The periods are placeholders until the privacy review confirms them.</p>
-        <button className="btn" disabled={busy} onClick={() => act(async () => setRes(await post<any>("/admin/retention/run")))}>Run the retention job now</button>
+      <section aria-labelledby="rt-h"><h2 id="rt-h">{tx("account.dataRetention")}</h2>
+        <p>{tx("account.deletesExpiredSessionsOldReset")}</p>
+        <button className="btn" disabled={busy} onClick={() => act(async () => setRes(await post<any>("/admin/retention/run")))}>{tx("account.runTheRetentionJobNow")}</button>
         <ErrorNote error={err} />
         {res ? <ul className="list" role="status">{Object.entries(res.deleted).map(([k, v]) => <li key={k}>{k}: {String(v)}</li>)}</ul> : null}
       </section>
@@ -347,25 +348,25 @@ export function PlatformPage() {
 
 function TaxSettings() {
   const [tax, e, reload] = useLoad(() => get<any>("/admin/tax"), []); const [act, err, busy] = useAct(reload); const [f, setF] = useState<any>(null); const [ok, setOk] = useState(false);
-  if (e) return <ErrorNote error={e} />; if (!tax) return <Loading what="Loading tax settings" />;
+  if (e) return <ErrorNote error={e} />; if (!tax) return <Loading what={tx("account.loadingTaxSettings")} />;
   const form = f ?? { mode: tax.mode === "NOT_CONFIGURED" ? "REGISTERED" : tax.mode, legalName: tax.legalName ?? "", address: tax.address ?? "", gstin: tax.gstin ?? "", sacCode: tax.sacCode ?? "", ratePercent: tax.ratePercent == null ? "" : String(tax.ratePercent) };
   const set = (k: string, v: string) => setF({ ...form, [k]: v });
   return (
-    <section aria-labelledby="tax-h"><h2 id="tax-h">Tax (GST)</h2>
-      <p className="notice">Current: <strong>{tax.mode === "NOT_CONFIGURED" ? "not configured: nothing can be sold outside development" : tax.mode === "NOT_REGISTERED" ? "not GST-registered (receipts without GST)" : `registered, GSTIN ${tax.gstin}, ${tax.ratePercent}% , SAC ${tax.sacCode}, ${tax.state}`}</strong>. {tax.note}</p>
+    <section aria-labelledby="tax-h"><h2 id="tax-h">{tx("account.taxGst")}</h2>
+      <p className="notice">{tx("account.current")}{" "}<strong>{tax.mode === "NOT_CONFIGURED" ? tx("account.notConfiguredNothingCanBe") : tax.mode === "NOT_REGISTERED" ? tx("account.notGstRegisteredReceiptsWithout") : `registered, GSTIN ${tax.gstin}, ${tax.ratePercent}% , SAC ${tax.sacCode}, ${tax.state}`}</strong>. {tax.note}</p>
       <form onSubmit={(e) => { e.preventDefault(); setOk(false); act(async () => { await put("/admin/tax", { ...form, confirm: true }); setF(null); setOk(true); }); }}>
-        <fieldset><legend>Registration</legend>
-          <label><input type="radio" name="taxmode" checked={form.mode === "REGISTERED"} onChange={() => set("mode", "REGISTERED")} /> Registered under GST (tax invoices)</label><br />
-          <label><input type="radio" name="taxmode" checked={form.mode === "NOT_REGISTERED"} onChange={() => set("mode", "NOT_REGISTERED")} /> Not registered (receipts without GST)</label></fieldset>
+        <fieldset><legend>{tx("account.registration")}</legend>
+          <label><input type="radio" name="taxmode" checked={form.mode === "REGISTERED"} onChange={() => set("mode", "REGISTERED")} /> {tx("account.registeredUnderGstTaxInvoices")}</label><br />
+          <label><input type="radio" name="taxmode" checked={form.mode === "NOT_REGISTERED"} onChange={() => set("mode", "NOT_REGISTERED")} /> {tx("account.notRegisteredReceiptsWithoutGst")}</label></fieldset>
         {form.mode === "REGISTERED" ? <>
-          <Field label="Legal name of the business" value={form.legalName} onChange={(v) => set("legalName", v)} />
-          <Field label="Registered address" value={form.address} onChange={(v) => set("address", v)} />
-          <Field label="GSTIN" hint="15 characters; the state is taken from the first two digits" value={form.gstin} onChange={(v) => set("gstin", v.toUpperCase())} />
-          <Field label="SAC code" hint="6 digits starting with 99, as advised by your chartered accountant" inputMode="numeric" value={form.sacCode} onChange={(v) => set("sacCode", v)} />
-          <Field label="GST rate (%)" hint="As advised by your chartered accountant. Prices are entered including GST." value={form.ratePercent} onChange={(v) => set("ratePercent", v)} />
+          <Field label={tx("account.legalNameOfTheBusiness")} value={form.legalName} onChange={(v) => set("legalName", v)} />
+          <Field label={tx("account.registeredAddress")} value={form.address} onChange={(v) => set("address", v)} />
+          <Field label={tx("account.gstinB")} hint={tx("account.charactersTheStateIsTaken")} value={form.gstin} onChange={(v) => set("gstin", v.toUpperCase())} />
+          <Field label={tx("account.sacCode")} hint={tx("account.digitsStartingWithAsAdvised")} inputMode="numeric" value={form.sacCode} onChange={(v) => set("sacCode", v)} />
+          <Field label={tx("account.gstRate")} hint={tx("account.asAdvisedByYourChartered")} value={form.ratePercent} onChange={(v) => set("ratePercent", v)} />
         </> : null}
-        <ErrorNote error={err} />{ok ? <p role="status" className="notice">Saved.</p> : null}
-        <button className="btn" disabled={busy}>Save, confirming these details come from our tax adviser</button>
+        <ErrorNote error={err} />{ok ? <p role="status" className="notice">{tx("account.saved")}</p> : null}
+        <button className="btn" disabled={busy}>{tx("account.saveConfirmingTheseDetailsCome")}</button>
       </form>
     </section>
   );
@@ -373,18 +374,18 @@ function TaxSettings() {
 
 function PlanPrices() {
   const [plans, e, reload] = useLoad(() => get<any>("/admin/plans"), []); const [act, err, busy] = useAct(reload); const [price, setPrice] = useState<Record<string, string>>({});
-  if (e) return <ErrorNote error={e} />; if (!plans) return <Loading what="Loading plans" />;
+  if (e) return <ErrorNote error={e} />; if (!plans) return <Loading what={tx("account.loadingPlans")} />;
   return (
-    <section aria-labelledby="pp-h"><h2 id="pp-h">Plan prices</h2>
-      <p className="small muted">Enter the real price in rupees, including GST if you are registered. Placeholder prices are never sold outside development. Orders already placed keep their amounts.</p>
-      <div className="table-wrap"><table><caption className="visually-hidden">Plans and prices</caption>
-        <thead><tr><th scope="col">Plan</th><th scope="col">Current price</th><th scope="col">Status</th><th scope="col">New price (₹)</th></tr></thead>
+    <section aria-labelledby="pp-h"><h2 id="pp-h">{tx("account.planPrices")}</h2>
+      <p className="small muted">{tx("account.enterTheRealPriceIn")}</p>
+      <div className="table-wrap"><table><caption className="visually-hidden">{tx("account.plansAndPrices")}</caption>
+        <thead><tr><th scope="col">{tx("account.plan")}</th><th scope="col">{tx("account.currentPrice")}</th><th scope="col">{tx("account.status")}</th><th scope="col">{tx("account.newPrice")}</th></tr></thead>
         <tbody>{plans.plans.filter((p: any) => p.audience !== "FREE").map((p: any) => (
-          <tr key={p.id}><td>{p.name}</td><td>₹{(p.priceMinor / 100).toLocaleString("en-IN")}</td><td>{p.priceConfirmed ? "Confirmed" : "Placeholder"}</td>
+          <tr key={p.id}><td>{p.name}</td><td>₹{(p.priceMinor / 100).toLocaleString("en-IN")}</td><td>{p.priceConfirmed ? tx("account.confirmed") : tx("account.placeholder")}</td>
             <td><form onSubmit={(e) => { e.preventDefault(); act(() => put(`/admin/plans/${p.id}`, { priceMinor: Math.round(Number(price[p.id]) * 100), confirm: true })); }}>
-              <label className="visually-hidden" htmlFor={`price-${p.id}`}>New price for {p.name} in rupees</label>
+              <label className="visually-hidden" htmlFor={`price-${p.id}`}>{tx("account.newPriceFor")}{" "}{p.name} {tx("account.inRupees")}</label>
               <input id={`price-${p.id}`} inputMode="decimal" value={price[p.id] ?? ""} onChange={(e) => setPrice({ ...price, [p.id]: e.target.value })} style={{ width: "8rem" }} />{" "}
-              <button className="btn quiet" disabled={busy || !(Number(price[p.id]) >= 1)}>Confirm price</button></form></td></tr>))}</tbody></table></div>
+              <button className="btn quiet" disabled={busy || !(Number(price[p.id]) >= 1)}>{tx("account.confirmPrice")}</button></form></td></tr>))}</tbody></table></div>
       <ErrorNote error={err} />
     </section>
   );
@@ -393,19 +394,19 @@ function PlanPrices() {
 function LegalNotices() {
   const [cur, e, reload] = useLoad(() => get<any>("/legal/notices"), []); const [act, err, busy] = useAct(reload);
   const [f, setF] = useState({ kind: "TERMS", version: "", url: "https://", summary: "" }); const [reviewed, setReviewed] = useState(false);
-  if (e) return <ErrorNote error={e} />; if (!cur) return <Loading what="Loading notices" />;
+  if (e) return <ErrorNote error={e} />; if (!cur) return <Loading what={tx("account.loadingNotices")} />;
   return (
-    <section aria-labelledby="ln-h"><h2 id="ln-h">Legal notices</h2>
-      <ul className="list">{(["TERMS", "PRIVACY", "GUARDIAN"] as const).map((k) => <li key={k}>{k === "TERMS" ? "Terms of use" : k === "PRIVACY" ? "Privacy notice" : "Guardian consent notice"}: {cur.notices[k] ? <><a href={cur.notices[k].url} target="_blank" rel="noopener noreferrer">version {cur.notices[k].version}</a></> : <strong>none published (a draft placeholder is used)</strong>}</li>)}</ul>
+    <section aria-labelledby="ln-h"><h2 id="ln-h">{tx("account.legalNotices")}</h2>
+      <ul className="list">{(["TERMS", "PRIVACY", "GUARDIAN"] as const).map((k) => <li key={k}>{k === "TERMS" ? tx("account.termsOfUse") : k === "PRIVACY" ? tx("account.privacyNotice") : tx("account.guardianConsentNotice")}: {cur.notices[k] ? <><a href={cur.notices[k].url} target="_blank" rel="noopener noreferrer">{tx("account.version")}{" "}{cur.notices[k].version}</a></> : <strong>{tx("account.nonePublishedADraftPlaceholder")}</strong>}</li>)}</ul>
       <form onSubmit={(e) => { e.preventDefault(); act(async () => { await post("/admin/legal-notices", { ...f, legallyReviewed: reviewed }); setF({ kind: f.kind, version: "", url: "https://", summary: "" }); setReviewed(false); }); }}>
-        <div className="field"><label htmlFor="ln-kind">Notice</label><select id="ln-kind" value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })}><option value="TERMS">Terms of use</option><option value="PRIVACY">Privacy notice</option><option value="GUARDIAN">Guardian consent notice</option></select></div>
-        <Field label="Version" hint="For example 2026-11. Never reused." value={f.version} onChange={(v) => setF({ ...f, version: v })} />
-        <Field label="Address of the published text" value={f.url} onChange={(v) => setF({ ...f, url: v })} />
-        <Field label="Short summary" value={f.summary} onChange={(v) => setF({ ...f, summary: v })} />
-        <p><label><input type="checkbox" checked={reviewed} onChange={(e) => setReviewed(e.target.checked)} /> This text has been reviewed by our legal adviser</label></p>
-        <p className="small muted">Publishing a new guardian notice version means minors need fresh consent from a parent or guardian.</p>
+        <div className="field"><label htmlFor="ln-kind">{tx("account.notice")}</label><select id="ln-kind" value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })}><option value="TERMS">{tx("account.termsOfUse")}</option><option value="PRIVACY">{tx("account.privacyNotice")}</option><option value="GUARDIAN">{tx("account.guardianConsentNotice")}</option></select></div>
+        <Field label={tx("account.versionB")} hint={tx("account.forExampleNeverReused")} value={f.version} onChange={(v) => setF({ ...f, version: v })} />
+        <Field label={tx("account.addressOfThePublishedText")} value={f.url} onChange={(v) => setF({ ...f, url: v })} />
+        <Field label={tx("account.shortSummary")} value={f.summary} onChange={(v) => setF({ ...f, summary: v })} />
+        <p><label><input type="checkbox" checked={reviewed} onChange={(e) => setReviewed(e.target.checked)} /> {tx("account.thisTextHasBeenReviewed")}</label></p>
+        <p className="small muted">{tx("account.publishingANewGuardianNotice")}</p>
         <ErrorNote error={err} />
-        <button className="btn" disabled={busy || !reviewed || !f.version || f.summary.length < 10}>Publish notice</button>
+        <button className="btn" disabled={busy || !reviewed || !f.version || f.summary.length < 10}>{tx("account.publishNotice")}</button>
       </form>
     </section>
   );
@@ -417,13 +418,13 @@ function BirthDates() {
   if (e) return <ErrorNote error={e} />; if (!users) return null;
   const students = (users.users ?? []).filter((u: any) => (u.roles ?? []).includes("STUDENT"));
   return (
-    <section aria-labelledby="dob-h"><h2 id="dob-h">Students' dates of birth</h2>
-      <p className="small muted">Students under 18, and students with no date recorded, need consent from a linked parent or guardian before they can use learning features where that rule is switched on. The date is not shown to teachers.</p>
+    <section aria-labelledby="dob-h"><h2 id="dob-h">{tx("account.studentsDatesOfBirth")}</h2>
+      <p className="small muted">{tx("account.studentsUnderAndStudentsWith")}</p>
       <form onSubmit={(e) => { e.preventDefault(); setMsg(undefined); act(async () => { const r = await put<any>(`/admin/users/${uid}/date-of-birth`, { dateOfBirth: dob || null }); setMsg(r.dateOfBirthRecorded ? (r.adult ? "Recorded: adult, no guardian consent needed." : "Recorded: under 18, guardian consent needed.") : "Date of birth cleared."); }); }}>
-        <div className="field"><label htmlFor="dob-student">Student</label><select id="dob-student" value={uid} onChange={(e) => setUid(e.target.value)}><option value="">Choose a student</option>{students.map((u: any) => <option key={u.id} value={u.id}>{u.name} ({u.email})</option>)}</select></div>
-        <div className="field"><label htmlFor="dob-date">Date of birth</label><input id="dob-date" type="date" value={dob} onChange={(e) => setDob(e.target.value)} /></div>
+        <div className="field"><label htmlFor="dob-student">{tx("account.student")}</label><select id="dob-student" value={uid} onChange={(e) => setUid(e.target.value)}><option value="">{tx("account.chooseAStudent")}</option>{students.map((u: any) => <option key={u.id} value={u.id}>{u.name} ({u.email})</option>)}</select></div>
+        <div className="field"><label htmlFor="dob-date">{tx("account.dateOfBirth")}</label><input id="dob-date" type="date" value={dob} onChange={(e) => setDob(e.target.value)} /></div>
         <ErrorNote error={err} />{msg ? <p role="status" className="notice">{msg}</p> : null}
-        <button className="btn quiet" disabled={busy || !uid}>{dob ? "Save date of birth" : "Clear date of birth"}</button>
+        <button className="btn quiet" disabled={busy || !uid}>{dob ? tx("account.saveDateOfBirth") : tx("account.clearDateOfBirth")}</button>
       </form>
     </section>
   );
@@ -435,18 +436,18 @@ export function GuardianNeededPage() {
   const pending = (links?.links ?? []).filter((l: any) => l.status === "PENDING");
   return (
     <main className="page" id="main" style={{ padding: "2rem", maxWidth: "44rem" }}>
-      <h1>A parent or guardian needs to agree first</h1>
-      <p>Because you are under 18 (or your date of birth has not been recorded by your institute), a parent or guardian must give consent before you use NEETIITPro.</p>
-      <ol><li>Your parent or guardian signs in with their own parent account and asks to link to you (Family access).</li>
-        <li>You approve their request below.</li>
-        <li>They open <strong>Account and privacy</strong> and give consent for you.</li></ol>
-      <p className="small muted">If you are 18 or older, ask your institute administrator to record your date of birth.</p>
-      {e ? <ErrorNote error={e} /> : !links ? <Loading /> : pending.length === 0 ? <p className="empty">No link request from a parent yet.</p> :
-        <ul className="list">{pending.map((l: any) => <li key={l.id}>{l.parentName ?? l.parentEmail ?? "A parent"} asks to link to your account{" "}
-          <button className="btn" disabled={busy} onClick={() => act(() => post(`/me/parent-links/${l.id}/decision`, { approve: true }))}>Approve</button>{" "}
-          <button className="btn quiet" disabled={busy} onClick={() => act(() => post(`/me/parent-links/${l.id}/decision`, { approve: false }))}>Decline</button></li>)}</ul>}
+      <h1>{tx("account.aParentOrGuardianNeeds")}</h1>
+      <p>{tx("account.becauseYouAreUnderOr")}</p>
+      <ol><li>{tx("account.yourParentOrGuardianSigns")}</li>
+        <li>{tx("account.youApproveTheirRequestBelow")}</li>
+        <li>{tx("account.theyOpen")}{" "}<strong>{tx("account.accountAndPrivacy")}</strong> {tx("account.andGiveConsentForYou")}</li></ol>
+      <p className="small muted">{tx("account.ifYouAreOrOlder")}</p>
+      {e ? <ErrorNote error={e} /> : !links ? <Loading /> : pending.length === 0 ? <p className="empty">{tx("account.noLinkRequestFromA")}</p> :
+        <ul className="list">{pending.map((l: any) => <li key={l.id}>{l.parentName ?? l.parentEmail ?? tx("account.aParent")} {tx("account.asksToLinkToYour")}{" "}
+          <button className="btn" disabled={busy} onClick={() => act(() => post(`/me/parent-links/${l.id}/decision`, { approve: true }))}>{tx("account.approve")}</button>{" "}
+          <button className="btn quiet" disabled={busy} onClick={() => act(() => post(`/me/parent-links/${l.id}/decision`, { approve: false }))}>{tx("account.decline")}</button></li>)}</ul>}
       <ErrorNote error={err} />
-      <p><button className="btn quiet" onClick={() => location.reload()}>I have consent now: check again</button>{" "}<button className="btn quiet" onClick={signOut}>Sign out</button></p>
+      <p><button className="btn quiet" onClick={() => location.reload()}>{tx("account.iHaveConsentNowCheck")}</button>{" "}<button className="btn quiet" onClick={signOut}>{tx("account.signOut")}</button></p>
     </main>
   );
 }

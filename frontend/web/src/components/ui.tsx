@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ApiError } from "../api";
+import { tx } from "../i18n";
 
 type Katex = typeof import("katex").default;
 let katexPromise: Promise<Katex> | null = null;
@@ -30,8 +31,8 @@ export interface FigureData { id: string; title: string; svg?: string; omitted?:
 /** Figures are rendered through <img> so any script inside an SVG can never execute. */
 export function Figure({ f }: { f: FigureData }) {
   if (f.omitted || !f.svg) return (
-    <figure className="fig"><p className="analogy" style={{ margin: 0 }}><strong>Figure not loaded (text-first mode).</strong> {f.altText}</p>
-      <figcaption><strong>{f.title}.</strong> {f.caption} <span className="muted">Turn off text-first mode in your study profile to see the picture.</span></figcaption></figure>
+    <figure className="fig"><p className="analogy" style={{ margin: 0 }}><strong>{tx("ui.figureNotLoadedTextFirst")}</strong> {f.altText}</p>
+      <figcaption><strong>{f.title}.</strong> {f.caption} <span className="muted">{tx("ui.turnOffTextFirstMode")}</span></figcaption></figure>
   );
   const src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(f.svg);
   return (
@@ -39,7 +40,7 @@ export function Figure({ f }: { f: FigureData }) {
       <img src={src} alt={f.altText} />
       <figcaption>
         <strong>{f.title}.</strong> {f.caption} {f.unitsNote ? <span>{f.unitsNote} </span> : null}
-        <span className="muted">Source: {f.attribution}. {f.license}.</span>
+        <span className="muted">{tx("ui.source")}{" "}{f.attribution}. {f.license}.</span>
       </figcaption>
     </figure>
   );
@@ -57,8 +58,8 @@ export function ErrorNote({ error }: { error: unknown }) {
 }
 
 export function DemoTag({ status }: { status?: string }) {
-  if (status === "HUMAN_REVIEWED") return <span className="tag ok">Reviewed</span>;
-  return <span className="tag demo" title="Original demo content written for development. Not yet checked by a subject expert.">Demo, review pending</span>;
+  if (status === "HUMAN_REVIEWED") return <span className="tag ok">{tx("ui.reviewed")}</span>;
+  return <span className="tag demo" title={tx("ui.originalDemoContentWrittenFor")}>{tx("ui.demoReviewPending")}</span>;
 }
 
 /** Generic async loader hook: returns [data, error, reload]. */
@@ -97,10 +98,10 @@ export function QuestionInputs(props: {
     const v = answer && "value" in answer ? answer.value : "";
     return (
       <div className="field">
-        <label htmlFor={`num-${q.id}`}>Your answer (a number)</label>
+        <label htmlFor={`num-${q.id}`}>{tx("ui.yourAnswerANumber")}</label>
         <input id={`num-${q.id}`} type="text" inputMode="decimal" autoComplete="off" value={v} disabled={disabled}
                onChange={(e) => onChange(e.target.value.trim() === "" ? null : { value: e.target.value })} aria-describedby={`num-help-${q.id}`} />
-        <p className="hint-text" id={`num-help-${q.id}`}>Use digits, a decimal point and a minus sign if needed, for example 34.6 or -1.5.</p>
+        <p className="hint-text" id={`num-help-${q.id}`}>{tx("ui.useDigitsADecimalPoint")}</p>
       </div>
     );
   }
@@ -112,7 +113,7 @@ export function QuestionInputs(props: {
   };
   return (
     <fieldset className="options">
-      <legend>{multi ? "Select all correct options" : "Choose one option"}</legend>
+      <legend>{multi ? tx("ui.selectAllCorrectOptions") : tx("ui.chooseOneOption")}</legend>
       {q.options.map((o) => {
         const fbCls = feedback ? (feedback.key.has(o.id) ? " correct" : selected.includes(o.id) ? " wrong" : "") : "";
         return (
@@ -120,8 +121,8 @@ export function QuestionInputs(props: {
             <input type={multi ? "checkbox" : "radio"} name={`q-${q.id}`} value={o.id} checked={selected.includes(o.id)} disabled={disabled} onChange={() => toggle(o.id)} />
             <span>
               <b>{o.id}.</b> {o.text}
-              {feedback && feedback.key.has(o.id) ? <span className="why"><strong>Correct option.</strong></span> : null}
-              {feedback && !feedback.key.has(o.id) && feedback.notes[o.id] ? <span className="why">{selected.includes(o.id) ? "Your choice. " : ""}{feedback.notes[o.id]}</span> : null}
+              {feedback && feedback.key.has(o.id) ? <span className="why"><strong>{tx("ui.correctOption")}</strong></span> : null}
+              {feedback && !feedback.key.has(o.id) && feedback.notes[o.id] ? <span className="why">{selected.includes(o.id) ? (tx("ui.yourChoice") + " ") : ""}{feedback.notes[o.id]}</span> : null}
             </span>
           </label>
         );

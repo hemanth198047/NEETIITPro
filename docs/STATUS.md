@@ -2,6 +2,12 @@
 
 **Tests on the final build (fresh databases):** backend 250/250; browser 47/47, twice in a row; mobile equation parser 3/3; design tokens up to date; web and mobile typecheck; Android and iOS bundles; API contract 345/345. **Not run:** any phone, real AI, real email, ClamAV or OCR, screen readers. NEETIITPro is still **not ready to launch** for the reasons under "What only people, accounts or devices can do now".
 
+## Update 8, part A: the last non-Spring gaps (built and tested locally)
+- **All web pages translatable (CNT-09):** the text of every remaining page (Study, Account, Dashboard and family pages, Notebook, profile and diagnostic, and every teacher, institute, content-team and platform page) now comes from interface strings: about 1,760 new strings, moved by `scripts/i18n-extract.mjs` (TypeScript compiler, not text search). An approved Hindi or Telugu string replaces the English at once; anything not yet translated stays English. Still English: messages written by the server (notes, errors), some lists defined in code (for example the names of event types), and every string until a translator writes and a second person approves it.
+- **Tests and calendar on the phone:** the mobile app now has the timed test runner (instructions and declaration, paper language and English alongside, NTA palette states kept on the server, Save and next / Mark for review and next / Clear response, passages, paired-paper notice, autosave, server clock, submit confirmation, results with released solutions) and a Calendar screen (suggested times around busy hours, weekly timetable add and delete). Typechecked and bundled only; never run on a phone.
+- **Doubt photos read for teachers (DBT-01):** "Read text from photo" sends the photo to the configured OCR service and keeps the machine-read text with the photo, labelled as such; a text-only AI model then gets that text in its draft. Needs `OCR_PROVIDER=http` (tested against a fake only).
+- **AI language help for students (AI-02):** "Explain (AI, not reviewed)" on practice questions and lesson sections, in simpler English, Hindi or Telugu. You asked for it after my note: it is its own switch (off by default), never during a test, never gives the answer before the student has answered, cites the text it explains, and always says it was not checked by a teacher; students can report a reply.
+
 ## Update 7, batch 1 (built and tested locally)
 1. **Group assignments (TCH-01):** a test can be assigned to one group of a class; only its members see it, can start it or appear in its gradebook. A group with assigned work cannot be deleted (that would widen the audience).
 2. **Remedial work (TCH-01):** from a class assignment, students below a chosen % get fresh questions (never from the original test, easiest first) on the concepts where they lost most marks, as a new group with its own assignment. Preview first; audited.
@@ -61,12 +67,8 @@
 - Browser: **42 passed, 0 failed**, twice in a row (re-runnable).
 - Web typecheck and build, mobile typecheck and Android/iOS bundles, API contract (320 routes), and 15 production-mode start-up checks: all passed (`docs/TEST_REPORT.md`).
 
-## Coding still open (honest list after update 7)
-- Page translation: the Study, Account, Dashboard, Notebook and all staff pages still have English-only text (menus are translatable).
-- The timed-test runner and the calendar are web-only; mobile has lessons, practice, plan, offline and study tools.
-- OCR/handwriting reading of doubt photos for teachers (only an AI model that reads images can describe them today).
-- Spring Boot migration and generated typed API clients (ARC-04): a design choice; the plain-Java backend works and is tested.
-- Learner-facing AI language help: not built on purpose (see batch 2 above).
+## Coding still open (after update 8 part A)
+- Spring Boot rewrite (ARC-04): in progress as part B of update 8.
 
 ## What only people, accounts or devices can do now
 1. **Content:** write or license, review and translate the lessons, questions and mock tests for every objective; enter and verify the official 2027 syllabi and exam profiles (`docs/LAUNCH.md`).

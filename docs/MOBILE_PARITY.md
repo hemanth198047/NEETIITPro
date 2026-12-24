@@ -27,7 +27,7 @@ Legend: **Yes** built and tested at least on one side; **Partial**; **No** not b
 | Figures (exact SVG) with alt text | Yes | Yes (react-native-svg) |
 | Quick / deeper lesson views, flashcards, recall check | Yes | Partial: standard view and recall check only |
 | Topic practice with hints, confidence, distractor feedback | Yes | Partial: answers and feedback; confidence capture online and offline |
-| Timed tests, palette, review, submit, results, repair plan | Yes (CBT: NTA palette states, language switch, keypad, paired papers) | **No** (tests are web-only for now) |
+| Timed tests, palette, review, submit, results | Yes (CBT: NTA palette states, language switch, keypad, paired papers) | Yes since update 8 (same rules; the phone's own number keyboard instead of an on-screen keypad; no repair plan screen) (typechecked only) |
 | Study profile / onboarding, baseline check | Yes | **No** (use web first) |
 | Today's plan, revision due, mark done | Yes | Partial: view and mark done; skip/move/change need web |
 | Error notebook (own cause classification) | Yes | Yes |
@@ -65,3 +65,7 @@ Android: install Android Studio and JDK 17+, then `cd frontend/mobile && npm ci 
 - Offline: storage screen (sizes, expiry, remove one or all, rejected answers) and background sync (expo-background-task 57.0.24, expo-task-manager 57.0.24; also syncs when the app returns to the foreground). Typechecked and bundled only.
 - The theme comes from the shared token file (`packages/design-tokens`), and high contrast now follows dark mode.
 - Not on mobile: the test runner (web only), calendar/timetable, email confirmation, AI drafts.
+
+## Update 8
+- Timed tests (instructions, language, palette states, autosave, submit, results) and a Calendar screen (suggested times, weekly timetable). Typechecked and bundled only.
+

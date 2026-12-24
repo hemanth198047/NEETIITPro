@@ -31,8 +31,6 @@ import org.apache.pdfbox.text.PDFTextStripper;
  */
 public final class PdfImportModule {
   static final int MAX_BYTES = 15 * 1024 * 1024, MAX_PAGES = 60, MAX_QUESTIONS = 200;
-  private static volatile String ocrUrl = null, ocrKey = null;
-  private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
 
   private final Db db;
   private final IdentityModule id;
@@ -41,19 +39,8 @@ public final class PdfImportModule {
 
   public void register(Http http) { http.route("POST", "/api/v1/studio/import/pdf", this::importPdf); }
 
-  /** OCR_PROVIDER none|http with OCR_URL (https, or http only to this machine) and OCR_API_KEY. Invalid settings stop start-up. */
-  public static void configure(String provider, String url, String key) {
-    String p = provider == null || provider.isBlank() ? "none" : provider.trim();
-    if (p.equals("none")) { ocrUrl = null; Providers.register("ocr", "none", false, "PDF pages without a text layer are reported, not read"); return; }
-    if (!p.equals("http")) throw new IllegalStateException("OCR_PROVIDER must be none or http");
-    if (url == null || url.isBlank()) throw new IllegalStateException("OCR_URL is required for OCR_PROVIDER=http");
-    URI u;
-    try { u = URI.create(url.trim()); } catch (IllegalArgumentException e) { throw new IllegalStateException("OCR_URL is not a valid URL"); }
-    boolean local = u.getHost() != null && (u.getHost().equals("localhost") || u.getHost().equals("127.0.0.1"));
-    if (!"https".equals(u.getScheme()) && !("http".equals(u.getScheme()) && local)) throw new IllegalStateException("OCR_URL must use https (http is allowed only to localhost)");
-    ocrUrl = url.trim(); ocrKey = key == null || key.isBlank() ? null : key.trim();
-    Providers.register("ocr", "http", true, "Pages without a text layer are sent to the configured OCR service; results are drafts for review");
-  }
+  /** Kept for existing callers: the OCR settings now live in {@link Ocr}, shared with doubt photos. */
+  public static void configure(String provider, String url, String key) { Ocr.configure(provider, url, key); }
 
   record Page(int number, String text, String source) {}
 
@@ -97,7 +84,7 @@ public final class PdfImportModule {
         strip.setStartPage(i); strip.setEndPage(i);
         String text = strip.getText(doc).replace("\r", "").strip();
         if (text.replaceAll("\\s", "").length() >= 20) { out.add(new Page(i, text, "TEXT_LAYER")); continue; }
-        String ocr = ocrUrl == null ? null : ocr(new PDFRenderer(doc), i - 1);
+        String ocr = Ocr.enabled() ? ocr(new PDFRenderer(doc), i - 1) : null;
         out.add(ocr == null ? new Page(i, text, "NEEDS_OCR") : new Page(i, ocr.strip(), "OCR"));
       }
       return out;
@@ -105,20 +92,12 @@ public final class PdfImportModule {
     } catch (java.io.IOException e) { throw new ApiException(400, "PDF_UNREADABLE", "The PDF could not be read (" + e.getClass().getSimpleName() + "). Try re-saving it as PDF."); }
   }
 
-  /** Renders one page at 200 dpi and asks the OCR service for its text: POST {imageBase64, mime, languages} → {text}. */
+  /** Renders one page at 200 dpi and asks the OCR service for its text. */
   private static String ocr(PDFRenderer r, int pageIndex) {
     try {
       var img = r.renderImageWithDPI(pageIndex, 200, ImageType.GRAY);
       var png = new ByteArrayOutputStream(); javax.imageio.ImageIO.write(img, "png", png);
-      ObjectNode req = Json.obj().put("imageBase64", Base64.getEncoder().encodeToString(png.toByteArray())).put("mime", "image/png");
-      req.putArray("languages").add("en").add("hi").add("te");
-      var hb = HttpRequest.newBuilder(URI.create(ocrUrl)).timeout(Duration.ofSeconds(60)).header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(Json.write(req)));
-      if (ocrKey != null) hb.header("Authorization", "Bearer " + ocrKey);
-      var res = HTTP.send(hb.build(), HttpResponse.BodyHandlers.ofString());
-      if (res.statusCode() / 100 != 2) { Providers.failure("ocr", "HTTP " + res.statusCode()); return null; }
-      String text = Json.parse(res.body()).path("text").asText(null);
-      Providers.success("ocr");
-      return text;
+      return Ocr.read(png.toByteArray(), "image/png");
     } catch (Exception e) { Providers.failure("ocr", e.getClass().getSimpleName()); return null; }
   }
 

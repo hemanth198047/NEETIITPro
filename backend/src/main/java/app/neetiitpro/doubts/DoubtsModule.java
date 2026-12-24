@@ -39,6 +39,7 @@ public final class DoubtsModule {
     http.route("POST", "/api/v1/doubts/{did}/messages/{mid}/report", this::report);
     http.route("POST", "/api/v1/doubts/{did}/messages/{mid}/hide", this::hide);
     http.route("GET", "/api/v1/doubts/attachments/{aid}", this::attachment);
+    http.route("POST", "/api/v1/doubts/attachments/{aid}/read-text", this::readText);
   }
 
   private Object setSubjects(Http.Ctx ctx) throws Exception {
@@ -160,6 +161,31 @@ public final class DoubtsModule {
       if (!canSee(c, p, d) || (a.bool("hidden") && !p.has(Role.INSTITUTE_ADMIN))) throw ApiException.notFound("Attachment");
       return Json.obj().put("contentType", a.str("content_type")).put("dataBase64", Base64.getEncoder().encodeToString((byte[]) a.get("data")));
     });
+  }
+
+  /**
+   * DBT-01: teachers can ask for the text in a student's photo (typed or handwritten) to be machine-read by the configured OCR
+   * service. The result is stored with the photo, labelled as machine-read, and never shown to other students.
+   */
+  private Object readText(Http.Ctx ctx) {
+    Principal p = id.require(ctx).require(Role.TEACHER, Role.INSTITUTE_ADMIN);
+    UUID aid = IdentityModule.parseUuid(ctx.param("aid"));
+    Db.Row a = db.tx(c -> {
+      var r = Db.one(c, "SELECT a.id, a.doubt_id, a.content_type, a.data, a.ocr_text, a.ocr_at, m.hidden FROM doubt_attachments a JOIN doubt_messages m ON m.id = a.message_id WHERE a.id = ?", aid).orElseThrow(() -> ApiException.notFound("Attachment"));
+      var d = Db.one(c, "SELECT * FROM doubts WHERE id = ?", r.uuid("doubt_id")).orElseThrow();
+      if (!canSee(c, p, d) || (r.bool("hidden") && !p.has(Role.INSTITUTE_ADMIN))) throw ApiException.notFound("Attachment");
+      return r;
+    });
+    ObjectNode out = Json.obj().put("machineRead", true).put("note", "Read by an OCR service. Handwriting, symbols and equations are often misread: check against the photo.");
+    if (a.get("ocr_at") != null) return out.put("text", a.str("ocr_text")).put("cached", true);
+    if (!app.neetiitpro.platform.Ocr.enabled()) throw new ApiException(409, "OCR_NOT_CONFIGURED", "No OCR service is configured for this installation, so photos cannot be read automatically.");
+    String text = app.neetiitpro.platform.Ocr.read((byte[]) a.get("data"), a.str("content_type")); // outside any transaction: a network call
+    if (text == null) throw new ApiException(503, "OCR_FAILED", "The OCR service could not read this photo right now. Try again later.");
+    String clean = text.strip(); if (clean.length() > 8000) clean = clean.substring(0, 8000);
+    final String stored = clean;
+    db.tx(c -> { Db.update(c, "UPDATE doubt_attachments SET ocr_text = ?, ocr_at = now() WHERE id = ?", stored, aid);
+      Db.audit(c, p.tenantId(), p.userId(), "doubt.photo_read", "DOUBT", a.str("doubt_id"), Json.obj().put("attachment", aid.toString()).put("characters", stored.length())); return null; });
+    return out.put("text", stored).put("cached", false);
   }
 
   // ------------------------------------------------------------------ replies, status changes

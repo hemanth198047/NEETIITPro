@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { tx } from "../i18n";
 
 /** Lesson media blocks. Every one has a text form (alt text, transcript, text alternative) so nothing depends on seeing or hearing. */
 export function ImageBlock({ b }: { b: any }) {
-  if (b.missing || !b.src) return <p className="notice warn">An image in this lesson is unavailable.</p>;
+  if (b.missing || !b.src) return <p className="notice warn">{tx("media.anImageInThisLesson")}</p>;
   return <figure className="media"><img src={b.src} alt={b.alt ?? ""} loading="lazy" />{b.caption ? <figcaption className="small">{b.caption}</figcaption> : null}</figure>;
 }
 
@@ -11,21 +12,20 @@ export function VideoBlock({ b }: { b: any }) {
     <figure className="media">
       <figcaption><strong>{b.title}</strong></figcaption>
       <video controls preload="metadata" src={b.url}>
-        {b.captionsUrl ? <track kind="captions" src={b.captionsUrl} srcLang="en" label="English" default /> : null}
-        Your browser can't play this video. The transcript below has everything it says.
-      </video>
-      <details><summary>Transcript</summary><p style={{ whiteSpace: "pre-wrap" }}>{b.transcript}</p></details>
+        {b.captionsUrl ? <track kind="captions" src={b.captionsUrl} srcLang="en" label={tx("media.english")} default /> : null}
+        {tx("media.yourBrowserCanTPlay")}</video>
+      <details><summary>{tx("media.transcript")}</summary><p style={{ whiteSpace: "pre-wrap" }}>{b.transcript}</p></details>
     </figure>
   );
 }
 
 export function AudioBlock({ b }: { b: any }) {
-  if (b.missing || !b.src) return <p className="notice warn">An audio clip in this lesson is unavailable.</p>;
+  if (b.missing || !b.src) return <p className="notice warn">{tx("media.anAudioClipInThis")}</p>;
   return (
     <figure className="media">
       {b.title ? <figcaption><strong>{b.title}</strong></figcaption> : null}
       <audio controls preload="none" src={b.src} />
-      <details><summary>Transcript</summary><p style={{ whiteSpace: "pre-wrap" }}>{b.transcript}</p></details>
+      <details><summary>{tx("media.transcript")}</summary><p style={{ whiteSpace: "pre-wrap" }}>{b.transcript}</p></details>
     </figure>
   );
 }
@@ -50,15 +50,15 @@ export function ProjectileSim({ b }: { b: any }) {
     <div className="field"><label htmlFor={ids[i]}>{label}: {v} {unit}</label><input id={ids[i]} type="range" min={min} max={max} step={step} value={v} onChange={(e) => set(Number(e.target.value))} /></div>);
   return (
     <figure className="sim">
-      <figcaption><strong>{b.title ?? "Projectile simulation"}</strong><br /><span className="small">{b.textAlternative}</span></figcaption>
+      <figcaption><strong>{b.title ?? tx("media.projectileSimulation")}</strong><br /><span className="small">{b.textAlternative}</span></figcaption>
       <canvas ref={canvas} width={640} height={300} role="img" aria-label={`Path of a projectile launched at ${u} m/s and ${ang} degrees: range ${R.toFixed(1)} m, highest point ${H.toFixed(1)} m.`} />
       <div className="row">
         {slider(0, "Launch speed", u, setU, 1, 60, 1, "m/s")}
         {slider(1, "Angle", ang, setAng, 5, 85, 1, "degrees")}
         {slider(2, "Gravity", g, setG, 1.6, 25, 0.1, "m/s²")}
       </div>
-      <p aria-live="polite">Time of flight <strong>{T.toFixed(2)} s</strong>, range <strong>{R.toFixed(1)} m</strong>, highest point <strong>{H.toFixed(1)} m</strong>.</p>
-      <p className="small muted">Level ground, no air resistance. Notice the range is greatest near 45 degrees and the same for angles that add up to 90.</p>
+      <p aria-live="polite">{tx("media.timeOfFlight")}{" "}<strong>{T.toFixed(2)} s</strong>{tx("media.range")}{" "}<strong>{R.toFixed(1)} m</strong>{tx("media.highestPoint")}{" "}<strong>{H.toFixed(1)} m</strong>.</p>
+      <p className="small muted">{tx("media.levelGroundNoAirResistance")}</p>
     </figure>
   );
 }

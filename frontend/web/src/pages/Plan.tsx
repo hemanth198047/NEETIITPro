@@ -5,7 +5,7 @@ import { Link } from "../router";
 import { applyAccessibility } from "../auth";
 import { PlanCalendar, TimetableEditor } from "../components/PlanCalendar";
 import { Tabs } from "../components/kit";
-import { Key, useI18n } from "../i18n";
+import { Key, useI18n, tx } from "../i18n";
 
 const KIND: Record<string, Key> = { REVISION: "plan.kindRevise", REPAIR: "plan.kindRepair", LESSON: "plan.kindLesson", TEST: "plan.kindTest" };
 const CAUSE: Record<string, string> = { KNOWLEDGE_GAP: "I did not know it", MISCONCEPTION: "I believed something wrong", CALCULATION: "Calculation slip", READING: "Misread the question", TIME_PRESSURE: "Ran out of time", GUESSING: "I guessed" };
@@ -24,28 +24,28 @@ export function ProfileForm({ initial, onSaved }: { initial?: any; onSaved(): vo
     catch (x) { setErr(x); }
   };
   return (
-    <form onSubmit={save} aria-labelledby="pf-h"><h2 id="pf-h">Your study profile</h2>
-      <p className="lede">This lets the plan fit your real week. You can change it any time.</p>
+    <form onSubmit={save} aria-labelledby="pf-h"><h2 id="pf-h">{tx("plan.yourStudyProfile")}</h2>
+      <p className="lede">{tx("plan.thisLetsThePlanFit")}</p>
       <div className="row">
-        <Field label="Exam you are preparing for">{(id) => <select id={id} value={f.examTrack} onChange={(e) => u("examTrack", e.target.value)}><option value="NEET_UG">NEET (UG)</option><option value="JEE_MAIN_P1">JEE Main (B.E./B.Tech)</option><option value="JEE_ADVANCED">JEE Advanced</option><option value="NEET_AND_JEE">Both NEET and JEE</option></select>}</Field>
-        <Field label="Exam year">{(id) => <input id={id} type="text" inputMode="numeric" value={f.targetYear} onChange={(e) => u("targetYear", e.target.value)} style={{ maxWidth: "7rem" }} />}</Field>
-        <Field label="Where are you now">{(id) => <select id={id} value={f.classLevel} onChange={(e) => u("classLevel", e.target.value)}><option value="CLASS_11">Class 11</option><option value="CLASS_12">Class 12</option><option value="DROP_YEAR">Repeating / drop year</option></select>}</Field>
-        <Field label="Language">{(id) => <select id={id} value={f.preferredLanguage} onChange={(e) => u("preferredLanguage", e.target.value)}><option value="en">English</option><option value="hi">Hindi</option><option value="te">Telugu</option></select>}</Field>
+        <Field label={tx("plan.examYouArePreparingFor")}>{(id) => <select id={id} value={f.examTrack} onChange={(e) => u("examTrack", e.target.value)}><option value="NEET_UG">{tx("plan.neetUg")}</option><option value="JEE_MAIN_P1">{tx("plan.jeeMainBEB")}</option><option value="JEE_ADVANCED">{tx("plan.jeeAdvanced")}</option><option value="NEET_AND_JEE">{tx("plan.bothNeetAndJee")}</option></select>}</Field>
+        <Field label={tx("plan.examYear")}>{(id) => <input id={id} type="text" inputMode="numeric" value={f.targetYear} onChange={(e) => u("targetYear", e.target.value)} style={{ maxWidth: "7rem" }} />}</Field>
+        <Field label={tx("plan.whereAreYouNow")}>{(id) => <select id={id} value={f.classLevel} onChange={(e) => u("classLevel", e.target.value)}><option value="CLASS_11">{tx("plan.class")}</option><option value="CLASS_12">{tx("plan.classB")}</option><option value="DROP_YEAR">{tx("plan.repeatingDropYear")}</option></select>}</Field>
+        <Field label={tx("plan.language")}>{(id) => <select id={id} value={f.preferredLanguage} onChange={(e) => u("preferredLanguage", e.target.value)}><option value="en">{tx("plan.english")}</option><option value="hi">{tx("plan.hindi")}</option><option value="te">{tx("plan.telugu")}</option></select>}</Field>
       </div>
       <div className="row">
-        <Field label="Hours you can study in a week">{(id) => <input id={id} type="text" inputMode="numeric" value={f.weeklyStudyHours} onChange={(e) => u("weeklyStudyHours", e.target.value)} style={{ maxWidth: "7rem" }} />}</Field>
-        <Field label="Study days per week">{(id) => <input id={id} type="text" inputMode="numeric" value={f.studyDaysPerWeek} onChange={(e) => u("studyDaysPerWeek", e.target.value)} style={{ maxWidth: "7rem" }} />}</Field>
-        <Field label="Your exam date (optional)">{(id) => <input id={id} type="date" value={f.targetExamDate} onChange={(e) => u("targetExamDate", e.target.value)} />}</Field>
+        <Field label={tx("plan.hoursYouCanStudyIn")}>{(id) => <input id={id} type="text" inputMode="numeric" value={f.weeklyStudyHours} onChange={(e) => u("weeklyStudyHours", e.target.value)} style={{ maxWidth: "7rem" }} />}</Field>
+        <Field label={tx("plan.studyDaysPerWeek")}>{(id) => <input id={id} type="text" inputMode="numeric" value={f.studyDaysPerWeek} onChange={(e) => u("studyDaysPerWeek", e.target.value)} style={{ maxWidth: "7rem" }} />}</Field>
+        <Field label={tx("plan.yourExamDateOptional")}>{(id) => <input id={id} type="date" value={f.targetExamDate} onChange={(e) => u("targetExamDate", e.target.value)} />}</Field>
       </div>
-      <p className="hint-text">Enter the date yourself and check it against the official schedule. School and coaching hours should be left out of your study hours.</p>
-      <Field label="Your goal in your own words (optional)">{(id) => <textarea id={id} rows={2} value={f.goalNote} onChange={(e) => u("goalNote", e.target.value)} style={{ maxWidth: "36rem" }} />}</Field>
-      <div className="row"><Field label="I usually study from (optional)">{(id) => <input id={id} type="time" value={f.studyFrom} onChange={(e) => u("studyFrom", e.target.value)} />}</Field><Field label="until">{(id) => <input id={id} type="time" value={f.studyTo} onChange={(e) => u("studyTo", e.target.value)} />}</Field></div>
-      <p className="hint-text">With study hours (and a school or coaching timetable, on the Plan page), each day's plan fits the time you really have, and items get suggested times.</p>
-      <div className="row"><Field label="Quiet hours start (optional)">{(id) => <input id={id} type="time" value={f.quietStart} onChange={(e) => u("quietStart", e.target.value)} />}</Field><Field label="Quiet hours end">{(id) => <input id={id} type="time" value={f.quietEnd} onChange={(e) => u("quietEnd", e.target.value)} />}</Field></div>
-      <fieldset className="options"><legend>Accessibility preferences (optional)</legend>
+      <p className="hint-text">{tx("plan.enterTheDateYourselfAnd")}</p>
+      <Field label={tx("plan.yourGoalInYourOwn")}>{(id) => <textarea id={id} rows={2} value={f.goalNote} onChange={(e) => u("goalNote", e.target.value)} style={{ maxWidth: "36rem" }} />}</Field>
+      <div className="row"><Field label={tx("plan.iUsuallyStudyFromOptional")}>{(id) => <input id={id} type="time" value={f.studyFrom} onChange={(e) => u("studyFrom", e.target.value)} />}</Field><Field label={tx("plan.until")}>{(id) => <input id={id} type="time" value={f.studyTo} onChange={(e) => u("studyTo", e.target.value)} />}</Field></div>
+      <p className="hint-text">{tx("plan.withStudyHoursAndA")}</p>
+      <div className="row"><Field label={tx("plan.quietHoursStartOptional")}>{(id) => <input id={id} type="time" value={f.quietStart} onChange={(e) => u("quietStart", e.target.value)} />}</Field><Field label={tx("plan.quietHoursEnd")}>{(id) => <input id={id} type="time" value={f.quietEnd} onChange={(e) => u("quietEnd", e.target.value)} />}</Field></div>
+      <fieldset className="options"><legend>{tx("plan.accessibilityPreferencesOptional")}</legend>
         {[["largeText", "Larger text"], ["reducedMotion", "Reduce motion"], ["highContrast", "Higher contrast"], ["textFirst", "Text-first, lighter pages"]].map(([k, t]) => <label key={k} className="opt" style={{ maxWidth: "24rem" }}><input type="checkbox" checked={!!f.accessibility[k]} onChange={(e) => u("accessibility", { ...f.accessibility, [k]: e.target.checked })} /><span>{t}</span></label>)}
-        <p className="hint-text">These apply as soon as you save, on every page. Text-first mode leaves out figures to save data; their descriptions are still shown. Browser and device settings also apply.</p></fieldset>
-      <button className="btn">Save profile</button><ErrorNote error={err} />
+        <p className="hint-text">{tx("plan.theseApplyAsSoonAs")}</p></fieldset>
+      <button className="btn">{tx("plan.saveProfile")}</button><ErrorNote error={err} />
     </form>
   );
 }
@@ -55,19 +55,19 @@ export function DiagnosticPage() {
   const [d, e, reload] = useLoad(() => get<any>("/diagnostic"), []);
   const [answer, setAnswer] = useState<Answer>(null); const [conf, setConf] = useState(""); const [fb, setFb] = useState<any>(null); const [err, setErr] = useState<unknown>(); const [t0] = useState(Date.now());
   if (e) return <ErrorNote error={e} />;
-  if (!d) return <Loading what="Preparing your baseline check" />;
-  if (d.complete) return <div className="page"><h1>Baseline check</h1><div className="notice ok"><p>You have answered one question in each of the {d.total} topics. Your plan now uses this starting point.</p></div><p><Link className="btn" to="/plan">Go to today's plan</Link></p><p className="small muted">{d.note}</p></div>;
+  if (!d) return <Loading what={tx("plan.preparingYourBaselineCheck")} />;
+  if (d.complete) return <div className="page"><h1>{tx("plan.baselineCheck")}</h1><div className="notice ok"><p>{tx("plan.youHaveAnsweredOneQuestion")}{" "}{d.total} {tx("plan.topicsYourPlanNowUses")}</p></div><p><Link className="btn" to="/plan">{tx("plan.goToTodaySPlan")}</Link></p><p className="small muted">{d.note}</p></div>;
   const q: ClientQuestion = d.question;
   const submit = async () => { setErr(undefined); try { setFb(await post("/practice/answer", { questionId: q.id, clientEventId: uuid(), answer, confidence: conf || null, hintsUsed: 0, timeMs: Date.now() - t0 })); } catch (x) { setErr(x); } };
   return (
-    <div className="page"><h1>Baseline check</h1>
-      <p className="lede">One question per topic, {d.done} of {d.total} done. There is no pass or fail; it only tells the plan where to start. {d.note}</p>
+    <div className="page"><h1>{tx("plan.baselineCheck")}</h1>
+      <p className="lede">{tx("plan.oneQuestionPerTopic")}{" "}{d.done} {tx("plan.of")}{" "}{d.total} {tx("plan.doneThereIsNoPass")}{" "}{d.note}</p>
       <ErrorNote error={err} />
       <section className="question" aria-labelledby="dq"><p className="stem" id="dq">{q.stem}</p>
         <QuestionInputs q={q} answer={answer} onChange={setAnswer} disabled={!!fb} feedback={fb ? { key: new Set(fb.optionFeedback.filter((o: any) => o.isCorrect).map((o: any) => o.id)), notes: Object.fromEntries(fb.optionFeedback.map((o: any) => [o.id, o.explanation])) } : undefined} />
-        {!fb ? <><fieldset className="options"><legend>How sure are you?</legend><div className="confidence">{[["LOW", "Guessing"], ["MEDIUM", "Fairly sure"], ["HIGH", "Certain"]].map(([v, t]) => <label key={v}><input type="radio" name="dc" checked={conf === v} onChange={() => setConf(v)} />{t}</label>)}</div></fieldset>
-          <button className="btn" disabled={answer === null} onClick={submit}>Check answer</button></> :
-          <div aria-live="polite"><p><strong>{fb.outcome.includes("CORRECT") ? "Correct." : "Not correct."}</strong> {fb.solution}</p><button className="btn" onClick={() => { setFb(null); setAnswer(null); setConf(""); reload(); }}>Next topic</button></div>}
+        {!fb ? <><fieldset className="options"><legend>{tx("plan.howSureAreYou")}</legend><div className="confidence">{[["LOW", "Guessing"], ["MEDIUM", "Fairly sure"], ["HIGH", "Certain"]].map(([v, t]) => <label key={v}><input type="radio" name="dc" checked={conf === v} onChange={() => setConf(v)} />{t}</label>)}</div></fieldset>
+          <button className="btn" disabled={answer === null} onClick={submit}>{tx("plan.checkAnswer")}</button></> :
+          <div aria-live="polite"><p><strong>{fb.outcome.includes("CORRECT") ? tx("plan.correct") : tx("plan.notCorrect")}</strong> {fb.solution}</p><button className="btn" onClick={() => { setFb(null); setAnswer(null); setConf(""); reload(); }}>{tx("plan.nextTopic")}</button></div>}
       </section>
     </div>
   );
@@ -127,7 +127,7 @@ export function PlanPage() {
           <p className="small muted">{t("plan.budget", { daily: plan.dailyMinutes, usable: plan.usableMinutes, planned: plan.plannedMinutes, breaks: plan.breakMinutes })}{plan.daysToExam != null ? " " + t("plan.daysToExam", { n: plan.daysToExam }) + " " + plan.examDateNote : ""}</p>
           {plan.items.length === 0 ? <p className="empty">{t("plan.nothing")} {plan.note}</p> :
             <ul className="list">{plan.items.map((it: any) => <ItemRow key={it.id} it={it} onChanged={reload} />)}</ul>}
-          {plan.deferred.length ? <details className="check"><summary>{t("plan.deferred", { n: plan.deferred.length })}</summary><ul>{plan.deferred.map((d: any, i: number) => <li key={i}>{d.title} ({d.minutes} min). {d.why}</li>)}</ul></details> : null}
+          {plan.deferred.length ? <details className="check"><summary>{t("plan.deferred", { n: plan.deferred.length })}</summary><ul>{plan.deferred.map((d: any, i: number) => <li key={i}>{d.title} ({d.minutes} {tx("plan.min")}{" "}{d.why}</li>)}</ul></details> : null}
           <p className="small muted">{t("plan.rules")} {plan.algorithmVersion}. {plan.note}</p>
         </>)}
       <h2>{t("plan.dueRevision")}</h2>
@@ -155,8 +155,8 @@ function Outcomes() {
     ["Consistency across tests", o.consistencyAcrossMocks.meanPercentOfMarks != null ? `Average ${o.consistencyAcrossMocks.meanPercentOfMarks}% of marks, varying by about ${o.consistencyAcrossMocks.spreadPercentPoints} points` : `${o.consistencyAcrossMocks.testsCounted} test(s) so far`, o.consistencyAcrossMocks.meaning],
   ];
   return (
-    <section aria-labelledby="out-h"><h2 id="out-h">Your progress signals</h2>
-      <div className="table-wrap"><table><thead><tr><th scope="col">Signal</th><th scope="col">Now</th><th scope="col">What it means</th></tr></thead><tbody>{rows.map(([a, b, c]) => <tr key={a}><th scope="row">{a}</th><td>{b}</td><td className="small">{c}</td></tr>)}</tbody></table></div>
+    <section aria-labelledby="out-h"><h2 id="out-h">{tx("plan.yourProgressSignals")}</h2>
+      <div className="table-wrap"><table><thead><tr><th scope="col">{tx("plan.signal")}</th><th scope="col">{tx("plan.now")}</th><th scope="col">{tx("plan.whatItMeans")}</th></tr></thead><tbody>{rows.map(([a, b, c]) => <tr key={a}><th scope="row">{a}</th><td>{b}</td><td className="small">{c}</td></tr>)}</tbody></table></div>
       <p className="small muted">{o.caution}</p></section>
   );
 }
@@ -169,25 +169,25 @@ export function NotebookPage() {
   const save = async (id: number, entry: any) => { setErr(undefined); const dr = drafts[id] ?? { cause: entry.cause ?? "", note: entry.note ?? "" }; try { await post(`/notebook/${id}`, { cause: dr.cause || null, note: dr.note || null }); reload(); } catch (x) { setErr(x); } };
   const review = async (id: number) => { setErr(undefined); try { await post(`/notebook/${id}/review`); reload(); } catch (x) { setErr(x); } };
   return (
-    <div className="page"><h1>Error notebook</h1>
-      <p className="lede">Wrong answers collect here. Say why each one went wrong; patterns show what to work on. “Suggested” is only a guess from how you answered. Your own choice is what counts.</p>
+    <div className="page"><h1>{tx("plan.errorNotebook")}</h1>
+      <p className="lede">{tx("plan.wrongAnswersCollectHereSay")}</p>
       <ErrorNote error={e ?? err} />
-      <div className="field" style={{ maxWidth: "14rem" }}><label htmlFor="nbs">Show</label><select id="nbs" value={show} onChange={(x) => setShow(x.target.value)}><option value="">All</option><option value="open">Not reviewed yet</option></select></div>
+      <div className="field" style={{ maxWidth: "14rem" }}><label htmlFor="nbs">{tx("plan.show")}</label><select id="nbs" value={show} onChange={(x) => setShow(x.target.value)}><option value="">{tx("plan.all")}</option><option value="open">{tx("plan.notReviewedYet")}</option></select></div>
       {!d ? <Loading /> : (
         <>
-          {Object.keys(d.byCause).length ? <p className="small"><strong>Your pattern:</strong> {Object.entries(d.byCause).map(([k, v]) => `${CAUSE[k]}: ${v}`).join("; ")}</p> : null}
-          {d.entries.length === 0 ? <p className="empty">No wrong answers recorded yet. Answers from tests whose solutions are still held back appear here once they are released.</p> :
+          {Object.keys(d.byCause).length ? <p className="small"><strong>{tx("plan.yourPattern")}</strong> {Object.entries(d.byCause).map(([k, v]) => `${CAUSE[k]}: ${v}`).join("; ")}</p> : null}
+          {d.entries.length === 0 ? <p className="empty">{tx("plan.noWrongAnswersRecordedYet")}</p> :
             <ul className="list">{d.entries.map((n: any) => { const dr = drafts[n.id] ?? { cause: n.cause ?? "", note: n.note ?? "" }; return (
               <li key={n.id} style={{ display: "block" }}>
-                <div className="title">{n.conceptTitle} <span className="small muted">({n.source === "TEST" ? "from a test" : "from practice"}{n.outcome === "CONFIDENTLY_WRONG" ? ", you were sure" : ""})</span></div>
+                <div className="title">{n.conceptTitle} <span className="small muted">({n.source === "TEST" ? tx("plan.fromATest") : tx("plan.fromPractice")}{n.outcome === "CONFIDENTLY_WRONG" ? tx("plan.youWereSure") : ""})</span></div>
                 <p style={{ margin: ".25rem 0", maxWidth: "46rem" }}>{n.stem}</p>
                 <div className="row" style={{ alignItems: "flex-end" }}>
-                  <div className="field"><label htmlFor={`c-${n.id}`}>Why did it go wrong?{n.suggestedCause && !n.cause ? ` (suggested: ${CAUSE[n.suggestedCause]})` : ""}</label>
-                    <select id={`c-${n.id}`} value={dr.cause} onChange={(x) => setDrafts({ ...drafts, [n.id]: { ...dr, cause: x.target.value } })}><option value="">Not sure yet</option>{Object.entries(CAUSE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
-                  <div className="field"><label htmlFor={`n-${n.id}`}>Note to yourself</label><input id={`n-${n.id}`} type="text" value={dr.note} onChange={(x) => setDrafts({ ...drafts, [n.id]: { ...dr, note: x.target.value } })} style={{ maxWidth: "22rem" }} /></div>
-                  <button className="btn quiet" onClick={() => save(n.id, n)}>Save</button>
-                  <Link className="btn quiet" to={`/practice?concept=${encodeURIComponent(n.conceptCode)}`}>Try fresh questions</Link>
-                  {!n.reviewed ? <button className="btn quiet" onClick={() => review(n.id)}>Mark reviewed</button> : <span className="tag ok">Reviewed</span>}
+                  <div className="field"><label htmlFor={`c-${n.id}`}>{tx("plan.whyDidItGoWrong")}{n.suggestedCause && !n.cause ? ` (suggested: ${CAUSE[n.suggestedCause]})` : ""}</label>
+                    <select id={`c-${n.id}`} value={dr.cause} onChange={(x) => setDrafts({ ...drafts, [n.id]: { ...dr, cause: x.target.value } })}><option value="">{tx("plan.notSureYet")}</option>{Object.entries(CAUSE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+                  <div className="field"><label htmlFor={`n-${n.id}`}>{tx("plan.noteToYourself")}</label><input id={`n-${n.id}`} type="text" value={dr.note} onChange={(x) => setDrafts({ ...drafts, [n.id]: { ...dr, note: x.target.value } })} style={{ maxWidth: "22rem" }} /></div>
+                  <button className="btn quiet" onClick={() => save(n.id, n)}>{tx("plan.save")}</button>
+                  <Link className="btn quiet" to={`/practice?concept=${encodeURIComponent(n.conceptCode)}`}>{tx("plan.tryFreshQuestions")}</Link>
+                  {!n.reviewed ? <button className="btn quiet" onClick={() => review(n.id)}>{tx("plan.markReviewed")}</button> : <span className="tag ok">{tx("plan.reviewed")}</span>}
                 </div></li>); })}</ul>}
         </>)}
     </div>

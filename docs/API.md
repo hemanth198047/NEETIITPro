@@ -73,6 +73,7 @@ Conventions
 | POST | `/admin/users/{uid}/roles` | Curriculum | session |
 | POST | `/admin/users/{uid}/status` | Curriculum | session |
 | POST | `/ai/doubts/{did}/suggest` | AI | session |
+| POST | `/ai/explain` | AI | session |
 | POST | `/ai/interactions/{iid}/report` | AI | session |
 | POST | `/ai/plan/explain` | AI | session |
 | POST | `/ai/question-draft` | AI | session |
@@ -137,6 +138,7 @@ Conventions
 | GET | `/doubts` | Doubts | session |
 | POST | `/doubts` | Doubts | session |
 | GET | `/doubts/attachments/{aid}` | Doubts | session |
+| POST | `/doubts/attachments/{aid}/read-text` | Doubts | session |
 | GET | `/doubts/stats` | Doubts | session |
 | GET | `/doubts/{did}` | Doubts | session |
 | POST | `/doubts/{did}/escalate` | Doubts | session |

@@ -4,10 +4,10 @@ import { get, post, SUBJECT_NAME, uuid } from "../api";
 import { Answer, ClientQuestion, DemoTag, ErrorNote, Loading, QuestionInputs } from "../components/ui";
 import { Link, query } from "../router";
 import { ReportProblem } from "../components/ReportProblem";
-import { TutorPanel } from "../components/Ai";
+import { ExplainButton, TutorPanel } from "../components/Ai";
 import { AltMethods, BookmarkButton, QuickNote } from "../components/StudyBits";
 import { QuestionText } from "../components/Cbt";
-import { Key, useI18n } from "../i18n";
+import { Key, useI18n, tx } from "../i18n";
 
 type PQ = ClientQuestion & { previousYear?: string | null };
 interface Feedback {
@@ -85,7 +85,7 @@ export function PracticePage() {
       <p className="lede">{concept ? t("practice.ledeTopic") : t("practice.ledeMixed")} {t("practice.ledeFresh")}</p>
       <div className="row">
         <div className="field"><label htmlFor="plang">{t("common.contentLanguage")}</label>
-          <select id="plang" value={lang} onChange={(e) => { seen.current = []; setLang(e.target.value); }}><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="te">తెలుగు (Telugu)</option></select></div>
+          <select id="plang" value={lang} onChange={(e) => { seen.current = []; setLang(e.target.value); }}><option value="en">{tx("practice.english")}</option><option value="hi">{tx("practice.hindi")}</option><option value="te">{tx("practice.telugu")}</option></select></div>
         {lang !== "en" ? <label className="check"><input type="checkbox" checked={bilingual} onChange={(e) => setBilingual(e.target.checked)} /> {t("cbt.showEnglish")}</label> : null}
       </div>
       <ErrorNote error={error} />
@@ -108,6 +108,7 @@ export function PracticePage() {
           <QuestionInputs q={q} answer={answer} onChange={setAnswer} disabled={!!fb}
             feedback={fb ? { key: new Set(fb.optionFeedback.filter((o) => o.isCorrect).map((o) => o.id)), notes: Object.fromEntries(fb.optionFeedback.map((o) => [o.id, o.explanation])) } : undefined} />
 
+          <ExplainButton key={"x" + q.id} questionId={q.id} />
           <TutorPanel key={q.id} questionId={q.id} />
           {fb ? <ClarityAsk key={"c" + q.id} itemType="QUESTION" itemId={q.id} /> : null}
           {hints.length ? (

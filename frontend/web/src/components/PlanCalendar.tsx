@@ -2,7 +2,7 @@ import { useState } from "react";
 import { del, get, post } from "../api";
 import { ErrorNote, Loading, useLoad } from "./ui";
 import { useAct } from "./kit";
-import { useI18n } from "../i18n";
+import { useI18n, tx } from "../i18n";
 
 /** LRN-01/03: the next days as time blocks around school, coaching and the student's own blocks, with pinning and an .ics export. */
 const DAYS = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -64,7 +64,7 @@ export function TimetableEditor() {
           <div className="field"><label htmlFor="tt-d">{t("plan.day")}</label><select id="tt-d" value={f.dayOfWeek} onChange={(e) => setF({ ...f, dayOfWeek: e.target.value })}>{DAYS.slice(1).map((n, i) => <option key={n} value={i + 1}>{n}</option>)}</select></div>
           <div className="field"><label htmlFor="tt-s">{t("plan.from")}</label><input id="tt-s" type="time" value={f.start} onChange={(e) => setF({ ...f, start: e.target.value })} /></div>
           <div className="field"><label htmlFor="tt-e">{t("plan.to")}</label><input id="tt-e" type="time" value={f.end} onChange={(e) => setF({ ...f, end: e.target.value })} /></div>
-          <div className="field"><label htmlFor="tt-k">{t("plan.kind")}</label><select id="tt-k" value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })}><option value="SCHOOL">School</option><option value="COACHING">Coaching</option><option value="TRAVEL">Travel</option><option value="OTHER">Other</option></select></div>
+          <div className="field"><label htmlFor="tt-k">{t("plan.kind")}</label><select id="tt-k" value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })}><option value="SCHOOL">{tx("cal.school")}</option><option value="COACHING">{tx("cal.coaching")}</option><option value="TRAVEL">{tx("cal.travel")}</option><option value="OTHER">{tx("cal.other")}</option></select></div>
           <div className="field"><label htmlFor="tt-l">{t("plan.label")}</label><input id="tt-l" type="text" maxLength={60} value={f.label} onChange={(e) => setF({ ...f, label: e.target.value })} /></div>
         </div>
         <button className="btn" disabled={busy || !f.label.trim()} onClick={() => act(async () => { await post("/me/timetable", { ...f, dayOfWeek: Number(f.dayOfWeek) }); setF({ ...f, label: "" }); })}>{t("plan.addWeekly")}</button>

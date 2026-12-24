@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from "react";
-import { I18nProvider, Key, LANGS, Lang, useI18n } from "./i18n";
+import { I18nProvider, Key, LANGS, Lang, useI18n, tx } from "./i18n";
 import { get } from "./api";
 import { AuthProvider, useAuth } from "./auth";
 import { ROLE_NAME } from "./api";
@@ -84,7 +84,7 @@ function Shell({ children, path }: { children: React.ReactNode; path: string }) 
   return (
     <div className="shell">
       <a className="skip" href="#main">{t("shell.skip")}</a>
-      <nav className="nav" aria-label="Main" data-open={open}>
+      <nav className="nav" aria-label={tx("app.main")} data-open={open}>
         <button className="btn quiet menu-btn" aria-expanded={open} onClick={() => setOpen(!open)}>{t("shell.menu")}</button>
         {brand?.logoUrl ? <img className="brand-logo" src={brand.logoUrl} alt={brand.logoAlt ?? me?.tenant.name ?? ""} /> : null}
         <p className="brand">NEETIITPro</p>
@@ -113,11 +113,11 @@ function Routes({ path }: { path: string }) {
   if (path.startsWith("/practice")) return has("STUDENT") ? <PracticePage /> : <Denied />;
   if ((m = match("/attempts/:id", path))) return has("STUDENT") ? <AttemptPage id={m.id} /> : <Denied />;
   if (path.startsWith("/tests")) return has("STUDENT") ? <TestsPage /> : <Denied />;
-  if (path.startsWith("/study")) return has("STUDENT") ? <Suspense fallback={<Loading what="Loading" />}><StudyPage /></Suspense> : <Denied />;
-  if (path.startsWith("/community")) return ["STUDENT", "TEACHER", "INSTITUTE_ADMIN"].some(has) ? <Suspense fallback={<Loading what="Loading" />}><CommunityPage /></Suspense> : <Denied />;
-  if (path.startsWith("/support")) return <Suspense fallback={<Loading what="Loading" />}><SupportPage /></Suspense>;
-  if (path.startsWith("/operations")) return has("INSTITUTE_ADMIN") || has("PLATFORM_ADMIN") ? <Suspense fallback={<Loading what="Loading" />}><OperationsPage /></Suspense> : <Denied />;
-  if (path.startsWith("/content-tools")) return [...CONTENT, "PLATFORM_ADMIN"].some(has) ? <Suspense fallback={<Loading what="Loading" />}><ContentToolsPage /></Suspense> : <Denied />;
+  if (path.startsWith("/study")) return has("STUDENT") ? <Suspense fallback={<Loading what={tx("app.loading")} />}><StudyPage /></Suspense> : <Denied />;
+  if (path.startsWith("/community")) return ["STUDENT", "TEACHER", "INSTITUTE_ADMIN"].some(has) ? <Suspense fallback={<Loading what={tx("app.loading")} />}><CommunityPage /></Suspense> : <Denied />;
+  if (path.startsWith("/support")) return <Suspense fallback={<Loading what={tx("app.loading")} />}><SupportPage /></Suspense>;
+  if (path.startsWith("/operations")) return has("INSTITUTE_ADMIN") || has("PLATFORM_ADMIN") ? <Suspense fallback={<Loading what={tx("app.loading")} />}><OperationsPage /></Suspense> : <Denied />;
+  if (path.startsWith("/content-tools")) return [...CONTENT, "PLATFORM_ADMIN"].some(has) ? <Suspense fallback={<Loading what={tx("app.loading")} />}><ContentToolsPage /></Suspense> : <Denied />;
   if (path.startsWith("/plan")) return has("STUDENT") ? <PlanPage /> : <Denied />;
   if (path.startsWith("/diagnostic")) return has("STUDENT") ? <DiagnosticPage /> : <Denied />;
   if (path.startsWith("/doubts")) return has("STUDENT") || has("TEACHER") || has("INSTITUTE_ADMIN") ? <DoubtsPage /> : <Denied />;
@@ -127,8 +127,8 @@ function Routes({ path }: { path: string }) {
   if (path.startsWith("/notebook")) return has("STUDENT") ? <NotebookPage /> : <Denied />;
   if (path.startsWith("/reports")) return has("STUDENT") ? <MyReportsPage /> : <Denied />;
   if (path.startsWith("/family")) return has("STUDENT") || has("PARENT") ? <FamilyPage /> : <Denied />;
-  if (path.startsWith("/teaching")) return ["TEACHER", "INSTITUTE_ADMIN"].some(has) ? <Suspense fallback={<Loading what="Loading" />}><TeacherPage /></Suspense> : <Denied />;
-  if (path.startsWith("/studio")) return ["CONTENT_AUTHOR", "CONTENT_REVIEWER", "CONTENT_APPROVER"].some(has) ? <Suspense fallback={<Loading what="Loading studio" />}><StudioPage /></Suspense> : <Denied />;
+  if (path.startsWith("/teaching")) return ["TEACHER", "INSTITUTE_ADMIN"].some(has) ? <Suspense fallback={<Loading what={tx("app.loading")} />}><TeacherPage /></Suspense> : <Denied />;
+  if (path.startsWith("/studio")) return ["CONTENT_AUTHOR", "CONTENT_REVIEWER", "CONTENT_APPROVER"].some(has) ? <Suspense fallback={<Loading what={tx("app.loadingStudio")} />}><StudioPage /></Suspense> : <Denied />;
   if (path.startsWith("/curriculum")) return <CurriculumPage />;
   if ((m = match("/billing/sandbox/:id", path))) return has("STUDENT") || has("PARENT") ? <SandboxCheckoutPage orderId={m.id} /> : <Denied />;
   if (path.startsWith("/billing")) return has("STUDENT") || has("PARENT") ? <BillingPage /> : <Denied />;
@@ -150,15 +150,16 @@ const Landing = () => {
 
 function Gate() {
   const { me, loading, reload } = useAuth();
+  const { stamp } = useI18n();
   const path = usePath();
-  if (loading) return <Loading what="Starting" />;
+  if (loading) return <Loading what={tx("app.starting")} />;
   const bare = path.split("?")[0];
   if (bare === "/verify-email") return <VerifyEmailPage onDone={() => { if (me) reload(); }} />; // ID-06: works signed in or not
   if (!me) return bare === "/forgot" ? <ForgotPage /> : bare === "/reset" ? <ResetPage /> : <LoginPage />;
   if (me.mustChangePassword) return <ChangePasswordPage onDone={reload} />;
   if (me.mfaEnrollmentRequired) return <MfaRequiredPage onDone={reload} />;
   if (me.guardianConsentRequired) return <GuardianNeededPage />;
-  return <Shell path={path}><Routes path={path} /></Shell>;
+  return <Shell path={path}><Routes key={stamp} path={path} /></Shell>; // re-mounted when the language's strings arrive or change
 }
 
 export function App() { return <I18nProvider><AuthProvider><Gate /></AuthProvider></I18nProvider>; }

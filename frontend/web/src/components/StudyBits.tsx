@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ApiError, del, get, post, put } from "../api";
 import { ErrorNote } from "./ui";
 import { TextField, useAct } from "./kit";
+import { tx } from "../i18n";
 
 type ItemType = "LESSON" | "QUESTION";
 let marks: Promise<Set<string>> | null = null; // one fetch per page load; refreshed after each change
@@ -16,22 +17,22 @@ export function BookmarkButton({ itemType, itemId }: { itemType: ItemType; itemI
     if (on) await del(`/me/bookmarks/${itemType}/${encodeURIComponent(itemId)}`); else await put("/me/bookmarks", { itemType, itemId });
     marks = null; setOn(!on);
   });
-  return <span><button className="btn quiet" aria-pressed={on} disabled={busy} onClick={toggle}>{on ? "★ Bookmarked" : "☆ Bookmark"}</button><ErrorNote error={err} /></span>;
+  return <span><button className="btn quiet" aria-pressed={on} disabled={busy} onClick={toggle}>{on ? tx("bits.bookmarked") : tx("bits.bookmark")}</button><ErrorNote error={err} /></span>;
 }
 
 /** A private note on a lesson or question. Never shared with parents or teachers. */
 export function QuickNote({ itemType, itemId }: { itemType: ItemType; itemId: string }) {
   const [open, setOpen] = useState(false); const [body, setBody] = useState(""); const [saved, setSaved] = useState(false); const [act, err, busy] = useAct();
-  if (!open) return <button className="btn quiet" onClick={() => { setOpen(true); setSaved(false); }}>Add a private note</button>;
+  if (!open) return <button className="btn quiet" onClick={() => { setOpen(true); setSaved(false); }}>{tx("bits.addAPrivateNote")}</button>;
   return (
     <div style={{ flexBasis: "100%" }}>
-      <TextField label="Private note (only you can see it)" value={body} onChange={setBody} multiline maxLength={5000} />
+      <TextField label={tx("bits.privateNoteOnlyYouCan")} value={body} onChange={setBody} multiline maxLength={5000} />
       <ErrorNote error={err} />
       <div className="row">
-        <button className="btn" disabled={busy || !body.trim()} onClick={() => act(async () => { await post("/me/notes", { itemType, itemId, body }); setBody(""); setSaved(true); setOpen(false); })}>Save note</button>
-        <button className="btn quiet" onClick={() => setOpen(false)}>Cancel</button>
+        <button className="btn" disabled={busy || !body.trim()} onClick={() => act(async () => { await post("/me/notes", { itemType, itemId, body }); setBody(""); setSaved(true); setOpen(false); })}>{tx("bits.saveNote")}</button>
+        <button className="btn quiet" onClick={() => setOpen(false)}>{tx("bits.cancel")}</button>
       </div>
-      {saved ? <p className="small" role="status">Saved to your notes.</p> : null}
+      {saved ? <p className="small" role="status">{tx("bits.savedToYourNotes")}</p> : null}
     </div>
   );
 }
@@ -48,8 +49,8 @@ export function AltMethods({ questionId }: { questionId: string }) {
   if (err) return <ErrorNote error={err} />;
   if (!m || m.length === 0) return null;
   return (
-    <details><summary>Other ways to solve it ({m.length})</summary>
-      {m.map((x, i) => <div key={i} className="card"><h4 style={{ margin: 0 }}>{x.methodTitle}</h4><p className="stem">{x.body}</p><p className="small muted">Written by {x.author}; checked by {x.reviewer}.</p></div>)}
+    <details><summary>{tx("bits.otherWaysToSolveIt")}{m.length})</summary>
+      {m.map((x, i) => <div key={i} className="card"><h4 style={{ margin: 0 }}>{x.methodTitle}</h4><p className="stem">{x.body}</p><p className="small muted">{tx("bits.writtenBy")}{" "}{x.author}{tx("bits.checkedBy")}{" "}{x.reviewer}.</p></div>)}
     </details>
   );
 }

@@ -10,6 +10,8 @@ import { applyBackgroundSync, syncOnForeground } from "./src/background";
 import { AnnouncementsBar, BookmarkToggle, StudyScreen } from "./src/study";
 import { registerForPush } from "./src/push";
 import { Equation } from "./src/math";
+import { TestsScreen } from "./src/tests";
+import { CalendarScreen } from "./src/calendar";
 
 import { contrast, contrastDark, dark, light, Theme } from "./src/tokens"; // ARC-03: generated from packages/design-tokens/tokens.json
 
@@ -34,7 +36,7 @@ export default function App() {
     loadSettings().then((st) => applyBackgroundSync(st.backgroundSync)).catch(() => undefined); syncOnForeground(); };
   const [pushNote, setPushNote] = useState("");
   const signOut = async () => { await api("POST", "/auth/logout").catch(() => undefined); await setToken(null); setAuthed(false); setGate("ok"); };
-  const [screen, setScreen] = useState<{ name: "lessons" } | { name: "lesson"; id: string } | { name: "practice"; concept?: string; only?: string } | { name: "study" } | { name: "plan" } | { name: "notebook" } | { name: "offline" } | { name: "settings" } | { name: "notices" }>({ name: "lessons" });
+  const [screen, setScreen] = useState<{ name: "lessons" } | { name: "lesson"; id: string } | { name: "practice"; concept?: string; only?: string } | { name: "study" } | { name: "plan" } | { name: "notebook" } | { name: "offline" } | { name: "settings" } | { name: "notices" } | { name: "tests" } | { name: "calendar" }>({ name: "lessons" });
   useEffect(() => { loadToken().then(async (tok) => { if (tok) { try { await signedIn(); } catch { await setToken(null); } } setReady(true); }); }, []);
   if (!ready) return <SafeAreaView style={[s.fill, { backgroundColor: t.bg }]}><ActivityIndicator accessibilityLabel="Loading" color={t.teal} /></SafeAreaView>;
   return (
@@ -55,7 +57,7 @@ export default function App() {
           <View style={[s.bar, { borderColor: t.rule, backgroundColor: t.surface }]}>
             <Text accessibilityRole="header" style={{ color: t.ink, fontSize: 20, fontWeight: "700" }}>NEETIITPro</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityRole="tablist">
-              {([["Lessons", { name: "lessons" }], ["Practice", { name: "practice" }], ["Today", { name: "plan" }], ["Study", { name: "study" }], ["Notebook", { name: "notebook" }], ["Offline", { name: "offline" }], ["Notices", { name: "notices" }], ["Settings", { name: "settings" }]] as const).map(([l, sc]) => <Btn key={l} t={t} quiet label={l} onPress={() => setScreen(sc as any)} />)}
+              {([["Lessons", { name: "lessons" }], ["Practice", { name: "practice" }], ["Tests", { name: "tests" }], ["Today", { name: "plan" }], ["Calendar", { name: "calendar" }], ["Study", { name: "study" }], ["Notebook", { name: "notebook" }], ["Offline", { name: "offline" }], ["Notices", { name: "notices" }], ["Settings", { name: "settings" }]] as const).map(([l, sc]) => <Btn key={l} t={t} quiet label={l} onPress={() => setScreen(sc as any)} />)}
               <Btn t={t} quiet label="Sign out" onPress={signOut} />
             </ScrollView>
           </View>
@@ -63,6 +65,8 @@ export default function App() {
           {screen.name === "lessons" ? <Lessons t={t} open={(id) => setScreen({ name: "lesson", id })} /> : null}
           {screen.name === "lesson" ? <Lesson t={t} id={screen.id} lite={settings.lite} practice={(c) => setScreen({ name: "practice", concept: c })} /> : null}
           {screen.name === "plan" ? <PlanScreen t={t} /> : null}
+          {screen.name === "tests" ? <TestsScreen t={t} /> : null}
+          {screen.name === "calendar" ? <CalendarScreen t={t} /> : null}
           {screen.name === "notebook" ? <NotebookScreen t={t} /> : null}
           {screen.name === "offline" ? <OfflineScreen t={t} lite={settings.lite} /> : null}
           {screen.name === "settings" ? <SettingsScreen t={t} s={settings} /> : null}
