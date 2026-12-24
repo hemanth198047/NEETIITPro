@@ -1,5 +1,10 @@
 package app.neetiitpro.notices;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -19,6 +24,7 @@ import java.util.regex.Pattern;
  * promises of admission or selection are refused outright; cut-off figures are allowed only when the source is an official
  * exam or counselling website. Learners see published notices until they expire.
  */
+@Controller
 public final class NoticesModule {
   static final ZoneId IST = ZoneId.of("Asia/Kolkata");
   static final Set<String> EXAMS = Set.of("NEET_UG", "JEE_MAIN", "JEE_ADVANCED", "COUNSELLING", "OTHER");
@@ -31,14 +37,6 @@ public final class NoticesModule {
   private final Db db; private final IdentityModule id;
   public NoticesModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/notices", this::live);
-    http.route("GET", "/api/v1/studio/notices", this::staffList);
-    http.route("POST", "/api/v1/studio/notices", this::create);
-    http.route("PUT", "/api/v1/studio/notices/{nid}", this::edit);
-    http.route("POST", "/api/v1/studio/notices/{nid}/publish", this::publish);
-    http.route("POST", "/api/v1/studio/notices/{nid}/close", this::close);
-  }
 
   public static boolean official(String url) {
     try {
@@ -85,7 +83,8 @@ public final class NoticesModule {
     return p;
   }
 
-  private Object create(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/notices")
+  public Object create(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); if (!p.has(Role.CONTENT_AUTHOR) && !p.has(Role.PLATFORM_ADMIN)) throw ApiException.forbidden("Content authors draft notices");
     JsonNode b = ctx.body(); ArrayNode dates = validate(b); UUID nid = UUID.randomUUID(); String url = b.get("sourceUrl").asText().trim();
     db.tx(c -> {
@@ -95,7 +94,8 @@ public final class NoticesModule {
     ctx.status(201); return one(nid, true);
   }
 
-  private Object edit(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/studio/notices/{nid}")
+  public Object edit(Http.Ctx ctx) throws Exception {
     Principal p = staff(ctx); JsonNode b = ctx.body(); ArrayNode dates = validate(b); UUID nid = IdentityModule.parseUuid(ctx.param("nid")); String url = b.get("sourceUrl").asText().trim();
     db.tx(c -> {
       var n = Db.one(c, "SELECT * FROM admission_notices WHERE id = ? FOR UPDATE", nid).orElseThrow(() -> ApiException.notFound("Notice"));
@@ -108,7 +108,8 @@ public final class NoticesModule {
   }
 
   /** The checker confirms they opened the source and that the dates match it; recorded with today's date. */
-  private Object publish(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/notices/{nid}/publish")
+  public Object publish(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); if (!p.has(Role.CONTENT_APPROVER) && !p.has(Role.PLATFORM_ADMIN)) throw ApiException.forbidden("Only approvers publish notices");
     JsonNode b = ctx.body(); UUID nid = IdentityModule.parseUuid(ctx.param("nid"));
     if (!b.path("sourceChecked").asBoolean(false)) throw new ApiException(400, "SOURCE_NOT_CHECKED", "Open the source and confirm every date and fact matches it before publishing");
@@ -125,7 +126,8 @@ public final class NoticesModule {
   }
 
   /** Withdraw a published notice or reject a draft; a reason is always required and shown to staff. */
-  private Object close(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/notices/{nid}/close")
+  public Object close(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); if (!p.has(Role.CONTENT_APPROVER) && !p.has(Role.PLATFORM_ADMIN)) throw ApiException.forbidden("Only approvers withdraw or reject notices");
     String reason = ctx.body().path("reason").asText("").trim(); if (reason.length() < 5) throw ApiException.badRequest("Give a reason (5+ characters)");
     UUID nid = IdentityModule.parseUuid(ctx.param("nid"));
@@ -137,13 +139,15 @@ public final class NoticesModule {
     return one(nid, true);
   }
 
-  private Object staffList(Http.Ctx ctx) throws Exception {
+  @GetMapping("/api/v1/studio/notices")
+  public Object staffList(Http.Ctx ctx) throws Exception {
     staff(ctx);
     return db.tx(c -> { ArrayNode arr = Json.arr(); for (var r : Db.query(c, "SELECT * FROM admission_notices ORDER BY CASE status WHEN 'DRAFT' THEN 0 WHEN 'PUBLISHED' THEN 1 ELSE 2 END, updated_at DESC LIMIT 200")) arr.add(render(c, r, true)); return Json.obj().set("notices", arr); });
   }
 
   /** What learners, parents and teachers see: published and not expired, soonest upcoming date first. */
-  private Object live(Http.Ctx ctx) throws Exception {
+  @GetMapping("/api/v1/notices")
+  public Object live(Http.Ctx ctx) throws Exception {
     id.require(ctx); String exam = ctx.query("exam");
     return db.tx(c -> {
       ArrayNode arr = Json.arr();

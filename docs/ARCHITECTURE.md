@@ -4,7 +4,7 @@
 Browser (React 19 + TS + Vite)          Mobile (Expo / React Native)
           \  HttpOnly cookie                 /  Bearer token (SecureStore)
            v                                 v
-        NEETIITPro backend  (Java 21, one process, JDK HttpServer, JSON API /api/v1 + serves frontend/web/dist)
+        NEETIITPro backend  (Java 21, one process, Spring Boot 4 + Spring MVC on embedded Tomcat, JSON API /api/v1 + serves frontend/web/dist)
    +-----------+-----------+----------+----------+------------+----------+
    | identity  | curriculum| content  | practice | assessment | progress |
    +-----------+-----------+----------+----------+------------+----------+

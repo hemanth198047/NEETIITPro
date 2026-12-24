@@ -1,5 +1,11 @@
 package app.neetiitpro.content;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -16,6 +22,7 @@ import java.util.regex.Pattern;
  * Phase 2 studio operations: version history, revise/rollback, question authoring, duplicate detection, authorised import,
  * rights queue, learner errata, localization scaffold and prerequisite mapping.
  */
+@Controller
 public final class StudioModule {
   private static final Role[] STUDIO = {Role.CONTENT_AUTHOR, Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER};
   private static final Set<String> SUBJECTS = Set.of("PHYSICS", "CHEMISTRY", "BIOLOGY", "MATHEMATICS");
@@ -29,33 +36,11 @@ public final class StudioModule {
 
   public StudioModule(Db db, IdentityModule id, ContentModule content) { this.db = db; this.id = id; this.content = content; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/studio/items/{type}/{id}/versions", this::versions);
-    http.route("POST", "/api/v1/studio/items/{type}/{id}/revise", this::revise);
-    http.route("POST", "/api/v1/studio/items/{type}/{id}/rollback", this::rollback);
-    http.route("GET", "/api/v1/studio/items/{type}/{id}/duplicates", this::duplicates);
-    http.route("POST", "/api/v1/studio/questions", this::createQuestion);
-    http.route("PUT", "/api/v1/studio/questions/{id}", this::updateQuestion);
-    http.route("POST", "/api/v1/studio/import/questions/preview", ctx -> importQuestions(ctx, false));
-    http.route("POST", "/api/v1/studio/import/questions/commit", ctx -> importQuestions(ctx, true));
-    http.route("GET", "/api/v1/studio/rights", this::rightsQueue);
-    http.route("POST", "/api/v1/studio/items/{type}/{id}/rights", this::resolveRights);
-    http.route("POST", "/api/v1/feedback", this::submitFeedback);
-    http.route("GET", "/api/v1/me/feedback", this::myFeedback);
-    http.route("GET", "/api/v1/studio/feedback", this::staffFeedback);
-    http.route("POST", "/api/v1/studio/feedback/{fid}/resolve", this::resolveFeedback);
-    http.route("GET", "/api/v1/studio/languages", this::languages);
-    http.route("GET", "/api/v1/studio/lessons/{id}/translations", this::translations);
-    http.route("PUT", "/api/v1/studio/lessons/{id}/translations/{lang}", this::saveTranslation);
-    http.route("POST", "/api/v1/studio/lessons/{id}/translations/{lang}/transition", this::transitionTranslation);
-    http.route("GET", "/api/v1/glossary", this::glossary);
-    http.route("POST", "/api/v1/studio/glossary", this::proposeTerm);
-    http.route("POST", "/api/v1/studio/glossary/{gid}/approve", this::approveTerm);
-    http.route("GET", "/api/v1/curriculum/concepts", this::concepts);
-    http.route("POST", "/api/v1/studio/concepts/{code}/prerequisites", this::addPrerequisite);
-    http.route("DELETE", "/api/v1/studio/concepts/{code}/prerequisites", this::removePrerequisite);
-    http.route("GET", "/api/v1/studio/dashboard", this::dashboard);
-  }
+  @PostMapping("/api/v1/studio/import/questions/preview")
+  public Object previewImport(Http.Ctx ctx) throws Exception { return importQuestions(ctx, false); }
+  @PostMapping("/api/v1/studio/import/questions/commit")
+  public Object commitImport(Http.Ctx ctx) throws Exception { return importQuestions(ctx, true); }
+
 
   // ------------------------------------------------------------------ versions, revise, rollback
   private static String itemType(Http.Ctx ctx) {
@@ -70,7 +55,8 @@ public final class StudioModule {
     return s;
   }
 
-  private Object versions(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/items/{type}/{id}/versions")
+  public Object versions(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STUDIO);
     String type = itemType(ctx);
     return db.tx(c -> {
@@ -92,7 +78,8 @@ public final class StudioModule {
   }
 
   /** Starts a new draft from a published (or demo-published) item. Learners keep seeing the published version meanwhile. */
-  private Object revise(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/items/{type}/{id}/revise")
+  public Object revise(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR);
     String type = itemType(ctx);
     int expected = ctx.body().path("expectedRowVersion").asInt(-1);
@@ -118,7 +105,8 @@ public final class StudioModule {
   }
 
   /** Points learners back at an earlier workflow-published version. Existing attempts stay pinned to what they started with. */
-  private Object rollback(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/items/{type}/{id}/rollback")
+  public Object rollback(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_APPROVER);
     String type = itemType(ctx);
     int to = ctx.body().path("toVersion").asInt(-1), expected = ctx.body().path("expectedRowVersion").asInt(-1);
@@ -193,7 +181,8 @@ public final class StudioModule {
     return qid;
   }
 
-  private Object createQuestion(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/questions")
+  public Object createQuestion(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR);
     ObjectNode q = questionDoc(ctx.body());
     String source = ctx.body().path("sourceNote").asText("").trim();
@@ -215,7 +204,8 @@ public final class StudioModule {
     });
   }
 
-  private Object updateQuestion(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/studio/questions/{id}")
+  public Object updateQuestion(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR);
     ObjectNode q = questionDoc(ctx.body());
     int expected = ctx.body().path("expectedRowVersion").asInt(-1);
@@ -265,7 +255,8 @@ public final class StudioModule {
     return out;
   }
 
-  private Object duplicates(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/items/{type}/{id}/duplicates")
+  public Object duplicates(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STUDIO);
     if (!ctx.param("type").equalsIgnoreCase("question")) throw ApiException.badRequest("Duplicate detection applies to questions");
     return db.tx(c -> {
@@ -386,7 +377,8 @@ public final class StudioModule {
   private static String abbreviate(String s) { return s.length() > 90 ? s.substring(0, 90) + "…" : s; }
 
   // ------------------------------------------------------------------ rights register and queue
-  private Object rightsQueue(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/rights")
+  public Object rightsQueue(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STUDIO);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -397,7 +389,8 @@ public final class StudioModule {
     });
   }
 
-  private Object resolveRights(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/items/{type}/{id}/rights")
+  public Object resolveRights(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_APPROVER);
     String type = itemType(ctx), status = ctx.body().path("status").asText("");
     String note = ctx.body().path("note").asText("").trim();
@@ -413,7 +406,8 @@ public final class StudioModule {
   }
 
   // ------------------------------------------------------------------ learner errata / feedback
-  private Object submitFeedback(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/feedback")
+  public Object submitFeedback(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx);
     JsonNode b = ctx.body();
     String type = b.path("itemType").asText("").toUpperCase(), itemId = b.path("itemId").asText(""), cat = b.path("category").asText("");
@@ -434,7 +428,8 @@ public final class StudioModule {
     });
   }
 
-  private Object myFeedback(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/feedback")
+  public Object myFeedback(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -447,7 +442,8 @@ public final class StudioModule {
     });
   }
 
-  private Object staffFeedback(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/feedback")
+  public Object staffFeedback(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STUDIO);
     String status = ctx.query("status");
     return db.tx(c -> {
@@ -464,7 +460,8 @@ public final class StudioModule {
     });
   }
 
-  private Object resolveFeedback(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/feedback/{fid}/resolve")
+  public Object resolveFeedback(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(STUDIO);
     String status = ctx.body().path("status").asText(""), note = ctx.body().path("note").asText("").trim();
     if (!List.of("ACKNOWLEDGED", "FIXED", "DISMISSED").contains(status)) throw ApiException.badRequest("status must be ACKNOWLEDGED, FIXED or DISMISSED");
@@ -480,7 +477,8 @@ public final class StudioModule {
   }
 
   // ------------------------------------------------------------------ localization scaffold
-  private Object languages(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/languages")
+  public Object languages(Http.Ctx ctx) {
     id.require(ctx).require(STUDIO);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -489,7 +487,8 @@ public final class StudioModule {
     });
   }
 
-  private Object translations(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/lessons/{id}/translations")
+  public Object translations(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STUDIO);
     return db.tx(c -> {
       var item = content.ownedItem(c, p, "LESSON", ctx.param("id"), false);
@@ -524,7 +523,8 @@ public final class StudioModule {
     if (en.path("flashcards").size() != tr.path("flashcards").size() || en.path("objectives").size() != tr.path("objectives").size()) throw ApiException.badRequest("Objectives and flashcards must match the English counts");
   }
 
-  private Object saveTranslation(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/studio/lessons/{id}/translations/{lang}")
+  public Object saveTranslation(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR);
     String lang = ctx.param("lang");
     JsonNode b = ctx.body();
@@ -545,7 +545,8 @@ public final class StudioModule {
     });
   }
 
-  private Object transitionTranslation(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/lessons/{id}/translations/{lang}/transition")
+  public Object transitionTranslation(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(STUDIO);
     String to = ctx.body().path("to").asText(""), lang = ctx.param("lang");
     return db.tx(c -> {
@@ -565,7 +566,8 @@ public final class StudioModule {
     });
   }
 
-  private Object glossary(Http.Ctx ctx) {
+  @GetMapping("/api/v1/glossary")
+  public Object glossary(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     String lang = ctx.query("lang");
     boolean staff = Arrays.stream(STUDIO).anyMatch(p::has);
@@ -580,7 +582,8 @@ public final class StudioModule {
     });
   }
 
-  private Object proposeTerm(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/glossary")
+  public Object proposeTerm(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR);
     JsonNode b = ctx.body();
     String en = ContentModule.req(b, "termEn"), lang = ContentModule.req(b, "language"), local = ContentModule.req(b, "termLocal");
@@ -593,7 +596,8 @@ public final class StudioModule {
     });
   }
 
-  private Object approveTerm(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/glossary/{gid}/approve")
+  public Object approveTerm(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_REVIEWER);
     long gid; try { gid = Long.parseLong(ctx.param("gid")); } catch (NumberFormatException e) { throw ApiException.notFound("Term"); }
     return db.tx(c -> {
@@ -605,7 +609,8 @@ public final class StudioModule {
   }
 
   // ------------------------------------------------------------------ concepts and prerequisite mapping
-  private Object concepts(Http.Ctx ctx) {
+  @GetMapping("/api/v1/curriculum/concepts")
+  public Object concepts(Http.Ctx ctx) {
     id.require(ctx);
     return db.tx(c -> {
       Map<String, List<String>> req = new HashMap<>();
@@ -619,7 +624,8 @@ public final class StudioModule {
     });
   }
 
-  private Object addPrerequisite(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/concepts/{code}/prerequisites")
+  public Object addPrerequisite(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_APPROVER);
     String code = ctx.param("code"), requires = ctx.body().path("requires").asText("");
     if (code.equals(requires)) throw ApiException.badRequest("A concept cannot require itself");
@@ -640,7 +646,8 @@ public final class StudioModule {
     });
   }
 
-  private Object removePrerequisite(Http.Ctx ctx) {
+  @DeleteMapping("/api/v1/studio/concepts/{code}/prerequisites")
+  public Object removePrerequisite(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.CONTENT_APPROVER);
     String code = ctx.param("code"), requires = ctx.query("requires");
     if (requires == null) throw ApiException.badRequest("requires query parameter is needed");
@@ -653,7 +660,8 @@ public final class StudioModule {
   }
 
   // ------------------------------------------------------------------ dashboard
-  private Object dashboard(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/dashboard")
+  public Object dashboard(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STUDIO);
     return db.tx(c -> {
       boolean platform = content.isPlatformStaff(c, p);

@@ -7,7 +7,7 @@
 - Question keys were checked only by the seed validator and by hand-computation in the lesson text, not by an independent subject reviewer.
 
 ## Software
-- **KI-01 Framework:** plain-Java backend, not Spring Boot (ADR-001).
+- **KI-01 Framework:** RESOLVED in update 8: the web layer is Spring Boot 4 / Spring MVC (ADR-010). Spring Security and Spring Data are not used.
 - **KI-05 No MFA, account recovery, email verification or password reset** (Phase 8).
 - **KI-06 No CSRF token;** protection relies on `SameSite=Strict`, JSON-only content type, and bearer tokens. Review in Phase 8.
 - **KI-07 Planner/diagnostic/revision scheduling absent;** the dashboard says so. Teacher classes, gradebook, doubts and institute reports are absent (Phases 4 and 6).
@@ -23,7 +23,7 @@
 
 ## Added in Phase 2
 - **KI-18 Vendored libraries are old:** `backend/libs` holds the Ubuntu-packaged HikariCP 2.7.9, Jackson 2.14.x, SLF4J 1.7.32 (see THIRD_PARTY_LICENSES.md). They may carry known vulnerabilities; no scanner has been run. Upgrade when Maven Central is reachable (ADR-001 exit).
-- **KI-19 Spring Boot still not adopted** (BLOCKED: Maven Central returns 403 in the build sandbox).
+- **KI-19 Spring Boot still not adopted:** RESOLVED in update 8 (ADR-010). Typed API clients generated from the OpenAPI file are still not built.
 - **KI-20 Versions per save:** every save of a lesson or question creates a new version, and "Start a revision" first copies the published version, so history contains intermediate copies. They are marked as never published and cannot be restored.
 - **KI-21 Duplicate detection** is a word-overlap (Jaccard >= 0.75) linear scan over the visible questions. It catches near-identical wording only, not paraphrases, and will need an index beyond a few thousand questions.
 - **KI-22 Import** supports questions only (CSV/JSON, max 500 rows and 1 MB per request, pasted text). No Markdown/PDF/OCR, lesson or media import. Imported items are never auto-published and need a rights decision by an approver other than the importer.

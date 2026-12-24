@@ -1,5 +1,10 @@
 package app.neetiitpro.assessment;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -16,6 +21,7 @@ import java.util.*;
  * and the combined result (total and per subject) appears only when both papers are final and their solutions released.
  * Raw marks only; no rank, percentile or qualifying cut-off is estimated.
  */
+@Controller
 public final class PairModule {
   private static final Role[] STAFF = {Role.TEACHER, Role.INSTITUTE_ADMIN};
   private final Db db;
@@ -23,13 +29,6 @@ public final class PairModule {
 
   public PairModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("POST", "/api/v1/teacher/test-pairs", this::create);
-    http.route("GET", "/api/v1/teacher/test-pairs", this::list);
-    http.route("DELETE", "/api/v1/teacher/test-pairs/{pid}", this::delete);
-    http.route("GET", "/api/v1/teacher/test-pairs/{pid}/results", this::classResults);
-    http.route("GET", "/api/v1/me/test-pairs", this::mine);
-  }
 
   /** The pair (of this institute, or a platform pair) that a test belongs to, if any. */
   static Optional<Db.Row> pairOf(Connection c, UUID tenant, String testId) throws Exception {
@@ -49,7 +48,8 @@ public final class PairModule {
     pair.ifPresent(r -> n.putObject("pair").put("id", r.str("id")).put("title", r.str("title")).put("paper", r.str("paper1_test_id").equals(testId) ? 1 : 2));
   }
 
-  private Object create(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/teacher/test-pairs")
+  public Object create(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(STAFF);
     JsonNode b = ctx.body();
     String title = b.path("title").asText("").trim(), t1 = b.path("paper1TestId").asText(""), t2 = b.path("paper2TestId").asText("");
@@ -69,7 +69,8 @@ public final class PairModule {
     });
   }
 
-  private Object list(Http.Ctx ctx) {
+  @GetMapping("/api/v1/teacher/test-pairs")
+  public Object list(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STAFF);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -79,7 +80,8 @@ public final class PairModule {
     });
   }
 
-  private Object delete(Http.Ctx ctx) {
+  @DeleteMapping("/api/v1/teacher/test-pairs/{pid}")
+  public Object delete(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STAFF);
     return db.tx(c -> {
       int n = Db.update(c, "DELETE FROM test_pairs WHERE id = ? AND tenant_id = ?", ctx.param("pid"), p.tenantId());
@@ -114,7 +116,8 @@ public final class PairModule {
     return n;
   }
 
-  private Object mine(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/test-pairs")
+  public Object mine(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -129,7 +132,8 @@ public final class PairModule {
     });
   }
 
-  private Object classResults(Http.Ctx ctx) {
+  @GetMapping("/api/v1/teacher/test-pairs/{pid}/results")
+  public Object classResults(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STAFF);
     String cls = ctx.query("classId");
     if (cls == null) throw ApiException.badRequest("classId is required");

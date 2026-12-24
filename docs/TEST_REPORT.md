@@ -1,5 +1,16 @@
 # Test report - updates 7 and 8
 
+## Update 8, part B (Spring Boot) - RAN (2026-12-24, final build, fresh databases)
+| Suite | Result |
+|---|---|
+| Backend | **254 passed, 0 failed** (252 unchanged tests on the Spring server, plus new SpringWebIT 2: mapped routes equal the contract; 404/405/trailing slash/gzip/security headers) |
+| Browser | **48 passed, 0 failed**; server log had no errors |
+| API contract | 347 = 347 (read from the Spring annotations) |
+| Production start-up checks | 21 cases, all as expected |
+| Manual probes (curl) | 404, 405, 415, 400 bad JSON, 413 over 1 MB, SPA fallback, encoded path values, HEAD, no Tomcat version on refused paths, HTTP/1.0 health check with bash |
+
+Failures met and fixed: the first route-equality test compared paths without the `/api/v1` server prefix the spec uses (test fixed, code unchanged). Not run: Docker image build (no Docker here), Windows, load tests on Tomcat.
+
 ## Update 8, part A - RAN (2026-12-24, fresh databases)
 | Suite | Result |
 |---|---|

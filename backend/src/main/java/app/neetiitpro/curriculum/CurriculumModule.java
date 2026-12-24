@@ -1,5 +1,8 @@
 package app.neetiitpro.curriculum;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -8,19 +11,15 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 /** Exam-profile registry, syllabus tree and coverage (syllabus-map completeness vs content completeness). */
+@Controller
 public final class CurriculumModule {
   private final Db db;
   private final IdentityModule id;
   public CurriculumModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/exam-profiles", this::profiles);
-    http.route("GET", "/api/v1/exam-profiles/{id}/syllabus", this::syllabus);
-    http.route("GET", "/api/v1/sources", this::sources);
-    http.route("GET", "/api/v1/admin/coverage", this::coverage);
-  }
 
-  private Object profiles(Http.Ctx ctx) {
+  @GetMapping("/api/v1/exam-profiles")
+  public Object profiles(Http.Ctx ctx) {
     id.require(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -39,7 +38,8 @@ public final class CurriculumModule {
     });
   }
 
-  private Object syllabus(Http.Ctx ctx) {
+  @GetMapping("/api/v1/exam-profiles/{id}/syllabus")
+  public Object syllabus(Http.Ctx ctx) {
     id.require(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -55,7 +55,8 @@ public final class CurriculumModule {
     });
   }
 
-  private Object sources(Http.Ctx ctx) {
+  @GetMapping("/api/v1/sources")
+  public Object sources(Http.Ctx ctx) {
     id.require(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -70,7 +71,8 @@ public final class CurriculumModule {
   }
 
   /** Content coverage per syllabus node: separate counts for demo-pending vs human-reviewed material. */
-  private Object coverage(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/coverage")
+  public Object coverage(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN, Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER, Role.TEACHER);
     String profile = ctx.query("profile");
     if (profile == null) throw ApiException.badRequest("profile query parameter is required");

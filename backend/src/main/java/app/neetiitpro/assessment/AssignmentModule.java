@@ -1,5 +1,9 @@
 package app.neetiitpro.assessment;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -18,6 +22,7 @@ import java.util.*;
  * Phase 3 teacher/institute tooling: blueprint-based test assembly, tenant-built tests, scheduled assignments with windows,
  * a gradebook, and explicit audited regrading. Scope is the caller's institute (class/batch rosters arrive in Phase 6).
  */
+@Controller
 public final class AssignmentModule {
   private static final Role[] STAFF = {Role.TEACHER, Role.INSTITUTE_ADMIN};
   private static final ObjectNode PRACTICE_SCHEME = (ObjectNode) Json.parse("""
@@ -45,16 +50,6 @@ public final class AssignmentModule {
 
   public AssignmentModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("POST", "/api/v1/teacher/tests/assemble", this::assemblePreview);
-    http.route("POST", "/api/v1/teacher/tests", this::createTest);
-    http.route("GET", "/api/v1/teacher/tests", this::listTests);
-    http.route("POST", "/api/v1/teacher/assignments", this::createAssignment);
-    http.route("GET", "/api/v1/teacher/assignments", this::listAssignments);
-    http.route("GET", "/api/v1/teacher/assignments/{aid}/results", this::results);
-    http.route("POST", "/api/v1/teacher/tests/{tid}/regrade", this::regrade);
-    http.route("POST", "/api/v1/teacher/assignments/{aid}/remedial", this::remedial);
-  }
 
   // ------------------------------------------------------------------ scheme resolution
   record Resolved(ObjectNode scheme, String examProfileId, String label) {}
@@ -180,14 +175,16 @@ public final class AssignmentModule {
     return best;
   }
 
-  private Object assemblePreview(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/teacher/tests/assemble")
+  public Object assemblePreview(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(STAFF);
     JsonNode bp = ctx.body();
     return db.tx(c -> assemble(c, p, bp));
   }
 
   // ------------------------------------------------------------------ tests owned by the institute
-  private Object createTest(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/teacher/tests")
+  public Object createTest(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(STAFF);
     JsonNode b = ctx.body();
     String title = b.path("title").asText("").trim();
@@ -218,7 +215,8 @@ public final class AssignmentModule {
     });
   }
 
-  private Object listTests(Http.Ctx ctx) {
+  @GetMapping("/api/v1/teacher/tests")
+  public Object listTests(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STAFF);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -229,7 +227,8 @@ public final class AssignmentModule {
   }
 
   // ------------------------------------------------------------------ assignments and gradebook
-  private Object createAssignment(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/teacher/assignments")
+  public Object createAssignment(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(STAFF);
     JsonNode b = ctx.body();
     Instant opens, closes;
@@ -256,7 +255,8 @@ public final class AssignmentModule {
     });
   }
 
-  private Object listAssignments(Http.Ctx ctx) {
+  @GetMapping("/api/v1/teacher/assignments")
+  public Object listAssignments(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STAFF);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -274,7 +274,8 @@ public final class AssignmentModule {
     });
   }
 
-  private Object results(Http.Ctx ctx) {
+  @GetMapping("/api/v1/teacher/assignments/{aid}/results")
+  public Object results(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STAFF);
     UUID aid = IdentityModule.parseUuid(ctx.param("aid"));
     return db.tx(c -> {
@@ -309,7 +310,8 @@ public final class AssignmentModule {
    * easiest first). With dryRun nothing is written; otherwise it creates a test, a group of those students and an assignment
    * for that group, all audited. Students never see who else is in the group.
    */
-  private Object remedial(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/teacher/assignments/{aid}/remedial")
+  public Object remedial(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(STAFF);
     UUID src = IdentityModule.parseUuid(ctx.param("aid")); JsonNode b = ctx.body();
     int threshold = b.path("thresholdPercent").asInt(40), want = b.path("questionCount").asInt(10), maxConcepts = b.path("maxConcepts").asInt(3);
@@ -391,7 +393,8 @@ public final class AssignmentModule {
 
   // ------------------------------------------------------------------ explicit, audited regrading
   /** Rescores submitted attempts of this institute against a corrected version of one question. Never silent: reasoned, audited, and shown to each student. */
-  private Object regrade(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/teacher/tests/{tid}/regrade")
+  public Object regrade(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(STAFF);
     JsonNode b = ctx.body();
     String qid = b.path("questionId").asText(""), reason = b.path("reason").asText("").trim();

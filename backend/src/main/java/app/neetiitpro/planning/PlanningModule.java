@@ -1,5 +1,11 @@
 package app.neetiitpro.planning;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.assessment.AssessmentModule;
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
@@ -19,6 +25,7 @@ import java.util.*;
  * Phase 4: study profile and baseline diagnostic, spaced revision, a realistic daily plan with override history,
  * the error notebook, and descriptive outcome measures. Every rule is versioned and every recommendation says why.
  */
+@Controller
 public final class PlanningModule {
   public static final String PLANNER_VERSION = "planner-rules-v1";
   public static final String REVISION_VERSION = "revision-rules-v1";
@@ -31,31 +38,15 @@ public final class PlanningModule {
 
   public PlanningModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/me/study-profile", this::getProfile);
-    http.route("PUT", "/api/v1/me/study-profile", this::putProfile);
-    http.route("GET", "/api/v1/diagnostic", this::diagnostic);
-    http.route("GET", "/api/v1/revision", this::revision);
-    http.route("GET", "/api/v1/plan/today", this::planToday);
-    http.route("GET", "/api/v1/plan/week", this::planWeek);
-    http.route("GET", "/api/v1/plan/calendar", this::calendar);
-    http.route("GET", "/api/v1/plan/calendar.ics", this::calendarIcs);
-    http.route("POST", "/api/v1/plan/items/{iid}/schedule", this::schedule);
-    http.route("GET", "/api/v1/me/timetable", this::timetable);
-    http.route("POST", "/api/v1/me/timetable", this::addTimetable);
-    http.route("DELETE", "/api/v1/me/timetable/{tid}", this::deleteTimetable);
-    http.route("POST", "/api/v1/me/calendar-blocks", this::addBlock);
-    http.route("DELETE", "/api/v1/me/calendar-blocks/{bid}", this::deleteBlock);
-    http.route("POST", "/api/v1/plan/items/{iid}/override", ctx -> override(ctx, false));
-    http.route("POST", "/api/v1/teacher/plan/items/{iid}/override", ctx -> override(ctx, true));
-    http.route("GET", "/api/v1/notebook", this::notebook);
-    http.route("POST", "/api/v1/notebook/{nid}", this::classify);
-    http.route("POST", "/api/v1/notebook/{nid}/review", this::markReviewed);
-    http.route("GET", "/api/v1/progress/outcomes", this::outcomes);
-  }
+  @PostMapping("/api/v1/plan/items/{iid}/override")
+  public Object studentOverride(Http.Ctx ctx) throws Exception { return override(ctx, false); }
+  @PostMapping("/api/v1/teacher/plan/items/{iid}/override")
+  public Object teacherOverride(Http.Ctx ctx) throws Exception { return override(ctx, true); }
+
 
   // ------------------------------------------------------------------ study profile
-  private Object getProfile(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/study-profile")
+  public Object getProfile(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       var r = Db.one(c, "SELECT * FROM student_profiles WHERE user_id = ?", p.userId());
@@ -74,7 +65,8 @@ public final class PlanningModule {
     return n;
   }
 
-  private Object putProfile(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/me/study-profile")
+  public Object putProfile(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT);
     JsonNode b = ctx.body();
     String track = b.path("examTrack").asText(""), cls = b.path("classLevel").asText(""), lang = b.path("preferredLanguage").asText("en");
@@ -115,7 +107,8 @@ public final class PlanningModule {
   }
 
   // ------------------------------------------------------------------ baseline diagnostic (one fresh question per concept, through the normal practice flow)
-  private Object diagnostic(Http.Ctx ctx) {
+  @GetMapping("/api/v1/diagnostic")
+  public Object diagnostic(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       var prof = Db.one(c, "SELECT exam_track FROM student_profiles WHERE user_id = ?", p.userId()).orElseThrow(() -> new ApiException(409, "ONBOARDING_REQUIRED", "Complete your study profile first."));
@@ -163,7 +156,8 @@ public final class PlanningModule {
     return out;
   }
 
-  private Object revision(Http.Ctx ctx) {
+  @GetMapping("/api/v1/revision")
+  public Object revision(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       Map<String, String> titles = conceptTitles(c); Instant now = Instant.now();
@@ -194,7 +188,8 @@ public final class PlanningModule {
     return out;
   }
 
-  private Object planToday(Http.Ctx ctx) {
+  @GetMapping("/api/v1/plan/today")
+  public Object planToday(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     String q = ctx.query("date");
     LocalDate date; try { date = q == null ? LocalDate.now(IST) : LocalDate.parse(q); } catch (Exception e) { throw ApiException.badRequest("date must be YYYY-MM-DD"); }
@@ -298,7 +293,8 @@ public final class PlanningModule {
     return r.instant("t");
   }
 
-  private Object planWeek(Http.Ctx ctx) {
+  @GetMapping("/api/v1/plan/week")
+  public Object planWeek(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     LocalDate from = LocalDate.now(IST);
     return db.tx(c -> {
@@ -387,7 +383,8 @@ public final class PlanningModule {
     return n;
   }
 
-  private Object calendar(Http.Ctx ctx) {
+  @GetMapping("/api/v1/plan/calendar")
+  public Object calendar(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     int days; try { days = ctx.query("days") == null ? 7 : Integer.parseInt(ctx.query("days")); } catch (NumberFormatException e) { throw ApiException.badRequest("days must be 1-14"); }
     if (days < 1 || days > 14) throw ApiException.badRequest("days must be 1-14");
@@ -410,7 +407,8 @@ public final class PlanningModule {
   }
 
   /** iCalendar export of the next 7 days' suggested times, for the student's own calendar app. Contains titles only, no marks. */
-  private Object calendarIcs(Http.Ctx ctx) {
+  @GetMapping("/api/v1/plan/calendar.ics")
+  public Object calendarIcs(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       ObjectNode cal = calendarJson(c, p, 7);
@@ -432,7 +430,8 @@ public final class PlanningModule {
   static String icsText(String s) { return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", " ").replace("\r", " "); }
 
   /** Pins a planned item to a time today or later (inside the study hours and clear of busy blocks), or unpins it with null. */
-  private Object schedule(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/plan/items/{iid}/schedule")
+  public Object schedule(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT);
     long iid; try { iid = Long.parseLong(ctx.param("iid")); } catch (NumberFormatException e) { throw ApiException.notFound("Plan item"); }
     JsonNode b = ctx.body();
@@ -463,7 +462,8 @@ public final class PlanningModule {
     try { return java.time.LocalTime.parse(b.path(f).asText("")); } catch (Exception e) { throw ApiException.badRequest(f + " must be HH:MM"); }
   }
 
-  private Object timetable(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/timetable")
+  public Object timetable(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -478,7 +478,8 @@ public final class PlanningModule {
     });
   }
 
-  private Object addTimetable(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/timetable")
+  public Object addTimetable(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT); JsonNode b = ctx.body();
     int dow = b.path("dayOfWeek").asInt(0); String kind = b.path("kind").asText("SCHOOL"), label = b.path("label").asText("").trim();
     if (dow < 1 || dow > 7) throw ApiException.badRequest("dayOfWeek must be 1 (Monday) to 7 (Sunday)");
@@ -494,12 +495,14 @@ public final class PlanningModule {
     });
   }
 
-  private Object deleteTimetable(Http.Ctx ctx) {
+  @DeleteMapping("/api/v1/me/timetable/{tid}")
+  public Object deleteTimetable(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT); UUID tid = IdentityModule.parseUuid(ctx.param("tid"));
     return db.tx(c -> { if (Db.update(c, "DELETE FROM timetable_entries WHERE id = ? AND user_id = ?", tid, p.userId()) == 0) throw ApiException.notFound("Timetable entry"); return Json.obj().put("deleted", true); });
   }
 
-  private Object addBlock(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/calendar-blocks")
+  public Object addBlock(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT); JsonNode b = ctx.body();
     LocalDate d; try { d = LocalDate.parse(b.path("date").asText("")); } catch (Exception e) { throw ApiException.badRequest("date must be YYYY-MM-DD"); }
     if (d.isBefore(LocalDate.now(IST)) || d.isAfter(LocalDate.now(IST).plusDays(120))) throw ApiException.badRequest("date must be today or within the next 120 days");
@@ -513,7 +516,8 @@ public final class PlanningModule {
     });
   }
 
-  private Object deleteBlock(Http.Ctx ctx) {
+  @DeleteMapping("/api/v1/me/calendar-blocks/{bid}")
+  public Object deleteBlock(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT); UUID bid = IdentityModule.parseUuid(ctx.param("bid"));
     return db.tx(c -> { if (Db.update(c, "DELETE FROM calendar_blocks WHERE id = ? AND user_id = ?", bid, p.userId()) == 0) throw ApiException.notFound("Block"); return Json.obj().put("deleted", true); });
   }
@@ -563,7 +567,8 @@ public final class PlanningModule {
     }
   }
 
-  private Object notebook(Http.Ctx ctx) {
+  @GetMapping("/api/v1/notebook")
+  public Object notebook(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     String show = ctx.query("show");
     return db.tx(c -> {
@@ -584,7 +589,8 @@ public final class PlanningModule {
 
   private static ObjectNode toNode(Map<String, Integer> m) { ObjectNode n = Json.obj(); m.forEach(n::put); return n; }
 
-  private Object classify(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/notebook/{nid}")
+  public Object classify(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT);
     String cause = ctx.body().path("cause").asText(null), note = ctx.body().path("note").asText(null);
     if (cause != null && !CAUSES.contains(cause)) throw ApiException.badRequest("cause must be one of " + CAUSES);
@@ -596,14 +602,16 @@ public final class PlanningModule {
     });
   }
 
-  private Object markReviewed(Http.Ctx ctx) {
+  @PostMapping("/api/v1/notebook/{nid}/review")
+  public Object markReviewed(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     long nid; try { nid = Long.parseLong(ctx.param("nid")); } catch (NumberFormatException e) { throw ApiException.notFound("Entry"); }
     return db.tx(c -> { if (Db.update(c, "UPDATE error_notebook SET reviewed_at = now() WHERE id = ? AND user_id = ?", nid, p.userId()) != 1) throw ApiException.notFound("Entry"); return Json.obj().put("ok", true); });
   }
 
   // ------------------------------------------------------------------ outcome measures (descriptive; four separate signals)
-  private Object outcomes(Http.Ctx ctx) {
+  @GetMapping("/api/v1/progress/outcomes")
+  public Object outcomes(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       Instant now = Instant.now(); var ev = ProgressModule.evidence(c, p.userId());

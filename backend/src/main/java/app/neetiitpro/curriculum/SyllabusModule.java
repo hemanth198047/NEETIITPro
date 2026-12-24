@@ -1,5 +1,10 @@
 package app.neetiitpro.curriculum;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -17,6 +22,7 @@ import java.util.*;
  * did not import it, concept mapping (so content can count towards objectives), and a final sign-off that makes the exam
  * profile VERIFIED. Exam rules for a new year are copied from the previous year and labelled provisional until the bulletin.
  */
+@Controller
 public final class SyllabusModule {
   static final Set<String> LEVELS = Set.of("SUBJECT", "UNIT", "CHAPTER", "SECTION", "TOPIC", "CONCEPT", "OBJECTIVE");
   static final Set<String> SUBJECTS = Set.of("PHYSICS", "CHEMISTRY", "BIOLOGY", "MATHEMATICS");
@@ -24,14 +30,6 @@ public final class SyllabusModule {
   private final Db db; private final IdentityModule id;
   public SyllabusModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("POST", "/api/v1/studio/syllabus/import", this::importMap);
-    http.route("GET", "/api/v1/studio/syllabus/{pid}", this::get);
-    http.route("POST", "/api/v1/studio/syllabus/{pid}/verify", this::verify);
-    http.route("PUT", "/api/v1/studio/syllabus/{pid}/nodes/{nid}", this::correct);
-    http.route("PUT", "/api/v1/studio/syllabus/{pid}/nodes/{nid}/concepts", this::mapConcepts);
-    http.route("POST", "/api/v1/studio/syllabus/{pid}/sign-off", this::signOff);
-  }
 
   static long n(Connection c, String sql, Object... a) throws Exception { return LaunchModule.count(c, sql, a); }
 
@@ -48,7 +46,8 @@ public final class SyllabusModule {
     }
   }
 
-  private Object importMap(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/syllabus/import")
+  public Object importMap(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_APPROVER, Role.PLATFORM_ADMIN); JsonNode b = ctx.body();
     String exam = b.path("examCode").asText(""); int year = b.path("year").asInt(0); JsonNode src = b.path("source"), nodes = b.path("nodes");
     if (!EXAM_LABEL.containsKey(exam)) throw ApiException.badRequest("examCode must be NEET_UG, JEE_MAIN_P1 or JEE_ADVANCED");
@@ -93,7 +92,8 @@ public final class SyllabusModule {
     return Json.obj().put("profileId", pid).put("status", prof.str("status")).put("label", prof.str("label")).put("nodes", total).put("verified", done).put("objectives", leaves).put("objectivesMapped", mapped);
   }
 
-  private Object get(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/syllabus/{pid}")
+  public Object get(Http.Ctx ctx) {
     id.require(ctx).require(Role.CONTENT_AUTHOR, Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER, Role.PLATFORM_ADMIN); String pid = ctx.param("pid");
     return db.tx(c -> {
       ObjectNode out = summary(c, pid); ArrayNode arr = out.putArray("entries");
@@ -108,7 +108,8 @@ public final class SyllabusModule {
   }
 
   /** The expert lists the entries they compared with the official document. Never the person who imported or corrected them. */
-  private Object verify(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/syllabus/{pid}/verify")
+  public Object verify(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER); String pid = ctx.param("pid"); JsonNode b = ctx.body();
     if (!b.path("comparedWithOfficialDocument").asBoolean(false)) throw new ApiException(400, "CONFIRMATION_REQUIRED", "Confirm you compared these entries with the official document");
     List<String> ids = new ArrayList<>(); b.path("nodeIds").forEach((x) -> ids.add(x.asText()));
@@ -126,7 +127,8 @@ public final class SyllabusModule {
   }
 
   /** A correction to an entry's title (from the official text) sends that entry back for checking. */
-  private Object correct(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/studio/syllabus/{pid}/nodes/{nid}")
+  public Object correct(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_APPROVER, Role.CONTENT_REVIEWER); String pid = ctx.param("pid"), nid = ctx.param("nid"); String title = ctx.body().path("title").asText("").trim();
     if (title.isEmpty() || title.length() > 500) throw ApiException.badRequest("title: 1-500 characters");
     return db.tx(c -> {
@@ -138,7 +140,8 @@ public final class SyllabusModule {
   }
 
   /** Links an objective to platform concepts (creating a concept if new), so content written for the concept counts there. */
-  private Object mapConcepts(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/studio/syllabus/{pid}/nodes/{nid}/concepts")
+  public Object mapConcepts(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_APPROVER, Role.CONTENT_AUTHOR); String pid = ctx.param("pid"), nid = ctx.param("nid"); JsonNode list = ctx.body().path("concepts");
     if (!list.isArray() || list.size() > 20) throw ApiException.badRequest("concepts: up to 20 entries");
     return db.tx(c -> {
@@ -157,7 +160,8 @@ public final class SyllabusModule {
     });
   }
 
-  private Object signOff(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/syllabus/{pid}/sign-off")
+  public Object signOff(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_APPROVER); String pid = ctx.param("pid");
     if (!ctx.body().path("confirm").asBoolean(false)) throw new ApiException(400, "CONFIRMATION_REQUIRED", "Confirm the whole map matches the official document");
     return db.tx(c -> {

@@ -1,5 +1,10 @@
 package app.neetiitpro.assessment;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -22,6 +27,7 @@ import java.util.concurrent.TimeUnit;
  * Timed tests: pinned question & scheme versions at start, server-authoritative deadline, autosave with
  * client sequence ordering, atomic idempotent finalisation, and an expiry sweeper.
  */
+@Controller
 public final class AssessmentModule {
   public static final String ENGINE_VERSION = "scoring-engine-v1";
   static final Duration GRACE = Duration.ofSeconds(2); // network grace for in-flight autosaves only
@@ -32,14 +38,6 @@ public final class AssessmentModule {
 
   public AssessmentModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/tests", this::listTests);
-    http.route("POST", "/api/v1/tests/{id}/attempts", this::start);
-    http.route("GET", "/api/v1/attempts/{id}", this::get);
-    http.route("PUT", "/api/v1/attempts/{id}/responses/{questionId}", this::save);
-    http.route("POST", "/api/v1/attempts/{id}/submit", this::submit);
-    http.route("POST", "/api/v1/attempts/{id}/visits/{questionId}", this::visit);
-  }
 
   public void startSweeper() {
     sweeper = Executors.newSingleThreadScheduledExecutor(r -> { Thread t = new Thread(r, "attempt-sweeper"); t.setDaemon(true); return t; });
@@ -61,7 +59,8 @@ public final class AssessmentModule {
   }
 
   // ------------------------------------------------------------------ endpoints
-  private Object listTests(Http.Ctx ctx) {
+  @GetMapping("/api/v1/tests")
+  public Object listTests(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -89,7 +88,8 @@ public final class AssessmentModule {
     });
   }
 
-  private Object start(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/tests/{id}/attempts")
+  public Object start(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT);
     String testId = ctx.param("id");
     String lang = ctx.body().path("language").asText("en"); boolean bilingual = ctx.body().path("bilingual").asBoolean(false);
@@ -157,7 +157,8 @@ public final class AssessmentModule {
         .orElseThrow(() -> ApiException.notFound("Attempt"));
   }
 
-  private Object get(Http.Ctx ctx) {
+  @GetMapping("/api/v1/attempts/{id}")
+  public Object get(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       var a = ownAttempt(c, p, ctx.param("id"), true);
@@ -170,7 +171,8 @@ public final class AssessmentModule {
   }
 
   /** CBT palette: records the first time a question was opened, so "not visited" and "not answered" differ, on any device. */
-  private Object visit(Http.Ctx ctx) {
+  @PostMapping("/api/v1/attempts/{id}/visits/{questionId}")
+  public Object visit(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       var a = ownAttempt(c, p, ctx.param("id"), false);
@@ -181,7 +183,8 @@ public final class AssessmentModule {
     });
   }
 
-  private Object save(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/attempts/{id}/responses/{questionId}")
+  public Object save(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT);
     JsonNode b = ctx.body();
     String qid = ctx.param("questionId");
@@ -222,7 +225,8 @@ public final class AssessmentModule {
     });
   }
 
-  private Object submit(Http.Ctx ctx) {
+  @PostMapping("/api/v1/attempts/{id}/submit")
+  public Object submit(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       var a = ownAttempt(c, p, ctx.param("id"), true); // row lock serialises concurrent submits

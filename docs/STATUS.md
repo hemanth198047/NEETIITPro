@@ -1,6 +1,13 @@
-# STATUS - update 7 (remaining code gaps, in two batches of 10)
+# STATUS - updates 7 and 8 (remaining code gaps; Spring Boot web layer)
 
 **Tests on the final build (fresh databases):** backend 250/250; browser 47/47, twice in a row; mobile equation parser 3/3; design tokens up to date; web and mobile typecheck; Android and iOS bundles; API contract 345/345. **Not run:** any phone, real AI, real email, ClamAV or OCR, screen readers. NEETIITPro is still **not ready to launch** for the reasons under "What only people, accounts or devices can do now".
+
+## Update 8, part B: Spring Boot rewrite (ARC-04; built and tested locally)
+- **All 347 routes are Spring MVC controller methods** on Spring Boot 4.2.1 / Spring Framework 7.1.1 with embedded Tomcat 11.0.30 (virtual threads). Each of the 32 modules is a `@Controller`; health, readiness, system and metrics moved to `SystemController`. The JDK `HttpServer` is gone from the product (test fakes of outside services still use it).
+- **Same API, same rules:** error bodies, status codes, the JSON content-type check, per-route body limits (413), security headers and CSP, ETag/304, gzip, request ids, logging and metrics all behave as before. The existing 252 backend tests and 48 browser tests pass unchanged; new `SpringWebIT` checks the mapped routes equal the OpenAPI file exactly. `scripts/check-contract.py` and `gen-openapi.py` now read the Spring annotations.
+- **Set up by hand, no auto-configuration** (ADR-010). Not adopted: Spring Security, Spring Data, Maven/Gradle (jars stay in `backend/libs`, SHA-1 checked against Maven Central). Typed API clients are still not generated, so ARC-04 is PARTIAL.
+- **Also fixed:** the production Docker health check used `sh`, which has no `/dev/tcp` in that image, so it could never pass; it now uses `bash` (checked on this machine's bash, not in the image). Tomcat's own error page no longer shows its version.
+- Version 0.12.0. Tests: backend 254/254, browser 48/48, contract 347/347, 21 start-up checks as expected.
 
 ## Update 8, part A: the last non-Spring gaps (built and tested locally)
 - **All web pages translatable (CNT-09):** the text of every remaining page (Study, Account, Dashboard and family pages, Notebook, profile and diagnostic, and every teacher, institute, content-team and platform page) now comes from interface strings: about 1,760 new strings, moved by `scripts/i18n-extract.mjs` (TypeScript compiler, not text search). An approved Hindi or Telugu string replaces the English at once; anything not yet translated stays English. Still English: messages written by the server (notes, errors), some lists defined in code (for example the names of event types), and every string until a translator writes and a second person approves it.
@@ -67,8 +74,8 @@
 - Browser: **42 passed, 0 failed**, twice in a row (re-runnable).
 - Web typecheck and build, mobile typecheck and Android/iOS bundles, API contract (320 routes), and 15 production-mode start-up checks: all passed (`docs/TEST_REPORT.md`).
 
-## Coding still open (after update 8 part A)
-- Spring Boot rewrite (ARC-04): in progress as part B of update 8.
+## Coding still open (after update 8)
+- Generated typed API clients from `packages/contracts/openapi.json` (the other half of ARC-04). Nothing else from the feature list is left as a coding task; the rest needs people, accounts or devices (below).
 
 ## What only people, accounts or devices can do now
 1. **Content:** write or license, review and translate the lessons, questions and mock tests for every objective; enter and verify the official 2027 syllabi and exam profiles (`docs/LAUNCH.md`).
@@ -76,7 +83,7 @@
 3. **Accounts (owner's approval):** SMTP mail, Expo/FCM/APNs, an SMS gateway with DLT registration, Razorpay, a Jitsi server, a video host; then a supervised first use of each.
 4. **Devices and platforms:** build and run the mobile app on Android and iOS (EAS project id, signing), screen-reader checks; run the Windows scripts; build and run the Docker production files on a staging server.
 5. **Reviews:** external security test; manual accessibility pass; a pilot with real learners.
-6. **Engineering choices that need network access the build sandbox lacks:** Spring Boot migration and generated typed clients (ARC-04).
+6. **Engineering:** generated typed API clients (ARC-04, optional).
 
 
 ## Phase 8 follow-up (owner's decisions of 2026-10-04)

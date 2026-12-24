@@ -1,5 +1,11 @@
 package app.neetiitpro.classroom;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.assessment.AssignmentModule;
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
@@ -17,6 +23,7 @@ import java.util.*;
  * Classes and rosters, live-class sessions through a provider seam (only a manual-link provider exists), attendance,
  * and parent-teacher meetings. Teachers act only on classes they teach; institute admins on all classes of their institute.
  */
+@Controller
 public final class ClassroomModule {
   private static final Role[] STAFF = {Role.TEACHER, Role.INSTITUTE_ADMIN};
   private static final Set<String> ATTENDANCE = Set.of("PRESENT", "ABSENT", "LATE", "EXCUSED");
@@ -25,31 +32,12 @@ public final class ClassroomModule {
 
   public ClassroomModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("POST", "/api/v1/classes", this::createClass);
-    http.route("GET", "/api/v1/classes", this::listClasses);
-    http.route("GET", "/api/v1/classes/{cid}", this::classDetail);
-    http.route("POST", "/api/v1/classes/{cid}/teachers", this::addTeacher);
-    http.route("POST", "/api/v1/classes/{cid}/students", this::importRoster);
-    http.route("DELETE", "/api/v1/classes/{cid}/students/{sid}", this::removeStudent);
-    http.route("GET", "/api/v1/live/provider", this::provider);
-    http.route("POST", "/api/v1/classes/{cid}/sessions", this::createSession);
-    http.route("GET", "/api/v1/classes/{cid}/sessions", this::listSessions);
-    http.route("PUT", "/api/v1/sessions/{sid}/replay", this::setReplay);
-    http.route("POST", "/api/v1/sessions/{sid}/cancel", this::cancelSession);
-    http.route("PUT", "/api/v1/sessions/{sid}/attendance", this::markAttendance);
-    http.route("GET", "/api/v1/sessions/{sid}/attendance", this::sessionAttendance);
-    http.route("GET", "/api/v1/me/attendance", this::myAttendance);
-    http.route("GET", "/api/v1/parent/children/{sid}/attendance", this::childAttendance);
-    http.route("POST", "/api/v1/meetings", this::requestMeeting);
-    http.route("GET", "/api/v1/meetings", this::listMeetings);
-    http.route("POST", "/api/v1/meetings/{mid}/{action}", this::meetingAction);
-  }
 
   private UUID cid(Http.Ctx ctx) { return IdentityModule.parseUuid(ctx.param("cid")); }
 
   // ------------------------------------------------------------------ classes and rosters
-  private Object createClass(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/classes")
+  public Object createClass(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(STAFF);
     String name = ctx.body().path("name").asText("").trim();
     if (name.length() < 2 || name.length() > 80) throw ApiException.badRequest("name must be 2-80 characters");
@@ -64,7 +52,8 @@ public final class ClassroomModule {
     });
   }
 
-  private Object listClasses(Http.Ctx ctx) {
+  @GetMapping("/api/v1/classes")
+  public Object listClasses(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       String where = p.has(Role.INSTITUTE_ADMIN) ? "k.tenant_id = ?" : p.has(Role.TEACHER) ? "k.tenant_id = ? AND k.id IN (SELECT class_id FROM class_teachers WHERE teacher_id = ?)" : "k.tenant_id = ? AND k.id IN (SELECT class_id FROM class_members WHERE student_id = ?)";
@@ -76,7 +65,8 @@ public final class ClassroomModule {
     });
   }
 
-  private Object classDetail(Http.Ctx ctx) {
+  @GetMapping("/api/v1/classes/{cid}")
+  public Object classDetail(Http.Ctx ctx) {
     Principal p = id.require(ctx); UUID cid = cid(ctx);
     return db.tx(c -> {
       var k = Db.one(c, "SELECT * FROM classes WHERE id = ? AND tenant_id = ?", cid, p.tenantId()).orElseThrow(() -> ApiException.notFound("Class"));
@@ -93,7 +83,8 @@ public final class ClassroomModule {
     });
   }
 
-  private Object addTeacher(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/classes/{cid}/teachers")
+  public Object addTeacher(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN); UUID cid = cid(ctx);
     String email = ctx.body().path("email").asText("").trim().toLowerCase();
     return db.tx(c -> {
@@ -105,7 +96,8 @@ public final class ClassroomModule {
     });
   }
 
-  private Object importRoster(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/classes/{cid}/students")
+  public Object importRoster(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(STAFF); UUID cid = cid(ctx);
     JsonNode emails = ctx.body().path("emails");
     if (!emails.isArray() || emails.isEmpty() || emails.size() > 200) throw ApiException.badRequest("emails must list 1-200 addresses");
@@ -124,7 +116,8 @@ public final class ClassroomModule {
     });
   }
 
-  private Object removeStudent(Http.Ctx ctx) {
+  @DeleteMapping("/api/v1/classes/{cid}/students/{sid}")
+  public Object removeStudent(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STAFF); UUID cid = cid(ctx), sid = IdentityModule.parseUuid(ctx.param("sid"));
     return db.tx(c -> {
       if (!AssignmentModule.mayManageClass(c, p, cid)) throw ApiException.notFound("Class");
@@ -144,7 +137,8 @@ public final class ClassroomModule {
   }
   String jitsiRoom() { byte[] b = new byte[15]; new java.security.SecureRandom().nextBytes(b); return jitsi + "/NEETIITPro-" + java.util.HexFormat.of().formatHex(b); }
 
-  private Object provider(Http.Ctx ctx) {
+  @GetMapping("/api/v1/live/provider")
+  public Object provider(Http.Ctx ctx) {
     id.require(ctx); String j = jitsi;
     if (j != null) return Json.obj().put("provider", "JITSI").put("integrated", true).put("server", j)
         .put("note", "Sessions get a private Jitsi room automatically (a teacher may still paste another link). Recording and captions depend on the Jitsi server's set-up.");
@@ -158,7 +152,8 @@ public final class ClassroomModule {
     return url;
   }
 
-  private Object createSession(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/classes/{cid}/sessions")
+  public Object createSession(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(STAFF); UUID cid = cid(ctx);
     JsonNode b = ctx.body(); Instant starts, ends;
     try { starts = Instant.parse(b.path("startsAt").asText()); ends = Instant.parse(b.path("endsAt").asText()); } catch (Exception e) { throw ApiException.badRequest("startsAt and endsAt must be ISO-8601 instants"); }
@@ -182,7 +177,8 @@ public final class ClassroomModule {
     return n;
   }
 
-  private Object listSessions(Http.Ctx ctx) {
+  @GetMapping("/api/v1/classes/{cid}/sessions")
+  public Object listSessions(Http.Ctx ctx) {
     Principal p = id.require(ctx); UUID cid = cid(ctx);
     return db.tx(c -> {
       boolean staff = AssignmentModule.mayManageClass(c, p, cid);
@@ -199,7 +195,8 @@ public final class ClassroomModule {
     return s;
   }
 
-  private Object setReplay(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/sessions/{sid}/replay")
+  public Object setReplay(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(STAFF); JsonNode b = ctx.body();
     String url = https(b.path("replayUrl").asText(null), "replayUrl");
     return db.tx(c -> {
@@ -209,13 +206,15 @@ public final class ClassroomModule {
     });
   }
 
-  private Object cancelSession(Http.Ctx ctx) {
+  @PostMapping("/api/v1/sessions/{sid}/cancel")
+  public Object cancelSession(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STAFF);
     return db.tx(c -> { var s = managedSession(c, p, ctx); Db.update(c, "UPDATE class_sessions SET status = 'CANCELLED' WHERE id = ?", s.uuid("id")); return Json.obj().put("ok", true); });
   }
 
   // ------------------------------------------------------------------ attendance
-  private Object markAttendance(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/sessions/{sid}/attendance")
+  public Object markAttendance(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(STAFF); JsonNode recs = ctx.body().path("records");
     if (!recs.isArray() || recs.isEmpty() || recs.size() > 300) throw ApiException.badRequest("records must list 1-300 entries");
     return db.tx(c -> {
@@ -235,7 +234,8 @@ public final class ClassroomModule {
     });
   }
 
-  private Object sessionAttendance(Http.Ctx ctx) {
+  @GetMapping("/api/v1/sessions/{sid}/attendance")
+  public Object sessionAttendance(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STAFF);
     return db.tx(c -> {
       var s = managedSession(c, p, ctx); ArrayNode arr = Json.arr();
@@ -258,9 +258,11 @@ public final class ClassroomModule {
     return out;
   }
 
-  private Object myAttendance(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.STUDENT); return db.tx(c -> attendanceSummary(c, p.userId())); }
+  @GetMapping("/api/v1/me/attendance")
+  public Object myAttendance(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.STUDENT); return db.tx(c -> attendanceSummary(c, p.userId())); }
 
-  private Object childAttendance(Http.Ctx ctx) {
+  @GetMapping("/api/v1/parent/children/{sid}/attendance")
+  public Object childAttendance(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.PARENT); UUID stu = IdentityModule.parseUuid(ctx.param("sid"));
     return db.tx(c -> {
       if (Db.one(c, "SELECT 1 FROM parent_links WHERE parent_id = ? AND student_id = ? AND status = 'APPROVED' AND tenant_id = ?", p.userId(), stu, p.tenantId()).isEmpty()) throw ApiException.notFound("Child");
@@ -276,7 +278,8 @@ public final class ClassroomModule {
   }
   private static final String MEETING_SELECT = "SELECT m.*, pu.display_name AS parent_name, tu.display_name AS teacher_name, su.display_name AS student_name FROM meetings m JOIN users pu ON pu.id = m.parent_id JOIN users tu ON tu.id = m.teacher_id JOIN users su ON su.id = m.student_id WHERE ";
 
-  private Object requestMeeting(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/meetings")
+  public Object requestMeeting(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.PARENT); JsonNode b = ctx.body();
     UUID stu = IdentityModule.parseUuid(b.path("studentId").asText("")), tea = IdentityModule.parseUuid(b.path("teacherId").asText(""));
     String topic = b.path("topic").asText("").trim();
@@ -292,7 +295,8 @@ public final class ClassroomModule {
     });
   }
 
-  private Object listMeetings(Http.Ctx ctx) {
+  @GetMapping("/api/v1/meetings")
+  public Object listMeetings(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       String col = p.has(Role.PARENT) ? "m.parent_id = ?" : p.has(Role.TEACHER) ? "m.teacher_id = ?" : p.has(Role.STUDENT) ? "m.student_id = ?" : p.has(Role.INSTITUTE_ADMIN) ? "m.tenant_id = ?" : null;
@@ -303,7 +307,8 @@ public final class ClassroomModule {
     });
   }
 
-  private Object meetingAction(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/meetings/{mid}/{action}")
+  public Object meetingAction(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); String action = ctx.param("action");
     return db.tx(c -> {
       var m = Db.one(c, "SELECT * FROM meetings WHERE id = ? AND tenant_id = ? FOR UPDATE", IdentityModule.parseUuid(ctx.param("mid")), p.tenantId()).orElseThrow(() -> ApiException.notFound("Meeting"));

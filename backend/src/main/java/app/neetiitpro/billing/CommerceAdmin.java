@@ -1,5 +1,9 @@
 package app.neetiitpro.billing;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -13,20 +17,16 @@ import java.math.BigDecimal;
  * Platform administrator: tax (GST) set-up and real prices. The software does not decide either; it records what the business
  * enters after professional advice, validates the format, keeps an audit trail, and refuses to sell until both are confirmed.
  */
+@Controller
 public final class CommerceAdmin {
   private final Db db; private final IdentityModule id;
   public CommerceAdmin(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/admin/tax", this::getTax);
-    http.route("PUT", "/api/v1/admin/tax", this::putTax);
-    http.route("GET", "/api/v1/admin/plans", this::plans);
-    http.route("PUT", "/api/v1/admin/plans/{pid}", this::putPlan);
-  }
 
   private Principal platform(Http.Ctx ctx) { return id.require(ctx).require(Role.PLATFORM_ADMIN); }
 
-  private Object getTax(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/tax")
+  public Object getTax(Http.Ctx ctx) {
     platform(ctx);
     return db.tx(c -> render(Tax.load(c)));
   }
@@ -40,7 +40,8 @@ public final class CommerceAdmin {
     return n;
   }
 
-  private Object putTax(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/admin/tax")
+  public Object putTax(Http.Ctx ctx) throws Exception {
     Principal p = platform(ctx); JsonNode b = ctx.body();
     if (!b.path("confirm").asBoolean(false)) throw new ApiException(400, "CONFIRMATION_REQUIRED", "Confirm that these details come from your tax adviser");
     String mode = b.path("mode").asText("");
@@ -66,7 +67,8 @@ public final class CommerceAdmin {
     });
   }
 
-  private Object plans(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/plans")
+  public Object plans(Http.Ctx ctx) {
     platform(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -78,7 +80,8 @@ public final class CommerceAdmin {
   }
 
   /** Sets a real price (in paise, GST included where applicable) and marks it confirmed. Orders already placed keep their amounts. */
-  private Object putPlan(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/admin/plans/{pid}")
+  public Object putPlan(Http.Ctx ctx) throws Exception {
     Principal p = platform(ctx); JsonNode b = ctx.body(); String pid = ctx.param("pid");
     if (!b.path("confirm").asBoolean(false)) throw new ApiException(400, "CONFIRMATION_REQUIRED", "Confirm that this is the real price");
     if (!b.path("priceMinor").canConvertToInt() || b.get("priceMinor").asInt() < 100 || b.get("priceMinor").asInt() > 10_000_000) throw ApiException.badRequest("priceMinor is in paise: between 100 (\u20B91) and 10000000 (\u20B91,00,000)");

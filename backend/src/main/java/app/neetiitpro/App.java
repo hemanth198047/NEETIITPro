@@ -12,7 +12,7 @@ import java.time.Instant;
 
 /** Modular-monolith entry point. Args: (none) = migrate+seed+serve, --migrate-only, --seed-only. */
 public final class App implements AutoCloseable {
-  public static final String VERSION = "0.11.0"; // coding complete; not a release
+  public static final String VERSION = "0.12.0"; // coding complete; not a release
   public final Db db;
   public final Http http;
   public final app.neetiitpro.ai.AiModule ai;
@@ -61,29 +61,29 @@ public final class App implements AutoCloseable {
     ProgressModule progress = new ProgressModule(db, identity);
     identity.setChildSummaryProvider(progress::childSummary);
     assessment = new AssessmentModule(db, identity);
-    identity.register(http);
-    new CurriculumModule(db, identity).register(http);
+    http.register(identity);
+    http.register(new CurriculumModule(db, identity));
     ContentModule contentModule = new ContentModule(db, identity);
-    contentModule.register(http);
-    new app.neetiitpro.content.StudioModule(db, identity, contentModule).register(http);
-    new app.neetiitpro.content.PassageModule(db, identity, contentModule).register(http);
+    http.register(contentModule);
+    http.register(new app.neetiitpro.content.StudioModule(db, identity, contentModule));
+    http.register(new app.neetiitpro.content.PassageModule(db, identity, contentModule));
     app.neetiitpro.content.PdfImportModule.configure(System.getenv("OCR_PROVIDER"), System.getenv("OCR_URL"), System.getenv("OCR_API_KEY")); // CNT-07
-    new app.neetiitpro.content.PdfImportModule(db, identity).register(http);
-    new PracticeModule(db, identity).register(http);
-    assessment.register(http);
-    new app.neetiitpro.assessment.AssignmentModule(db, identity).register(http);
-    new app.neetiitpro.assessment.PairModule(db, identity).register(http);
-    new app.neetiitpro.planning.PlanningModule(db, identity).register(http);
-    new app.neetiitpro.offline.OfflineModule(db, identity).register(http);
+    http.register(new app.neetiitpro.content.PdfImportModule(db, identity));
+    http.register(new PracticeModule(db, identity));
+    http.register(assessment);
+    http.register(new app.neetiitpro.assessment.AssignmentModule(db, identity));
+    http.register(new app.neetiitpro.assessment.PairModule(db, identity));
+    http.register(new app.neetiitpro.planning.PlanningModule(db, identity));
+    http.register(new app.neetiitpro.offline.OfflineModule(db, identity));
     app.neetiitpro.platform.MediaPolicy.set(System.getenv("MEDIA_ORIGINS")); // lesson video hosts; blank = none
-    classroom = new app.neetiitpro.classroom.ClassroomModule(db, identity); classroom.register(http);
+    classroom = new app.neetiitpro.classroom.ClassroomModule(db, identity); http.register(classroom);
     String live = System.getenv("LIVE_PROVIDER"); live = live == null || live.isBlank() ? "manual" : live.trim(); // blank counts as unset
     if (!live.matches("manual|jitsi")) throw new IllegalStateException("LIVE_PROVIDER must be manual or jitsi");
     if (live.equals("jitsi")) { String jb = System.getenv("JITSI_BASE_URL"); if (jb == null || jb.isBlank()) throw new IllegalStateException("JITSI_BASE_URL is required for LIVE_PROVIDER=jitsi"); classroom.jitsi(jb.trim()); }
     app.neetiitpro.platform.Providers.register("live", live.equals("jitsi") ? "jitsi" : "manual-link", live.equals("jitsi"), live.equals("jitsi") ? "Private Jitsi room per session on the configured server" : "Teachers paste a meeting link; nothing is streamed by NEETIITPro");
     app.neetiitpro.platform.UploadScanner.configure(System.getenv("AV_PROVIDER"), System.getenv("CLAMD_HOST"), System.getenv("CLAMD_PORT")); // DBT-01
-    new app.neetiitpro.doubts.DoubtsModule(db, identity).register(http);
-    new app.neetiitpro.admin.AdminModule(db, identity).register(http);
+    http.register(new app.neetiitpro.doubts.DoubtsModule(db, identity));
+    http.register(new app.neetiitpro.admin.AdminModule(db, identity));
     app.neetiitpro.security.SecurityPolicy.fromEnv(System.getenv());
     // ---- external providers: development adapters unless configured (docs/DEPLOYMENT.md). Real adapters were tested only against fake servers.
     var env = System.getenv(); boolean dev = cfg.appEnv().equals("dev");
@@ -110,7 +110,7 @@ public final class App implements AutoCloseable {
       default -> throw new IllegalStateException("SMS_PROVIDER must be dev or http");
     };
     app.neetiitpro.platform.Providers.register("sms", sms.name(), sms.realDelivery(), sms.realDelivery() ? "Generic JSON gateway; DLT registration is the business's task" : "Logged only; nothing is sent");
-    new app.neetiitpro.security.SecurityModule(db, identity, email).register(http);
+    http.register(new app.neetiitpro.security.SecurityModule(db, identity, email));
     String hook = System.getenv("PAYMENT_WEBHOOK_SECRET");
     if ((hook == null || hook.length() < 16) && cfg.appEnv().equals("dev")) hook = "sandbox-dev-webhook-secret"; // a built-in secret exists only in development
     billing = new app.neetiitpro.billing.BillingModule(db, identity, new app.neetiitpro.billing.SandboxProvider(), hook);
@@ -128,58 +128,36 @@ public final class App implements AutoCloseable {
     }
     app.neetiitpro.platform.Providers.register("payment", payProvider, payProvider.equals("razorpay"), switch (payProvider) {
       case "razorpay" -> "Razorpay Payment Links; tested only against a fake server"; case "sandbox" -> "Sandbox: no money moves"; default -> "Checkout off"; });
-    billing.register(http);
-    new app.neetiitpro.privacy.PrivacyModule(db, identity).register(http);
-    new app.neetiitpro.notices.NoticesModule(db, identity).register(http);
-    new app.neetiitpro.privacy.LegalModule(db, identity).register(http);
-    new app.neetiitpro.billing.CommerceAdmin(db, identity).register(http);
-    new app.neetiitpro.launch.LaunchModule(db, identity).register(http);
-    new app.neetiitpro.launch.QualityModule(db, identity).register(http);
-    new app.neetiitpro.curriculum.SyllabusModule(db, identity).register(http);
-    new app.neetiitpro.learner.StudyToolsModule(db, identity).register(http);
-    new app.neetiitpro.classroom.TeachingExtrasModule(db, identity).register(http);
-    new app.neetiitpro.assessment.ScorecardModule(db, identity).register(http);
-    new app.neetiitpro.admin.OpsModule(db, identity).register(http);
+    http.register(billing);
+    http.register(new app.neetiitpro.privacy.PrivacyModule(db, identity));
+    http.register(new app.neetiitpro.notices.NoticesModule(db, identity));
+    http.register(new app.neetiitpro.privacy.LegalModule(db, identity));
+    http.register(new app.neetiitpro.billing.CommerceAdmin(db, identity));
+    http.register(new app.neetiitpro.launch.LaunchModule(db, identity));
+    http.register(new app.neetiitpro.launch.QualityModule(db, identity));
+    http.register(new app.neetiitpro.curriculum.SyllabusModule(db, identity));
+    http.register(new app.neetiitpro.learner.StudyToolsModule(db, identity));
+    http.register(new app.neetiitpro.classroom.TeachingExtrasModule(db, identity));
+    http.register(new app.neetiitpro.assessment.ScorecardModule(db, identity));
+    http.register(new app.neetiitpro.admin.OpsModule(db, identity));
     contentTools = new app.neetiitpro.content.ContentToolsModule(db, identity, cfg.seedDir(), app.neetiitpro.content.ContentToolsModule.httpFetcher());
-    contentTools.register(http);
+    http.register(contentTools);
     // background jobs are configured here (checked at start-up) and started only by main(), never in tests
     monitorHours = setting(System.getenv(), "SOURCE_MONITOR_HOURS", "");
     if (!monitorHours.isEmpty() && !monitorHours.matches("[1-9][0-9]{0,3}")) throw new IllegalStateException("SOURCE_MONITOR_HOURS must be a whole number of hours (1-9999), or empty for off");
     notifyMinutes = setting(System.getenv(), "NOTIFY_EVERY_MINUTES", "5");
     if (!notifyMinutes.matches("[0-9]{1,4}")) throw new IllegalStateException("NOTIFY_EVERY_MINUTES must be a whole number of minutes (0 = off)");
     ai = new app.neetiitpro.ai.AiModule(db, identity, app.neetiitpro.ai.AiModule.Config.fromEnv(System.getenv()));
-    ai.register(http);
-    notifications = new app.neetiitpro.notify.NotificationModule(db, identity, push, email, sms); notifications.register(http);
-    progress.register(http);
+    http.register(ai);
+    notifications = new app.neetiitpro.notify.NotificationModule(db, identity, push, email, sms); http.register(notifications);
+    http.register(progress);
     // Prometheus text metrics. Open in development; elsewhere a METRICS_TOKEN (16+ characters) is required as a Bearer token, and without one the endpoint does not exist.
     app.neetiitpro.platform.Http.trustProxies(System.getenv("TRUSTED_PROXIES"));
     String metricsToken = System.getenv("METRICS_TOKEN");
     app.neetiitpro.platform.Metrics.gauge("neetiitpro_db_pool_active", db::poolActive);
     app.neetiitpro.platform.Metrics.gauge("neetiitpro_db_pool_idle", db::poolIdle);
     app.neetiitpro.platform.Metrics.gauge("neetiitpro_db_pool_waiting", db::poolWaiting);
-    http.route("GET", "/api/v1/metrics", ctx -> {
-      int access = app.neetiitpro.platform.Metrics.access(cfg.appEnv().equals("dev"), metricsToken, ctx.header("Authorization"));
-      if (access == 404) throw app.neetiitpro.platform.ApiException.notFound("Route");
-      if (access == 401) throw app.neetiitpro.platform.ApiException.unauthorized();
-      StringBuilder extra = new StringBuilder(app.neetiitpro.platform.Metrics.render());
-      db.tx(c -> { // queue depths read at scrape time; small indexed counts
-        var r = app.neetiitpro.platform.Db.one(c, "SELECT (SELECT count(*) FROM notification_outbox WHERE status = 'PENDING') AS notif, (SELECT count(*) FROM orders WHERE status = 'CREATED' AND created_at < now() - interval '1 hour') AS stale_orders, (SELECT count(*) FROM deletion_requests WHERE status = 'REQUESTED') AS deletions").orElseThrow();
-        extra.append("# TYPE neetiitpro_notification_outbox_pending gauge\nneetiitpro_notification_outbox_pending ").append(r.get("notif")).append('\n');
-        extra.append("# TYPE neetiitpro_orders_unpaid_over_1h gauge\nneetiitpro_orders_unpaid_over_1h ").append(r.get("stale_orders")).append('\n');
-        extra.append("# TYPE neetiitpro_deletion_requests_open gauge\nneetiitpro_deletion_requests_open ").append(r.get("deletions")).append('\n');
-        return null; });
-      return new app.neetiitpro.platform.Http.Text("text/plain; version=0.0.4; charset=utf-8", extra.toString());
-    });
-    http.route("GET", "/api/v1/health", ctx -> Json.obj().put("status", "ok").put("version", VERSION));
-    http.route("GET", "/api/v1/ready", ctx -> {
-      boolean ok = db.ping();
-      if (!ok) ctx.status(503);
-      return Json.obj().put("ready", ok).put("database", ok ? "up" : "down");
-    });
-    http.route("GET", "/api/v1/system", ctx -> Json.obj().put("version", VERSION).put("appEnv", cfg.appEnv())
-        .put("aiEnabled", false).put("aiMode", "NO_AI")
-        .put("aiNote", cfg.aiEnabled() ? "AI_ENABLED was set, but no AI provider adapter exists in Phase 1; running in no-AI mode." : "AI is disabled. All features work without AI.")
-        .put("serverTime", Instant.now().toString()));
+    http.register(new SystemController(db, cfg, metricsToken)); // health, readiness, system information and metrics
   }
 
   public void migrateAndSeed() throws Exception { Migrator.migrate(db); SeedLoader.load(db, cfg); }

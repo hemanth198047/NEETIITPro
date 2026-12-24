@@ -4,7 +4,7 @@ import json, re, subprocess, sys, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 code = set()
 for f in (root / "backend/src/main/java").rglob("*.java"):
-    for m, p in re.findall(r'route\("(GET|POST|PUT|DELETE)", "([^"]+)"', f.read_text()):
+    for m, p in ((m.upper(), p) for m, p in re.findall(r'@(Get|Post|Put|Delete)Mapping\("([^"]+)"\)', f.read_text())):
         code.add((m.lower(), p[len("/api/v1"):]))
 spec = json.loads((root / "packages/contracts/openapi.json").read_text())
 doc = {(m, p) for p, ops in spec["paths"].items() for m in ops}

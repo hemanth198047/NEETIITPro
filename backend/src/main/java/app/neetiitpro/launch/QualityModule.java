@@ -1,5 +1,10 @@
 package app.neetiitpro.launch;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.assessment.ScoringEngine;
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
@@ -18,27 +23,12 @@ import java.util.*;
  * random sample audits, pilot clarity answers and the gap report, and provenance labels.
  * Every passing state needs a person other than the author; the server enforces it.
  */
+@Controller
 public final class QualityModule {
   static final Set<String> LANGS = Set.of("hi", "te");
   private final Db db; private final IdentityModule id;
   public QualityModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/studio/key-checks", this::keyQueue);
-    http.route("GET", "/api/v1/studio/questions/{qid}/key-check", this::keyTask);
-    http.route("POST", "/api/v1/studio/questions/{qid}/key-check", this::keyCheck);
-    http.route("GET", "/api/v1/studio/questions/{qid}/translations", this::qTranslations);
-    http.route("PUT", "/api/v1/studio/questions/{qid}/translations/{lang}", this::saveQTranslation);
-    http.route("POST", "/api/v1/studio/questions/{qid}/translations/{lang}/approve", this::approveQTranslation);
-    http.route("POST", "/api/v1/studio/audits", this::createAudit);
-    http.route("GET", "/api/v1/studio/audits", this::listAudits);
-    http.route("GET", "/api/v1/studio/audits/{bid}", this::getAudit);
-    http.route("PUT", "/api/v1/studio/audits/{bid}/items/{type}/{iid}", this::auditItem);
-    http.route("POST", "/api/v1/studio/audits/{bid}/close", this::closeAudit);
-    http.route("POST", "/api/v1/clarity", this::clarity);
-    http.route("GET", "/api/v1/studio/pilot-report", this::pilotReport);
-    http.route("PUT", "/api/v1/studio/items/{type}/{iid}/provenance", this::provenance);
-  }
 
   private Principal reviewer(Http.Ctx ctx) { return id.require(ctx).require(Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER); }
   static Db.Row question(Connection c, String qid) throws Exception {
@@ -47,7 +37,8 @@ public final class QualityModule {
   static int checkedVersion(Db.Row ci) { return ci.integer("published_version") != null ? ci.integer("published_version") : ci.integer("latest_version"); }
 
   // ------------------------------------------------------------------ blind key checks
-  private Object keyQueue(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/key-checks")
+  public Object keyQueue(Http.Ctx ctx) {
     reviewer(ctx); String subject = ctx.query("subject");
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -65,7 +56,8 @@ public final class QualityModule {
   }
 
   /** The question WITHOUT key, hints, solution or option explanations: the checker must solve it independently. */
-  private Object keyTask(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/questions/{qid}/key-check")
+  public Object keyTask(Http.Ctx ctx) {
     Principal p = reviewer(ctx); String qid = ctx.param("qid");
     return db.tx(c -> {
       var ci = question(c, qid); if (p.userId().equals(ci.uuid("author_id"))) throw ApiException.forbidden("The author cannot check their own key");
@@ -76,7 +68,8 @@ public final class QualityModule {
     });
   }
 
-  private Object keyCheck(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/questions/{qid}/key-check")
+  public Object keyCheck(Http.Ctx ctx) throws Exception {
     Principal p = reviewer(ctx); String qid = ctx.param("qid"); JsonNode b = ctx.body(); JsonNode ans = b.path("answer");
     return db.tx(c -> {
       var ci = question(c, qid); if (p.userId().equals(ci.uuid("author_id"))) throw ApiException.forbidden("The author cannot check their own key");
@@ -105,7 +98,8 @@ public final class QualityModule {
   }
 
   // ------------------------------------------------------------------ question translations
-  private Object qTranslations(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/questions/{qid}/translations")
+  public Object qTranslations(Http.Ctx ctx) {
     id.require(ctx).require(Role.CONTENT_AUTHOR, Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER); String qid = ctx.param("qid");
     return db.tx(c -> {
       var ci = question(c, qid); ArrayNode arr = Json.arr();
@@ -124,7 +118,8 @@ public final class QualityModule {
   }
 
   /** Saves a draft translation of the PUBLISHED version. Option ids and the number of hints must match the English exactly. */
-  private Object saveQTranslation(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/studio/questions/{qid}/translations/{lang}")
+  public Object saveQTranslation(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR); String qid = ctx.param("qid"), lang = ctx.param("lang"); JsonNode b = ctx.body();
     if (!LANGS.contains(lang)) throw ApiException.badRequest("language must be hi or te");
     String stem = b.path("stem").asText("").trim(), sol = b.path("solution").asText("").trim();
@@ -150,7 +145,8 @@ public final class QualityModule {
     });
   }
 
-  private Object approveQTranslation(Http.Ctx ctx) {
+  @PostMapping("/api/v1/studio/questions/{qid}/translations/{lang}/approve")
+  public Object approveQTranslation(Http.Ctx ctx) {
     Principal p = reviewer(ctx); String qid = ctx.param("qid"), lang = ctx.param("lang");
     return db.tx(c -> {
       var ci = question(c, qid);
@@ -164,7 +160,8 @@ public final class QualityModule {
   }
 
   // ------------------------------------------------------------------ sample audits
-  private Object createAudit(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/audits")
+  public Object createAudit(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_APPROVER, Role.PLATFORM_ADMIN); String subject = ctx.body().path("subject").asText("");
     if (!subject.matches("PHYSICS|CHEMISTRY|BIOLOGY|MATHEMATICS")) throw ApiException.badRequest("subject must be PHYSICS, CHEMISTRY, BIOLOGY or MATHEMATICS");
     return db.tx(c -> {
@@ -181,11 +178,13 @@ public final class QualityModule {
     });
   }
 
-  private Object listAudits(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/audits")
+  public Object listAudits(Http.Ctx ctx) {
     reviewer(ctx);
     return db.tx(c -> { ArrayNode arr = Json.arr(); for (var r : Db.query(c, "SELECT id FROM audit_batches ORDER BY created_at DESC LIMIT 50")) arr.add(audit(c, r.uuid("id"))); ObjectNode o = Json.obj(); o.set("audits", arr); return o; });
   }
-  private Object getAudit(Http.Ctx ctx) { reviewer(ctx); UUID bid = IdentityModule.parseUuid(ctx.param("bid")); return db.tx(c -> audit(c, bid)); }
+  @GetMapping("/api/v1/studio/audits/{bid}")
+  public Object getAudit(Http.Ctx ctx) { reviewer(ctx); UUID bid = IdentityModule.parseUuid(ctx.param("bid")); return db.tx(c -> audit(c, bid)); }
 
   static ObjectNode audit(Connection c, UUID bid) throws Exception {
     var b = Db.one(c, "SELECT * FROM audit_batches WHERE id = ?", bid).orElseThrow(() -> ApiException.notFound("Audit"));
@@ -196,7 +195,8 @@ public final class QualityModule {
     return out;
   }
 
-  private Object auditItem(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/studio/audits/{bid}/items/{type}/{iid}")
+  public Object auditItem(Http.Ctx ctx) throws Exception {
     Principal p = reviewer(ctx); UUID bid = IdentityModule.parseUuid(ctx.param("bid")); String type = ctx.param("type"), iid = ctx.param("iid"); JsonNode b = ctx.body();
     String outcome = b.path("outcome").asText(""), note = b.path("note").asText("").trim();
     if (!outcome.matches("OK|MINOR|SUBSTANTIVE")) throw ApiException.badRequest("outcome must be OK, MINOR or SUBSTANTIVE");
@@ -213,7 +213,8 @@ public final class QualityModule {
   }
 
   /** Closes the batch: HELD when substantive findings exceed the agreed rate, PASSED otherwise. Every item must be audited first. */
-  private Object closeAudit(Http.Ctx ctx) {
+  @PostMapping("/api/v1/studio/audits/{bid}/close")
+  public Object closeAudit(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.CONTENT_APPROVER, Role.PLATFORM_ADMIN); UUID bid = IdentityModule.parseUuid(ctx.param("bid"));
     return db.tx(c -> {
       var b = Db.one(c, "SELECT * FROM audit_batches WHERE id = ? FOR UPDATE", bid).orElseThrow(() -> ApiException.notFound("Audit"));
@@ -230,7 +231,8 @@ public final class QualityModule {
   }
 
   // ------------------------------------------------------------------ pilot clarity
-  private Object clarity(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/clarity")
+  public Object clarity(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT); JsonNode b = ctx.body(); String type = b.path("itemType").asText(""), iid = b.path("itemId").asText("");
     if (!type.matches("LESSON|QUESTION")) throw ApiException.badRequest("itemType must be LESSON or QUESTION");
     if (!b.path("clear").isBoolean()) throw ApiException.badRequest("clear must be true or false");
@@ -246,7 +248,8 @@ public final class QualityModule {
   }
 
   /** The measured-gap list for the subject teams: items learners found unclear, worst first. Learner names are never shown. */
-  private Object pilotReport(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/pilot-report")
+  public Object pilotReport(Http.Ctx ctx) {
     reviewer(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -263,7 +266,8 @@ public final class QualityModule {
   }
 
   // ------------------------------------------------------------------ provenance
-  private Object provenance(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/studio/items/{type}/{iid}/provenance")
+  public Object provenance(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR, Role.CONTENT_APPROVER); String type = ctx.param("type"), iid = ctx.param("iid"), to = ctx.body().path("provenance").asText("");
     if (!to.matches("EDUCATOR_ORIGINAL|LICENSED|AI_DRAFT")) throw ApiException.badRequest("provenance must be EDUCATOR_ORIGINAL, LICENSED or AI_DRAFT");
     return db.tx(c -> {

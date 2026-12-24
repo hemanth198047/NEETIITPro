@@ -1,5 +1,10 @@
 package app.neetiitpro.billing;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -18,6 +23,7 @@ import java.util.*;
  * Plans, trials, coupons, checkout through a payment adapter, signed idempotent webhooks, invoices, refunds, scholarships and the entitlement switch.
  * All amounts are integers in minor units (paise). Prices are PLACEHOLDERS and tax is NOT configured: invoices say so.
  */
+@Controller
 public final class BillingModule {
   static final int REFUND_WINDOW_DAYS = 7, TRIAL_DAYS = 14, WEBHOOK_TOLERANCE_SECONDS = 300;
   static final String NOT_REGISTERED_NOTE = "Receipt. The supplier has confirmed it is not registered under GST, so no GST is charged.";
@@ -33,28 +39,12 @@ public final class BillingModule {
   private volatile boolean requireCommercialSetup = false;
   public void requireCommercialSetup(boolean on) { this.requireCommercialSetup = on; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/billing/plans", this::plans);
-    http.route("GET", "/api/v1/me/entitlement", this::entitlement);
-    http.route("POST", "/api/v1/billing/trial", this::trial);
-    http.route("POST", "/api/v1/billing/checkout", this::checkout);
-    http.route("POST", "/api/v1/billing/sandbox/{oid}/{outcome}", this::sandboxControl);
-    http.route("POST", "/api/v1/billing/webhook/{provider}", this::webhook);
-    http.route("GET", "/api/v1/billing/orders", this::myOrders);
-    http.route("POST", "/api/v1/billing/orders/{oid}/refund-request", this::refundRequest);
-    http.route("GET", "/api/v1/admin/billing/summary", this::summary);
-    http.route("GET", "/api/v1/admin/billing/coupons", this::listCoupons);
-    http.route("POST", "/api/v1/admin/billing/coupons", this::createCoupon);
-    http.route("POST", "/api/v1/admin/billing/scholarships", this::scholarship);
-    http.route("GET", "/api/v1/admin/billing/refunds", this::listRefunds);
-    http.route("POST", "/api/v1/admin/billing/refunds/{rid}/decide", this::decideRefund);
-    http.route("PUT", "/api/v1/admin/billing/enforcement", this::enforcement);
-  }
 
   private static String money(int minor, String cur) { return (cur.equals("INR") ? "\u20B9" : cur + " ") + String.format("%d.%02d", minor / 100, minor % 100); }
 
   // ------------------------------------------------------------------ catalogue and status
-  private Object plans(Http.Ctx ctx) {
+  @GetMapping("/api/v1/billing/plans")
+  public Object plans(Http.Ctx ctx) {
     id.require(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -67,7 +57,8 @@ public final class BillingModule {
     });
   }
 
-  private Object entitlement(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/entitlement")
+  public Object entitlement(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       var st = Entitlements.of(c, p.userId(), p.tenantId());
@@ -83,7 +74,8 @@ public final class BillingModule {
     for (UUID m : members) Db.update(c, "INSERT INTO subscription_members(subscription_id, student_id) VALUES (?,?)", sid, m);
   }
 
-  private Object trial(Http.Ctx ctx) {
+  @PostMapping("/api/v1/billing/trial")
+  public Object trial(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       if (Db.one(c, "SELECT 1 FROM subscriptions s JOIN subscription_members m ON m.subscription_id = s.id WHERE m.student_id = ? AND s.source = 'TRIAL'", p.userId()).isPresent()) throw ApiException.conflict("TRIAL_USED", "You have already used your free trial.");
@@ -107,7 +99,8 @@ public final class BillingModule {
     return new Priced(Math.max(0, amount - off), cp.str("code"));
   }
 
-  private Object checkout(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/billing/checkout")
+  public Object checkout(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); JsonNode b = ctx.body();
     String planId = b.path("planId").asText(""), key = b.path("idempotencyKey").asText("");
     if (key.length() < 8 || key.length() > 80) throw ApiException.badRequest("idempotencyKey must be 8-80 characters (the same key never charges twice)");
@@ -157,7 +150,8 @@ public final class BillingModule {
   }
 
   // ------------------------------------------------------------------ webhooks (the only way an order becomes paid)
-  private Object sandboxControl(Http.Ctx ctx) {
+  @PostMapping("/api/v1/billing/sandbox/{oid}/{outcome}")
+  public Object sandboxControl(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     if (!SecurityPolicy.devInbox) throw ApiException.notFound("Resource");
     String outcome = ctx.param("outcome");
@@ -178,7 +172,8 @@ public final class BillingModule {
     return processWebhook("sandbox", body, WebhookSigner.header(webhookSecret, Instant.now().getEpochSecond(), body));
   }
 
-  private Object webhook(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/billing/webhook/{provider}")
+  public Object webhook(Http.Ctx ctx) throws Exception {
     byte[] raw = ctx.rawBody();
     if (ctx.param("provider").equals("razorpay")) {
       if (!(provider instanceof RazorpayProvider)) throw ApiException.notFound("Provider");
@@ -263,7 +258,8 @@ public final class BillingModule {
   }
 
   // ------------------------------------------------------------------ own orders, receipts, refund requests
-  private Object myOrders(Http.Ctx ctx) {
+  @GetMapping("/api/v1/billing/orders")
+  public Object myOrders(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -279,7 +275,8 @@ public final class BillingModule {
     });
   }
 
-  private Object refundRequest(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/billing/orders/{oid}/refund-request")
+  public Object refundRequest(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); String reason = ctx.body().path("reason").asText("").trim();
     if (reason.length() < 5 || reason.length() > 500) throw ApiException.badRequest("Tell us briefly why (5-500 characters)");
     return db.tx(c -> {
@@ -297,7 +294,8 @@ public final class BillingModule {
   // ------------------------------------------------------------------ institute admin
   private Principal admin(Http.Ctx ctx) { return id.require(ctx).require(Role.INSTITUTE_ADMIN); }
 
-  private Object listRefunds(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/billing/refunds")
+  public Object listRefunds(Http.Ctx ctx) {
     Principal p = admin(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -307,7 +305,8 @@ public final class BillingModule {
     });
   }
 
-  private Object decideRefund(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/admin/billing/refunds/{rid}/decide")
+  public Object decideRefund(Http.Ctx ctx) throws Exception {
     Principal p = admin(ctx); boolean approve = ctx.body().path("approve").asBoolean(false); String note = ctx.body().path("note").asText(null);
     String[] sandboxRefund = {null};
     ObjectNode result = db.tx(c -> {
@@ -329,7 +328,8 @@ public final class BillingModule {
     return result;
   }
 
-  private Object summary(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/billing/summary")
+  public Object summary(Http.Ctx ctx) {
     Principal p = admin(ctx);
     return db.tx(c -> {
       var r = Db.one(c, """
@@ -343,12 +343,14 @@ public final class BillingModule {
     });
   }
 
-  private Object enforcement(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/admin/billing/enforcement")
+  public Object enforcement(Http.Ctx ctx) throws Exception {
     Principal p = admin(ctx); boolean on = ctx.body().path("enforced").asBoolean(false);
     return db.tx(c -> { Db.update(c, "UPDATE tenants SET entitlement_enforced = ? WHERE id = ?", on, p.tenantId()); Db.audit(c, p.tenantId(), p.userId(), "billing.enforcement", "TENANT", p.tenantId().toString(), Json.obj().put("enforced", on)); return Json.obj().put("enforced", on); });
   }
 
-  private Object listCoupons(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/billing/coupons")
+  public Object listCoupons(Http.Ctx ctx) {
     Principal p = admin(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -357,7 +359,8 @@ public final class BillingModule {
     });
   }
 
-  private Object createCoupon(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/admin/billing/coupons")
+  public Object createCoupon(Http.Ctx ctx) throws Exception {
     Principal p = admin(ctx); JsonNode b = ctx.body(); String code = b.path("code").asText("").trim().toUpperCase();
     Integer pct = b.hasNonNull("percentOff") ? b.get("percentOff").asInt() : null, amt = b.hasNonNull("amountOffMinor") ? b.get("amountOffMinor").asInt() : null;
     if (!code.matches("[A-Z0-9_-]{3,32}")) throw ApiException.badRequest("code must be 3-32 letters, digits, - or _");
@@ -372,7 +375,8 @@ public final class BillingModule {
     });
   }
 
-  private Object scholarship(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/admin/billing/scholarships")
+  public Object scholarship(Http.Ctx ctx) throws Exception {
     Principal p = admin(ctx); JsonNode b = ctx.body(); int months = b.path("months").asInt(0); String reason = b.path("reason").asText("").trim();
     if (months < 1 || months > 24) throw ApiException.badRequest("months must be 1-24"); if (reason.length() < 5) throw ApiException.badRequest("Record the reason (at least 5 characters)");
     return db.tx(c -> {

@@ -1,5 +1,11 @@
 package app.neetiitpro.notify;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -14,6 +20,7 @@ import java.time.*;
 import java.util.*;
 
 /** Devices, notification preferences and an outbox. Quiet hours and preferences are honoured; delivery goes through a PushAdapter (development adapter only). */
+@Controller
 public final class NotificationModule {
   static final ZoneId IST = ZoneId.of("Asia/Kolkata");
   private final Db db;
@@ -24,17 +31,9 @@ public final class NotificationModule {
   public NotificationModule(Db db, IdentityModule id, PushAdapter adapter) { this(db, id, adapter, null, new SmsProvider.Dev()); }
   public NotificationModule(Db db, IdentityModule id, PushAdapter adapter, app.neetiitpro.security.EmailProvider email, SmsProvider sms) { this.db = db; this.id = id; this.adapter = adapter; this.email = email; this.sms = sms; }
 
-  public void register(Http http) {
-    http.route("POST", "/api/v1/me/devices", this::registerDevice);
-    http.route("DELETE", "/api/v1/me/devices/{did}", this::removeDevice);
-    http.route("GET", "/api/v1/me/notification-prefs", this::getPrefs);
-    http.route("PUT", "/api/v1/me/notification-prefs", this::putPrefs);
-    http.route("GET", "/api/v1/me/notifications", this::inbox);
-    http.route("PUT", "/api/v1/me/phone", this::putPhone);
-    http.route("POST", "/api/v1/admin/notifications/run", this::run);
-  }
 
-  private Object registerDevice(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/devices")
+  public Object registerDevice(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx);
     String platform = ctx.body().path("platform").asText(""), token = ctx.body().path("pushToken").asText("");
     if (!platform.equals("ANDROID") && !platform.equals("IOS")) throw ApiException.badRequest("platform must be ANDROID or IOS");
@@ -50,7 +49,8 @@ public final class NotificationModule {
     });
   }
 
-  private Object removeDevice(Http.Ctx ctx) {
+  @DeleteMapping("/api/v1/me/devices/{did}")
+  public Object removeDevice(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     UUID did = IdentityModule.parseUuid(ctx.param("did"));
     return db.tx(c -> { if (Db.update(c, "DELETE FROM devices WHERE id = ? AND user_id = ?", did, p.userId()) != 1) throw ApiException.notFound("Device"); return Json.obj().put("ok", true); });
@@ -62,7 +62,8 @@ public final class NotificationModule {
   }
 
   /** Sets or clears the phone number (E.164, e.g. +919876543210). Clearing it also switches SMS off. */
-  private Object putPhone(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/me/phone")
+  public Object putPhone(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); String phone = ctx.body().path("phone").asText("").replaceAll("[\\s-]", "");
     if (!phone.isEmpty() && !phone.matches("\\+[1-9][0-9]{7,14}")) throw ApiException.badRequest("phone must be in international form, for example +919876543210");
     return db.tx(c -> {
@@ -72,12 +73,14 @@ public final class NotificationModule {
     });
   }
 
-  private Object getPrefs(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/notification-prefs")
+  public Object getPrefs(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> prefsJson(Db.one(c, "SELECT * FROM notification_prefs WHERE user_id = ?", p.userId()).orElse(null)));
   }
 
-  private Object putPrefs(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/me/notification-prefs")
+  public Object putPrefs(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx);
     JsonNode b = ctx.body();
     return db.tx(c -> {
@@ -88,7 +91,8 @@ public final class NotificationModule {
     });
   }
 
-  private Object inbox(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/notifications")
+  public Object inbox(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -100,7 +104,8 @@ public final class NotificationModule {
 
   /** Builds due notifications for the caller's institute and hands them to the adapter. Meant to be run by a scheduler (Phase 8); callable by an admin for now. */
   /** Admin "run now": queue this institute's reminders, then deliver what is due for it. The background scheduler does the same for every institute. */
-  private Object run(Http.Ctx ctx) {
+  @PostMapping("/api/v1/admin/notifications/run")
+  public Object run(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN);
     int enqueued = db.tx(c -> queueReminders(c, p.tenantId()));
     ObjectNode out = deliverDue(p.tenantId(), 500);

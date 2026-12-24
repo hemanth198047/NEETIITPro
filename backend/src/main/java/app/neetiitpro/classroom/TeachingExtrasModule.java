@@ -1,5 +1,11 @@
 package app.neetiitpro.classroom;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.assessment.AssessmentModule;
 import app.neetiitpro.assessment.AssignmentModule;
 import app.neetiitpro.assessment.ScoringEngine;
@@ -24,43 +30,13 @@ import java.util.*;
  * dropped-question and accept-any-of key policies with re-scoring [ASM-09]; cohort statistics with a minimum group size [ASM-10];
  * student-controlled sharing and weekly summaries for parents [PAR-02].
  */
+@Controller
 public final class TeachingExtrasModule {
   static final ZoneId IST = ZoneId.of("Asia/Kolkata");
   public static final int COHORT_MIN_N = 10;
   private final Db db; private final IdentityModule id;
   public TeachingExtrasModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/classes/{cid}/groups", this::groups);
-    http.route("POST", "/api/v1/classes/{cid}/groups", this::createGroup);
-    http.route("DELETE", "/api/v1/classes/{cid}/groups/{gid}", this::deleteGroup);
-    http.route("GET", "/api/v1/teacher/rubrics", this::rubrics);
-    http.route("POST", "/api/v1/teacher/rubrics", this::createRubric);
-    http.route("POST", "/api/v1/classes/{cid}/rubric-scores", this::scoreRubric);
-    http.route("GET", "/api/v1/classes/{cid}/rubric-scores", this::classRubricScores);
-    http.route("GET", "/api/v1/me/rubric-scores", this::myRubricScores);
-    http.route("GET", "/api/v1/classes/{cid}/heatmap", this::heatmap);
-    http.route("GET", "/api/v1/classes/{cid}/office-hours", this::officeHours);
-    http.route("POST", "/api/v1/classes/{cid}/office-hours", this::createOfficeHours);
-    http.route("POST", "/api/v1/office-hours/{oid}/book", this::book);
-    http.route("DELETE", "/api/v1/office-hours/{oid}/book", this::unbook);
-    http.route("POST", "/api/v1/office-hours/{oid}/cancel", this::cancelOfficeHours);
-    http.route("GET", "/api/v1/classes/{cid}/topic-plan", this::topicPlan);
-    http.route("PUT", "/api/v1/classes/{cid}/topic-plan", this::putTopicPlan);
-    http.route("GET", "/api/v1/me/topic-plan", this::myTopicPlan);
-    http.route("GET", "/api/v1/teacher/assignments/{aid}/accommodations", this::accommodations);
-    http.route("PUT", "/api/v1/teacher/assignments/{aid}/accommodations/{sid}", this::putAccommodation);
-    http.route("GET", "/api/v1/teacher/assignments/{aid}/paper", this::paper);
-    http.route("POST", "/api/v1/teacher/assignments/{aid}/omr", this::enterOmr);
-    http.route("GET", "/api/v1/me/omr", this::myOmr);
-    http.route("POST", "/api/v1/me/omr/{eid}/{decision}", this::decideOmr);
-    http.route("POST", "/api/v1/teacher/tests/{tid}/key-policy", this::keyPolicy);
-    http.route("GET", "/api/v1/teacher/assignments/{aid}/statistics", this::statistics);
-    http.route("GET", "/api/v1/me/sharing", this::getSharing);
-    http.route("PUT", "/api/v1/me/sharing", this::putSharing);
-    http.route("GET", "/api/v1/parent/children/{sid}/weekly", this::weekly);
-    http.route("POST", "/api/v1/admin/notifications/weekly-summaries", this::queueWeekly);
-  }
 
   // ------------------------------------------------------------------ access helpers
   static Principal staff(IdentityModule id, Http.Ctx ctx) { return id.require(ctx).require(Role.TEACHER, Role.INSTITUTE_ADMIN); }
@@ -80,7 +56,8 @@ public final class TeachingExtrasModule {
   }
 
   // ------------------------------------------------------------------ groups
-  private Object groups(Http.Ctx ctx) {
+  @GetMapping("/api/v1/classes/{cid}/groups")
+  public Object groups(Http.Ctx ctx) {
     Principal p = staff(id, ctx); UUID cid = cid(ctx);
     return db.tx(c -> {
       manage(c, p, cid); ArrayNode arr = Json.arr();
@@ -92,7 +69,8 @@ public final class TeachingExtrasModule {
       ObjectNode out = Json.obj(); out.set("groups", arr); return out;
     });
   }
-  private Object createGroup(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/classes/{cid}/groups")
+  public Object createGroup(Http.Ctx ctx) throws Exception {
     Principal p = staff(id, ctx); UUID cid = cid(ctx); JsonNode b = ctx.body(); String name = text(b, "name", 1, 60);
     return db.tx(c -> {
       manage(c, p, cid);
@@ -102,7 +80,8 @@ public final class TeachingExtrasModule {
       ctx.status(201); return Json.obj().put("id", gid.toString());
     });
   }
-  private Object deleteGroup(Http.Ctx ctx) {
+  @DeleteMapping("/api/v1/classes/{cid}/groups/{gid}")
+  public Object deleteGroup(Http.Ctx ctx) {
     Principal p = staff(id, ctx); UUID cid = cid(ctx), gid = IdentityModule.parseUuid(ctx.param("gid"));
     return db.tx(c -> { manage(c, p, cid);
       if (Db.one(c, "SELECT 1 FROM test_assignments WHERE group_id = ?", gid).isPresent()) throw ApiException.conflict("GROUP_IN_USE", "Work has been assigned to this group, so it is kept (deleting it would show that work to the whole class).");
@@ -110,7 +89,8 @@ public final class TeachingExtrasModule {
   }
 
   // ------------------------------------------------------------------ rubrics
-  private Object rubrics(Http.Ctx ctx) {
+  @GetMapping("/api/v1/teacher/rubrics")
+  public Object rubrics(Http.Ctx ctx) {
     Principal p = staff(id, ctx);
     return db.tx(c -> { ArrayNode arr = Json.arr(); for (var r : Db.query(c, "SELECT * FROM rubrics WHERE tenant_id = ? ORDER BY created_at DESC", p.tenantId()))
       arr.addObject().put("id", r.str("id")).put("title", r.str("title")).put("maxPoints", r.str("max_points")).set("criteria", r.json("criteria")); ObjectNode o = Json.obj(); o.set("rubrics", arr); return o; });
@@ -133,14 +113,16 @@ public final class TeachingExtrasModule {
     }
     return max;
   }
-  private Object createRubric(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/teacher/rubrics")
+  public Object createRubric(Http.Ctx ctx) throws Exception {
     Principal p = staff(id, ctx); JsonNode b = ctx.body(); String title = text(b, "title", 3, 120); BigDecimal max = validateRubric(b.path("criteria"));
     return db.tx(c -> { UUID rid = UUID.randomUUID();
       Db.update(c, "INSERT INTO rubrics(id, tenant_id, created_by, title, criteria, max_points) VALUES (?,?,?,?,?::jsonb,?)", rid, p.tenantId(), p.userId(), title, b.get("criteria"), max);
       ctx.status(201); return Json.obj().put("id", rid.toString()).put("maxPoints", max.toPlainString()); });
   }
   /** scores: {criterionName: levelLabel} covering every criterion; the total is computed by the server. */
-  private Object scoreRubric(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/classes/{cid}/rubric-scores")
+  public Object scoreRubric(Http.Ctx ctx) throws Exception {
     Principal p = staff(id, ctx); UUID cid = cid(ctx); JsonNode b = ctx.body(); String work = text(b, "workTitle", 3, 120);
     String fb = b.hasNonNull("feedback") ? text(b, "feedback", 0, 4000) : null;
     return db.tx(c -> {
@@ -166,12 +148,15 @@ public final class TeachingExtrasModule {
           .put("feedback", r.str("feedback")).put("scoredBy", r.str("teacher")).put("at", r.instant("scored_at").toString()).set("scores", r.json("scores"));
     return arr;
   }
-  private Object classRubricScores(Http.Ctx ctx) { Principal p = staff(id, ctx); UUID cid = cid(ctx); return db.tx(c -> { manage(c, p, cid); ObjectNode o = Json.obj(); o.set("scores", rubricRows(c, "s.class_id = ?", cid)); return o; }); }
-  private Object myRubricScores(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.STUDENT); return db.tx(c -> { ObjectNode o = Json.obj(); o.set("scores", rubricRows(c, "s.student_id = ?", p.userId())); return o; }); }
+  @GetMapping("/api/v1/classes/{cid}/rubric-scores")
+  public Object classRubricScores(Http.Ctx ctx) { Principal p = staff(id, ctx); UUID cid = cid(ctx); return db.tx(c -> { manage(c, p, cid); ObjectNode o = Json.obj(); o.set("scores", rubricRows(c, "s.class_id = ?", cid)); return o; }); }
+  @GetMapping("/api/v1/me/rubric-scores")
+  public Object myRubricScores(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.STUDENT); return db.tx(c -> { ObjectNode o = Json.obj(); o.set("scores", rubricRows(c, "s.student_id = ?", p.userId())); return o; }); }
 
   // ------------------------------------------------------------------ concept heatmap
   /** Students x concepts accuracy over the last N days of practice (default 60). Cells with fewer than 3 answers are marked thin. */
-  private Object heatmap(Http.Ctx ctx) {
+  @GetMapping("/api/v1/classes/{cid}/heatmap")
+  public Object heatmap(Http.Ctx ctx) {
     Principal p = staff(id, ctx); UUID cid = cid(ctx); int days;
     try { days = ctx.query("days") == null ? 60 : Integer.parseInt(ctx.query("days")); } catch (NumberFormatException e) { throw ApiException.badRequest("days must be a whole number (7-365)"); }
     if (days < 7 || days > 365) throw ApiException.badRequest("days: 7-365");
@@ -199,7 +184,8 @@ public final class TeachingExtrasModule {
   }
 
   // ------------------------------------------------------------------ office hours
-  private Object officeHours(Http.Ctx ctx) {
+  @GetMapping("/api/v1/classes/{cid}/office-hours")
+  public Object officeHours(Http.Ctx ctx) {
     Principal p = id.require(ctx); UUID cid = cid(ctx);
     return db.tx(c -> {
       boolean staffView = AssignmentModule.mayManageClass(c, p, cid);
@@ -214,7 +200,8 @@ public final class TeachingExtrasModule {
       ObjectNode out = Json.obj(); out.set("slots", arr); return out;
     });
   }
-  private Object createOfficeHours(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/classes/{cid}/office-hours")
+  public Object createOfficeHours(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.TEACHER); UUID cid = cid(ctx); JsonNode b = ctx.body();
     Instant at; try { at = Instant.parse(b.path("startsAt").asText("")); } catch (DateTimeException e) { throw ApiException.badRequest("startsAt must be an ISO-8601 time"); }
     int mins = b.path("minutes").asInt(0), cap = b.path("capacity").asInt(0); String place = text(b, "place", 3, 300);
@@ -225,7 +212,8 @@ public final class TeachingExtrasModule {
       Db.update(c, "INSERT INTO office_hours(id, class_id, teacher_id, starts_at, minutes, capacity, place) VALUES (?,?,?,?,?,?,?)", oid, cid, p.userId(), at, mins, cap, place);
       ctx.status(201); return Json.obj().put("id", oid.toString()); });
   }
-  private Object book(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/office-hours/{oid}/book")
+  public Object book(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT); UUID oid = IdentityModule.parseUuid(ctx.param("oid")); JsonNode b = ctx.body(); String topic = b.hasNonNull("topic") ? text(b, "topic", 0, 300) : null;
     return db.tx(c -> {
       var o = Db.one(c, "SELECT * FROM office_hours WHERE id = ? FOR UPDATE", oid).orElseThrow(() -> ApiException.notFound("Office hours"));
@@ -237,9 +225,11 @@ public final class TeachingExtrasModule {
       return Json.obj().put("booked", true);
     });
   }
-  private Object unbook(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.STUDENT); UUID oid = IdentityModule.parseUuid(ctx.param("oid"));
+  @DeleteMapping("/api/v1/office-hours/{oid}/book")
+  public Object unbook(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.STUDENT); UUID oid = IdentityModule.parseUuid(ctx.param("oid"));
     return db.tx(c -> Json.obj().put("cancelled", Db.update(c, "DELETE FROM office_hour_bookings WHERE slot_id = ? AND student_id = ?", oid, p.userId()) == 1)); }
-  private Object cancelOfficeHours(Http.Ctx ctx) {
+  @PostMapping("/api/v1/office-hours/{oid}/cancel")
+  public Object cancelOfficeHours(Http.Ctx ctx) {
     Principal p = staff(id, ctx); UUID oid = IdentityModule.parseUuid(ctx.param("oid"));
     return db.tx(c -> {
       var o = Db.one(c, "SELECT * FROM office_hours WHERE id = ?", oid).orElseThrow(() -> ApiException.notFound("Office hours")); manage(c, p, o.uuid("class_id"));
@@ -257,9 +247,11 @@ public final class TeachingExtrasModule {
       arr.addObject().put("weekStart", r.get("week_start").toString()).put("conceptCode", r.str("concept_code")).put("conceptTitle", r.str("title")).put("note", r.str("note"));
     return arr;
   }
-  private Object topicPlan(Http.Ctx ctx) { Principal p = staff(id, ctx); UUID cid = cid(ctx); return db.tx(c -> { manage(c, p, cid); ObjectNode o = Json.obj(); o.set("weeks", plan(c, cid)); return o; }); }
+  @GetMapping("/api/v1/classes/{cid}/topic-plan")
+  public Object topicPlan(Http.Ctx ctx) { Principal p = staff(id, ctx); UUID cid = cid(ctx); return db.tx(c -> { manage(c, p, cid); ObjectNode o = Json.obj(); o.set("weeks", plan(c, cid)); return o; }); }
   /** Replaces one week's topics. weekStart is moved to its Monday. */
-  private Object putTopicPlan(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/classes/{cid}/topic-plan")
+  public Object putTopicPlan(Http.Ctx ctx) throws Exception {
     Principal p = staff(id, ctx); UUID cid = cid(ctx); JsonNode b = ctx.body();
     LocalDate wk; try { wk = LocalDate.parse(b.path("weekStart").asText("")).with(DayOfWeek.MONDAY); } catch (DateTimeException e) { throw ApiException.badRequest("weekStart must be YYYY-MM-DD"); }
     String note = b.hasNonNull("note") ? text(b, "note", 0, 500) : null;
@@ -273,7 +265,8 @@ public final class TeachingExtrasModule {
       ObjectNode o = Json.obj(); o.set("weeks", plan(c, cid)); return o;
     });
   }
-  private Object myTopicPlan(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/topic-plan")
+  public Object myTopicPlan(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> { ArrayNode arr = Json.arr();
       for (var cl : Db.query(c, "SELECT c.id, c.name FROM classes c JOIN class_members m ON m.class_id = c.id WHERE m.student_id = ? AND NOT c.archived ORDER BY c.name", p.userId()))
@@ -282,14 +275,16 @@ public final class TeachingExtrasModule {
   }
 
   // ------------------------------------------------------------------ accommodations
-  private Object accommodations(Http.Ctx ctx) {
+  @GetMapping("/api/v1/teacher/assignments/{aid}/accommodations")
+  public Object accommodations(Http.Ctx ctx) {
     Principal p = staff(id, ctx); UUID aid = IdentityModule.parseUuid(ctx.param("aid"));
     return db.tx(c -> { assignment(c, p, aid); ArrayNode arr = Json.arr();
       for (var r : Db.query(c, "SELECT a.*, u.display_name FROM assignment_accommodations a JOIN users u ON u.id = a.student_id WHERE assignment_id = ? ORDER BY u.display_name", aid))
         arr.addObject().put("studentId", r.str("student_id")).put("student", r.str("display_name")).put("extraTimePercent", r.integer("extra_time_percent")).put("note", r.str("note"));
       ObjectNode o = Json.obj(); o.set("accommodations", arr); return o; });
   }
-  private Object putAccommodation(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/teacher/assignments/{aid}/accommodations/{sid}")
+  public Object putAccommodation(Http.Ctx ctx) throws Exception {
     Principal p = staff(id, ctx); UUID aid = IdentityModule.parseUuid(ctx.param("aid")), sid = IdentityModule.parseUuid(ctx.param("sid")); JsonNode b = ctx.body();
     int pct = b.path("extraTimePercent").asInt(-1); String note = text(b, "note", 5, 300);
     if (pct < 0 || pct > 100) throw ApiException.badRequest("extraTimePercent: 0-100");
@@ -305,7 +300,8 @@ public final class TeachingExtrasModule {
 
   // ------------------------------------------------------------------ printable paper and OMR entry
   /** The question paper for printing: stems and options in order, never keys or solutions. */
-  private Object paper(Http.Ctx ctx) {
+  @GetMapping("/api/v1/teacher/assignments/{aid}/paper")
+  public Object paper(Http.Ctx ctx) {
     Principal p = staff(id, ctx); UUID aid = IdentityModule.parseUuid(ctx.param("aid"));
     return db.tx(c -> {
       var a = assignment(c, p, aid); var t = Db.one(c, "SELECT * FROM tests WHERE id = ?", a.str("test_id")).orElseThrow();
@@ -318,7 +314,8 @@ public final class TeachingExtrasModule {
       return out.put("instructions", "Mark one answer per question unless it says 'one or more'. For numeric answers write the number clearly. Your teacher types your answers in; you confirm them in the app before they count.");
     });
   }
-  private Object enterOmr(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/teacher/assignments/{aid}/omr")
+  public Object enterOmr(Http.Ctx ctx) throws Exception {
     Principal p = staff(id, ctx); UUID aid = IdentityModule.parseUuid(ctx.param("aid")); JsonNode b = ctx.body();
     return db.tx(c -> {
       var a = assignment(c, p, aid); UUID sid = IdentityModule.parseUuid(b.path("studentId").asText(""));
@@ -340,7 +337,8 @@ public final class TeachingExtrasModule {
       ctx.status(201); return Json.obj().put("status", "PENDING_STUDENT").put("note", "Nothing is scored until the student confirms these answers.");
     });
   }
-  private Object myOmr(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/omr")
+  public Object myOmr(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> { ArrayNode arr = Json.arr();
       for (var r : Db.query(c, "SELECT o.*, t.title, u.display_name AS teacher FROM omr_entries o JOIN test_assignments a ON a.id = o.assignment_id JOIN tests t ON t.id = a.test_id JOIN users u ON u.id = o.entered_by WHERE o.student_id = ? ORDER BY o.created_at DESC", p.userId()))
@@ -348,7 +346,8 @@ public final class TeachingExtrasModule {
       ObjectNode o = Json.obj(); o.set("entries", arr); return o; });
   }
   /** CONFIRM creates a submitted attempt from the paper answers and scores it exactly like an online attempt; DISPUTE sends it back with a note. */
-  private Object decideOmr(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/omr/{eid}/{decision}")
+  public Object decideOmr(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT); UUID eid = IdentityModule.parseUuid(ctx.param("eid")); String decision = ctx.param("decision"); JsonNode b = ctx.body();
     if (!decision.equals("confirm") && !decision.equals("dispute")) throw ApiException.notFound("Route");
     return db.tx(c -> {
@@ -379,7 +378,8 @@ public final class TeachingExtrasModule {
   }
 
   // ------------------------------------------------------------------ key policies (dropped questions, multiple correct keys)
-  private Object keyPolicy(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/teacher/tests/{tid}/key-policy")
+  public Object keyPolicy(Http.Ctx ctx) throws Exception {
     Principal p = staff(id, ctx); JsonNode b = ctx.body(); String tid = ctx.param("tid"), qid = b.path("questionId").asText(""), policy = b.path("policy").asText(""), reason = b.path("reason").asText("").trim();
     boolean dry = b.path("dryRun").asBoolean(false);
     if (!policy.matches("DROP_AWARD_ALL|DROP_EXCLUDE|ACCEPT_ANY_OF|NONE")) throw ApiException.badRequest("policy must be DROP_AWARD_ALL, DROP_EXCLUDE, ACCEPT_ANY_OF or NONE");
@@ -423,7 +423,8 @@ public final class TeachingExtrasModule {
 
   // ------------------------------------------------------------------ cohort statistics
   /** Descriptive statistics for one assignment, only for a real group of at least COHORT_MIN_N submitted attempts. No ranks or percentiles of individuals. */
-  private Object statistics(Http.Ctx ctx) {
+  @GetMapping("/api/v1/teacher/assignments/{aid}/statistics")
+  public Object statistics(Http.Ctx ctx) {
     Principal p = staff(id, ctx); UUID aid = IdentityModule.parseUuid(ctx.param("aid"));
     return db.tx(c -> {
       assignment(c, p, aid);
@@ -460,12 +461,14 @@ public final class TeachingExtrasModule {
     return switch (what) { case "progress" -> s.map((r) -> r.bool("share_progress")).orElse(true); case "tests" -> s.map((r) -> r.bool("share_tests")).orElse(true);
       case "attendance" -> s.map((r) -> r.bool("share_attendance")).orElse(true); case "study_time" -> s.map((r) -> r.bool("share_study_time")).orElse(false); default -> false; };
   }
-  private Object getSharing(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.STUDENT); return db.tx(c -> sharingJson(c, p.userId())); }
+  @GetMapping("/api/v1/me/sharing")
+  public Object getSharing(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.STUDENT); return db.tx(c -> sharingJson(c, p.userId())); }
   static ObjectNode sharingJson(Connection c, UUID s) throws Exception {
     return Json.obj().put("progress", shares(c, s, "progress")).put("tests", shares(c, s, "tests")).put("attendance", shares(c, s, "attendance")).put("studyTime", shares(c, s, "study_time"))
         .put("note", "Approved parents see only what you share here. They never see your private notes, highlights or individual answers.");
   }
-  private Object putSharing(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/me/sharing")
+  public Object putSharing(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT); JsonNode b = ctx.body();
     for (String k : new String[] {"progress", "tests", "attendance", "studyTime"}) if (!b.path(k).isBoolean()) throw ApiException.badRequest(k + " must be true or false");
     return db.tx(c -> {
@@ -495,7 +498,8 @@ public final class TeachingExtrasModule {
     if (shares(c, s, "study_time")) out.put("focusMinutes", LaunchCount.n(c, "SELECT coalesce(sum(focus_minutes), 0) AS n FROM study_sessions WHERE user_id = ? AND started_at >= ?", s, since)); else hidden.add("studyTime");
     return out.put("note", "A factual summary of the week. It is not a grade or a prediction.");
   }
-  private Object weekly(Http.Ctx ctx) {
+  @GetMapping("/api/v1/parent/children/{sid}/weekly")
+  public Object weekly(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.PARENT); UUID sid = IdentityModule.parseUuid(ctx.param("sid"));
     return db.tx(c -> {
       if (Db.one(c, "SELECT 1 FROM parent_links WHERE parent_id = ? AND student_id = ? AND status = 'APPROVED' AND tenant_id = ?", p.userId(), sid, p.tenantId()).isEmpty()) throw ApiException.notFound("Child");
@@ -503,7 +507,8 @@ public final class TeachingExtrasModule {
     });
   }
   /** Queues one WEEKLY_SUMMARY notification per approved parent link (deduplicated per ISO week). The parent's preference is checked at delivery. */
-  private Object queueWeekly(Http.Ctx ctx) {
+  @PostMapping("/api/v1/admin/notifications/weekly-summaries")
+  public Object queueWeekly(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN);
     return db.tx(c -> Json.obj().put("queued", queueWeeklyFor(c, p.tenantId())).put("week", isoWeek()));
   }

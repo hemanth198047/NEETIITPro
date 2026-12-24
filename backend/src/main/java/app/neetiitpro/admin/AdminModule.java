@@ -1,5 +1,10 @@
 package app.neetiitpro.admin;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.PasswordHasher;
 import app.neetiitpro.identity.Principal;
@@ -13,6 +18,7 @@ import java.sql.Connection;
 import java.util.*;
 
 /** Institute administration: accounts, seats, safe role changes, settings, an aggregate report and a roster export. All of it stays inside the admin's own institute. */
+@Controller
 public final class AdminModule {
   /** Roles an institute admin may grant or remove. Privileged roles (admins, content staff) are never changeable here. */
   static final Set<String> GRANTABLE = Set.of("STUDENT", "TEACHER", "PARENT");
@@ -22,19 +28,11 @@ public final class AdminModule {
 
   public AdminModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/admin/users", this::listUsers);
-    http.route("POST", "/api/v1/admin/users", this::createUser);
-    http.route("POST", "/api/v1/admin/users/{uid}/status", this::setStatus);
-    http.route("POST", "/api/v1/admin/users/{uid}/roles", this::setRoles);
-    http.route("PUT", "/api/v1/admin/institute", this::settings);
-    http.route("GET", "/api/v1/admin/report", this::report);
-    http.route("GET", "/api/v1/admin/export/roster", this::exportRoster);
-  }
 
   private Principal admin(Http.Ctx ctx) { return id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN); }
 
-  private Object listUsers(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/users")
+  public Object listUsers(Http.Ctx ctx) {
     Principal p = admin(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -59,7 +57,8 @@ public final class AdminModule {
     if (t.get("seat_limit") != null && t.integer("n") >= t.integer("seat_limit")) throw ApiException.conflict("SEATS_EXHAUSTED", "All " + t.integer("seat_limit") + " student seats are in use");
   }
 
-  private Object createUser(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/admin/users")
+  public Object createUser(Http.Ctx ctx) throws Exception {
     Principal p = admin(ctx); JsonNode b = ctx.body();
     String email = b.path("email").asText("").trim().toLowerCase(), name = b.path("displayName").asText("").trim(), role = b.path("role").asText("");
     if (!email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$") || email.length() > 200) throw ApiException.badRequest("Enter a valid email address");
@@ -79,7 +78,8 @@ public final class AdminModule {
     });
   }
 
-  private Object setStatus(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/admin/users/{uid}/status")
+  public Object setStatus(Http.Ctx ctx) throws Exception {
     Principal p = admin(ctx); UUID uid = IdentityModule.parseUuid(ctx.param("uid")); String status = ctx.body().path("status").asText("");
     if (!status.equals("ACTIVE") && !status.equals("DISABLED")) throw ApiException.badRequest("status must be ACTIVE or DISABLED");
     if (uid.equals(p.userId())) throw ApiException.badRequest("You cannot change your own account status");
@@ -95,7 +95,8 @@ public final class AdminModule {
     });
   }
 
-  private Object setRoles(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/admin/users/{uid}/roles")
+  public Object setRoles(Http.Ctx ctx) throws Exception {
     Principal p = admin(ctx); UUID uid = IdentityModule.parseUuid(ctx.param("uid")); JsonNode b = ctx.body();
     List<String> add = new ArrayList<>(), remove = new ArrayList<>();
     b.path("add").forEach(x -> add.add(x.asText())); b.path("remove").forEach(x -> remove.add(x.asText()));
@@ -113,7 +114,8 @@ public final class AdminModule {
     });
   }
 
-  private Object settings(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/admin/institute")
+  public Object settings(Http.Ctx ctx) throws Exception {
     Principal p = admin(ctx); JsonNode b = ctx.body();
     String title = b.hasNonNull("displayTitle") ? b.get("displayTitle").asText().trim() : null, color = b.hasNonNull("brandColor") ? b.get("brandColor").asText() : null;
     if (title != null && (title.length() < 2 || title.length() > 80)) throw ApiException.badRequest("displayTitle must be 2-80 characters");
@@ -127,7 +129,8 @@ public final class AdminModule {
     });
   }
 
-  private Object report(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/report")
+  public Object report(Http.Ctx ctx) {
     Principal p = admin(ctx);
     return db.tx(c -> {
       var r = Db.one(c, """
@@ -156,7 +159,8 @@ public final class AdminModule {
     return "\"" + s + "\"";
   }
 
-  private Object exportRoster(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/export/roster")
+  public Object exportRoster(Http.Ctx ctx) {
     Principal p = admin(ctx);
     return db.tx(c -> {
       StringBuilder sb = new StringBuilder("name,email,roles,status,classes\n");

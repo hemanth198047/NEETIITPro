@@ -1,5 +1,9 @@
 package app.neetiitpro.privacy;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -14,22 +18,13 @@ import java.util.*;
  * Consent records, a person's own data export, erasure with an approval step, and the retention job. This is a technical implementation of the mechanisms only:
  * the wording of the notices, the lawful basis, the retention periods and the treatment of minors need review by a qualified privacy professional before launch.
  */
+@Controller
 public final class PrivacyModule {
   static final Set<String> KINDS = Set.of("TERMS", "PRIVACY", "GUARDIAN", "AI_HELPERS", "MARKETING");
   private final Db db; private final IdentityModule id;
 
   public PrivacyModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/me/consents", this::myConsents);
-    http.route("POST", "/api/v1/me/consents", this::setConsent);
-    http.route("POST", "/api/v1/parent/children/{sid}/consent", this::guardianConsent);
-    http.route("GET", "/api/v1/me/export", this::export);
-    http.route("POST", "/api/v1/me/deletion-request", this::requestDeletion);
-    http.route("GET", "/api/v1/admin/privacy/requests", this::listRequests);
-    http.route("POST", "/api/v1/admin/privacy/requests/{rid}/decide", this::decide);
-    http.route("POST", "/api/v1/admin/retention/run", this::retention);
-  }
 
   // ------------------------------------------------------------------ consent
   private ObjectNode consentState(Connection c, UUID user) throws Exception {
@@ -41,16 +36,19 @@ public final class PrivacyModule {
     return out;
   }
 
-  private Object myConsents(Http.Ctx ctx) { Principal p = id.require(ctx); return db.tx(c -> Json.obj().set("consents", consentState(c, p.userId()))); }
+  @GetMapping("/api/v1/me/consents")
+  public Object myConsents(Http.Ctx ctx) { Principal p = id.require(ctx); return db.tx(c -> Json.obj().set("consents", consentState(c, p.userId()))); }
 
-  private Object setConsent(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/consents")
+  public Object setConsent(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); String kind = ctx.body().path("kind").asText(""), version = ctx.body().path("version").asText("").trim(); boolean granted = ctx.body().path("granted").asBoolean(false);
     if (!KINDS.contains(kind) || kind.equals("GUARDIAN")) throw ApiException.badRequest("kind must be TERMS, PRIVACY, AI_HELPERS or MARKETING (guardian consent is recorded by the guardian)");
     if (version.isEmpty() || version.length() > 40) throw ApiException.badRequest("version of the notice is required");
     return db.tx(c -> { Db.update(c, "INSERT INTO consents(user_id, kind, version, granted, granted_by) VALUES (?,?,?,?,?)", p.userId(), kind, version, granted, p.userId()); Db.audit(c, p.tenantId(), p.userId(), "privacy.consent", "USER", p.userId().toString(), Json.obj().put("kind", kind).put("granted", granted)); return Json.obj().set("consents", consentState(c, p.userId())); });
   }
 
-  private Object guardianConsent(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/parent/children/{sid}/consent")
+  public Object guardianConsent(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.PARENT); UUID child = IdentityModule.parseUuid(ctx.param("sid")); boolean granted = ctx.body().path("granted").asBoolean(false); String version = ctx.body().path("version").asText("").trim();
     if (version.isEmpty()) throw ApiException.badRequest("version of the notice is required");
     return db.tx(c -> {
@@ -78,7 +76,8 @@ public final class PrivacyModule {
     return a;
   }
 
-  private Object export(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/export")
+  public Object export(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       UUID u = p.userId(); ObjectNode out = Json.obj();
@@ -126,7 +125,8 @@ public final class PrivacyModule {
   }
 
   // ------------------------------------------------------------------ erasure
-  private Object requestDeletion(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/deletion-request")
+  public Object requestDeletion(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); String reason = ctx.body().path("reason").asText("").trim();
     return db.tx(c -> {
       if (Db.one(c, "SELECT 1 FROM deletion_requests WHERE user_id = ? AND status = 'REQUESTED'", p.userId()).isPresent()) throw ApiException.conflict("ALREADY_REQUESTED", "A deletion request is already waiting for your institute.");
@@ -137,7 +137,8 @@ public final class PrivacyModule {
     });
   }
 
-  private Object listRequests(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/privacy/requests")
+  public Object listRequests(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -147,7 +148,8 @@ public final class PrivacyModule {
     });
   }
 
-  private Object decide(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/admin/privacy/requests/{rid}/decide")
+  public Object decide(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN); boolean approve = ctx.body().path("approve").asBoolean(false);
     return db.tx(c -> {
       var r = Db.one(c, "SELECT * FROM deletion_requests WHERE id = ? AND tenant_id = ? FOR UPDATE", IdentityModule.parseUuid(ctx.param("rid")), p.tenantId()).orElseThrow(() -> ApiException.notFound("Request"));
@@ -214,7 +216,8 @@ public final class PrivacyModule {
     return n;
   }
 
-  private Object retention(Http.Ctx ctx) {
+  @PostMapping("/api/v1/admin/retention/run")
+  public Object retention(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.PLATFORM_ADMIN); // the purge is platform-wide, not per institute
     return db.tx(c -> { ObjectNode r = purge(c); Db.audit(c, p.tenantId(), p.userId(), "privacy.retention_run", "TENANT", p.tenantId().toString(), r); return Json.obj().put("note", "Periods are placeholders until the privacy review confirms them (docs/PRIVACY.md).").set("deleted", r); });
   }

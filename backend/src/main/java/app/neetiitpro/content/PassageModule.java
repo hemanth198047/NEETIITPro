@@ -1,5 +1,11 @@
 package app.neetiitpro.content;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -15,6 +21,7 @@ import java.util.*;
  * one, create a new passage and revise the questions. Unused passages can be deleted. Hindi/Telugu text is shown only
  * after a second person approves it, like every other translation.
  */
+@Controller
 public final class PassageModule {
   private static final Set<String> SUBJECTS = Set.of("PHYSICS", "CHEMISTRY", "BIOLOGY", "MATHEMATICS");
   private final Db db;
@@ -23,13 +30,6 @@ public final class PassageModule {
 
   public PassageModule(Db db, IdentityModule id, ContentModule content) { this.db = db; this.id = id; this.content = content; }
 
-  public void register(Http http) {
-    http.route("POST", "/api/v1/studio/passages", this::create);
-    http.route("GET", "/api/v1/studio/passages", this::list);
-    http.route("DELETE", "/api/v1/studio/passages/{pid}", this::delete);
-    http.route("PUT", "/api/v1/studio/passages/{pid}/translations/{lang}", this::saveTranslation);
-    http.route("POST", "/api/v1/studio/passages/{pid}/translations/{lang}/approve", this::approveTranslation);
-  }
 
   /** Passages an author may link: platform passages for platform staff, otherwise the author's institute's own. */
   static boolean usableBy(Connection c, Principal p, String passageId, String subject, ContentModule content) throws Exception {
@@ -39,7 +39,8 @@ public final class PassageModule {
     return Objects.equals(r.get().get("tenant_id") == null ? null : r.get().uuid("tenant_id"), scope) && r.get().str("subject").equals(subject);
   }
 
-  private Object create(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/passages")
+  public Object create(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR);
     var b = ctx.body();
     String subject = b.path("subject").asText("").toUpperCase(), title = b.path("title").asText("").trim(), body = b.path("body").asText("").trim();
@@ -56,7 +57,8 @@ public final class PassageModule {
     });
   }
 
-  private Object list(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/passages")
+  public Object list(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR, Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER);
     String subject = ctx.query("subject");
     return db.tx(c -> {
@@ -75,7 +77,8 @@ public final class PassageModule {
     });
   }
 
-  private Object delete(Http.Ctx ctx) {
+  @DeleteMapping("/api/v1/studio/passages/{pid}")
+  public Object delete(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR);
     return db.tx(c -> {
       UUID scope = content.isPlatformStaff(c, p) ? null : p.tenantId();
@@ -87,7 +90,8 @@ public final class PassageModule {
     });
   }
 
-  private Object saveTranslation(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/studio/passages/{pid}/translations/{lang}")
+  public Object saveTranslation(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR);
     String lang = ctx.param("lang"); if (!lang.matches("hi|te")) throw ApiException.notFound("Language");
     var b = ctx.body(); String title = b.path("title").asText("").trim(), body = b.path("body").asText("").trim();
@@ -102,7 +106,8 @@ public final class PassageModule {
     });
   }
 
-  private Object approveTranslation(Http.Ctx ctx) {
+  @PostMapping("/api/v1/studio/passages/{pid}/translations/{lang}/approve")
+  public Object approveTranslation(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER);
     String lang = ctx.param("lang");
     return db.tx(c -> {

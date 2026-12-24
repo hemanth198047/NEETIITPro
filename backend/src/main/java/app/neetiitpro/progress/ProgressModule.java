@@ -1,5 +1,8 @@
 package app.neetiitpro.progress;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
 import app.neetiitpro.content.ContentModule;
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
@@ -15,20 +18,19 @@ import java.time.Instant;
 import java.util.*;
 
 /** Mastery (rules v1), remediation plans, dashboard and the parent-facing summary. */
+@Controller
 public final class ProgressModule {
   public static final String REMEDIATION_VERSION = "remediation-rules-v1";
   private final Db db;
   private final IdentityModule id;
   public ProgressModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/progress/mastery", ctx -> {
-      Principal p = id.require(ctx).require(Role.STUDENT);
-      return db.tx(c -> Json.obj().set("concepts", masteryJson(c, p.userId())));
-    });
-    http.route("GET", "/api/v1/attempts/{id}/remediation", this::remediation);
-    http.route("GET", "/api/v1/dashboard", this::dashboard);
+  @GetMapping("/api/v1/progress/mastery")
+  public Object mastery(Http.Ctx ctx) {
+    Principal p = id.require(ctx).require(Role.STUDENT);
+    return db.tx(c -> Json.obj().set("concepts", masteryJson(c, p.userId())));
   }
+
 
   // ---------------------------------------------------------------- mastery
   public static Map<String, List<MasteryRules.Evidence>> evidence(Connection c, UUID user) throws Exception {
@@ -71,7 +73,8 @@ public final class ProgressModule {
   private static double round(double d) { return Math.round(d * 1000) / 1000.0; }
 
   // ---------------------------------------------------------------- remediation
-  private Object remediation(Http.Ctx ctx) {
+  @GetMapping("/api/v1/attempts/{id}/remediation")
+  public Object remediation(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     UUID aid = IdentityModule.parseUuid(ctx.param("id"));
     return db.tx(c -> {
@@ -130,7 +133,8 @@ public final class ProgressModule {
   }
 
   // ---------------------------------------------------------------- dashboard
-  private Object dashboard(Http.Ctx ctx) {
+  @GetMapping("/api/v1/dashboard")
+  public Object dashboard(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       ObjectNode n = Json.obj();

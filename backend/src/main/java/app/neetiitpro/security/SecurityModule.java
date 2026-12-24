@@ -1,5 +1,9 @@
 package app.neetiitpro.security;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.PasswordHasher;
 import app.neetiitpro.identity.Principal;
@@ -14,30 +18,21 @@ import java.time.Instant;
 import java.util.*;
 
 /** Password recovery, multi-factor sign-in setup and the person's own security history. */
+@Controller
 public final class SecurityModule {
   private static final SecureRandom RNG = new SecureRandom();
   private final Db db; private final IdentityModule id; private final EmailProvider email;
 
   public SecurityModule(Db db, IdentityModule id, EmailProvider email) { this.db = db; this.id = id; this.email = email; }
 
-  public void register(Http http) {
-    http.route("POST", "/api/v1/auth/forgot", this::forgot);
-    http.route("POST", "/api/v1/auth/reset", this::reset);
-    http.route("POST", "/api/v1/me/email/verify-request", this::verifyRequest);
-    http.route("POST", "/api/v1/auth/verify-email", this::verifyEmail);
-    http.route("GET", "/api/v1/me/security", this::mySecurity);
-    http.route("POST", "/api/v1/me/mfa/setup", this::mfaSetup);
-    http.route("POST", "/api/v1/me/mfa/enable", this::mfaEnable);
-    http.route("POST", "/api/v1/me/mfa/disable", this::mfaDisable);
-    http.route("GET", "/api/v1/dev/outbox", this::devOutbox);
-  }
 
   private static boolean strong(String p) { return p.length() >= 10 && p.matches(".*[A-Za-z].*") && p.matches(".*\\d.*"); }
   private void notify(String to, String subject, String body) { try { email.send(to, subject, body); } catch (Exception e) { Log.warn("email.failed", "error", e.getClass().getSimpleName()); } }
 
   // ------------------------------------------------------------------ recovery
   /** Always answers the same way, so nobody can use it to find out which addresses have accounts. */
-  private Object forgot(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/auth/forgot")
+  public Object forgot(Http.Ctx ctx) throws Exception {
     String addr = ctx.body().path("email").asText("").trim().toLowerCase(); String ip = ctx.remoteIp();
     ObjectNode generic = Json.obj().put("ok", true).put("message", "If that address has an account, we have sent a link to reset the password. It works for 30 minutes.");
     if (addr.isEmpty() || addr.length() > 200) return generic;
@@ -57,7 +52,8 @@ public final class SecurityModule {
 
   // ------------------------------------------------------------------ ID-06: email address verification
   /** Sends a single-use link (24 hours, at most 3 an hour) to the signed-in user's own address. */
-  private Object verifyRequest(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/email/verify-request")
+  public Object verifyRequest(Http.Ctx ctx) throws Exception {
     var p = id.require(ctx);
     String[] mail = db.tx(c -> {
       var u = Db.one(c, "SELECT email, email_verified_at FROM users WHERE id = ?", p.userId()).orElseThrow();
@@ -76,7 +72,8 @@ public final class SecurityModule {
   }
 
   /** Public: the link proves the person controls the mailbox. Works only while the account still has that address. */
-  private Object verifyEmail(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/auth/verify-email")
+  public Object verifyEmail(Http.Ctx ctx) throws Exception {
     String token = ctx.body().path("token").asText("");
     return db.tx(c -> {
       var r = Db.one(c, "SELECT * FROM email_verifications WHERE token_hash = ? AND used_at IS NULL AND expires_at > now() FOR UPDATE", IdentityModule.sha256(token))
@@ -92,7 +89,8 @@ public final class SecurityModule {
     });
   }
 
-  private Object reset(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/auth/reset")
+  public Object reset(Http.Ctx ctx) throws Exception {
     String token = ctx.body().path("token").asText(""), next = ctx.body().path("newPassword").asText("");
     if (!strong(next)) throw ApiException.badRequest("The new password needs at least 10 characters including a letter and a number");
     String[] who = db.tx(c -> {
@@ -111,7 +109,8 @@ public final class SecurityModule {
   }
 
   // ------------------------------------------------------------------ history
-  private Object mySecurity(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/security")
+  public Object mySecurity(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       ArrayNode ev = Json.arr();
@@ -128,7 +127,8 @@ public final class SecurityModule {
   private static boolean isPrivileged(Principal p) { return p.roles().stream().anyMatch(app.neetiitpro.identity.IdentityModule.PRIVILEGED); } // one list, shared with the sign-in gate
 
   // ------------------------------------------------------------------ multi-factor setup
-  private Object mfaSetup(Http.Ctx ctx) {
+  @PostMapping("/api/v1/me/mfa/setup")
+  public Object mfaSetup(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       if (MfaService.enabled(c, p.userId())) throw ApiException.conflict("MFA_ALREADY_ON", "Two-step sign-in is already on. Turn it off first to set it up again.");
@@ -138,7 +138,8 @@ public final class SecurityModule {
     });
   }
 
-  private Object mfaEnable(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/mfa/enable")
+  public Object mfaEnable(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); String code = ctx.body().path("code").asText("").trim();
     List<String> codes = db.tx(c -> {
       var cred = Db.one(c, "SELECT * FROM mfa_credentials WHERE user_id = ? FOR UPDATE", p.userId()).orElseThrow(() -> ApiException.conflict("NO_SETUP", "Start the setup first"));
@@ -156,7 +157,8 @@ public final class SecurityModule {
     return Json.obj().put("enabled", true).put("note", "Save these backup codes somewhere safe. Each works once if you lose your phone. They are shown only now.").set("backupCodes", arr);
   }
 
-  private Object mfaDisable(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/mfa/disable")
+  public Object mfaDisable(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); String code = ctx.body().path("code").asText("").trim(), pw = ctx.body().path("password").asText("");
     if (SecurityPolicy.mfaRequiredForPrivileged && isPrivileged(p)) throw ApiException.conflict("MFA_REQUIRED_BY_POLICY", "Your role requires two-step sign-in, so it cannot be turned off.");
     db.tx(c -> {
@@ -172,7 +174,8 @@ public final class SecurityModule {
   }
 
   /** Development only: shows what the email adapter recorded, because nothing is really sent. Absent outside APP_ENV=dev. */
-  private Object devOutbox(Http.Ctx ctx) {
+  @GetMapping("/api/v1/dev/outbox")
+  public Object devOutbox(Http.Ctx ctx) {
     if (!SecurityPolicy.devInbox) throw ApiException.notFound("Resource");
     String to = ctx.query("to"); if (to == null) throw ApiException.badRequest("to is required");
     return db.tx(c -> {

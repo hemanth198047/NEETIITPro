@@ -1,5 +1,10 @@
 package app.neetiitpro.doubts;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -16,6 +21,7 @@ import java.util.*;
  * Human doubt support. A doubt is a structured thread between ONE student and the staff it is routed to; there is no free private messaging.
  * Parents never see doubts. Institute admins see all doubts of their institute for oversight and moderation.
  */
+@Controller
 public final class DoubtsModule {
   public static final int SLA_HOURS = 24;
   static final int MAX_IMAGE_BYTES = 2_000_000, MAX_ATTACHMENTS = 3;
@@ -26,23 +32,9 @@ public final class DoubtsModule {
 
   public DoubtsModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("PUT", "/api/v1/me/subjects", this::setSubjects);
-    http.route("POST", "/api/v1/doubts", this::create);
-    http.route("GET", "/api/v1/doubts", this::list);
-    http.route("GET", "/api/v1/doubts/stats", this::stats);
-    http.route("GET", "/api/v1/doubts/{did}", this::thread);
-    http.route("POST", "/api/v1/doubts/{did}/messages", this::addMessage);
-    http.route("POST", "/api/v1/doubts/{did}/resolve", this::resolve);
-    http.route("POST", "/api/v1/doubts/{did}/feedback", this::feedback);
-    http.route("POST", "/api/v1/doubts/{did}/escalate", this::escalate);
-    http.route("POST", "/api/v1/doubts/{did}/messages/{mid}/report", this::report);
-    http.route("POST", "/api/v1/doubts/{did}/messages/{mid}/hide", this::hide);
-    http.route("GET", "/api/v1/doubts/attachments/{aid}", this::attachment);
-    http.route("POST", "/api/v1/doubts/attachments/{aid}/read-text", this::readText);
-  }
 
-  private Object setSubjects(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/me/subjects")
+  public Object setSubjects(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.TEACHER);
     JsonNode s = ctx.body().path("subjects");
     if (!s.isArray() || s.size() > 4) throw ApiException.badRequest("subjects must list up to 4 subjects");
@@ -83,7 +75,8 @@ public final class DoubtsModule {
   }
 
   // ------------------------------------------------------------------ create, route, list
-  private Object create(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/doubts")
+  public Object create(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT); JsonNode b = ctx.body();
     String subject = b.path("subject").asText(""), title = b.path("title").asText("").trim(), body = b.path("body").asText("").trim();
     if (!SUBJECTS.contains(subject)) throw ApiException.badRequest("subject must be PHYSICS, CHEMISTRY, BIOLOGY or MATHEMATICS");
@@ -114,7 +107,8 @@ public final class DoubtsModule {
     return n;
   }
 
-  private Object list(Http.Ctx ctx) {
+  @GetMapping("/api/v1/doubts")
+  public Object list(Http.Ctx ctx) {
     Principal p = id.require(ctx); String status = ctx.query("status");
     boolean staff = !p.has(Role.STUDENT) || p.has(Role.TEACHER) || p.has(Role.INSTITUTE_ADMIN);
     if (!p.has(Role.STUDENT) && !p.has(Role.TEACHER) && !p.has(Role.INSTITUTE_ADMIN)) throw ApiException.forbidden("Not available for your role");
@@ -132,7 +126,8 @@ public final class DoubtsModule {
     });
   }
 
-  private Object thread(Http.Ctx ctx) {
+  @GetMapping("/api/v1/doubts/{did}")
+  public Object thread(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       var d = doubt(c, p, ctx, false);
@@ -153,7 +148,8 @@ public final class DoubtsModule {
     });
   }
 
-  private Object attachment(Http.Ctx ctx) {
+  @GetMapping("/api/v1/doubts/attachments/{aid}")
+  public Object attachment(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       var a = Db.one(c, "SELECT a.*, m.hidden FROM doubt_attachments a JOIN doubt_messages m ON m.id = a.message_id WHERE a.id = ?", IdentityModule.parseUuid(ctx.param("aid"))).orElseThrow(() -> ApiException.notFound("Attachment"));
@@ -167,7 +163,8 @@ public final class DoubtsModule {
    * DBT-01: teachers can ask for the text in a student's photo (typed or handwritten) to be machine-read by the configured OCR
    * service. The result is stored with the photo, labelled as machine-read, and never shown to other students.
    */
-  private Object readText(Http.Ctx ctx) {
+  @PostMapping("/api/v1/doubts/attachments/{aid}/read-text")
+  public Object readText(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.TEACHER, Role.INSTITUTE_ADMIN);
     UUID aid = IdentityModule.parseUuid(ctx.param("aid"));
     Db.Row a = db.tx(c -> {
@@ -189,7 +186,8 @@ public final class DoubtsModule {
   }
 
   // ------------------------------------------------------------------ replies, status changes
-  private Object addMessage(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/doubts/{did}/messages")
+  public Object addMessage(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); JsonNode b = ctx.body();
     String body = b.path("body").asText("").trim();
     if (body.isEmpty() || body.length() > 4000) throw ApiException.badRequest("A message must be 1-4000 characters");
@@ -208,7 +206,8 @@ public final class DoubtsModule {
     });
   }
 
-  private Object resolve(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/doubts/{did}/resolve")
+  public Object resolve(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       var d = doubt(c, p, ctx, true);
@@ -218,7 +217,8 @@ public final class DoubtsModule {
     });
   }
 
-  private Object feedback(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/doubts/{did}/feedback")
+  public Object feedback(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT);
     if (!ctx.body().hasNonNull("helpful")) throw ApiException.badRequest("helpful (true or false) is required");
     return db.tx(c -> {
@@ -230,7 +230,8 @@ public final class DoubtsModule {
     });
   }
 
-  private Object escalate(Http.Ctx ctx) {
+  @PostMapping("/api/v1/doubts/{did}/escalate")
+  public Object escalate(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       var d = doubt(c, p, ctx, true);
@@ -244,7 +245,8 @@ public final class DoubtsModule {
     });
   }
 
-  private Object report(Http.Ctx ctx) {
+  @PostMapping("/api/v1/doubts/{did}/messages/{mid}/report")
+  public Object report(Http.Ctx ctx) {
     Principal p = id.require(ctx); long mid = parseLong(ctx.param("mid"));
     return db.tx(c -> {
       var d = doubt(c, p, ctx, false);
@@ -253,7 +255,8 @@ public final class DoubtsModule {
     });
   }
 
-  private Object hide(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/doubts/{did}/messages/{mid}/hide")
+  public Object hide(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN); long mid = parseLong(ctx.param("mid"));
     String reason = ctx.body().path("reason").asText("").trim();
     if (reason.length() < 5) throw ApiException.badRequest("Give a reason (at least 5 characters)");
@@ -268,7 +271,8 @@ public final class DoubtsModule {
   private static long parseLong(String s) { try { return Long.parseLong(s); } catch (NumberFormatException e) { throw ApiException.notFound("Message"); } }
 
   // ------------------------------------------------------------------ operations view for institute admins
-  private Object stats(Http.Ctx ctx) {
+  @GetMapping("/api/v1/doubts/stats")
+  public Object stats(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN);
     return db.tx(c -> {
       var r = Db.one(c, """

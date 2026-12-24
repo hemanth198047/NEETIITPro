@@ -1,5 +1,10 @@
 package app.neetiitpro.content;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -11,6 +16,7 @@ import java.sql.Connection;
 import java.util.*;
 
 /** Lessons, figures, learner visibility and the review workflow ("studio"). */
+@Controller
 public final class ContentModule {
   /** Two parameters: (tenantId, tenantDemoEnabled). Alias of content_items must be ci. */
   public static final String VISIBLE = " (ci.published_version IS NOT NULL AND ci.workflow_state <> 'RETIRED'"
@@ -23,20 +29,10 @@ public final class ContentModule {
 
   public ContentModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/lessons", this::listLessons);
-    http.route("GET", "/api/v1/lessons/{id}", this::getLesson);
-    http.route("POST", "/api/v1/lessons/{id}/progress", this::progress);
-    http.route("POST", "/api/v1/lessons/{id}/recall", this::recall);
-    http.route("GET", "/api/v1/studio/items", this::studioList);
-    http.route("GET", "/api/v1/studio/items/{type}/{id}", this::studioItem);
-    http.route("POST", "/api/v1/studio/lessons", this::createLesson);
-    http.route("PUT", "/api/v1/studio/lessons/{id}", this::updateLesson);
-    http.route("POST", "/api/v1/studio/items/{type}/{id}/transition", this::transition);
-  }
 
   // ------------------------------------------------------------ learner side
-  private Object listLessons(Http.Ctx ctx) {
+  @GetMapping("/api/v1/lessons")
+  public Object listLessons(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     String subject = ctx.query("subject");
     return db.tx(c -> {
@@ -70,7 +66,8 @@ public final class ContentModule {
         .orElseThrow(() -> ApiException.notFound("Lesson"));
   }
 
-  private Object getLesson(Http.Ctx ctx) {
+  @GetMapping("/api/v1/lessons/{id}")
+  public Object getLesson(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     ctx.revalidate();
     boolean lite = "1".equals(ctx.query("lite")); // text-first mode: figures are listed (alt text, caption) but their SVG is not sent
@@ -141,7 +138,8 @@ public final class ContentModule {
     } else if (n.isArray()) n.forEach(ch -> collectFigures(ch, out));
   }
 
-  private Object progress(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/lessons/{id}/progress")
+  public Object progress(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT);
     String status = ctx.body().path("status").asText("");
     if (!status.equals("OPENED") && !status.equals("READ")) throw ApiException.badRequest("status must be OPENED or READ");
@@ -162,7 +160,8 @@ public final class ContentModule {
     });
   }
 
-  private Object recall(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/lessons/{id}/recall")
+  public Object recall(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT);
     String selected = ctx.body().path("selected").asText("");
     return db.tx(c -> {
@@ -190,7 +189,8 @@ public final class ContentModule {
     return Db.one(c, "SELECT 1 FROM tenants WHERE id = ? AND slug = ?", p.tenantId(), PLATFORM_TENANT_SLUG).isPresent();
   }
 
-  private Object studioList(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/items")
+  public Object studioList(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STUDIO);
     String state = ctx.query("state");
     return db.tx(c -> {
@@ -222,7 +222,8 @@ public final class ContentModule {
         type, itemId, p.tenantId(), isPlatformStaff(c, p)).orElseThrow(() -> ApiException.notFound("Content item"));
   }
 
-  private Object studioItem(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/items/{type}/{id}")
+  public Object studioItem(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(STUDIO);
     String type = ctx.param("type").toUpperCase();
     return db.tx(c -> {
@@ -244,7 +245,8 @@ public final class ContentModule {
     });
   }
 
-  private Object createLesson(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/lessons")
+  public Object createLesson(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR);
     JsonNode b = ctx.body();
     String title = req(b, "title"), subject = req(b, "subject").toUpperCase(), concept = req(b, "conceptCode");
@@ -270,7 +272,8 @@ public final class ContentModule {
     });
   }
 
-  private Object updateLesson(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/studio/lessons/{id}")
+  public Object updateLesson(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR);
     JsonNode b = ctx.body();
     int expected = b.path("expectedRowVersion").asInt(-1);
@@ -292,7 +295,8 @@ public final class ContentModule {
     });
   }
 
-  private Object transition(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/items/{type}/{id}/transition")
+  public Object transition(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(STUDIO);
     JsonNode b = ctx.body();
     String type = ctx.param("type").toUpperCase(), to = req(b, "to");

@@ -1,5 +1,9 @@
 package app.neetiitpro.identity;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+
 import app.neetiitpro.platform.*;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.security.MessageDigest;
@@ -12,6 +16,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 /** Identity, sessions, roles, tenancy context and parent-link approval. */
+@Controller
 public final class IdentityModule {
   public static final String COOKIE = "neetiitpro_session";
   private static final SecureRandom RNG = new SecureRandom();
@@ -27,22 +32,13 @@ public final class IdentityModule {
   public IdentityModule(Db db, Config cfg) { this.db = db; this.cfg = cfg; }
   public void setChildSummaryProvider(Function<UUID, ObjectNode> f) { this.childSummary = f; }
 
-  public void register(Http http) {
-    http.route("POST", "/api/v1/auth/login", this::login);
-    http.route("POST", "/api/v1/auth/logout", this::logout);
-    http.route("POST", "/api/v1/auth/mfa", this::mfaLogin);
-    http.route("POST", "/api/v1/me/password", this::changePassword);
-    http.route("POST", "/api/v1/auth/sessions/revoke-all", this::revokeAll);
-    http.route("GET", "/api/v1/me", ctx -> me(require(ctx)));
-    http.route("POST", "/api/v1/parent/links", this::requestLink);
-    http.route("GET", "/api/v1/parent/links", this::parentLinks);
-    http.route("GET", "/api/v1/parent/children/{studentId}/summary", this::childSummary);
-    http.route("GET", "/api/v1/me/parent-links", this::studentLinks);
-    http.route("POST", "/api/v1/me/parent-links/{id}/decision", this::decide);
-  }
+  @GetMapping("/api/v1/me")
+  public Object meRoute(Http.Ctx ctx) { return me(require(ctx)); }
+
 
   // ---------------------------------------------------------------- authentication
-  private Object login(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/auth/login")
+  public Object login(Http.Ctx ctx) throws Exception {
     var b = ctx.body();
     String email = b.path("email").asText("").trim().toLowerCase();
     String password = b.path("password").asText("");
@@ -90,7 +86,8 @@ public final class IdentityModule {
     return out;
   }
 
-  private Object mfaLogin(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/auth/mfa")
+  public Object mfaLogin(Http.Ctx ctx) throws Exception {
     String chal = ctx.body().path("challenge").asText(""), code = ctx.body().path("code").asText("").trim();
     String ip = ctx.remoteIp();
     String token = db.tx(c -> {
@@ -127,14 +124,16 @@ public final class IdentityModule {
   }
 
 
-  private Object logout(Http.Ctx ctx) {
+  @PostMapping("/api/v1/auth/logout")
+  public Object logout(Http.Ctx ctx) {
     String t = token(ctx);
     if (t != null) db.tx(c -> Db.update(c, "UPDATE sessions SET revoked_at = now() WHERE token_hash = ? AND revoked_at IS NULL", sha256(t)));
     ctx.addHeader("Set-Cookie", COOKIE + "=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0");
     return Json.obj().put("ok", true);
   }
 
-  private Object revokeAll(Http.Ctx ctx) {
+  @PostMapping("/api/v1/auth/sessions/revoke-all")
+  public Object revokeAll(Http.Ctx ctx) {
     Principal p = require(ctx);
     int n = db.tx(c -> {
       int k = Db.update(c, "UPDATE sessions SET revoked_at = now() WHERE user_id = ? AND revoked_at IS NULL", p.userId());
@@ -144,7 +143,8 @@ public final class IdentityModule {
     return Json.obj().put("revoked", n);
   }
 
-  private Object changePassword(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/password")
+  public Object changePassword(Http.Ctx ctx) throws Exception {
     Principal p = require(ctx);
     String cur = ctx.body().path("currentPassword").asText(""), next = ctx.body().path("newPassword").asText("");
     if (next.length() < 10 || !next.matches(".*[A-Za-z].*") || !next.matches(".*\\d.*")) throw ApiException.badRequest("The new password needs at least 10 characters including a letter and a number");
@@ -236,7 +236,8 @@ public final class IdentityModule {
   }
 
   // ---------------------------------------------------------------- parent links
-  private Object requestLink(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/parent/links")
+  public Object requestLink(Http.Ctx ctx) throws Exception {
     Principal p = require(ctx).require(Role.PARENT);
     String email = ctx.body().path("studentEmail").asText("").trim().toLowerCase();
     if (email.isEmpty()) throw ApiException.badRequest("studentEmail is required");
@@ -258,7 +259,8 @@ public final class IdentityModule {
     return Json.obj().put("message", "If a student with that email is in your institute, they will see your request and can approve it.");
   }
 
-  private Object parentLinks(Http.Ctx ctx) {
+  @GetMapping("/api/v1/parent/links")
+  public Object parentLinks(Http.Ctx ctx) {
     Principal p = require(ctx).require(Role.PARENT);
     return db.tx(c -> {
       var arr = Json.arr();
@@ -276,7 +278,8 @@ public final class IdentityModule {
     });
   }
 
-  private Object childSummary(Http.Ctx ctx) {
+  @GetMapping("/api/v1/parent/children/{studentId}/summary")
+  public Object childSummary(Http.Ctx ctx) {
     Principal p = require(ctx).require(Role.PARENT);
     UUID studentId = parseUuid(ctx.param("studentId"));
     boolean linked = db.tx(c -> Db.one(c, "SELECT 1 FROM parent_links WHERE parent_id = ? AND student_id = ? AND status = 'APPROVED' AND tenant_id = ?",
@@ -287,7 +290,8 @@ public final class IdentityModule {
     return childSummary.apply(studentId);
   }
 
-  private Object studentLinks(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/parent-links")
+  public Object studentLinks(Http.Ctx ctx) {
     Principal p = require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       var arr = Json.arr();
@@ -305,7 +309,8 @@ public final class IdentityModule {
     });
   }
 
-  private Object decide(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/parent-links/{id}/decision")
+  public Object decide(Http.Ctx ctx) throws Exception {
     Principal p = require(ctx).require(Role.STUDENT);
     UUID id = parseUuid(ctx.param("id"));
     String decision = ctx.body().path("decision").asText("");

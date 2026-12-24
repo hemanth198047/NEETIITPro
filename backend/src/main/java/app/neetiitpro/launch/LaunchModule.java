@@ -1,5 +1,10 @@
 package app.neetiitpro.launch;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -16,20 +21,13 @@ import java.util.*;
  * questions, none held by an audit, with pilot evidence; and the exam-level, legal and software evidence is recorded.
  * Nothing in this class makes anything pass: it only reports what people have done.
  */
+@Controller
 public final class LaunchModule {
   public static final List<String> ATTESTATIONS = List.of("BACKEND_TESTS", "BROWSER_TESTS", "MANUAL_ACCESSIBILITY", "SECURITY_TEST", "LEGAL_REVIEW", "CA_TAX_REVIEW", "PILOT_REPORT", "DEVICE_TEST");
   static final Set<String> SOURCES = Set.of("UNDECIDED", "EDUCATORS", "LICENSED", "AI_DRAFT_EDUCATOR_REVIEW", "MIXED");
   private final Db db; private final IdentityModule id;
   public LaunchModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/launch/settings", this::settings);
-    http.route("PUT", "/api/v1/launch/gates", this::putGates);
-    http.route("PUT", "/api/v1/launch/sourcing/{exam}/{subject}", this::putSourcing);
-    http.route("POST", "/api/v1/launch/attestations", this::attest);
-    http.route("GET", "/api/v1/launch/readiness", this::readiness);
-    http.route("GET", "/api/v1/launch/status", this::publicStatus);
-  }
 
   private Principal staff(Http.Ctx ctx) { return id.require(ctx).require(Role.PLATFORM_ADMIN, Role.CONTENT_APPROVER, Role.CONTENT_REVIEWER); }
 
@@ -40,7 +38,8 @@ public final class LaunchModule {
         ((Number) g.get("audit_max_substantive_per_100")).doubleValue(), g.integer("pilot_min_learners"), g.integer("pilot_max_unclear_percent"), g.get("agreed_at") != null);
   }
 
-  private Object settings(Http.Ctx ctx) {
+  @GetMapping("/api/v1/launch/settings")
+  public Object settings(Http.Ctx ctx) {
     staff(ctx);
     return db.tx(c -> {
       ObjectNode out = Json.obj(); Gates g = gates(c);
@@ -60,7 +59,8 @@ public final class LaunchModule {
     });
   }
 
-  private Object putGates(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/launch/gates")
+  public Object putGates(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.PLATFORM_ADMIN); JsonNode b = ctx.body();
     if (!b.path("agree").asBoolean(false)) throw new ApiException(400, "CONFIRMATION_REQUIRED", "Confirm that these thresholds are agreed with the academic lead");
     int ex = range(b, "minWorkedExamples", 1, 20), q = range(b, "minQuestions", 1, 200), m = range(b, "minMockTests", 0, 50), ap = range(b, "auditSamplePercent", 1, 100),
@@ -78,7 +78,8 @@ public final class LaunchModule {
     return b.get(k).asInt();
   }
 
-  private Object putSourcing(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/launch/sourcing/{exam}/{subject}")
+  public Object putSourcing(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.PLATFORM_ADMIN); JsonNode b = ctx.body();
     String exam = ctx.param("exam"), subject = ctx.param("subject"), source = b.path("source").asText(""), note = b.path("note").asText("").trim();
     if (!SOURCES.contains(source)) throw ApiException.badRequest("source must be one of " + SOURCES);
@@ -90,7 +91,8 @@ public final class LaunchModule {
     });
   }
 
-  private Object attest(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/launch/attestations")
+  public Object attest(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.PLATFORM_ADMIN); JsonNode b = ctx.body();
     String kind = b.path("kind").asText(""), ev = b.path("evidence").asText("").trim();
     if (!ATTESTATIONS.contains(kind)) throw ApiException.badRequest("kind must be one of " + ATTESTATIONS);
@@ -102,13 +104,15 @@ public final class LaunchModule {
     });
   }
 
-  private Object readiness(Http.Ctx ctx) {
+  @GetMapping("/api/v1/launch/readiness")
+  public Object readiness(Http.Ctx ctx) {
     id.require(ctx).require(Role.PLATFORM_ADMIN, Role.CONTENT_APPROVER);
     return db.tx(c -> report(c, true));
   }
 
   /** Learner-facing: whether each advertised exam may be called complete. No details. */
-  private Object publicStatus(Http.Ctx ctx) {
+  @GetMapping("/api/v1/launch/status")
+  public Object publicStatus(Http.Ctx ctx) {
     id.require(ctx);
     return db.tx(c -> {
       ObjectNode full = report(c, false), out = Json.obj(); ArrayNode arr = out.putArray("exams");

@@ -1,5 +1,11 @@
 package app.neetiitpro.learner;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.content.ContentModule;
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
@@ -23,6 +29,7 @@ import java.util.*;
  * study timer, milestones and an opt-in anonymised effort board [LRN-10].
  * Everything here is private to the learner except the board, which shows only aliases and only when enough people opted in.
  */
+@Controller
 public final class StudyToolsModule {
   static final ZoneId IST = ZoneId.of("Asia/Kolkata");
   public static final String FLASHCARD_RULES = "flashcards-sm2-v1";
@@ -30,38 +37,6 @@ public final class StudyToolsModule {
   private final Db db; private final IdentityModule id;
   public StudyToolsModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/me/bookmarks", this::bookmarks);
-    http.route("PUT", "/api/v1/me/bookmarks", this::putBookmark);
-    http.route("DELETE", "/api/v1/me/bookmarks/{type}/{iid}", this::deleteBookmark);
-    http.route("GET", "/api/v1/me/highlights", this::highlights);
-    http.route("POST", "/api/v1/me/highlights", this::addHighlight);
-    http.route("DELETE", "/api/v1/me/highlights/{hid}", this::deleteHighlight);
-    http.route("GET", "/api/v1/me/notes", this::notes);
-    http.route("POST", "/api/v1/me/notes", this::addNote);
-    http.route("PUT", "/api/v1/me/notes/{nid}", this::editNote);
-    http.route("DELETE", "/api/v1/me/notes/{nid}", this::deleteNote);
-    http.route("GET", "/api/v1/me/formulas", this::formulas);
-    http.route("POST", "/api/v1/me/formulas", this::addFormula);
-    http.route("POST", "/api/v1/me/formulas/from-lesson", this::formulasFromLesson);
-    http.route("DELETE", "/api/v1/me/formulas/{fid}", this::deleteFormula);
-    http.route("GET", "/api/v1/me/search", this::search);
-    http.route("GET", "/api/v1/me/flashcards/due", this::dueCards);
-    http.route("POST", "/api/v1/me/flashcards/review", this::reviewCard);
-    http.route("GET", "/api/v1/me/daily-practice", this::daily);
-    http.route("POST", "/api/v1/studio/questions/{qid}/alt-solutions", this::addAlt);
-    http.route("POST", "/api/v1/studio/alt-solutions/{aid}/approve", this::approveAlt);
-    http.route("GET", "/api/v1/studio/questions/{qid}/alt-solutions", this::staffAlts);
-    http.route("GET", "/api/v1/practice/questions/{qid}/alt-solutions", this::learnerAlts);
-    http.route("PUT", "/api/v1/studio/questions/{qid}/pyq", this::setPyq);
-    http.route("GET", "/api/v1/me/pyq", this::pyqList);
-    http.route("POST", "/api/v1/me/study-sessions", this::startSession);
-    http.route("POST", "/api/v1/me/study-sessions/{sid}/end", this::endSession);
-    http.route("GET", "/api/v1/me/study-sessions", this::sessions);
-    http.route("GET", "/api/v1/me/milestones", this::milestones);
-    http.route("PUT", "/api/v1/me/leaderboard", this::putOptIn);
-    http.route("GET", "/api/v1/leaderboard", this::board);
-  }
 
   private Principal student(Http.Ctx ctx) { return id.require(ctx).require(Role.STUDENT); }
   static String text(JsonNode b, String k, int min, int max) {
@@ -77,7 +52,8 @@ public final class StudyToolsModule {
   }
 
   // ------------------------------------------------------------------ bookmarks and collections
-  private Object bookmarks(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/bookmarks")
+  public Object bookmarks(Http.Ctx ctx) {
     Principal p = student(ctx); String coll = ctx.query("collection");
     return db.tx(c -> {
       ArrayNode arr = Json.arr(); Map<String, Integer> colls = new TreeMap<>();
@@ -90,7 +66,8 @@ public final class StudyToolsModule {
       ObjectNode out = Json.obj(); out.set("bookmarks", arr); ArrayNode ca = out.putArray("collections"); colls.forEach((k, v) -> ca.addObject().put("name", k).put("count", v)); return out;
     });
   }
-  private Object putBookmark(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/me/bookmarks")
+  public Object putBookmark(Http.Ctx ctx) throws Exception {
     Principal p = student(ctx); JsonNode b = ctx.body(); String type = b.path("itemType").asText(""), iid = b.path("itemId").asText("");
     String coll = b.hasNonNull("collection") && !b.get("collection").asText().isBlank() ? text(b, "collection", 1, 60) : null;
     return db.tx(c -> {
@@ -100,13 +77,15 @@ public final class StudyToolsModule {
       return Json.obj().put("saved", true);
     });
   }
-  private Object deleteBookmark(Http.Ctx ctx) {
+  @DeleteMapping("/api/v1/me/bookmarks/{type}/{iid}")
+  public Object deleteBookmark(Http.Ctx ctx) {
     Principal p = student(ctx);
     return db.tx(c -> Json.obj().put("deleted", Db.update(c, "DELETE FROM bookmarks WHERE user_id = ? AND item_type = ? AND item_id = ?", p.userId(), ctx.param("type"), ctx.param("iid")) == 1));
   }
 
   // ------------------------------------------------------------------ highlights
-  private Object highlights(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/highlights")
+  public Object highlights(Http.Ctx ctx) {
     Principal p = student(ctx); String lid = ctx.query("lessonId");
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -115,7 +94,8 @@ public final class StudyToolsModule {
       ObjectNode out = Json.obj(); out.set("highlights", arr); return out;
     });
   }
-  private Object addHighlight(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/highlights")
+  public Object addHighlight(Http.Ctx ctx) throws Exception {
     Principal p = student(ctx); JsonNode b = ctx.body(); String lid = b.path("lessonId").asText(""), sid = b.path("sectionId").asText(""), excerpt = text(b, "excerpt", 1, 500), colour = b.path("colour").asText("YELLOW");
     if (!colour.matches("YELLOW|GREEN|BLUE|PINK")) throw ApiException.badRequest("colour must be YELLOW, GREEN, BLUE or PINK");
     return db.tx(c -> {
@@ -126,14 +106,16 @@ public final class StudyToolsModule {
       ctx.status(201); return Json.obj().put("id", ((Number) r.get("id")).longValue());
     });
   }
-  private Object deleteHighlight(Http.Ctx ctx) {
+  @DeleteMapping("/api/v1/me/highlights/{hid}")
+  public Object deleteHighlight(Http.Ctx ctx) {
     Principal p = student(ctx); long hid = parseLong(ctx.param("hid"));
     return db.tx(c -> Json.obj().put("deleted", Db.update(c, "DELETE FROM highlights WHERE id = ? AND user_id = ?", hid, p.userId()) == 1));
   }
   static long parseLong(String s) { try { return Long.parseLong(s); } catch (NumberFormatException e) { throw ApiException.notFound("Item"); } }
 
   // ------------------------------------------------------------------ private notes
-  private Object notes(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/notes")
+  public Object notes(Http.Ctx ctx) {
     Principal p = student(ctx); String type = ctx.query("itemType"), iid = ctx.query("itemId");
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -142,7 +124,8 @@ public final class StudyToolsModule {
       ObjectNode out = Json.obj(); out.set("notes", arr); return out;
     });
   }
-  private Object addNote(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/notes")
+  public Object addNote(Http.Ctx ctx) throws Exception {
     Principal p = student(ctx); JsonNode b = ctx.body(); String type = b.path("itemType").asText("GENERAL"), iid = b.path("itemId").asText(null), body = text(b, "body", 1, 5000);
     if (!type.matches("LESSON|QUESTION|GENERAL")) throw ApiException.badRequest("itemType must be LESSON, QUESTION or GENERAL");
     return db.tx(c -> {
@@ -151,17 +134,20 @@ public final class StudyToolsModule {
       ctx.status(201); return Json.obj().put("id", ((Number) r.get("id")).longValue());
     });
   }
-  private Object editNote(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/me/notes/{nid}")
+  public Object editNote(Http.Ctx ctx) throws Exception {
     Principal p = student(ctx); String body = text(ctx.body(), "body", 1, 5000); long nid = parseLong(ctx.param("nid"));
     return db.tx(c -> { if (Db.update(c, "UPDATE private_notes SET body = ?, updated_at = now() WHERE id = ? AND user_id = ?", body, nid, p.userId()) == 0) throw ApiException.notFound("Note"); return Json.obj().put("saved", true); });
   }
-  private Object deleteNote(Http.Ctx ctx) {
+  @DeleteMapping("/api/v1/me/notes/{nid}")
+  public Object deleteNote(Http.Ctx ctx) {
     Principal p = student(ctx); long nid = parseLong(ctx.param("nid"));
     return db.tx(c -> Json.obj().put("deleted", Db.update(c, "DELETE FROM private_notes WHERE id = ? AND user_id = ?", nid, p.userId()) == 1));
   }
 
   // ------------------------------------------------------------------ formula notebook
-  private Object formulas(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/formulas")
+  public Object formulas(Http.Ctx ctx) {
     Principal p = student(ctx); String subject = ctx.query("subject");
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -170,7 +156,8 @@ public final class StudyToolsModule {
       ObjectNode out = Json.obj(); out.set("formulas", arr); return out;
     });
   }
-  private Object addFormula(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/formulas")
+  public Object addFormula(Http.Ctx ctx) throws Exception {
     Principal p = student(ctx); JsonNode b = ctx.body(); String subject = b.path("subject").asText("");
     if (!subject.matches("PHYSICS|CHEMISTRY|BIOLOGY|MATHEMATICS")) throw ApiException.badRequest("subject must be PHYSICS, CHEMISTRY, BIOLOGY or MATHEMATICS");
     String title = text(b, "title", 1, 120), latex = text(b, "latex", 1, 1000), note = b.hasNonNull("note") ? text(b, "note", 0, 1000) : null;
@@ -180,7 +167,8 @@ public final class StudyToolsModule {
     });
   }
   /** Copies every equation block of a lesson into the notebook (skipping ones already copied from that lesson). */
-  private Object formulasFromLesson(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/formulas/from-lesson")
+  public Object formulasFromLesson(Http.Ctx ctx) throws Exception {
     Principal p = student(ctx); String lid = ctx.body().path("lessonId").asText("");
     return db.tx(c -> {
       var l = ContentModule.visibleLesson(c, p, lid); int added = 0, n = 0;
@@ -195,7 +183,8 @@ public final class StudyToolsModule {
       return Json.obj().put("equationsInLesson", n).put("added", added);
     });
   }
-  private Object deleteFormula(Http.Ctx ctx) {
+  @DeleteMapping("/api/v1/me/formulas/{fid}")
+  public Object deleteFormula(Http.Ctx ctx) {
     Principal p = student(ctx); long fid = parseLong(ctx.param("fid"));
     return db.tx(c -> Json.obj().put("deleted", Db.update(c, "DELETE FROM formula_notebook WHERE id = ? AND user_id = ?", fid, p.userId()) == 1));
   }
@@ -203,7 +192,8 @@ public final class StudyToolsModule {
   // ------------------------------------------------------------------ search
   static String likePattern(String q) { return "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"; }
   /** Searches visible lessons and questions and the learner's own notes and formulas. Plain substring match; no ranking model. */
-  private Object search(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/search")
+  public Object search(Http.Ctx ctx) {
     Principal p = student(ctx); String q = ctx.query("q") == null ? "" : ctx.query("q").trim();
     if (q.length() < 2 || q.length() > 100) throw ApiException.badRequest("q: 2-100 characters");
     String like = likePattern(q);
@@ -236,7 +226,8 @@ public final class StudyToolsModule {
     int next = reps == 0 ? 1 : reps == 1 ? 6 : (int) Math.round(interval * e);
     return new double[] {e, Math.min(next, 365), reps + 1};
   }
-  private Object dueCards(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/flashcards/due")
+  public Object dueCards(Http.Ctx ctx) {
     Principal p = student(ctx); LocalDate today = LocalDate.now(IST);
     return db.tx(c -> {
       ArrayNode due = Json.arr(); int newCount = 0;
@@ -259,7 +250,8 @@ public final class StudyToolsModule {
       out.set("cards", due); return out;
     });
   }
-  private Object reviewCard(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/flashcards/review")
+  public Object reviewCard(Http.Ctx ctx) throws Exception {
     Principal p = student(ctx); JsonNode b = ctx.body(); String lid = b.path("lessonId").asText(""); int idx = b.path("cardIndex").asInt(-1), grade = b.path("grade").asInt(-1);
     if (grade < 0 || grade > 5) throw ApiException.badRequest("grade must be 0-5");
     return db.tx(c -> {
@@ -278,7 +270,8 @@ public final class StudyToolsModule {
   }
 
   // ------------------------------------------------------------------ daily practice set
-  private Object daily(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/daily-practice")
+  public Object daily(Http.Ctx ctx) {
     Principal p = student(ctx); LocalDate today = LocalDate.now(IST); String lang = ctx.query("lang");
     return db.tx(c -> {
       var set = Db.one(c, "SELECT * FROM daily_sets WHERE user_id = ? AND set_date = ?", p.userId(), java.sql.Date.valueOf(today));
@@ -326,7 +319,8 @@ public final class StudyToolsModule {
   }
 
   // ------------------------------------------------------------------ alternate solution methods
-  private Object addAlt(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/questions/{qid}/alt-solutions")
+  public Object addAlt(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR); JsonNode b = ctx.body(); String qid = ctx.param("qid");
     String title = text(b, "methodTitle", 3, 120), body = text(b, "body", 10, 8000);
     return db.tx(c -> {
@@ -336,7 +330,8 @@ public final class StudyToolsModule {
       ctx.status(201); return Json.obj().put("id", ((Number) r.get("id")).longValue()).put("status", "DRAFT");
     });
   }
-  private Object approveAlt(Http.Ctx ctx) {
+  @PostMapping("/api/v1/studio/alt-solutions/{aid}/approve")
+  public Object approveAlt(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER); long aid = parseLong(ctx.param("aid"));
     return db.tx(c -> {
       var a = Db.one(c, "SELECT * FROM question_alt_solutions WHERE id = ? FOR UPDATE", aid).orElseThrow(() -> ApiException.notFound("Alternate solution"));
@@ -346,12 +341,14 @@ public final class StudyToolsModule {
       return Json.obj().put("status", "APPROVED");
     });
   }
-  private Object staffAlts(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/questions/{qid}/alt-solutions")
+  public Object staffAlts(Http.Ctx ctx) {
     id.require(ctx).require(Role.CONTENT_AUTHOR, Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER);
     return db.tx(c -> alts(c, ctx.param("qid"), false));
   }
   /** Only after the learner has answered the question (so the methods do not give the answer away), and only reviewed ones for the current version. */
-  private Object learnerAlts(Http.Ctx ctx) {
+  @GetMapping("/api/v1/practice/questions/{qid}/alt-solutions")
+  public Object learnerAlts(Http.Ctx ctx) {
     Principal p = student(ctx); String qid = ctx.param("qid");
     return db.tx(c -> {
       var q = PracticeModule.visibleQuestion(c, p, qid);
@@ -369,7 +366,8 @@ public final class StudyToolsModule {
   }
 
   // ------------------------------------------------------------------ previous-year questions
-  private Object setPyq(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/studio/questions/{qid}/pyq")
+  public Object setPyq(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_APPROVER); JsonNode b = ctx.body(); String qid = ctx.param("qid");
     String exam = b.path("examCode").asText(""); int year = b.path("year").asInt(0); String ref = text(b, "rightsReference", 5, 300), paper = b.path("paper").asText(null);
     if (!exam.matches("NEET_UG|JEE_MAIN_P1|JEE_ADVANCED")) throw ApiException.badRequest("examCode must be NEET_UG, JEE_MAIN_P1 or JEE_ADVANCED");
@@ -389,7 +387,8 @@ public final class StudyToolsModule {
     return Db.one(c, "SELECT y.* FROM question_pyq y JOIN content_items ci ON ci.item_type = 'QUESTION' AND ci.item_id = y.question_id AND ci.rights_status = 'LICENSED' WHERE y.question_id = ?", qid)
         .map((r) -> pyqLabel(r.str("exam_code"), r.integer("exam_year"), r.str("paper"))).orElse(null);
   }
-  private Object pyqList(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/pyq")
+  public Object pyqList(Http.Ctx ctx) {
     Principal p = student(ctx); String exam = ctx.query("exam");
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -401,7 +400,8 @@ public final class StudyToolsModule {
   }
 
   // ------------------------------------------------------------------ study timer
-  private Object startSession(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/study-sessions")
+  public Object startSession(Http.Ctx ctx) throws Exception {
     Principal p = student(ctx); JsonNode b = ctx.body(); String mode = b.path("mode").asText("FOCUS"); int mins = b.path("plannedMinutes").asInt(25);
     if (!mode.matches("FOCUS|POMODORO")) throw ApiException.badRequest("mode must be FOCUS or POMODORO");
     if (mins < 5 || mins > 180) throw ApiException.badRequest("plannedMinutes: 5-180");
@@ -415,7 +415,8 @@ public final class StudyToolsModule {
     });
   }
   /** The learner reports how many minutes they actually focused; it cannot exceed the time that really passed. */
-  private Object endSession(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/me/study-sessions/{sid}/end")
+  public Object endSession(Http.Ctx ctx) throws Exception {
     Principal p = student(ctx); JsonNode b = ctx.body(); UUID sid = IdentityModule.parseUuid(ctx.param("sid")); int focus = b.path("focusMinutes").asInt(-1), intr = b.path("interruptions").asInt(0);
     if (focus < 0 || intr < 0 || intr > 100) throw ApiException.badRequest("focusMinutes >= 0 and interruptions 0-100 are required");
     return db.tx(c -> {
@@ -427,7 +428,8 @@ public final class StudyToolsModule {
       return Json.obj().put("focusMinutes", f).put("capped", f < focus);
     });
   }
-  private Object sessions(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/study-sessions")
+  public Object sessions(Http.Ctx ctx) {
     Principal p = student(ctx);
     return db.tx(c -> {
       LocalDate weekStart = LocalDate.now(IST).with(DayOfWeek.MONDAY);
@@ -442,7 +444,8 @@ public final class StudyToolsModule {
   }
 
   // ------------------------------------------------------------------ milestones (effort and coverage only; never rank)
-  private Object milestones(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/milestones")
+  public Object milestones(Http.Ctx ctx) {
     Principal p = student(ctx);
     return db.tx(c -> {
       long lessons = LaunchCount.n(c, "SELECT count(*) AS n FROM lesson_progress WHERE user_id = ? AND status IN ('READ','RECALL_CHECKED')", p.userId());
@@ -459,7 +462,8 @@ public final class StudyToolsModule {
   }
 
   // ------------------------------------------------------------------ opt-in anonymised effort board
-  private Object putOptIn(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/me/leaderboard")
+  public Object putOptIn(Http.Ctx ctx) throws Exception {
     Principal p = student(ctx); JsonNode b = ctx.body();
     return db.tx(c -> {
       Flags.require(c, "leaderboard.enabled", p.tenantId());
@@ -476,7 +480,8 @@ public final class StudyToolsModule {
     });
   }
   /** Weekly effort (practice questions attempted and focused minutes) among opted-in learners of one institute; hidden below 5 participants. */
-  private Object board(Http.Ctx ctx) {
+  @GetMapping("/api/v1/leaderboard")
+  public Object board(Http.Ctx ctx) {
     Principal p = student(ctx);
     return db.tx(c -> {
       Flags.require(c, "leaderboard.enabled", p.tenantId());

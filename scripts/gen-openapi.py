@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Regenerates packages/contracts/openapi.json from the routes registered in backend/src/main/java. Then run check-contract.py."""
+"""Regenerates packages/contracts/openapi.json from the Spring @GetMapping/@PostMapping/@PutMapping/@DeleteMapping routes in backend/src/main/java. Then run check-contract.py."""
 import json, pathlib, re, collections
 root = pathlib.Path(__file__).resolve().parent.parent
-routes = sorted({(m, p) for f in (root / "backend/src/main/java").rglob("*.java") for m, p in re.findall(r'route\("(GET|POST|PUT|DELETE)", "([^"]+)"', f.read_text())}, key=lambda x: (x[1], x[0]))
+routes = sorted({(m, p) for f in (root / "backend/src/main/java").rglob("*.java") for m, p in ((m.upper(), p) for m, p in re.findall(r'@(Get|Post|Put|Delete)Mapping\("([^"]+)"\)', f.read_text()))}, key=lambda x: (x[1], x[0]))
 TAGS = {"auth": "Identity", "me": "Identity", "parent": "Family", "lessons": "Lessons", "practice": "Practice", "studio": "Studio", "tests": "Assessments",
         "attempts": "Assessments", "progress": "Progress", "dashboard": "Progress", "exam-profiles": "Curriculum", "sources": "Curriculum", "admin": "Curriculum",
         "curriculum": "Curriculum", "feedback": "Studio", "glossary": "Studio", "health": "Operations", "ready": "Operations", "system": "Operations",

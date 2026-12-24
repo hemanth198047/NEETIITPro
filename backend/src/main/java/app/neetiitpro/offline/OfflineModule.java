@@ -1,5 +1,9 @@
 package app.neetiitpro.offline;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+
 import app.neetiitpro.content.ContentModule;
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
@@ -21,6 +25,7 @@ import java.util.*;
  * Offline reading and practice. Policy (see docs/OFFLINE.md): a signed-in student may keep lessons and practice questions on a device
  * for a bounded period; exams never work offline; the server scores every offline answer itself and never trusts client-reported correctness.
  */
+@Controller
 public final class OfflineModule {
   public static final int VALID_DAYS = 14;
   static final int MAX_EVENTS = 200;
@@ -32,11 +37,6 @@ public final class OfflineModule {
 
   public OfflineModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/offline/manifest", this::manifest);
-    http.route("GET", "/api/v1/offline/items/{type}/{id}", this::item);
-    http.route("POST", "/api/v1/offline/sync", this::sync);
-  }
 
   // ------------------------------------------------------------------ manifest and items (resumable: fetch only what is missing or changed)
   private ObjectNode questionSet(Connection c, Principal p, String concept) throws Exception {
@@ -50,7 +50,8 @@ public final class OfflineModule {
     return Json.obj().put("conceptCode", concept).put("practiceOnly", true).set("questions", qs);
   }
 
-  private Object manifest(Http.Ctx ctx) {
+  @GetMapping("/api/v1/offline/manifest")
+  public Object manifest(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     ctx.revalidate();
     boolean lite = "1".equals(ctx.query("lite"));
@@ -72,7 +73,8 @@ public final class OfflineModule {
     });
   }
 
-  private Object item(Http.Ctx ctx) {
+  @GetMapping("/api/v1/offline/items/{type}/{id}")
+  public Object item(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     ctx.revalidate();
     String type = ctx.param("type").toUpperCase(); boolean lite = "1".equals(ctx.query("lite"));
@@ -89,7 +91,8 @@ public final class OfflineModule {
   }
 
   // ------------------------------------------------------------------ sync (conflict rules in docs/OFFLINE.md)
-  private Object sync(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/offline/sync")
+  public Object sync(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT);
     JsonNode events = ctx.body().path("events");
     if (!events.isArray()) throw ApiException.badRequest("events must be an array");

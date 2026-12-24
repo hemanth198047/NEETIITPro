@@ -1,5 +1,10 @@
 package app.neetiitpro.admin;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.PasswordHasher;
 import app.neetiitpro.identity.Principal;
@@ -20,6 +25,7 @@ import java.util.*;
  * Institute administration [TEN-02]: campuses, logo, read-only integration API keys and the endpoints they open.
  * Moderated community [DBT-01]: students post inside their institute; nothing is visible until a teacher or admin approves it.
  */
+@Controller
 public final class OpsModule {
   static final ZoneId IST = ZoneId.of("Asia/Kolkata");
   static final Set<String> AUDIENCE = Set.of("STUDENT", "PARENT", "TEACHER", "CONTENT_AUTHOR", "CONTENT_REVIEWER", "CONTENT_APPROVER", "INSTITUTE_ADMIN", "PLATFORM_ADMIN");
@@ -27,49 +33,14 @@ public final class OpsModule {
   private final Db db; private final IdentityModule id;
   public OpsModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/admin/audit", this::audit);
-    http.route("GET", "/api/v1/announcements", this::myAnnouncements);
-    http.route("GET", "/api/v1/admin/announcements", this::listAnnouncements);
-    http.route("POST", "/api/v1/admin/announcements", this::createAnnouncement);
-    http.route("POST", "/api/v1/admin/announcements/{aid}/withdraw", this::withdrawAnnouncement);
-    http.route("GET", "/api/v1/admin/flags", this::flags);
-    http.route("PUT", "/api/v1/admin/flags/{key}", this::putFlag);
-    http.route("GET", "/api/v1/me/flags", this::myFlags);
-    http.route("POST", "/api/v1/support/tickets", this::openTicket);
-    http.route("GET", "/api/v1/support/tickets", this::myTickets);
-    http.route("GET", "/api/v1/support/tickets/{tid}", this::ticket);
-    http.route("POST", "/api/v1/support/tickets/{tid}/messages", this::replyTicket);
-    http.route("POST", "/api/v1/support/tickets/{tid}/close", this::closeTicket);
-    http.route("GET", "/api/v1/admin/support/tickets", this::staffTickets);
-    http.route("GET", "/api/v1/admin/providers", this::providers);
-    http.route("GET", "/api/v1/admin/usage", this::usage);
-    http.route("GET", "/api/v1/admin/campuses", this::campuses);
-    http.route("POST", "/api/v1/admin/campuses", this::createCampus);
-    http.route("PUT", "/api/v1/admin/classes/{cid}/campus", this::setClassCampus);
-    http.route("PUT", "/api/v1/admin/branding/logo", this::setLogo);
-    http.route("GET", "/api/v1/branding", this::branding);
-    http.route("GET", "/api/v1/admin/api-keys", this::apiKeys);
-    http.route("POST", "/api/v1/admin/api-keys", this::createApiKey);
-    http.route("POST", "/api/v1/admin/api-keys/{kid}/revoke", this::revokeApiKey);
-    http.route("GET", "/api/v1/integration/roster", this::intRoster);
-    http.route("GET", "/api/v1/integration/gradebook", this::intGradebook);
-    http.route("GET", "/api/v1/integration/attendance", this::intAttendance);
-    http.route("GET", "/api/v1/community/posts", this::posts);
-    http.route("POST", "/api/v1/community/posts", this::createPost);
-    http.route("GET", "/api/v1/community/posts/{pid}", this::post);
-    http.route("POST", "/api/v1/community/posts/{pid}/replies", this::reply);
-    http.route("POST", "/api/v1/community/report", this::report);
-    http.route("GET", "/api/v1/community/moderation", this::modQueue);
-    http.route("POST", "/api/v1/community/moderation/{type}/{tid}/{decision}", this::moderate);
-  }
 
   static String text(JsonNode b, String k, int min, int max) { String v = b.path(k).asText("").trim(); if (v.length() < min || v.length() > max) throw ApiException.badRequest(k + ": " + min + "-" + max + " characters"); return v; }
   static Instant time(JsonNode b, String k) { try { return Instant.parse(b.path(k).asText("")); } catch (DateTimeException e) { throw ApiException.badRequest(k + " must be an ISO-8601 time"); } }
 
   // ------------------------------------------------------------------ audit viewer
   /** Institute admins see their institute's entries; the platform admin sees everything. Filters: action prefix, actor email, from, to. */
-  private Object audit(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/audit")
+  public Object audit(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN); boolean platform = p.has(Role.PLATFORM_ADMIN);
     String action = ctx.query("action"), actor = ctx.query("actor"); int limit; Instant from, to;
     try { limit = ctx.query("limit") == null ? 100 : Math.min(500, Math.max(1, Integer.parseInt(ctx.query("limit"))));
@@ -88,7 +59,8 @@ public final class OpsModule {
   }
 
   // ------------------------------------------------------------------ announcements
-  private Object myAnnouncements(Http.Ctx ctx) {
+  @GetMapping("/api/v1/announcements")
+  public Object myAnnouncements(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       ArrayNode arr = Json.arr(); String[] roles = p.roles().stream().map(Enum::name).toArray(String[]::new);
@@ -97,7 +69,8 @@ public final class OpsModule {
       ObjectNode out = Json.obj(); out.set("announcements", arr); return out;
     });
   }
-  private Object listAnnouncements(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/announcements")
+  public Object listAnnouncements(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN);
     return db.tx(c -> { ArrayNode arr = Json.arr();
       for (var r : Db.query(c, "SELECT a.*, u.display_name FROM announcements a JOIN users u ON u.id = a.created_by WHERE " + (p.has(Role.PLATFORM_ADMIN) ? "a.tenant_id IS NULL" : "a.tenant_id = ?") + " ORDER BY a.created_at DESC LIMIT 100", p.has(Role.PLATFORM_ADMIN) ? new Object[0] : new Object[] {p.tenantId()}))
@@ -105,7 +78,8 @@ public final class OpsModule {
             .put("startsAt", r.instant("starts_at").toString()).put("endsAt", r.instant("ends_at").toString()).put("withdrawn", r.bool("withdrawn")).put("by", r.str("display_name"));
       ObjectNode o = Json.obj(); o.set("announcements", arr); return o; });
   }
-  private Object createAnnouncement(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/admin/announcements")
+  public Object createAnnouncement(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN); JsonNode b = ctx.body();
     String title = text(b, "title", 3, 120), body = text(b, "body", 3, 2000); Instant s = time(b, "startsAt"), e = time(b, "endsAt");
     if (!e.isAfter(s) || e.isBefore(Instant.now())) throw ApiException.badRequest("endsAt must be after startsAt and in the future");
@@ -118,14 +92,16 @@ public final class OpsModule {
       Db.audit(c, p.tenantId(), p.userId(), "announcement.created", "ANNOUNCEMENT", aid.toString(), Json.obj().put("title", title));
       ctx.status(201); return Json.obj().put("id", aid.toString()); });
   }
-  private Object withdrawAnnouncement(Http.Ctx ctx) {
+  @PostMapping("/api/v1/admin/announcements/{aid}/withdraw")
+  public Object withdrawAnnouncement(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN); UUID aid = IdentityModule.parseUuid(ctx.param("aid"));
     return db.tx(c -> { int n = p.has(Role.PLATFORM_ADMIN) ? Db.update(c, "UPDATE announcements SET withdrawn = true WHERE id = ? AND tenant_id IS NULL", aid) : Db.update(c, "UPDATE announcements SET withdrawn = true WHERE id = ? AND tenant_id = ?", aid, p.tenantId());
       if (n == 0) throw ApiException.notFound("Announcement"); Db.audit(c, p.tenantId(), p.userId(), "announcement.withdrawn", "ANNOUNCEMENT", aid.toString(), null); return Json.obj().put("withdrawn", true); });
   }
 
   // ------------------------------------------------------------------ feature flags
-  private Object flags(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/flags")
+  public Object flags(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN);
     return db.tx(c -> { ArrayNode arr = Json.arr();
       for (var f : Db.query(c, "SELECT f.*, o.enabled AS mine FROM feature_flags f LEFT JOIN feature_flag_overrides o ON o.key = f.key AND o.tenant_id = ? ORDER BY f.key", p.tenantId()))
@@ -133,7 +109,8 @@ public final class OpsModule {
       ObjectNode o = Json.obj(); o.set("flags", arr); return o; });
   }
   /** Platform admin sets the default; an institute admin sets (or clears, with null) the override for their institute. */
-  private Object putFlag(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/admin/flags/{key}")
+  public Object putFlag(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN); String key = ctx.param("key"); JsonNode b = ctx.body();
     return db.tx(c -> {
       if (Db.one(c, "SELECT 1 FROM feature_flags WHERE key = ?", key).isEmpty()) throw ApiException.notFound("Flag");
@@ -149,14 +126,16 @@ public final class OpsModule {
       return Json.obj().put("key", key).put("effective", Flags.on(c, key, p.tenantId()));
     });
   }
-  private Object myFlags(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/flags")
+  public Object myFlags(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> { ObjectNode o = Json.obj(); for (var f : Db.query(c, "SELECT key FROM feature_flags ORDER BY key")) o.put(f.str("key"), Flags.on(c, f.str("key"), p.tenantId())); return Json.obj().set("flags", o); });
   }
 
   // ------------------------------------------------------------------ support tickets
   static final String CATS = "ACCOUNT|CONTENT|BILLING|TECHNICAL|PRIVACY|OTHER";
-  private Object openTicket(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/support/tickets")
+  public Object openTicket(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); JsonNode b = ctx.body(); String cat = b.path("category").asText(""), subject = text(b, "subject", 5, 140), body = text(b, "message", 2, 4000);
     if (!cat.matches(CATS)) throw ApiException.badRequest("category must be one of " + CATS.replace("|", ", "));
     return db.tx(c -> {
@@ -181,10 +160,13 @@ public final class OpsModule {
     boolean ok = t.uuid("user_id").equals(p.userId()) || p.has(Role.PLATFORM_ADMIN) || (p.has(Role.INSTITUTE_ADMIN) && t.uuid("tenant_id").equals(p.tenantId()));
     if (!ok) throw ApiException.notFound("Request"); return t;
   }
-  private Object myTickets(Http.Ctx ctx) { Principal p = id.require(ctx);
+  @GetMapping("/api/v1/support/tickets")
+  public Object myTickets(Http.Ctx ctx) { Principal p = id.require(ctx);
     return db.tx(c -> { ArrayNode arr = Json.arr(); for (var t : Db.query(c, "SELECT * FROM support_tickets WHERE user_id = ? ORDER BY updated_at DESC LIMIT 100", p.userId())) arr.add(ticketJson(c, t, false)); ObjectNode o = Json.obj(); o.set("tickets", arr); return o; }); }
-  private Object ticket(Http.Ctx ctx) { Principal p = id.require(ctx); UUID tid = IdentityModule.parseUuid(ctx.param("tid")); return db.tx(c -> ticketJson(c, visibleTicket(c, p, tid), true)); }
-  private Object replyTicket(Http.Ctx ctx) throws Exception {
+  @GetMapping("/api/v1/support/tickets/{tid}")
+  public Object ticket(Http.Ctx ctx) { Principal p = id.require(ctx); UUID tid = IdentityModule.parseUuid(ctx.param("tid")); return db.tx(c -> ticketJson(c, visibleTicket(c, p, tid), true)); }
+  @PostMapping("/api/v1/support/tickets/{tid}/messages")
+  public Object replyTicket(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); UUID tid = IdentityModule.parseUuid(ctx.param("tid")); String body = text(ctx.body(), "message", 2, 4000);
     return db.tx(c -> {
       var t = visibleTicket(c, p, tid); boolean staff = !t.uuid("user_id").equals(p.userId()) && supportStaff(p);
@@ -195,9 +177,11 @@ public final class OpsModule {
       return ticketJson(c, Db.one(c, "SELECT * FROM support_tickets WHERE id = ?", tid).orElseThrow(), true);
     });
   }
-  private Object closeTicket(Http.Ctx ctx) { Principal p = id.require(ctx); UUID tid = IdentityModule.parseUuid(ctx.param("tid"));
+  @PostMapping("/api/v1/support/tickets/{tid}/close")
+  public Object closeTicket(Http.Ctx ctx) { Principal p = id.require(ctx); UUID tid = IdentityModule.parseUuid(ctx.param("tid"));
     return db.tx(c -> { visibleTicket(c, p, tid); Db.update(c, "UPDATE support_tickets SET status = 'CLOSED', updated_at = now() WHERE id = ?", tid); return Json.obj().put("status", "CLOSED"); }); }
-  private Object staffTickets(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/support/tickets")
+  public Object staffTickets(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN); String status = ctx.query("status");
     return db.tx(c -> { ArrayNode arr = Json.arr();
       for (var t : Db.query(c, "SELECT t.*, u.display_name FROM support_tickets t JOIN users u ON u.id = t.user_id WHERE (? OR t.tenant_id = ?) AND (?::text IS NULL OR t.status = ?::text) ORDER BY CASE t.status WHEN 'OPEN' THEN 0 WHEN 'ANSWERED' THEN 1 ELSE 2 END, t.updated_at LIMIT 200",
@@ -206,7 +190,8 @@ public final class OpsModule {
   }
 
   // ------------------------------------------------------------------ provider health and usage
-  private Object providers(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/providers")
+  public Object providers(Http.Ctx ctx) {
     id.require(ctx).require(Role.PLATFORM_ADMIN);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -218,7 +203,8 @@ public final class OpsModule {
       return out;
     });
   }
-  private Object usage(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/usage")
+  public Object usage(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN); boolean platform = p.has(Role.PLATFORM_ADMIN);
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
@@ -237,15 +223,18 @@ public final class OpsModule {
   }
 
   // ------------------------------------------------------------------ campuses and branding
-  private Object campuses(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN);
+  @GetMapping("/api/v1/admin/campuses")
+  public Object campuses(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN);
     return db.tx(c -> { ArrayNode arr = Json.arr(); for (var r : Db.query(c, "SELECT k.*, (SELECT count(*) FROM classes WHERE campus_id = k.id) AS classes FROM campuses k WHERE tenant_id = ? ORDER BY name", p.tenantId()))
       arr.addObject().put("id", r.str("id")).put("name", r.str("name")).put("city", r.str("city")).put("classes", ((Number) r.get("classes")).longValue()); ObjectNode o = Json.obj(); o.set("campuses", arr); return o; }); }
-  private Object createCampus(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/admin/campuses")
+  public Object createCampus(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN); JsonNode b = ctx.body(); String name = text(b, "name", 2, 80), city = b.hasNonNull("city") ? text(b, "city", 0, 80) : null;
     return db.tx(c -> { if (Db.one(c, "SELECT 1 FROM campuses WHERE tenant_id = ? AND name = ?", p.tenantId(), name).isPresent()) throw ApiException.conflict("NAME_TAKEN", "A campus with that name exists");
       UUID k = UUID.randomUUID(); Db.update(c, "INSERT INTO campuses(id, tenant_id, name, city) VALUES (?,?,?,?)", k, p.tenantId(), name, city == null || city.isEmpty() ? null : city); ctx.status(201); return Json.obj().put("id", k.toString()); });
   }
-  private Object setClassCampus(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/admin/classes/{cid}/campus")
+  public Object setClassCampus(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN); UUID cid = IdentityModule.parseUuid(ctx.param("cid")); String k = ctx.body().path("campusId").asText(null);
     return db.tx(c -> {
       UUID kid = k == null ? null : IdentityModule.parseUuid(k);
@@ -254,7 +243,8 @@ public final class OpsModule {
       return Json.obj().put("campusId", k);
     });
   }
-  private Object setLogo(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/admin/branding/logo")
+  public Object setLogo(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN); String a = ctx.body().path("assetId").asText(null);
     return db.tx(c -> {
       UUID aid = a == null ? null : IdentityModule.parseUuid(a);
@@ -263,7 +253,8 @@ public final class OpsModule {
       return Json.obj().put("logoAssetId", a);
     });
   }
-  private Object branding(Http.Ctx ctx) {
+  @GetMapping("/api/v1/branding")
+  public Object branding(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> { var t = Db.one(c, "SELECT t.name, t.display_title, t.brand_color, t.logo_asset_id, a.alt_text FROM tenants t LEFT JOIN assets a ON a.id = t.logo_asset_id WHERE t.id = ?", p.tenantId()).orElseThrow();
       return Json.obj().put("name", t.str("display_title") != null ? t.str("display_title") : t.str("name")).put("brandColor", t.str("brand_color"))
@@ -272,13 +263,15 @@ public final class OpsModule {
 
   // ------------------------------------------------------------------ integration API keys
   static String sha256(String s) { try { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(s.getBytes(java.nio.charset.StandardCharsets.UTF_8))); } catch (Exception e) { throw new IllegalStateException(e); } }
-  private Object apiKeys(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN);
+  @GetMapping("/api/v1/admin/api-keys")
+  public Object apiKeys(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN);
     return db.tx(c -> { ArrayNode arr = Json.arr(); for (var r : Db.query(c, "SELECT * FROM api_keys WHERE tenant_id = ? ORDER BY created_at DESC", p.tenantId()))
       arr.addObject().put("id", r.str("id")).put("name", r.str("name")).put("prefix", r.str("prefix")).put("scopes", String.join(",", (String[]) ((java.sql.Array) r.get("scopes")).getArray()))
           .put("createdAt", r.instant("created_at").toString()).put("lastUsedAt", r.get("last_used_at") == null ? null : r.instant("last_used_at").toString()).put("revoked", r.get("revoked_at") != null);
       ObjectNode o = Json.obj(); o.set("keys", arr); return o; }); }
   /** The full key is returned once. Only its SHA-256 is stored; the prefix identifies it in logs and lists. */
-  private Object createApiKey(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/admin/api-keys")
+  public Object createApiKey(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN); JsonNode b = ctx.body(); String name = text(b, "name", 3, 60);
     List<String> scopes = new ArrayList<>(); b.path("scopes").forEach((x) -> scopes.add(x.asText()));
     if (scopes.isEmpty() || !SCOPES.containsAll(scopes)) throw ApiException.badRequest("scopes: one or more of " + SCOPES);
@@ -288,7 +281,8 @@ public final class OpsModule {
       Db.audit(c, p.tenantId(), p.userId(), "api_key.created", "API_KEY", kid.toString(), Json.obj().put("prefix", prefix).put("scopes", String.join(",", scopes)));
       ctx.status(201); return Json.obj().put("id", kid.toString()).put("key", key).put("note", "Copy this key now: it is shown only once. Send it as 'Authorization: ApiKey <key>'."); });
   }
-  private Object revokeApiKey(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN); UUID kid = IdentityModule.parseUuid(ctx.param("kid"));
+  @PostMapping("/api/v1/admin/api-keys/{kid}/revoke")
+  public Object revokeApiKey(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN); UUID kid = IdentityModule.parseUuid(ctx.param("kid"));
     return db.tx(c -> { if (Db.update(c, "UPDATE api_keys SET revoked_at = now() WHERE id = ? AND tenant_id = ? AND revoked_at IS NULL", kid, p.tenantId()) == 0) throw ApiException.notFound("Key");
       Db.audit(c, p.tenantId(), p.userId(), "api_key.revoked", "API_KEY", kid.toString(), null); return Json.obj().put("revoked", true); }); }
   /** Resolves "Authorization: ApiKey <key>" to its institute, checking the scope; constant-time comparison of hashes. */
@@ -301,19 +295,22 @@ public final class OpsModule {
     Db.update(c, "UPDATE api_keys SET last_used_at = now() WHERE id = ?", r.uuid("id")); Metrics.event("api_key_used");
     return r.uuid("tenant_id");
   }
-  private Object intRoster(Http.Ctx ctx) {
+  @GetMapping("/api/v1/integration/roster")
+  public Object intRoster(Http.Ctx ctx) {
     return db.tx(c -> { UUID t = apiTenant(c, ctx, "roster:read"); ArrayNode arr = Json.arr();
       for (var r : Db.query(c, "SELECT c.id, c.name, k.name AS campus, (SELECT json_agg(json_build_object('id', u.id, 'name', u.display_name) ORDER BY u.display_name) FROM class_members m JOIN users u ON u.id = m.student_id WHERE m.class_id = c.id) AS students FROM classes c LEFT JOIN campuses k ON k.id = c.campus_id WHERE c.tenant_id = ? AND NOT c.archived ORDER BY c.name", t))
         arr.addObject().put("classId", r.str("id")).put("name", r.str("name")).put("campus", r.str("campus")).set("students", r.get("students") == null ? Json.arr() : Json.parse(r.get("students").toString()));
       ObjectNode o = Json.obj(); o.set("classes", arr); return o.put("note", "Names and ids only; no emails, phone numbers or learning data."); });
   }
-  private Object intGradebook(Http.Ctx ctx) {
+  @GetMapping("/api/v1/integration/gradebook")
+  public Object intGradebook(Http.Ctx ctx) {
     return db.tx(c -> { UUID t = apiTenant(c, ctx, "gradebook:read"); ArrayNode arr = Json.arr();
       for (var r : Db.query(c, "SELECT a.id AS assignment_id, te.title, ta.user_id, ta.score, ta.max_score, ta.submitted_at FROM test_assignments a JOIN tests te ON te.id = a.test_id JOIN test_attempts ta ON ta.assignment_id = a.id WHERE a.tenant_id = ? AND ta.status <> 'IN_PROGRESS' ORDER BY a.id, ta.submitted_at LIMIT 10000", t))
         arr.addObject().put("assignmentId", r.str("assignment_id")).put("test", r.str("title")).put("studentId", r.str("user_id")).put("score", r.str("score")).put("max", r.str("max_score")).put("submittedAt", r.instant("submitted_at").toString());
       ObjectNode o = Json.obj(); o.set("results", arr); return o; });
   }
-  private Object intAttendance(Http.Ctx ctx) {
+  @GetMapping("/api/v1/integration/attendance")
+  public Object intAttendance(Http.Ctx ctx) {
     return db.tx(c -> { UUID t = apiTenant(c, ctx, "attendance:read"); ArrayNode arr = Json.arr();
       for (var r : Db.query(c, "SELECT s.id, s.class_id, s.starts_at, a.student_id, a.status FROM class_sessions s JOIN attendance a ON a.session_id = s.id WHERE s.tenant_id = ? ORDER BY s.starts_at DESC LIMIT 10000", t))
         arr.addObject().put("sessionId", r.str("id")).put("classId", r.str("class_id")).put("startsAt", r.instant("starts_at").toString()).put("studentId", r.str("student_id")).put("status", r.str("status"));
@@ -322,7 +319,8 @@ public final class OpsModule {
 
   // ------------------------------------------------------------------ moderated community
   static boolean moderator(Principal p) { return p.has(Role.TEACHER) || p.has(Role.INSTITUTE_ADMIN); }
-  private Object posts(Http.Ctx ctx) {
+  @GetMapping("/api/v1/community/posts")
+  public Object posts(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT, Role.TEACHER, Role.INSTITUTE_ADMIN); String subject = ctx.query("subject");
     return db.tx(c -> { Flags.require(c, "community.enabled", p.tenantId()); ArrayNode arr = Json.arr();
       for (var r : Db.query(c, "SELECT cp.*, u.display_name, (SELECT count(*) FROM community_replies x WHERE x.post_id = cp.id AND x.status = 'PUBLISHED') AS replies FROM community_posts cp JOIN users u ON u.id = cp.author_id WHERE cp.tenant_id = ? AND (cp.status = 'PUBLISHED' OR cp.author_id = ?) AND (?::text IS NULL OR cp.subject = ?::text) ORDER BY cp.created_at DESC LIMIT 100",
@@ -332,7 +330,8 @@ public final class OpsModule {
   }
   static final java.util.regex.Pattern CONTACT = java.util.regex.Pattern.compile("(?i)(\\+?\\d[\\d\\s-]{8,}\\d)|([A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,})|(instagram|snapchat|whatsapp|telegram)\\b");
   static void noContactDetails(String s) { if (CONTACT.matcher(s).find()) throw new ApiException(400, "CONTACT_DETAILS", "Posts cannot contain phone numbers, emails or social media handles."); }
-  private Object createPost(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/community/posts")
+  public Object createPost(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT, Role.TEACHER); JsonNode b = ctx.body(); String subject = b.path("subject").asText(""), title = text(b, "title", 5, 140), body = text(b, "body", 10, 4000);
     if (!subject.matches("PHYSICS|CHEMISTRY|BIOLOGY|MATHEMATICS|GENERAL")) throw ApiException.badRequest("subject must be PHYSICS, CHEMISTRY, BIOLOGY, MATHEMATICS or GENERAL");
     noContactDetails(title + " " + body);
@@ -343,7 +342,8 @@ public final class OpsModule {
           teacher ? "PUBLISHED" : "PENDING", teacher ? p.userId() : null, teacher ? Instant.now() : null);
       ctx.status(201); return Json.obj().put("id", pid.toString()).put("status", teacher ? "PUBLISHED" : "PENDING").put("note", teacher ? "Published." : "Thanks. A teacher will check it before others can see it."); });
   }
-  private Object post(Http.Ctx ctx) {
+  @GetMapping("/api/v1/community/posts/{pid}")
+  public Object post(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT, Role.TEACHER, Role.INSTITUTE_ADMIN); UUID pid = IdentityModule.parseUuid(ctx.param("pid"));
     return db.tx(c -> { Flags.require(c, "community.enabled", p.tenantId());
       var r = Db.one(c, "SELECT cp.*, u.display_name FROM community_posts cp JOIN users u ON u.id = cp.author_id WHERE cp.id = ? AND cp.tenant_id = ? AND (cp.status = 'PUBLISHED' OR cp.author_id = ? OR ?)", pid, p.tenantId(), p.userId(), moderator(p)).orElseThrow(() -> ApiException.notFound("Post"));
@@ -353,7 +353,8 @@ public final class OpsModule {
         rs.addObject().put("id", x.str("id")).put("author", x.str("display_name")).put("teacher", x.bool("teacher")).put("body", x.str("body")).put("status", x.str("status")).put("at", x.instant("created_at").toString());
       return n; });
   }
-  private Object reply(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/community/posts/{pid}/replies")
+  public Object reply(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT, Role.TEACHER); UUID pid = IdentityModule.parseUuid(ctx.param("pid")); String body = text(ctx.body(), "body", 2, 4000); noContactDetails(body);
     return db.tx(c -> { Flags.require(c, "community.enabled", p.tenantId());
       Db.one(c, "SELECT 1 FROM community_posts WHERE id = ? AND tenant_id = ? AND status = 'PUBLISHED'", pid, p.tenantId()).orElseThrow(() -> ApiException.notFound("Post"));
@@ -361,7 +362,8 @@ public final class OpsModule {
       Db.update(c, "INSERT INTO community_replies(id, post_id, author_id, body, status, moderated_by, moderated_at) VALUES (?,?,?,?,?,?,?)", rid, pid, p.userId(), body, teacher ? "PUBLISHED" : "PENDING", teacher ? p.userId() : null, teacher ? Instant.now() : null);
       ctx.status(201); return Json.obj().put("id", rid.toString()).put("status", teacher ? "PUBLISHED" : "PENDING"); });
   }
-  private Object report(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/community/report")
+  public Object report(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); JsonNode b = ctx.body(); String type = b.path("targetType").asText(""), reason = text(b, "reason", 5, 500); UUID tid = IdentityModule.parseUuid(b.path("targetId").asText(""));
     if (!type.matches("POST|REPLY")) throw ApiException.badRequest("targetType must be POST or REPLY");
     return db.tx(c -> {
@@ -370,7 +372,8 @@ public final class OpsModule {
       Db.update(c, "INSERT INTO community_reports(target_type, target_id, reporter_id, reason) VALUES (?,?,?,?) ON CONFLICT DO NOTHING", type, tid, p.userId(), reason);
       return Json.obj().put("reported", true); });
   }
-  private Object modQueue(Http.Ctx ctx) {
+  @GetMapping("/api/v1/community/moderation")
+  public Object modQueue(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.TEACHER, Role.INSTITUTE_ADMIN);
     return db.tx(c -> { ObjectNode out = Json.obj(); ArrayNode ps = out.putArray("posts"), rs = out.putArray("replies"), rep = out.putArray("reports");
       for (var r : Db.query(c, "SELECT cp.*, u.display_name FROM community_posts cp JOIN users u ON u.id = cp.author_id WHERE cp.tenant_id = ? AND cp.status = 'PENDING' ORDER BY cp.created_at", p.tenantId()))
@@ -384,7 +387,8 @@ public final class OpsModule {
       return out; });
   }
   /** decision: approve | reject | hide. Hiding resolves any open reports on the item. */
-  private Object moderate(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/community/moderation/{type}/{tid}/{decision}")
+  public Object moderate(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.TEACHER, Role.INSTITUTE_ADMIN); String type = ctx.param("type"), decision = ctx.param("decision"); UUID tid = IdentityModule.parseUuid(ctx.param("tid"));
     String to = switch (decision) { case "approve" -> "PUBLISHED"; case "reject" -> "REJECTED"; case "hide" -> "HIDDEN"; default -> throw ApiException.notFound("Route"); };
     String note = ctx.body().path("note").asText(null);

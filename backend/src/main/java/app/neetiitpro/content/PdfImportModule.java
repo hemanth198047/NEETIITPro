@@ -1,5 +1,8 @@
 package app.neetiitpro.content;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PostMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -29,6 +32,7 @@ import org.apache.pdfbox.text.PDFTextStripper;
  * existing question import preview, where every rule and the rights attestation still apply. Nothing is saved here.
  * The OCR adapter was tested only against a fake local server.
  */
+@Controller
 public final class PdfImportModule {
   static final int MAX_BYTES = 15 * 1024 * 1024, MAX_PAGES = 60, MAX_QUESTIONS = 200;
 
@@ -37,14 +41,14 @@ public final class PdfImportModule {
 
   public PdfImportModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) { http.route("POST", "/api/v1/studio/import/pdf", this::importPdf); }
 
   /** Kept for existing callers: the OCR settings now live in {@link Ocr}, shared with doubt photos. */
   public static void configure(String provider, String url, String key) { Ocr.configure(provider, url, key); }
 
   record Page(int number, String text, String source) {}
 
-  private Object importPdf(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/import/pdf")
+  public Object importPdf(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR);
     JsonNode b = ctx.body();
     if (!b.path("rightsConfirmed").asBoolean(false)) throw new ApiException(400, "RIGHTS_CONFIRMATION", "Confirm you wrote this material or are licensed to use it");

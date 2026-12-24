@@ -1,5 +1,10 @@
 package app.neetiitpro.assessment;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -22,6 +27,7 @@ import java.util.*;
  * Who may see it: the student who took the test, and teachers of the class the test was assigned to.
  * Parents never see it (they never see individual answers).
  */
+@Controller
 public final class ScorecardModule {
   public static final String RULES = "scorecard-v1";
   public static final int CALIBRATION_MIN_N = 5;
@@ -29,12 +35,6 @@ public final class ScorecardModule {
   private final Db db; private final IdentityModule id;
   public ScorecardModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/attempts/{id}/scorecard", this::scorecard);
-    http.route("PUT", "/api/v1/attempts/{id}/error-causes/{questionId}", this::tagCause);
-    http.route("DELETE", "/api/v1/attempts/{id}/error-causes/{questionId}", this::untagCause);
-    http.route("GET", "/api/v1/me/calibration", this::myCalibration);
-  }
 
   // ---------- pure rules (unit-tested) ----------
 
@@ -89,7 +89,8 @@ public final class ScorecardModule {
     throw ApiException.notFound("Attempt");
   }
 
-  private Object scorecard(Http.Ctx ctx) {
+  @GetMapping("/api/v1/attempts/{id}/scorecard")
+  public Object scorecard(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT, Role.TEACHER);
     return db.tx(c -> build(c, access(c, p, ctx.param("id")).attempt()));
   }
@@ -197,7 +198,8 @@ public final class ScorecardModule {
     return n;
   }
 
-  private Object tagCause(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/attempts/{id}/error-causes/{questionId}")
+  public Object tagCause(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT);
     JsonNode b = ctx.body();
     String cause = b.path("cause").asText("");
@@ -226,7 +228,8 @@ public final class ScorecardModule {
     });
   }
 
-  private Object untagCause(Http.Ctx ctx) {
+  @DeleteMapping("/api/v1/attempts/{id}/error-causes/{questionId}")
+  public Object untagCause(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       var acc = access(c, p, ctx.param("id"));
@@ -237,7 +240,8 @@ public final class ScorecardModule {
   }
 
   /** Calibration across practice answers of the last 90 days and submitted tests, with the same verdict rules. */
-  private Object myCalibration(Http.Ctx ctx) {
+  @GetMapping("/api/v1/me/calibration")
+  public Object myCalibration(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       ObjectNode n = Json.obj().put("rules", RULES).put("windowDays", 90).put("minAnswersPerLevel", CALIBRATION_MIN_N);

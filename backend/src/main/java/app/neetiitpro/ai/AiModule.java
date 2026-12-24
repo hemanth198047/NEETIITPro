@@ -1,5 +1,10 @@
 package app.neetiitpro.ai;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -19,6 +24,7 @@ import java.util.*;
  * budget capped, cached, metered, checked by guardrails and answered from approved content with citations. If anything is wrong the student gets a
  * plain non-AI answer instead. AI can never publish content, change scores, or reveal an answer during a test (see docs/AI.md).
  */
+@Controller
 public final class AiModule {
   public record Config(boolean enabled, String provider, String baseUrl, String apiKey, String model, int timeoutMs, long costInPer1kMicros, long costOutPer1kMicros, String appEnv, String evalReportPath) {
     public static Config fromEnv(Map<String, String> e) {
@@ -44,19 +50,6 @@ public final class AiModule {
   }
   public void useProvider(AiProvider p, Config c) { this.cfg = c; this.provider = p; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/ai/status", this::status);
-    http.route("PUT", "/api/v1/me/ai", this::setMine);
-    http.route("POST", "/api/v1/ai/tutor", this::tutor);
-    http.route("POST", "/api/v1/ai/doubts/{did}/suggest", this::doubtAssist);
-    http.route("POST", "/api/v1/ai/plan/explain", this::planExplain);
-    http.route("POST", "/api/v1/ai/translate-draft", this::translateDraft);
-    http.route("POST", "/api/v1/ai/question-draft", this::questionDraft);
-    http.route("POST", "/api/v1/ai/explain", this::explain);
-    http.route("POST", "/api/v1/ai/interactions/{iid}/report", this::report);
-    http.route("GET", "/api/v1/admin/ai", this::adminGet);
-    http.route("PUT", "/api/v1/admin/ai", this::adminPut);
-  }
 
   // ------------------------------------------------------------------ availability: every switch must be on
   private boolean evalGatePassed() {
@@ -85,7 +78,8 @@ public final class AiModule {
       "PLATFORM_DISABLED", "AI features are switched off for this installation.", "NO_PROVIDER", "No AI provider is configured.", "EVAL_GATE_NOT_PASSED", "The AI provider has not passed the required evaluation yet, so it is not allowed in production.",
       "ROLE_NOT_ALLOWED", "This helper is not available for your role.", "INSTITUTE_DISABLED", "Your institute has not turned AI helpers on.", "FEATURE_DISABLED", "Your institute has turned this helper off.", "USER_OPTED_OUT", "You turned AI helpers off for yourself.", "NOT_ENTITLED", "The tutor is part of a paid plan. Start a free trial or choose a plan.");
 
-  private Object status(Http.Ctx ctx) {
+  @GetMapping("/api/v1/ai/status")
+  public Object status(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       ObjectNode out = Json.obj(); ObjectNode f = out.putObject("features"); boolean any = false; String firstReason = null;
@@ -101,7 +95,8 @@ public final class AiModule {
     });
   }
 
-  private Object setMine(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/me/ai")
+  public Object setMine(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx); boolean en = ctx.body().path("enabled").asBoolean(true);
     return db.tx(c -> { Db.update(c, "INSERT INTO ai_user_prefs(user_id, enabled) VALUES (?,?) ON CONFLICT (user_id) DO UPDATE SET enabled = EXCLUDED.enabled, updated_at = now()", p.userId(), en); return Json.obj().put("enabled", en); });
   }
@@ -183,7 +178,8 @@ public final class AiModule {
   }
 
   // ------------------------------------------------------------------ tutor: hint first, answer only after real effort
-  private Object tutor(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/ai/tutor")
+  public Object tutor(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT); String qid = ctx.body().path("questionId").asText("");
     String message = Guardrails.redact(ctx.body().path("message").asText(""));
     return db.tx(c -> {
@@ -215,7 +211,8 @@ public final class AiModule {
   }
 
   // ------------------------------------------------------------------ doubt assistance for staff: a draft, never sent
-  private Object doubtAssist(Http.Ctx ctx) {
+  @PostMapping("/api/v1/ai/doubts/{did}/suggest")
+  public Object doubtAssist(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.TEACHER, Role.INSTITUTE_ADMIN);
     UUID did = IdentityModule.parseUuid(ctx.param("did"));
     return db.tx(c -> {
@@ -247,7 +244,8 @@ public final class AiModule {
   }
 
   // ------------------------------------------------------------------ plan explanation: only restates what the planner already decided
-  private Object planExplain(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/ai/plan/explain")
+  public Object planExplain(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT); long item = ctx.body().path("planItemId").asLong(-1);
     return db.tx(c -> {
       var it = Db.one(c, "SELECT * FROM plan_items WHERE id = ? AND user_id = ?", item, p.userId()).orElseThrow(() -> ApiException.notFound("Plan item"));
@@ -264,7 +262,8 @@ public final class AiModule {
    * gives its answer before the student has answered it, is not available during a test, cites the text it explains, and is always
    * labelled as an unreviewed AI explanation that the student can report.
    */
-  private Object explain(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/ai/explain")
+  public Object explain(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT); JsonNode b = ctx.body();
     String lang = b.path("language").asText("en"); if (!lang.matches("en|hi|te")) throw ApiException.badRequest("language must be en, hi or te");
     String langName = lang.equals("hi") ? "Hindi (Devanagari script)" : lang.equals("te") ? "Telugu (Telugu script)" : "simple English";
@@ -342,7 +341,8 @@ public final class AiModule {
   }
 
   /** AI-02 language help for translators: a machine draft in Hindi or Telugu of a lesson, question or passage. Nothing is saved. */
-  private Object translateDraft(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/ai/translate-draft")
+  public Object translateDraft(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR); JsonNode b = ctx.body();
     String kind = b.path("kind").asText(""), ref = b.path("id").asText(""), lang = b.path("language").asText("");
     if (!lang.matches("hi|te")) throw ApiException.badRequest("language must be hi or te");
@@ -391,7 +391,8 @@ public final class AiModule {
   }
 
   /** AI-02 authoring help: one original draft question from the approved lessons of a concept. Returned for editing; nothing is saved. */
-  private Object questionDraft(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/ai/question-draft")
+  public Object questionDraft(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR); JsonNode b = ctx.body();
     String code = b.path("conceptCode").asText(""), qtype = b.path("qtype").asText("SINGLE"); int diff = b.path("difficulty").asInt(3);
     if (!Set.of("SINGLE", "MULTI", "NUMERIC").contains(qtype)) throw ApiException.badRequest("qtype must be SINGLE, MULTI or NUMERIC");
@@ -425,7 +426,8 @@ public final class AiModule {
   }
 
   // ------------------------------------------------------------------ report a wrong reply: flags it and asks a teacher
-  private Object report(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/ai/interactions/{iid}/report")
+  public Object report(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT); UUID iid = IdentityModule.parseUuid(ctx.param("iid"));
     String reason = Guardrails.redact(ctx.body().path("reason").asText("")).trim();
     if (reason.length() < 5) throw ApiException.badRequest("Tell us briefly what looked wrong (at least 5 characters)");
@@ -446,7 +448,8 @@ public final class AiModule {
   }
 
   // ------------------------------------------------------------------ institute controls and the numbers an admin needs
-  private Object adminGet(Http.Ctx ctx) {
+  @GetMapping("/api/v1/admin/ai")
+  public Object adminGet(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN); // platform admins set the switches for the content team's own tenant
     return db.tx(c -> {
       var s = Db.one(c, "SELECT * FROM ai_settings WHERE tenant_id = ?", p.tenantId());
@@ -464,7 +467,8 @@ public final class AiModule {
     });
   }
 
-  private Object adminPut(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/admin/ai")
+  public Object adminPut(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.INSTITUTE_ADMIN, Role.PLATFORM_ADMIN); JsonNode b = ctx.body();
     int lim = b.path("dailyUserLimit").asInt(30); long bud = b.path("monthlyBudgetMicros").asLong(5_000_000L);
     if (lim < 1 || lim > 500) throw ApiException.badRequest("dailyUserLimit must be 1-500");

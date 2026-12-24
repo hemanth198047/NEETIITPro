@@ -23,6 +23,7 @@ COPY content/seed /app/seed
 ENV APP_ENV=production PORT=8080 SEED_DIR=/app/seed WEB_DIST=/app/web SEED_DEMO_USERS=false TZ=UTC
 USER neetiitpro
 EXPOSE 8080
-HEALTHCHECK --interval=15s --timeout=3s --start-period=40s --retries=5 CMD ["sh", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /api/v1/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '\"ready\":true' <&3"]
+# bash, not sh: the image's sh (dash) has no /dev/tcp, so the old check could never pass.
+HEALTHCHECK --interval=15s --timeout=3s --start-period=40s --retries=5 CMD ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /api/v1/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '\"ready\":true' <&3"]
 # UTC is forced: some hosts report zone names PostgreSQL 16 rejects (see KNOWN_ISSUES).
 ENTRYPOINT ["java", "-Duser.timezone=UTC", "-XX:MaxRAMPercentage=75", "-cp", "/app/classes:/app/lib/*", "app.neetiitpro.App"]

@@ -1,5 +1,10 @@
 package app.neetiitpro.content;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import app.neetiitpro.identity.IdentityModule;
 import app.neetiitpro.identity.Principal;
 import app.neetiitpro.identity.Role;
@@ -23,6 +28,7 @@ import java.util.*;
  * [CNT-10]; official-source monitoring with staged changes for human decision [CUR-07]; interface-string translations with
  * second-person review [CNT-09].
  */
+@Controller
 public final class ContentToolsModule {
   /** Fetches a source document. The real one uses HTTPS; tests use a fake. */
   public interface SourceFetcher { byte[] fetch(String url) throws Exception; }
@@ -44,22 +50,6 @@ public final class ContentToolsModule {
   public ContentToolsModule(Db db, IdentityModule id, java.nio.file.Path seedDir, SourceFetcher fetcher) { this.db = db; this.id = id; this.seedDir = seedDir; this.fetcher = fetcher; }
   public void fetcher(SourceFetcher f) { this.fetcher = f; }
 
-  public void register(Http http) {
-    http.route("POST", "/api/v1/studio/assets", this::upload);
-    http.route("GET", "/api/v1/studio/assets", this::listAssets);
-    http.route("GET", "/api/v1/assets/{aid}", this::serve);
-    http.route("GET", "/api/v1/lessons/{id}/notes", this::notes);
-    http.route("POST", "/api/v1/studio/lessons/import-markdown", this::importMarkdown);
-    http.route("POST", "/api/v1/studio/check/units", this::checkUnits);
-    http.route("POST", "/api/v1/studio/check/expressions", this::checkExpressions);
-    http.route("POST", "/api/v1/admin/sources/check", this::checkSources);
-    http.route("GET", "/api/v1/admin/source-checks", this::sourceChecks);
-    http.route("POST", "/api/v1/admin/source-checks/{cid}/decision", this::decideSourceCheck);
-    http.route("GET", "/api/v1/i18n/{lang}", this::uiStrings);
-    http.route("GET", "/api/v1/studio/ui-strings/{lang}", this::staffUiStrings);
-    http.route("PUT", "/api/v1/studio/ui-strings/{lang}/{key}", this::saveUiString);
-    http.route("POST", "/api/v1/studio/ui-strings/{lang}/{key}/approve", this::approveUiString);
-  }
 
   // ------------------------------------------------------------------ assets
   /** Detects the real type from the bytes; the declared type must match. SVG and HTML are never accepted (they can carry scripts). */
@@ -77,7 +67,8 @@ public final class ContentToolsModule {
       "CAPTIONS", Set.of("text/vtt"), "AUDIO", Set.of("audio/mpeg", "audio/ogg"), "DOCUMENT", Set.of("application/pdf"));
   static String hex(byte[] d) { try { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(d)); } catch (Exception e) { throw new IllegalStateException(e); } }
 
-  private Object upload(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/assets")
+  public Object upload(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR, Role.INSTITUTE_ADMIN); JsonNode b = ctx.body();
     String kind = b.path("kind").asText(""), declared = b.path("contentType").asText(""), alt = b.path("altText").asText("").trim(), rights = b.path("rightsNote").asText("").trim();
     if (!ALLOWED.containsKey(kind)) throw ApiException.badRequest("kind must be one of " + ALLOWED.keySet());
@@ -100,7 +91,8 @@ public final class ContentToolsModule {
       ctx.status(201); return Json.obj().put("id", aid.toString()).put("url", "/api/v1/assets/" + aid).put("sha256", sha).put("scanStatus", scan.name());
     });
   }
-  private Object listAssets(Http.Ctx ctx) {
+  @GetMapping("/api/v1/studio/assets")
+  public Object listAssets(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR, Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER, Role.INSTITUTE_ADMIN); String kind = ctx.query("kind");
     return db.tx(c -> { ArrayNode arr = Json.arr();
       for (var r : Db.query(c, "SELECT a.id, a.kind, a.mime, a.size_bytes, a.alt_text, a.rights_note, a.created_at, a.scan_status, u.display_name FROM assets a JOIN users u ON u.id = a.uploaded_by WHERE (a.tenant_id IS NULL OR a.tenant_id = ?) AND (?::text IS NULL OR a.kind = ?::text) ORDER BY a.created_at DESC LIMIT 300", p.tenantId(), kind, kind))
@@ -108,7 +100,8 @@ public final class ContentToolsModule {
       ObjectNode o = Json.obj(); o.set("assets", arr); return o; });
   }
   /** Signed-in users of any institute see platform assets; institute assets (logos) only inside that institute. */
-  private Object serve(Http.Ctx ctx) {
+  @GetMapping("/api/v1/assets/{aid}")
+  public Object serve(Http.Ctx ctx) {
     Principal p = id.require(ctx); UUID aid = IdentityModule.parseUuid(ctx.param("aid"));
     return db.tx(c -> {
       var r = Db.one(c, "SELECT * FROM assets WHERE id = ? AND (tenant_id IS NULL OR tenant_id = ?)", aid, p.tenantId()).orElseThrow(() -> ApiException.notFound("Asset"));
@@ -165,7 +158,8 @@ public final class ContentToolsModule {
   }
 
   /** Plain-text study notes of a lesson (text-first; equations as their plain form), for download and printing. */
-  private Object notes(Http.Ctx ctx) {
+  @GetMapping("/api/v1/lessons/{id}/notes")
+  public Object notes(Http.Ctx ctx) {
     Principal p = id.require(ctx);
     return db.tx(c -> {
       var l = ContentModule.visibleLesson(c, p, ctx.param("id")); JsonNode body = l.json("body");
@@ -233,7 +227,8 @@ public final class ContentToolsModule {
     if (sections.isEmpty()) warnings.add("No content found");
     return out;
   }
-  private Object importMarkdown(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/lessons/import-markdown")
+  public Object importMarkdown(Http.Ctx ctx) throws Exception {
     id.require(ctx).require(Role.CONTENT_AUTHOR); String md = ctx.body().path("markdown").asText("");
     if (md.isBlank() || md.length() > 200_000) throw ApiException.badRequest("markdown: 1-200000 characters");
     if (!ctx.body().path("rightsConfirmed").asBoolean(false)) throw new ApiException(400, "RIGHTS_CONFIRMATION", "Confirm you wrote this text or are licensed to use it");
@@ -241,7 +236,8 @@ public final class ContentToolsModule {
   }
 
   // ------------------------------------------------------------------ unit and expression checks
-  private Object checkUnits(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/check/units")
+  public Object checkUnits(Http.Ctx ctx) throws Exception {
     id.require(ctx).require(Role.CONTENT_AUTHOR, Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER); JsonNode b = ctx.body();
     try {
       MathCheck.Unit from = MathCheck.parseUnit(b.path("unit").asText(""));
@@ -253,7 +249,8 @@ public final class ContentToolsModule {
       return out;
     } catch (IllegalArgumentException e) { throw new ApiException(400, "UNIT_PARSE", e.getMessage()); }
   }
-  private Object checkExpressions(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/studio/check/expressions")
+  public Object checkExpressions(Http.Ctx ctx) throws Exception {
     id.require(ctx).require(Role.CONTENT_AUTHOR, Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER); JsonNode b = ctx.body();
     String a = b.path("a").asText(""), e = b.path("b").asText("");
     if (a.isBlank() || e.isBlank() || a.length() > 300 || e.length() > 300) throw ApiException.badRequest("a and b: 1-300 characters");
@@ -283,8 +280,10 @@ public final class ContentToolsModule {
     if (actor != null) db.tx(c -> { Db.audit(c, null, actor, "sources.checked", "SOURCES", "all", out); return null; });
     return out.put("note", "A CHANGED document is never applied automatically. A person compares the new document and records a decision.");
   }
-  private Object checkSources(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.PLATFORM_ADMIN, Role.CONTENT_APPROVER); return runSourceChecks(p.userId()); }
-  private Object sourceChecks(Http.Ctx ctx) {
+  @PostMapping("/api/v1/admin/sources/check")
+  public Object checkSources(Http.Ctx ctx) { Principal p = id.require(ctx).require(Role.PLATFORM_ADMIN, Role.CONTENT_APPROVER); return runSourceChecks(p.userId()); }
+  @GetMapping("/api/v1/admin/source-checks")
+  public Object sourceChecks(Http.Ctx ctx) {
     id.require(ctx).require(Role.PLATFORM_ADMIN, Role.CONTENT_APPROVER, Role.CONTENT_REVIEWER);
     return db.tx(c -> { ArrayNode arr = Json.arr();
       for (var r : Db.query(c, "SELECT k.*, s.title, s.url, s.sha256 AS recorded, u.display_name FROM source_checks k JOIN sources s ON s.id = k.source_id LEFT JOIN users u ON u.id = k.acknowledged_by ORDER BY (k.outcome = 'CHANGED' AND k.acknowledged_at IS NULL) DESC, k.id DESC LIMIT 200"))
@@ -293,7 +292,8 @@ public final class ContentToolsModule {
       ObjectNode o = Json.obj(); o.set("checks", arr); return o; });
   }
   /** decision: REIMPORT_NEEDED (the hash is updated, the source becomes UNVERIFIED and a person must re-import the syllabus) or NO_SYLLABUS_CHANGE (hash updated). */
-  private Object decideSourceCheck(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/admin/source-checks/{cid}/decision")
+  public Object decideSourceCheck(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_APPROVER); long cid; try { cid = Long.parseLong(ctx.param("cid")); } catch (NumberFormatException e) { throw ApiException.notFound("Check"); } String d = ctx.body().path("decision").asText("");
     if (!d.matches("REIMPORT_NEEDED|NO_SYLLABUS_CHANGE")) throw ApiException.badRequest("decision must be REIMPORT_NEEDED or NO_SYLLABUS_CHANGE");
     return db.tx(c -> {
@@ -316,12 +316,14 @@ public final class ContentToolsModule {
     return Json.parse(java.nio.file.Files.readString(f));
   }
   /** Public: approved strings only. Missing keys fall back to English in the client. */
-  private Object uiStrings(Http.Ctx ctx) {
+  @GetMapping("/api/v1/i18n/{lang}")
+  public Object uiStrings(Http.Ctx ctx) {
     String lang = ctx.param("lang"); if (!lang.matches("hi|te")) throw ApiException.notFound("Language");
     return db.tx(c -> { ObjectNode s = Json.obj(); for (var r : Db.query(c, "SELECT key, text FROM ui_strings WHERE language = ? AND status = 'APPROVED'", lang)) s.put(r.str("key"), r.str("text"));
       ObjectNode out = Json.obj().put("language", lang); out.set("strings", s); return out; });
   }
-  private Object staffUiStrings(Http.Ctx ctx) throws Exception {
+  @GetMapping("/api/v1/studio/ui-strings/{lang}")
+  public Object staffUiStrings(Http.Ctx ctx) throws Exception {
     id.require(ctx).require(Role.CONTENT_AUTHOR, Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER); String lang = ctx.param("lang"); if (!lang.matches("hi|te")) throw ApiException.notFound("Language");
     JsonNode en = english();
     return db.tx(c -> {
@@ -332,7 +334,8 @@ public final class ContentToolsModule {
       ObjectNode out = Json.obj().put("language", lang).put("total", en.size()).put("approved", approved); out.set("strings", arr); return out;
     });
   }
-  private Object saveUiString(Http.Ctx ctx) throws Exception {
+  @PutMapping("/api/v1/studio/ui-strings/{lang}/{key}")
+  public Object saveUiString(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR); String lang = ctx.param("lang"), key = ctx.param("key"), text = ctx.body().path("text").asText("").trim();
     if (!lang.matches("hi|te")) throw ApiException.notFound("Language");
     JsonNode en = english(); if (!en.has(key)) throw ApiException.notFound("String key");
@@ -341,7 +344,8 @@ public final class ContentToolsModule {
     return db.tx(c -> { Db.update(c, "INSERT INTO ui_strings(key, language, text, status, translator_id) VALUES (?,?,?,'DRAFT',?) ON CONFLICT (key, language) DO UPDATE SET text = EXCLUDED.text, status = 'DRAFT', translator_id = EXCLUDED.translator_id, reviewer_id = NULL, updated_at = now()", key, lang, text, p.userId());
       return Json.obj().put("status", "DRAFT"); });
   }
-  private Object approveUiString(Http.Ctx ctx) {
+  @PostMapping("/api/v1/studio/ui-strings/{lang}/{key}/approve")
+  public Object approveUiString(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER); String lang = ctx.param("lang"), key = ctx.param("key");
     return db.tx(c -> { var r = Db.one(c, "SELECT translator_id FROM ui_strings WHERE key = ? AND language = ?", key, lang).orElseThrow(() -> ApiException.notFound("Translation"));
       if (r.uuid("translator_id").equals(p.userId())) throw ApiException.forbidden("A different person must review a translation");

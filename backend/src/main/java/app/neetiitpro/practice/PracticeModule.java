@@ -1,5 +1,9 @@
 package app.neetiitpro.practice;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+
 import app.neetiitpro.assessment.ScoringEngine;
 import app.neetiitpro.content.ContentModule;
 import app.neetiitpro.identity.IdentityModule;
@@ -13,6 +17,7 @@ import java.sql.Connection;
 import java.util.*;
 
 /** Topic practice with progressive hints, immediate feedback, distractor explanations and outcome tracking. */
+@Controller
 public final class PracticeModule {
   /** Practice feedback uses correctness only; exam marking schemes are never applied to practice. */
   public static final ScoringEngine.Scheme PRACTICE = ScoringEngine.Scheme.fromJson(Json.parse("""
@@ -30,12 +35,6 @@ public final class PracticeModule {
   private final IdentityModule id;
   public PracticeModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
-  public void register(Http http) {
-    http.route("GET", "/api/v1/practice/next", this::next);
-    http.route("GET", "/api/v1/practice/questions/{id}", this::one);
-    http.route("GET", "/api/v1/practice/questions/{id}/hints/{index}", this::hint);
-    http.route("POST", "/api/v1/practice/answer", this::answer);
-  }
 
   /** Client-safe view of a question version: no answer key, hints, solution or distractor notes. */
   public static ObjectNode clientQuestion(Db.Row q) {
@@ -83,7 +82,8 @@ public final class PracticeModule {
         WHERE a.user_id = ? AND a.status = 'IN_PROGRESS' AND ai.question_id = ?""", user, questionId).isPresent();
   }
 
-  private Object next(Http.Ctx ctx) {
+  @GetMapping("/api/v1/practice/next")
+  public Object next(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     String concept = ctx.query("concept"), subject = ctx.query("subject"), exclude = ctx.query("exclude");
     Set<String> excluded = new HashSet<>();
@@ -121,7 +121,8 @@ public final class PracticeModule {
   }
 
   /** One named question (from a bookmark, the daily set, search or the previous-year list). Not while it is part of a test the learner is sitting. */
-  private Object one(Http.Ctx ctx) {
+  @GetMapping("/api/v1/practice/questions/{id}")
+  public Object one(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     return db.tx(c -> {
       var q = visibleQuestion(c, p, ctx.param("id"));
@@ -136,7 +137,8 @@ public final class PracticeModule {
         p.tenantId(), p.demoContentEnabled(), qid).orElseThrow(() -> ApiException.notFound("Question"));
   }
 
-  private Object hint(Http.Ctx ctx) {
+  @GetMapping("/api/v1/practice/questions/{id}/hints/{index}")
+  public Object hint(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     int idx;
     try { idx = Integer.parseInt(ctx.param("index")); } catch (NumberFormatException e) { throw ApiException.badRequest("index must be a number"); }
@@ -154,7 +156,8 @@ public final class PracticeModule {
     });
   }
 
-  private Object answer(Http.Ctx ctx) throws Exception {
+  @PostMapping("/api/v1/practice/answer")
+  public Object answer(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT);
     JsonNode b = ctx.body();
     String qid = b.path("questionId").asText("");
