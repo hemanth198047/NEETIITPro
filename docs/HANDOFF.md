@@ -3,6 +3,9 @@
 ## Rename and launcher (read first)
 The project name is **NEETIITPro** (identifiers `neetiitpro`). Start everything with `node scripts/run.mjs start` (see `docs/RUNBOOK.md` section 3). Windows wrappers are untested here. Databases created under the previous project name are not used; old dumps are not compatible because migration text changed.
 
+## Update 9 (scripts) in one paragraph
+Every start, stop and maintenance command goes through `scripts/run.mjs <command> [dev|staging|production]`; the `.cmd`, `.sh` and `.ps1` files only call it. Staging uses `infra/staging/docker-compose.staging.yml`, production `infra/prod/docker-compose.prod.yml`; their settings files are generated on the first start and are git-ignored. Docker Compose gets only the settings file's values (`composeEnv` in run.mjs), never the shell's. Never put a note after an empty setting in an env file (Docker reads it as the value).
+
 ## Update 8 (Spring Boot web layer) in one paragraph
 `platform/Http.java` now starts Spring Boot's embedded Tomcat and a hand-configured Spring MVC (no auto-configuration, ADR-010). Every module is a `@Controller` and each route a `@GetMapping`/`@PostMapping`/`@PutMapping`/`@DeleteMapping` method `public Object name(Http.Ctx ctx)`; add a new route the same way and register a new module with `http.register(module)` in `App`. Then run `python3 scripts/gen-openapi.py`, `scripts/check-contract.py` and `node scripts/gen-api-client.mjs`; `SpringWebIT` fails if the mappings and `openapi.json` differ, `ApiClientTest` if the apps' client is stale. Resume: `java backend/Build.java test` expects **255/255** on a fresh `neetiitpro_test`; browser suite 48/48.
 

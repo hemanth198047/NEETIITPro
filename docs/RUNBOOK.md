@@ -1,6 +1,6 @@
 # Runbook (beginner-friendly)
 
-Everything below was executed on Linux (Ubuntu 24, JDK 21, Node 22, PostgreSQL 16) unless marked **not executed**. Windows PowerShell scripts exist but were **not executed** (no PowerShell in the build environment).
+Everything below was executed on Linux (Ubuntu 24, JDK 21, Node 22, PostgreSQL 16, Docker 29) unless marked **not executed**. The PowerShell scripts were run with PowerShell 7 on Linux; the `.cmd` files and Windows itself were **not executed**.
 
 ## 1. Prerequisites
 | Tool | Version | Check |
@@ -15,34 +15,45 @@ Everything below was executed on Linux (Ubuntu 24, JDK 21, Node 22, PostgreSQL 1
 ## 2. Database
 You normally do nothing: `node scripts/run.mjs start` checks the database. If PostgreSQL is not running and Docker is installed, it starts PostgreSQL in a container (`infra/docker-compose.yml`), which already contains the `neetiitpro` role and databases. If the role or databases are missing it creates them, first trying logins it already knows (`PG_ADMIN_USER`/`PG_ADMIN_PASSWORD`, the Docker container's own account, the application role) and only then asking for the `postgres` password. A `.env` that still names the previous project is ignored with a note. By hand: `CREATE ROLE neetiitpro LOGIN PASSWORD 'neetiitpro_dev_only' CREATEDB; CREATE DATABASE neetiitpro OWNER neetiitpro; CREATE DATABASE neetiitpro_test OWNER neetiitpro;`. Change the password for anything beyond your own computer.
 
-## 3. Build and start (one command)
-```bash
-node scripts/run.mjs start       # = ./scripts/start.sh | .\scripts\start.ps1 | START.cmd
-```
-It runs, in order: tool check (JDK 21, Node 20) -> database -> `java backend/Build.java` (compiles the backend, verifies `app/neetiitpro/App.class`) -> `npm ci` (only when the lock file changed) and `npm run build` in `frontend/web` -> starts the server from a private copy in `.run/runtime` -> waits for `/api/v1/ready` -> opens the browser. `--no-browser` and `--skip-web` are available. `node scripts/run.mjs build` compiles and builds without starting. `node scripts/run.mjs status` shows health. The Windows batch and PowerShell files only call this script. The launcher was tested end to end on Linux; **the Windows wrappers and Windows path handling were not executed in the build environment**.
+## 3. Build and start (one command per environment)
+| What | Windows (double-click, or run in the project folder) | macOS / Linux |
+|---|---|---|
+| **Start on this computer** (dev) | **START.cmd** | `./scripts/start.sh` |
+| Stop it | **STOP.cmd** (`STOP.cmd --all` also stops the dev database container) | `./scripts/stop.sh` (`--all`) |
+| **Phone app** (Expo Go on a phone on the same Wi-Fi) | **START-MOBILE.cmd** | `./scripts/mobile.sh` |
+| **Staging** on this computer (production image and settings, in Docker) | **START-STAGING.cmd** / **STOP-STAGING.cmd** | `./scripts/start.sh staging` / `./scripts/stop.sh staging` |
+| **Production** (a Linux server with Docker; the owner's decision) | - | `./scripts/start.sh production` / `./scripts/stop.sh production` |
+| Is it running? | `scripts\health.ps1 [staging\|production]` | `./scripts/health.sh [staging\|production]` |
+| Backup / restore into a scratch database | `scripts\backup.ps1 [env]` / `scripts\restore.ps1 <file> [env]` | `./scripts/backup.sh [env]` / `./scripts/restore.sh <file> [env]` |
+
+All of these call one launcher, `node scripts/run.mjs <command> [dev|staging|production]` (list of commands at the top of that file), so they behave the same everywhere.
+
+**dev** runs, in order: tool check (JDK 21, Node 20) -> database (starts Docker Desktop and the `neetiitpro-db` container if needed) -> `java backend/Build.java` -> `npm ci` (only when the lock file changed) and `npm run build` in `frontend/web` -> starts the server from a private copy in `.run/runtime` -> waits for `/api/v1/ready` -> opens the browser. `--no-browser` and `--skip-web` are available; `node scripts/run.mjs build` compiles without starting.
+
+**staging** and **production** run `docker compose up -d --build` on `infra/staging/docker-compose.staging.yml` or `infra/prod/docker-compose.prod.yml`, after creating the settings file with random secrets (a value already set is never changed; Docker gets only that file's settings, never your shell's). They wait until the app container is healthy and create the first accounts on an empty database. Production asks once for the site address, and backs up the database before every later start. `node scripts/run.mjs logs <env>` shows the server log; `create-admin production institute ...` adds an institute.
 
 ## 4. Sign in (development only)
 Open http://localhost:8080. Password for every demo account: `NEETIITPro#Dev2026`.
 `student@demo.neetiitpro.local`, `student2@demo.neetiitpro.local` (used by tests), `parent@demo.neetiitpro.local`, `teacher@demo.neetiitpro.local`, `admin@demo.neetiitpro.local`, `author@neetiitpro.local`, `reviewer@neetiitpro.local`, `approver@neetiitpro.local`, `student@north.neetiitpro.local` and `parent@north.neetiitpro.local` (second institute, for isolation tests), `platform.admin@neetiitpro.local`. These are created only when `APP_ENV=dev`.
 
 ## 5. Stop
-`node scripts/run.mjs stop` (STOP.cmd on Windows, `scripts/stop.sh` elsewhere; it stops only the PID in `.run/backend.pid`). Logs: `.run/backend.log` (JSON lines, secrets redacted).
+`STOP.cmd` / `./scripts/stop.sh [staging|production]`. Dev stops only the process in `.run/backend.pid` (`--all` also stops the dev database container); staging and production stop their containers and keep the data. Dev log: `.run/backend.log` (JSON lines, secrets redacted).
 
-## 6. Reset dev data (destructive, dev DB only)
-`bash scripts/reset-dev-db.sh` - asks you to type the database name. Then `scripts/start.sh` re-migrates and re-seeds. The script refuses unless `APP_ENV=dev` and the DB is `neetiitpro` or `neetiitpro_test`.
+## 6. Reset data (destructive)
+`./scripts/reset-dev-db.sh` (or `.ps1`) empties the dev database after you type its name; the next start re-migrates and re-seeds. It refuses unless `APP_ENV=dev` and the database is `neetiitpro` or `neetiitpro_test`. `reset-dev-db.sh staging` deletes the staging database volume (type `staging`). Production is always refused.
 
 ## 7. Backup and verified restore
 ```bash
-bash scripts/backup.sh                           # backups/neetiitpro-<UTC time>.dump
-bash scripts/restore.sh backups/<file>.dump      # restores into a SCRATCH db 'neetiitpro_restore_check' and prints row counts
+./scripts/backup.sh [staging|production]                 # backups/neetiitpro-<env>-<UTC time>.dump (inside Docker when the database is there; no PostgreSQL tools needed)
+./scripts/restore.sh backups/<file>.dump [env]           # into a SCRATCH database (default neetiitpro_restore_check, or --target=name) and prints row counts
 ```
-Compare the printed counts with the live database, then drop the scratch DB. The script refuses to restore over `neetiitpro`.
+Compare the counts with the live database, then drop the scratch database. Restoring over the live database is refused.
 
 ## 8. Run the tests
 ```bash
-java backend/Build.java test                     # 171 backend tests (uses database neetiitpro_test and wipes it)
+java backend/Build.java test                     # 255 backend tests (uses database neetiitpro_test and wipes it)
 # app must be running for browser tests:
-cd tests/e2e && npm ci && npx playwright test    # 32 browser tests (start the app with AI_ENABLED=true AI_PROVIDER=extractive)
+cd tests/e2e && npm ci && npx playwright test    # 48 browser tests (start the app with AI_ENABLED=true AI_PROVIDER=extractive)
 ```
 Browser binaries: in the build sandbox downloads were blocked, so the config uses the Chromium inside the npm package `@sparticuz/chromium`. On your machine run `npx playwright install chromium` and set `E2E_USE_PLAYWRIGHT_BROWSER=1`. The e2e global setup deletes the learning state of `student2@demo` in the dev DB so the suite can be re-run.
 
@@ -57,11 +68,7 @@ Phase 8 adds: `MFA_ENCRYPTION_KEY` (required outside dev), `MFA_REQUIRED_FOR_PRI
 - `python3 scripts/stress-billing.py` (dev database only) checks the money paths under concurrency.
 
 ## 10. Mobile (Expo)
-```bash
-cd frontend/mobile && npm ci
-EXPO_PUBLIC_API_URL=http://<your-computer-LAN-IP>:8080 npx expo start    # scan with Expo Go
-```
-Android emulator default is `http://10.0.2.2:8080`. A JavaScript bundle check (`npx expo export --platform android`) was executed; an APK build and device run were **not**. iOS needs macOS, Xcode and Apple signing: **not verified**.
+`START-MOBILE.cmd` / `./scripts/mobile.sh`: starts dev if it is not running, `npm ci` in `frontend/mobile` (only when its lock file changed), sets `EXPO_PUBLIC_API_URL` to this computer's Wi-Fi address (or the value in `.env`) and runs `npx expo start`; scan the QR code with Expo Go. Android emulator: press `a` (or set `EXPO_PUBLIC_API_URL=http://10.0.2.2:8080`). A JavaScript bundle check was executed; an APK build and device run were **not**. iOS needs macOS, Xcode and Apple signing: **not verified**.
 
 ## 11. Troubleshooting
 | Symptom | Likely cause / safe fix |

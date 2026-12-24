@@ -1,0 +1,16 @@
+# Keeps the Docker build context small and clean. Above all: host node_modules (built for Windows/macOS) must never
+# reach the Linux image, and secrets must never be baked into it.
+.git
+**/node_modules
+frontend/web/dist
+frontend/mobile/dist
+frontend/mobile/.expo
+backend/build
+.run
+backups
+tests/e2e/test-results
+tests/e2e/playwright-report
+.env
+**/*.env
+!infra/prod/prod.env.example
+*.log

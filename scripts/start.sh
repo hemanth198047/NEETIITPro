@@ -1,3 +1,4 @@
 #!/usr/bin/env bash
-# One command: checks tools, prepares the database, compiles the backend, installs and builds the web app, starts everything, opens the browser.
+# NEETIITPro: build and start. Optional environment: dev (default), staging or production.
+command -v node >/dev/null 2>&1 || { echo "Node.js 20 or newer is required: https://nodejs.org"; exit 1; }
 exec node "$(cd "$(dirname "$0")" && pwd)/run.mjs" start "$@"

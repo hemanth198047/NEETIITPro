@@ -3,7 +3,8 @@ import java.util.regex.*;
 
 /**
  * Checks or provisions the PostgreSQL role and databases NEETIITPro needs. Needs no psql: it talks to PostgreSQL through the bundled JDBC driver.
- *   java -cp backend/libs/postgresql-*.jar scripts/DbSetup.java check|provision <jdbc-url>
+ *   java -cp backend/libs/postgresql-*.jar scripts/DbSetup.java check|provision|reset <jdbc-url>
+ * reset (development only; the launcher asks first): drops and recreates the public schema as the application's own role.
  * Credentials come from environment variables so they never appear in process lists:
  *   SETUP_APP_USER, SETUP_APP_PASSWORD (the application's role), SETUP_ADMIN_USER, SETUP_ADMIN_PASSWORD (a PostgreSQL administrator, provision only).
  * Exit codes: 0 ok, 2 PostgreSQL not reachable, 3 application role or database missing / wrong password, 4 unsupported URL, 5 other error, 6 administrator login failed.
@@ -13,7 +14,7 @@ public class DbSetup {
 
   public static void main(String[] a) throws Exception {
     java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC")); // Windows reports "Asia/Calcutta", which PostgreSQL 16 images reject
-    if (a.length < 2) { System.err.println("usage: DbSetup check|provision <jdbc-url>"); System.exit(4); }
+    if (a.length < 2) { System.err.println("usage: DbSetup check|provision|reset <jdbc-url>"); System.exit(4); }
     String mode = a[0], url = a[1];
     Matcher m = Pattern.compile("^jdbc:postgresql://([^:/]+)(?::(\\d+))?/([A-Za-z0-9_]+)$").matcher(url);
     if (!m.matches()) { System.err.println("Unsupported DB_URL (expected jdbc:postgresql://host:port/database): " + url); System.exit(4); }
@@ -24,6 +25,14 @@ public class DbSetup {
     if (mode.equals("check")) {
       try (Connection c = DriverManager.getConnection(url, user, pw)) { System.out.println("OK: connected to " + db + " as " + user); return; }
       catch (SQLException e) { System.exit(classify(e)); }
+    }
+
+    if (mode.equals("reset")) {
+      if (!db.equals("neetiitpro") && !db.equals("neetiitpro_test")) { System.err.println("Refusing to reset database " + db); System.exit(4); }
+      try (Connection c = DriverManager.getConnection(url, user, pw); Statement s = c.createStatement()) {
+        s.execute("DROP SCHEMA public CASCADE"); s.execute("CREATE SCHEMA public");
+        System.out.println("Emptied database " + db); return;
+      } catch (SQLException e) { System.exit(classify(e)); }
     }
 
     String admin = System.getenv("SETUP_ADMIN_USER"), adminPw = System.getenv("SETUP_ADMIN_PASSWORD");

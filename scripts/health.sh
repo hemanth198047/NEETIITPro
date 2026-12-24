@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Prints liveness and readiness. Exit code 0 only when ready.
-source "$(dirname "$0")/_env.sh"
-echo "health: $(curl -s "http://localhost:$PORT/api/v1/health" || echo unreachable)"
-echo "ready:  $(curl -s "http://localhost:$PORT/api/v1/ready" || echo unreachable)"
-curl -fs "http://localhost:$PORT/api/v1/ready" >/dev/null
+# NEETIITPro: is it running and ready? Optional environment: dev, staging or production. Exit code 0 only when ready.
+command -v node >/dev/null 2>&1 || { echo "Node.js 20 or newer is required: https://nodejs.org"; exit 1; }
+exec node "$(cd "$(dirname "$0")" && pwd)/run.mjs" status "$@"

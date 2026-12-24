@@ -1,5 +1,5 @@
-param([Parameter(Mandatory)][string]$File, [string]$Target = "neetiitpro_restore_check")
-. "$PSScriptRoot\_env.ps1"; if ($Target -eq "neetiitpro") { Write-Host "Refusing to restore over the live 'neetiitpro' database."; exit 1 }
-$env:PGPASSWORD = $env:DB_PASSWORD
-psql -h localhost -U $env:DB_USER -d postgres -v ON_ERROR_STOP=1 -c "DROP DATABASE IF EXISTS `"$Target`"" -c "CREATE DATABASE `"$Target`""
-pg_restore -h localhost -U $env:DB_USER -d $Target --no-owner $File; Write-Host "Restored into '$Target'."
+# NEETIITPro: restore a backup into a scratch database: restore <file.dump> [dev|staging|production] [--target=name].
+$ErrorActionPreference = "Stop"
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Write-Host "Node.js 20 or newer is required: https://nodejs.org"; exit 1 }
+& node (Join-Path $PSScriptRoot "run.mjs") restore @args
+exit $LASTEXITCODE

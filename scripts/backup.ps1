@@ -1,3 +1,5 @@
-. "$PSScriptRoot\_env.ps1"; $db = ($env:DB_URL -split '/')[-1]; New-Item -ItemType Directory -Force "$Root\backups" | Out-Null
-$out = "$Root\backups\neetiitpro-$((Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')).dump"
-$env:PGPASSWORD = $env:DB_PASSWORD; pg_dump -h localhost -U $env:DB_USER -Fc -f $out $db; Write-Host "Backup written: $out"
+# NEETIITPro: database backup into backups/. Optional environment: dev, staging or production.
+$ErrorActionPreference = "Stop"
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Write-Host "Node.js 20 or newer is required: https://nodejs.org"; exit 1 }
+& node (Join-Path $PSScriptRoot "run.mjs") backup @args
+exit $LASTEXITCODE

@@ -1,5 +1,18 @@
 # Test report - updates 7 and 8
 
+## Update 9 (start/stop scripts) - RAN (2026-12-24)
+| What | Result |
+|---|---|
+| Dev, fresh copy, no local PostgreSQL (only Docker) | `start` started the database container, compiled, installed and built the web app, server ready in 25 s; sign-in 200; status, backup, restore into scratch (row counts), refusal to restore over live, reset (refused without confirmation, then emptied), start after reset re-seeded, `stop --all`, start with the database container stopped |
+| Staging (`start staging`) | image built from `infra/prod/Dockerfile`, settings file generated (mode 600), first accounts created; sign-in forced password change and two-step enrolment; demo accounts refused (401); `appEnv` staging; backup; restart kept data and created no new accounts; stop; reset deleted the volume |
+| Production (`start production --site=localhost`) | refused without a site address when not interactive; built and started db, app, Caddy; HTTPS through the real Caddy 2.10.2 (local certificate), HTTP to HTTPS redirect (308), HSTS, metrics 404 from outside; first platform admin created; second start backed up first; `create-admin ... institute` worked; settings, first-accounts file and backups mode 600; `reset-db production` refused; stop |
+| Mobile (`mobile`) | installed the app's libraries, chose the computer's network address, Expo bundler started (stopped after 4 minutes by the test) |
+| PowerShell wrappers | all `.ps1` files parse; health, backup, stop and start run under PowerShell 7.5.4 on Linux |
+| Other scripts | all Python and Node scripts parse; contract 347/347; API client, design tokens, OpenAPI and feature matrix regenerate with no change; `smoke-latency.py` ran; `stress-attempts.py` and `stress-billing.py` PASS; `package.py` builds the download zip without secrets |
+| Backend / browser | 255/255; 48/48; server log without errors; mobile typecheck and Android/iOS bundles |
+
+Base images: Docker Hub was blocked, so `postgres:16`, `eclipse-temurin:21`, `node:22-bookworm-slim` and `caddy:2` were local stand-ins (Ubuntu 24.04 packages, Node 22, the real Caddy binary). The project's files were used unchanged. Bugs found and fixed: the empty-setting comment problem in `prod.env.example`, the `compose run` first-account command, the launcher passing dev settings (such as `DB_PASSWORD`) to Docker Compose, a comment-repair pattern that crossed lines, an invalid default admin email for `localhost`, staging's port clash with Expo. **Not run:** Windows itself and the `.cmd` files, macOS, the real Docker Hub images, a public certificate, a phone.
+
 ## Update 8, part C (generated API client) - RAN (2026-12-24, final build, fresh databases)
 | Suite | Result |
 |---|---|

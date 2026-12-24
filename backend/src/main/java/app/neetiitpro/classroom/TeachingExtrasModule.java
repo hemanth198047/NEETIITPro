@@ -174,7 +174,7 @@ public final class TeachingExtrasModule {
       for (var r : rows) {
         long n = ((Number) r.get("n")).longValue(), ok = ((Number) r.get("ok")).longValue(); concepts.add(r.str("concept_code"));
         ObjectNode s = students.get(r.str("display_name") + "|" + r.str("student_id")); if (s == null) continue;
-        s.with("cells").putObject(r.str("concept_code")).put("answers", n).put("accuracyPercent", Math.round(ok * 100.0 / n)).put("thin", n < 3);
+        (s.get("cells") instanceof com.fasterxml.jackson.databind.node.ObjectNode cells ? cells : s.putObject("cells")).putObject(r.str("concept_code")).put("answers", n).put("accuracyPercent", Math.round(ok * 100.0 / n)).put("thin", n < 3);
         long[] agg = byConcept.computeIfAbsent(r.str("concept_code"), (k) -> new long[2]); agg[0] += n; agg[1] += ok;
       }
       ObjectNode out = Json.obj().put("days", days).put("note", "Practice accuracy per student and concept. Cells with fewer than 3 answers are thin evidence: do not act on them alone.");

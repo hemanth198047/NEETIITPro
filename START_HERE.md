@@ -14,17 +14,25 @@ A working local copy of the NEETIITPro learning platform for NEET-UG, JEE Main a
 If you use your own PostgreSQL instead of Docker, the launcher may ask once for the password of its `postgres` user (the one chosen when PostgreSQL was installed) to create the NEETIITPro database. You never need to create a database user yourself.
 
 ## 2. Start everything with one command
-The launcher checks your tools, creates the database if it does not exist, **compiles the backend**, **installs and builds the web app**, starts the server, waits until it is ready and opens your browser.
+The launcher checks your tools, **starts Docker Desktop if it is installed but not running**, starts or creates the database, **compiles the backend**, **installs and builds the web app**, starts the server, waits until it is ready and opens your browser. You do nothing else.
 
-| System | Command (run it in the project folder) |
-|---|---|
-| Windows | double-click **START.cmd**, or in PowerShell: `.\scripts\start.ps1` (or `node scripts\run.mjs start`) |
-| macOS / Linux | `./scripts/start.sh` (or `node scripts/run.mjs start`) |
+| What | Windows (double-click, or run in the project folder) | macOS / Linux |
+|---|---|---|
+| **Start on this computer** (dev) | **START.cmd** | `./scripts/start.sh` |
+| Stop it | **STOP.cmd** (`STOP.cmd --all` also stops the dev database container) | `./scripts/stop.sh` (`--all`) |
+| **Phone app** (Expo Go on a phone on the same Wi-Fi) | **START-MOBILE.cmd** | `./scripts/mobile.sh` |
+| **Staging** on this computer (production image and settings, in Docker) | **START-STAGING.cmd** / **STOP-STAGING.cmd** | `./scripts/start.sh staging` / `./scripts/stop.sh staging` |
+| **Production** (a Linux server with Docker; the owner's decision) | - | `./scripts/start.sh production` / `./scripts/stop.sh production` |
+| Is it running? | `scripts\health.ps1 [staging\|production]` | `./scripts/health.sh [staging\|production]` |
+| Backup / restore into a scratch database | `scripts\backup.ps1 [env]` / `scripts\restore.ps1 <file> [env]` | `./scripts/backup.sh [env]` / `./scripts/restore.sh <file> [env]` |
 
-The first run takes a few minutes (it downloads the web libraries). Later runs take about half a minute. Running the command again always replaces the running copy with a fresh build.
-Stop with **STOP.cmd** (Windows) or `./scripts/stop.sh`. Check on it with `node scripts/run.mjs status`.
+All of these call one launcher, `node scripts/run.mjs <command> [dev|staging|production]` (list of commands at the top of that file), so they behave the same everywhere.
+
+The first run takes a few minutes (it downloads the web libraries and, with Docker, PostgreSQL). Later runs take about half a minute. Running start again always replaces the running copy with a fresh build.
 
 Open **http://localhost:8080** if the browser does not open by itself. Development accounts (password `NEETIITPro#Dev2026`): `student@demo.neetiitpro.local`, `parent@demo.neetiitpro.local`, `teacher@demo.neetiitpro.local`, `admin@demo.neetiitpro.local`, `author@neetiitpro.local`, `reviewer@neetiitpro.local`, `approver@neetiitpro.local`.
+
+**Staging and production** need Docker (and Node.js to run the launcher); Java is not needed there, because the image is built inside Docker. On the first start the launcher writes the settings file (`infra/staging/staging.env` or `infra/prod/prod.env`) with new random secrets, and creates the first accounts. Their one-time passwords are printed and saved in `.run/<env>-first-accounts.txt` (delete it after the first sign-in). Staging runs at **http://localhost:8090** with no demo accounts and sandbox payments. Production asks one question, once: the site address (or pass `--site=app.your-domain.in`). Every later production start takes a backup first. Details: `docs/DEPLOYMENT.md`.
 
 ### If something goes wrong
 | Message | What to do |
@@ -40,8 +48,8 @@ Settings (port, database, passwords) can be changed in a `.env` file; see `.env.
 
 ## 3. Run the automated tests (optional)
 ```
-java backend/Build.java test                      # 171 backend tests (uses the neetiitpro_test database the launcher created)
-cd tests/e2e && npm ci && npx playwright install chromium && npx playwright test   # 32 browser tests (the app must be running, with AI_ENABLED=true AI_PROVIDER=extractive)
+java backend/Build.java test                      # 255 backend tests (uses the neetiitpro_test database the launcher created)
+cd tests/e2e && npm ci && npx playwright install chromium && npx playwright test   # 48 browser tests (the app must be running, with AI_ENABLED=true AI_PROVIDER=extractive)
 ```
 On a machine where Playwright's own browser can be downloaded, set `E2E_USE_PLAYWRIGHT_BROWSER=1` for the browser tests.
 
@@ -69,7 +77,7 @@ Everything works without AI. To try the AI helpers without any external service,
 It is a normal git repository (`git log` shows the history). Give `AGENTS.md` to Claude, Cursor or Codex, tell it to read the docs it lists, and say what you want next. Use one branch per tool at a time.
 
 ## Safety notes
-Development passwords and demo accounts are for your own computer only. Never expose this server to the internet as it is: it has no HTTPS, no MFA and no password reset (see `docs/KNOWN_ISSUES.md`).
+Development passwords and demo accounts are for your own computer only. Never put the dev server on the internet: use `start production`, which runs behind Caddy with HTTPS, requires two-step sign-in for staff and seeds no demo accounts (see `docs/DEPLOYMENT.md` and `docs/KNOWN_ISSUES.md`). Starting production is the owner's decision.
 
 ## Mobile app (Expo) - read this before you rely on it
-The phone app is in `frontend/mobile`. It has been typechecked and bundled for Android and iOS, but **I could not build an APK or run it on any device or emulator**, so treat it as untested on real hardware. To try it: install Node, then `cd frontend/mobile && npm ci && EXPO_PUBLIC_API_URL=http://<your-computer-LAN-IP>:8080 npx expo start` and open it in Expo Go (or `npx expo run:android` with Android Studio installed). Details, the web-versus-mobile feature matrix and the exact list of what was and was not checked: `docs/MOBILE_PARITY.md`. Offline rules: `docs/OFFLINE.md`.
+The phone app is in `frontend/mobile`. **START-MOBILE.cmd** (or `./scripts/mobile.sh`) starts the server if needed, installs the app's libraries, finds this computer's address on your Wi-Fi and starts Expo: install **Expo Go** on the phone and scan the QR code. On Windows, allow Java on private networks when asked, or the phone cannot reach the server. It has been typechecked and bundled for Android and iOS, but **I could not build an APK or run it on any device or emulator**, so treat it as untested on real hardware. Details: `docs/MOBILE_PARITY.md`. Offline rules: `docs/OFFLINE.md`.

@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# Logical backup of the database to backups/neetiitpro-<UTC timestamp>.dump (custom format, restorable with scripts/restore.sh).
-set -euo pipefail
-source "$(dirname "$0")/_env.sh"
-DB="${DB_URL##*/}"; mkdir -p "$ROOT/backups"
-OUT="$ROOT/backups/neetiitpro-$(date -u +%Y%m%dT%H%M%SZ).dump"
-PGPASSWORD="$DB_PASSWORD" pg_dump -h localhost -U "$DB_USER" -Fc -f "$OUT" "$DB"
-echo "Backup written: $OUT ($(du -h "$OUT" | cut -f1))"
+# NEETIITPro: database backup into backups/. Optional environment: dev, staging or production.
+command -v node >/dev/null 2>&1 || { echo "Node.js 20 or newer is required: https://nodejs.org"; exit 1; }
+exec node "$(cd "$(dirname "$0")" && pwd)/run.mjs" backup "$@"
