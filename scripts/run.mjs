@@ -118,7 +118,37 @@ function run(cmd, a, opts = {}) { // npm and npx need a shell on Windows because
   const r = spawnSync(cmd, a, { cwd: ROOT, stdio: "inherit", shell: IS_WIN && (cmd === "npm" || cmd === "npx"), env: ENV, ...opts });
   return r.status ?? 1;
 }
-function capture(cmd, a, opts = {}) { const r = spawnSync(cmd, a, { cwd: ROOT, encoding: "utf8", env: ENV, shell: false, ...opts }); return { code: r.status, out: ((r.stdout ?? "") + (r.stderr ?? "")).trim(), stdout: (r.stdout ?? "").trim(), missing: r.error?.code === "ENOENT" }; }
+/** Every Docker command, its output and its exit code go to .run/launcher.log, so a stuck or failed step can be found later. */
+const LAUNCH_LOG = path.join(RUN_DIR, "launcher.log");
+function logLine(text) { try { fs.appendFileSync(LAUNCH_LOG, `[${new Date().toISOString()}] ${text}\n`); } catch { /* logging never stops the launcher */ } }
+function capture(cmd, a, opts = {}) {
+  // Docker commands never wait forever: if Docker Desktop hangs, the step fails with a message instead
+  const r = spawnSync(cmd, a, { cwd: ROOT, encoding: "utf8", env: ENV, shell: false, timeout: cmd === "docker" ? 120000 : undefined, windowsHide: true, ...opts });
+  const res = { code: r.status, out: ((r.stdout ?? "") + (r.stderr ?? "")).trim(), stdout: (r.stdout ?? "").trim(), missing: r.error?.code === "ENOENT", timedOut: r.error?.code === "ETIMEDOUT" };
+  if (cmd === "docker") logLine(`$ docker ${a.join(" ")} -> ${res.timedOut ? "TIMED OUT" : res.code}${res.out ? "\n" + res.out.slice(0, 2000) : ""}`);
+  return res;
+}
+/**
+ * Runs a longer step and shows its output as it comes, with a "still working" line every 15 seconds and a time limit.
+ * Used for the Docker steps that can take a while (moving data, starting containers), so the launcher never sits silent.
+ */
+function runStep(cmd, a, { timeoutSec = 300, env = ENV, show = true } = {}) {
+  return new Promise((resolve) => {
+    const t0 = Date.now(); let out = ""; let timedOut = false;
+    logLine(`$ ${cmd} ${a.join(" ")}  (time limit ${timeoutSec} s)`);
+    const child = spawn(cmd, a, { cwd: ROOT, env, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
+    const onData = (d) => {
+      const t = d.toString(); out += t; try { fs.appendFileSync(LAUNCH_LOG, t); } catch { /* ignore */ }
+      if (show) for (const l of t.split(/\r?\n/)) if (l.trim()) say("    " + l.trim());
+    };
+    child.stdout.on("data", onData); child.stderr.on("data", onData);
+    const beat = setInterval(() => say(`    ...still working (${Math.round((Date.now() - t0) / 1000)} s)`), 15000);
+    const limit = setTimeout(() => { timedOut = true; killTree(child.pid); }, timeoutSec * 1000);
+    const done = (code) => { clearInterval(beat); clearTimeout(limit); logLine(`-> ${timedOut ? "TIMED OUT" : code} after ${Math.round((Date.now() - t0) / 1000)} s`); resolve({ code: timedOut ? null : code, out: out.trim(), timedOut }); };
+    child.on("error", (e) => { out += String(e); done(1); });
+    child.on("close", done);
+  });
+}
 
 /** Reads a line. With hidden=true each typed character shows as "*", Backspace works, and Ctrl+C quits. Needs a real terminal. */
 function ask(question, hidden = false) {
@@ -317,7 +347,7 @@ async function startStack(env) {
   head("Preparing settings");
   const settings = await prepareEnvFile(env);
   if (composeCapture(env, ["config", "-q"]).code !== 0) fail("The compose file or settings are not valid:\n" + composeCapture(env, ["config", "-q"]).out);
-  if (env === "production") adoptOldProd();
+  if (env === "production") await adoptOldProd();
   if (env === "staging" && !containerId(env, "app")) {
     const want = Number(settings.STAGING_PORT || 8090);
     if (!(await portFree(want))) {
@@ -413,40 +443,83 @@ const DEV_COMPOSE = path.join(ROOT, "infra", "docker-compose.yml");
  * They are now "neetiitpro-dev" and "neetiitpro-prod". Once, this removes the old containers (and network) and copies
  * each old data volume into the new one. The old volumes are kept, so nothing can be lost; the user may delete them later.
  */
-function adoptOldProject({ oldProject, configFile, composeCmd, volumes, label }) {
+async function adoptOldProject({ oldProject, configFile, composeArgsFor, composeEnvFor, createArgs, volumes, label }) {
   const mine = capture("docker", ["ps", "-a", "--filter", `label=com.docker.compose.project=${oldProject}`, "--format", '{{.ID}} {{.Label "com.docker.compose.project.config_files"}}'])
     .stdout.split(/\r?\n/).filter((l) => l.trim() && l.replace(/\\/g, "/").includes(configFile));
   const exists = (v) => capture("docker", ["volume", "inspect", v]).code === 0;
-  const copy = volumes.filter(([o, n]) => exists(o) && !exists(n));
+  const madeByCompose = (v) => capture("docker", ["volume", "inspect", "-f", '{{index .Labels "com.docker.compose.version"}}', v]).stdout !== "";
+  const inVolume = async (v, script, timeoutSec = 300) => runStep("docker", ["run", "--rm", "-v", `${v}:/v`, "--entrypoint", "sh", "postgres:16", "-c", script], { timeoutSec, show: false });
+  const STARTED = ".neetiitpro-copy-started", DONE = ".neetiitpro-copy-complete"; // markers: a copy that stopped half-way is recognised and done again
+  const listing = async (v) => (await inVolume(v, "cd /v && find . -type f ! -name '.neetiitpro-copy-*' -printf '%P %s\\n' | sort")).out;
+  const usedBy = (v) => capture("docker", ["ps", "-aq", "--filter", `volume=${v}`]).stdout.split(/\s+/).filter(Boolean);
+
+  const copy = [];
+  for (const [o, n] of volumes) {
+    if (!exists(o)) continue;
+    if (!exists(n)) { copy.push([o, n]); continue; }
+    if (madeByCompose(n)) {
+      if ((await inVolume(n, `test -f /v/${STARTED} && ! test -f /v/${DONE}`, 120)).code === 0) { say(`  An earlier copy into ${n} did not finish; it will be copied again from ${o}.`); copy.push([o, n]); }
+      continue; // a finished copy, or a database made by compose: keep it
+    }
+    // Made by hand by update 10. Compose may refuse it or ask whether to recreate it, so it is replaced by one compose makes.
+    // If its files differ from the old volume (an unfinished copy, or data added since), it is first saved under a separate name.
+    say(`  Replacing ${n} (made by the previous launcher) with a volume Docker Compose manages...`);
+    if ((await listing(n)) !== (await listing(o))) {
+      const keep = `${n}-saved-${stamp().toLowerCase()}`;
+      capture("docker", ["volume", "create", keep]);
+      const r = await runStep("docker", ["run", "--rm", "-v", `${n}:/from:ro`, "-v", `${keep}:/to`, "--entrypoint", "sh", "postgres:16", "-c", "cp -a /from/. /to/"], { timeoutSec: 1800 });
+      if (r.code !== 0) fail(`Could not save ${n} before replacing it.`, `Nothing was deleted. Details: ${path.relative(ROOT, LAUNCH_LOG)}`);
+      say(`  Its contents differ from ${o}, so they were saved as the volume ${keep} (delete it later if you do not need it).`);
+    }
+    for (const id of usedBy(n)) capture("docker", ["rm", "-f", id]);
+    if (capture("docker", ["volume", "rm", n]).code !== 0) fail(`Could not replace the volume ${n}.`, `Remove it in Docker Desktop (your data is still in ${o}), then run this again.`);
+    copy.push([o, n]);
+  }
   if (!mine.length && !copy.length) return;
   say(`  Renaming the Docker project "${oldProject}" to "${label}" (your data is kept)...`);
   const oldDb = capture("docker", ["ps", "--filter", `label=com.docker.compose.project=${oldProject}`, "--filter", "label=com.docker.compose.service=db", "--format", "{{.ID}}"]).stdout.split(/\s+/)[0];
   if (oldDb) { // a backup from the old container first, so the rename is never the only copy
+    say("  Backing up the old database first...");
     fs.mkdirSync(path.join(ROOT, "backups"), { recursive: true });
     const out = path.join(ROOT, "backups", `${label}-before-rename-${stamp()}.dump`);
     const fd = fs.openSync(out, "w", 0o600);
-    const r = spawnSync("docker", ["exec", oldDb, "pg_dump", "-U", "neetiitpro", "-Fc", "neetiitpro"], { stdio: ["ignore", fd, "pipe"] });
+    const r = spawnSync("docker", ["exec", oldDb, "pg_dump", "-U", "neetiitpro", "-Fc", "neetiitpro"], { stdio: ["ignore", fd, "pipe"], timeout: 900000, windowsHide: true });
     fs.closeSync(fd);
-    if (r.status !== 0 || fs.statSync(out).size === 0) { fs.rmSync(out, { force: true }); fail(`Could not back up the old "${oldProject}" database before renaming it.`, String(r.stderr ?? "") + "\nNothing was changed."); }
+    logLine(`$ docker exec ${oldDb} pg_dump -> ${r.status} ${String(r.stderr ?? "").slice(0, 500)}`);
+    if (r.status !== 0 || fs.statSync(out).size === 0) { fs.rmSync(out, { force: true }); fail(`Could not back up the old "${oldProject}" database before renaming it.`, (r.error?.code === "ETIMEDOUT" ? "The backup took longer than 15 minutes. " : String(r.stderr ?? "")) + "\nNothing was changed."); }
     say(`  Backup of the old database: ${path.relative(ROOT, out)}`);
   }
-  if (mine.length) { const r = composeCmd(["-p", oldProject, "down"]); if (r !== 0) fail(`Could not remove the old "${oldProject}" containers.`, `Remove them in Docker Desktop (project "${oldProject}"), then run this again. Their data volumes are not touched.`); }
+  if (mine.length) {
+    say(`  Removing the old "${oldProject}" containers (their data volumes are kept)...`);
+    const r = await runStep("docker", composeArgsFor(["-p", oldProject, "down"]), { timeoutSec: 180, env: composeEnvFor() });
+    if (r.code !== 0) fail(`Could not remove the old "${oldProject}" containers${r.timedOut ? " (Docker did not answer within 3 minutes)" : ""}.`, `Restart Docker Desktop, then run this again. Your data is not touched. Details: ${path.relative(ROOT, LAUNCH_LOG)}`);
+  }
+  if (!copy.length) return;
+  say(`  Creating the new "${label}" volumes...`);
+  const c = await runStep("docker", createArgs(), { timeoutSec: 900, env: composeEnvFor() }); // compose makes the volumes (and containers, not started), so their labels are its own
+  if (c.code !== 0) fail(`Could not create the new "${label}" volumes${c.timedOut ? " (Docker did not answer in time)" : ""}.`, `Your data is still in the old volumes. Details: ${path.relative(ROOT, LAUNCH_LOG)}`);
+  capture("docker", ["rm", "-f", "neetiitpro-volume-copy"]); // left over if an earlier copy was interrupted
   for (const [o, n] of copy) {
-    const vol = n.slice(label.length + 1);
-    if (capture("docker", ["volume", "create", "--label", `com.docker.compose.project=${label}`, "--label", `com.docker.compose.volume=${vol}`, n]).code !== 0) fail(`Could not create the volume ${n}.`);
-    const r = capture("docker", ["run", "--rm", "-v", `${o}:/from:ro`, "-v", `${n}:/to`, "--entrypoint", "sh", "postgres:16", "-c", "cp -a /from/. /to/"]);
-    if (r.code !== 0) { capture("docker", ["volume", "rm", n]); fail(`Could not copy the data from ${o} to ${n}:\n${r.out}`, "Nothing was deleted. Run this again, or ask for help with that message."); }
-    say(`  Copied ${o} -> ${n}. The old volume is kept; delete it once everything looks right: docker volume rm ${o}`);
+    say(`  Copying your data from ${o} to ${n} (a few seconds to a few minutes)...`);
+    const script = `find /to -mindepth 1 -delete && touch /to/${STARTED} && cp -a /from/. /to/ && touch /to/${DONE} && rm /to/${STARTED}`;
+    const r = await runStep("docker", ["run", "--rm", "--name", "neetiitpro-volume-copy", "-v", `${o}:/from:ro`, "-v", `${n}:/to`, "--entrypoint", "sh", "postgres:16", "-c", script], { timeoutSec: 1800 });
+    if (r.code !== 0) {
+      capture("docker", ["rm", "-f", "neetiitpro-volume-copy"]);
+      fail(`Could not copy the data from ${o} to ${n}${r.timedOut ? " (it took longer than 30 minutes)" : ""}.`, `Nothing was deleted: your data is still in ${o}. Run this again (the copy starts over); details are in ${path.relative(ROOT, LAUNCH_LOG)}.`);
+    }
+    say(`  Copied. The old volume ${o} is kept; delete it once everything looks right: docker volume rm ${o}`);
   }
 }
 const adoptOldDev = () => adoptOldProject({ oldProject: "infra", configFile: "infra/docker-compose.yml", label: "neetiitpro-dev",
-  volumes: [["infra_neetiitpro-pgdata", "neetiitpro-dev_pgdata"]], composeCmd: (a) => run("docker", ["compose", ...a.slice(0, 2), "-f", DEV_COMPOSE, ...a.slice(2)]) });
+  volumes: [["infra_neetiitpro-pgdata", "neetiitpro-dev_pgdata"]], composeArgsFor: (a) => ["compose", ...a.slice(0, 2), "-f", DEV_COMPOSE, ...a.slice(2)], composeEnvFor: () => ENV,
+  createArgs: () => ["compose", "-f", DEV_COMPOSE, "up", "--no-start"] });
 const adoptOldProd = () => adoptOldProject({ oldProject: "prod", configFile: "docker-compose.prod.yml", label: "neetiitpro-prod",
-  volumes: ["pgdata", "caddy-data", "caddy-config"].map((v) => [`prod_${v}`, `neetiitpro-prod_${v}`]), composeCmd: (a) => run("docker", ["compose", ...a.slice(0, 2), ...composeArgs("production", a.slice(2)).slice(1)], { env: composeEnv("production") }) });
+  volumes: ["pgdata", "caddy-data", "caddy-config"].map((v) => [`prod_${v}`, `neetiitpro-prod_${v}`]), composeArgsFor: (a) => ["compose", ...a.slice(0, 2), ...composeArgs("production", a.slice(2)).slice(1)], composeEnvFor: () => composeEnv("production"),
+  createArgs: () => composeArgs("production", ["up", "--no-start", "--no-build", "--no-deps", "db", "caddy"]) });
 
 /** Starts the dev database container. When its port is taken by another program, it moves to the next free port (remembered). */
 async function startDevDb() {
-  adoptOldDev();
+  await adoptOldDev();
   for (let attempt = 0; attempt < 2; attempt++) {
     if (!DB_URL_SET && !devDbContainer() && !(await portFree(DEV_DB_PORT))) {
       const p = await findFreePort(DEV_DB_PORT === 5432 ? 5433 : DEV_DB_PORT + 1, [8080, PORT]);
@@ -454,9 +527,12 @@ async function startDevDb() {
       say(`  Port ${DEV_DB_PORT} is used by another program; the dev database will use port ${p} instead.`);
       setDbPort(p);
     }
-    const r = spawnSync("docker", ["compose", "-f", DEV_COMPOSE, "up", "-d", "--wait"], { cwd: ROOT, env: ENV, encoding: "utf8" });
-    const out = ((r.stdout ?? "") + (r.stderr ?? "")).trim();
-    if (r.status === 0) { if (!fs.existsSync(DEV_DB_PORT_FILE)) fs.writeFileSync(DEV_DB_PORT_FILE, String(DEV_DB_PORT)); return; }
+    say(`  Starting the dev database container on port ${DEV_DB_PORT} (the first time this downloads PostgreSQL)...`);
+    let r = await runStep("docker", ["compose", "-f", DEV_COMPOSE, "up", "-d", "--wait", "--wait-timeout", "180"], { timeoutSec: 1200 });
+    if (r.code !== 0 && /unknown flag: --wait-timeout/.test(r.out)) r = await runStep("docker", ["compose", "-f", DEV_COMPOSE, "up", "-d", "--wait"], { timeoutSec: 1200 }); // older compose
+    const out = r.out;
+    if (r.timedOut) fail("Docker did not finish starting the dev database within 20 minutes.", `Restart Docker Desktop, then run this again. Details: ${path.relative(ROOT, LAUNCH_LOG)}`);
+    if (r.code === 0) { if (!fs.existsSync(DEV_DB_PORT_FILE)) fs.writeFileSync(DEV_DB_PORT_FILE, String(DEV_DB_PORT)); return; }
     if (!DB_URL_SET && /already allocated|address already in use|ports are not available|bind/i.test(out) && attempt === 0) {
       capture("docker", ["compose", "-f", DEV_COMPOSE, "rm", "-f", "-s"]);
       const p = await findFreePort(DEV_DB_PORT + 1, [8080, PORT]);
@@ -465,7 +541,7 @@ async function startDevDb() {
       setDbPort(p); continue;
     }
     const logs = capture("docker", ["logs", "--tail", "20", "neetiitpro-db"]).out;
-    fail("Docker could not start PostgreSQL.\n" + out, logs ? "Last lines of the database container's log:\n" + logs : undefined);
+    fail("Docker could not start PostgreSQL.", (logs ? "Last lines of the database container's log:\n" + logs + "\n" : "") + `Details: ${path.relative(ROOT, LAUNCH_LOG)}`);
   }
   fail("Docker could not start PostgreSQL: no free port was found.");
 }
@@ -474,7 +550,7 @@ function devDbContainer() { if (!dockerInstalled() || !engineUp()) return false;
 async function ensureDatabase() {
   head("Preparing the database");
   if (STALE_KEYS.length) say(`  Note: your .env (or environment) still used the previous project name for ${STALE_KEYS.join(", ")}. Ignoring it and using the NEETIITPro defaults. You can delete the old .env file.`);
-  if (!DB_URL_SET && dockerInstalled() && engineUp()) adoptOldDev(); // before the first check: an old "infra" container may still be running
+  if (!DB_URL_SET && dockerInstalled() && engineUp()) await adoptOldDev(); // before the first check: an old "infra" container may still be running
   say(`  Using ${target()}`);
   let r = dbTool("check");
   if (notUp(r)) {
