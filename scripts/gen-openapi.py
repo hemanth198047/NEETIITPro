@@ -14,7 +14,7 @@ STUDY = r"/me/(bookmarks|highlights|notes|formulas|search|flashcards|daily-pract
 OPS = r"/admin/(audit|announcements|flags|support|providers|usage|campuses|classes/\{cid\}/campus|branding|api-keys|notifications|sources|source-checks)(/|$)"
 # no session needed: sign-in steps, recovery, the payment provider's signed webhook, the token-protected metrics, and the dev-only outbox
 PUBLIC = {"/api/v1/auth/login", "/api/v1/health", "/api/v1/ready", "/api/v1/system", "/api/v1/auth/mfa", "/api/v1/auth/forgot", "/api/v1/auth/reset",
-          "/api/v1/billing/webhook/{provider}", "/api/v1/metrics", "/api/v1/dev/outbox", "/api/v1/legal/notices", "/api/v1/i18n/{lang}"}
+          "/api/v1/billing/webhook/{provider}", "/api/v1/metrics", "/api/v1/dev/outbox", "/api/v1/legal/notices", "/api/v1/i18n/{lang}", "/api/v1/auth/verify-email"}
 paths = collections.OrderedDict()
 for m, p in routes:
     seg = p.split("/")[3]

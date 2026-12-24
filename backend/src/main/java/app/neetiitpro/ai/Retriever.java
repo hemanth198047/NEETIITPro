@@ -25,10 +25,13 @@ public final class Retriever {
     if (n.isObject()) n.fields().forEachRemaining((e) -> { String k = e.getKey(); if (!k.equals("figureId") && !k.equals("type") && !k.equals("latex") && !k.equals("symbols") && !k.equals("correct")) flatten(e.getValue(), sb); });
   }
 
-  public static List<Passage> corpus(Connection c, Principal p) throws Exception {
+  public static List<Passage> corpus(Connection c, Principal p) throws Exception { return corpus(c, p, false); }
+
+  /** {@code includeDemo}: also published demo lessons (for authors' drafts, which are reviewed before anyone sees them). */
+  public static List<Passage> corpus(Connection c, Principal p, boolean includeDemo) throws Exception {
     List<Passage> out = new ArrayList<>();
     for (var r : Db.query(c, "SELECT ci.item_id, ci.published_version, ci.concept_code, lv.title, lv.body FROM content_items ci JOIN lesson_versions lv ON lv.lesson_id = ci.item_id AND lv.version = ci.published_version WHERE ci.item_type = 'LESSON' AND" + ContentModule.VISIBLE,
-        p.tenantId(), p.demoContentEnabled())) {
+        p.tenantId(), includeDemo || p.demoContentEnabled())) {
       JsonNode body = r.json("body");
       for (JsonNode s : body.path("sections")) {
         StringBuilder sb = new StringBuilder(); sb.append(s.path("title").asText("")).append(". "); flatten(s.path("blocks"), sb);

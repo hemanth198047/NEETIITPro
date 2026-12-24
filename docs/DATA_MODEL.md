@@ -36,3 +36,8 @@ Scorecards (V018): `attempt_responses.confidence`, `attempt_error_causes` (the s
 Erasure (`PrivacyModule.erase`) deletes the person's rows in every learner, community and support table above and clears `users.phone`; the export includes them.
 
 Not modelled: mastery snapshots for knowledge tracing (deliberately not faked), SSO identities, antivirus scan results.
+
+## Update 7
+- V020: `test_assignments.group_id` (a group of the class; RESTRICT on delete) and `remedial_of`; `question_passages` (immutable) with `question_versions.passage_id` and `passage_translations`; `test_pairs` (JEE Advanced Paper 1/Paper 2); `test_attempts.language`; `attempt_visits` (first time each question was opened); `scan_status` on `assets` and `doubt_attachments`.
+- V021: `student_profiles.study_from/study_to`; `timetable_entries` (weekly) and `calendar_blocks` (one-off); `plan_items.start_time` (pinned time); `users.email_verified_at` and `email_verifications` (hashed single-use links); outbox status `SKIPPED_UNVERIFIED`; `ai_settings.authoring`; AI usage features `TRANSLATE_DRAFT` and `QUESTION_DRAFT`. All personal tables are in the data export and erasure.
+

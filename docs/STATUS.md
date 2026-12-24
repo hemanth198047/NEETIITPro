@@ -1,5 +1,7 @@
 # STATUS - update 7 (remaining code gaps, in two batches of 10)
 
+**Tests on the final build (fresh databases):** backend 250/250; browser 47/47, twice in a row; mobile equation parser 3/3; design tokens up to date; web and mobile typecheck; Android and iOS bundles; API contract 345/345. **Not run:** any phone, real AI, real email, ClamAV or OCR, screen readers. NEETIITPro is still **not ready to launch** for the reasons under "What only people, accounts or devices can do now".
+
 ## Update 7, batch 1 (built and tested locally)
 1. **Group assignments (TCH-01):** a test can be assigned to one group of a class; only its members see it, can start it or appear in its gradebook. A group with assigned work cannot be deleted (that would widen the audience).
 2. **Remedial work (TCH-01):** from a class assignment, students below a chosen % get fresh questions (never from the original test, easiest first) on the concepts where they lost most marks, as a new group with its own assignment. Preview first; audited.
@@ -16,6 +18,20 @@
 
 **Bugs found on the way:** every DELETE from the web app (removing a bookmark, highlight, note, formula, group, office-hour booking or error cause) was refused by the server because it carried no JSON content type (fixed in `api.ts`; the paired-papers browser test covers it). A guardian-consent test depended on test order (it consented to a hard-coded notice version; fixed to use the version in force).
 
+
+## Update 7, batch 2 (built and tested locally)
+11. **Calendar time blocks (LRN-03):** each day's items are suggested at times inside the student's study hours, around busy blocks, with a 5-minute break after each; a student can pin an item to a time (refused if it clashes) and export the week as an .ics file for their own calendar app.
+12. **School/coaching timetable (LRN-01):** weekly school, coaching and travel hours and one-off busy times; the day's plan shrinks to the free time and says so.
+13. **Plans beyond today (LRN-01/03):** the week view shows a forecast for the next six days from today's evidence. It is never saved, is re-made each morning and does not repeat the same lesson or repair.
+14. **Offline storage screen (OFF-01):** what is on the phone, sizes, expiry, remove one item or everything (saved answers are never deleted), and answers the server did not accept.
+15. **Background sync (OFF-01):** saved answers are sent when the phone's operating system allows a background task (at most every 30 minutes) and whenever the app comes back to the front. Can be switched off. Never run on a phone.
+16. **Email verification (ID-06):** single-use 24-hour links; a password reset also confirms the address; reminders and summaries are emailed only to confirmed addresses.
+17. **AI help with doubt photos (AI-02, optional):** a teacher's doubt draft includes the student's photo only when the AI model is configured as able to read images (`AI_VISION=true`); otherwise the draft says the photo was not read.
+18. **AI language help (AI-02, optional):** machine translation drafts (Hindi/Telugu) of lessons, questions and passages for translators, using the approved glossary. Structure and option ids are kept or the draft is refused. A person saves it as machine-assisted, and a second person must approve it. Learners are never shown machine text.
+19. **AI authoring drafts (AI-02, optional):** a draft question from a concept's published lessons, checked by the normal rules; saved only by the author, marked `AI_DRAFT`, then reviewed as usual. Authoring AI is its own switch, off by default.
+20. **Shared design tokens (ARC-03):** one token file generates the web CSS and the mobile theme; a test fails if they drift.
+
+**Not done from the old list, honestly:** learner-facing AI "language help" (explaining questions in Hindi/Telugu) was deliberately not built, because unreviewed machine text would reach students. Page translation covers the learner pages Tests, Practice, Lessons and Plan; Study, Account, Dashboard, Notebook and all staff pages are still English. Tests are still web-only.
 
 ## Update 6 summary (completion work)
 
@@ -45,13 +61,12 @@
 - Browser: **42 passed, 0 failed**, twice in a row (re-runnable).
 - Web typecheck and build, mobile typecheck and Android/iOS bundles, API contract (320 routes), and 15 production-mode start-up checks: all passed (`docs/TEST_REPORT.md`).
 
-## Coding still open (honest list; none blocks trying the product)
-- Teaching: assign work to a group; generate remedial assignments (TCH-01).
-- Content: PDF/OCR import (CNT-07); translate page text beyond menus and a bilingual view (CNT-09); equations rendered on mobile, which shows plain text (CNT-05); antivirus scanning hook for uploads (DBT-01).
-- Assessments: linked-passage questions, JEE Advanced paired papers, fuller CBT fidelity (ASM-07).
-- Planning: calendar time blocks, school/coaching timetable, plans beyond today (LRN-01/03); offline storage screen and background sync on mobile (OFF-01).
-- Accounts: email-address verification (ID-06). AI: photo-doubt help, language help, authoring drafts (AI-02, optional).
-- Shared design tokens between web and mobile (ARC-03).
+## Coding still open (honest list after update 7)
+- Page translation: the Study, Account, Dashboard, Notebook and all staff pages still have English-only text (menus are translatable).
+- The timed-test runner and the calendar are web-only; mobile has lessons, practice, plan, offline and study tools.
+- OCR/handwriting reading of doubt photos for teachers (only an AI model that reads images can describe them today).
+- Spring Boot migration and generated typed API clients (ARC-04): a design choice; the plain-Java backend works and is tested.
+- Learner-facing AI language help: not built on purpose (see batch 2 above).
 
 ## What only people, accounts or devices can do now
 1. **Content:** write or license, review and translate the lessons, questions and mock tests for every objective; enter and verify the official 2027 syllabi and exam profiles (`docs/LAUNCH.md`).

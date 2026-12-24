@@ -33,6 +33,19 @@ public final class ExtractiveProvider implements AiProvider {
         if (ev.isEmpty()) { sb.append("INSUFFICIENT_EVIDENCE"); break; }
         sb.append("This is in your plan because: ").append(ev.get(0).text()).append(" [").append(ev.get(0).id()).append("]");
       }
+      case "TRANSLATE_DRAFT" -> sb.append(r.studentMessage()); // not a translator: returns the strings unchanged, so the pipeline can be exercised honestly
+      case "QUESTION_DRAFT" -> {
+        if (ev.isEmpty()) { sb.append("INSUFFICIENT_EVIDENCE"); break; }
+        String fact = ev.get(0).text().split("(?<=[.!?])\\s+")[0].trim();
+        var o = app.neetiitpro.platform.Json.obj().put("stem", "According to the lesson, which of these statements is correct? (Template draft: rewrite it as a real question.)");
+        var opts = o.putArray("options");
+        opts.addObject().put("id", "A").put("text", fact);
+        for (String id : new String[] {"B", "C", "D"}) opts.addObject().put("id", id).put("text", "Placeholder statement " + id + ": replace with a plausible wrong statement.").put("whyWrong", "Placeholder: explain why this is wrong.");
+        o.putObject("answerKey").putArray("correct").add("A");
+        o.put("solution", "The lesson states: " + fact);
+        o.putArray("hints").add("Re-read the lesson section this statement comes from.");
+        sb.append(app.neetiitpro.platform.Json.write(o));
+      }
       default -> sb.append("INSUFFICIENT_EVIDENCE");
     }
     return new Result(sb.toString(), 0, 0, model());

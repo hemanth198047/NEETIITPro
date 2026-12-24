@@ -1,5 +1,19 @@
 # Test report - update 7
 
+## Batch 2 and final runs - RAN (2026-12-24, final build, fresh databases)
+| Suite | Result |
+|---|---|
+| Backend `java backend/Build.java test` | **250 passed, 0 failed**. New in batch 2: CalendarIT 2, EmailVerificationIT 3, AiDraftIT 3 (rule-based adapter and a fake AI server), ScheduleTest 2, DesignTokensTest 1 |
+| Browser `npx playwright test` | **47 passed, 0 failed, twice in a row on the same database** (new `update7-batch2.spec.ts`: timetable and calendar, email confirmation; axe on each) |
+| Mobile equation parser `node --test` | 3 passed |
+| Design tokens `node scripts/gen-tokens.mjs --check` | up to date |
+| Web typecheck and build (main bundle 494 kB, 135 kB gzip); mobile typecheck; Android and iOS bundles (1.9 MB each) | passed |
+| API contract | 345 routes in code = 345 in spec |
+
+Failures met and fixed in batch 2: the AI usage log refused the new features (a database check listed only the old ones); authors' AI drafts could not see demo lessons; a calendar test assumed which plan item came first; the plan page's headings briefly matched an older browser test before saving (a real timing bug, fixed by keeping "Today" only on the today view); a new browser test matched labels too loosely.
+
+NOT run: the mobile app on a phone (storage screen, background sync, equations), any real AI model, real email, a screen reader.
+
 ## Batch 1 - RAN (2026-12-24, fresh databases)
 | Suite | Result |
 |---|---|

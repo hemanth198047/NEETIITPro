@@ -1,9 +1,9 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
 
-export interface Settings { lite: boolean; highContrast: boolean }
+export interface Settings { lite: boolean; highContrast: boolean; backgroundSync: boolean }
 const KEY = "neetiitpro:settings";
-let current: Settings = { lite: false, highContrast: false };
+let current: Settings = { lite: false, highContrast: false, backgroundSync: true };
 const listeners = new Set<(s: Settings) => void>();
 let loaded = false;
 

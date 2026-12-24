@@ -108,6 +108,11 @@ public final class PrivacyModule {
       out.set("studySessions", rows(c, "SELECT mode, planned_minutes, focus_minutes, interruptions, topic, started_at, ended_at FROM study_sessions WHERE user_id = ? ORDER BY started_at", u));
       out.set("effortBoard", rows(c, "SELECT alias, opted_in_at FROM leaderboard_optin WHERE user_id = ?", u));
       out.set("sharingWithParents", rows(c, "SELECT share_progress, share_tests, share_attendance, share_study_time, updated_at FROM sharing_settings WHERE student_id = ?", u));
+      // update 7: timetable, calendar blocks, verified-email status, test visits and paper language
+      out.set("timetable", rows(c, "SELECT day_of_week, starts, ends, kind, label FROM timetable_entries WHERE user_id = ? ORDER BY day_of_week, starts", u));
+      out.set("calendarBlocks", rows(c, "SELECT on_date, starts, ends, label FROM calendar_blocks WHERE user_id = ? ORDER BY on_date, starts", u));
+      out.set("emailVerifiedAt", rows(c, "SELECT email_verified_at FROM users WHERE id = ?", u).get(0));
+      out.set("testQuestionVisits", rows(c, "SELECT a.test_id, v.question_id, v.first_at FROM attempt_visits v JOIN test_attempts a ON a.id = v.attempt_id WHERE a.user_id = ? ORDER BY v.first_at", u));
       out.set("testErrorCauses", rows(c, "SELECT e.question_id, e.cause, e.note, e.updated_at FROM attempt_error_causes e JOIN test_attempts a ON a.id = e.attempt_id WHERE a.user_id = ?", u));
       out.set("rubricFeedback", rows(c, "SELECT work_title, scores, total, feedback, scored_at FROM rubric_scores WHERE student_id = ? ORDER BY scored_at", u));
       out.set("officeHourBookings", rows(c, "SELECT o.starts_at, o.place, b.topic FROM office_hour_bookings b JOIN office_hours o ON o.id = b.slot_id WHERE b.student_id = ?", u));
@@ -180,10 +185,13 @@ public final class PrivacyModule {
         {"communityReportsMade", "DELETE FROM community_reports WHERE reporter_id = ?"},
         {"communityReportsAbout", "DELETE FROM community_reports WHERE target_id IN (SELECT id FROM community_posts WHERE author_id = ?) OR target_id IN (SELECT id FROM community_replies WHERE author_id = ?)"},
         {"communityReplies", "DELETE FROM community_replies WHERE author_id = ?"}, {"communityPosts", "DELETE FROM community_posts WHERE author_id = ?"},
-        {"supportRequests", "DELETE FROM support_tickets WHERE user_id = ?"}};
+        {"supportRequests", "DELETE FROM support_tickets WHERE user_id = ?"},
+        // update 7
+        {"timetable", "DELETE FROM timetable_entries WHERE user_id = ?"}, {"calendarBlocks", "DELETE FROM calendar_blocks WHERE user_id = ?"},
+        {"emailVerificationLinks", "DELETE FROM email_verifications WHERE user_id = ?"}, {"testQuestionVisits", "DELETE FROM attempt_visits WHERE attempt_id IN (SELECT id FROM test_attempts WHERE user_id = ?)"}};
     for (String[] d : deletes) n.put(d[0], d[1].chars().filter((ch) -> ch == '?').count() == 2 ? Db.update(c, d[1], u, u) : Db.update(c, d[1], u));
     Db.update(c, "UPDATE test_attempts SET result = jsonb_set(coalesce(result, '{}'::jsonb), '{note}', '\"learner erased\"'::jsonb) WHERE user_id = ?", u);
-    Db.update(c, "UPDATE users SET email = 'erased-' || replace(id::text, '-', '') || '@erased.invalid', display_name = 'Erased user', password_hash = 'ERASED', status = 'DISABLED', must_change_password = false, date_of_birth = NULL, phone = NULL WHERE id = ?", u);
+    Db.update(c, "UPDATE users SET email = 'erased-' || replace(id::text, '-', '') || '@erased.invalid', display_name = 'Erased user', password_hash = 'ERASED', status = 'DISABLED', must_change_password = false, date_of_birth = NULL, phone = NULL, email_verified_at = NULL WHERE id = ?", u);
     n.put("accountClosed", true); return n;
   }
 
@@ -194,6 +202,8 @@ public final class PrivacyModule {
     n.put("expiredSessions", Db.update(c, "DELETE FROM sessions WHERE expires_at < now() - interval '30 days' OR revoked_at < now() - interval '30 days'"));
     n.put("loginFailures", Db.update(c, "DELETE FROM login_failures WHERE at < now() - interval '1 day'"));
     n.put("usedOrExpiredResetLinks", Db.update(c, "DELETE FROM password_resets WHERE expires_at < now() - interval '1 day'"));
+    n.put("usedOrExpiredEmailLinks", Db.update(c, "DELETE FROM email_verifications WHERE expires_at < now() - interval '1 day'"));
+    n.put("pastCalendarBlocks", Db.update(c, "DELETE FROM calendar_blocks WHERE on_date < current_date - 30"));
     n.put("mfaChallenges", Db.update(c, "DELETE FROM mfa_challenges WHERE expires_at < now() - interval '1 day'"));
     n.put("aiCache", Db.update(c, "DELETE FROM ai_cache WHERE created_at < now() - interval '7 days'"));
     n.put("emailOutbox", Db.update(c, "DELETE FROM email_outbox WHERE created_at < now() - interval '30 days'"));

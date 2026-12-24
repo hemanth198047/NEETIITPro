@@ -169,7 +169,9 @@ public final class NotificationModule {
         && (!channel.equals("EMAIL") || prefs.get().bool("email_enabled")) && (!channel.equals("SMS") || prefs.get().bool("sms_enabled"));
     if (!allowed) return new String[] {"SKIPPED_PREFERENCE", channel.equals("EMAIL") ? (email == null ? "none" : email.name()) : channel.equals("SMS") ? sms.name() : adapter.name(), null};
     return switch (channel) {
-      case "EMAIL" -> email == null ? new String[] {"SKIPPED_NO_DEVICE", "none", null} : new String[] {"SEND", email.name(), Db.one(c, "SELECT email FROM users WHERE id = ?", uid).orElseThrow().str("email")};
+      case "EMAIL" -> { if (email == null) yield new String[] {"SKIPPED_NO_DEVICE", "none", null};
+        var u = Db.one(c, "SELECT email, email_verified_at FROM users WHERE id = ?", uid).orElseThrow(); // ID-06: never mail an address nobody has confirmed
+        yield u.get("email_verified_at") == null ? new String[] {"SKIPPED_UNVERIFIED", email.name(), null} : new String[] {"SEND", email.name(), u.str("email")}; }
       case "SMS" -> { Object phone = Db.one(c, "SELECT phone FROM users WHERE id = ?", uid).orElseThrow().get("phone");
         yield phone == null ? new String[] {"SKIPPED_NO_DEVICE", sms.name(), null} : new String[] {"SEND", sms.name(), phone.toString()}; }
       default -> Db.query(c, "SELECT 1 FROM devices WHERE user_id = ?", uid).isEmpty() ? new String[] {"SKIPPED_NO_DEVICE", adapter.name(), null} : new String[] {"SEND", adapter.name(), null};

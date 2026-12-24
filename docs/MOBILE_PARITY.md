@@ -59,3 +59,9 @@ Android: install Android Studio and JDK 17+, then `cd frontend/mobile && npm ci 
 | Community, support requests | Yes | **No** (web only) |
 | Teacher class tools, exam room, operations, content tools | Yes | **No** (staff use the website) |
 | Interface language (menus) | Yes (approved Hindi/Telugu strings, English fallback) | **No** |
+
+## Update 7
+- Equations are drawn natively from a LaTeX subset (plain reading as fallback); practice shows linked passages.
+- Offline: storage screen (sizes, expiry, remove one or all, rejected answers) and background sync (expo-background-task 57.0.24, expo-task-manager 57.0.24; also syncs when the app returns to the foreground). Typechecked and bundled only.
+- The theme comes from the shared token file (`packages/design-tokens`), and high contrast now follows dark mode.
+- Not on mobile: the test runner (web only), calendar/timetable, email confirmation, AI drafts.

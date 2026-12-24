@@ -219,6 +219,7 @@ public final class IdentityModule {
       ObjectNode n = Json.obj();
       n.put("id", p.userId().toString()); n.put("email", p.email()); n.put("displayName", p.displayName()); n.put("mustChangePassword", p.mustChangePassword()); n.put("mfaEnrollmentRequired", p.mfaEnrollmentRequired()); n.put("guardianConsentRequired", p.guardianConsentRequired());
       var roles = n.putArray("roles"); p.roles().forEach(r -> roles.add(r.name()));
+      n.put("emailVerified", Db.one(c, "SELECT email_verified_at FROM users WHERE id = ?", p.userId()).orElseThrow().get("email_verified_at") != null); // ID-06
       var t = Db.one(c, "SELECT id, name, slug, demo_content_enabled FROM tenants WHERE id = ?", p.tenantId()).orElseThrow();
       ObjectNode tn = n.putObject("tenant");
       tn.put("id", t.str("id")); tn.put("name", t.str("name")); tn.put("slug", t.str("slug"));

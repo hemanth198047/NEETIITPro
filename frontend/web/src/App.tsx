@@ -22,7 +22,7 @@ import { AdminPage, ChangePasswordPage, ClassesPage, DoubtsPage, MeetingsPage } 
 import { ManageNoticesPage, NoticesPage } from "./pages/Notices";
 import { LaunchPage, QualityPage } from "./pages/Launch";
 import { GuardianNeededPage } from "./pages/Account";
-import { AccountPage, AdminBillingPage, BillingPage, ForgotPage, MfaRequiredPage, PlatformPage, ResetPage, SandboxCheckoutPage } from "./pages/Account";
+import { AccountPage, AdminBillingPage, BillingPage, ForgotPage, MfaRequiredPage, PlatformPage, ResetPage, SandboxCheckoutPage, VerifyEmailPage } from "./pages/Account";
 
 interface NavItem { to: string; label: Key; roles: string[] }
 const ALL = ["STUDENT", "PARENT", "TEACHER", "CONTENT_AUTHOR", "CONTENT_REVIEWER", "CONTENT_APPROVER", "INSTITUTE_ADMIN", "PLATFORM_ADMIN"];
@@ -153,6 +153,7 @@ function Gate() {
   const path = usePath();
   if (loading) return <Loading what="Starting" />;
   const bare = path.split("?")[0];
+  if (bare === "/verify-email") return <VerifyEmailPage onDone={() => { if (me) reload(); }} />; // ID-06: works signed in or not
   if (!me) return bare === "/forgot" ? <ForgotPage /> : bare === "/reset" ? <ResetPage /> : <LoginPage />;
   if (me.mustChangePassword) return <ChangePasswordPage onDone={reload} />;
   if (me.mfaEnrollmentRequired) return <MfaRequiredPage onDone={reload} />;

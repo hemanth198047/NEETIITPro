@@ -9,6 +9,8 @@
 | Email | `EMAIL_PROVIDER=smtp` | `SmtpEmailProvider` (STARTTLS or implicit TLS, AUTH PLAIN, UTF-8; refuses a password without TLS except to this machine; never stores the body) | An SMTP account (SES, SendGrid, Zoho, own server), `EMAIL_FROM` on a domain with SPF/DKIM |
 | SMS | `SMS_PROVIDER=http` | `SmsProvider.HttpJson` (POST {to, message, sender, templateId} with a Bearer key; message cut to 300 characters) | A gateway account and **DLT registration** of the sender and every template (Indian rules) |
 
+Email notifications go only to addresses the user has confirmed (update 7, ID-06); others are recorded as `SKIPPED_UNVERIFIED`. Password-reset and confirmation links are sent regardless (they are how an address gets confirmed).
+
 ## Who gets what
 - Students: revision due, test closing within 24 hours, office hours cancelled, paper answers to check, support replies, announcements.
 - Parents: the weekly summary (limited by what the student shares), support replies.

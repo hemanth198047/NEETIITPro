@@ -3,8 +3,11 @@ import { get, post, put, uuid } from "../api";
 import { Answer, ClientQuestion, ErrorNote, Loading, QuestionInputs, useLoad } from "../components/ui";
 import { Link } from "../router";
 import { applyAccessibility } from "../auth";
+import { PlanCalendar, TimetableEditor } from "../components/PlanCalendar";
+import { Tabs } from "../components/kit";
+import { Key, useI18n } from "../i18n";
 
-const KIND: Record<string, string> = { REVISION: "Revise", REPAIR: "Repair", LESSON: "Lesson", TEST: "Test" };
+const KIND: Record<string, Key> = { REVISION: "plan.kindRevise", REPAIR: "plan.kindRepair", LESSON: "plan.kindLesson", TEST: "plan.kindTest" };
 const CAUSE: Record<string, string> = { KNOWLEDGE_GAP: "I did not know it", MISCONCEPTION: "I believed something wrong", CALCULATION: "Calculation slip", READING: "Misread the question", TIME_PRESSURE: "Ran out of time", GUESSING: "I guessed" };
 
 function Field({ label, children }: { label: string; children: (id: string) => React.ReactNode }) { const id = useId(); return <div className="field"><label htmlFor={id}>{label}</label>{children(id)}</div>; }
@@ -13,11 +16,11 @@ function Field({ label, children }: { label: string; children: (id: string) => R
 export function ProfileForm({ initial, onSaved }: { initial?: any; onSaved(): void }) {
   const [f, setF] = useState<any>({ examTrack: initial?.examTrack ?? "NEET_UG", targetYear: initial?.targetYear ?? 2027, classLevel: initial?.classLevel ?? "CLASS_12", preferredLanguage: initial?.preferredLanguage ?? "en",
     weeklyStudyHours: initial?.weeklyStudyHours ?? 20, studyDaysPerWeek: initial?.studyDaysPerWeek ?? 6, goalNote: initial?.goalNote ?? "", targetExamDate: initial?.targetExamDate ?? "", quietStart: initial?.quietStart?.slice(0, 5) ?? "", quietEnd: initial?.quietEnd?.slice(0, 5) ?? "",
-    accessibility: initial?.accessibility ?? {} });
+    accessibility: initial?.accessibility ?? {}, studyFrom: initial?.studyFrom ?? "", studyTo: initial?.studyTo ?? "" });
   const [err, setErr] = useState<unknown>(); const u = (k: string, v: any) => setF({ ...f, [k]: v });
   const save = async (e: React.FormEvent) => {
     e.preventDefault(); setErr(undefined);
-    try { const saved = await put<any>("/me/study-profile", { ...f, targetYear: Number(f.targetYear), weeklyStudyHours: Number(f.weeklyStudyHours), studyDaysPerWeek: Number(f.studyDaysPerWeek), goalNote: f.goalNote || null, targetExamDate: f.targetExamDate || null, quietStart: f.quietStart || null, quietEnd: f.quietEnd || null }); applyAccessibility(saved.accessibility); onSaved(); }
+    try { const saved = await put<any>("/me/study-profile", { ...f, targetYear: Number(f.targetYear), weeklyStudyHours: Number(f.weeklyStudyHours), studyDaysPerWeek: Number(f.studyDaysPerWeek), goalNote: f.goalNote || null, targetExamDate: f.targetExamDate || null, quietStart: f.quietStart || null, quietEnd: f.quietEnd || null, studyFrom: f.studyFrom || null, studyTo: f.studyTo || null }); applyAccessibility(saved.accessibility); onSaved(); }
     catch (x) { setErr(x); }
   };
   return (
@@ -36,6 +39,8 @@ export function ProfileForm({ initial, onSaved }: { initial?: any; onSaved(): vo
       </div>
       <p className="hint-text">Enter the date yourself and check it against the official schedule. School and coaching hours should be left out of your study hours.</p>
       <Field label="Your goal in your own words (optional)">{(id) => <textarea id={id} rows={2} value={f.goalNote} onChange={(e) => u("goalNote", e.target.value)} style={{ maxWidth: "36rem" }} />}</Field>
+      <div className="row"><Field label="I usually study from (optional)">{(id) => <input id={id} type="time" value={f.studyFrom} onChange={(e) => u("studyFrom", e.target.value)} />}</Field><Field label="until">{(id) => <input id={id} type="time" value={f.studyTo} onChange={(e) => u("studyTo", e.target.value)} />}</Field></div>
+      <p className="hint-text">With study hours (and a school or coaching timetable, on the Plan page), each day's plan fits the time you really have, and items get suggested times.</p>
       <div className="row"><Field label="Quiet hours start (optional)">{(id) => <input id={id} type="time" value={f.quietStart} onChange={(e) => u("quietStart", e.target.value)} />}</Field><Field label="Quiet hours end">{(id) => <input id={id} type="time" value={f.quietEnd} onChange={(e) => u("quietEnd", e.target.value)} />}</Field></div>
       <fieldset className="options"><legend>Accessibility preferences (optional)</legend>
         {[["largeText", "Larger text"], ["reducedMotion", "Reduce motion"], ["highContrast", "Higher contrast"], ["textFirst", "Text-first, lighter pages"]].map(([k, t]) => <label key={k} className="opt" style={{ maxWidth: "24rem" }}><input type="checkbox" checked={!!f.accessibility[k]} onChange={(e) => u("accessibility", { ...f.accessibility, [k]: e.target.checked })} /><span>{t}</span></label>)}
@@ -70,28 +75,31 @@ export function DiagnosticPage() {
 
 // ------------------------------------------------------------------ today's plan
 function ItemRow({ it, onChanged }: { it: any; onChanged(): void }) {
+  const { t } = useI18n();
   const [mode, setMode] = useState<"" | "SKIP" | "MOVE_TOMORROW" | "CHANGE_MINUTES">(""); const [reason, setReason] = useState(""); const [mins, setMins] = useState("15"); const [err, setErr] = useState<unknown>();
   const act = async (action: string) => { setErr(undefined); try { await post(`/plan/items/${it.id}/override`, { action, reason, minutes: Number(mins) }); setMode(""); setReason(""); onChanged(); } catch (x) { setErr(x); } };
   const link = it.kind === "LESSON" ? `/lessons/${it.ref}` : it.kind === "TEST" ? "/tests" : `/practice?concept=${encodeURIComponent(it.ref)}`;
   return (
     <li style={{ display: "block", opacity: it.status === "PLANNED" ? 1 : 0.7 }}>
       <div className="row" style={{ justifyContent: "space-between" }}>
-        <div style={{ maxWidth: "40rem" }}><span className="tag neutral">{KIND[it.kind]}</span> <span className="title">{it.title}</span> <span className="small muted">{it.minutes} min</span>
-          <div className="small">{it.why}</div>{it.overrideReason ? <div className="small muted">Changed: {it.overrideReason}</div> : null}</div>
-        {it.status === "PLANNED" ? <div className="row"><Link className="btn quiet" to={link}>Open</Link><button className="btn quiet" onClick={() => act("DONE")}>Mark done</button>
-          <button className="btn quiet" onClick={() => setMode("SKIP")}>Skip</button><button className="btn quiet" onClick={() => setMode("MOVE_TOMORROW")}>Tomorrow</button><button className="btn quiet" onClick={() => setMode("CHANGE_MINUTES")}>Change time</button></div>
-          : <span className={"tag " + (it.status === "DONE" ? "ok" : "neutral")}>{it.status === "DONE" ? "Done" : it.status === "SKIPPED" ? "Skipped" : "Moved"}</span>}
+        <div style={{ maxWidth: "40rem" }}><span className="tag neutral">{t(KIND[it.kind])}</span> <span className="title">{it.title}</span> <span className="small muted">{t("plan.minutes", { n: it.minutes })}{it.startTime ? " · " + t("plan.at", { time: it.startTime }) : ""}</span>
+          <div className="small">{it.why}</div>{it.overrideReason ? <div className="small muted">{t("plan.changed")} {it.overrideReason}</div> : null}</div>
+        {it.status === "PLANNED" ? <div className="row"><Link className="btn quiet" to={link}>{t("plan.open")}</Link><button className="btn quiet" onClick={() => act("DONE")}>{t("plan.markDone")}</button>
+          <button className="btn quiet" onClick={() => setMode("SKIP")}>{t("plan.skip")}</button><button className="btn quiet" onClick={() => setMode("MOVE_TOMORROW")}>{t("plan.tomorrow")}</button><button className="btn quiet" onClick={() => setMode("CHANGE_MINUTES")}>{t("plan.changeTime")}</button></div>
+          : <span className={"tag " + (it.status === "DONE" ? "ok" : "neutral")}>{it.status === "DONE" ? t("plan.done") : it.status === "SKIPPED" ? t("plan.skipped") : t("plan.moved")}</span>}
       </div>
       {mode ? <div className="field" style={{ marginTop: ".5rem" }}>
-        {mode === "CHANGE_MINUTES" ? <><label htmlFor={`m-${it.id}`}>New length in minutes (5-120)</label><input id={`m-${it.id}`} type="text" inputMode="numeric" value={mins} onChange={(e) => setMins(e.target.value)} style={{ maxWidth: "6rem" }} /></> : null}
-        <label htmlFor={`r-${it.id}`}>Why? (a few words; kept in your plan history)</label><input id={`r-${it.id}`} type="text" value={reason} onChange={(e) => setReason(e.target.value)} style={{ maxWidth: "26rem" }} />
-        <div className="row" style={{ marginTop: ".5rem" }}><button className="btn" disabled={reason.trim().length < 5} onClick={() => act(mode)}>Confirm</button><button className="btn quiet" onClick={() => setMode("")}>Cancel</button></div></div> : null}
+        {mode === "CHANGE_MINUTES" ? <><label htmlFor={`m-${it.id}`}>{t("plan.newLength")}</label><input id={`m-${it.id}`} type="text" inputMode="numeric" value={mins} onChange={(e) => setMins(e.target.value)} style={{ maxWidth: "6rem" }} /></> : null}
+        <label htmlFor={`r-${it.id}`}>{t("plan.why")}</label><input id={`r-${it.id}`} type="text" value={reason} onChange={(e) => setReason(e.target.value)} style={{ maxWidth: "26rem" }} />
+        <div className="row" style={{ marginTop: ".5rem" }}><button className="btn" disabled={reason.trim().length < 5} onClick={() => act(mode)}>{t("plan.confirm")}</button><button className="btn quiet" onClick={() => setMode("")}>{t("common.cancel")}</button></div></div> : null}
       <ErrorNote error={err} />
     </li>
   );
 }
 
 export function PlanPage() {
+  const { t } = useI18n();
+  const [tab, setTab] = useState<"today" | "calendar" | "timetable">("today");
   const [prof, pe, reloadProf] = useLoad(() => get<any>("/me/study-profile"), []);
   const [plan, e, reload] = useLoad(() => (prof?.onboarded ? get<any>("/plan/today") : Promise.resolve(null)), [prof?.onboarded]);
   const [diag] = useLoad(() => (prof?.onboarded ? get<any>("/diagnostic") : Promise.resolve(null)), [prof?.onboarded]);
@@ -100,28 +108,36 @@ export function PlanPage() {
   const [editing, setEditing] = useState(false);
   if (pe) return <ErrorNote error={pe} />;
   if (!prof) return <Loading />;
-  if (!prof.onboarded || editing) return <div className="page"><h1>Plan</h1><ProfileForm initial={prof.onboarded ? prof : undefined} onSaved={() => { setEditing(false); reloadProf(); }} /></div>;
+  if (!prof.onboarded || editing) return <div className="page"><h1>{t("plan.title")}</h1><ProfileForm initial={prof.onboarded ? prof : undefined} onSaved={() => { setEditing(false); reloadProf(); }} /></div>;
+  const tabs: ["today" | "calendar" | "timetable", string][] = [["today", t("plan.tabToday")], ["calendar", t("plan.calendar")], ["timetable", t("plan.timetable")]];
+  if (tab !== "today") return (
+    <div className="page"><h1>{t("plan.title")}</h1>
+      <Tabs<"today" | "calendar" | "timetable"> label={t("plan.title")} tabs={tabs} value={tab} onChange={setTab} />
+      {tab === "calendar" ? <PlanCalendar /> : <TimetableEditor />}
+    </div>);
   return (
-    <div className="page"><h1>Today</h1>
-      <p className="lede">A realistic plan for today, built from your profile, what is due for revision and where you need repair. It keeps breaks and never counts streaks.</p>
+    <div className="page"><h1>{t("plan.tabToday")}</h1>
+      <Tabs<"today" | "calendar" | "timetable"> label={t("plan.title")} tabs={tabs} value={tab} onChange={setTab} />
+      <p className="lede">{t("plan.lede")}</p>
       <ErrorNote error={e} />
-      {diag && !diag.complete ? <div className="notice"><p>Take the <Link to="/diagnostic">baseline check</Link> ({diag.done} of {diag.total} topics) so the plan knows where to start.</p></div> : null}
-      {!plan ? <Loading what="Building today's plan" /> : (
+      {diag && !diag.complete ? <div className="notice"><p><Link to="/diagnostic">{t("plan.baseline")}</Link> ({t("plan.baselineCount", { done: diag.done, total: diag.total })})</p></div> : null}
+      {!plan ? <Loading what={t("common.loading")} /> : (
         <>
           {plan.messages.map((m: string, i: number) => <div key={i} className="notice"><p>{m}</p></div>)}
-          <p className="small muted">About {plan.dailyMinutes} minutes a day; {plan.usableMinutes} planned after breaks. Planned today: {plan.plannedMinutes} minutes plus about {plan.breakMinutes} minutes of breaks.{plan.daysToExam != null ? ` Days to your exam date: ${plan.daysToExam}. ${plan.examDateNote}` : ""}</p>
-          {plan.items.length === 0 ? <p className="empty">Nothing is planned. Choose a lesson or topic you like. {plan.note}</p> :
+          <p className="small muted">{t("plan.budget", { daily: plan.dailyMinutes, usable: plan.usableMinutes, planned: plan.plannedMinutes, breaks: plan.breakMinutes })}{plan.daysToExam != null ? " " + t("plan.daysToExam", { n: plan.daysToExam }) + " " + plan.examDateNote : ""}</p>
+          {plan.items.length === 0 ? <p className="empty">{t("plan.nothing")} {plan.note}</p> :
             <ul className="list">{plan.items.map((it: any) => <ItemRow key={it.id} it={it} onChanged={reload} />)}</ul>}
-          {plan.deferred.length ? <details className="check"><summary>{plan.deferred.length} more item(s) did not fit today</summary><ul>{plan.deferred.map((d: any, i: number) => <li key={i}>{d.title} ({d.minutes} min). {d.why}</li>)}</ul></details> : null}
-          <p className="small muted">Plan rules: {plan.algorithmVersion}. {plan.note}</p>
+          {plan.deferred.length ? <details className="check"><summary>{t("plan.deferred", { n: plan.deferred.length })}</summary><ul>{plan.deferred.map((d: any, i: number) => <li key={i}>{d.title} ({d.minutes} min). {d.why}</li>)}</ul></details> : null}
+          <p className="small muted">{t("plan.rules")} {plan.algorithmVersion}. {plan.note}</p>
         </>)}
-      <h2>Due for revision</h2>
-      {!rev ? <Loading /> : rev.items.length === 0 ? <p className="empty">Nothing yet. After you answer practice questions, topics come back here at growing intervals ({rev.intervalsDays} days).</p> :
-        <ul className="list">{rev.items.map((r: any) => <li key={r.conceptCode}><div style={{ maxWidth: "38rem" }}><div className="title">{r.title}</div><div className="small muted">{r.why}</div></div><div className="row"><span className={"tag " + (r.overdue ? "demo" : "neutral")}>{r.overdue ? "Due now" : "Due " + new Date(r.dueAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</span><Link className="btn quiet" to={`/practice?concept=${encodeURIComponent(r.conceptCode)}`}>Practise</Link></div></li>)}</ul>}
-      <h2>This week</h2>
-      {week ? <div className="table-wrap"><table><thead><tr><th scope="col">Day</th><th className="num" scope="col">Planned minutes</th><th scope="col">Items</th></tr></thead>
-        <tbody>{week.days.map((d: any) => <tr key={d.date}><th scope="row">{new Date(d.date + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}</th><td className="num">{d.plannedMinutes}</td><td>{d.items.length ? d.items.map((i: any) => i.title).join("; ") : <span className="muted">Not planned yet (made on the day)</span>}</td></tr>)}</tbody></table></div> : <Loading />}
-      <p style={{ marginTop: "1rem" }}><button className="btn quiet" onClick={() => setEditing(true)}>Edit study profile</button></p>
+      <h2>{t("plan.dueRevision")}</h2>
+      {!rev ? <Loading /> : rev.items.length === 0 ? <p className="empty">{t("plan.noRevision", { days: rev.intervalsDays })}</p> :
+        <ul className="list">{rev.items.map((r: any) => <li key={r.conceptCode}><div style={{ maxWidth: "38rem" }}><div className="title">{r.title}</div><div className="small muted">{r.why}</div></div><div className="row"><span className={"tag " + (r.overdue ? "demo" : "neutral")}>{r.overdue ? t("plan.dueNow") : t("plan.dueOn", { date: new Date(r.dueAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" }) })}</span><Link className="btn quiet" to={`/practice?concept=${encodeURIComponent(r.conceptCode)}`}>{t("plan.practise")}</Link></div></li>)}</ul>}
+      <h2>{t("plan.week")}</h2>
+      {week ? <><div className="table-wrap"><table><thead><tr><th scope="col">{t("plan.day")}</th><th className="num" scope="col">{t("plan.plannedMinutes")}</th><th scope="col">{t("plan.items")}</th></tr></thead>
+        <tbody>{week.days.map((d: any) => <tr key={d.date}><th scope="row">{new Date(d.date + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}{d.forecast ? <> <span className="tag neutral">{t("plan.forecast")}</span></> : null}</th><td className="num">{d.plannedMinutes}</td><td>{d.items.length ? d.items.map((i: any) => i.title).join("; ") : <span className="muted">{t("plan.nothingThatDay")}</span>}</td></tr>)}</tbody></table></div>
+        <p className="small muted">{week.forecastNote}</p></> : <Loading />}
+      <p style={{ marginTop: "1rem" }}><button className="btn quiet" onClick={() => setEditing(true)}>{t("plan.editProfile")}</button></p>
       <Outcomes />
     </div>
   );

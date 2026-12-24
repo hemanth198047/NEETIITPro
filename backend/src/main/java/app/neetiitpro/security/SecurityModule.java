@@ -23,6 +23,8 @@ public final class SecurityModule {
   public void register(Http http) {
     http.route("POST", "/api/v1/auth/forgot", this::forgot);
     http.route("POST", "/api/v1/auth/reset", this::reset);
+    http.route("POST", "/api/v1/me/email/verify-request", this::verifyRequest);
+    http.route("POST", "/api/v1/auth/verify-email", this::verifyEmail);
     http.route("GET", "/api/v1/me/security", this::mySecurity);
     http.route("POST", "/api/v1/me/mfa/setup", this::mfaSetup);
     http.route("POST", "/api/v1/me/mfa/enable", this::mfaEnable);
@@ -53,13 +55,50 @@ public final class SecurityModule {
     return generic;
   }
 
+  // ------------------------------------------------------------------ ID-06: email address verification
+  /** Sends a single-use link (24 hours, at most 3 an hour) to the signed-in user's own address. */
+  private Object verifyRequest(Http.Ctx ctx) throws Exception {
+    var p = id.require(ctx);
+    String[] mail = db.tx(c -> {
+      var u = Db.one(c, "SELECT email, email_verified_at FROM users WHERE id = ?", p.userId()).orElseThrow();
+      if (u.get("email_verified_at") != null) return new String[]{"VERIFIED"};
+      if (Db.one(c, "SELECT count(*) AS n FROM email_verifications WHERE user_id = ? AND created_at > now() - interval '1 hour'", p.userId()).orElseThrow().integer("n") >= 3)
+        throw new ApiException(429, "TOO_MANY_LINKS", "We have sent 3 links in the last hour. Check your inbox and spam folder, or try again later.");
+      byte[] raw = new byte[32]; RNG.nextBytes(raw); String token = Base64.getUrlEncoder().withoutPadding().encodeToString(raw);
+      Db.update(c, "INSERT INTO email_verifications(token_hash, user_id, email, expires_at) VALUES (?,?,?,?)", IdentityModule.sha256(token), p.userId(), u.str("email"), Instant.now().plus(Duration.ofHours(24)));
+      Db.update(c, "INSERT INTO security_events(user_id, kind, ip) VALUES (?, 'EMAIL_VERIFICATION_SENT', ?)", p.userId(), ctx.remoteIp());
+      return new String[]{u.str("email"), SecurityPolicy.publicUrl + "/verify-email?token=" + token};
+    });
+    if (mail[0].equals("VERIFIED")) return Json.obj().put("verified", true).put("message", "Your email address is already verified.");
+    notify(mail[0], "Confirm your NEETIITPro email address", "Open this link within 24 hours to confirm that this address is yours:\n" + mail[1] + "\n\nIf you did not ask for this, ignore this message.");
+    return Json.obj().put("verified", false).put("sent", true).put("message", "We sent a link to " + mail[0] + ". It works for 24 hours.")
+        .put("deliveryNote", email.real() ? null : "This installation has no real email service, so the message was only recorded (development).");
+  }
+
+  /** Public: the link proves the person controls the mailbox. Works only while the account still has that address. */
+  private Object verifyEmail(Http.Ctx ctx) throws Exception {
+    String token = ctx.body().path("token").asText("");
+    return db.tx(c -> {
+      var r = Db.one(c, "SELECT * FROM email_verifications WHERE token_hash = ? AND used_at IS NULL AND expires_at > now() FOR UPDATE", IdentityModule.sha256(token))
+          .orElseThrow(() -> new ApiException(400, "VERIFY_LINK_INVALID", "This link is not valid any more. Sign in and ask for a new one."));
+      UUID uid = r.uuid("user_id");
+      var u = Db.one(c, "SELECT email, tenant_id FROM users WHERE id = ? AND status = 'ACTIVE'", uid).orElseThrow(() -> new ApiException(400, "VERIFY_LINK_INVALID", "This link is not valid any more."));
+      if (!u.str("email").equalsIgnoreCase(r.str("email"))) throw new ApiException(400, "VERIFY_LINK_INVALID", "The account's address has changed since this link was sent. Ask for a new one.");
+      Db.update(c, "UPDATE email_verifications SET used_at = now() WHERE user_id = ? AND used_at IS NULL", uid);
+      Db.update(c, "UPDATE users SET email_verified_at = coalesce(email_verified_at, now()) WHERE id = ?", uid);
+      Db.update(c, "INSERT INTO security_events(user_id, kind, ip) VALUES (?, 'EMAIL_VERIFIED', ?)", uid, ctx.remoteIp());
+      Db.audit(c, u.uuid("tenant_id"), uid, "auth.email_verified", "USER", uid.toString(), null);
+      return Json.obj().put("verified", true).put("message", "Thank you. Your email address is confirmed.");
+    });
+  }
+
   private Object reset(Http.Ctx ctx) throws Exception {
     String token = ctx.body().path("token").asText(""), next = ctx.body().path("newPassword").asText("");
     if (!strong(next)) throw ApiException.badRequest("The new password needs at least 10 characters including a letter and a number");
     String[] who = db.tx(c -> {
       var r = Db.one(c, "SELECT * FROM password_resets WHERE token_hash = ? AND used_at IS NULL AND expires_at > now() FOR UPDATE", IdentityModule.sha256(token)).orElseThrow(() -> new ApiException(400, "RESET_LINK_INVALID", "This reset link is not valid any more. Ask for a new one."));
       UUID uid = r.uuid("user_id");
-      Db.update(c, "UPDATE users SET password_hash = ?, must_change_password = false WHERE id = ?", PasswordHasher.hash(next), uid);
+      Db.update(c, "UPDATE users SET password_hash = ?, must_change_password = false, email_verified_at = coalesce(email_verified_at, now()) WHERE id = ?", PasswordHasher.hash(next), uid); // the link reached the mailbox, which proves the address
       Db.update(c, "UPDATE password_resets SET used_at = now() WHERE user_id = ? AND used_at IS NULL", uid); // every outstanding link dies with this one
       int revoked = Db.update(c, "UPDATE sessions SET revoked_at = now() WHERE user_id = ? AND revoked_at IS NULL", uid);
       Db.update(c, "INSERT INTO security_events(user_id, kind, ip, detail) VALUES (?, 'PASSWORD_RESET', ?, ?)", uid, ctx.remoteIp(), revoked + " session(s) signed out");

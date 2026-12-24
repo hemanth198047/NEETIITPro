@@ -87,7 +87,7 @@ export function AiAdminCard() {
   if (e) return <ErrorNote error={e} />;
   if (!d) return <Loading />;
   const s = f ?? d.settings; const set = (k: string, v: any) => { setF({ ...s, [k]: v }); setSaved(false); };
-  const save = async () => { setErr(undefined); try { await put("/admin/ai", { enabled: s.enabled, tutor: s.tutor, doubtAssist: s.doubtAssist, planExplain: s.planExplain, dailyUserLimit: Number(s.dailyUserLimit), monthlyBudgetMicros: Number(s.monthlyBudgetMicros) }); setSaved(true); reload(); } catch (x) { setErr(x); } };
+  const save = async () => { setErr(undefined); try { await put("/admin/ai", { enabled: s.enabled, tutor: s.tutor, doubtAssist: s.doubtAssist, planExplain: s.planExplain, authoring: !!s.authoring, dailyUserLimit: Number(s.dailyUserLimit), monthlyBudgetMicros: Number(s.monthlyBudgetMicros) }); setSaved(true); reload(); } catch (x) { setErr(x); } };
   const u = d.usageThisMonth;
   return (
     <section aria-labelledby="aia-h"><h2 id="aia-h">AI helpers</h2>
@@ -95,7 +95,7 @@ export function AiAdminCard() {
       <p>Installation: provider <strong>{d.platform.provider}</strong>{d.platform.usesExternalModel ? " (external AI service)" : " (no external model)"}. {d.platform.blockedText ? <span className="tag bad">{d.platform.blockedText}</span> : <span className="tag ok">Available</span>}</p>
       <label className="opt" style={{ maxWidth: "28rem" }}><input type="checkbox" checked={s.enabled} onChange={(ev) => set("enabled", ev.target.checked)} /><span>Turn AI helpers on for this institute</span></label>
       <fieldset className="options"><legend>Which helpers</legend>
-        {[["tutor", "Hint-first tutor for students"], ["planExplain", "Plan explanations for students"], ["doubtAssist", "Suggestions for teachers answering doubts (drafts only)"]].map(([k, l]) => <label key={k} className="opt" style={{ maxWidth: "34rem" }}><input type="checkbox" checked={s[k]} onChange={(ev) => set(k, ev.target.checked)} /><span>{l}</span></label>)}</fieldset>
+        {[["tutor", "Hint-first tutor for students"], ["planExplain", "Plan explanations for students"], ["doubtAssist", "Suggestions for teachers answering doubts (drafts only)"], ["authoring", "Drafts for content authors: machine translations and draft questions (never published without review)"]].map(([k, l]) => <label key={k} className="opt" style={{ maxWidth: "34rem" }}><input type="checkbox" checked={s[k]} onChange={(ev) => set(k, ev.target.checked)} /><span>{l}</span></label>)}</fieldset>
       <div className="row"><div className="field"><label htmlFor="ai-lim">Most helper requests per person per day</label><input id="ai-lim" type="text" inputMode="numeric" value={s.dailyUserLimit} onChange={(ev) => set("dailyUserLimit", ev.target.value)} style={{ maxWidth: "8rem" }} /></div>
         <div className="field"><label htmlFor="ai-bud">Monthly budget (millionths of the cost unit)</label><input id="ai-bud" type="text" inputMode="numeric" value={s.monthlyBudgetMicros} onChange={(ev) => set("monthlyBudgetMicros", ev.target.value)} style={{ maxWidth: "14rem" }} /></div></div>
       <button className="btn" onClick={save}>Save AI settings</button>{saved ? <span role="status" className="small"> Saved.</span> : null}<ErrorNote error={err} />

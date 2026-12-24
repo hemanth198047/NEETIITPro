@@ -140,7 +140,7 @@ public final class StudioModule {
   }
 
   // ------------------------------------------------------------------ question authoring
-  static List<String> problems(Connection c, JsonNode q) throws Exception {
+  public static List<String> problems(Connection c, JsonNode q) throws Exception {
     List<String> e = new ArrayList<>();
     String qtype = q.path("qtype").asText("");
     if (!List.of("SINGLE", "MULTI", "NUMERIC").contains(qtype)) e.add("qtype must be SINGLE, MULTI or NUMERIC");
@@ -206,6 +206,8 @@ public final class StudioModule {
         throw new ApiException(400, "INVALID_QUESTION", "passageId: no passage of this subject that you may use");
       String qid = createQuestionRow(c, p, q, thirdParty ? "ATTESTED_PENDING_REVIEW" : "ORIGINAL",
           ctx.body().path("license").asText(thirdParty ? "Third-party (pending rights review)" : "CC BY-NC-SA 4.0 (original)"), thirdParty ? source : null);
+      if (ctx.body().path("aiDraft").asBoolean(false)) // AI-02: started from an AI draft; recorded so reviewers and launch gates can see it
+        Db.update(c, "UPDATE content_items SET provenance = 'AI_DRAFT' WHERE item_type = 'QUESTION' AND item_id = ?", qid);
       ObjectNode out = ContentModule.itemJson(content.ownedItem(c, p, "QUESTION", qid, false), p);
       out.set("duplicateWarnings", findDuplicates(c, p, q.get("stem").asText(), qid));
       ctx.status(201);

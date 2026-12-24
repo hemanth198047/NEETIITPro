@@ -1,35 +1,4 @@
-/* NEETIITPro design tokens. Mirrors packages/design-tokens/tokens.json (shared with mobile). */
-:root {
-  --paper: #f6f8f9;
-  --surface: #ffffff;
-  --ink: #1a2530;
-  --ink-2: #4a5866;
-  --rule: #d6dee4;
-  --grid: #e9eef1;
-  --teal: #0e5c61;
-  --teal-ink: #ffffff;
-  --teal-soft: #e3f0f0;
-  --marigold: #8a5a00;       /* text-safe marigold (AA on white) */
-  --marigold-soft: #fbefd5;
-  --ok: #24693e;
-  --ok-soft: #e4f2e8;
-  --bad: #a3302f;
-  --bad-soft: #f8e6e5;
-  --focus: #1b6fd1;
-  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-  --r-sm: 4px;
-  --r-md: 10px;
-  --measure: 70ch;
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #12191f; --surface: #182229; --ink: #e6edf2; --ink-2: #a9b7c2; --rule: #2d3a44; --grid: #1d2830;
-    --teal: #5fb7b9; --teal-ink: #08282a; --teal-soft: #173a3c; --marigold: #e8b44a; --marigold-soft: #3a2e14;
-    --ok: #7fcf98; --ok-soft: #173325; --bad: #f0928f; --bad-soft: #3d1d1c; --focus: #7db4ff;
-  }
-}
+@import "./tokens.css"; /* ARC-03: colours, radii and fonts are generated from packages/design-tokens/tokens.json */
 
 * { box-sizing: border-box; }
 html { font-size: 100%; -webkit-text-size-adjust: 100%; }
@@ -199,13 +168,7 @@ dialog::backdrop { background: rgb(0 0 0 / .4); }
 /* ------------------------------------------------------------- saved accessibility preferences (set on <html> from the study profile) */
 html[data-large-text="1"] { font-size: 125%; }
 html[data-reduced-motion="1"] * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-html[data-high-contrast="1"] {
-  --ink: #000000; --ink-2: #1f2933; --rule: #4a5866; --grid: #dfe6ea; --paper: #ffffff; --surface: #ffffff; --teal: #07393c; --marigold: #5c3b00; --ok: #14502b; --bad: #7c1f1e;
-}
 html[data-high-contrast="1"] .btn.quiet, html[data-high-contrast="1"] .opt, html[data-high-contrast="1"] input, html[data-high-contrast="1"] select, html[data-high-contrast="1"] textarea { border-width: 2px; }
-@media (prefers-color-scheme: dark) {
-  html[data-high-contrast="1"] { --ink: #ffffff; --ink-2: #e6edf2; --rule: #a9b7c2; --paper: #000000; --surface: #0b1115; --teal: #8fe0e2; --marigold: #ffd37a; --ok: #9be7b1; --bad: #ffaaa8; }
-}
 
 /* ---- shared panels used by study tools, operations and community screens ---- */
 .card { border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--surface); padding: 1rem 1.25rem; margin: 0 0 1rem; }
@@ -246,3 +209,11 @@ html[data-high-contrast="1"] .btn.quiet, html[data-high-contrast="1"] .opt, html
 .bilingual .en { border-left: 1px solid var(--rule); padding-left: 1rem; color: var(--ink); }
 @media (max-width: 720px) { .bilingual { grid-template-columns: 1fr; } .bilingual .en { border-left: 0; border-top: 1px solid var(--rule); padding: .5rem 0 0; } }
 button.linkish { background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* ---- plan calendar (LRN-01/03) ---- */
+.cal-day h3 { margin: 0 0 .25rem; font: 600 1rem var(--sans); }
+.cal-list { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .35rem; }
+.cal-list li { padding: .45rem .6rem; border-radius: var(--r-sm); border: 1px solid var(--rule); background: var(--surface); }
+.cal-list li.busy { background: var(--grid); color: var(--ink); }
+.cal-list li.slot { border-left: 4px solid var(--teal); }
+.cal-list .time { font: 600 .9rem var(--sans); font-variant-numeric: tabular-nums; margin-right: .35rem; }

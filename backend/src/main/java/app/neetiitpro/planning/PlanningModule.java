@@ -38,6 +38,14 @@ public final class PlanningModule {
     http.route("GET", "/api/v1/revision", this::revision);
     http.route("GET", "/api/v1/plan/today", this::planToday);
     http.route("GET", "/api/v1/plan/week", this::planWeek);
+    http.route("GET", "/api/v1/plan/calendar", this::calendar);
+    http.route("GET", "/api/v1/plan/calendar.ics", this::calendarIcs);
+    http.route("POST", "/api/v1/plan/items/{iid}/schedule", this::schedule);
+    http.route("GET", "/api/v1/me/timetable", this::timetable);
+    http.route("POST", "/api/v1/me/timetable", this::addTimetable);
+    http.route("DELETE", "/api/v1/me/timetable/{tid}", this::deleteTimetable);
+    http.route("POST", "/api/v1/me/calendar-blocks", this::addBlock);
+    http.route("DELETE", "/api/v1/me/calendar-blocks/{bid}", this::deleteBlock);
     http.route("POST", "/api/v1/plan/items/{iid}/override", ctx -> override(ctx, false));
     http.route("POST", "/api/v1/teacher/plan/items/{iid}/override", ctx -> override(ctx, true));
     http.route("GET", "/api/v1/notebook", this::notebook);
@@ -62,6 +70,7 @@ public final class PlanningModule {
     n.put("preferredLanguage", r.str("preferred_language")); n.put("weeklyStudyHours", r.integer("weekly_study_hours")); n.put("studyDaysPerWeek", r.integer("study_days_per_week"));
     n.put("goalNote", r.str("goal_note")); n.put("targetExamDate", r.str("target_exam_date")); n.put("quietStart", r.str("quiet_start")); n.put("quietEnd", r.str("quiet_end"));
     n.set("accessibility", r.json("accessibility"));
+    n.put("studyFrom", r.get("study_from") == null ? null : r.get("study_from").toString().substring(0, 5)).put("studyTo", r.get("study_to") == null ? null : r.get("study_to").toString().substring(0, 5));
     return n;
   }
 
@@ -82,15 +91,20 @@ public final class PlanningModule {
     LocalTime qs = null, qe = null;
     try { if (b.hasNonNull("quietStart")) qs = LocalTime.parse(b.get("quietStart").asText()); if (b.hasNonNull("quietEnd")) qe = LocalTime.parse(b.get("quietEnd").asText()); } catch (Exception e) { throw ApiException.badRequest("quiet hours must be HH:mm"); }
     ObjectNode acc = Json.obj(); for (String k : List.of("largeText", "reducedMotion", "highContrast", "textFirst")) acc.put(k, b.path("accessibility").path(k).asBoolean(false));
-    final LocalDate examF = exam; final LocalTime qsF = qs, qeF = qe;
+    LocalTime sf = null, st = null; // LRN-01: the hours the student usually studies (optional; both or neither)
+    try { if (b.hasNonNull("studyFrom")) sf = LocalTime.parse(b.get("studyFrom").asText()); if (b.hasNonNull("studyTo")) st = LocalTime.parse(b.get("studyTo").asText()); } catch (Exception e) { throw ApiException.badRequest("study hours must be HH:mm"); }
+    if ((sf == null) != (st == null) || (sf != null && !st.isAfter(sf))) throw ApiException.badRequest("Give both studyFrom and studyTo, with the end after the start (or neither)");
+    final LocalDate examF = exam; final LocalTime qsF = qs, qeF = qe, sfF = sf, stF = st;
     return db.tx(c -> {
       Db.update(c, """
-          INSERT INTO student_profiles(user_id, exam_track, target_year, class_level, preferred_language, weekly_study_hours, study_days_per_week, goal_note, target_exam_date, quiet_start, quiet_end, accessibility, onboarded_at)
-          VALUES (?,?,?,?,?,?,?,?,?,?,?,?::jsonb, now())
+          INSERT INTO student_profiles(user_id, exam_track, target_year, class_level, preferred_language, weekly_study_hours, study_days_per_week, goal_note, target_exam_date, quiet_start, quiet_end, accessibility, study_from, study_to, onboarded_at)
+          VALUES (?,?,?,?,?,?,?,?,?,?,?,?::jsonb,?,?, now())
           ON CONFLICT (user_id) DO UPDATE SET exam_track = EXCLUDED.exam_track, target_year = EXCLUDED.target_year, class_level = EXCLUDED.class_level, preferred_language = EXCLUDED.preferred_language,
             weekly_study_hours = EXCLUDED.weekly_study_hours, study_days_per_week = EXCLUDED.study_days_per_week, goal_note = EXCLUDED.goal_note, target_exam_date = EXCLUDED.target_exam_date,
-            quiet_start = EXCLUDED.quiet_start, quiet_end = EXCLUDED.quiet_end, accessibility = EXCLUDED.accessibility, onboarded_at = COALESCE(student_profiles.onboarded_at, now())""",
-          p.userId(), track, year, cls, lang, hours, days, goal, examF == null ? null : java.sql.Date.valueOf(examF), qsF == null ? null : java.sql.Time.valueOf(qsF), qeF == null ? null : java.sql.Time.valueOf(qeF), acc);
+            quiet_start = EXCLUDED.quiet_start, quiet_end = EXCLUDED.quiet_end, accessibility = EXCLUDED.accessibility, study_from = EXCLUDED.study_from, study_to = EXCLUDED.study_to,
+            onboarded_at = COALESCE(student_profiles.onboarded_at, now())""",
+          p.userId(), track, year, cls, lang, hours, days, goal, examF == null ? null : java.sql.Date.valueOf(examF), qsF == null ? null : java.sql.Time.valueOf(qsF), qeF == null ? null : java.sql.Time.valueOf(qeF), acc,
+          sfF == null ? null : java.sql.Time.valueOf(sfF), stF == null ? null : java.sql.Time.valueOf(stF));
       Db.audit(c, p.tenantId(), p.userId(), "profile.update", "USER", p.userId().toString(), Json.obj().put("track", track));
       return profileJson(Db.one(c, "SELECT * FROM student_profiles WHERE user_id = ?", p.userId()).orElseThrow());
     });
@@ -173,7 +187,7 @@ public final class PlanningModule {
     ObjectNode out = Json.obj(); ArrayNode items = out.putArray("items"); int used = 0;
     for (var r : Db.query(c, "SELECT * FROM plan_items WHERE user_id = ? AND plan_date = ? ORDER BY id", p.userId(), date)) {
       ObjectNode n = items.addObject(); n.put("id", ((Number) r.get("id")).longValue()); n.put("kind", r.str("kind")); n.put("ref", r.str("ref")); n.put("title", r.str("title")); n.put("minutes", r.integer("minutes"));
-      n.put("status", r.str("status")); n.put("why", r.str("why")); if (r.get("evidence") != null) n.set("evidence", r.json("evidence")); n.put("overrideReason", r.str("override_reason"));
+      n.put("status", r.str("status")); n.put("why", r.str("why")); n.put("startTime", r.get("start_time") == null ? null : r.get("start_time").toString().substring(0, 5)); if (r.get("evidence") != null) n.set("evidence", r.json("evidence")); n.put("overrideReason", r.str("override_reason"));
       if (r.str("status").equals("PLANNED") || r.str("status").equals("DONE")) used += r.integer("minutes");
     }
     out.put("date", date.toString()); out.put("plannedMinutes", used); out.put("breakMinutes", (used / 25) * 5); out.put("algorithmVersion", PLANNER_VERSION);
@@ -199,6 +213,8 @@ public final class PlanningModule {
         Instant lastActive = lastActivity(c, p.userId());
         boolean returning = lastActive != null && Duration.between(lastActive, now).toDays() >= 3 && date.equals(LocalDate.now(IST));
         double budget = rest ? 0 : daily * 0.85 * (returning ? 0.6 : 1.0); // 15% of the day is kept for breaks
+        Integer free = freeMinutes(c, p.userId(), prof, date); // school, coaching and one-off blocks leave less time on some days
+        if (free != null && !rest && free * 0.85 < budget) { budget = Math.max(0, free * 0.85); messages.add("Your timetable leaves about " + free + " free minutes in your study hours today, so the plan is shorter."); }
         if (returning) messages.add("Welcome back. It has been a few days, so today is a lighter day. There is nothing to catch up on with a penalty.");
         if (rest) { messages.add("Today is one of your rest days. One optional light revision is suggested; skip it freely."); budget = 15; }
         // carry unfinished work forward (at most 2 items; the rest is simply dropped, never piled on)
@@ -207,34 +223,7 @@ public final class PlanningModule {
           Db.update(c, "UPDATE plan_items SET status = 'MOVED', updated_at = now() WHERE id = ?", ((Number) old.get("id")).longValue());
           if (carried < 2 && usedMin + old.integer("minutes") <= budget && insert(c, p, date, new Cand(old.str("kind"), old.str("ref"), old.str("title"), old.integer("minutes"), "Carried over from " + old.get("plan_date") + "; it was not finished, which is fine."))) { carried++; usedMin += old.integer("minutes"); }
         }
-        Map<String, String> titles = conceptTitles(c);
-        var ev = ProgressModule.evidence(c, p.userId());
-        List<Cand> cands = new ArrayList<>();
-        int rev = 0;
-        for (Due d : dueList(ev, now)) {
-          if (rev >= 4 || d.dueAt().isAfter(date.plusDays(1).atStartOfDay(IST).toInstant())) continue;
-          cands.add(new Cand("REVISION", d.concept(), "Revise: " + titles.getOrDefault(d.concept(), d.concept()), 12, d.why())); rev++;
-        }
-        Set<String> repaired = new HashSet<>(); int rep = 0;
-        for (var e : ev.entrySet()) {
-          var a = MasteryRules.assess(e.getValue(), now);
-          boolean baselineWrong = a.state() == MasteryRules.State.INSUFFICIENT_EVIDENCE && a.weightedScore() == 0;
-          if (!(a.state() == MasteryRules.State.NEEDS_REPAIR || baselineWrong) || rep >= 2) continue;
-          String target = e.getKey(); String why = baselineWrong ? "Your first question here was wrong; more practice will show whether this is a real gap." : a.explanation();
-          for (var pr : Db.query(c, "SELECT prerequisite_code FROM concept_prerequisites WHERE concept_code = ?", target)) { // fix the foundation first
-            var pe = ev.get(pr.str("prerequisite_code"));
-            if (pe != null && MasteryRules.assess(pe, now).state() == MasteryRules.State.NEEDS_REPAIR) { target = pr.str("prerequisite_code"); why = "A prerequisite of " + titles.getOrDefault(e.getKey(), e.getKey()) + " needs repair first. " + MasteryRules.assess(pe, now).explanation(); break; }
-          }
-          if (repaired.add(target)) { cands.add(new Cand("REPAIR", target, "Repair: " + titles.getOrDefault(target, target), 25, why)); rep++; }
-        }
-        for (var a : Db.query(c, "SELECT a.closes_at, t.id, t.title, t.duration_sec FROM test_assignments a JOIN tests t ON t.id = a.test_id WHERE a.tenant_id = ? AND a.opens_at <= ? AND a.closes_at > ? AND a.closes_at < ? AND NOT EXISTS (SELECT 1 FROM test_attempts x WHERE x.assignment_id = a.id AND x.user_id = ?) AND " + app.neetiitpro.assessment.AssignmentModule.visibleTo("a") + " ORDER BY a.closes_at LIMIT 1",
-            p.tenantId(), now.plus(Duration.ofHours(6)), now, now.plus(Duration.ofHours(48)), p.userId(), p.userId()))
-          cands.add(new Cand("TEST", a.str("id"), "Take: " + a.str("title"), Math.min(240, Math.max(5, a.integer("duration_sec") / 60)), "Assigned by your teacher; the window closes " + a.instant("closes_at").atZone(IST).toLocalDate() + " (one attempt)."));
-        var lesson = Db.query(c, """
-            SELECT ci.item_id, lv.title, lp.status FROM content_items ci JOIN lesson_versions lv ON lv.lesson_id = ci.item_id AND lv.version = ci.published_version
-            LEFT JOIN lesson_progress lp ON lp.lesson_id = ci.item_id AND lp.user_id = ? WHERE ci.item_type = 'LESSON' AND""" + app.neetiitpro.content.ContentModule.VISIBLE + " ORDER BY ci.subject, lv.title", p.userId(), p.tenantId(), p.demoContentEnabled()).stream()
-            .filter(r -> !"RECALL_CHECKED".equals(r.str("status"))).min(Comparator.comparingInt(r -> r.str("status") == null ? 1 : 0)).orElse(null);
-        if (lesson != null) cands.add(new Cand("LESSON", lesson.str("item_id"), (lesson.str("status") == null ? "Start: " : "Finish: ") + lesson.str("title"), 25, lesson.str("status") == null ? "The next lesson you have not opened yet." : "You started this lesson but have not passed its recall check."));
+        List<Cand> cands = candidates(c, p, date, now, ProgressModule.evidence(c, p.userId()), conceptTitles(c), new HashSet<>());
         for (Cand cd : cands) {
           if (usedMin + cd.minutes() <= budget) { if (insert(c, p, date, cd)) usedMin += cd.minutes(); }
           else deferred.addObject().put("title", cd.title()).put("minutes", cd.minutes()).put("why", "Did not fit today's time (" + (int) budget + " minutes of study after breaks). " + cd.why());
@@ -249,6 +238,42 @@ public final class PlanningModule {
       out.put("note", "No streaks are kept. Missing a day never reduces a plan or counts against you.");
       return out;
     });
+  }
+
+  /**
+   * What the rules propose for one date, in priority order: due revision, repairs (prerequisites first), a teacher's test whose
+   * window closes soon, and the next lesson. Nothing is written. {@code taken} holds "KIND:ref" keys already used by earlier days
+   * of a forecast, so a forecast does not repeat the same repair or lesson every day.
+   */
+  private List<Cand> candidates(Connection c, Principal p, LocalDate date, Instant now, Map<String, List<MasteryRules.Evidence>> ev, Map<String, String> titles, Set<String> taken) throws Exception {
+    List<Cand> cands = new ArrayList<>();
+    int rev = 0;
+    for (Due d : dueList(ev, now)) {
+      if (rev >= 4 || d.dueAt().isAfter(date.plusDays(1).atStartOfDay(IST).toInstant())) continue;
+      if (taken.contains("REVISION:" + d.concept())) continue;
+      cands.add(new Cand("REVISION", d.concept(), "Revise: " + titles.getOrDefault(d.concept(), d.concept()), 12, d.why())); rev++;
+    }
+    Set<String> repaired = new HashSet<>(); int rep = 0;
+    for (var e : ev.entrySet()) {
+      var a = MasteryRules.assess(e.getValue(), now);
+      boolean baselineWrong = a.state() == MasteryRules.State.INSUFFICIENT_EVIDENCE && a.weightedScore() == 0;
+      if (!(a.state() == MasteryRules.State.NEEDS_REPAIR || baselineWrong) || rep >= 2) continue;
+      String target = e.getKey(); String why = baselineWrong ? "Your first question here was wrong; more practice will show whether this is a real gap." : a.explanation();
+      for (var pr : Db.query(c, "SELECT prerequisite_code FROM concept_prerequisites WHERE concept_code = ?", target)) { // fix the foundation first
+        var pe = ev.get(pr.str("prerequisite_code"));
+        if (pe != null && MasteryRules.assess(pe, now).state() == MasteryRules.State.NEEDS_REPAIR) { target = pr.str("prerequisite_code"); why = "A prerequisite of " + titles.getOrDefault(e.getKey(), e.getKey()) + " needs repair first. " + MasteryRules.assess(pe, now).explanation(); break; }
+      }
+      if (!taken.contains("REPAIR:" + target) && repaired.add(target)) { cands.add(new Cand("REPAIR", target, "Repair: " + titles.getOrDefault(target, target), 25, why)); rep++; }
+    }
+    for (var a : Db.query(c, "SELECT a.closes_at, t.id, t.title, t.duration_sec FROM test_assignments a JOIN tests t ON t.id = a.test_id WHERE a.tenant_id = ? AND a.opens_at <= ? AND a.closes_at > ? AND a.closes_at < ? AND NOT EXISTS (SELECT 1 FROM test_attempts x WHERE x.assignment_id = a.id AND x.user_id = ?) AND " + app.neetiitpro.assessment.AssignmentModule.visibleTo("a") + " ORDER BY a.closes_at LIMIT 1",
+        p.tenantId(), now.plus(Duration.ofHours(6)), now, now.plus(Duration.ofHours(48)), p.userId(), p.userId()))
+      if (!taken.contains("TEST:" + a.str("id"))) cands.add(new Cand("TEST", a.str("id"), "Take: " + a.str("title"), Math.min(240, Math.max(5, a.integer("duration_sec") / 60)), "Assigned by your teacher; the window closes " + a.instant("closes_at").atZone(IST).toLocalDate() + " (one attempt)."));
+    var lesson = Db.query(c, """
+        SELECT ci.item_id, lv.title, lp.status FROM content_items ci JOIN lesson_versions lv ON lv.lesson_id = ci.item_id AND lv.version = ci.published_version
+        LEFT JOIN lesson_progress lp ON lp.lesson_id = ci.item_id AND lp.user_id = ? WHERE ci.item_type = 'LESSON' AND""" + app.neetiitpro.content.ContentModule.VISIBLE + " ORDER BY ci.subject, lv.title", p.userId(), p.tenantId(), p.demoContentEnabled()).stream()
+        .filter(r -> !"RECALL_CHECKED".equals(r.str("status")) && !taken.contains("LESSON:" + r.str("item_id"))).min(Comparator.comparingInt(r -> r.str("status") == null ? 1 : 0)).orElse(null);
+    if (lesson != null) cands.add(new Cand("LESSON", lesson.str("item_id"), (lesson.str("status") == null ? "Start: " : "Finish: ") + lesson.str("title"), 25, lesson.str("status") == null ? "The next lesson you have not opened yet." : "You started this lesson but have not passed its recall check."));
+    return cands;
   }
 
   private boolean insert(Connection c, Principal p, LocalDate date, Cand cd) throws Exception {
@@ -278,9 +303,219 @@ public final class PlanningModule {
     LocalDate from = LocalDate.now(IST);
     return db.tx(c -> {
       ArrayNode days = Json.arr();
-      for (int i = 0; i < 7; i++) days.add(planJson(c, p, from.plusDays(i), false));
-      return Json.obj().set("days", days);
+      var forecast = forecast(c, p, from, 7);
+      for (int i = 0; i < 7; i++) {
+        ObjectNode d = planJson(c, p, from.plusDays(i), false);
+        if (d.get("items").isEmpty() && forecast.containsKey(from.plusDays(i))) {
+          ArrayNode f = forecast.get(from.plusDays(i)); int m = 0; for (JsonNode x : f) m += x.get("minutes").asInt();
+          d.set("items", f); d.put("forecast", true).put("plannedMinutes", m).put("breakMinutes", (m / 25) * 5);
+        }
+        days.add(d);
+      }
+      return Json.obj().put("forecastNote", FORECAST_NOTE).set("days", days);
     });
+  }
+
+  // ------------------------------------------------------------------ LRN-01/03: forecasts, timetable, time blocks and the calendar
+  static final String FORECAST_NOTE = "Days after today are a forecast from today's evidence. The real plan for each day is made that morning and can differ as you practise.";
+
+  /** Budgets and candidates for the days after today that have no plan yet; nothing is written. Today's planned items count as taken. */
+  private Map<LocalDate, ArrayNode> forecast(Connection c, Principal p, LocalDate today, int days) throws Exception {
+    Map<LocalDate, ArrayNode> out = new LinkedHashMap<>();
+    var prof = Db.one(c, "SELECT * FROM student_profiles WHERE user_id = ? AND onboarded_at IS NOT NULL", p.userId());
+    if (prof.isEmpty()) return out;
+    Set<String> taken = new HashSet<>();
+    for (var r : Db.query(c, "SELECT kind, ref FROM plan_items WHERE user_id = ? AND plan_date >= ? AND status IN ('PLANNED','DONE')", p.userId(), today)) taken.add(r.str("kind") + ":" + r.str("ref"));
+    var ev = ProgressModule.evidence(c, p.userId()); var titles = conceptTitles(c); Instant now = Instant.now();
+    int weekly = prof.get().integer("weekly_study_hours"), perWeek = prof.get().integer("study_days_per_week");
+    double daily = Math.max(20, Math.min(240, weekly * 60.0 / perWeek));
+    for (int i = 1; i < days; i++) {
+      LocalDate d = today.plusDays(i);
+      if (Db.one(c, "SELECT 1 FROM plan_items WHERE user_id = ? AND plan_date = ? LIMIT 1", p.userId(), d).isPresent()) continue;
+      boolean rest = d.getDayOfWeek().getValue() > perWeek;
+      double budget = rest ? 15 : daily * 0.85; Integer free = freeMinutes(c, p.userId(), prof.get(), d);
+      if (free != null && !rest) budget = Math.min(budget, free * 0.85);
+      ArrayNode items = Json.arr(); int used = 0;
+      for (Cand cd : candidates(c, p, d, now.plus(Duration.ofDays(i)), ev, titles, taken)) {
+        if (used + cd.minutes() > budget) continue;
+        used += cd.minutes(); taken.add(cd.kind() + ":" + cd.ref());
+        items.addObject().put("kind", cd.kind()).put("ref", cd.ref()).put("title", cd.title()).put("minutes", cd.minutes()).put("status", "FORECAST").put("why", cd.why());
+      }
+      out.put(d, items);
+    }
+    return out;
+  }
+
+  record Window(java.time.LocalTime from, java.time.LocalTime to, boolean set) {}
+  static Window window(Db.Row prof) {
+    if (prof.get("study_from") == null) return new Window(Schedule.DEFAULT_FROM, Schedule.DEFAULT_TO, false);
+    return new Window(((java.sql.Time) prof.get("study_from")).toLocalTime(), ((java.sql.Time) prof.get("study_to")).toLocalTime(), true);
+  }
+
+  /** Weekly timetable entries for that weekday plus one-off blocks on that date. */
+  static List<Schedule.Block> busy(Connection c, UUID user, LocalDate date) throws Exception {
+    List<Schedule.Block> out = new ArrayList<>();
+    for (var r : Db.query(c, "SELECT starts, ends, label, kind FROM timetable_entries WHERE user_id = ? AND day_of_week = ?", user, date.getDayOfWeek().getValue()))
+      out.add(new Schedule.Block(((java.sql.Time) r.get("starts")).toLocalTime(), ((java.sql.Time) r.get("ends")).toLocalTime(), r.str("label"), r.str("kind")));
+    for (var r : Db.query(c, "SELECT starts, ends, label FROM calendar_blocks WHERE user_id = ? AND on_date = ?", user, date))
+      out.add(new Schedule.Block(((java.sql.Time) r.get("starts")).toLocalTime(), ((java.sql.Time) r.get("ends")).toLocalTime(), r.str("label"), "BLOCK"));
+    return out;
+  }
+
+  /** Free study minutes on a date, or null when the student has set no study hours, timetable or blocks (the plan then uses weekly hours only). */
+  static Integer freeMinutes(Connection c, UUID user, Db.Row prof, LocalDate date) throws Exception {
+    Window w = window(prof); var b = busy(c, user, date);
+    boolean any = w.set() || Db.one(c, "SELECT 1 FROM timetable_entries WHERE user_id = ? LIMIT 1", user).isPresent() || !b.isEmpty();
+    return any ? Schedule.minutes(Schedule.free(w.from(), w.to(), b)) : null;
+  }
+
+  private ObjectNode dayCalendar(Connection c, Principal p, Db.Row prof, LocalDate d, ArrayNode items) throws Exception {
+    Window w = window(prof); var b = busy(c, p.userId(), d);
+    List<Schedule.Item> its = new ArrayList<>(); Map<String, ObjectNode> byKey = new LinkedHashMap<>();
+    for (JsonNode it : items) {
+      if (!it.path("status").asText().equals("PLANNED") && !it.path("status").asText().equals("FORECAST")) continue;
+      String key = it.has("id") ? "id:" + it.get("id").asLong() : "f:" + it.get("kind").asText() + ":" + it.get("ref").asText();
+      java.time.LocalTime pin = it.hasNonNull("startTime") ? java.time.LocalTime.parse(it.get("startTime").asText()) : null;
+      its.add(new Schedule.Item(key, it.get("minutes").asInt(), pin)); byKey.put(key, ((ObjectNode) it).deepCopy());
+    }
+    var day = Schedule.place(w.from(), w.to(), b, its);
+    ObjectNode n = Json.obj().put("date", d.toString()).put("studyFrom", w.from().toString()).put("studyTo", w.to().toString()).put("studyHoursSet", w.set()).put("freeMinutes", day.freeMinutes());
+    ArrayNode bj = n.putArray("busy"); for (var x : b) bj.addObject().put("start", x.start().toString()).put("end", x.end().toString()).put("label", x.label()).put("kind", x.kind());
+    ArrayNode sj = n.putArray("slots");
+    for (var sl : day.placed()) { ObjectNode o = byKey.get(sl.key()); o.put("start", sl.start().toString()).put("end", sl.end().toString()).put("pinned", sl.pinned()); sj.add(o); }
+    ArrayNode uj = n.putArray("unscheduled"); for (String k : day.unscheduled()) uj.add(byKey.get(k));
+    return n;
+  }
+
+  private Object calendar(Http.Ctx ctx) {
+    Principal p = id.require(ctx).require(Role.STUDENT);
+    int days; try { days = ctx.query("days") == null ? 7 : Integer.parseInt(ctx.query("days")); } catch (NumberFormatException e) { throw ApiException.badRequest("days must be 1-14"); }
+    if (days < 1 || days > 14) throw ApiException.badRequest("days must be 1-14");
+    final int n = days;
+    return db.tx(c -> calendarJson(c, p, n));
+  }
+
+  private ObjectNode calendarJson(Connection c, Principal p, int days) throws Exception {
+    var prof = Db.one(c, "SELECT * FROM student_profiles WHERE user_id = ? AND onboarded_at IS NOT NULL", p.userId()).orElseThrow(() -> new ApiException(409, "ONBOARDING_REQUIRED", "Complete your study profile first."));
+    LocalDate today = LocalDate.now(IST); var fc = forecast(c, p, today, days);
+    ArrayNode out = Json.arr();
+    for (int i = 0; i < days; i++) {
+      LocalDate d = today.plusDays(i); ArrayNode items = (ArrayNode) planJson(c, p, d, false).get("items"); boolean isForecast = false;
+      if (items.isEmpty() && fc.containsKey(d)) { items = fc.get(d); isForecast = true; }
+      out.add(dayCalendar(c, p, prof, d, items).put("forecast", isForecast));
+    }
+    ObjectNode o = Json.obj().put("algorithmVersion", Schedule.VERSION).put("forecastNote", FORECAST_NOTE);
+    o.put("note", "Times are suggestions inside your study hours, around school, coaching and your own blocks, with a 5-minute break after each item. Pin an item to keep it at a time.");
+    o.set("days", out); return o;
+  }
+
+  /** iCalendar export of the next 7 days' suggested times, for the student's own calendar app. Contains titles only, no marks. */
+  private Object calendarIcs(Http.Ctx ctx) {
+    Principal p = id.require(ctx).require(Role.STUDENT);
+    return db.tx(c -> {
+      ObjectNode cal = calendarJson(c, p, 7);
+      StringBuilder sb = new StringBuilder("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//NEETIITPro//Study plan//EN\r\nCALSCALE:GREGORIAN\r\n");
+      String stamp = java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'").format(java.time.ZonedDateTime.now(java.time.ZoneOffset.UTC));
+      for (JsonNode d : cal.get("days")) for (JsonNode sl : d.get("slots")) {
+        LocalDate day = LocalDate.parse(d.get("date").asText());
+        var st = java.time.ZonedDateTime.of(day, java.time.LocalTime.parse(sl.get("start").asText()), IST).withZoneSameInstant(java.time.ZoneOffset.UTC);
+        var en = java.time.ZonedDateTime.of(day, java.time.LocalTime.parse(sl.get("end").asText()), IST).withZoneSameInstant(java.time.ZoneOffset.UTC);
+        var f = java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'");
+        String uid = Migrator.sha256(p.userId() + "|" + d.get("date").asText() + "|" + sl.path("kind").asText() + "|" + sl.path("ref").asText()).substring(0, 24) + "@neetiitpro";
+        sb.append("BEGIN:VEVENT\r\nUID:").append(uid).append("\r\nDTSTAMP:").append(stamp).append("\r\nDTSTART:").append(f.format(st)).append("\r\nDTEND:").append(f.format(en))
+            .append("\r\nSUMMARY:").append(icsText(sl.path("title").asText())).append(d.path("forecast").asBoolean() ? " (forecast)" : "").append("\r\nEND:VEVENT\r\n");
+      }
+      sb.append("END:VCALENDAR\r\n");
+      return new Http.Text("text/calendar; charset=utf-8", sb.toString());
+    });
+  }
+  static String icsText(String s) { return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", " ").replace("\r", " "); }
+
+  /** Pins a planned item to a time today or later (inside the study hours and clear of busy blocks), or unpins it with null. */
+  private Object schedule(Http.Ctx ctx) throws Exception {
+    Principal p = id.require(ctx).require(Role.STUDENT);
+    long iid; try { iid = Long.parseLong(ctx.param("iid")); } catch (NumberFormatException e) { throw ApiException.notFound("Plan item"); }
+    JsonNode b = ctx.body();
+    java.time.LocalTime at = null;
+    if (b.hasNonNull("startTime")) { try { at = java.time.LocalTime.parse(b.get("startTime").asText()); } catch (Exception e) { throw ApiException.badRequest("startTime must be HH:MM"); } }
+    final java.time.LocalTime start = at;
+    return db.tx(c -> {
+      var it = Db.one(c, "SELECT * FROM plan_items WHERE id = ? AND user_id = ? FOR UPDATE", iid, p.userId()).orElseThrow(() -> ApiException.notFound("Plan item"));
+      if (!it.str("status").equals("PLANNED")) throw ApiException.conflict("NOT_PLANNED", "Only planned items can be given a time.");
+      LocalDate d = ((java.sql.Date) it.get("plan_date")).toLocalDate();
+      if (d.isBefore(LocalDate.now(IST))) throw ApiException.conflict("PAST_DAY", "That day has passed.");
+      if (start != null) {
+        var prof = Db.one(c, "SELECT * FROM student_profiles WHERE user_id = ?", p.userId()).orElseThrow();
+        Window w = window(prof); List<Schedule.Block> taken = new ArrayList<>(busy(c, p.userId(), d));
+        for (var o : Db.query(c, "SELECT start_time, minutes FROM plan_items WHERE user_id = ? AND plan_date = ? AND status = 'PLANNED' AND start_time IS NOT NULL AND id <> ?", p.userId(), d, iid)) {
+          var s0 = ((java.sql.Time) o.get("start_time")).toLocalTime(); taken.add(new Schedule.Block(s0, s0.plusMinutes(o.integer("minutes")), "pinned", "ITEM"));
+        }
+        if (!Schedule.fits(w.from(), w.to(), taken, start, it.integer("minutes")))
+          throw ApiException.conflict("CLASHES", "That time is outside your study hours (" + w.from() + "-" + w.to() + ") or overlaps school, coaching, a block or another pinned item.");
+      }
+      Db.update(c, "UPDATE plan_items SET start_time = ?, updated_at = now() WHERE id = ?", start == null ? null : java.sql.Time.valueOf(start), iid);
+      Db.update(c, "INSERT INTO plan_item_history(plan_item_id, actor_id, actor_role, action, reason) VALUES (?,?,'STUDENT','SCHEDULE',?)", iid, p.userId(), start == null ? "unpinned" : "pinned at " + start);
+      return Json.obj().put("ok", true).put("startTime", start == null ? null : start.toString());
+    });
+  }
+
+  private static java.time.LocalTime time(JsonNode b, String f) {
+    try { return java.time.LocalTime.parse(b.path(f).asText("")); } catch (Exception e) { throw ApiException.badRequest(f + " must be HH:MM"); }
+  }
+
+  private Object timetable(Http.Ctx ctx) {
+    Principal p = id.require(ctx).require(Role.STUDENT);
+    return db.tx(c -> {
+      ArrayNode arr = Json.arr();
+      for (var r : Db.query(c, "SELECT * FROM timetable_entries WHERE user_id = ? ORDER BY day_of_week, starts", p.userId()))
+        arr.addObject().put("id", r.str("id")).put("dayOfWeek", r.integer("day_of_week")).put("start", r.get("starts").toString().substring(0, 5)).put("end", r.get("ends").toString().substring(0, 5)).put("kind", r.str("kind")).put("label", r.str("label"));
+      ArrayNode blocks = Json.arr();
+      for (var r : Db.query(c, "SELECT * FROM calendar_blocks WHERE user_id = ? AND on_date >= ? ORDER BY on_date, starts LIMIT 100", p.userId(), LocalDate.now(IST)))
+        blocks.addObject().put("id", r.str("id")).put("date", r.get("on_date").toString()).put("start", r.get("starts").toString().substring(0, 5)).put("end", r.get("ends").toString().substring(0, 5)).put("label", r.str("label"));
+      ObjectNode out = Json.obj(); out.set("timetable", arr); out.set("blocks", blocks);
+      out.put("note", "Your timetable and blocks are private to you. They only change how much is planned and when it is suggested.");
+      return out;
+    });
+  }
+
+  private Object addTimetable(Http.Ctx ctx) throws Exception {
+    Principal p = id.require(ctx).require(Role.STUDENT); JsonNode b = ctx.body();
+    int dow = b.path("dayOfWeek").asInt(0); String kind = b.path("kind").asText("SCHOOL"), label = b.path("label").asText("").trim();
+    if (dow < 1 || dow > 7) throw ApiException.badRequest("dayOfWeek must be 1 (Monday) to 7 (Sunday)");
+    if (!Set.of("SCHOOL", "COACHING", "TRAVEL", "OTHER").contains(kind)) throw ApiException.badRequest("kind must be SCHOOL, COACHING, TRAVEL or OTHER");
+    if (label.isEmpty() || label.length() > 60) throw ApiException.badRequest("label must be 1-60 characters");
+    var s0 = time(b, "start"); var e0 = time(b, "end");
+    if (!e0.isAfter(s0)) throw ApiException.badRequest("end must be after start");
+    return db.tx(c -> {
+      if (Db.one(c, "SELECT count(*) AS n FROM timetable_entries WHERE user_id = ?", p.userId()).orElseThrow().integer("n") >= 60) throw ApiException.badRequest("At most 60 timetable entries");
+      UUID tid = UUID.randomUUID();
+      Db.update(c, "INSERT INTO timetable_entries(id, user_id, day_of_week, starts, ends, kind, label) VALUES (?,?,?,?,?,?,?)", tid, p.userId(), dow, java.sql.Time.valueOf(s0), java.sql.Time.valueOf(e0), kind, label);
+      ctx.status(201); return Json.obj().put("id", tid.toString());
+    });
+  }
+
+  private Object deleteTimetable(Http.Ctx ctx) {
+    Principal p = id.require(ctx).require(Role.STUDENT); UUID tid = IdentityModule.parseUuid(ctx.param("tid"));
+    return db.tx(c -> { if (Db.update(c, "DELETE FROM timetable_entries WHERE id = ? AND user_id = ?", tid, p.userId()) == 0) throw ApiException.notFound("Timetable entry"); return Json.obj().put("deleted", true); });
+  }
+
+  private Object addBlock(Http.Ctx ctx) throws Exception {
+    Principal p = id.require(ctx).require(Role.STUDENT); JsonNode b = ctx.body();
+    LocalDate d; try { d = LocalDate.parse(b.path("date").asText("")); } catch (Exception e) { throw ApiException.badRequest("date must be YYYY-MM-DD"); }
+    if (d.isBefore(LocalDate.now(IST)) || d.isAfter(LocalDate.now(IST).plusDays(120))) throw ApiException.badRequest("date must be today or within the next 120 days");
+    String label = b.path("label").asText("").trim(); if (label.isEmpty() || label.length() > 60) throw ApiException.badRequest("label must be 1-60 characters");
+    var s0 = time(b, "start"); var e0 = time(b, "end"); if (!e0.isAfter(s0)) throw ApiException.badRequest("end must be after start");
+    return db.tx(c -> {
+      if (Db.one(c, "SELECT count(*) AS n FROM calendar_blocks WHERE user_id = ? AND on_date >= ?", p.userId(), LocalDate.now(IST)).orElseThrow().integer("n") >= 100) throw ApiException.badRequest("At most 100 upcoming blocks");
+      UUID bid = UUID.randomUUID();
+      Db.update(c, "INSERT INTO calendar_blocks(id, user_id, on_date, starts, ends, label) VALUES (?,?,?,?,?,?)", bid, p.userId(), d, java.sql.Time.valueOf(s0), java.sql.Time.valueOf(e0), label);
+      ctx.status(201); return Json.obj().put("id", bid.toString());
+    });
+  }
+
+  private Object deleteBlock(Http.Ctx ctx) {
+    Principal p = id.require(ctx).require(Role.STUDENT); UUID bid = IdentityModule.parseUuid(ctx.param("bid"));
+    return db.tx(c -> { if (Db.update(c, "DELETE FROM calendar_blocks WHERE id = ? AND user_id = ?", bid, p.userId()) == 0) throw ApiException.notFound("Block"); return Json.obj().put("deleted", true); });
   }
 
   /** Student or teacher/admin of the same institute. Every change needs a reason (except marking done) and is kept in history. */

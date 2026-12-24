@@ -12,7 +12,7 @@ import java.time.Instant;
 
 /** Modular-monolith entry point. Args: (none) = migrate+seed+serve, --migrate-only, --seed-only. */
 public final class App implements AutoCloseable {
-  public static final String VERSION = "0.10.0"; // coding complete; not a release
+  public static final String VERSION = "0.11.0"; // coding complete; not a release
   public final Db db;
   public final Http http;
   public final app.neetiitpro.ai.AiModule ai;

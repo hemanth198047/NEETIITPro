@@ -5,15 +5,13 @@ import { SvgXml } from "react-native-svg";
 import { api, ApiError, loadToken, setToken, uuid } from "./src/api";
 import { storedLesson, storedLessons } from "./src/offline";
 import { NotebookScreen, OfflineScreen, PlanScreen, SettingsScreen } from "./src/screens";
-import { useSettings } from "./src/settings";
+import { loadSettings, useSettings } from "./src/settings";
+import { applyBackgroundSync, syncOnForeground } from "./src/background";
 import { AnnouncementsBar, BookmarkToggle, StudyScreen } from "./src/study";
 import { registerForPush } from "./src/push";
 import { Equation } from "./src/math";
 
-const light = { bg: "#f6f8f9", surface: "#ffffff", ink: "#1a2530", ink2: "#4a5866", rule: "#d6dee4", teal: "#0e5c61", tealInk: "#ffffff", ok: "#24693e", bad: "#a3302f" };
-const contrast = { bg: "#ffffff", surface: "#ffffff", ink: "#000000", ink2: "#1f2933", rule: "#4a5866", teal: "#07393c", tealInk: "#ffffff", ok: "#14502b", bad: "#7c1f1e" };
-const dark = { bg: "#12191f", surface: "#182229", ink: "#e6edf2", ink2: "#a9b7c2", rule: "#2d3a44", teal: "#5fb7b9", tealInk: "#08282a", ok: "#7fcf98", bad: "#f0928f" };
-type Theme = typeof light;
+import { contrast, contrastDark, dark, light, Theme } from "./src/tokens"; // ARC-03: generated from packages/design-tokens/tokens.json
 
 function Btn({ t, label, onPress, quiet, disabled }: { t: Theme; label: string; onPress(): void; quiet?: boolean; disabled?: boolean }) {
   return (
@@ -27,12 +25,13 @@ function Btn({ t, label, onPress, quiet, disabled }: { t: Theme; label: string; 
 export default function App() {
   const settings = useSettings();
   const scheme = useColorScheme(); // hooks are never called conditionally
-  const t = settings.highContrast ? contrast : scheme === "dark" ? dark : light;
+  const t = settings.highContrast ? (scheme === "dark" ? contrastDark : contrast) : scheme === "dark" ? dark : light; // high contrast now follows the dark setting, as on the web
   const [ready, setReady] = useState(false); const [authed, setAuthed] = useState(false);
   // what the account must do before anything else: change a temporary password, or (staff roles) enrol in two-step sign-in on the website
   const [gate, setGate] = useState<"ok" | "password" | "mfa" | "guardian">("ok");
   const signedIn = async () => { const me = await api<{ mustChangePassword?: boolean; mfaEnrollmentRequired?: boolean; guardianConsentRequired?: boolean }>("GET", "/me"); setGate(me.mustChangePassword ? "password" : me.mfaEnrollmentRequired ? "mfa" : me.guardianConsentRequired ? "guardian" : "ok"); setAuthed(true);
-    registerForPush().then(setPushNote).catch(() => setPushNote("Could not register this phone for notifications.")); };
+    registerForPush().then(setPushNote).catch(() => setPushNote("Could not register this phone for notifications."));
+    loadSettings().then((st) => applyBackgroundSync(st.backgroundSync)).catch(() => undefined); syncOnForeground(); };
   const [pushNote, setPushNote] = useState("");
   const signOut = async () => { await api("POST", "/auth/logout").catch(() => undefined); await setToken(null); setAuthed(false); setGate("ok"); };
   const [screen, setScreen] = useState<{ name: "lessons" } | { name: "lesson"; id: string } | { name: "practice"; concept?: string; only?: string } | { name: "study" } | { name: "plan" } | { name: "notebook" } | { name: "offline" } | { name: "settings" } | { name: "notices" }>({ name: "lessons" });

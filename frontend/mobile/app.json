@@ -12,7 +12,8 @@
       "bundleIdentifier": "app.neetiitpro.mobile"
     },
     "plugins": [
-      "expo-notifications"
+      "expo-notifications",
+      "expo-background-task"
     ]
   }
 }

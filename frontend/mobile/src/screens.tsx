@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Switch, Text, TextInput, View } from "react-native";
 import { api, ApiError } from "./api";
-import { OfflineQuestion, doneIds, flushQueue, isExpired, loadManifest, localCorrect, queueLength, recordAnswer, refreshDownloads, rejectedLog, storedQuestions } from "./offline";
+import { OfflineQuestion, StoredItem, clearDownloads, doneIds, isExpired, loadManifest, localCorrect, queueLength, recordAnswer, refreshDownloads, rejectedLog, removeItem, restoreItem, storageReport, storedQuestions, syncNow } from "./offline";
+import { applyBackgroundSync } from "./background";
 import { Settings, updateSettings } from "./settings";
 
-export interface Theme { bg: string; surface: string; ink: string; ink2: string; rule: string; teal: string; tealInk: string; ok: string; bad: string }
+export type { Theme } from "./tokens"; // ARC-03: one generated theme for every screen
+import type { Theme } from "./tokens";
 
 function Btn({ t, label, onPress, quiet, disabled }: { t: Theme; label: string; onPress(): void; quiet?: boolean; disabled?: boolean }) {
   return (
@@ -102,34 +104,59 @@ function OfflinePractice({ t, onBack }: { t: Theme; onBack(): void }) {
   );
 }
 
+const kb = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+
+/** OFF-01: what is stored on this phone, how big it is, when it expires, and what is waiting to be sent. */
 export function OfflineScreen({ t, lite }: { t: Theme; lite: boolean }) {
-  const [info, setInfo] = useState<{ count: number; validUntil?: string; expired: boolean; queue: number; rejected: number } | null>(null);
-  const [busy, setBusy] = useState(""); const [out, setOut] = useState(""); const [practice, setPractice] = useState(false);
-  const refresh = useCallback(async () => { const m = await loadManifest(); setInfo({ count: m?.items.length ?? 0, validUntil: m?.validUntil, expired: isExpired(m), queue: await queueLength(), rejected: (await rejectedLog()).length }); }, []);
+  const [rep, setRep] = useState<Awaited<ReturnType<typeof storageReport>> | null>(null); const [rejected, setRejected] = useState<{ questionId: string; reason: string }[]>([]);
+  const [busy, setBusy] = useState(""); const [out, setOut] = useState(""); const [practice, setPractice] = useState(false); const [confirmClear, setConfirmClear] = useState(false);
+  const refresh = useCallback(async () => { setRep(await storageReport()); setRejected(await rejectedLog()); }, []);
   useEffect(() => { refresh(); }, [refresh]);
   if (practice) return <OfflinePractice t={t} onBack={() => { setPractice(false); refresh(); }} />;
+  const expired = isExpired(rep?.manifest ?? null); const stored = rep?.items.filter((i) => i.stored) ?? [];
+  const act = async (key: string, fn: () => Promise<string | void>) => { setBusy(key); setOut(""); try { const m = await fn(); if (m) setOut(m); } catch (e) { setOut(msg(e)); } setBusy(""); refresh(); };
   return (
     <ScrollView contentContainerStyle={{ padding: 16 }}>
       <H1 t={t}>Offline</H1>
       <P t={t} muted>Download lessons and practice questions to use without a connection. Tests can never be taken offline. Downloads stay valid for 14 days.</P>
-      {!info ? <ActivityIndicator accessibilityLabel="Loading" color={t.teal} /> : (
+      {!rep ? <ActivityIndicator accessibilityLabel="Loading" color={t.teal} /> : (
         <View>
-          <P t={t}>{info.count === 0 ? "Nothing downloaded yet." : `${info.count} items on this device. ${info.expired ? "They have expired: refresh them." : "Valid until " + new Date(info.validUntil!).toLocaleDateString("en-IN")}.`}{lite ? " Text-first mode is on: figures are left out." : ""}</P>
-          <P t={t}>{info.queue} answer(s) waiting to be sent.{info.rejected ? ` ${info.rejected} were not accepted by the server.` : ""}</P>
+          <P t={t}>{stored.length === 0 ? "Nothing downloaded yet." : `${stored.length} item(s) on this phone, using about ${kb(rep.storedBytes)}. ${expired ? "They have expired: refresh them." : "Valid until " + new Date(rep.manifest!.validUntil).toLocaleDateString("en-IN") + "."}`}{lite ? " Text-first mode is on: figures are left out." : ""}</P>
+          <P t={t}>{rep.queue} answer(s) waiting to be sent.{rejected.length ? ` ${rejected.length} were not accepted by the server.` : ""}</P>
+          {rep.lastSync ? <P t={t} muted>Last sync {new Date(rep.lastSync.at).toLocaleString("en-IN")}: {rep.lastSync.summary}</P> : null}
         </View>)}
       {out ? <Text accessibilityLiveRegion="polite" style={{ color: t.ink, marginBottom: 8 }}>{out}</Text> : null}
       <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-        <Btn t={t} label={busy === "dl" ? "Downloading…" : "Download or refresh"} disabled={!!busy} onPress={async () => { setBusy("dl"); setOut(""); try { const r = await refreshDownloads(lite, (d, n) => setOut(`Downloading ${d} of ${n}…`)); setOut(`Done: ${r.downloaded} new, ${r.kept} already up to date${r.failed ? `, ${r.failed} failed (try again; your previous downloads were kept)` : ""}.`); } catch (e) { setOut(msg(e)); } setBusy(""); refresh(); }} />
-        <Btn t={t} quiet label={busy === "sync" ? "Sending…" : "Send saved answers"} disabled={!!busy || (info?.queue ?? 0) === 0} onPress={async () => { setBusy("sync"); try { const r = await flushQueue(); setOut(r.offline ? "No connection. Your answers are still saved." : `Sent: ${r.applied} recorded, ${r.duplicates} already known, ${r.rejected} not accepted.`); } catch (e) { setOut(msg(e)); } setBusy(""); refresh(); }} />
-        <Btn t={t} quiet label="Practise offline" disabled={!info || info.count === 0 || info.expired} onPress={() => setPractice(true)} />
+        <Btn t={t} label={busy === "dl" ? "Downloading…" : "Download or refresh"} disabled={!!busy} onPress={() => act("dl", async () => { const r = await refreshDownloads(lite, (d, n) => setOut(`Downloading ${d} of ${n}…`)); return `Done: ${r.downloaded} new, ${r.kept} already up to date${r.failed ? `, ${r.failed} failed (try again; your previous downloads were kept)` : ""}.`; })} />
+        <Btn t={t} quiet label={busy === "sync" ? "Sending…" : "Send saved answers"} disabled={!!busy || (rep?.queue ?? 0) === 0} onPress={() => act("sync", () => syncNow("manual"))} />
+        <Btn t={t} quiet label="Practise offline" disabled={stored.length === 0 || expired} onPress={() => setPractice(true)} />
       </View>
+      {rep && rep.items.length ? <>
+        <Text accessibilityRole="header" style={{ color: t.ink, fontSize: 19, fontWeight: "700", marginTop: 16, marginBottom: 6 }}>On this phone</Text>
+        {rep.items.map((it: StoredItem) => (
+          <View key={it.type + it.id} style={{ borderBottomWidth: 1, borderColor: t.rule, paddingVertical: 8 }}>
+            <Text style={{ color: t.ink, fontSize: 16 }}>{it.title}</Text>
+            <Text style={{ color: t.ink2 }}>{it.type === "LESSON" ? "Lesson" : "Practice"} · {it.excluded ? "removed from this phone" : it.stored ? kb(it.bytes) : "not downloaded yet"}</Text>
+            <View style={{ flexDirection: "row" }}>
+              {it.excluded ? <Btn t={t} quiet label="Download again at next refresh" disabled={!!busy} onPress={() => act("r" + it.id, () => restoreItem(it.type, it.id))} />
+                : it.stored ? <Btn t={t} quiet label="Remove from this phone" disabled={!!busy} onPress={() => act("x" + it.id, async () => { await removeItem(it.type, it.id); return `Removed "${it.title}". It stays off this phone until you ask for it again.`; })} /> : null}
+            </View>
+          </View>))}
+        {stored.length ? (confirmClear
+          ? <View><P t={t}>Delete every download from this phone? Answers waiting to be sent are kept.</P><View style={{ flexDirection: "row" }}><Btn t={t} label="Delete downloads" onPress={() => { setConfirmClear(false); act("clear", async () => { await clearDownloads(); return "Downloads deleted. Saved answers were kept."; }); }} /><Btn t={t} quiet label="Cancel" onPress={() => setConfirmClear(false)} /></View></View>
+          : <Btn t={t} quiet label="Delete all downloads" disabled={!!busy} onPress={() => setConfirmClear(true)} />) : null}
+      </> : null}
+      {rejected.length ? <>
+        <Text accessibilityRole="header" style={{ color: t.ink, fontSize: 19, fontWeight: "700", marginTop: 16, marginBottom: 6 }}>Answers the server did not accept</Text>
+        {rejected.slice(-10).map((r, i) => <P key={i} t={t} muted>{r.questionId}: {r.reason}</P>)}
+      </> : null}
     </ScrollView>
   );
 }
 
 // ------------------------------------------------------------------ settings
 export function SettingsScreen({ t, s }: { t: Theme; s: Settings }) {
-  const [prefs, setPrefs] = useState<any>(null); const [err, setErr] = useState("");
+  const [prefs, setPrefs] = useState<any>(null); const [err, setErr] = useState(""); const [bgNote, setBgNote] = useState("");
   useEffect(() => { api("GET", "/me/notification-prefs").then(setPrefs).catch((e) => setErr(msg(e))); }, []);
   const row = (label: string, value: boolean, onChange: (v: boolean) => void) => (
     <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", minHeight: 52, borderBottomWidth: 1, borderColor: t.rule }}>
@@ -141,6 +168,8 @@ export function SettingsScreen({ t, s }: { t: Theme; s: Settings }) {
       <H1 t={t}>Settings</H1>
       {row("Text-first mode (leave out figures to save data)", s.lite, (v) => updateSettings({ lite: v }))}
       {row("Higher contrast", s.highContrast, (v) => updateSettings({ highContrast: v }))}
+      {row("Send saved answers in the background", s.backgroundSync, (v) => { updateSettings({ backgroundSync: v }); applyBackgroundSync(v).then(setBgNote); })}
+      {bgNote ? <P t={t} muted>{bgNote}</P> : null}
       <P t={t} muted>Text size follows your phone's font-size setting.</P>
       <Text accessibilityRole="header" style={{ color: t.ink, fontSize: 19, fontWeight: "700", marginTop: 16, marginBottom: 6 }}>Reminders</Text>
       {err ? <P t={t}>{err}</P> : null}

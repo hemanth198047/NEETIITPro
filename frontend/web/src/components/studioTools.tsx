@@ -110,7 +110,8 @@ function Translations({ item }: { item: any }) {
   const { has } = useAuth();
   const [t, e, reload] = useLoad(() => get<{ translations: any[] }>(`/studio/lessons/${item.id}/translations`), [item.id, item.publishedVersion]);
   const [lang, setLang] = useState("hi"); const [origin, setOrigin] = useState("HUMAN"); const [title, setTitle] = useState(""); const [text, setText] = useState("");
-  const [err, setErr] = useState<unknown>(); const [msg, setMsg] = useState("");
+  const [err, setErr] = useState<unknown>(); const [msg, setMsg] = useState(""); const [aiNote, setAiNote] = useState("");
+  const [st] = useLoad(() => get<any>("/ai/status").catch(() => null), []); const aiOn = !!st?.features?.TRANSLATE_DRAFT;
   const act = async (fn: () => Promise<unknown>, ok: string) => { setErr(undefined); setMsg(""); try { await fn(); setMsg(ok); reload(); } catch (x) { setErr(x instanceof SyntaxError ? new ApiError(0, "JSON", "Body is not valid JSON") : x); } };
   if (item.publishedVersion == null) return <p className="small muted">Translations follow the published English version. Publish the lesson first.</p>;
   return (
@@ -129,8 +130,14 @@ function Translations({ item }: { item: any }) {
           <Field label="Translated title" value={title} onChange={setTitle} />
           <div className="field"><label htmlFor="tb">Translated body (JSON with exactly the same structure as the English body)</label><textarea id="tb" rows={8} value={text} onChange={(e) => setText(e.target.value)} style={{ maxWidth: "52rem", fontFamily: "ui-monospace, monospace" }} /></div>
           <div className="row"><button className="btn quiet" onClick={() => { setText(JSON.stringify(item.body ?? {}, null, 2)); setTitle(item.title ?? ""); }}>Start from the English text</button>
+            {aiOn ? <button className="btn quiet" onClick={() => act(async () => {
+              const r = await post<any>("/ai/translate-draft", { kind: "LESSON", id: item.id, language: lang });
+              if (!r.produced) throw new ApiError(409, r.reason ?? "NO_DRAFT", r.note);
+              setTitle(r.draft.title); setText(JSON.stringify(r.draft.body, null, 2)); setOrigin("MACHINE_ASSISTED"); setAiNote([r.note, ...(r.warnings ?? [])].join(" "));
+            }, "Machine draft loaded below. Check it, then save.")}>Machine draft (AI)</button> : null}
             <button className="btn" disabled={!title || !text} onClick={() => act(async () => put(`/studio/lessons/${item.id}/translations/${lang}`, { title, origin, body: JSON.parse(text) }), "Saved as a draft.")}>Save draft</button></div>
         </div>) : null}
+      {aiNote ? <div className="notice warn"><p>{aiNote}</p></div> : null}
       {msg ? <div className="notice ok" role="status"><p>{msg}</p></div> : null}
     </section>
   );
@@ -282,10 +289,21 @@ export function QuestionForm({ onCreated }: { onCreated(id: string): void }) {
   const [f, setF] = useState<any>({ subject: "PHYSICS", conceptCode: "", qtype: "SINGLE", stem: "", solution: "", difficulty: 2, expectedTimeSec: 60, cognitiveLevel: "APPLY", hint1: "", value: "", absTol: "0.01", thirdParty: false, sourceNote: "" });
   const [opts, setOpts] = useState([{ id: "A", text: "", why: "" }, { id: "B", text: "", why: "" }, { id: "C", text: "", why: "" }, { id: "D", text: "", why: "" }]);
   const [correct, setCorrect] = useState<string[]>([]); const [err, setErr] = useState<unknown>(); const [res, setRes] = useState<any>(null);
+  const [st] = useLoad(() => get<any>("/ai/status").catch(() => null), []); const [ai, setAi] = useState<any>(null); const [aiBusy, setAiBusy] = useState(false);
   const u = (k: string, v: any) => setF({ ...f, [k]: v });
+  const aiDraft = async () => { // AI-02: fills the form; nothing is saved until the author creates the question
+    setErr(undefined); setAiBusy(true);
+    try {
+      const r = await post<any>("/ai/question-draft", { conceptCode: f.conceptCode, qtype: f.qtype, difficulty: Number(f.difficulty) }); setAi(r);
+      if (r.produced) { const q = r.draft;
+        setF({ ...f, stem: q.stem ?? "", solution: q.solution ?? "", hint1: q.hints?.[0] ?? "", value: q.answerKey?.value ?? f.value, absTol: q.answerKey?.absTol ?? f.absTol, expectedTimeSec: q.expectedTimeSec ?? f.expectedTimeSec, aiDraft: true });
+        if (q.options) setOpts(["A", "B", "C", "D"].map((id) => { const o = q.options.find((x: any) => x.id === id); return { id, text: o?.text ?? "", why: o?.whyWrong ?? "" }; }));
+        setCorrect(q.answerKey?.correct ?? []); }
+    } catch (x) { setErr(x); } finally { setAiBusy(false); }
+  };
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault(); setErr(undefined); setRes(null);
-    const body: any = { subject: f.subject, conceptCode: f.conceptCode, qtype: f.qtype, stem: f.stem, solution: f.solution, difficulty: Number(f.difficulty), expectedTimeSec: Number(f.expectedTimeSec), cognitiveLevel: f.cognitiveLevel, hints: f.hint1 ? [f.hint1] : [], thirdParty: f.thirdParty, sourceNote: f.sourceNote };
+    const body: any = { subject: f.subject, conceptCode: f.conceptCode, qtype: f.qtype, stem: f.stem, solution: f.solution, difficulty: Number(f.difficulty), expectedTimeSec: Number(f.expectedTimeSec), cognitiveLevel: f.cognitiveLevel, hints: f.hint1 ? [f.hint1] : [], thirdParty: f.thirdParty, sourceNote: f.sourceNote, aiDraft: !!f.aiDraft };
     if (f.qtype === "NUMERIC") body.answerKey = { value: f.value, absTol: f.absTol };
     else { const used = opts.filter((o) => o.text.trim()); body.options = used.map((o) => ({ id: o.id, text: o.text, ...(correct.includes(o.id) ? {} : { whyWrong: o.why }) })); body.answerKey = { correct: correct.filter((c) => used.some((o) => o.id === c)) }; }
     try { const r = await post<any>("/studio/questions", body); setRes(r); onCreated(r.id); } catch (x) { setErr(x); }
@@ -296,6 +314,9 @@ export function QuestionForm({ onCreated }: { onCreated(id: string): void }) {
       <div className="row"><div className="field"><label htmlFor="q-s">Subject</label><select id="q-s" value={f.subject} onChange={(e) => setF({ ...f, subject: e.target.value, conceptCode: "" })}>{Object.entries(SUBJECT_NAME).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
         <div className="field"><label htmlFor="q-c">Concept</label><select id="q-c" value={f.conceptCode} onChange={(e) => u("conceptCode", e.target.value)}><option value="">Choose…</option>{subj.map((c) => <option key={c.code} value={c.code}>{c.title} ({c.code})</option>)}</select></div>
         <div className="field"><label htmlFor="q-t">Type</label><select id="q-t" value={f.qtype} onChange={(e) => u("qtype", e.target.value)}><option value="SINGLE">Single correct option</option><option value="MULTI">Several correct options</option><option value="NUMERIC">Numerical answer</option></select></div></div>
+      {st?.features?.QUESTION_DRAFT ? <div className="row"><button type="button" className="btn quiet" disabled={aiBusy || !f.conceptCode} onClick={aiDraft}>{aiBusy ? "Drafting…" : "Draft with AI from the lessons"}</button>
+        <span className="small muted">Fills the form from this concept's approved lessons. Check every fact, the key and each wrong option; it is saved only when you create it, marked as an AI draft.</span></div> : null}
+      {ai ? <div className={"notice " + (ai.produced ? "warn" : "")} role="status"><p>{ai.note}</p>{ai.problems?.length ? <p className="small">Still needs: {ai.problems.join("; ")}</p> : null}</div> : null}
       <Field area label="Question" value={f.stem} onChange={(v) => u("stem", v)} />
       {f.qtype === "NUMERIC" ? <div className="row"><Field label="Correct value" value={f.value} onChange={(v) => u("value", v)} /><Field label="Allowed absolute error" value={f.absTol} onChange={(v) => u("absTol", v)} /></div> : (
         <fieldset className="options"><legend>Options. Tick the correct one(s); give a reason for each wrong option.</legend>

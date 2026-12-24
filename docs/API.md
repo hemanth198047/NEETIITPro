@@ -75,7 +75,9 @@ Conventions
 | POST | `/ai/doubts/{did}/suggest` | AI | session |
 | POST | `/ai/interactions/{iid}/report` | AI | session |
 | POST | `/ai/plan/explain` | AI | session |
+| POST | `/ai/question-draft` | AI | session |
 | GET | `/ai/status` | AI | session |
+| POST | `/ai/translate-draft` | AI | session |
 | POST | `/ai/tutor` | AI | session |
 | GET | `/announcements` | Operations | session |
 | GET | `/assets/{aid}` | Studio | session |
@@ -93,6 +95,7 @@ Conventions
 | POST | `/auth/mfa` | Security | public |
 | POST | `/auth/reset` | Security | public |
 | POST | `/auth/sessions/revoke-all` | Identity | session |
+| POST | `/auth/verify-email` | Identity | public |
 | POST | `/billing/checkout` | Billing | session |
 | GET | `/billing/orders` | Billing | session |
 | POST | `/billing/orders/{oid}/refund-request` | Billing | session |
@@ -171,6 +174,8 @@ Conventions
 | GET | `/me/bookmarks` | Study tools | session |
 | PUT | `/me/bookmarks` | Study tools | session |
 | DELETE | `/me/bookmarks/{type}/{iid}` | Study tools | session |
+| POST | `/me/calendar-blocks` | Identity | session |
+| DELETE | `/me/calendar-blocks/{bid}` | Identity | session |
 | GET | `/me/calibration` | Study tools | session |
 | GET | `/me/consents` | Privacy | session |
 | POST | `/me/consents` | Privacy | session |
@@ -178,6 +183,7 @@ Conventions
 | POST | `/me/deletion-request` | Privacy | session |
 | POST | `/me/devices` | Identity | session |
 | DELETE | `/me/devices/{did}` | Identity | session |
+| POST | `/me/email/verify-request` | Identity | session |
 | GET | `/me/entitlement` | Billing | session |
 | GET | `/me/export` | Privacy | session |
 | GET | `/me/feedback` | Identity | session |
@@ -223,6 +229,9 @@ Conventions
 | POST | `/me/study-sessions/{sid}/end` | Study tools | session |
 | PUT | `/me/subjects` | Identity | session |
 | GET | `/me/test-pairs` | Assessments | session |
+| GET | `/me/timetable` | Identity | session |
+| POST | `/me/timetable` | Identity | session |
+| DELETE | `/me/timetable/{tid}` | Identity | session |
 | GET | `/me/topic-plan` | Study tools | session |
 | GET | `/meetings` | Meetings | session |
 | POST | `/meetings` | Meetings | session |
@@ -244,7 +253,10 @@ Conventions
 | GET | `/parent/children/{studentId}/summary` | Family | session |
 | GET | `/parent/links` | Family | session |
 | POST | `/parent/links` | Family | session |
+| GET | `/plan/calendar` | Planning | session |
+| GET | `/plan/calendar.ics` | Planning | session |
 | POST | `/plan/items/{iid}/override` | Planning | session |
+| POST | `/plan/items/{iid}/schedule` | Planning | session |
 | GET | `/plan/today` | Planning | session |
 | GET | `/plan/week` | Planning | session |
 | POST | `/practice/answer` | Practice | session |

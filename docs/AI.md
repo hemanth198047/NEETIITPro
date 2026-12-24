@@ -10,7 +10,11 @@
 | Doubt suggestions (`POST /ai/doubts/{id}/suggest`) | teachers, admins | Related approved lessons and an editable draft | Send anything: it is a draft only |
 | Report a reply (`POST /ai/interactions/{id}/report`) | students | Flags the reply and puts it in front of a teacher as a doubt | |
 
-Not built: photo-doubt assistance (needs OCR), language help, authoring drafts.
+| Translation drafts (`POST /ai/translate-draft`) | content authors (switch "authoring", off by default) | A Hindi or Telugu machine draft of a lesson, question or passage, using approved glossary terms. The structure is kept or the reply is refused; option ids never change; missing numbers are flagged | Save or publish anything: the author saves it as MACHINE_ASSISTED and a second person must approve it |
+| Draft questions (`POST /ai/question-draft`) | content authors (same switch) | One original question from the published lessons of a concept, checked by the normal question rules | Save itself: when the author saves it, it is marked `AI_DRAFT` and goes through the normal review |
+| Photo doubts | teachers (doubt suggestions) | With `AI_VISION=true` and a vision-capable `http` model, the student's first photo is sent with the doubt | Send a photo to a text-only model; the notes say whether the photo was read |
+
+Update 7 (batch 2) added the last three. They were tested with the rule-based adapter (which does not translate and only writes a template question) and a fake AI server; no real model has been used or evaluated for them. Learner-facing "language help" (explaining a question in Hindi or Telugu) was not built: unreviewed machine text in front of students conflicts with the review rules in docs/LAUNCH.md.
 
 ## The switches (all must be on)
 1. **Platform:** `AI_ENABLED=true` and a provider (`AI_PROVIDER`).

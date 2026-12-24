@@ -7,7 +7,12 @@ public interface AiProvider {
   /** One piece of approved content the answer may use. `id` is what the answer must cite, for example "E1". */
   record Evidence(String id, String source, String text) {}
 
-  record Request(String feature, String instruction, List<Evidence> evidence, String studentMessage, boolean answerAllowed, int level, int maxOutputTokens) {}
+  /** {@code images}: data URLs (PNG/JPEG) for a provider that can read pictures; empty for everyone else. */
+  record Request(String feature, String instruction, List<Evidence> evidence, String studentMessage, boolean answerAllowed, int level, int maxOutputTokens, List<String> images) {
+    public Request(String feature, String instruction, List<Evidence> evidence, String studentMessage, boolean answerAllowed, int level, int maxOutputTokens) {
+      this(feature, instruction, evidence, studentMessage, answerAllowed, level, maxOutputTokens, List.of());
+    }
+  }
 
   record Result(String text, int inputTokens, int outputTokens, String model) {}
 
@@ -20,4 +25,7 @@ public interface AiProvider {
   String model();
 
   Result complete(Request r) throws Exception;
+
+  /** True only when the configured model can read images (AI_VISION=true with an http provider). */
+  default boolean vision() { return false; }
 }

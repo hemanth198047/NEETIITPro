@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { ChannelSettings, SharingSettings } from "../components/AccountExtras";
+import { AiAdminCard } from "../components/Ai";
 import { ApiError, get, post, put, uuid } from "../api";
 import { useAuth } from "../auth";
 import { ErrorNote, Loading, useLoad } from "../components/ui";
@@ -35,6 +36,33 @@ export function ForgotPage() {
           <button className="btn" disabled={busy || !email.includes("@")}>Send the link</button></form>)}
       <p><Link to="/">Back to sign in</Link></p>
     </Plain>
+  );
+}
+
+/** ID-06: the link from the verification email. Public: the token itself proves the mailbox. */
+export function VerifyEmailPage({ onDone }: { onDone(): void }) {
+  const token = query("token") ?? ""; const [done, setDone] = useState<string>(); const [act, err, busy] = useAct(onDone);
+  return (
+    <Plain title="Confirm your email address">
+      {done ? <><p className="notice ok" role="status">{done}</p><p><a href="/" className="btn">Continue</a></p></> : !token ? <p>This link is incomplete. Sign in and ask for a new one on your Account page.</p> : (
+        <><p>Press the button to confirm that this email address belongs to you.</p>
+          <button className="btn" disabled={busy} onClick={() => act(async () => setDone((await post<any>("/auth/verify-email", { token })).message))}>Confirm my email address</button>
+          <ErrorNote error={err} /></>)}
+    </Plain>
+  );
+}
+
+function EmailVerification() {
+  const [me, , reload] = useLoad(() => get<any>("/me"), []); const [msg, setMsg] = useState<string>(); const [act, err, busy] = useAct(reload);
+  if (!me) return null;
+  return (
+    <section aria-labelledby="ev-h"><h2 id="ev-h">Email address</h2>
+      <p><strong>{me.email}</strong>: {me.emailVerified ? <span className="tag ok">Confirmed</span> : <span className="tag neutral">Not confirmed yet</span>}</p>
+      {me.emailVerified ? <p className="small muted">Email reminders and summaries go to this address.</p> : <>
+        <p className="small">Until you confirm it, no reminder or summary is emailed to this address (password-reset links still are, and using one also confirms it).</p>
+        <button className="btn quiet" disabled={busy} onClick={() => act(async () => { const r = await post<any>("/me/email/verify-request"); setMsg(r.message + (r.deliveryNote ? " " + r.deliveryNote : "")); })}>Send me a confirmation link</button>
+        {msg ? <p className="notice" role="status">{msg}</p> : null}<ErrorNote error={err} /></>}
+    </section>
   );
 }
 
@@ -88,7 +116,7 @@ export function MfaRequiredPage({ onDone }: { onDone(): void }) {
 }
 
 // ------------------------------------------------------------------ account: security and privacy
-const EVENT: Record<string, string> = { LOGIN: "Signed in", PASSWORD_CHANGED: "Password changed", PASSWORD_RESET: "Password reset by email link", PASSWORD_RESET_REQUESTED: "Reset link requested",
+const EVENT: Record<string, string> = { EMAIL_VERIFICATION_SENT: "Email confirmation link sent", EMAIL_VERIFIED: "Email address confirmed", LOGIN: "Signed in", PASSWORD_CHANGED: "Password changed", PASSWORD_RESET: "Password reset by email link", PASSWORD_RESET_REQUESTED: "Reset link requested",
   MFA_ENABLED: "Two-step sign-in turned on", MFA_DISABLED: "Two-step sign-in turned off", MFA_FAILED: "Wrong two-step code", MFA_BACKUP_USED: "Backup code used" };
 const CONSENT: [string, string][] = [["TERMS", "Terms of use"], ["PRIVACY", "Privacy notice"], ["AI_HELPERS", "Optional AI helpers may process my questions"], ["MARKETING", "Occasional news about NEETIITPro"]];
 const NOTICE_VERSION = "draft-2026-10"; // used only until the platform admin publishes reviewed notices (Platform page)
@@ -115,6 +143,7 @@ export function AccountPage() {
   return (
     <div className="page"><h1>Account, security and privacy</h1>
       <ErrorNote error={err} />
+      <EmailVerification />
       {has("STUDENT") ? <SharingSettings /> : null}
       <ChannelSettings student={has("STUDENT")} />
       <section aria-labelledby="s-h"><h2 id="s-h">Two-step sign-in</h2>
@@ -302,6 +331,7 @@ export function PlatformPage() {
   const [res, setRes] = useState<any>(); const [act, err, busy] = useAct();
   return (
     <div className="page"><h1>Platform</h1>
+      <AiAdminCard />
       <TaxSettings />
       <PlanPrices />
       <LegalNotices />

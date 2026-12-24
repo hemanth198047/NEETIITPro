@@ -72,6 +72,13 @@ public final class ApiSupport {
   }
 
   public static Resp get(String path, String token) throws Exception { return call("GET", path, token, null); }
+  /** For non-JSON responses (calendar files, metrics): status and the body as text. */
+  public static String[] raw(String path, String token) throws Exception {
+    app();
+    HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(base + path)); if (token != null) b.header("Authorization", "Bearer " + token);
+    HttpResponse<String> r = HTTP.send(b.GET().build(), HttpResponse.BodyHandlers.ofString());
+    return new String[] {String.valueOf(r.statusCode()), r.body(), r.headers().firstValue("Content-Type").orElse("")};
+  }
   public static Resp post(String path, String token, JsonNode body) throws Exception { return call("POST", path, token, body == null ? Json.obj() : body); }
   public static Resp put(String path, String token, JsonNode body) throws Exception { return call("PUT", path, token, body); }
 
