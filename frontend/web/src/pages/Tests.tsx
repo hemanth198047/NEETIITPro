@@ -218,7 +218,7 @@ function Runner({ view, onFinished }: { view: AttemptView; onFinished(v: Attempt
         </div>) : null}
       <div className="runner">
         <section className="question" aria-labelledby="qstem">
-          <p className="small muted">{t("cbt.questionOf", { n: pos + 1, total: items.length })}{item.question.subject ? `, ${SUBJECT_NAME[item.question.subject]}` : ""}</p>
+          <p className="q-chip">{t("cbt.questionOf", { n: pos + 1, total: items.length })}{item.question.subject ? `, ${SUBJECT_NAME[item.question.subject]}` : ""}</p>
           <QuestionText q={item.question} stemId="qstem" />
           <QuestionInputs q={item.question} answer={answers[qid] ?? null}
             onChange={(a) => { setAnswers((s) => ({ ...s, [qid]: a })); record(qid, a, !!marked[qid]); }} />
@@ -240,7 +240,9 @@ function Runner({ view, onFinished }: { view: AttemptView; onFinished(v: Attempt
           <p className="small muted">{t("cbt.insMarked")}</p>
         </section>
         <aside aria-label={t("cbt.palette")}>
-          <h2 style={{ marginTop: 0, fontSize: "1rem", fontFamily: "var(--sans)" }}>{t("cbt.palette")}</h2>
+          <div className={"timer-ring" + (left < 60000 ? " low" : "")} style={{ ["--p" as string]: Math.max(0, Math.min(100, (left / (view.durationSec * 1000)) * 100)) }} aria-hidden="true">
+            <div><b>{fmt(left)}</b><span>{t("cbt.timeRemaining")}</span></div></div>
+          <h2 style={{ marginTop: 0, fontSize: "1rem" }}>{t("cbt.palette")}</h2>
           {sections.map((sec) => (
             <div key={sec} role="group" aria-label={`${SUBJECT_NAME[sec] ?? sec}`}>
               {sections.length > 1 ? <p className="small muted" style={{ margin: ".5rem 0 .25rem" }}>{SUBJECT_NAME[sec] ?? sec}</p> : null}

@@ -119,8 +119,9 @@ export function QuestionInputs(props: {
         return (
           <label key={o.id} className={"opt" + fbCls}>
             <input type={multi ? "checkbox" : "radio"} name={`q-${q.id}`} value={o.id} checked={selected.includes(o.id)} disabled={disabled} onChange={() => toggle(o.id)} />
+            <span className="opt-letter" aria-hidden="true">{o.id}</span>
             <span>
-              <b>{o.id}.</b> {o.text}
+              <span className="visually-hidden">{o.id}.</span> {o.text}
               {feedback && feedback.key.has(o.id) ? <span className="why"><strong>{tx("ui.correctOption")}</strong></span> : null}
               {feedback && !feedback.key.has(o.id) && feedback.notes[o.id] ? <span className="why">{selected.includes(o.id) ? (tx("ui.yourChoice") + " ") : ""}{feedback.notes[o.id]}</span> : null}
             </span>

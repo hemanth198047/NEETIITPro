@@ -10,7 +10,11 @@ async function scan(page: any, name: string) {
   expect(serious, `${name}: serious/critical axe violations`).toEqual([]);
 }
 
-test("login page", async ({ page }) => { await page.goto("/"); await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible(); await scan(page, "login"); });
+test("login page", async ({ page }) => { await page.goto("/login"); await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible(); await scan(page, "login"); });
+test("landing page", async ({ page }) => {
+  await page.goto("/"); await expect(page.getByRole("heading", { level: 1 })).toContainText("smarter preparation"); await scan(page, "landing");
+  await page.getByRole("link", { name: "Log in" }).click(); await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+});
 
 test("student screens", async ({ page }) => {
   await signIn(page, "student@demo.neetiitpro.local");

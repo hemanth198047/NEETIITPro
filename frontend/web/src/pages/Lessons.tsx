@@ -1,3 +1,4 @@
+import { SubjectBadge, subjectIcon } from "../components/Brand";
 import { ClarityAsk } from "../components/Clarity";
 import { useAuth } from "../auth";
 import { useEffect, useState } from "react";
@@ -17,26 +18,39 @@ const PROGRESS: Record<string, Key> = { OPENED: "lessons.started", READ: "lesson
 export function LessonsPage() {
   const { t } = useI18n();
   const [data, error] = useLoad(() => get<{ lessons: LessonRow[] }>("/lessons"), []);
+  const params = new URLSearchParams(location.search);
+  const [q, setQ] = useState(params.get("q") ?? "");
+  const [subj, setSubj] = useState<string>(params.get("subject") ?? "ALL");
   if (error) return <ErrorNote error={error} />;
   if (!data) return <Loading what={t("common.loading")} />;
+  const subjects = [...new Set(data.lessons.map((l) => l.subject))];
+  const needle = q.trim().toLowerCase();
+  const shown = data.lessons.filter((l) => (subj === "ALL" || l.subject === subj) && (!needle || l.title.toLowerCase().includes(needle)));
   const bySubject = new Map<string, LessonRow[]>();
-  data.lessons.forEach((l) => bySubject.set(l.subject, [...(bySubject.get(l.subject) ?? []), l]));
+  shown.forEach((l) => bySubject.set(l.subject, [...(bySubject.get(l.subject) ?? []), l]));
   return (
     <div className="page">
-      <h1>{t("nav.lessons")}</h1>
-      <p className="lede">{t("lessons.lede")}</p>
-      {data.lessons.length === 0 ? <p className="empty">{t("lessons.none")}</p> : null}
+      <div className="page-head"><div><h1>{t("nav.lessons")}</h1><p className="lede">{t("lessons.lede")}</p></div></div>
+      <div className="filter-bar">
+        <div className="chips" role="group" aria-label={t("lessons.filterSubject")}>
+          <button type="button" className="chip" aria-pressed={subj === "ALL"} onClick={() => setSubj("ALL")}>{t("lessons.all")} ({data.lessons.length})</button>
+          {subjects.map((s) => <button key={s} type="button" className="chip" aria-pressed={subj === s} onClick={() => setSubj(s)}>{subjectIcon(s)}{SUBJECT_NAME[s] ?? s}</button>)}
+        </div>
+        <div className="field" style={{ margin: 0 }}><label htmlFor="lesson-q" className="visually-hidden">{t("lessons.search")}</label>
+          <input id="lesson-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("lessons.search")} /></div>
+      </div>
+      {data.lessons.length === 0 ? <p className="empty">{t("lessons.none")}</p> : shown.length === 0 ? <p className="empty">{t("lessons.noMatch")}</p> : null}
       {[...bySubject.entries()].map(([subject, rows]) => (
         <section key={subject} aria-labelledby={`s-${subject}`}>
-          <h2 id={`s-${subject}`}>{SUBJECT_NAME[subject] ?? subject}</h2>
-          <ul className="list">
+          <h2 id={`s-${subject}`} className="row" style={{ gap: ".5rem" }}><SubjectBadge subject={subject} label={SUBJECT_NAME[subject] ?? subject} /><span className="small muted" style={{ fontWeight: 500 }}>{t("lessons.count", { n: rows.length })}</span></h2>
+          <ul className="lesson-grid">
             {rows.map((l) => (
-              <li key={l.id}>
-                <div>
-                  <Link to={`/lessons/${l.id}`} className="title">{l.title}</Link>
-                  <div className="small muted">{l.progress ? t(PROGRESS[l.progress]) : t("lessons.notStarted")}</div>
+              <li key={l.id} className="course-card">
+                <Link to={`/lessons/${l.id}`} className="title">{l.title}</Link>
+                <div className="row" style={{ gap: ".4rem" }}>
+                  <span className={"tag " + (l.progress === "COMPLETED" ? "ok" : l.progress ? "info" : "neutral")}>{l.progress ? t(PROGRESS[l.progress]) : t("lessons.notStarted")}</span>
+                  <DemoTag status={l.academicStatus} />
                 </div>
-                <DemoTag status={l.academicStatus} />
               </li>
             ))}
           </ul>

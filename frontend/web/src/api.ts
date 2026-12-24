@@ -36,7 +36,7 @@ export function uuid(): string {
     "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (+c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (+c / 4)))).toString(16));
 }
 
-export const SUBJECT_NAME: Record<string, string> = { PHYSICS: "Physics", CHEMISTRY: "Chemistry", BIOLOGY: "Biology", MATHEMATICS: "Mathematics" };
+export const SUBJECT_NAME: Record<string, string> = { PHYSICS: "Physics", CHEMISTRY: "Chemistry", BIOLOGY: "Biology", BOTANY: "Botany", ZOOLOGY: "Zoology", MATHEMATICS: "Mathematics" };
 export const ROLE_NAME: Record<string, string> = {
   STUDENT: "Student", PARENT: "Parent", TEACHER: "Teacher", CONTENT_AUTHOR: "Content author", CONTENT_REVIEWER: "Subject reviewer",
   CONTENT_APPROVER: "Approver", INSTITUTE_ADMIN: "Institute admin", PLATFORM_ADMIN: "Platform admin",

@@ -4,7 +4,7 @@ import { signIn, beginTest } from "./helpers";
 // Phase 1 demonstration: sign in -> lesson -> practice -> short timed test -> score -> remediation.
 test("student completes the full learning cycle", async ({ page }) => {
   await signIn(page, "student2@demo.neetiitpro.local");
-  await expect(page.getByRole("heading", { name: /Hello, Arjun/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Good (morning|afternoon|evening), Arjun/ })).toBeVisible();
 
   // lesson
   await page.getByRole("link", { name: "Lessons" }).first().click();

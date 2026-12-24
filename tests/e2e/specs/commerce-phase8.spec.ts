@@ -35,7 +35,7 @@ function totp(secret: string, at = Date.now()) {
 
 test("a forgotten password is reset through the emailed link", async ({ page }) => {
   const s = newStudent("reset");
-  await page.goto("/");
+  await page.goto("/login");
   await page.getByRole("link", { name: "Forgot your password?" }).click();
   await page.getByLabel("Email").fill(s.email); await page.getByRole("button", { name: "Send the link" }).click();
   await expect(page.getByRole("status")).toContainText("If that address has an account");

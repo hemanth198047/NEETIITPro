@@ -1,7 +1,7 @@
 import { Page, expect } from "@playwright/test";
 export const PW = "NEETIITPro#Dev2026";
 export async function signIn(page: Page, email: string, password: string = PW) {
-  await page.goto("/");
+  await page.goto("/login"); // the sign-in form moved here when / became the public landing page
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
