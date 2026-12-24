@@ -8,6 +8,7 @@ import { NotebookScreen, OfflineScreen, PlanScreen, SettingsScreen } from "./src
 import { useSettings } from "./src/settings";
 import { AnnouncementsBar, BookmarkToggle, StudyScreen } from "./src/study";
 import { registerForPush } from "./src/push";
+import { Equation } from "./src/math";
 
 const light = { bg: "#f6f8f9", surface: "#ffffff", ink: "#1a2530", ink2: "#4a5866", rule: "#d6dee4", teal: "#0e5c61", tealInk: "#ffffff", ok: "#24693e", bad: "#a3302f" };
 const contrast = { bg: "#ffffff", surface: "#ffffff", ink: "#000000", ink2: "#1f2933", rule: "#4a5866", teal: "#07393c", tealInk: "#ffffff", ok: "#14502b", bad: "#7c1f1e" };
@@ -234,9 +235,9 @@ function Block({ t, b, figs }: { t: Theme; b: any; figs: Map<string, any> }) {
     case "list": return <View>{b.items.map((x: string, i: number) => <Text key={i} style={p}>• {x}</Text>)}</View>;
     case "definition": return <Text style={p}><Text style={{ fontWeight: "700" }}>{b.term}. </Text>{b.text}</Text>;
     case "analogy": return <Text style={[p, { fontStyle: "italic" }]}>{b.text}</Text>;
-    // KaTeX is web-only; on mobile we show the plain-text form (limitation recorded in docs/KNOWN_ISSUES.md).
+    // CNT-05: drawn natively from the LaTeX (src/math.tsx); screen readers hear the plain reading, which is also the fallback
     case "equation": return <View style={{ borderWidth: 1, borderColor: t.rule, borderRadius: 6, padding: 10, marginBottom: 10, backgroundColor: t.surface }}>
-      <Text accessibilityLabel={`Equation: ${b.plain}`} style={{ color: t.ink, fontSize: 16 }}>{b.plain}</Text>
+      <Equation latex={b.latex} plain={b.plain} color={t.ink} />
       {b.symbols?.map((x: any, i: number) => <Text key={i} style={{ color: t.ink2 }}>{x.symbol}: {x.meaning} ({x.unit})</Text>)}
       {b.assumptions ? <Text style={{ color: t.ink2, marginTop: 4 }}>Assumes: {b.assumptions}</Text> : null}</View>;
     case "figure": { const f = figs.get(b.figureId); if (!f) return null;
@@ -279,6 +280,8 @@ function Practice({ t, concept, only }: { t: Theme; concept?: string; only?: str
       <Text style={{ color: t.ink2, marginBottom: 8 }}>Difficulty {q.difficulty} of 5{q.previousYear ? ` · ${q.previousYear}` : ""}{q.academicStatus === "DEMO_REVIEW_PENDING" ? " · Demo content, not expert-reviewed" : ""}</Text>
       <BookmarkToggle t={t} itemType="QUESTION" itemId={q.id} />
       {q.translationNote ? <Text style={{ color: t.ink2, marginBottom: 8 }}>{q.translationNote}</Text> : null}
+      {q.passage ? <View accessibilityLabel={`Passage: ${q.passage.title}`} style={{ borderLeftWidth: 4, borderLeftColor: t.teal, backgroundColor: t.surface, padding: 10, marginBottom: 12, borderRadius: 4 }}>
+        <Text style={{ color: t.ink, fontWeight: "700", marginBottom: 4 }}>Passage: {q.passage.title}</Text><Text style={{ color: t.ink, fontSize: 16, lineHeight: 24 }}>{q.passage.body}</Text></View> : null}
       <Text style={{ color: t.ink, fontSize: 17, lineHeight: 25, marginBottom: 12 }}>{q.stem}</Text>
       {q.qtype === "NUMERIC" ? <TextInput accessibilityLabel="Your answer, a number" keyboardType="numbers-and-punctuation" value={num} editable={!fb} onChangeText={setNum}
         style={{ borderWidth: 1, borderColor: t.ink2, borderRadius: 6, padding: 12, minHeight: 48, color: t.ink, backgroundColor: t.surface, fontSize: 16, marginBottom: 12 }} /> :

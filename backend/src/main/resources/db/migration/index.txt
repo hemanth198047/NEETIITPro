@@ -17,3 +17,4 @@ V016__launch_quality.sql
 V017__completion.sql
 V018__scorecard_depth.sql
 V019__notification_delivery.sql
+V020__teaching_content_assessment.sql

@@ -106,7 +106,7 @@ public final class StudioModule {
       int v = r.integer("latest_version") + 1;
       int copied = type.equals("LESSON")
           ? Db.update(c, "INSERT INTO lesson_versions(lesson_id, version, language, title, body, content_sha256) SELECT lesson_id, ?, language, title, body, content_sha256 FROM lesson_versions WHERE lesson_id = ? AND version = ?", v, r.str("item_id"), base)
-          : Db.update(c, "INSERT INTO question_versions(question_id, version, qtype, stem, options, answer_key, hints, solution, difficulty, expected_time_sec, cognitive_level, content_sha256) SELECT question_id, ?, qtype, stem, options, answer_key, hints, solution, difficulty, expected_time_sec, cognitive_level, content_sha256 FROM question_versions WHERE question_id = ? AND version = ?", v, r.str("item_id"), base);
+          : Db.update(c, "INSERT INTO question_versions(question_id, version, qtype, stem, options, answer_key, hints, solution, difficulty, expected_time_sec, cognitive_level, content_sha256, passage_id) SELECT question_id, ?, qtype, stem, options, answer_key, hints, solution, difficulty, expected_time_sec, cognitive_level, content_sha256, passage_id FROM question_versions WHERE question_id = ? AND version = ?", v, r.str("item_id"), base);
       if (copied != 1) throw ApiException.badRequest("Version " + base + " does not exist");
       Db.update(c, "UPDATE content_items SET latest_version = ?, workflow_state = 'DRAFT', author_id = ?, author_label = ?, row_version = row_version + 1, updated_at = now() WHERE item_type = ? AND item_id = ?",
           v, p.userId(), p.displayName(), type, r.str("item_id"));
@@ -170,16 +170,17 @@ public final class StudioModule {
 
   private ObjectNode questionDoc(JsonNode b) {
     ObjectNode q = Json.obj();
-    for (String k : List.of("qtype", "stem", "solution", "difficulty", "expectedTimeSec", "cognitiveLevel", "subject", "conceptCode", "hints", "options", "answerKey"))
+    for (String k : List.of("qtype", "stem", "solution", "difficulty", "expectedTimeSec", "cognitiveLevel", "subject", "conceptCode", "hints", "options", "answerKey", "passageId"))
       if (b.has(k)) q.set(k, b.get(k));
     if (!q.has("hints")) q.putArray("hints");
     return q;
   }
 
   private void insertQuestionVersion(Connection c, String qid, int version, ObjectNode q) throws Exception {
-    Db.update(c, "INSERT INTO question_versions(question_id, version, qtype, stem, options, answer_key, hints, solution, difficulty, expected_time_sec, cognitive_level, content_sha256) VALUES (?,?,?,?,?::jsonb,?::jsonb,?::jsonb,?,?,?,?,?)",
+    Db.update(c, "INSERT INTO question_versions(question_id, version, qtype, stem, options, answer_key, hints, solution, difficulty, expected_time_sec, cognitive_level, content_sha256, passage_id) VALUES (?,?,?,?,?::jsonb,?::jsonb,?::jsonb,?,?,?,?,?,?)",
         qid, version, q.get("qtype").asText(), q.get("stem").asText().trim(), q.has("options") && !q.get("options").isNull() ? q.get("options") : null, q.get("answerKey"), q.get("hints"),
-        q.get("solution").asText().trim(), q.get("difficulty").asInt(), q.get("expectedTimeSec").asInt(), q.get("cognitiveLevel").asText(), Migrator.sha256(Json.write(q)));
+        q.get("solution").asText().trim(), q.get("difficulty").asInt(), q.get("expectedTimeSec").asInt(), q.get("cognitiveLevel").asText(), Migrator.sha256(Json.write(q)),
+        q.hasNonNull("passageId") ? q.get("passageId").asText() : null);
   }
 
   private String createQuestionRow(Connection c, Principal p, ObjectNode q, String rights, String license, String sourceNote) throws Exception {
@@ -201,6 +202,8 @@ public final class StudioModule {
     return db.tx(c -> {
       List<String> errs = problems(c, q);
       if (!errs.isEmpty()) throw new ApiException(400, "INVALID_QUESTION", String.join("; ", errs));
+      if (q.hasNonNull("passageId") && !PassageModule.usableBy(c, p, q.get("passageId").asText(), q.get("subject").asText().toUpperCase(), content))
+        throw new ApiException(400, "INVALID_QUESTION", "passageId: no passage of this subject that you may use");
       String qid = createQuestionRow(c, p, q, thirdParty ? "ATTESTED_PENDING_REVIEW" : "ORIGINAL",
           ctx.body().path("license").asText(thirdParty ? "Third-party (pending rights review)" : "CC BY-NC-SA 4.0 (original)"), thirdParty ? source : null);
       ObjectNode out = ContentModule.itemJson(content.ownedItem(c, p, "QUESTION", qid, false), p);
@@ -222,6 +225,8 @@ public final class StudioModule {
       if (r.integer("row_version") != expected) throw ApiException.conflict("STALE_VERSION", "Someone else changed this item. Reload and retry.");
       List<String> errs = problems(c, q);
       if (!errs.isEmpty()) throw new ApiException(400, "INVALID_QUESTION", String.join("; ", errs));
+      if (q.hasNonNull("passageId") && !PassageModule.usableBy(c, p, q.get("passageId").asText(), q.get("subject").asText().toUpperCase(), content))
+        throw new ApiException(400, "INVALID_QUESTION", "passageId: no passage of this subject that you may use");
       int v = r.integer("latest_version") + 1;
       insertQuestionVersion(c, r.str("item_id"), v, q);
       Db.update(c, "UPDATE content_items SET latest_version = ?, subject = ?, concept_code = ?, row_version = row_version + 1, updated_at = now() WHERE item_type = 'QUESTION' AND item_id = ?",

@@ -50,6 +50,7 @@ public final class PracticeModule {
     if (o != null) o.forEach(x -> opts.addObject().put("id", x.get("id").asText()).put("text", x.get("text").asText()));
     JsonNode h = q.json("hints");
     n.put("hintCount", h == null ? 0 : h.size());
+    if (q.containsKey("passage_id") && q.get("passage_id") != null) n.put("passageId", q.str("passage_id"));
     return n;
   }
 
@@ -57,10 +58,18 @@ public final class PracticeModule {
    * Phase 9: shows a question in Hindi or Telugu only when a second person approved a translation of exactly this version;
    * otherwise it stays in English with a note. Option ids, the answer key and scoring never change.
    */
-  public static ObjectNode localize(Connection c, ObjectNode q, String lang) throws Exception {
+  public static ObjectNode localize(Connection c, ObjectNode q, String lang) throws Exception { return localize(c, q, lang, false); }
+
+  /**
+   * As above, and attaches the question's passage (ASM-07). With {@code bilingual} (CNT-09) a translated question also carries
+   * its English text as {@code english: {stem, options}} so both can be shown side by side; an untranslated one is just English.
+   */
+  public static ObjectNode localize(Connection c, ObjectNode q, String lang, boolean bilingual) throws Exception {
+    app.neetiitpro.content.PassageModule.attach(c, q, q.hasNonNull("passageId") ? q.get("passageId").asText() : null, lang, bilingual);
     if (lang == null || !(lang.equals("hi") || lang.equals("te"))) return q.put("language", "en");
     var t = Db.one(c, "SELECT stem, options FROM question_translations WHERE question_id = ? AND language = ? AND status = 'APPROVED' AND source_version = ?", q.get("id").asText(), lang, q.get("version").asInt());
     if (t.isEmpty()) return q.put("language", "en").put("translationNote", "There is no reviewed " + (lang.equals("hi") ? "Hindi" : "Telugu") + " translation of this question yet, so it is shown in English.");
+    if (bilingual) { ObjectNode en = q.putObject("english"); en.put("stem", q.get("stem").asText()); en.set("options", q.get("options").deepCopy()); }
     q.put("stem", t.get().str("stem")); q.put("language", lang);
     JsonNode to = t.get().json("options");
     if (to != null) { Map<String, String> text = new HashMap<>(); to.forEach((x) -> text.put(x.get("id").asText(), x.get("text").asText()));
@@ -106,7 +115,7 @@ public final class PracticeModule {
       if (pick == null) {
         out.putNull("question");
         out.put("message", "You have answered every available question here correctly. More reviewed questions will appear as the bank grows.");
-      } else { ObjectNode cq = localize(c, clientQuestion(pick), ctx.query("lang")); cq.put("previousYear", app.neetiitpro.learner.StudyToolsModule.pyqLabel(c, pick.str("question_id"))); out.set("question", cq); }
+      } else { ObjectNode cq = localize(c, clientQuestion(pick), ctx.query("lang"), "1".equals(ctx.query("bilingual"))); cq.put("previousYear", app.neetiitpro.learner.StudyToolsModule.pyqLabel(c, pick.str("question_id"))); out.set("question", cq); }
       return out;
     });
   }
@@ -117,7 +126,7 @@ public final class PracticeModule {
     return db.tx(c -> {
       var q = visibleQuestion(c, p, ctx.param("id"));
       if (inActiveAttempt(c, p.userId(), q.str("question_id"))) throw ApiException.conflict("IN_ACTIVE_TEST", "This question is part of a test you are sitting. Finish the test first.");
-      ObjectNode cq = localize(c, clientQuestion(q), ctx.query("lang")); cq.put("previousYear", app.neetiitpro.learner.StudyToolsModule.pyqLabel(c, q.str("question_id")));
+      ObjectNode cq = localize(c, clientQuestion(q), ctx.query("lang"), "1".equals(ctx.query("bilingual"))); cq.put("previousYear", app.neetiitpro.learner.StudyToolsModule.pyqLabel(c, q.str("question_id")));
       ObjectNode out = Json.obj(); out.set("question", cq); return out;
     });
   }

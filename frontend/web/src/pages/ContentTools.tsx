@@ -1,18 +1,19 @@
 import { useState } from "react";
-import { get, post, put } from "../api";
+import { del, get, post, put } from "../api";
 import { useAuth } from "../auth";
 import { ErrorNote, Loading, useLoad } from "../components/ui";
 import { Check, SelectField, Tabs, TextField, useAct, when } from "../components/kit";
 import { fileToBase64 } from "../components/upload";
 
-type T = "assets" | "import" | "checks" | "methods" | "pyq" | "strings" | "sources";
+type T = "assets" | "import" | "pdf" | "passages" | "checks" | "methods" | "pyq" | "strings" | "sources";
 
 /** Content tools [CNT-06/07/08/09/10, CUR-07] for authors, reviewers and approvers. */
 export function ContentToolsPage() {
   const { has } = useAuth(); const author = has("CONTENT_AUTHOR"), approver = has("CONTENT_APPROVER"), reviewer = has("CONTENT_REVIEWER");
   const tabs: [T, string][] = [];
   if (author || reviewer || approver) tabs.push(["assets", "Media files"]);
-  if (author) tabs.push(["import", "Import Markdown"]);
+  if (author) tabs.push(["import", "Import Markdown"], ["pdf", "Import PDF"]);
+  if (author || reviewer || approver) tabs.push(["passages", "Passages"]);
   if (author || reviewer || approver) tabs.push(["checks", "Unit and formula checks"], ["methods", "Alternate methods"]);
   if (approver) tabs.push(["pyq", "Previous-year marking"]);
   if (author || reviewer || approver) tabs.push(["strings", "Interface translations"]);
@@ -21,7 +22,7 @@ export function ContentToolsPage() {
   return (
     <div className="page"><h1>Content tools</h1>
       <Tabs<T> label="Content tools" tabs={tabs} value={tab} onChange={setTab} />
-      {tab === "assets" ? <Assets canUpload={author} /> : tab === "import" ? <MdImport /> : tab === "checks" ? <Checks /> : tab === "methods" ? <Methods author={author} />
+      {tab === "assets" ? <Assets canUpload={author} /> : tab === "import" ? <MdImport /> : tab === "pdf" ? <PdfImport /> : tab === "passages" ? <Passages author={author} reviewer={reviewer || approver} /> : tab === "checks" ? <Checks /> : tab === "methods" ? <Methods author={author} />
         : tab === "pyq" ? <PyqMark /> : tab === "strings" ? <Strings author={author} /> : <Sources canRun={approver || has("PLATFORM_ADMIN")} canDecide={approver} />}
     </div>
   );
@@ -47,7 +48,7 @@ function Assets({ canUpload }: { canUpload: boolean }) {
         <ErrorNote error={aerr} /></div> : null}
       {err ? <ErrorNote error={err} /> : !d ? <Loading what="Loading" /> : d.assets.length === 0 ? <p className="empty">No files of this kind yet.</p> : (
         <ul className="list">{d.assets.map((a: any) => <li key={a.id}><span>{a.kind === "IMAGE" ? <img src={a.url} alt={a.altText ?? ""} style={{ maxHeight: 60, maxWidth: 120, marginRight: ".5rem", verticalAlign: "middle" }} /> : null}
-          <code className="small">{a.id}</code><br /><span className="small muted">{a.mime} · {Math.round(a.sizeBytes / 1024)} KB · {a.rightsNote} · by {a.uploadedBy}</span>{a.altText ? <><br /><span className="small">Alt: {a.altText}</span></> : null}</span>
+          <code className="small">{a.id}</code><br /><span className="small muted">{a.mime} · {Math.round(a.sizeBytes / 1024)} KB · {a.rightsNote} · by {a.uploadedBy} · {a.scanStatus === "CLEAN" ? "malware scan: clean" : "not malware-scanned (no scanner configured)"}</span>{a.altText ? <><br /><span className="small">Alt: {a.altText}</span></> : null}</span>
           <a className="btn quiet" href={a.url} target="_blank" rel="noreferrer">Open</a></li>)}</ul>)}
     </section>
   );
@@ -172,3 +173,82 @@ function Sources({ canRun, canDecide }: { canRun: boolean; canDecide: boolean })
   );
 }
 
+
+/** CNT-07: a PDF becomes page text and draft questions; the drafts then go through the normal question import preview. */
+function PdfImport() {
+  const [file, setFile] = useState<File | null>(null); const [ok, setOk] = useState(false); const [mode, setMode] = useState("questions");
+  const [subject, setSubject] = useState("PHYSICS"); const [concept, setConcept] = useState("");
+  const [r, setR] = useState<any>(null); const [pv, setPv] = useState<any>(null); const [act, err, busy] = useAct();
+  const run = () => act(async () => { if (!file) return; setPv(null);
+    setR(await post("/studio/import/pdf", { dataBase64: await fileToBase64(file), rightsConfirmed: ok, mode, defaults: { subject, ...(concept.trim() ? { conceptCode: concept.trim() } : {}) } })); });
+  const preview = () => act(async () => { setPv(await post("/studio/import/questions/preview", { format: "json", content: JSON.stringify(r.questions) })); });
+  return (
+    <section aria-labelledby="pdf-h"><h2 id="pdf-h">Import from a PDF</h2>
+      <p className="small muted">Text is read from the PDF itself. Scanned pages need an OCR service, which is only used when the platform has one configured. Questions are recognised when they start with a number ("1." or "Q1."), have options marked (A)–(D) or (1)–(4), and an "Answer:" line; a "Solution:" line is kept as the solution. Nothing is saved here.</p>
+      <div className="card">
+        <div className="field"><label htmlFor="pdf-f">PDF file (up to 15 MB, 60 pages)</label><input id="pdf-f" type="file" accept="application/pdf" onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></div>
+        <SelectField label="What to read" value={mode} onChange={setMode} options={[["questions", "Questions (draft questions and page text)"], ["text", "Page text only"]]} />
+        {mode === "questions" ? <div className="row">
+          <SelectField label="Subject for the drafts" value={subject} onChange={setSubject} options={[["PHYSICS", "Physics"], ["CHEMISTRY", "Chemistry"], ["BIOLOGY", "Biology"], ["MATHEMATICS", "Mathematics"]]} />
+          <TextField label="Concept code for the drafts (optional)" value={concept} onChange={setConcept} width="16rem" /></div> : null}
+        <Check label="I wrote this material or am licensed to use it" checked={ok} onChange={setOk} />
+        <button className="btn" disabled={busy || !file || !ok} onClick={run}>{busy ? "Reading…" : "Read the PDF"}</button>
+        <ErrorNote error={err} />
+      </div>
+      {r ? <>
+        {r.warnings?.length ? <div className="notice warn">{r.warnings.map((w: string, i: number) => <p key={i}>{w}</p>)}</div> : null}
+        <p className="small muted">{r.note}</p>
+        {r.questions ? <><h3>Draft questions ({r.questions.length})</h3>
+          <ol>{r.questions.map((q: any, i: number) => <li key={i} style={{ marginBottom: ".75rem" }}>
+            <div>{q.stem || <em>(no text)</em>}</div>
+            {q.options?.length ? <ul className="small">{q.options.map((o: any) => <li key={o.id}><b>{o.id}.</b> {o.text}</li>)}</ul> : null}
+            <div className="small">Type {q.qtype}{q.answerKey ? ` · answer ${q.answerKey.correct ? q.answerKey.correct.join(", ") : q.answerKey.value}` : ""}</div>
+            {q.needsReview?.length ? <ul className="small" style={{ color: "var(--bad)" }}>{q.needsReview.map((x: string, j: number) => <li key={j}>{x}</li>)}</ul> : <div className="small tag ok">Nothing missing found</div>}
+          </li>)}</ol>
+          <div className="row"><button className="btn quiet" disabled={busy || !r.questions.length} onClick={preview}>Check the drafts with the import rules</button>
+            <button className="btn quiet" onClick={() => navigator.clipboard?.writeText(JSON.stringify(r.questions, null, 2))}>Copy drafts as JSON</button></div>
+          <p className="small muted">To save drafts, fix them, then paste the JSON into the Studio's question import, which asks for the source and licence.</p>
+          {pv ? <ul className="small">{pv.rows.map((x: any) => <li key={x.row}>Row {x.row}: {x.status}{x.errors?.length ? ` — ${x.errors.join("; ")}` : ""}</li>)}</ul> : null}
+        </> : null}
+        <h3>Pages</h3>
+        {r.pages.map((pg: any) => <details key={pg.page}><summary>Page {pg.page}: {pg.source === "TEXT_LAYER" ? "text from the PDF" : pg.source === "OCR" ? "read by OCR (check carefully)" : "no text layer (needs OCR)"} · {pg.characters} characters</summary><pre style={{ whiteSpace: "pre-wrap" }}>{pg.text}</pre></details>)}
+      </> : null}
+    </section>
+  );
+}
+
+/** ASM-07: passages shared by several questions. Immutable: a question version pins the exact text a student saw. */
+function Passages({ author, reviewer }: { author: boolean; reviewer: boolean }) {
+  const [subject, setSubject] = useState("PHYSICS"); const [d, err, reload] = useLoad(() => get<any>(`/studio/passages?subject=${subject}`), [subject]);
+  const [title, setTitle] = useState(""); const [body, setBody] = useState(""); const [act, aerr, busy] = useAct(reload);
+  const [tr, setTr] = useState<{ id: string; lang: string; title: string; body: string } | null>(null);
+  return (
+    <section aria-labelledby="pa-h"><h2 id="pa-h">Passages</h2>
+      <p className="small muted">A passage (comprehension, data or an experiment description) is shared by several questions. Link it from a question with its id (passageId). Tests keep a passage's questions together, and the test builder takes them as a set.</p>
+      <SelectField label="Subject" value={subject} onChange={setSubject} options={[["PHYSICS", "Physics"], ["CHEMISTRY", "Chemistry"], ["BIOLOGY", "Biology"], ["MATHEMATICS", "Mathematics"]]} />
+      {author ? <div className="card">
+        <TextField label="Title" value={title} onChange={setTitle} maxLength={120} />
+        <TextField label="Passage text (40-8000 characters)" value={body} onChange={setBody} multiline maxLength={8000} />
+        <button className="btn" disabled={busy || title.trim().length < 3 || body.trim().length < 40} onClick={() => act(async () => { await post("/studio/passages", { subject, title, body }); setTitle(""); setBody(""); })}>Create passage</button>
+        <ErrorNote error={aerr} /></div> : null}
+      {err ? <ErrorNote error={err} /> : !d ? <Loading /> : <>
+        <p className="small muted">{d.note}</p>
+        {d.passages.length === 0 ? <p className="empty">No passages for this subject yet.</p> : <ul className="list">{d.passages.map((x: any) => <li key={x.id} style={{ display: "block" }}>
+          <div className="title">{x.title} <code className="small">{x.id}</code></div><p className="small">{x.body}</p>
+          <div className="small muted">{x.questionCount} question(s) · translations: {x.translations ?? "none"}</div>
+          <div className="row">
+            {author ? <><button className="btn quiet" onClick={() => setTr({ id: x.id, lang: "hi", title: "", body: "" })}>Translate</button>
+              <button className="btn quiet" disabled={x.questionCount > 0} onClick={() => act(() => del(`/studio/passages/${x.id}`))}>Delete</button></> : null}
+            {reviewer ? ["hi", "te"].map((l) => (x.translations ?? "").includes(l + ":DRAFT") ? <button key={l} className="btn quiet" onClick={() => act(() => post(`/studio/passages/${x.id}/translations/${l}/approve`))}>Approve {l === "hi" ? "Hindi" : "Telugu"}</button> : null) : null}
+          </div>
+          {tr?.id === x.id ? <div className="card">
+            <SelectField label="Language" value={tr!.lang} onChange={(v) => setTr({ ...tr!, lang: v })} options={[["hi", "Hindi"], ["te", "Telugu"]]} />
+            <TextField label="Translated title" value={tr!.title} onChange={(v) => setTr({ ...tr!, title: v })} />
+            <TextField label="Translated passage" value={tr!.body} onChange={(v) => setTr({ ...tr!, body: v })} multiline />
+            <div className="row"><button className="btn" disabled={busy} onClick={() => act(async () => { await put(`/studio/passages/${x.id}/translations/${tr!.lang}`, { title: tr!.title, body: tr!.body }); setTr(null); })}>Save for review</button>
+              <button className="btn quiet" onClick={() => setTr(null)}>Cancel</button></div></div> : null}
+        </li>)}</ul>}
+      </>}
+    </section>
+  );
+}

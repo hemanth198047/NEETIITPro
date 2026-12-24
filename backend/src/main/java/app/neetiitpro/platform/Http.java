@@ -89,7 +89,7 @@ public final class Http {
     public static final int MAX_BODY = 1_000_000, MAX_UPLOAD_BODY = 21_500_000, MAX_PHOTO_BODY = 3_000_000; // base64 adds a third: 15 MB audio is about 20 MB, a 2 MB photo about 2.8 MB
     int bodyLimit() {
       return switch (routeTemplate) {
-        case "/api/v1/studio/assets" -> MAX_UPLOAD_BODY;
+        case "/api/v1/studio/assets", "/api/v1/studio/import/pdf" -> MAX_UPLOAD_BODY; // a PDF of at most 15 MB is checked by the import itself
         case "/api/v1/doubts", "/api/v1/doubts/{did}/messages" -> MAX_PHOTO_BODY; // one photo of at most 2 MB is checked by the doubts module itself
         default -> MAX_BODY;
       };

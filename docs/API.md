@@ -86,11 +86,12 @@ Conventions
 | PUT | `/attempts/{id}/responses/{questionId}` | Assessments | session |
 | GET | `/attempts/{id}/scorecard` | Assessments | session |
 | POST | `/attempts/{id}/submit` | Assessments | session |
-| POST | `/auth/forgot` | Security | none |
-| POST | `/auth/login` | Identity | none |
+| POST | `/attempts/{id}/visits/{questionId}` | Assessments | session |
+| POST | `/auth/forgot` | Security | public |
+| POST | `/auth/login` | Identity | public |
 | POST | `/auth/logout` | Identity | session |
-| POST | `/auth/mfa` | Security | none |
-| POST | `/auth/reset` | Security | none |
+| POST | `/auth/mfa` | Security | public |
+| POST | `/auth/reset` | Security | public |
 | POST | `/auth/sessions/revoke-all` | Identity | session |
 | POST | `/billing/checkout` | Billing | session |
 | GET | `/billing/orders` | Billing | session |
@@ -98,7 +99,7 @@ Conventions
 | GET | `/billing/plans` | Billing | session |
 | POST | `/billing/sandbox/{oid}/{outcome}` | Billing | session |
 | POST | `/billing/trial` | Billing | session |
-| POST | `/billing/webhook/{provider}` | Billing | none |
+| POST | `/billing/webhook/{provider}` | Billing | public |
 | GET | `/branding` | Operations | session |
 | POST | `/clarity` | Launch | session |
 | GET | `/classes` | Classes | session |
@@ -128,7 +129,7 @@ Conventions
 | POST | `/community/report` | Community | session |
 | GET | `/curriculum/concepts` | Curriculum | session |
 | GET | `/dashboard` | Progress | session |
-| GET | `/dev/outbox` | Operations | none |
+| GET | `/dev/outbox` | Operations | public |
 | GET | `/diagnostic` | Planning | session |
 | GET | `/doubts` | Doubts | session |
 | POST | `/doubts` | Doubts | session |
@@ -145,8 +146,8 @@ Conventions
 | GET | `/exam-profiles/{id}/syllabus` | Curriculum | session |
 | POST | `/feedback` | Studio | session |
 | GET | `/glossary` | Studio | session |
-| GET | `/health` | Operations | none |
-| GET | `/i18n/{lang}` | Interface strings | none |
+| GET | `/health` | Operations | public |
+| GET | `/i18n/{lang}` | Interface strings | public |
 | GET | `/integration/attendance` | Integration | API key |
 | GET | `/integration/gradebook` | Integration | API key |
 | GET | `/integration/roster` | Integration | API key |
@@ -157,7 +158,7 @@ Conventions
 | PUT | `/launch/sourcing/{exam}/{subject}` | Launch | session |
 | GET | `/launch/status` | Launch | session |
 | GET | `/leaderboard` | Study tools | session |
-| GET | `/legal/notices` | Privacy | none |
+| GET | `/legal/notices` | Privacy | public |
 | GET | `/lessons` | Lessons | session |
 | GET | `/lessons/{id}` | Lessons | session |
 | GET | `/lessons/{id}/notes` | Lessons | session |
@@ -221,11 +222,12 @@ Conventions
 | POST | `/me/study-sessions` | Study tools | session |
 | POST | `/me/study-sessions/{sid}/end` | Study tools | session |
 | PUT | `/me/subjects` | Identity | session |
+| GET | `/me/test-pairs` | Assessments | session |
 | GET | `/me/topic-plan` | Study tools | session |
 | GET | `/meetings` | Meetings | session |
 | POST | `/meetings` | Meetings | session |
 | POST | `/meetings/{mid}/{action}` | Meetings | session |
-| GET | `/metrics` | Operations | none |
+| GET | `/metrics` | Operations | public |
 | GET | `/notebook` | Planning | session |
 | POST | `/notebook/{nid}` | Planning | session |
 | POST | `/notebook/{nid}/review` | Planning | session |
@@ -252,7 +254,7 @@ Conventions
 | GET | `/practice/questions/{qid}/alt-solutions` | Practice | session |
 | GET | `/progress/mastery` | Progress | session |
 | GET | `/progress/outcomes` | Progress | session |
-| GET | `/ready` | Operations | none |
+| GET | `/ready` | Operations | public |
 | GET | `/revision` | Planning | session |
 | GET | `/sessions/{sid}/attendance` | Classes | session |
 | PUT | `/sessions/{sid}/attendance` | Classes | session |
@@ -276,6 +278,7 @@ Conventions
 | POST | `/studio/feedback/{fid}/resolve` | Studio | session |
 | POST | `/studio/glossary` | Studio | session |
 | POST | `/studio/glossary/{gid}/approve` | Studio | session |
+| POST | `/studio/import/pdf` | Studio | session |
 | POST | `/studio/import/questions/commit` | Studio | session |
 | POST | `/studio/import/questions/preview` | Studio | session |
 | GET | `/studio/items` | Studio | session |
@@ -300,6 +303,11 @@ Conventions
 | PUT | `/studio/notices/{nid}` | Notices | session |
 | POST | `/studio/notices/{nid}/close` | Notices | session |
 | POST | `/studio/notices/{nid}/publish` | Notices | session |
+| GET | `/studio/passages` | Studio | session |
+| POST | `/studio/passages` | Studio | session |
+| DELETE | `/studio/passages/{pid}` | Studio | session |
+| PUT | `/studio/passages/{pid}/translations/{lang}` | Studio | session |
+| POST | `/studio/passages/{pid}/translations/{lang}/approve` | Studio | session |
 | GET | `/studio/pilot-report` | Studio | session |
 | POST | `/studio/questions` | Studio | session |
 | PUT | `/studio/questions/{id}` | Studio | session |
@@ -326,18 +334,23 @@ Conventions
 | GET | `/support/tickets/{tid}` | Support | session |
 | POST | `/support/tickets/{tid}/close` | Support | session |
 | POST | `/support/tickets/{tid}/messages` | Support | session |
-| GET | `/system` | Operations | none |
+| GET | `/system` | Operations | public |
 | GET | `/teacher/assignments` | Teaching | session |
 | POST | `/teacher/assignments` | Teaching | session |
 | GET | `/teacher/assignments/{aid}/accommodations` | Teaching | session |
 | PUT | `/teacher/assignments/{aid}/accommodations/{sid}` | Teaching | session |
 | POST | `/teacher/assignments/{aid}/omr` | Teaching | session |
 | GET | `/teacher/assignments/{aid}/paper` | Teaching | session |
+| POST | `/teacher/assignments/{aid}/remedial` | Teaching | session |
 | GET | `/teacher/assignments/{aid}/results` | Teaching | session |
 | GET | `/teacher/assignments/{aid}/statistics` | Teaching | session |
 | POST | `/teacher/plan/items/{iid}/override` | Teaching | session |
 | GET | `/teacher/rubrics` | Teaching | session |
 | POST | `/teacher/rubrics` | Teaching | session |
+| GET | `/teacher/test-pairs` | Assessments | session |
+| POST | `/teacher/test-pairs` | Assessments | session |
+| DELETE | `/teacher/test-pairs/{pid}` | Assessments | session |
+| GET | `/teacher/test-pairs/{pid}/results` | Assessments | session |
 | GET | `/teacher/tests` | Teaching | session |
 | POST | `/teacher/tests` | Teaching | session |
 | POST | `/teacher/tests/assemble` | Teaching | session |

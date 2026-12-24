@@ -78,10 +78,16 @@ public final class ContentModule {
       var r = visibleLesson(c, p, ctx.param("id"));
       ObjectNode body = (ObjectNode) r.json("body");
       String title = r.str("title"), servedLang = r.str("language"), langNote = null, wanted = ctx.query("lang");
+      ObjectNode english = null;
       if (wanted != null && !wanted.equals(servedLang)) {
         // only a human-approved translation of the CURRENT published English version is ever served
         var t = Db.one(c, "SELECT title, body FROM lesson_translations WHERE lesson_id = ? AND language = ? AND status = 'APPROVED' AND source_version = ?", r.str("item_id"), wanted, r.integer("published_version"));
-        if (t.isPresent()) { body = (ObjectNode) t.get().json("body"); title = t.get().str("title"); servedLang = wanted; }
+        if (t.isPresent()) {
+          if ("1".equals(ctx.query("bilingual"))) { // CNT-09: English kept alongside for a side-by-side view
+            ObjectNode enBody = body.deepCopy(); enBody.remove("recallCheck"); ContentToolsModule.enrichMedia(c, enBody); english = Json.obj().put("title", title); english.set("body", enBody);
+          }
+          body = (ObjectNode) t.get().json("body"); title = t.get().str("title"); servedLang = wanted;
+        }
         else langNote = "There is no reviewed " + wanted + " translation of this lesson yet, so it is shown in English.";
       }
       ContentToolsModule.enrichMedia(c, body);
@@ -95,6 +101,7 @@ public final class ContentModule {
       n.put("subject", r.str("subject")); n.put("conceptCode", r.str("concept_code")); n.put("language", servedLang); n.put("translationNote", langNote);
       n.put("academicStatus", r.str("academic_status")); n.put("authorLabel", r.str("author_label")); n.put("license", r.str("license"));
       n.set("body", body);
+      if (english != null) n.set("english", english);
       // figures referenced by the body
       Set<String> figIds = new LinkedHashSet<>();
       collectFigures(body, figIds);
@@ -224,7 +231,7 @@ public final class ContentModule {
       if (type.equals("LESSON")) Db.one(c, "SELECT title, body FROM lesson_versions WHERE lesson_id = ? AND version = ?", r.str("item_id"), r.integer("latest_version"))
           .ifPresent(v -> { n.put("title", v.str("title")); n.set("body", v.json("body")); });
       if (type.equals("QUESTION")) Db.one(c, "SELECT * FROM question_versions WHERE question_id = ? AND version = ?", r.str("item_id"), r.integer("latest_version"))
-          .ifPresent(v -> { n.put("stem", v.str("stem")); n.set("options", v.json("options")); n.set("answerKey", v.json("answer_key")); n.put("solution", v.str("solution")); });
+          .ifPresent(v -> { n.put("stem", v.str("stem")); n.set("options", v.json("options")); n.set("answerKey", v.json("answer_key")); n.put("solution", v.str("solution")); n.put("passageId", v.str("passage_id")); });
       ArrayNode hist = n.putArray("history");
       for (var e : Db.query(c, """
           SELECT w.version, w.from_state, w.to_state, w.comment, w.at, u.display_name FROM workflow_events w

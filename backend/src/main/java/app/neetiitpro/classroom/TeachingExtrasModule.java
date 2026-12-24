@@ -104,7 +104,9 @@ public final class TeachingExtrasModule {
   }
   private Object deleteGroup(Http.Ctx ctx) {
     Principal p = staff(id, ctx); UUID cid = cid(ctx), gid = IdentityModule.parseUuid(ctx.param("gid"));
-    return db.tx(c -> { manage(c, p, cid); return Json.obj().put("deleted", Db.update(c, "DELETE FROM class_groups WHERE id = ? AND class_id = ?", gid, cid) == 1); });
+    return db.tx(c -> { manage(c, p, cid);
+      if (Db.one(c, "SELECT 1 FROM test_assignments WHERE group_id = ?", gid).isPresent()) throw ApiException.conflict("GROUP_IN_USE", "Work has been assigned to this group, so it is kept (deleting it would show that work to the whole class).");
+      return Json.obj().put("deleted", Db.update(c, "DELETE FROM class_groups WHERE id = ? AND class_id = ?", gid, cid) == 1); });
   }
 
   // ------------------------------------------------------------------ rubrics

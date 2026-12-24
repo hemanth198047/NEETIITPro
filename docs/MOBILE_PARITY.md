@@ -23,11 +23,11 @@ Legend: **Yes** built and tested at least on one side; **Partial**; **No** not b
 |---|---|---|
 | Sign in (cookie / bearer token in secure storage), sign out | Yes | Yes |
 | Lesson list and reader (text, definitions, worked examples, mistakes) | Yes | Yes |
-| Rendered equations (KaTeX) | Yes | **No**: plain text form shown |
+| Rendered equations | Yes (KaTeX) | Yes: drawn natively from a LaTeX subset, plain reading as fallback (not seen on a device) |
 | Figures (exact SVG) with alt text | Yes | Yes (react-native-svg) |
 | Quick / deeper lesson views, flashcards, recall check | Yes | Partial: standard view and recall check only |
 | Topic practice with hints, confidence, distractor feedback | Yes | Partial: answers and feedback; confidence capture online and offline |
-| Timed tests, palette, review, submit, results, repair plan | Yes | **No** (tests are web-only for now) |
+| Timed tests, palette, review, submit, results, repair plan | Yes (CBT: NTA palette states, language switch, keypad, paired papers) | **No** (tests are web-only for now) |
 | Study profile / onboarding, baseline check | Yes | **No** (use web first) |
 | Today's plan, revision due, mark done | Yes | Partial: view and mark done; skip/move/change need web |
 | Error notebook (own cause classification) | Yes | Yes |

@@ -80,6 +80,8 @@ export interface ClientQuestion {
   language?: string; translationNote?: string;
   id: string; version: number; qtype: "SINGLE" | "MULTI" | "NUMERIC"; stem: string; difficulty: number; expectedTimeSec: number;
   options: { id: string; text: string }[]; hintCount: number; subject?: string; conceptCode?: string; academicStatus?: string;
+  passageId?: string; passage?: { id: string; title: string; body: string; language?: string; english?: { title: string; body: string } };
+  english?: { stem: string; options?: { id: string; text: string }[] };
 }
 export type Answer = { selected: string[] } | { value: string } | null;
 

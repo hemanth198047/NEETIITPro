@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { signIn, signOut } from "./helpers";
+import { signIn, signOut, beginTest } from "./helpers";
 
 const local = (d: Date) => { const p = (n: number) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
 
@@ -41,6 +41,7 @@ test("teacher builds, assigns and reviews a test; student sees section navigatio
   await expect(item).toContainText("Open now");
   await expect(item).toContainText("One attempt");
   await item.getByRole("button", { name: "Start test" }).click();
+  await beginTest(page);
   await expect(page.getByRole("group", { name: "Sections" })).toBeVisible();
   await page.locator("fieldset.options input").first().check();
   await expect(page.getByText("All answers saved")).toBeVisible();

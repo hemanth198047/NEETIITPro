@@ -133,3 +133,9 @@ KI-02 (token no longer in JSON for browsers), KI-03 (database-backed failure-onl
 
 ## Resolved by the completion work
 KI-59 (parents now have a weekly summary and attendance in it, limited by the student's sharing settings). Request bodies over the limit are now refused with 413 instead of being silently cut at 1 MB (found while adding uploads). Erasure and export now cover every table added since Phase 8.
+- **KI-99 Malware scanning needs a ClamAV daemon** (`AV_PROVIDER=clamd`). Without one, uploads are type-checked and size-limited only and are marked NOT_SCANNED. The adapter was tested against a fake daemon, never a real ClamAV.
+- **KI-100 PDF import reads text, not layout.** Equations, tables, figures and two-column papers come out as plain text in reading order and need a person to fix them; scanned pages need an OCR service (none configured; the adapter was tested against a fake). Drafts are never saved without the normal import preview and rights attestation.
+- **KI-101 Mobile equations** cover a LaTeX subset (fractions, powers, roots, scripts, Greek letters, accents); anything else shows the plain reading. Rendering was not seen on a phone.
+- **KI-102 Tests are still web-only**: the CBT changes (palette states, language switch, keypad, paired papers) are not on mobile.
+- **KI-103 Page translation is partial:** Tests, Practice and Lessons pages use interface strings; other pages are English. No Hindi or Telugu text has been written or reviewed, so every page still shows English.
+

@@ -28,9 +28,13 @@ public final class AssignmentModule {
   private final Db db;
   private final IdentityModule id;
 
-  /** SQL condition (one `?` for the student id): an assignment is visible to a student if it is institute-wide or targets a class they belong to. */
+  /**
+   * SQL condition (one `?` for the student id): an assignment is visible to a student if it is institute-wide or targets a
+   * class they belong to, and, when it targets a group of that class, only if they are in the group.
+   */
   public static String visibleTo(String alias) {
-    return "(" + alias + ".class_id IS NULL OR EXISTS (SELECT 1 FROM class_members cm WHERE cm.class_id = " + alias + ".class_id AND cm.student_id = ?))";
+    return "EXISTS (SELECT 1 FROM (SELECT ?::uuid AS sid) vt WHERE (" + alias + ".class_id IS NULL OR EXISTS (SELECT 1 FROM class_members cm WHERE cm.class_id = " + alias + ".class_id AND cm.student_id = vt.sid))"
+        + " AND (" + alias + ".group_id IS NULL OR EXISTS (SELECT 1 FROM class_group_members gm WHERE gm.group_id = " + alias + ".group_id AND gm.student_id = vt.sid)))";
   }
 
   /** Teachers act only on classes they teach; institute admins on every class of their institute. */
@@ -49,6 +53,7 @@ public final class AssignmentModule {
     http.route("GET", "/api/v1/teacher/assignments", this::listAssignments);
     http.route("GET", "/api/v1/teacher/assignments/{aid}/results", this::results);
     http.route("POST", "/api/v1/teacher/tests/{tid}/regrade", this::regrade);
+    http.route("POST", "/api/v1/teacher/assignments/{aid}/remedial", this::remedial);
   }
 
   // ------------------------------------------------------------------ scheme resolution
@@ -94,7 +99,7 @@ public final class AssignmentModule {
     Random rnd = new Random(bp.path("seed").asLong(1));
     Map<String, Integer> uses = new HashMap<>();
     for (var r : Db.query(c, "SELECT q AS qid, count(*) AS n FROM (SELECT jsonb_array_elements_text(question_ids) AS q FROM tests WHERE tenant_id IS NULL OR tenant_id = ?) x GROUP BY q", p.tenantId())) uses.put(r.str("qid"), r.integer("n"));
-    List<Db.Row> all = Db.query(c, "SELECT ci.item_id, ci.subject, ci.concept_code, qv.qtype, qv.difficulty " + PracticeModule.VISIBLE_QUESTIONS, p.tenantId(), p.demoContentEnabled());
+    List<Db.Row> all = Db.query(c, "SELECT ci.item_id, ci.subject, ci.concept_code, qv.qtype, qv.difficulty, qv.passage_id " + PracticeModule.VISIBLE_QUESTIONS, p.tenantId(), p.demoContentEnabled());
 
     ArrayNode selected = Json.arr(), report = Json.arr(), warnings = Json.arr(); boolean ok = true; Set<String> chosenIds = new HashSet<>();
     for (JsonNode b : blocks) {
@@ -113,22 +118,54 @@ public final class AssignmentModule {
       Collections.shuffle(pool, rnd); // seeded: same blueprint and seed give the same paper
       List<Db.Row> chosen = new ArrayList<>(); Set<String> covered = new HashSet<>();
       Map<String, Integer> target = mix == null ? null : allocate(count, mix);
+      // linked passages (ASM-07): a passage's questions are taken together or not at all, and stay next to each other
       if (target != null) for (String bk : List.of("easy", "medium", "hard")) while (target.get(bk) > 0) {
         Db.Row best = pick(pool, uses, covered, bk); if (best == null) break;
-        chosen.add(best); pool.remove(best); covered.add(best.str("concept_code")); target.merge(bk, -1, Integer::sum);
+        List<Db.Row> u = unit(best, pool);
+        if (chosen.size() + u.size() > count) { pool.removeAll(u); continue; }
+        for (var m : u) { chosen.add(m); pool.remove(m); covered.add(m.str("concept_code")); target.merge(bucket(m.integer("difficulty")), -1, Integer::sum); }
       }
       boolean mixMissed = target != null && target.values().stream().anyMatch(v -> v > 0);
-      while (chosen.size() < count) { Db.Row best = pick(pool, uses, covered, null); if (best == null) break; chosen.add(best); pool.remove(best); covered.add(best.str("concept_code")); }
-      chosen.sort(Comparator.comparingInt((Db.Row r) -> r.integer("difficulty")).thenComparing(r -> r.str("item_id")));
+      while (chosen.size() < count) {
+        Db.Row best = pick(pool, uses, covered, null); if (best == null) break;
+        List<Db.Row> u = unit(best, pool);
+        if (chosen.size() + u.size() > count) { pool.removeAll(u); continue; }
+        for (var m : u) { chosen.add(m); pool.remove(m); covered.add(m.str("concept_code")); }
+      }
+      Map<String, Integer> unitMin = new HashMap<>();
+      for (var r : chosen) unitMin.merge(unitKey(r), r.integer("difficulty"), Math::min);
+      chosen.sort(Comparator.comparingInt((Db.Row r) -> unitMin.get(unitKey(r))).thenComparing(AssignmentModule::unitKey).thenComparingInt(r -> r.integer("difficulty")).thenComparing(r -> r.str("item_id")));
       ObjectNode rep = report.addObject(); rep.put("subject", subject); rep.put("requested", count); rep.put("selected", chosen.size()); rep.put("shortfall", count - chosen.size());
       rep.put("conceptsCovered", covered.size());
       ObjectNode dist = rep.putObject("difficulty"); for (String bk : List.of("easy", "medium", "hard")) dist.put(bk, (int) chosen.stream().filter(r -> bucket(r.integer("difficulty")).equals(bk)).count());
       if (chosen.size() < count) { ok = false; warnings.add(subject + ": only " + chosen.size() + " eligible questions for " + count + " requested (scheme types, concept filter, exposure limit and published content all narrow the pool)."); }
       if (mixMissed) warnings.add(subject + ": the requested difficulty mix could not be met exactly; the closest available questions were used.");
-      for (var r : chosen) { chosenIds.add(r.str("item_id")); selected.addObject().put("id", r.str("item_id")).put("subject", subject).put("conceptCode", r.str("concept_code")).put("type", r.str("qtype")).put("difficulty", r.integer("difficulty")).put("previousUses", uses.getOrDefault(r.str("item_id"), 0)); }
+      for (var r : chosen) { chosenIds.add(r.str("item_id")); selected.addObject().put("id", r.str("item_id")).put("subject", subject).put("conceptCode", r.str("concept_code")).put("type", r.str("qtype")).put("difficulty", r.integer("difficulty")).put("previousUses", uses.getOrDefault(r.str("item_id"), 0)).put("passageId", r.str("passage_id")); }
     }
     ObjectNode out = Json.obj(); out.set("selected", selected); out.set("report", report); out.set("warnings", warnings); out.put("complete", ok);
     out.put("schemeLabel", rs.label()); out.put("schemeTypes", String.join(", ", new TreeSet<>(typesOk)));
+    return out;
+  }
+
+  private static String unitKey(Db.Row r) { return r.get("passage_id") == null ? "q:" + r.str("item_id") : "p:" + r.str("passage_id"); }
+
+  /** The candidate together with every other eligible question of the same passage (just the candidate when it has none). */
+  private static List<Db.Row> unit(Db.Row best, List<Db.Row> pool) {
+    if (best.get("passage_id") == null) return List.of(best);
+    List<Db.Row> u = new ArrayList<>(); for (var q : pool) if (best.str("passage_id").equals(q.str("passage_id"))) u.add(q);
+    u.sort(Comparator.comparing(r -> r.str("item_id")));
+    return u;
+  }
+
+  /** Puts the questions of each passage next to each other, at the place of the passage's first question; other order kept. */
+  static List<String> groupPassages(List<String> ids, Map<String, String> passageOf) {
+    List<String> out = new ArrayList<>(); Set<String> done = new HashSet<>();
+    for (String q : ids) {
+      if (done.contains(q)) continue;
+      String pid = passageOf.get(q);
+      if (pid == null) { out.add(q); done.add(q); continue; }
+      for (String r : ids) if (pid.equals(passageOf.get(r)) && done.add(r)) out.add(r);
+    }
     return out;
   }
 
@@ -161,15 +198,17 @@ public final class AssignmentModule {
     if (!ids.isArray() || ids.isEmpty() || ids.size() > 200) throw ApiException.badRequest("questionIds must list 1-200 questions");
     return db.tx(c -> {
       Resolved rs = resolveScheme(c, b.path("schemeSource").asText("PRACTICE"));
-      Set<String> typesOk = allowedTypes(rs.scheme()), seen = new HashSet<>(); boolean demo = false; ArrayNode qids = Json.arr();
+      Set<String> typesOk = allowedTypes(rs.scheme()), seen = new HashSet<>(); boolean demo = false; List<String> order = new ArrayList<>(); Map<String, String> passageOf = new HashMap<>();
       for (JsonNode q : ids) {
         String qid = q.asText();
         if (!seen.add(qid)) throw ApiException.badRequest("Question " + qid + " is listed twice");
-        var row = Db.one(c, "SELECT ci.item_id, ci.academic_status, qv.qtype " + PracticeModule.VISIBLE_QUESTIONS + " AND ci.item_id = ?", p.tenantId(), p.demoContentEnabled(), qid)
+        var row = Db.one(c, "SELECT ci.item_id, ci.academic_status, qv.qtype, qv.passage_id " + PracticeModule.VISIBLE_QUESTIONS + " AND ci.item_id = ?", p.tenantId(), p.demoContentEnabled(), qid)
             .orElseThrow(() -> ApiException.badRequest("Question " + qid + " is not available to your institute"));
         if (!typesOk.contains(row.str("qtype"))) throw ApiException.badRequest("Question " + qid + " is of type " + row.str("qtype") + ", which the chosen scheme does not define");
-        demo |= row.str("academic_status").equals("DEMO_REVIEW_PENDING"); qids.add(qid);
+        demo |= row.str("academic_status").equals("DEMO_REVIEW_PENDING"); order.add(qid);
+        if (row.get("passage_id") != null) passageOf.put(qid, row.str("passage_id"));
       }
+      ArrayNode qids = Json.arr(); groupPassages(order, passageOf).forEach(qids::add); // ASM-07: a passage's questions sit together
       String tid = "t-" + UUID.randomUUID().toString().substring(0, 8);
       Db.update(c, "INSERT INTO tests(id, tenant_id, title, label, exam_profile_id, scheme, duration_sec, question_ids, solution_release, demo, assigned_only, created_by, blueprint) VALUES (?,?,?,?,?,?::jsonb,?,?::jsonb,'AFTER_SUBMIT',?,true,?,?::jsonb)",
           tid, p.tenantId(), title, rs.label() + (demo ? " Contains demo questions whose academic review is pending." : ""), rs.examProfileId(), rs.scheme(), duration, qids, demo, p.userId(), b.get("blueprint"));
@@ -201,13 +240,19 @@ public final class AssignmentModule {
       var t = Db.one(c, "SELECT * FROM tests WHERE id = ? AND (tenant_id IS NULL OR tenant_id = ?) AND (NOT demo OR ?)", b.path("testId").asText(""), p.tenantId(), p.demoContentEnabled()).orElseThrow(() -> ApiException.notFound("Test"));
       if (!closes.isAfter(opens)) throw ApiException.badRequest("closesAt must be after opensAt");
       if (Duration.between(opens, closes).getSeconds() < t.integer("duration_sec")) throw ApiException.badRequest("The window must be at least as long as the test (" + t.integer("duration_sec") / 60 + " minutes) so every student can get the full time");
-      UUID aid = UUID.randomUUID(); UUID classId = null;
+      UUID aid = UUID.randomUUID(); UUID classId = null, groupId = null;
       if (b.hasNonNull("classId")) { classId = IdentityModule.parseUuid(b.get("classId").asText()); if (!mayManageClass(c, p, classId)) throw ApiException.notFound("Class"); }
       else if (!p.has(Role.INSTITUTE_ADMIN)) throw ApiException.badRequest("Choose the class this test is for. Only institute admins can assign to the whole institute.");
-      Db.update(c, "INSERT INTO test_assignments(id, tenant_id, test_id, created_by, opens_at, closes_at, solution_release, note, class_id) VALUES (?,?,?,?,?,?,?,?,?)", aid, p.tenantId(), t.str("id"), p.userId(), opens, closes, release, b.path("note").asText(null), classId);
-      Db.audit(c, p.tenantId(), p.userId(), "assignment.create", "TEST", t.str("id"), Json.obj().put("assignment", aid.toString()).put("opens", opens.toString()).put("closes", closes.toString()));
+      if (b.hasNonNull("groupId")) { // TCH-01: work for one group of the class
+        if (classId == null) throw ApiException.badRequest("A group assignment needs the group's classId too");
+        groupId = IdentityModule.parseUuid(b.get("groupId").asText());
+        if (Db.one(c, "SELECT 1 FROM class_groups WHERE id = ? AND class_id = ?", groupId, classId).isEmpty()) throw ApiException.badRequest("That group is not part of this class");
+        if (Db.one(c, "SELECT count(*) AS n FROM class_group_members WHERE group_id = ?", groupId).orElseThrow().integer("n") == 0) throw ApiException.badRequest("That group has no students yet");
+      }
+      Db.update(c, "INSERT INTO test_assignments(id, tenant_id, test_id, created_by, opens_at, closes_at, solution_release, note, class_id, group_id) VALUES (?,?,?,?,?,?,?,?,?,?)", aid, p.tenantId(), t.str("id"), p.userId(), opens, closes, release, b.path("note").asText(null), classId, groupId);
+      Db.audit(c, p.tenantId(), p.userId(), "assignment.create", "TEST", t.str("id"), Json.obj().put("assignment", aid.toString()).put("opens", opens.toString()).put("closes", closes.toString()).put("group", groupId == null ? null : groupId.toString()));
       ctx.status(201);
-      return Json.obj().put("id", aid.toString()).put("testId", t.str("id")).put("opensAt", opens.toString()).put("closesAt", closes.toString()).put("solutionRelease", release);
+      return Json.obj().put("id", aid.toString()).put("testId", t.str("id")).put("opensAt", opens.toString()).put("closesAt", closes.toString()).put("solutionRelease", release).put("groupId", groupId == null ? null : groupId.toString());
     });
   }
 
@@ -216,13 +261,14 @@ public final class AssignmentModule {
     return db.tx(c -> {
       ArrayNode arr = Json.arr();
       for (var a : Db.query(c, """
-          SELECT a.*, t.title, (SELECT count(*) FROM test_attempts x WHERE x.assignment_id = a.id AND x.status <> 'IN_PROGRESS') AS submitted,
+          SELECT a.*, t.title, g.name AS group_name, (SELECT count(*) FROM test_attempts x WHERE x.assignment_id = a.id AND x.status <> 'IN_PROGRESS') AS submitted,
                  (SELECT count(*) FROM test_attempts x WHERE x.assignment_id = a.id AND x.status = 'IN_PROGRESS') AS running
-          FROM test_assignments a JOIN tests t ON t.id = a.test_id WHERE a.tenant_id = ?
+          FROM test_assignments a JOIN tests t ON t.id = a.test_id LEFT JOIN class_groups g ON g.id = a.group_id WHERE a.tenant_id = ?
           AND (? OR a.class_id IN (SELECT class_id FROM class_teachers WHERE teacher_id = ?)) ORDER BY a.opens_at DESC LIMIT 100""", p.tenantId(), p.has(Role.INSTITUTE_ADMIN), p.userId())) {
         Instant now = Instant.now();
         arr.addObject().put("id", a.str("id")).put("testId", a.str("test_id")).put("title", a.str("title")).put("classId", a.str("class_id")).put("opensAt", a.instant("opens_at").toString()).put("closesAt", a.instant("closes_at").toString())
-            .put("state", now.isBefore(a.instant("opens_at")) ? "UPCOMING" : now.isBefore(a.instant("closes_at")) ? "OPEN" : "CLOSED").put("solutionRelease", a.str("solution_release")).put("submitted", a.integer("submitted")).put("inProgress", a.integer("running"));
+            .put("state", now.isBefore(a.instant("opens_at")) ? "UPCOMING" : now.isBefore(a.instant("closes_at")) ? "OPEN" : "CLOSED").put("solutionRelease", a.str("solution_release")).put("submitted", a.integer("submitted")).put("inProgress", a.integer("running"))
+            .put("groupId", a.str("group_id")).put("groupName", a.str("group_name")).put("remedialOf", a.str("remedial_of"));
       }
       return Json.obj().set("assignments", arr);
     });
@@ -234,13 +280,14 @@ public final class AssignmentModule {
     return db.tx(c -> {
       var a = Db.one(c, "SELECT a.*, t.title FROM test_assignments a JOIN tests t ON t.id = a.test_id WHERE a.id = ? AND a.tenant_id = ?", aid, p.tenantId()).orElseThrow(() -> ApiException.notFound("Assignment"));
       ArrayNode rows = Json.arr(); int submitted = 0; BigDecimal sum = BigDecimal.ZERO;
-      UUID cls = a.get("class_id") == null ? null : a.uuid("class_id");
+      UUID cls = a.get("class_id") == null ? null : a.uuid("class_id"), grp = a.get("group_id") == null ? null : a.uuid("group_id");
       if (cls == null && !p.has(Role.INSTITUTE_ADMIN)) throw ApiException.forbidden("Results of an institute-wide assignment are for institute admins");
       if (cls != null && !mayManageClass(c, p, cls)) throw ApiException.notFound("Assignment");
       for (var s : Db.query(c, """
           SELECT u.id AS student_id, u.display_name, x.id AS attempt_id, x.status, x.score, x.max_score, x.submitted_at FROM users u JOIN user_roles r ON r.user_id = u.id AND r.role = 'STUDENT'
           LEFT JOIN test_attempts x ON x.user_id = u.id AND x.assignment_id = ? WHERE u.tenant_id = ? AND u.status = 'ACTIVE'
-          AND (?::uuid IS NULL OR EXISTS (SELECT 1 FROM class_members cm WHERE cm.class_id = ?::uuid AND cm.student_id = u.id)) ORDER BY u.display_name""", aid, p.tenantId(), cls, cls)) {
+          AND (?::uuid IS NULL OR EXISTS (SELECT 1 FROM class_members cm WHERE cm.class_id = ?::uuid AND cm.student_id = u.id))
+          AND (?::uuid IS NULL OR EXISTS (SELECT 1 FROM class_group_members gm WHERE gm.group_id = ?::uuid AND gm.student_id = u.id)) ORDER BY u.display_name""", aid, p.tenantId(), cls, cls, grp, grp)) {
         ObjectNode n = rows.addObject(); n.put("student", s.str("display_name")).put("studentId", s.str("student_id")).put("attemptId", s.str("attempt_id"));
         n.put("status", s.str("status") == null ? "NOT_STARTED" : s.str("status")); n.put("score", s.str("score")); n.put("maxScore", s.str("max_score"));
         n.put("submittedAt", s.instant("submitted_at") == null ? null : s.instant("submitted_at").toString());
@@ -249,8 +296,96 @@ public final class AssignmentModule {
       ObjectNode out = Json.obj(); out.put("title", a.str("title")); out.set("rows", rows);
       out.put("submittedCount", submitted); out.put("studentCount", rows.size());
       out.put("meanScore", submitted == 0 ? null : sum.divide(BigDecimal.valueOf(submitted), 2, java.math.RoundingMode.HALF_UP).toPlainString());
-      out.put("note", "Scores are raw marks for students of your institute only. This is not a rank or percentile. Class-targeted assignments list only that class; institute-wide ones are visible to institute admins only.");
+      out.put("note", "Scores are raw marks for students of your institute only. This is not a rank or percentile. Class-targeted assignments list only that class (group assignments only that group); institute-wide ones are visible to institute admins only.");
+      out.put("groupId", grp == null ? null : grp.toString());
       return out;
+    });
+  }
+
+  // ------------------------------------------------------------------ TCH-01: generated remedial work
+  /**
+   * Builds follow-up work from one class assignment: the students who submitted and scored below the threshold, the concepts
+   * where those students lost the most marks, and fresh published questions on those concepts (none from the original test,
+   * easiest first). With dryRun nothing is written; otherwise it creates a test, a group of those students and an assignment
+   * for that group, all audited. Students never see who else is in the group.
+   */
+  private Object remedial(Http.Ctx ctx) throws Exception {
+    Principal p = id.require(ctx).require(STAFF);
+    UUID src = IdentityModule.parseUuid(ctx.param("aid")); JsonNode b = ctx.body();
+    int threshold = b.path("thresholdPercent").asInt(40), want = b.path("questionCount").asInt(10), maxConcepts = b.path("maxConcepts").asInt(3);
+    boolean dry = b.path("dryRun").asBoolean(false);
+    if (threshold < 1 || threshold > 100) throw ApiException.badRequest("thresholdPercent must be 1-100");
+    if (want < 3 || want > 30) throw ApiException.badRequest("questionCount must be 3-30");
+    if (maxConcepts < 1 || maxConcepts > 6) throw ApiException.badRequest("maxConcepts must be 1-6");
+    return db.tx(c -> {
+      var a = Db.one(c, "SELECT a.*, t.title, t.question_ids FROM test_assignments a JOIN tests t ON t.id = a.test_id WHERE a.id = ? AND a.tenant_id = ?", src, p.tenantId()).orElseThrow(() -> ApiException.notFound("Assignment"));
+      if (a.get("class_id") == null) throw ApiException.badRequest("Remedial work is generated for class assignments; this one is institute-wide");
+      UUID cls = a.uuid("class_id");
+      if (!mayManageClass(c, p, cls)) throw ApiException.notFound("Assignment");
+      List<UUID> students = new ArrayList<>(); Map<String, Integer> lostByConcept = new HashMap<>(); Map<String, Double> lostMarks = new HashMap<>();
+      for (var x : Db.query(c, """
+          SELECT x.user_id, x.score, x.max_score, x.result FROM test_attempts x JOIN class_members cm ON cm.class_id = ? AND cm.student_id = x.user_id
+          WHERE x.assignment_id = ? AND x.status <> 'IN_PROGRESS' AND x.max_score > 0 ORDER BY x.user_id""", cls, src)) {
+        double pct = new BigDecimal(x.str("score")).doubleValue() * 100 / new BigDecimal(x.str("max_score")).doubleValue();
+        if (pct >= threshold) continue;
+        students.add(x.uuid("user_id"));
+        for (JsonNode it : x.json("result").path("items")) {
+          String outcome = it.path("outcome").asText("");
+          if (outcome.equals("CORRECT") || it.path("keyPolicy").asText("").startsWith("DROP")) continue;
+          var cc = Db.one(c, "SELECT concept_code FROM content_items WHERE item_type = 'QUESTION' AND item_id = ?", it.path("questionId").asText());
+          if (cc.isEmpty()) continue;
+          lostByConcept.merge(cc.get().str("concept_code"), 1, Integer::sum);
+        }
+      }
+      ObjectNode out = Json.obj(); out.put("dryRun", dry); out.put("thresholdPercent", threshold); out.put("studentCount", students.size());
+      if (students.isEmpty()) return out.put("created", false).put("note", "No submitted attempt scored below " + threshold + "%, so there is nothing to generate.");
+      List<String> concepts = new ArrayList<>(lostByConcept.keySet());
+      concepts.sort((x, y) -> lostByConcept.get(y) - lostByConcept.get(x) != 0 ? lostByConcept.get(y) - lostByConcept.get(x) : x.compareTo(y));
+      if (concepts.size() > maxConcepts) concepts = new ArrayList<>(concepts.subList(0, maxConcepts));
+      Set<String> exclude = new HashSet<>(); a.json("question_ids").forEach(q -> exclude.add(q.asText()));
+      Set<String> typesOk = allowedTypes(PRACTICE_SCHEME);
+      Map<String, Integer> uses = new HashMap<>();
+      for (var r : Db.query(c, "SELECT q AS qid, count(*) AS n FROM (SELECT jsonb_array_elements_text(question_ids) AS q FROM tests WHERE tenant_id = ?) x GROUP BY q", p.tenantId())) uses.put(r.str("qid"), r.integer("n"));
+      Map<String, List<Db.Row>> byConcept = new LinkedHashMap<>(); for (String cc : concepts) byConcept.put(cc, new ArrayList<>());
+      for (var q : Db.query(c, "SELECT ci.item_id, ci.concept_code, qv.qtype, qv.difficulty, qv.passage_id " + PracticeModule.VISIBLE_QUESTIONS, p.tenantId(), p.demoContentEnabled())) {
+        if (!byConcept.containsKey(q.str("concept_code")) || exclude.contains(q.str("item_id")) || !typesOk.contains(q.str("qtype")) || q.get("passage_id") != null) continue; // passage sets are not split
+        byConcept.get(q.str("concept_code")).add(q);
+      }
+      for (var l : byConcept.values()) l.sort(Comparator.comparingInt((Db.Row r) -> r.integer("difficulty")).thenComparingInt(r -> uses.getOrDefault(r.str("item_id"), 0)).thenComparing(r -> r.str("item_id")));
+      List<Db.Row> chosen = new ArrayList<>(); // round-robin over the weakest concepts so each gets a fair share
+      for (int round = 0; chosen.size() < want; round++) {
+        boolean any = false;
+        for (var l : byConcept.values()) if (round < l.size() && chosen.size() < want) { chosen.add(l.get(round)); any = true; }
+        if (!any) break;
+      }
+      ArrayNode cj = out.putArray("concepts"); for (String cc : concepts) cj.addObject().put("conceptCode", cc).put("questionsLost", lostByConcept.get(cc)).put("questionsChosen", (int) chosen.stream().filter(r -> r.str("concept_code").equals(cc)).count());
+      ArrayNode qj = out.putArray("questionIds"); chosen.forEach(r -> qj.add(r.str("item_id")));
+      if (chosen.size() < 3) return out.put("created", false).put("note", "Only " + chosen.size() + " suitable published questions exist for these concepts (at least 3 are needed). Add questions or choose the work by hand.");
+      if (chosen.size() < want) out.put("shortfall", want - chosen.size());
+      if (dry) return out.put("created", false).put("note", "Preview only: nothing was created. " + students.size() + " students would get " + chosen.size() + " questions.");
+      Instant opens, closes;
+      try { opens = Instant.parse(b.path("opensAt").asText()); closes = Instant.parse(b.path("closesAt").asText()); } catch (Exception e) { throw ApiException.badRequest("opensAt and closesAt must be ISO-8601 instants"); }
+      int duration = b.path("durationSec").asInt(chosen.size() * 120);
+      if (duration < 60 || duration > 21600) throw ApiException.badRequest("durationSec must be 60-21600");
+      if (!closes.isAfter(opens) || Duration.between(opens, closes).getSeconds() < duration) throw ApiException.badRequest("The window must be after opensAt and at least as long as the test");
+      String day = java.time.LocalDate.now(java.time.ZoneId.of("Asia/Kolkata")).toString(), base = "Remedial " + day + " " + a.str("title");
+      if (base.length() > 52) base = base.substring(0, 52);
+      String name = base; for (int n = 2; Db.one(c, "SELECT 1 FROM class_groups WHERE class_id = ? AND name = ?", cls, name).isPresent(); n++) name = base + " (" + n + ")";
+      UUID gid = UUID.randomUUID(); Db.update(c, "INSERT INTO class_groups(id, class_id, name) VALUES (?,?,?)", gid, cls, name);
+      for (UUID s : students) Db.update(c, "INSERT INTO class_group_members VALUES (?,?)", gid, s);
+      String tid = "t-" + UUID.randomUUID().toString().substring(0, 8), title = ("Remedial: " + a.str("title")); if (title.length() > 120) title = title.substring(0, 120);
+      ArrayNode ids = Json.arr(); boolean demo = false;
+      for (var r : chosen) { ids.add(r.str("item_id")); demo |= Db.one(c, "SELECT 1 FROM content_items WHERE item_type = 'QUESTION' AND item_id = ? AND academic_status = 'DEMO_REVIEW_PENDING'", r.str("item_id")).isPresent(); }
+      String label = "Practice scheme. Not an official exam simulation. Raw marks only. Remedial work on " + String.join(", ", concepts) + "." + (demo ? " Contains demo questions whose academic review is pending." : "");
+      Db.update(c, "INSERT INTO tests(id, tenant_id, title, label, exam_profile_id, scheme, duration_sec, question_ids, solution_release, demo, assigned_only, created_by, blueprint) VALUES (?,?,?,?,NULL,?::jsonb,?,?::jsonb,'AFTER_SUBMIT',?,true,?,?::jsonb)",
+          tid, p.tenantId(), title, label, PRACTICE_SCHEME, duration, ids, demo, p.userId(), Json.obj().put("remedialOf", src.toString()).put("thresholdPercent", threshold));
+      UUID nid = UUID.randomUUID();
+      Db.update(c, "INSERT INTO test_assignments(id, tenant_id, test_id, created_by, opens_at, closes_at, solution_release, note, class_id, group_id, remedial_of) VALUES (?,?,?,?,?,?,'AFTER_SUBMIT',?,?,?,?)",
+          nid, p.tenantId(), tid, p.userId(), opens, closes, "Extra practice on the topics from " + a.str("title"), cls, gid, src);
+      Db.audit(c, p.tenantId(), p.userId(), "assignment.remedial", "TEST", tid, Json.obj().put("from", src.toString()).put("assignment", nid.toString()).put("students", students.size()).put("questions", chosen.size()));
+      ctx.status(201);
+      return out.put("created", true).put("testId", tid).put("assignmentId", nid.toString()).put("groupId", gid.toString()).put("groupName", name)
+          .put("note", "Created. Only the " + students.size() + " students in group \"" + name + "\" see this work.");
     });
   }
 

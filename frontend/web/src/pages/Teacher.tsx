@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
-import { get, post, SUBJECT_NAME } from "../api";
+import { del, get, post, SUBJECT_NAME } from "../api";
+import { fromLocal, localInput, useAct } from "../components/kit";
 import { useAuth } from "../auth";
 import { ErrorNote, Loading, useLoad } from "../components/ui";
 import { ClassTools, ExamRoom } from "./TeachingExtras";
@@ -74,23 +75,26 @@ function Assignments() {
   const [tests, e1, reloadTests] = useLoad(() => get<{ tests: any[] }>("/teacher/tests"), []);
   const [list, e2, reloadList] = useLoad(() => get<{ assignments: any[] }>("/teacher/assignments"), []);
   const { has } = useAuth();
-  const [classes] = useLoad(() => get<{ classes: any[] }>("/classes"), []); const [classId, setClassId] = useState("");
+  const [classes] = useLoad(() => get<{ classes: any[] }>("/classes"), []); const [classId, setClassId] = useState(""); const [groupId, setGroupId] = useState("");
+  const [groups] = useLoad(() => (classId ? get<{ groups: { id: string; name: string; students: unknown[] }[] }>(`/classes/${classId}/groups`) : Promise.resolve({ groups: [] })), [classId]);
+  const [remedialFor, setRemedialFor] = useState<any>(null);
   const [testId, setTestId] = useState(""); const [opens, setOpens] = useState(""); const [closes, setCloses] = useState(""); const [release, setRelease] = useState("AFTER_WINDOW");
   const [err, setErr] = useState<unknown>(); const [grade, setGrade] = useState<any>(null);
   const create = async () => {
     setErr(undefined);
-    try { await post("/teacher/assignments", { testId, classId: classId || undefined, opensAt: new Date(opens).toISOString(), closesAt: new Date(closes).toISOString(), solutionRelease: release }); reloadList(); reloadTests(); }
+    try { await post("/teacher/assignments", { testId, classId: classId || undefined, groupId: groupId || undefined, opensAt: new Date(opens).toISOString(), closesAt: new Date(closes).toISOString(), solutionRelease: release }); reloadList(); reloadTests(); }
     catch (e) { setErr(e); }
   };
   const open = async (id: string) => { setErr(undefined); try { setGrade(await get(`/teacher/assignments/${id}/results`)); } catch (e) { setErr(e); } };
   return (
     <section aria-labelledby="as-h"><h2 id="as-h">Assign a test</h2>
       <ErrorNote error={e1 ?? e2 ?? err} />
-      <p className="lede">An assignment opens a window. Each student in your institute gets one attempt and the clock stops at the window's close. Class and batch rosters arrive in a later phase.</p>
+      <p className="lede">An assignment opens a window for one class (or one group of it). Each student gets one attempt and the clock stops at the window's close.</p>
       {!tests ? <Loading /> : (
         <>
           <div className="field"><label htmlFor="as-t">Test</label><select id="as-t" value={testId} onChange={(e) => setTestId(e.target.value)}><option value="">Choose…</option>{tests.tests.map((t) => <option key={t.id} value={t.id}>{t.title} ({t.questionCount} questions, {Math.round(t.durationSec / 60)} min)</option>)}</select></div>
-          <div className="field"><label htmlFor="as-k">For which class</label><select id="as-k" value={classId} onChange={(e) => setClassId(e.target.value)}>{has("INSTITUTE_ADMIN") ? <option value="">Whole institute</option> : <option value="">Choose a class…</option>}{classes?.classes.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}</select></div>
+          <div className="field"><label htmlFor="as-k">For which class</label><select id="as-k" value={classId} onChange={(e) => { setClassId(e.target.value); setGroupId(""); }}>{has("INSTITUTE_ADMIN") ? <option value="">Whole institute</option> : <option value="">Choose a class…</option>}{classes?.classes.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}</select></div>
+          {classId && groups?.groups.length ? <div className="field"><label htmlFor="as-g">Only for one group (optional)</label><select id="as-g" value={groupId} onChange={(e) => setGroupId(e.target.value)}><option value="">The whole class</option>{groups.groups.map((g) => <option key={g.id} value={g.id}>{g.name} ({g.students.length})</option>)}</select></div> : null}
           <div className="row"><div className="field"><label htmlFor="as-o">Opens (your device's time zone)</label><input id="as-o" type="datetime-local" value={opens} onChange={(e) => setOpens(e.target.value)} /></div>
             <div className="field"><label htmlFor="as-c">Closes</label><input id="as-c" type="datetime-local" value={closes} onChange={(e) => setCloses(e.target.value)} /></div></div>
           <div className="field"><label htmlFor="as-r">Solutions</label><select id="as-r" value={release} onChange={(e) => setRelease(e.target.value)}><option value="AFTER_WINDOW">Released when the window closes (keeps the paper fair)</option><option value="AFTER_SUBMIT">Shown to each student right after they submit</option></select></div>
@@ -98,14 +102,66 @@ function Assignments() {
         </>)}
       <h2>Your assignments</h2>
       {!list ? <Loading /> : list.assignments.length === 0 ? <p className="empty">No assignments yet.</p> : (
-        <div className="table-wrap"><table><thead><tr><th scope="col">Test</th><th scope="col">Window</th><th scope="col">State</th><th className="num" scope="col">Submitted</th><th className="num" scope="col">In progress</th><th scope="col"><span className="visually-hidden">Actions</span></th></tr></thead>
-          <tbody>{list.assignments.map((a) => <tr key={a.id}><th scope="row">{a.title}</th><td>{when(a.opensAt)} to {when(a.closesAt)}</td><td>{a.state === "OPEN" ? "Open" : a.state === "UPCOMING" ? "Upcoming" : "Closed"}</td><td className="num">{a.submitted}</td><td className="num">{a.inProgress}</td><td><button className="btn quiet" onClick={() => open(a.id)}>Gradebook</button></td></tr>)}</tbody></table></div>)}
+        <div className="table-wrap"><table><thead><tr><th scope="col">Test</th><th scope="col">For</th><th scope="col">Window</th><th scope="col">State</th><th className="num" scope="col">Submitted</th><th className="num" scope="col">In progress</th><th scope="col"><span className="visually-hidden">Actions</span></th></tr></thead>
+          <tbody>{list.assignments.map((a) => <tr key={a.id}><th scope="row">{a.title}{a.remedialOf ? <span className="tag neutral">Remedial</span> : null}</th><td>{a.groupName ? `Group: ${a.groupName}` : a.classId ? (classes?.classes.find((k) => k.id === a.classId)?.name ?? "Class") : "Whole institute"}</td><td>{when(a.opensAt)} to {when(a.closesAt)}</td><td>{a.state === "OPEN" ? "Open" : a.state === "UPCOMING" ? "Upcoming" : "Closed"}</td><td className="num">{a.submitted}</td><td className="num">{a.inProgress}</td><td><button className="btn quiet" onClick={() => open(a.id)}>Gradebook</button>{a.classId && a.submitted > 0 ? <button className="btn quiet" onClick={() => setRemedialFor(a)}>Remedial work</button> : null}</td></tr>)}</tbody></table></div>)}
+      {remedialFor ? <Remedial a={remedialFor} onDone={() => { setRemedialFor(null); reloadList(); }} /> : null}
       {grade ? (
         <section aria-labelledby="gb-h" style={{ marginTop: "1rem" }}><h3 id="gb-h">Gradebook: {grade.title}</h3>
           <p>{grade.submittedCount} of {grade.studentCount} students submitted{grade.meanScore ? `. Mean raw marks: ${grade.meanScore}` : ""}.</p>
           <div className="table-wrap"><table><thead><tr><th scope="col">Student</th><th scope="col">Status</th><th className="num" scope="col">Marks</th><th scope="col">Submitted</th></tr></thead>
             <tbody>{grade.rows.map((r: any, i: number) => <tr key={i}><th scope="row">{r.student}</th><td>{r.status === "NOT_STARTED" ? "Not started" : r.status === "IN_PROGRESS" ? "In progress" : r.status === "AUTO_SUBMITTED" ? "Auto-submitted at time limit" : "Submitted"}</td><td className="num">{r.score ? `${r.score} / ${r.maxScore}` : "—"}</td><td>{r.submittedAt ? when(r.submittedAt) : "—"}</td></tr>)}</tbody></table></div>
           <p className="small muted">{grade.note}</p></section>) : null}
+    </section>
+  );
+}
+
+/** TCH-01: follow-up work for students below a threshold, on the concepts where they lost most marks. Preview first. */
+function Remedial({ a, onDone }: { a: any; onDone(): void }) {
+  const [threshold, setThreshold] = useState("40"); const [count, setCount] = useState("10");
+  const [opens, setOpens] = useState(localInput(60)); const [closes, setCloses] = useState(localInput(60 * 24 * 3));
+  const [res, setRes] = useState<any>(null); const [act, err, busy] = useAct();
+  const body = (dryRun: boolean) => ({ thresholdPercent: Number(threshold), questionCount: Number(count), dryRun, opensAt: fromLocal(opens), closesAt: fromLocal(closes) });
+  return (
+    <section className="card" aria-labelledby="rem-h" style={{ marginTop: "1rem" }}><h3 id="rem-h">Remedial work after {a.title}</h3>
+      <p className="small muted">Students who submitted and scored below the threshold get fresh questions (never from this test) on the concepts where they lost the most marks, as a new group of the class. Only they see it.</p>
+      <div className="row"><Num label="Below this % of marks" value={threshold} onChange={setThreshold} width="6rem" /><Num label="Questions" value={count} onChange={setCount} width="6rem" /></div>
+      <div className="row"><div className="field"><label htmlFor="rm-o">Opens</label><input id="rm-o" type="datetime-local" value={opens} onChange={(e) => setOpens(e.target.value)} /></div>
+        <div className="field"><label htmlFor="rm-c">Closes</label><input id="rm-c" type="datetime-local" value={closes} onChange={(e) => setCloses(e.target.value)} /></div></div>
+      <div className="row"><button className="btn quiet" disabled={busy} onClick={() => act(async () => setRes(await post(`/teacher/assignments/${a.id}/remedial`, body(true))))}>Preview</button>
+        <button className="btn" disabled={busy || !res || !res.dryRun || !res.questionIds?.length || res.studentCount === 0} onClick={() => act(async () => { setRes(await post(`/teacher/assignments/${a.id}/remedial`, body(false))); })}>Create and assign</button>
+        <button className="btn quiet" onClick={onDone}>Close</button></div>
+      <ErrorNote error={err} />
+      {res ? <div className="notice" role="status"><p>{res.note}</p>
+        {res.concepts?.length ? <p className="small">Concepts: {res.concepts.map((c: any) => `${c.conceptCode} (${c.questionsLost} lost, ${c.questionsChosen} chosen)`).join("; ")}</p> : null}
+        {res.shortfall ? <p className="small">Only {res.questionIds.length} suitable questions were found ({res.shortfall} short).</p> : null}</div> : null}
+    </section>
+  );
+}
+
+/** ASM-07: JEE Advanced paired papers. Paper 2 opens for a student after they submit Paper 1; results are added up. */
+function Pairs() {
+  const [tests] = useLoad(() => get<{ tests: any[] }>("/teacher/tests"), []);
+  const [d, err, reload] = useLoad(() => get<{ pairs: any[] }>("/teacher/test-pairs"), []);
+  const [classes] = useLoad(() => get<{ classes: any[] }>("/classes"), []);
+  const [f, setF] = useState({ title: "", p1: "", p2: "" }); const [view, setView] = useState<any>(null); const [cls, setCls] = useState("");
+  const [act, aerr, busy] = useAct(reload);
+  return (
+    <section aria-labelledby="pr-h"><h2 id="pr-h">Paired papers (JEE Advanced)</h2>
+      <p className="lede">Two tests that make up one exam. Assign both to the same students. A student can start Paper 2 only after submitting Paper 1, and sees the combined raw marks when both are done.</p>
+      <ErrorNote error={err ?? aerr} />
+      <Text label="Title" value={f.title} onChange={(v) => setF({ ...f, title: v })} />
+      <div className="row">
+        {(["p1", "p2"] as const).map((k, i) => <div key={k} className="field"><label htmlFor={`pr-${k}`}>Paper {i + 1}</label><select id={`pr-${k}`} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })}><option value="">Choose…</option>{tests?.tests.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}</select></div>)}
+      </div>
+      <button className="btn" disabled={busy || f.title.trim().length < 3 || !f.p1 || !f.p2 || f.p1 === f.p2} onClick={() => act(async () => { await post("/teacher/test-pairs", { title: f.title, paper1TestId: f.p1, paper2TestId: f.p2 }); setF({ title: "", p1: "", p2: "" }); })}>Create pair</button>
+      {!d ? <Loading /> : d.pairs.length === 0 ? <p className="empty">No paired papers yet.</p> : <ul className="list">{d.pairs.map((p) => <li key={p.id}>
+        <div><div className="title">{p.title}</div><div className="small muted">Paper 1: {p.paper1Title} · Paper 2: {p.paper2Title}</div></div>
+        <div className="row"><select aria-label={`Class for ${p.title}`} value={cls} onChange={(e) => setCls(e.target.value)}><option value="">Class…</option>{classes?.classes.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}</select>
+          <button className="btn quiet" disabled={!cls} onClick={() => act(async () => setView(await get(`/teacher/test-pairs/${p.id}/results?classId=${cls}`)))}>Combined results</button>
+          <button className="btn quiet" onClick={() => act(() => del(`/teacher/test-pairs/${p.id}`))}>Remove pair</button></div></li>)}</ul>}
+      {view ? <div className="table-wrap"><table><caption>{view.title}</caption><thead><tr><th scope="col">Student</th><th scope="col">Paper 1</th><th scope="col">Paper 2</th><th scope="col">Combined</th></tr></thead>
+        <tbody>{view.rows.map((r: any) => <tr key={r.studentId}><th scope="row">{r.student}</th>{r.result.papers.map((x: any) => <td key={x.paper}>{x.score != null ? `${x.score} / ${x.maxScore}` : "Not submitted"}</td>)}<td>{r.result.complete ? `${r.result.total} / ${r.result.maxTotal}` : "—"}</td></tr>)}</tbody></table>
+        <p className="small muted">{view.note}</p></div> : null}
     </section>
   );
 }
@@ -138,10 +194,11 @@ export function TeacherPage() {
       <h1>Teaching</h1>
       <p className="lede">Build tests from the approved question bank, schedule them for your students and review raw marks. Marks are never turned into ranks or percentiles.</p>
       <div className="modes" role="group" aria-label="Teaching sections">
-        {[["build", "Build a test"], ["assign", "Assignments"], ["exam", "Exam room"], ["class", "Class tools"], ["regrade", "Regrade"]].map(([id, label]) => <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>)}
+        {[["build", "Build a test"], ["assign", "Assignments"], ["pairs", "Paired papers"], ["exam", "Exam room"], ["class", "Class tools"], ["regrade", "Regrade"]].map(([id, label]) => <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>)}
       </div>
       {tab === "build" ? <BuildTest onCreated={() => setN(n + 1)} /> : null}
       {tab === "assign" ? <Assignments key={n} /> : null}
+      {tab === "pairs" ? <Pairs key={n} /> : null}
       {tab === "exam" ? <ExamRoom key={n} /> : null}
       {tab === "class" ? <ClassTools /> : null}
       {tab === "regrade" ? <Regrade key={n} /> : null}

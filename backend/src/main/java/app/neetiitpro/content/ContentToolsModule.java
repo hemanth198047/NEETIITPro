@@ -89,21 +89,22 @@ public final class ContentToolsModule {
     if ((kind.equals("IMAGE") || kind.equals("LOGO")) && (alt.length() < 3 || alt.length() > 300)) throw ApiException.badRequest("altText (3-300 characters) describes the image for people who cannot see it");
     if (rights.length() < 5) throw ApiException.badRequest("rightsNote: say who made it and under what licence (5+ characters)");
     String sha = hex(bytes); boolean platform = !kind.equals("LOGO");
+    var scan = app.neetiitpro.platform.UploadScanner.scan(bytes); // DBT-01: outside the transaction; infected or unscannable files are refused
     return db.tx(c -> {
       UUID tenant = platform ? null : p.tenantId();
       var dup = Db.one(c, "SELECT id FROM assets WHERE sha256 = ? AND tenant_id IS NOT DISTINCT FROM ? AND kind = ?", sha, tenant, kind);
       if (dup.isPresent()) return Json.obj().put("id", dup.get().str("id")).put("duplicate", true);
       UUID aid = UUID.randomUUID();
-      Db.update(c, "INSERT INTO assets(id, tenant_id, kind, mime, size_bytes, sha256, bytes, alt_text, rights_note, uploaded_by) VALUES (?,?,?,?,?,?,?,?,?,?)", aid, tenant, kind, real, bytes.length, sha, bytes, alt.isEmpty() ? null : alt, rights, p.userId());
+      Db.update(c, "INSERT INTO assets(id, tenant_id, kind, mime, size_bytes, sha256, bytes, alt_text, rights_note, uploaded_by, scan_status) VALUES (?,?,?,?,?,?,?,?,?,?,?)", aid, tenant, kind, real, bytes.length, sha, bytes, alt.isEmpty() ? null : alt, rights, p.userId(), scan.name());
       Db.audit(c, p.tenantId(), p.userId(), "asset.uploaded", "ASSET", aid.toString(), Json.obj().put("kind", kind).put("sha256", sha).put("bytes", bytes.length));
-      ctx.status(201); return Json.obj().put("id", aid.toString()).put("url", "/api/v1/assets/" + aid).put("sha256", sha);
+      ctx.status(201); return Json.obj().put("id", aid.toString()).put("url", "/api/v1/assets/" + aid).put("sha256", sha).put("scanStatus", scan.name());
     });
   }
   private Object listAssets(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.CONTENT_AUTHOR, Role.CONTENT_REVIEWER, Role.CONTENT_APPROVER, Role.INSTITUTE_ADMIN); String kind = ctx.query("kind");
     return db.tx(c -> { ArrayNode arr = Json.arr();
-      for (var r : Db.query(c, "SELECT a.id, a.kind, a.mime, a.size_bytes, a.alt_text, a.rights_note, a.created_at, u.display_name FROM assets a JOIN users u ON u.id = a.uploaded_by WHERE (a.tenant_id IS NULL OR a.tenant_id = ?) AND (?::text IS NULL OR a.kind = ?::text) ORDER BY a.created_at DESC LIMIT 300", p.tenantId(), kind, kind))
-        arr.addObject().put("id", r.str("id")).put("kind", r.str("kind")).put("mime", r.str("mime")).put("sizeBytes", r.integer("size_bytes")).put("altText", r.str("alt_text")).put("rightsNote", r.str("rights_note")).put("uploadedBy", r.str("display_name")).put("url", "/api/v1/assets/" + r.str("id"));
+      for (var r : Db.query(c, "SELECT a.id, a.kind, a.mime, a.size_bytes, a.alt_text, a.rights_note, a.created_at, a.scan_status, u.display_name FROM assets a JOIN users u ON u.id = a.uploaded_by WHERE (a.tenant_id IS NULL OR a.tenant_id = ?) AND (?::text IS NULL OR a.kind = ?::text) ORDER BY a.created_at DESC LIMIT 300", p.tenantId(), kind, kind))
+        arr.addObject().put("id", r.str("id")).put("kind", r.str("kind")).put("mime", r.str("mime")).put("sizeBytes", r.integer("size_bytes")).put("altText", r.str("alt_text")).put("rightsNote", r.str("rights_note")).put("uploadedBy", r.str("display_name")).put("url", "/api/v1/assets/" + r.str("id")).put("scanStatus", r.str("scan_status"));
       ObjectNode o = Json.obj(); o.set("assets", arr); return o; });
   }
   /** Signed-in users of any institute see platform assets; institute assets (logos) only inside that institute. */

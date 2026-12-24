@@ -224,3 +224,25 @@ html[data-high-contrast="1"] .btn.quiet, html[data-high-contrast="1"] .opt, html
 .sim { border: 1px solid var(--rule); border-radius: var(--r-md); padding: .75rem; max-width: 42rem; }
 .sim canvas { width: 100%; height: auto; background: var(--paper); border-radius: var(--r-sm); }
 @media print { .nav, .no-print, .skip { display: none !important; } main { padding: 0 !important; } .paper-q { break-inside: avoid; } }
+
+/* ---- CBT (ASM-07): NTA-style palette states, keypad, passages, bilingual view (CNT-09). Shapes differ too, not only colour. */
+.pal { position: relative; }
+.palette button.pal.notVisited, i.pal.notVisited { background: var(--surface); color: var(--ink); border: 1px solid var(--rule); }
+.palette button.pal.notAnswered, i.pal.notAnswered { background: var(--bad-soft); color: var(--ink); border: 2px solid var(--bad); border-radius: 0 0 50% 50%; }
+.palette button.pal.answered, i.pal.answered { background: var(--ok); color: var(--surface); border: 1px solid var(--ok); border-radius: 50% 50% 0 0; }
+.palette button.pal.marked, i.pal.marked { background: var(--marigold-soft); color: var(--ink); border: 2px solid var(--marigold); border-radius: 50%; }
+.palette button.pal.answeredMarked, i.pal.answeredMarked { background: var(--marigold-soft); color: var(--ink); border: 2px solid var(--marigold); border-radius: 50%; box-shadow: inset 0 0 0 3px var(--ok); }
+.cbt-legend { list-style: none; padding: 0; margin: .75rem 0; display: grid; gap: .35rem; font: .85rem var(--sans); }
+.cbt-legend i.pal { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; font: 600 .75rem var(--sans); font-style: normal; vertical-align: middle; margin-right: .35rem; }
+.cbt-instructions ul { line-height: 1.6; }
+.cbt-instructions label.check, .test-head label.check { display: flex; gap: .4rem; align-items: center; margin: .5rem 0; }
+.cbt-actions { flex-wrap: wrap; }
+.keypad { display: grid; grid-template-columns: repeat(3, 3rem); gap: .3rem; margin: .5rem 0 1rem; }
+.keypad .btn { min-height: 44px; padding: 0; }
+.keypad .btn:nth-last-child(-n+2) { grid-column: span 3; }
+.passage { border-left: 4px solid var(--teal); background: var(--teal-soft); padding: .5rem 1rem; margin-bottom: 1rem; border-radius: var(--r-sm); }
+.passage h3 { margin: .25rem 0; font: 600 .95rem var(--sans); }
+.bilingual { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.bilingual .en { border-left: 1px solid var(--rule); padding-left: 1rem; color: var(--ink); }
+@media (max-width: 720px) { .bilingual { grid-template-columns: 1fr; } .bilingual .en { border-left: 0; border-top: 1px solid var(--rule); padding: .5rem 0 0; } }
+button.linkish { background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; cursor: pointer; font: inherit; }

@@ -26,8 +26,11 @@ class LegalIT {
     assertFalse(call("GET", "/api/v1/me/guardian-status", s, null).body().get("dateOfBirthRecorded").asBoolean(), "no date of birth is treated as a minor");
 
     PrivacyIT.link(PARENT, s);
-    assertEquals(200, call("POST", "/api/v1/parent/children/" + sid + "/consent", PARENT, Json.obj().put("version", "guardian-v1").put("granted", true)).status());
-    assertEquals(200, call("GET", "/api/v1/lessons", s, null).status(), "unlocked by the guardian's consent");
+    // consent to the guardian notice in force now (other test classes may already have published one; a stale version rightly stays blocked)
+    var current = call("GET", "/api/v1/legal/notices", s, null).body().at("/notices/GUARDIAN/version");
+    String version = current.isMissingNode() || current.isNull() ? "guardian-v1" : current.asText();
+    assertEquals(200, call("POST", "/api/v1/parent/children/" + sid + "/consent", PARENT, Json.obj().put("version", version).put("granted", true)).status());
+    var unlocked = call("GET", "/api/v1/lessons", s, null); assertEquals(200, unlocked.status(), "unlocked by the guardian's consent: " + unlocked.body());
 
     // a newly published guardian notice needs fresh consent
     var pub = call("POST", "/api/v1/admin/legal-notices", PLATFORM, Json.obj().put("kind", "GUARDIAN").put("version", "g-" + UUID.randomUUID().toString().substring(0, 8)).put("url", "https://example.org/guardian").put("summary", "Guardian consent notice, reviewed").put("legallyReviewed", true));

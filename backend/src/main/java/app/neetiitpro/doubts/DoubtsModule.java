@@ -53,8 +53,8 @@ public final class DoubtsModule {
     });
   }
 
-  // ------------------------------------------------------------------ attachment validation (type by content, size-limited; no virus scanning exists)
-  record Image(String type, byte[] bytes) {}
+  // ------------------------------------------------------------------ attachment validation (type by content, size-limited, malware-scanned when a scanner is configured)
+  record Image(String type, byte[] bytes, String scan) {}
 
   static Image validImage(JsonNode a) {
     String type = a.path("contentType").asText(""); byte[] b;
@@ -62,7 +62,7 @@ public final class DoubtsModule {
     if (b.length == 0 || b.length > MAX_IMAGE_BYTES) throw ApiException.badRequest("A photo must be between 1 byte and 2 MB");
     boolean png = b.length > 8 && (b[0] & 0xFF) == 0x89 && b[1] == 'P' && b[2] == 'N' && b[3] == 'G', jpg = b.length > 3 && (b[0] & 0xFF) == 0xFF && (b[1] & 0xFF) == 0xD8 && (b[2] & 0xFF) == 0xFF;
     if (!(type.equals("image/png") && png) && !(type.equals("image/jpeg") && jpg)) throw ApiException.badRequest("Only PNG or JPEG photos are accepted, and the file must really be that type");
-    return new Image(type, b);
+    return new Image(type, b, app.neetiitpro.platform.UploadScanner.scan(b).name()); // called before any transaction opens
   }
 
   // ------------------------------------------------------------------ visibility
@@ -99,7 +99,7 @@ public final class DoubtsModule {
       UUID did = UUID.randomUUID();
       Db.update(c, "INSERT INTO doubts(id, tenant_id, student_id, subject, concept_code, title, assigned_to, due_at) VALUES (?,?,?,?,?,?,?,?)", did, p.tenantId(), p.userId(), subject, b.path("conceptCode").asText(null), title, t.map(r -> r.uuid("id")).orElse(null), Instant.now().plus(Duration.ofHours(SLA_HOURS)));
       long mid = ((Number) Db.one(c, "INSERT INTO doubt_messages(doubt_id, author_id, author_role, body) VALUES (?,?,'STUDENT',?) RETURNING id", did, p.userId(), body).orElseThrow().get("id")).longValue();
-      if (img != null) Db.update(c, "INSERT INTO doubt_attachments(id, doubt_id, message_id, content_type, size_bytes, data) VALUES (?,?,?,?,?,?)", UUID.randomUUID(), did, mid, img.type(), img.bytes().length, img.bytes());
+      if (img != null) Db.update(c, "INSERT INTO doubt_attachments(id, doubt_id, message_id, content_type, size_bytes, data, scan_status) VALUES (?,?,?,?,?,?,?)", UUID.randomUUID(), did, mid, img.type(), img.bytes().length, img.bytes(), img.scan());
       ctx.status(201);
       return Json.obj().put("id", did.toString()).put("routing", t.isPresent() ? "ASSIGNED" : "QUEUE").put("respondByHours", SLA_HOURS)
           .put("note", t.isPresent() ? "A teacher for this subject has been assigned." : "No teacher has chosen this subject yet, so it is waiting in the queue.");
@@ -174,7 +174,7 @@ public final class DoubtsModule {
       if (d.str("status").equals("RESOLVED")) throw ApiException.conflict("RESOLVED", "This doubt is resolved. Ask a new doubt if you need more help.");
       if (img != null && Db.one(c, "SELECT count(*) AS n FROM doubt_attachments WHERE doubt_id = ?", d.uuid("id")).orElseThrow().integer("n") >= MAX_ATTACHMENTS) throw ApiException.badRequest("At most " + MAX_ATTACHMENTS + " photos per doubt");
       long mid = ((Number) Db.one(c, "INSERT INTO doubt_messages(doubt_id, author_id, author_role, body) VALUES (?,?,?,?) RETURNING id", d.uuid("id"), p.userId(), owner ? "STUDENT" : "STAFF", body).orElseThrow().get("id")).longValue();
-      if (img != null) Db.update(c, "INSERT INTO doubt_attachments(id, doubt_id, message_id, content_type, size_bytes, data) VALUES (?,?,?,?,?,?)", UUID.randomUUID(), d.uuid("id"), mid, img.type(), img.bytes().length, img.bytes());
+      if (img != null) Db.update(c, "INSERT INTO doubt_attachments(id, doubt_id, message_id, content_type, size_bytes, data, scan_status) VALUES (?,?,?,?,?,?,?)", UUID.randomUUID(), d.uuid("id"), mid, img.type(), img.bytes().length, img.bytes(), img.scan());
       if (owner) { if (d.str("status").equals("ANSWERED")) Db.update(c, "UPDATE doubts SET status = 'OPEN', due_at = ?, updated_at = now() WHERE id = ?", Instant.now().plus(Duration.ofHours(SLA_HOURS)), d.uuid("id")); else Db.update(c, "UPDATE doubts SET updated_at = now() WHERE id = ?", d.uuid("id")); }
       else Db.update(c, "UPDATE doubts SET status = 'ANSWERED', assigned_to = COALESCE(assigned_to, ?), first_response_at = COALESCE(first_response_at, now()), updated_at = now() WHERE id = ?", p.userId(), d.uuid("id"));
       ctx.status(201);

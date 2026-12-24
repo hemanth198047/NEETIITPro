@@ -38,6 +38,7 @@ public final class AssessmentModule {
     http.route("GET", "/api/v1/attempts/{id}", this::get);
     http.route("PUT", "/api/v1/attempts/{id}/responses/{questionId}", this::save);
     http.route("POST", "/api/v1/attempts/{id}/submit", this::submit);
+    http.route("POST", "/api/v1/attempts/{id}/visits/{questionId}", this::visit);
   }
 
   public void startSweeper() {
@@ -88,9 +89,11 @@ public final class AssessmentModule {
     });
   }
 
-  private Object start(Http.Ctx ctx) {
+  private Object start(Http.Ctx ctx) throws Exception {
     Principal p = id.require(ctx).require(Role.STUDENT);
     String testId = ctx.param("id");
+    String lang = ctx.body().path("language").asText("en"); boolean bilingual = ctx.body().path("bilingual").asBoolean(false);
+    if (!lang.matches("en|hi|te")) throw ApiException.badRequest("language must be en, hi or te");
     for (int attempt = 0; ; attempt++) {
       try {
         return db.tx(c -> {
@@ -99,8 +102,9 @@ public final class AssessmentModule {
           var existing = Db.one(c, "SELECT * FROM test_attempts WHERE user_id = ? AND test_id = ? AND status = 'IN_PROGRESS' FOR UPDATE", p.userId(), testId);
           if (existing.isPresent()) {
             if (Instant.now().isAfter(existing.get().instant("deadline_at").plus(GRACE))) finalizeAttempt(c, existing.get(), "AUTO_SUBMITTED");
-            else { ctx.status(200); return view(c, existing.get().uuid("id"), p); } // resume
+            else { ctx.status(200); return view(c, existing.get().uuid("id"), p, null, bilingual); } // resume
           }
+          PairModule.checkOrder(c, p, testId); // JEE Advanced: paper 2 only after paper 1 has been submitted
           UUID aid = UUID.randomUUID();
           Instant now = Instant.now();
           UUID asgId = null; Instant hardStop = null;
@@ -123,18 +127,18 @@ public final class AssessmentModule {
           JsonNode scheme = t.json("scheme");
           ScoringEngine.Scheme.fromJson(scheme); // validate before pinning
           Db.update(c, """
-              INSERT INTO test_attempts(id, tenant_id, user_id, test_id, status, started_at, deadline_at, scheme_snapshot, scheme_sha256, assignment_id)
-              VALUES (?,?,?,?,'IN_PROGRESS',?,?,?::jsonb,?,?)""",
-              aid, p.tenantId(), p.userId(), testId, now, deadline, scheme, Migrator.sha256(Json.write(scheme)), asgId);
+              INSERT INTO test_attempts(id, tenant_id, user_id, test_id, status, started_at, deadline_at, scheme_snapshot, scheme_sha256, assignment_id, language)
+              VALUES (?,?,?,?,'IN_PROGRESS',?,?,?::jsonb,?,?,?)""",
+              aid, p.tenantId(), p.userId(), testId, now, deadline, scheme, Migrator.sha256(Json.write(scheme)), asgId, lang);
           int pos = 0;
           for (JsonNode qid : t.json("question_ids")) {
             var q = Db.one(c, "SELECT qv.question_id, qv.version " + PracticeModule.VISIBLE_QUESTIONS + " AND qv.question_id = ?",
                 p.tenantId(), p.demoContentEnabled(), qid.asText()).orElseThrow(() -> new ApiException(409, "TEST_UNAVAILABLE", "This test references unavailable content."));
             Db.update(c, "INSERT INTO attempt_items(attempt_id, position, question_id, question_version) VALUES (?,?,?,?)", aid, ++pos, q.str("question_id"), q.integer("version"));
           }
-          Db.update(c, "INSERT INTO attempt_events(attempt_id, event_type, payload) VALUES (?,'STARTED',?::jsonb)", aid, Json.obj().put("engine", ENGINE_VERSION));
+          Db.update(c, "INSERT INTO attempt_events(attempt_id, event_type, payload) VALUES (?,'STARTED',?::jsonb)", aid, Json.obj().put("engine", ENGINE_VERSION).put("language", lang));
           ctx.status(201);
-          return view(c, aid, p);
+          return view(c, aid, p, null, bilingual);
         });
       } catch (RuntimeException e) {
         if (attempt == 0 && isUniqueViolation(e)) continue; // concurrent start: the other request won; resume it
@@ -158,7 +162,22 @@ public final class AssessmentModule {
     return db.tx(c -> {
       var a = ownAttempt(c, p, ctx.param("id"), true);
       if (a.str("status").equals("IN_PROGRESS") && Instant.now().isAfter(a.instant("deadline_at").plus(GRACE))) finalizeAttempt(c, a, "AUTO_SUBMITTED");
-      return view(c, a.uuid("id"), p);
+      String lang = ctx.query("lang"); // the CBT lets a candidate switch the paper language at any time; scoring never depends on it
+      if (lang != null && !lang.matches("en|hi|te")) throw ApiException.badRequest("lang must be en, hi or te");
+      if (lang != null && a.str("status").equals("IN_PROGRESS")) Db.update(c, "UPDATE test_attempts SET language = ? WHERE id = ?", lang, a.uuid("id"));
+      return view(c, a.uuid("id"), p, lang, "1".equals(ctx.query("bilingual")));
+    });
+  }
+
+  /** CBT palette: records the first time a question was opened, so "not visited" and "not answered" differ, on any device. */
+  private Object visit(Http.Ctx ctx) {
+    Principal p = id.require(ctx).require(Role.STUDENT);
+    return db.tx(c -> {
+      var a = ownAttempt(c, p, ctx.param("id"), false);
+      if (!a.str("status").equals("IN_PROGRESS")) throw ApiException.conflict("ATTEMPT_CLOSED", "This test has already been submitted.");
+      if (Db.one(c, "SELECT 1 FROM attempt_items WHERE attempt_id = ? AND question_id = ?", a.uuid("id"), ctx.param("questionId")).isEmpty()) throw ApiException.notFound("Question in this attempt");
+      boolean first = Db.update(c, "INSERT INTO attempt_visits(attempt_id, question_id) VALUES (?,?) ON CONFLICT DO NOTHING", a.uuid("id"), ctx.param("questionId")) == 1;
+      return Json.obj().put("visited", true).put("first", first);
     });
   }
 
@@ -211,7 +230,7 @@ public final class AssessmentModule {
         boolean late = Instant.now().isAfter(a.instant("deadline_at").plus(GRACE));
         finalizeAttempt(c, a, late ? "AUTO_SUBMITTED" : "SUBMITTED");
       }
-      return view(c, a.uuid("id"), p); // idempotent: repeated submits return the same stored result
+      return view(c, a.uuid("id"), p, null, false); // idempotent: repeated submits return the same stored result
     });
   }
 
@@ -304,8 +323,12 @@ public final class AssessmentModule {
     return new Release(true, null);
   }
 
-  static ObjectNode view(Connection c, UUID attemptId, Principal p) throws Exception {
+  static ObjectNode view(Connection c, UUID attemptId, Principal p) throws Exception { return view(c, attemptId, p, null, false); }
+
+  /** {@code lang} null means the attempt's own language; {@code bilingual} adds the English text beside a translation. */
+  static ObjectNode view(Connection c, UUID attemptId, Principal p, String lang, boolean bilingual) throws Exception {
     var a = Db.one(c, "SELECT a.*, t.title, t.label, t.duration_sec, t.solution_release FROM test_attempts a JOIN tests t ON t.id = a.test_id WHERE a.id = ?", attemptId).orElseThrow();
+    String shown = lang == null ? a.str("language") : lang;
     boolean done = !a.str("status").equals("IN_PROGRESS");
     ObjectNode n = Json.obj();
     n.put("attemptId", attemptId.toString()); n.put("testId", a.str("test_id")); n.put("title", a.str("title")); n.put("label", a.str("label"));
@@ -313,6 +336,10 @@ public final class AssessmentModule {
     n.put("serverNow", Instant.now().toString()); n.put("durationSec", a.integer("duration_sec"));
     n.put("schemeLabel", a.json("scheme_snapshot").path("label").asText());
     n.set("scheme", a.json("scheme_snapshot"));
+    n.put("language", shown); n.put("bilingual", bilingual);
+    Set<String> visited = new HashSet<>();
+    for (var v : Db.query(c, "SELECT question_id FROM attempt_visits WHERE attempt_id = ?", attemptId)) visited.add(v.str("question_id"));
+    PairModule.describe(c, a.str("test_id"), p, n);
     Map<String, Db.Row> resp = new HashMap<>();
     for (var r : Db.query(c, "SELECT * FROM attempt_responses WHERE attempt_id = ?", attemptId)) resp.put(r.str("question_id"), r);
     Map<String, JsonNode> scored = new HashMap<>();
@@ -327,7 +354,8 @@ public final class AssessmentModule {
         WHERE ai.attempt_id = ? ORDER BY ai.position""", attemptId)) {
       ObjectNode it = items.addObject();
       it.put("position", q.integer("position"));
-      it.set("question", PracticeModule.clientQuestion(q));
+      it.set("question", PracticeModule.localize(c, PracticeModule.clientQuestion(q), shown, bilingual));
+      it.put("visited", visited.contains(q.str("question_id")) || resp.containsKey(q.str("question_id")));
       var r = resp.get(q.str("question_id"));
       it.set("answer", r == null ? null : r.json("answer"));
       it.put("markedForReview", r != null && r.bool("marked_for_review"));

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { signIn } from "./helpers";
+import { signIn, beginTest } from "./helpers";
 
 // Phase 1 demonstration: sign in -> lesson -> practice -> short timed test -> score -> remediation.
 test("student completes the full learning cycle", async ({ page }) => {
@@ -41,6 +41,7 @@ test("student completes the full learning cycle", async ({ page }) => {
   // timed test
   await page.getByRole("link", { name: "Tests" }).click();
   await page.getByRole("button", { name: /Start test|Take again/ }).click();
+  await beginTest(page);
   await expect(page.getByRole("timer")).toBeVisible();
   await expect(page.getByText("All answers saved")).toBeVisible();
   for (let i = 0; i < 3; i++) {

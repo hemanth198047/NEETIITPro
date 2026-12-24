@@ -66,9 +66,13 @@ public final class App implements AutoCloseable {
     ContentModule contentModule = new ContentModule(db, identity);
     contentModule.register(http);
     new app.neetiitpro.content.StudioModule(db, identity, contentModule).register(http);
+    new app.neetiitpro.content.PassageModule(db, identity, contentModule).register(http);
+    app.neetiitpro.content.PdfImportModule.configure(System.getenv("OCR_PROVIDER"), System.getenv("OCR_URL"), System.getenv("OCR_API_KEY")); // CNT-07
+    new app.neetiitpro.content.PdfImportModule(db, identity).register(http);
     new PracticeModule(db, identity).register(http);
     assessment.register(http);
     new app.neetiitpro.assessment.AssignmentModule(db, identity).register(http);
+    new app.neetiitpro.assessment.PairModule(db, identity).register(http);
     new app.neetiitpro.planning.PlanningModule(db, identity).register(http);
     new app.neetiitpro.offline.OfflineModule(db, identity).register(http);
     app.neetiitpro.platform.MediaPolicy.set(System.getenv("MEDIA_ORIGINS")); // lesson video hosts; blank = none
@@ -77,6 +81,7 @@ public final class App implements AutoCloseable {
     if (!live.matches("manual|jitsi")) throw new IllegalStateException("LIVE_PROVIDER must be manual or jitsi");
     if (live.equals("jitsi")) { String jb = System.getenv("JITSI_BASE_URL"); if (jb == null || jb.isBlank()) throw new IllegalStateException("JITSI_BASE_URL is required for LIVE_PROVIDER=jitsi"); classroom.jitsi(jb.trim()); }
     app.neetiitpro.platform.Providers.register("live", live.equals("jitsi") ? "jitsi" : "manual-link", live.equals("jitsi"), live.equals("jitsi") ? "Private Jitsi room per session on the configured server" : "Teachers paste a meeting link; nothing is streamed by NEETIITPro");
+    app.neetiitpro.platform.UploadScanner.configure(System.getenv("AV_PROVIDER"), System.getenv("CLAMD_HOST"), System.getenv("CLAMD_PORT")); // DBT-01
     new app.neetiitpro.doubts.DoubtsModule(db, identity).register(http);
     new app.neetiitpro.admin.AdminModule(db, identity).register(http);
     app.neetiitpro.security.SecurityPolicy.fromEnv(System.getenv());

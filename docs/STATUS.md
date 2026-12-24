@@ -1,4 +1,23 @@
-# STATUS - update 6 (completion work)
+# STATUS - update 7 (remaining code gaps, in two batches of 10)
+
+## Update 7, batch 1 (built and tested locally)
+1. **Group assignments (TCH-01):** a test can be assigned to one group of a class; only its members see it, can start it or appear in its gradebook. A group with assigned work cannot be deleted (that would widen the audience).
+2. **Remedial work (TCH-01):** from a class assignment, students below a chosen % get fresh questions (never from the original test, easiest first) on the concepts where they lost most marks, as a new group with its own assignment. Preview first; audited.
+3. **PDF import (CNT-07):** Apache PDFBox reads the text layer; questions are cut into drafts (stems, options on their own lines or on the stem line, answers, solutions, a list of what is missing) and checked by the normal import preview. Scanned pages are read only when an OCR service is configured (`OCR_PROVIDER=http`); otherwise they are reported.
+4. **Page text in Hindi/Telugu (CNT-09):** the Tests (whole exam screen), Practice and Lessons pages now use approved interface strings; Plan, Study and staff pages follow in batch 2 or stay English (see below).
+5. **Bilingual view (CNT-09):** English beside the Hindi/Telugu text for lessons, practice questions, test questions and passages, when a reviewed translation exists.
+6. **Equations on mobile (CNT-05):** drawn natively (fractions, powers, roots, scripts, Greek letters) from the LaTeX, with the plain reading for screen readers and as the fallback. Not seen on a device.
+7. **Malware scanning (DBT-01):** every upload (media files, doubt photos, PDFs) goes to a ClamAV daemon when `AV_PROVIDER=clamd`; infected files are refused, and nothing is stored if the scanner cannot answer. Tested against a fake daemon only.
+8. **Linked passages (ASM-07):** immutable passages shared by several questions, with Hindi/Telugu translations approved by a second person; the test builder takes a passage's questions together and tests keep them next to each other.
+9. **JEE Advanced paired papers (ASM-07):** two tests form one exam; Paper 2 opens after Paper 1 is submitted; combined raw marks per subject for the student and the class.
+10. **CBT fidelity (ASM-07):** instructions with a declaration, paper language chosen at the start and switchable during the test (marks never depend on it), NTA palette states including "not visited" (kept on the server), Save and next / Mark for review and next / Clear response, and an on-screen number keypad.
+
+**Tests (batch 1, fresh databases):** backend 239/239, browser 45/45, mobile equation parser 3/3, web and mobile typecheck, Android/iOS bundles, API contract 333/333, 6 new start-up checks. Not run: real ClamAV or OCR, a phone, screen readers.
+
+**Bugs found on the way:** every DELETE from the web app (removing a bookmark, highlight, note, formula, group, office-hour booking or error cause) was refused by the server because it carried no JSON content type (fixed in `api.ts`; the paired-papers browser test covers it). A guardian-consent test depended on test order (it consented to a hard-coded notice version; fixed to use the version in force).
+
+
+## Update 6 summary (completion work)
 
 **Nearly complete from a coding perspective.** Every feature in `docs/FEATURE_MATRIX.md` has been started (50 done at demo grade, 35 partial, 3 blocked, none unstarted). Most partial and blocked items wait for things code cannot supply (reviewed content, sign-off, the owner's accounts, devices, reviews). **A smaller set of real code gaps remains** (listed below under "Coding still open"). **NEETIITPro is not ready to launch:** the Launch page reports every exam as not ready, all lessons and questions are still unreviewed demo content, and no real provider has ever been used.
 

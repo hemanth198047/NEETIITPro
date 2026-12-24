@@ -1,4 +1,20 @@
-# Test report - update 6 (Phase 9 recreated + completion work)
+# Test report - update 7
+
+## Batch 1 - RAN (2026-12-24, fresh databases)
+| Suite | Result |
+|---|---|
+| Backend `java backend/Build.java test` | **239 passed, 0 failed**. New: GroupRemedialIT 2, PassagePairCbtIT 3, ScanPdfIT 2 (fake ClamAV daemon, fake OCR server, PDFs made with PDFBox), PdfParseTest 3 |
+| Browser `npx playwright test` | **45 passed, 0 failed** (new `update7-batch1.spec.ts`: CBT instructions, palette states surviving a reload, language switch; PDF import and passages; paired papers; axe on each) |
+| Mobile equations `node --test frontend/mobile/src/mathparse.test.ts` | 3 passed (every equation in the seed content parses) |
+| Web typecheck and build; mobile typecheck and Android/iOS bundles | passed |
+| API contract | 333 routes in code = 333 in spec |
+| Production start-up checks | 6 new cases (AV and OCR settings): invalid ones stop the server with a clear message; valid ones start |
+
+Failures met and fixed: web DELETE requests had no JSON content type and were refused (real bug, all deletes from the web app); a guardian-consent test depended on test order (proved by running it after LaunchIT with the old code: it failed); PDF options on the stem line were not recognised; a new browser test picked a disabled "Take again" button; one older browser test used the renamed "Language" label.
+
+NOT run: a real ClamAV, a real OCR service, scanned or complex real PDFs (two columns, equations, Hindi), the mobile app on a device (equation drawing), screen readers.
+
+# Update 6 (Phase 9 recreated + completion work)
 
 ## Final runs - RAN (2026-12-23, final build, fresh databases)
 | Suite | Result |

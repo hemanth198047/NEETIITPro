@@ -1,6 +1,6 @@
 import { test, expect, Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { signIn, signOut } from "./helpers";
+import { signIn, signOut, beginTest } from "./helpers";
 
 // Completion work: study tools, deeper scorecard, announcements, moderated community, support requests, teacher tools,
 // operations and content tools. Rows created here (E2E* titles, the e2e student's study data) are removed by global-setup.ts.
@@ -48,6 +48,7 @@ test("a test result shows the scorecard with time, confidence and reasons for lo
   await signIn(page, STUDENT);
   await go(page, "Tests");
   await page.getByRole("button", { name: /Start test|Take again/ }).first().click();
+  await beginTest(page);
   await expect(page.getByRole("timer")).toBeVisible();
   // answer the first question that has options (numeric ones have none), and say how sure we are
   for (let i = 0; i < 8; i++) {

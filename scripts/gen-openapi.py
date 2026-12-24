@@ -19,7 +19,7 @@ paths = collections.OrderedDict()
 for m, p in routes:
     seg = p.split("/")[3]
     params = re.findall(r"\{(\w+)\}", p)
-    tag = "Notices" if "notices" in p and "/legal" not in p and "legal-notices" not in p else "Billing" if "/billing" in p or p.endswith("/entitlement") or re.search(r"/admin/(tax|plans)", p) else "Privacy" if re.search(r"/(legal|legal-notices|date-of-birth|guardian-status)(/|$)", p) else "Privacy" if re.search(r"/(privacy|retention|consents?|export|deletion-request)(/|$)", p) else "Security" if re.search(r"/(mfa|forgot|reset|security)(/|$)", p) else "Study tools" if re.search(STUDY, p) else "Operations" if re.search(OPS, p) else TAGS.get(seg, "Other")
+    tag = "Assessments" if "/test-pairs" in p else "Notices" if "notices" in p and "/legal" not in p and "legal-notices" not in p else "Billing" if "/billing" in p or p.endswith("/entitlement") or re.search(r"/admin/(tax|plans)", p) else "Privacy" if re.search(r"/(legal|legal-notices|date-of-birth|guardian-status)(/|$)", p) else "Privacy" if re.search(r"/(privacy|retention|consents?|export|deletion-request)(/|$)", p) else "Security" if re.search(r"/(mfa|forgot|reset|security)(/|$)", p) else "Study tools" if re.search(STUDY, p) else "Operations" if re.search(OPS, p) else TAGS.get(seg, "Other")
     op = {"tags": [tag], "operationId": m.lower() + "".join(w.title() for w in re.sub(r"[{}]", "", p[8:]).replace("-", "/").split("/") if w),
           "responses": {"200": {"description": "OK"}, **{c: {"$ref": "#/components/responses/Error"} for c in ("400", "401", "403", "404")}},
           "security": [] if p in PUBLIC else [{"apiKeyAuth": []}] if p.startswith("/api/v1/integration/") else [{"cookieAuth": []}, {"bearerAuth": []}]}

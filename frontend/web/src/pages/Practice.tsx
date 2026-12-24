@@ -6,19 +6,17 @@ import { Link, query } from "../router";
 import { ReportProblem } from "../components/ReportProblem";
 import { TutorPanel } from "../components/Ai";
 import { AltMethods, BookmarkButton, QuickNote } from "../components/StudyBits";
+import { QuestionText } from "../components/Cbt";
+import { Key, useI18n } from "../i18n";
 
 type PQ = ClientQuestion & { previousYear?: string | null };
 interface Feedback {
   outcome: string; slow: boolean; solution: string; answerKey: { correct?: string[]; value?: string };
   optionFeedback: { id: string; text: string; isCorrect: boolean; explanation?: string }[]; relatedLesson?: { id: string; title: string };
 }
-const OUTCOME: Record<string, [string, string]> = {
-  CORRECT: ["ok", "Correct."],
-  GUESSED_CORRECT: ["ok", "Correct, though you weren't sure. It will count less towards mastery until you get it right confidently."],
-  PARTIAL: ["warn", "Partly correct: you chose only some of the correct options and no wrong ones."],
-  WRONG: ["bad", "Not correct."],
-  CONFIDENTLY_WRONG: ["bad", "Not correct, and you were confident. That usually signals a misconception worth fixing; read the explanation carefully."],
-  SKIPPED: ["warn", "Skipped. Here is the solution so you can learn from it."],
+const OUTCOME: Record<string, [string, Key]> = {
+  CORRECT: ["ok", "practice.outCorrect"], GUESSED_CORRECT: ["ok", "practice.outGuessed"], PARTIAL: ["warn", "practice.outPartial"],
+  WRONG: ["bad", "practice.outWrong"], CONFIDENTLY_WRONG: ["bad", "practice.outConfWrong"], SKIPPED: ["warn", "practice.outSkipped"],
 };
 
 export function PracticePage() {
@@ -34,7 +32,9 @@ export function PracticePage() {
   const [fb, setFb] = useState<Feedback | null>(null);
   const [error, setError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
-  const [lang, setLang] = useState("en"); // reviewed Hindi/Telugu translations only; otherwise English with a note
+  const { t, lang: uiLang } = useI18n();
+  const [lang, setLang] = useState<string>(uiLang); // reviewed Hindi/Telugu translations only; otherwise English with a note
+  const [bilingual, setBilingual] = useState(false);
   const seen = useRef<string[]>([]);
   const started = useRef(Date.now());
   const eventId = useRef(uuid());
@@ -46,9 +46,10 @@ export function PracticePage() {
     if (subject) p.set("subject", subject);
     if (seen.current.length) p.set("exclude", seen.current.join(","));
     if (lang !== "en") p.set("lang", lang);
+    if (lang !== "en" && bilingual) p.set("bilingual", "1");
     try {
       if (only && !seen.current.includes(only)) {
-        const r = await get<{ question: PQ }>(`/practice/questions/${encodeURIComponent(only)}${lang !== "en" ? `?lang=${lang}` : ""}`);
+        const r = await get<{ question: PQ }>(`/practice/questions/${encodeURIComponent(only)}${lang !== "en" ? `?lang=${lang}${bilingual ? "&bilingual=1" : ""}` : ""}`);
         setQ(r.question); setRemaining(-1); setMessage("");
         started.current = Date.now(); eventId.current = uuid(); return;
       }
@@ -58,7 +59,7 @@ export function PracticePage() {
     } catch (e) { setError(e); setQ(null); }
   };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { loadNext(); }, [concept, subject, lang, only]);
+  useEffect(() => { loadNext(); }, [concept, subject, lang, bilingual, only]);
 
   const showHint = async () => {
     if (!q) return;
@@ -80,30 +81,29 @@ export function PracticePage() {
 
   return (
     <div className="page">
-      <h1>Practice</h1>
-      <p className="lede">
-        {concept ? "Questions on this topic, from easier to harder. " : "Mixed questions across your subjects. "}
-        Questions you answer correctly are not repeated; you get fresh ones instead.
-      </p>
-      <div className="field"><label htmlFor="plang">Language</label>
-        <select id="plang" value={lang} onChange={(e) => { seen.current = []; setLang(e.target.value); }}><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="te">తెలుగు (Telugu)</option></select></div>
+      <h1>{t("nav.practice")}</h1>
+      <p className="lede">{concept ? t("practice.ledeTopic") : t("practice.ledeMixed")} {t("practice.ledeFresh")}</p>
+      <div className="row">
+        <div className="field"><label htmlFor="plang">{t("common.contentLanguage")}</label>
+          <select id="plang" value={lang} onChange={(e) => { seen.current = []; setLang(e.target.value); }}><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="te">తెలుగు (Telugu)</option></select></div>
+        {lang !== "en" ? <label className="check"><input type="checkbox" checked={bilingual} onChange={(e) => setBilingual(e.target.checked)} /> {t("cbt.showEnglish")}</label> : null}
+      </div>
       <ErrorNote error={error} />
-      {q === undefined ? <Loading what="Finding your next question" /> : null}
+      {q === undefined ? <Loading what={t("practice.finding")} /> : null}
       {q === null && !error ? (
-        <div className="empty"><p>{message || "No questions available here yet."}</p><p><Link to="/lessons">Back to lessons</Link></p></div>
+        <div className="empty"><p>{message || t("practice.noneHere")}</p><p><Link to="/lessons">{t("practice.backLessons")}</Link></p></div>
       ) : null}
       {q ? (
         <section className="question" aria-labelledby="qstem">
           <div className="row small muted" style={{ marginBottom: ".75rem" }}>
             <span>{q.subject ? SUBJECT_NAME[q.subject] : ""}</span>
-            <span>Difficulty {q.difficulty} of 5</span>
-            <span>About {Math.round(q.expectedTimeSec / 60 * 10) / 10} min</span>
+            <span>{t("practice.difficulty", { n: q.difficulty })}</span>
+            <span>{t("practice.about", { m: Math.round(q.expectedTimeSec / 60 * 10) / 10 })}</span>
             <DemoTag status={q.academicStatus} />
-            {remaining >= 0 ? <span>{remaining} not yet answered correctly here</span> : null}
+            {remaining >= 0 ? <span>{t("practice.remaining", { n: remaining })}</span> : null}
             {q.previousYear ? <span className="tag neutral">{q.previousYear}</span> : null}
           </div>
-          {q.translationNote ? <p className="notice small">{q.translationNote}</p> : null}
-          <p className="stem" id="qstem" lang={q.language && q.language !== "en" ? q.language : undefined}>{q.stem}</p>
+          <QuestionText q={q} stemId="qstem" />
           <div className="row small"><BookmarkButton itemType="QUESTION" itemId={q.id} /><QuickNote itemType="QUESTION" itemId={q.id} /></div>
           <QuestionInputs q={q} answer={answer} onChange={setAnswer} disabled={!!fb}
             feedback={fb ? { key: new Set(fb.optionFeedback.filter((o) => o.isCorrect).map((o) => o.id)), notes: Object.fromEntries(fb.optionFeedback.map((o) => [o.id, o.explanation])) } : undefined} />
@@ -112,38 +112,38 @@ export function PracticePage() {
           {fb ? <ClarityAsk key={"c" + q.id} itemType="QUESTION" itemId={q.id} /> : null}
           {hints.length ? (
             <div className="notice" aria-live="polite">
-              {hints.map((h, i) => <p key={i}><strong>Hint {i + 1}:</strong> {h}</p>)}
+              {hints.map((h, i) => <p key={i}><strong>{t("practice.hint", { n: i + 1 })}</strong> {h}</p>)}
             </div>
           ) : null}
 
           {!fb ? (
             <>
               <fieldset className="options" style={{ marginTop: "1rem" }}>
-                <legend>How sure are you?</legend>
+                <legend>{t("cbt.howSure")}</legend>
                 <div className="confidence">
-                  {[["LOW", "Guessing"], ["MEDIUM", "Fairly sure"], ["HIGH", "Certain"]].map(([v, t]) => (
-                    <label key={v}><input type="radio" name="conf" value={v} checked={confidence === v} onChange={() => setConfidence(v)} />{t}</label>
+                  {([["LOW", "cbt.guessing"], ["MEDIUM", "cbt.fairlySure"], ["HIGH", "cbt.certain"]] as const).map(([v, k]) => (
+                    <label key={v}><input type="radio" name="conf" value={v} checked={confidence === v} onChange={() => setConfidence(v)} />{t(k)}</label>
                   ))}
                 </div>
               </fieldset>
               <div className="row">
-                <button className="btn" onClick={() => submit(false)} disabled={busy || answer === null}>Check answer</button>
-                {hints.length < q.hintCount ? <button className="btn quiet" onClick={showHint}>{hints.length ? "Show another hint" : "Show a hint"}</button> : null}
-                <button className="btn quiet" onClick={() => submit(true)} disabled={busy}>Skip and see solution</button>
+                <button className="btn" onClick={() => submit(false)} disabled={busy || answer === null}>{t("practice.check")}</button>
+                {hints.length < q.hintCount ? <button className="btn quiet" onClick={showHint}>{hints.length ? t("practice.anotherHint") : t("practice.showHint")}</button> : null}
+                <button className="btn quiet" onClick={() => submit(true)} disabled={busy}>{t("practice.skip")}</button>
               </div>
-              <p className="small muted">Using hints is fine. Hinted answers count half towards mastery.</p>
+              <p className="small muted">{t("practice.hintNote")}</p>
             </>
           ) : (
             <div aria-live="polite">
-              <div className={"notice " + (OUTCOME[fb.outcome]?.[0] ?? "")}><p>{OUTCOME[fb.outcome]?.[1] ?? fb.outcome}{fb.slow ? " You took noticeably longer than expected; that's worth practising for speed." : ""}</p></div>
-              {q.qtype === "NUMERIC" ? <p><strong>Correct answer:</strong> {fb.answerKey.value}</p> : null}
-              <h3>Solution</h3>
+              <div className={"notice " + (OUTCOME[fb.outcome]?.[0] ?? "")}><p>{OUTCOME[fb.outcome] ? t(OUTCOME[fb.outcome][1]) : fb.outcome}{fb.slow ? " " + t("practice.slow") : ""}</p></div>
+              {q.qtype === "NUMERIC" ? <p><strong>{t("practice.correctAnswer")}</strong> {fb.answerKey.value}</p> : null}
+              <h3>{t("practice.solution")}</h3>
               <p className="stem">{fb.solution}</p>
               <AltMethods questionId={q.id} />
               <ReportProblem itemType="QUESTION" itemId={q.id} />
               <div className="row">
-                <button className="btn" onClick={loadNext}>{only ? "Continue with practice" : "Next question"}</button>
-                {fb.relatedLesson ? <Link className="btn quiet" to={`/lessons/${fb.relatedLesson.id}`}>Revisit: {fb.relatedLesson.title}</Link> : null}
+                <button className="btn" onClick={loadNext}>{only ? t("practice.continue") : t("practice.next")}</button>
+                {fb.relatedLesson ? <Link className="btn quiet" to={`/lessons/${fb.relatedLesson.id}`}>{t("practice.revisit", { title: fb.relatedLesson.title })}</Link> : null}
               </div>
             </div>
           )}

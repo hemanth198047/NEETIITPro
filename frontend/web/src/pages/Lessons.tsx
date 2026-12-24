@@ -8,21 +8,23 @@ import { ReportProblem } from "../components/ReportProblem";
 import { AudioBlock, ImageBlock, ProjectileSim, VideoBlock } from "../components/Media";
 import { BookmarkButton, QuickNote } from "../components/StudyBits";
 import { useAct } from "../components/kit";
+import { Key, useI18n } from "../i18n";
 
 interface LessonRow { id: string; title: string; subject: string; conceptCode: string; version: number; academicStatus: string; progress: string | null }
-const PROGRESS: Record<string, string> = { OPENED: "Started", READ: "Read", RECALL_CHECKED: "Recall checked" };
+const PROGRESS: Record<string, Key> = { OPENED: "lessons.started", READ: "lessons.read", RECALL_CHECKED: "lessons.recallChecked" };
 
 export function LessonsPage() {
+  const { t } = useI18n();
   const [data, error] = useLoad(() => get<{ lessons: LessonRow[] }>("/lessons"), []);
   if (error) return <ErrorNote error={error} />;
-  if (!data) return <Loading what="Loading lessons" />;
+  if (!data) return <Loading what={t("common.loading")} />;
   const bySubject = new Map<string, LessonRow[]>();
   data.lessons.forEach((l) => bySubject.set(l.subject, [...(bySubject.get(l.subject) ?? []), l]));
   return (
     <div className="page">
-      <h1>Lessons</h1>
-      <p className="lede">Each lesson explains one idea with worked examples and pictures, then asks you to recall it. Practice afterwards is what builds mastery.</p>
-      {data.lessons.length === 0 ? <p className="empty">No lessons are available for your institute yet.</p> : null}
+      <h1>{t("nav.lessons")}</h1>
+      <p className="lede">{t("lessons.lede")}</p>
+      {data.lessons.length === 0 ? <p className="empty">{t("lessons.none")}</p> : null}
       {[...bySubject.entries()].map(([subject, rows]) => (
         <section key={subject} aria-labelledby={`s-${subject}`}>
           <h2 id={`s-${subject}`}>{SUBJECT_NAME[subject] ?? subject}</h2>
@@ -31,7 +33,7 @@ export function LessonsPage() {
               <li key={l.id}>
                 <div>
                   <Link to={`/lessons/${l.id}`} className="title">{l.title}</Link>
-                  <div className="small muted">{l.progress ? PROGRESS[l.progress] : "Not started"}</div>
+                  <div className="small muted">{l.progress ? t(PROGRESS[l.progress]) : t("lessons.notStarted")}</div>
                 </div>
                 <DemoTag status={l.academicStatus} />
               </li>
@@ -46,6 +48,7 @@ export function LessonsPage() {
 type Mode = "quick" | "standard" | "deep";
 interface Block { type: string; [k: string]: any }
 interface Lesson {
+  english?: { title: string; body: { sections: { id: string; title: string; modes: Mode[]; blocks: Block[] }[] } };
   id: string; version: number; title: string; subject: string; conceptCode: string; academicStatus: string; authorLabel: string; license: string; language?: string; translationNote?: string | null;
   progress?: string; recallCorrect?: boolean; figures: FigureData[];
   body: {
@@ -100,8 +103,10 @@ function BlockView({ b, figures }: { b: Block; figures: Map<string, FigureData> 
 }
 
 export function LessonPage({ id }: { id: string }) {
-  const [lang, setLang] = useState("en");
-  const [lesson, error, reload] = useLoad(() => get<Lesson>(`/lessons/${encodeURIComponent(id)}?${new URLSearchParams({ ...(lang === "en" ? {} : { lang }), ...(document.documentElement.dataset.textFirst === "1" ? { lite: "1" } : {}) })}`), [id, lang]);
+  const { t, lang: uiLang } = useI18n();
+  const [lang, setLang] = useState<string>(uiLang);
+  const [bilingual, setBilingual] = useState(false);
+  const [lesson, error, reload] = useLoad(() => get<Lesson>(`/lessons/${encodeURIComponent(id)}?${new URLSearchParams({ ...(lang === "en" ? {} : { lang }), ...(lang !== "en" && bilingual ? { bilingual: "1" } : {}), ...(document.documentElement.dataset.textFirst === "1" ? { lite: "1" } : {}) })}`), [id, lang, bilingual]);
   const [mode, setMode] = useState<Mode>("standard");
   const [flipped, setFlipped] = useState<Set<number>>(new Set());
   const [recall, setRecall] = useState<string>("");
@@ -114,9 +119,10 @@ export function LessonPage({ id }: { id: string }) {
   useEffect(() => { if (lesson && !lesson.progress) post(`/lessons/${id}/progress`, { status: "OPENED" }).catch(() => undefined); }, [lesson, id]);
 
   if (error) return <ErrorNote error={error} />;
-  if (!lesson) return <Loading what="Loading lesson" />;
+  if (!lesson) return <Loading what={t("common.loading")} />;
   const figures = new Map(lesson.figures.map((f) => [f.id, f]));
   const sections = lesson.body.sections.filter((s) => s.modes.includes(mode));
+  const englishOf = (sid: string) => lesson.english?.body.sections.find((x) => x.id === sid); // CNT-09: same structure, checked on review
 
   const markRead = async () => {
     try { await post(`/lessons/${id}/progress`, rating ? { status: "READ", selfRating: rating } : { status: "READ" }); reload(); }
@@ -129,30 +135,33 @@ export function LessonPage({ id }: { id: string }) {
 
   return (
     <article className="page">
-      <p className="small"><Link to="/lessons">Lessons</Link> / {SUBJECT_NAME[lesson.subject]}</p>
+      <p className="small"><Link to="/lessons">{t("nav.lessons")}</Link> / {SUBJECT_NAME[lesson.subject]}</p>
       <h1>{lesson.title}</h1>
       <div className="row small muted" style={{ marginBottom: "1rem" }}>
-        <DemoTag status={lesson.academicStatus} /> <span>Version {lesson.version}</span> <span>{lesson.authorLabel}</span>
+        <DemoTag status={lesson.academicStatus} /> <span>{t("lessons.version", { n: lesson.version })}</span> <span>{lesson.authorLabel}</span>
       </div>
       {lesson.academicStatus !== "HUMAN_REVIEWED" ? (
-        <div className="notice warn"><p>This is original demo content written to test the platform. A subject expert has not reviewed it yet, so report anything that looks wrong to your teacher.</p></div>
+        <div className="notice warn"><p>{t("lessons.demoWarning")}</p></div>
       ) : null}
 
-      <div className="field" style={{ maxWidth: "14rem" }}>
-        <label htmlFor="lang">Language</label>
-        <select id="lang" value={lang} onChange={(e) => setLang(e.target.value)}><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="te">తెలుగు (Telugu)</option></select>
+      <div className="row">
+        <div className="field" style={{ maxWidth: "18rem" }}>
+          <label htmlFor="lang">{t("common.contentLanguage")}</label>
+          <select id="lang" value={lang} onChange={(e) => setLang(e.target.value)}><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="te">తెలుగు (Telugu)</option></select>
+        </div>
+        {lang !== "en" ? <label className="check"><input type="checkbox" checked={bilingual} onChange={(e) => setBilingual(e.target.checked)} /> {t("cbt.showEnglish")}</label> : null}
       </div>
       {lesson.translationNote ? <div className="notice"><p>{lesson.translationNote}</p></div> : null}
       <div className="row no-print" style={{ marginBottom: "1rem" }}>
         {isStudent ? <><BookmarkButton itemType="LESSON" itemId={lesson.id} /><CopyFormulas lessonId={lesson.id} /></> : null}
-        <a className="btn quiet" href={`/api/v1/lessons/${encodeURIComponent(lesson.id)}/notes`} download={`${lesson.id}-notes.md`}>Download study notes</a>
-        <button className="btn quiet" onClick={() => window.print()}>Print</button>
+        <a className="btn quiet" href={`/api/v1/lessons/${encodeURIComponent(lesson.id)}/notes`} download={`${lesson.id}-notes.md`}>{t("lessons.downloadNotes")}</a>
+        <button className="btn quiet" onClick={() => window.print()}>{t("lessons.print")}</button>
         {isStudent ? <QuickNote itemType="LESSON" itemId={lesson.id} /> : null}
       </div>
-      <div className="modes" role="group" aria-label="How much detail">
+      <div className="modes" role="group" aria-label={t("lessons.detail")}>
         {(["quick", "standard", "deep"] as Mode[]).map((m) => (
           <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>
-            {m === "quick" ? "Quick revision" : m === "standard" ? "Standard" : "Deeper, with derivations"}
+            {m === "quick" ? t("lessons.quick") : m === "standard" ? t("lessons.standard") : t("lessons.deep")}
           </button>
         ))}
       </div>
@@ -160,15 +169,20 @@ export function LessonPage({ id }: { id: string }) {
       <div className="reader">
         {mode !== "quick" && lesson.body.objectives?.length ? (
           <div className="objectives">
-            <h3>By the end you should be able to</h3>
+            <h3>{t("lessons.objectives")}</h3>
             <ul>{lesson.body.objectives.map((o, i) => <li key={i}>{o}</li>)}</ul>
-            {lesson.body.prerequisites?.length ? <p className="small muted">Builds on: {lesson.body.prerequisites.map((p) => p.title).join("; ")}</p> : null}
+            {lesson.body.prerequisites?.length ? <p className="small muted">{t("lessons.buildsOn")} {lesson.body.prerequisites.map((p) => p.title).join("; ")}</p> : null}
           </div>
         ) : null}
         {sections.map((s) => (
           <section key={s.id} aria-labelledby={`sec-${s.id}`}>
             <h2 id={`sec-${s.id}`}>{s.title}</h2>
-            <div data-section={s.id}>{s.blocks.map((b, i) => <BlockView key={i} b={b} figures={figures} />)}</div>
+            {englishOf(s.id) ? (
+              <div className="bilingual">
+                <div data-section={s.id} lang={lesson.language}>{s.blocks.map((b, i) => <BlockView key={i} b={b} figures={figures} />)}</div>
+                <div className="en" lang="en"><p className="small muted">{englishOf(s.id)!.title}</p>{englishOf(s.id)!.blocks.map((b, i) => <BlockView key={i} b={b} figures={figures} />)}</div>
+              </div>
+            ) : <div data-section={s.id}>{s.blocks.map((b, i) => <BlockView key={i} b={b} figures={figures} />)}</div>}
             {isStudent ? <HighlightButton lessonId={lesson.id} sectionId={s.id} onSaved={() => setHlTick((t) => t + 1)} /> : null}
           </section>
         ))}
@@ -176,8 +190,8 @@ export function LessonPage({ id }: { id: string }) {
         {isStudent ? <MyHighlights lessonId={lesson.id} tick={hlTick} /> : null}
         {lesson.body.flashcards?.length ? (
           <section aria-labelledby="fc">
-            <h2 id="fc">Flashcards</h2>
-            <p className="small muted">Say the answer to yourself, then turn the card.</p>
+            <h2 id="fc">{t("lessons.flashcards")}</h2>
+            <p className="small muted">{t("lessons.flashcardsHelp")}</p>
             <div className="flashcards">
               {lesson.body.flashcards.map((c, i) => (
                 <button key={i} type="button" className="flashcard" aria-pressed={flipped.has(i)}
@@ -191,7 +205,7 @@ export function LessonPage({ id }: { id: string }) {
       </div>
 
       <section aria-labelledby="recall" className="question" style={{ marginTop: "2rem" }}>
-        <h2 id="recall">Check your recall</h2>
+        <h2 id="recall">{t("lessons.recall")}</h2>
         {lesson.body.recallCheck ? (
           <>
             <p className="stem">{lesson.body.recallCheck.prompt}</p>
@@ -206,16 +220,16 @@ export function LessonPage({ id }: { id: string }) {
             </fieldset>
             {recallResult ? (
               <div className={"notice " + (recallResult.correct ? "ok" : "bad")} role="status">
-                <p><strong>{recallResult.correct ? "Correct." : "Not quite."}</strong> {recallResult.explanation}</p>
+                <p><strong>{recallResult.correct ? t("practice.outCorrect") : t("lessons.notQuite")}</strong> {recallResult.explanation}</p>
               </div>
-            ) : <button className="btn" disabled={!recall} onClick={checkRecall}>Check answer</button>}
+            ) : <button className="btn" disabled={!recall} onClick={checkRecall}>{t("practice.check")}</button>}
           </>
-        ) : <p className="muted">This lesson has no recall check yet.</p>}
+        ) : <p className="muted">{t("lessons.noRecall")}</p>}
       </section>
 
       <section aria-labelledby="next" style={{ marginTop: "2rem" }}>
-        <h2 id="next">Next step</h2>
-        <p className="muted small">Marking a lesson as read records progress only; mastery comes from answering fresh questions.</p>
+        <h2 id="next">{t("lessons.nextStep")}</h2>
+        <p className="muted small">{t("lessons.readNote")}</p>
         <div className="field" style={{ maxWidth: "20rem" }}>
           <label htmlFor="rating">How well do you feel you understood it? (optional)</label>
           <select id="rating" value={rating ?? ""} onChange={(e) => setRating(e.target.value ? Number(e.target.value) : null)}>
@@ -226,9 +240,9 @@ export function LessonPage({ id }: { id: string }) {
         </div>
         <div className="row">
           <button className="btn quiet" onClick={markRead} disabled={lesson.progress === "READ" || lesson.progress === "RECALL_CHECKED"}>
-            {lesson.progress === "READ" || lesson.progress === "RECALL_CHECKED" ? "Marked as read" : "Mark as read"}
+            {lesson.progress === "READ" || lesson.progress === "RECALL_CHECKED" ? t("lessons.markedRead") : t("lessons.markRead")}
           </button>
-          <Link className="btn" to={`/practice?concept=${encodeURIComponent(lesson.conceptCode)}`}>Practise this topic</Link>
+          <Link className="btn" to={`/practice?concept=${encodeURIComponent(lesson.conceptCode)}`}>{t("lessons.practise")}</Link>
         </div>
         <ErrorNote error={actionError} />
         {isStudent ? <ClarityAsk itemType="LESSON" itemId={lesson.id} /> : null}

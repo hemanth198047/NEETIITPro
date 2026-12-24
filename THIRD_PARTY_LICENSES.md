@@ -9,6 +9,10 @@ Jars in `backend/libs/` are redistributed unmodified. They are the versions pack
 | PostgreSQL JDBC driver | 42.7.2 | BSD-2-Clause |
 | SLF4J (api, nop) | 1.7.32 | MIT |
 | JUnit Platform Console Standalone (tests only) | 1.9.1 | EPL-2.0 |
+| Apache PDFBox, PDFBox IO, FontBox (PDF text for content import; update 7) | 3.0.3 | Apache-2.0 |
+| Apache Commons Logging (needed by PDFBox) | 1.3.4 | Apache-2.0 |
+
+PDFBox and Commons Logging were downloaded from Maven Central for update 7 and their SHA-1 checksums were checked against the ones Maven Central publishes. They are current releases, unlike the Ubuntu-packaged jars above.
 
 Web (`frontend/web`), mobile (`frontend/mobile`) and e2e (`tests/e2e`) dependencies are declared in their `package.json`/`package-lock.json` and installed with `npm ci`. Notable: React (MIT), Vite (MIT), KaTeX (MIT), Expo and React Native (MIT), Playwright (Apache-2.0), axe-core (MPL-2.0).
 
