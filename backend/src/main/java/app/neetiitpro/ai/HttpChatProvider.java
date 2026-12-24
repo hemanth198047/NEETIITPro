@@ -15,16 +15,21 @@ import java.time.Duration;
  * It has been tested against a local fake server only. It has never been run against a real vendor, and no model has been evaluated.
  */
 public final class HttpChatProvider implements AiProvider {
-  private final String baseUrl, apiKey, model; private final Duration timeout; private final HttpClient http; private final boolean vision;
+  private final String chatUrl, apiKey, model, label; private final Duration timeout; private final HttpClient http; private final boolean vision;
 
+  /** Legacy form (AI_PROVIDER=http): the base address plus /v1/chat/completions. */
   public HttpChatProvider(String baseUrl, String apiKey, String model, Duration timeout) { this(baseUrl, apiKey, model, timeout, false); }
   public HttpChatProvider(String baseUrl, String apiKey, String model, Duration timeout, boolean vision) {
-    this.baseUrl = baseUrl.replaceAll("/+$", ""); this.apiKey = apiKey; this.model = model; this.timeout = timeout; this.vision = vision;
-    this.http = HttpClient.newBuilder().connectTimeout(timeout).build();
+    this(baseUrl.replaceAll("/+$", "") + "/v1/chat/completions", apiKey, model, timeout, vision, "http");
+  }
+  /** Full chat address, as each provider documents it (for example Gemini's .../v1beta/openai/chat/completions). */
+  public HttpChatProvider(String chatUrl, String apiKey, String model, Duration timeout, boolean vision, String label) {
+    this.chatUrl = chatUrl; this.apiKey = apiKey; this.model = model; this.timeout = timeout; this.vision = vision; this.label = label;
+    this.http = HttpClient.newBuilder().connectTimeout(timeout).followRedirects(HttpClient.Redirect.NEVER).build();
   }
   @Override public boolean vision() { return vision; }
 
-  @Override public String name() { return "http:" + model; }
+  @Override public String name() { return label + ":" + model; }
   @Override public boolean real() { return true; }
   @Override public String model() { return model; }
 
@@ -70,7 +75,7 @@ public final class HttpChatProvider implements AiProvider {
       parts.addObject().put("type", "text").put("text", userContent(r));
       for (String img : r.images()) parts.addObject().put("type", "image_url").putObject("image_url").put("url", img);
     }
-    HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + "/v1/chat/completions")).timeout(timeout).header("Content-Type", "application/json").header("Authorization", "Bearer " + apiKey)
+    HttpRequest req = HttpRequest.newBuilder(URI.create(chatUrl)).timeout(timeout).header("Content-Type", "application/json").header("Authorization", "Bearer " + apiKey)
         .POST(HttpRequest.BodyPublishers.ofString(Json.write(body))).build();
     HttpResponse<String> res = http.send(req, HttpResponse.BodyHandlers.ofString());
     if (res.statusCode() / 100 != 2) throw new IllegalStateException("provider returned HTTP " + res.statusCode()); // the body is not logged: it may echo the prompt

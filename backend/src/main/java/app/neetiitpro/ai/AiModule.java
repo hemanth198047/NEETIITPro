@@ -26,10 +26,20 @@ import java.util.*;
  */
 @Controller
 public final class AiModule {
-  public record Config(boolean enabled, String provider, String baseUrl, String apiKey, String model, int timeoutMs, long costInPer1kMicros, long costOutPer1kMicros, String appEnv, String evalReportPath) {
+  public record Config(boolean enabled, String provider, String baseUrl, String apiKey, String model, int timeoutMs, long costInPer1kMicros, long costOutPer1kMicros, String appEnv, String evalReportPath,
+                       String chatUrl, boolean vision) {
+    /** The original ten settings (tests and the legacy AI_PROVIDER=http use this). */
+    public Config(boolean enabled, String provider, String baseUrl, String apiKey, String model, int timeoutMs, long costInPer1kMicros, long costOutPer1kMicros, String appEnv, String evalReportPath) {
+      this(enabled, provider, baseUrl, apiKey, model, timeoutMs, costInPer1kMicros, costOutPer1kMicros, appEnv, evalReportPath, "", false);
+    }
     public static Config fromEnv(Map<String, String> e) {
-      return new Config("true".equalsIgnoreCase(e.getOrDefault("AI_ENABLED", "false")), e.getOrDefault("AI_PROVIDER", "none").toLowerCase(), e.getOrDefault("AI_BASE_URL", ""), e.getOrDefault("AI_API_KEY", ""), e.getOrDefault("AI_MODEL", ""),
-          Integer.parseInt(e.getOrDefault("AI_TIMEOUT_MS", "15000")), Long.parseLong(e.getOrDefault("AI_COST_IN_PER_1K_MICROS", "0")), Long.parseLong(e.getOrDefault("AI_COST_OUT_PER_1K_MICROS", "0")), e.getOrDefault("APP_ENV", "dev"), e.getOrDefault("AI_EVAL_REPORT", ""));
+      String provider = e.getOrDefault("AI_PROVIDER", "none").trim().toLowerCase();
+      String own = e.get("AI_KEY_" + provider.toUpperCase()); // each service keeps its own key, so switching does not lose one
+      String key = own != null && !own.isBlank() ? own.trim() : e.getOrDefault("AI_API_KEY", "").trim();
+      String chat = AiCatalog.get(provider).isPresent() ? AiCatalog.chatUrl(provider, e.get("AI_BASE_URL")) : "";
+      return new Config("true".equalsIgnoreCase(e.getOrDefault("AI_ENABLED", "false")), provider, e.getOrDefault("AI_BASE_URL", ""), key, e.getOrDefault("AI_MODEL", "").trim(),
+          Integer.parseInt(e.getOrDefault("AI_TIMEOUT_MS", "15000")), Long.parseLong(e.getOrDefault("AI_COST_IN_PER_1K_MICROS", "0")), Long.parseLong(e.getOrDefault("AI_COST_OUT_PER_1K_MICROS", "0")),
+          e.getOrDefault("APP_ENV", "dev"), e.getOrDefault("AI_EVAL_REPORT", ""), chat, "true".equalsIgnoreCase(e.getOrDefault("AI_VISION", "false")));
     }
   }
 
@@ -44,11 +54,21 @@ public final class AiModule {
     this.cfg = c;
     this.provider = switch (c.provider()) {
       case "extractive" -> new ExtractiveProvider();
-      case "http" -> c.baseUrl().isBlank() || c.apiKey().isBlank() || c.model().isBlank() ? null : new HttpChatProvider(c.baseUrl(), c.apiKey(), c.model(), Duration.ofMillis(c.timeoutMs()), "true".equalsIgnoreCase(System.getenv("AI_VISION")));
+      case "http" -> c.baseUrl().isBlank() || c.apiKey().isBlank() || c.model().isBlank() ? null : new HttpChatProvider(c.baseUrl(), c.apiKey(), c.model(), Duration.ofMillis(c.timeoutMs()), c.vision());
+      case "openrouter", "gemini", "groq", "openai", "anthropic", "custom" -> c.chatUrl().isBlank() || c.apiKey().isBlank() || c.model().isBlank() ? null
+          : new HttpChatProvider(c.chatUrl(), c.apiKey(), c.model(), Duration.ofMillis(c.timeoutMs()), c.vision(), c.provider());
       default -> null;
     };
   }
   public void useProvider(AiProvider p, Config c) { this.cfg = c; this.provider = p; }
+  /** Applies settings saved on the settings page at once (the platform admin's change; audited by the settings module). */
+  public void reconfigure(Map<String, String> env) { configure(Config.fromEnv(env)); }
+  /** What the settings page shows about the running AI. */
+  public ObjectNode status() {
+    String why = !cfg.enabled() ? "PLATFORM_DISABLED" : provider == null ? "NO_PROVIDER" : !evalGatePassed() ? "EVAL_GATE_NOT_PASSED" : null;
+    return Json.obj().put("enabled", cfg.enabled()).put("provider", cfg.provider()).put("model", cfg.model()).put("running", provider == null ? "none" : provider.name())
+        .put("usesExternalModel", provider != null && provider.real()).put("blockedBecause", why).put("appEnv", cfg.appEnv());
+  }
 
 
   // ------------------------------------------------------------------ availability: every switch must be on

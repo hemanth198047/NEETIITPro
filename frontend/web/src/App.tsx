@@ -106,7 +106,6 @@ function Shell({ children, path }: { children: React.ReactNode; path: string }) 
         <div className="who">
           <p><strong>{me?.displayName}</strong><br /><span className="muted">{role}<br />{me?.tenant.name}</span></p>
           <button className="btn quiet" onClick={out}><LogOut aria-hidden />{t("shell.signOut")}</button>
-          <p className="small muted" style={{ marginTop: "1rem" }}>{t("shell.aiOff")}</p>
         </div>
       </nav>
       <div className="main-col">

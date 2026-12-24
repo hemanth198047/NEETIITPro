@@ -60,6 +60,10 @@ Conventions
 | GET | `/admin/providers` | Operations | session |
 | GET | `/admin/report` | Curriculum | session |
 | POST | `/admin/retention/run` | Privacy | session |
+| GET | `/admin/settings` | Curriculum | session |
+| PUT | `/admin/settings` | Curriculum | session |
+| POST | `/admin/settings/ai/models` | Curriculum | session |
+| POST | `/admin/settings/ai/test` | Curriculum | session |
 | GET | `/admin/source-checks` | Operations | session |
 | POST | `/admin/source-checks/{cid}/decision` | Operations | session |
 | POST | `/admin/sources/check` | Operations | session |

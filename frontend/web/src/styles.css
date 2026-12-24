@@ -431,3 +431,15 @@ button.linkish { background: none; border: 0; padding: 0; color: var(--ink); tex
 .lesson-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .9rem; }
 .lesson-grid .course-card .title { font: 700 1rem/1.35 var(--display); color: var(--ink); text-decoration: none; }
 .lesson-grid .course-card .title:hover { color: var(--primary); }
+
+/* ---- settings page (update 11) ---- */
+.provider-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .85rem; }
+.provider { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; text-align: left; padding: 1rem 1.1rem; border-radius: var(--r-lg); border: 1.5px solid var(--rule); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; box-shadow: var(--shadow-sm); min-height: 8rem; }
+.provider b { font: 700 1rem var(--display); }
+.provider:hover { border-color: color-mix(in srgb, var(--primary) 50%, var(--rule)); }
+.provider[aria-checked="true"] { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
+.settings-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+.setting-head { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: .35rem; }
+.setting-head label { margin: 0 .25rem 0 0; }
+.setting input, .setting select { max-width: none; }
+.setting code, .list code { font-size: .78rem; color: var(--ink-2); }

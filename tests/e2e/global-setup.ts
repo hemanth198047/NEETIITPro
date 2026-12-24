@@ -27,6 +27,7 @@ export default async function globalSetup() {
     DELETE FROM support_tickets WHERE subject LIKE 'E2E%' OR user_id IN (SELECT id FROM users WHERE email LIKE 'e2e-%@demo.neetiitpro.local');
     DELETE FROM announcements WHERE title LIKE 'E2E%';
     DELETE FROM api_keys WHERE name LIKE 'E2E%';
+    DELETE FROM platform_settings; -- update 11: values the settings spec saved
     DELETE FROM feature_flag_overrides WHERE tenant_id = (SELECT tenant_id FROM users WHERE email = 'admin@demo.neetiitpro.local');
     UPDATE feature_flags SET enabled = (key <> 'leaderboard.enabled');
     DELETE FROM bookmarks WHERE user_id = 'b0000000-0000-0000-0000-000000000002';

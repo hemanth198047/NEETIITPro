@@ -14,13 +14,13 @@ import java.time.Instant;
 public final class App implements AutoCloseable {
   public static final String VERSION = "0.12.0"; // coding complete; not a release
   public final Db db;
-  public final Http http;
-  public final app.neetiitpro.ai.AiModule ai;
-  public final app.neetiitpro.billing.BillingModule billing;
-  public final app.neetiitpro.content.ContentToolsModule contentTools;
-  public final app.neetiitpro.classroom.ClassroomModule classroom;
-  public final app.neetiitpro.notify.NotificationModule notifications;
-  private final String monitorHours, notifyMinutes;
+  public Http http; // set in build(); not final because construction may be retried with the file settings
+  public app.neetiitpro.ai.AiModule ai;
+  public app.neetiitpro.billing.BillingModule billing;
+  public app.neetiitpro.content.ContentToolsModule contentTools;
+  public app.neetiitpro.classroom.ClassroomModule classroom;
+  public app.neetiitpro.notify.NotificationModule notifications;
+  private String monitorHours, notifyMinutes;
   private java.util.concurrent.ScheduledExecutorService jobs;
 
   /**
@@ -50,12 +50,24 @@ public final class App implements AutoCloseable {
   private static void job(String name, Runnable r) {
     try { r.run(); } catch (RuntimeException e) { Log.warn(name + "_failed", "error", e.getClass().getSimpleName() + ": " + (e.getMessage() == null ? "" : e.getMessage().length() > 200 ? e.getMessage().substring(0, 200) : e.getMessage())); }
   }
-  final AssessmentModule assessment;
+  AssessmentModule assessment;
   private final Config cfg;
 
-  public App(Config cfg) {
+  public App(Config cfg) { this(cfg, null); }
+
+  /**
+   * {@code settings}: the values to start with. Null means the env file with the Settings page's saved values on top (update 11).
+   * If construction fails, everything opened so far is closed before the error goes on.
+   */
+  public App(Config cfg, java.util.Map<String, String> settings) {
     this.cfg = cfg;
     db = new Db(cfg);
+    try {
+      build(settings != null ? settings : Settings.merge(System.getenv(), Settings.stored(db, System.getenv())));
+    } catch (RuntimeException e) { try { if (http != null) http.stop(); } catch (RuntimeException ignored) { } db.close(); throw e; }
+  }
+
+  private void build(java.util.Map<String, String> env) {
     http = new Http(cfg.webDist());
     IdentityModule identity = new IdentityModule(db, cfg);
     ProgressModule progress = new ProgressModule(db, identity);
@@ -67,7 +79,7 @@ public final class App implements AutoCloseable {
     http.register(contentModule);
     http.register(new app.neetiitpro.content.StudioModule(db, identity, contentModule));
     http.register(new app.neetiitpro.content.PassageModule(db, identity, contentModule));
-    app.neetiitpro.content.PdfImportModule.configure(System.getenv("OCR_PROVIDER"), System.getenv("OCR_URL"), System.getenv("OCR_API_KEY")); // CNT-07
+    app.neetiitpro.content.PdfImportModule.configure(env.get("OCR_PROVIDER"), env.get("OCR_URL"), env.get("OCR_API_KEY")); // CNT-07
     http.register(new app.neetiitpro.content.PdfImportModule(db, identity));
     http.register(new PracticeModule(db, identity));
     http.register(assessment);
@@ -75,18 +87,18 @@ public final class App implements AutoCloseable {
     http.register(new app.neetiitpro.assessment.PairModule(db, identity));
     http.register(new app.neetiitpro.planning.PlanningModule(db, identity));
     http.register(new app.neetiitpro.offline.OfflineModule(db, identity));
-    app.neetiitpro.platform.MediaPolicy.set(System.getenv("MEDIA_ORIGINS")); // lesson video hosts; blank = none
+    app.neetiitpro.platform.MediaPolicy.set(env.get("MEDIA_ORIGINS")); // lesson video hosts; blank = none
     classroom = new app.neetiitpro.classroom.ClassroomModule(db, identity); http.register(classroom);
-    String live = System.getenv("LIVE_PROVIDER"); live = live == null || live.isBlank() ? "manual" : live.trim(); // blank counts as unset
+    String live = env.get("LIVE_PROVIDER"); live = live == null || live.isBlank() ? "manual" : live.trim(); // blank counts as unset
     if (!live.matches("manual|jitsi")) throw new IllegalStateException("LIVE_PROVIDER must be manual or jitsi");
-    if (live.equals("jitsi")) { String jb = System.getenv("JITSI_BASE_URL"); if (jb == null || jb.isBlank()) throw new IllegalStateException("JITSI_BASE_URL is required for LIVE_PROVIDER=jitsi"); classroom.jitsi(jb.trim()); }
+    if (live.equals("jitsi")) { String jb = env.get("JITSI_BASE_URL"); if (jb == null || jb.isBlank()) throw new IllegalStateException("JITSI_BASE_URL is required for LIVE_PROVIDER=jitsi"); classroom.jitsi(jb.trim()); }
     app.neetiitpro.platform.Providers.register("live", live.equals("jitsi") ? "jitsi" : "manual-link", live.equals("jitsi"), live.equals("jitsi") ? "Private Jitsi room per session on the configured server" : "Teachers paste a meeting link; nothing is streamed by NEETIITPro");
-    app.neetiitpro.platform.UploadScanner.configure(System.getenv("AV_PROVIDER"), System.getenv("CLAMD_HOST"), System.getenv("CLAMD_PORT")); // DBT-01
+    app.neetiitpro.platform.UploadScanner.configure(env.get("AV_PROVIDER"), env.get("CLAMD_HOST"), env.get("CLAMD_PORT")); // DBT-01
     http.register(new app.neetiitpro.doubts.DoubtsModule(db, identity));
     http.register(new app.neetiitpro.admin.AdminModule(db, identity));
-    app.neetiitpro.security.SecurityPolicy.fromEnv(System.getenv());
+    app.neetiitpro.security.SecurityPolicy.fromEnv(env);
     // ---- external providers: development adapters unless configured (docs/DEPLOYMENT.md). Real adapters were tested only against fake servers.
-    var env = System.getenv(); boolean dev = cfg.appEnv().equals("dev");
+    boolean dev = cfg.appEnv().equals("dev");
     String emailKind = env.getOrDefault("EMAIL_PROVIDER", "dev").trim();
     app.neetiitpro.security.EmailProvider email = switch (emailKind.isEmpty() ? "dev" : emailKind) {
       case "dev" -> new app.neetiitpro.security.DevEmailProvider(db);
@@ -111,11 +123,11 @@ public final class App implements AutoCloseable {
     };
     app.neetiitpro.platform.Providers.register("sms", sms.name(), sms.realDelivery(), sms.realDelivery() ? "Generic JSON gateway; DLT registration is the business's task" : "Logged only; nothing is sent");
     http.register(new app.neetiitpro.security.SecurityModule(db, identity, email));
-    String hook = System.getenv("PAYMENT_WEBHOOK_SECRET");
+    String hook = env.get("PAYMENT_WEBHOOK_SECRET");
     if ((hook == null || hook.length() < 16) && cfg.appEnv().equals("dev")) hook = "sandbox-dev-webhook-secret"; // a built-in secret exists only in development
     billing = new app.neetiitpro.billing.BillingModule(db, identity, new app.neetiitpro.billing.SandboxProvider(), hook);
     // Outside development, checkout stays off until a provider is named. PAYMENT_PROVIDER=sandbox is for staging rehearsals (no money moves); razorpay needs the owner's account and approval.
-    String payEnv = System.getenv("PAYMENT_PROVIDER"); // blank counts as unset
+    String payEnv = env.get("PAYMENT_PROVIDER"); // blank counts as unset
     String payProvider = payEnv == null || payEnv.isBlank() ? (cfg.appEnv().equals("dev") ? "sandbox" : "none") : payEnv.trim();
     billing.checkoutEnabled(payProvider.equals("sandbox"));
     billing.requireCommercialSetup(!cfg.appEnv().equals("dev")); // outside dev: tax treatment and real prices must be confirmed first
@@ -143,17 +155,18 @@ public final class App implements AutoCloseable {
     contentTools = new app.neetiitpro.content.ContentToolsModule(db, identity, cfg.seedDir(), app.neetiitpro.content.ContentToolsModule.httpFetcher());
     http.register(contentTools);
     // background jobs are configured here (checked at start-up) and started only by main(), never in tests
-    monitorHours = setting(System.getenv(), "SOURCE_MONITOR_HOURS", "");
+    monitorHours = setting(env, "SOURCE_MONITOR_HOURS", "");
     if (!monitorHours.isEmpty() && !monitorHours.matches("[1-9][0-9]{0,3}")) throw new IllegalStateException("SOURCE_MONITOR_HOURS must be a whole number of hours (1-9999), or empty for off");
-    notifyMinutes = setting(System.getenv(), "NOTIFY_EVERY_MINUTES", "5");
+    notifyMinutes = setting(env, "NOTIFY_EVERY_MINUTES", "5");
     if (!notifyMinutes.matches("[0-9]{1,4}")) throw new IllegalStateException("NOTIFY_EVERY_MINUTES must be a whole number of minutes (0 = off)");
-    ai = new app.neetiitpro.ai.AiModule(db, identity, app.neetiitpro.ai.AiModule.Config.fromEnv(System.getenv()));
+    ai = new app.neetiitpro.ai.AiModule(db, identity, app.neetiitpro.ai.AiModule.Config.fromEnv(env));
     http.register(ai);
+    http.register(new app.neetiitpro.admin.SettingsModule(db, identity, ai, System.getenv())); // update 11: the Settings page
     notifications = new app.neetiitpro.notify.NotificationModule(db, identity, push, email, sms); http.register(notifications);
     http.register(progress);
     // Prometheus text metrics. Open in development; elsewhere a METRICS_TOKEN (16+ characters) is required as a Bearer token, and without one the endpoint does not exist.
-    app.neetiitpro.platform.Http.trustProxies(System.getenv("TRUSTED_PROXIES"));
-    String metricsToken = System.getenv("METRICS_TOKEN");
+    app.neetiitpro.platform.Http.trustProxies(env.get("TRUSTED_PROXIES"));
+    String metricsToken = env.get("METRICS_TOKEN");
     app.neetiitpro.platform.Metrics.gauge("neetiitpro_db_pool_active", db::poolActive);
     app.neetiitpro.platform.Metrics.gauge("neetiitpro_db_pool_idle", db::poolIdle);
     app.neetiitpro.platform.Metrics.gauge("neetiitpro_db_pool_waiting", db::poolWaiting);
@@ -171,7 +184,18 @@ public final class App implements AutoCloseable {
     java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"));
     Config cfg = Config.fromEnv();
     String mode = args.length > 0 ? args[0] : "";
-    App app = new App(cfg);
+    App app;
+    try { app = new App(cfg); }
+    catch (IllegalStateException | NumberFormatException e) {
+      // a value saved on the Settings page stops the start: start on the env file alone, and show the problem on the page
+      java.util.Map<String, String> saved;
+      try (var probe = new Db(cfg)) { saved = Settings.stored(probe, System.getenv()); }
+      if (saved.isEmpty()) throw e;
+      Settings.startupProblem = "Saved settings could not be used (" + e.getMessage() + "). The server started with the settings file only; fix the value on this page and restart.";
+      Log.error("settings.ignored_at_start", "error", e.getMessage());
+      app = new App(cfg, System.getenv());
+    }
+    final App started = app; // the shutdown hook below needs a final reference
     switch (mode) {
       case "--migrate-only" -> { Migrator.migrate(app.db); app.close(); return; }
       case "--seed-only" -> { SeedLoader.load(app.db, cfg); app.close(); return; }
@@ -180,7 +204,7 @@ public final class App implements AutoCloseable {
     app.migrateAndSeed();
     app.serve();
     app.startJobs();
-    Runtime.getRuntime().addShutdownHook(new Thread(() -> { Log.info("server.stopping"); app.close(); }));
+    Runtime.getRuntime().addShutdownHook(new Thread(() -> { Log.info("server.stopping"); started.close(); }));
   }
 
   /** A setting with a default; a blank value counts as unset. */

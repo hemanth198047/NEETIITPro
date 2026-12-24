@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, BarChart3, BookOpen, Bot, Brain, CalendarDays, Check, ClipboardList, Clock, Eye, Flame, GraduationCap, HeartHandshake, Languages, LogIn, PenTool, RefreshCw, Search, ShieldCheck, Smartphone, Sparkles, Target, Trophy, TrendingUp, UserRound, Users, WifiOff } from "lucide-react";
+import { Settings2, ArrowRight, BarChart3, BookOpen, Bot, Brain, CalendarDays, Check, ClipboardList, Clock, Eye, Flame, GraduationCap, HeartHandshake, Languages, LogIn, PenTool, RefreshCw, Search, ShieldCheck, Smartphone, Sparkles, Target, Trophy, TrendingUp, UserRound, Users, WifiOff } from "lucide-react";
 import { ApiError, get, SUBJECT_NAME } from "../api";
 import { useAuth } from "../auth";
 import { Key, useI18n } from "../i18n";
@@ -92,6 +92,7 @@ const DEMO: [string, Key, React.ReactNode][] = [
   ["teacher@demo.neetiitpro.local", "home.roleTeacher", <UserRound aria-hidden />], ["admin@demo.neetiitpro.local", "home.roleAdmin", <ShieldCheck aria-hidden />],
   ["author@neetiitpro.local", "home.roleAuthor", <PenTool aria-hidden />], ["reviewer@neetiitpro.local", "home.roleReviewer", <Eye aria-hidden />],
   ["approver@neetiitpro.local", "home.roleApprover", <Check aria-hidden />],
+  ["platform.admin@neetiitpro.local", "home.rolePlatform", <Settings2 aria-hidden />],
 ];
 const DEV_PW = "NEETIITPro#Dev2026";
 
