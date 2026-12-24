@@ -1,0 +1,637 @@
+{
+  "lesson": {
+    "id": "lesson-chem-mole",
+    "version": 1,
+    "subject": "CHEMISTRY",
+    "conceptCode": "CHEM.MOLE.STOICH",
+    "title": "Mole Concept, Stoichiometry and Limiting Reagent",
+    "body": {
+      "objectives": [
+        "Convert between mass, amount (moles), number of particles and gas volume.",
+        "Use balanced equations to relate amounts of reactants and products.",
+        "Identify the limiting reagent and calculate the amount of product and leftover reactant.",
+        "Calculate molarity and distinguish it from molality."
+      ],
+      "prerequisites": [
+        {
+          "conceptCode": "CHEM.ATOM.MASS",
+          "title": "Atomic and molecular masses"
+        }
+      ],
+      "sections": [
+        {
+          "id": "idea",
+          "title": "The big idea",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Atoms are far too small to count one by one, so chemists count them in fixed-size bundles called moles. One mole contains 6.022 × 10²³ entities (the Avogadro number)."
+            },
+            {
+              "type": "p",
+              "text": "A balanced equation tells you the ratio in which particles react, and therefore the ratio in which moles react. Mass ratios are different, because different molecules have different masses."
+            },
+            {
+              "type": "analogy",
+              "text": "A mole is like a 'dozen' for atoms: a dozen eggs and a dozen watermelons have the same count but very different masses.",
+              "label": "Analogy: a thinking aid, not a scientific statement"
+            }
+          ]
+        },
+        {
+          "id": "defs",
+          "title": "Definitions",
+          "modes": [
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "definition",
+              "term": "Mole (mol)",
+              "text": "The SI unit of amount of substance; one mole contains exactly 6.02214076 × 10²³ elementary entities."
+            },
+            {
+              "type": "definition",
+              "term": "Molar mass (M)",
+              "text": "Mass of one mole of a substance, in g/mol. Numerically equal to the relative atomic or molecular mass."
+            },
+            {
+              "type": "definition",
+              "term": "Limiting reagent",
+              "text": "The reactant that is completely consumed first; it decides how much product can form."
+            },
+            {
+              "type": "definition",
+              "term": "Molarity (M)",
+              "text": "Moles of solute per litre of solution (mol/L)."
+            },
+            {
+              "type": "definition",
+              "term": "Molality (m)",
+              "text": "Moles of solute per kilogram of solvent (mol/kg). It does not change with temperature, because masses do not."
+            }
+          ]
+        },
+        {
+          "id": "equations",
+          "title": "Equations",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "equation",
+              "latex": "n = \\dfrac{m}{M},\\qquad N = n\\,N_A",
+              "plain": "n = m / M ;  N = n × N_A",
+              "symbols": [
+                {
+                  "symbol": "n",
+                  "meaning": "amount of substance",
+                  "unit": "mol"
+                },
+                {
+                  "symbol": "m",
+                  "meaning": "mass",
+                  "unit": "g"
+                },
+                {
+                  "symbol": "M",
+                  "meaning": "molar mass",
+                  "unit": "g/mol"
+                },
+                {
+                  "symbol": "N",
+                  "meaning": "number of particles",
+                  "unit": "(count)"
+                },
+                {
+                  "symbol": "N_A",
+                  "meaning": "Avogadro constant, 6.022 × 10²³",
+                  "unit": "mol⁻¹"
+                }
+              ],
+              "assumptions": []
+            },
+            {
+              "type": "equation",
+              "latex": "\\text{Molarity} = \\dfrac{n_{\\text{solute}}}{V_{\\text{solution}}\\,(\\text{L})}",
+              "plain": "Molarity = moles of solute / volume of solution in litres",
+              "symbols": [
+                {
+                  "symbol": "n",
+                  "meaning": "moles of solute",
+                  "unit": "mol"
+                },
+                {
+                  "symbol": "V",
+                  "meaning": "volume of solution (not solvent)",
+                  "unit": "L"
+                }
+              ],
+              "assumptions": [
+                "Volume is the final volume of the whole solution."
+              ]
+            },
+            {
+              "type": "equation",
+              "latex": "V = n\\,V_m",
+              "plain": "V = n × V_m",
+              "symbols": [
+                {
+                  "symbol": "V_m",
+                  "meaning": "molar volume of an ideal gas at the stated conditions",
+                  "unit": "L/mol"
+                }
+              ],
+              "assumptions": [
+                "Ideal-gas behaviour.",
+                "V_m depends on temperature and pressure: 22.7 L/mol at 273.15 K and 1 bar; 22.4 L/mol at 273.15 K and 1 atm. Always use the value for the stated conditions."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "figures",
+          "title": "Pictures",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "figure",
+              "figureId": "fig-chem-molemap"
+            },
+            {
+              "type": "figure",
+              "figureId": "fig-chem-limiting"
+            }
+          ]
+        },
+        {
+          "id": "derivation",
+          "title": "Deeper: a systematic limiting-reagent test",
+          "modes": [
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "derivation",
+              "title": "Divide by coefficients",
+              "steps": [
+                "For aA + bB → products, compute n_A / a and n_B / b.",
+                "The smaller ratio identifies the limiting reagent.",
+                "Product amount = (smaller ratio) × (product coefficient).",
+                "This works for any number of reactants and avoids guessing."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "examples",
+          "title": "Worked examples",
+          "modes": [
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "example",
+              "title": "Example 1: mass to moles to molecules",
+              "problem": "How many moles and how many molecules are present in 36 g of water? (H = 1, O = 16)",
+              "steps": [
+                "M(H₂O) = 2 × 1 + 16 = 18 g/mol.",
+                "n = 36 / 18 = 2 mol.",
+                "N = 2 × 6.022 × 10²³ = 1.2044 × 10²⁴ molecules."
+              ],
+              "answer": "2 mol; 1.2044 × 10²⁴ molecules"
+            },
+            {
+              "type": "example",
+              "title": "Example 2: limiting reagent",
+              "problem": "4 g of H₂ reacts with 16 g of O₂: 2H₂ + O₂ → 2H₂O. Find the limiting reagent, the mass of water formed and the reactant left over.",
+              "steps": [
+                "n(H₂) = 4 / 2 = 2 mol; n(O₂) = 16 / 32 = 0.5 mol.",
+                "Divide by coefficients: H₂: 2/2 = 1; O₂: 0.5/1 = 0.5. O₂ has the smaller ratio, so O₂ is limiting.",
+                "0.5 mol O₂ uses 1 mol H₂ and forms 1 mol H₂O = 18 g.",
+                "H₂ left = 2 − 1 = 1 mol = 2 g."
+              ],
+              "answer": "O₂ is limiting; 18 g water; 2 g H₂ left"
+            },
+            {
+              "type": "example",
+              "title": "Example 3: molarity",
+              "problem": "4 g of NaOH is dissolved in water to make 250 mL of solution. Find the molarity. (Na = 23, O = 16, H = 1)",
+              "steps": [
+                "M(NaOH) = 23 + 16 + 1 = 40 g/mol, so n = 4 / 40 = 0.1 mol.",
+                "Volume of solution = 250 mL = 0.250 L.",
+                "Molarity = 0.1 / 0.250 = 0.4 mol/L."
+              ],
+              "answer": "0.4 M"
+            }
+          ]
+        },
+        {
+          "id": "mistakes",
+          "title": "Common mistakes",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "mistake",
+              "mistake": "Comparing masses of reactants to find the limiting reagent.",
+              "fix": "Compare moles divided by stoichiometric coefficients, never masses."
+            },
+            {
+              "type": "mistake",
+              "mistake": "Dividing by the volume of solvent when calculating molarity.",
+              "fix": "Molarity uses the total volume of solution."
+            },
+            {
+              "type": "mistake",
+              "mistake": "Using 22.4 L/mol without checking conditions.",
+              "fix": "Molar volume depends on T and p; use the value for the stated conditions."
+            }
+          ]
+        },
+        {
+          "id": "misconception",
+          "title": "Misconception check",
+          "modes": [
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "check",
+              "prompt": "In a reaction, is the reactant present in the smaller mass always the limiting reagent?",
+              "answer": "No. 16 g of O₂ (0.5 mol) is limiting against 4 g of H₂ (2 mol) in 2H₂ + O₂ → 2H₂O. Compare moles scaled by coefficients."
+            }
+          ]
+        },
+        {
+          "id": "recap",
+          "title": "Recap",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Convert everything to moles first: n = m/M, N = n N_A.",
+                "Balanced equations give mole ratios, not mass ratios.",
+                "Limiting reagent: smallest n/coefficient.",
+                "Molarity per litre of solution; molality per kg of solvent."
+              ]
+            }
+          ]
+        }
+      ],
+      "recallCheck": {
+        "prompt": "Without looking back: which reactant is limiting when 2 mol H₂ is mixed with 2 mol O₂ for 2H₂ + O₂ → 2H₂O?",
+        "options": [
+          {
+            "id": "A",
+            "text": "H₂"
+          },
+          {
+            "id": "B",
+            "text": "O₂"
+          },
+          {
+            "id": "C",
+            "text": "Neither; they are in the exact ratio"
+          },
+          {
+            "id": "D",
+            "text": "Cannot be decided without masses"
+          }
+        ],
+        "correct": "A",
+        "explanation": "n/coefficient: H₂ = 2/2 = 1, O₂ = 2/1 = 2. H₂ has the smaller value, so H₂ runs out first."
+      },
+      "flashcards": [
+        {
+          "front": "n from mass",
+          "back": "n = m / M"
+        },
+        {
+          "front": "Avogadro constant",
+          "back": "6.022 × 10²³ mol⁻¹"
+        },
+        {
+          "front": "Limiting reagent test",
+          "back": "Smallest (moles ÷ coefficient)"
+        },
+        {
+          "front": "Molarity vs molality",
+          "back": "mol per L of solution vs mol per kg of solvent"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "q-chem-01",
+      "version": 1,
+      "qtype": "NUMERIC",
+      "stem": "How many moles of CO₂ are present in 88 g of CO₂? (C = 12, O = 16)",
+      "answerKey": {
+        "value": "2",
+        "absTol": "0.001"
+      },
+      "hints": [
+        "Find the molar mass of CO₂ first.",
+        "n = m / M."
+      ],
+      "solution": "M(CO₂) = 12 + 2 × 16 = 44 g/mol; n = 88 / 44 = 2 mol.",
+      "difficulty": 1,
+      "expectedTimeSec": 45,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-chem-02",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "How many molecules are present in 0.5 mol of O₂? (N_A = 6.022 × 10²³ mol⁻¹)",
+      "options": [
+        {
+          "id": "A",
+          "text": "6.022 × 10²³",
+          "whyWrong": "That is one mole, not half a mole."
+        },
+        {
+          "id": "B",
+          "text": "3.011 × 10²³"
+        },
+        {
+          "id": "C",
+          "text": "1.2044 × 10²⁴",
+          "whyWrong": "That is two moles."
+        },
+        {
+          "id": "D",
+          "text": "6.022 × 10²³ × 32",
+          "whyWrong": "Multiplying by molar mass gives no meaningful count."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "B"
+        ]
+      },
+      "hints": [
+        "N = n × N_A."
+      ],
+      "solution": "N = 0.5 × 6.022 × 10²³ = 3.011 × 10²³ molecules.",
+      "difficulty": 1,
+      "expectedTimeSec": 30,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-chem-03",
+      "version": 1,
+      "qtype": "NUMERIC",
+      "stem": "Find the molar mass of H₂SO₄ in g/mol. (H = 1, S = 32, O = 16)",
+      "answerKey": {
+        "value": "98",
+        "absTol": "0.01"
+      },
+      "hints": [
+        "Add the atomic masses with their counts."
+      ],
+      "solution": "2 × 1 + 32 + 4 × 16 = 98 g/mol.",
+      "difficulty": 1,
+      "expectedTimeSec": 40,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-chem-04",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "For 2H₂ + O₂ → 2H₂O, 2 mol of H₂ is mixed with 2 mol of O₂. Which is the limiting reagent?",
+      "options": [
+        {
+          "id": "A",
+          "text": "H₂"
+        },
+        {
+          "id": "B",
+          "text": "O₂",
+          "whyWrong": "2 mol O₂ would need 4 mol H₂; only 2 mol H₂ is available, so O₂ is in excess."
+        },
+        {
+          "id": "C",
+          "text": "Both are consumed exactly",
+          "whyWrong": "The required ratio is 2:1, but the mixture is 1:1."
+        },
+        {
+          "id": "D",
+          "text": "Water",
+          "whyWrong": "Water is a product, not a reagent."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "A"
+        ]
+      },
+      "hints": [
+        "Divide each amount by its coefficient.",
+        "The smaller value is limiting."
+      ],
+      "solution": "H₂: 2/2 = 1; O₂: 2/1 = 2. H₂ has the smaller ratio, so it is limiting; 1 mol of O₂ remains.",
+      "difficulty": 2,
+      "expectedTimeSec": 60,
+      "cognitiveLevel": "UNDERSTAND"
+    },
+    {
+      "id": "q-chem-05",
+      "version": 1,
+      "qtype": "NUMERIC",
+      "stem": "In the previous reaction (2 mol H₂ with 2 mol O₂, 2H₂ + O₂ → 2H₂O), how many moles of water form?",
+      "answerKey": {
+        "value": "2",
+        "absTol": "0.001"
+      },
+      "hints": [
+        "The limiting reagent decides the product.",
+        "Mole ratio H₂ : H₂O = 2 : 2."
+      ],
+      "solution": "H₂ is limiting; 2 mol H₂ gives 2 mol H₂O.",
+      "difficulty": 2,
+      "expectedTimeSec": 45,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-chem-06",
+      "version": 1,
+      "qtype": "NUMERIC",
+      "stem": "5.85 g of NaCl is dissolved to make 500 mL of solution. Find the molarity (mol/L). (Na = 23, Cl = 35.5)",
+      "answerKey": {
+        "value": "0.2",
+        "absTol": "0.001"
+      },
+      "hints": [
+        "M(NaCl) = 58.5 g/mol.",
+        "Convert 500 mL to litres."
+      ],
+      "solution": "n = 5.85 / 58.5 = 0.1 mol; molarity = 0.1 / 0.5 = 0.2 M.",
+      "difficulty": 2,
+      "expectedTimeSec": 60,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-chem-07",
+      "version": 1,
+      "qtype": "MULTI",
+      "stem": "Which of the following correspond to exactly 1 mole of the stated entity? Select all that apply. (H = 1, O = 16)",
+      "options": [
+        {
+          "id": "A",
+          "text": "6.022 × 10²³ atoms of carbon"
+        },
+        {
+          "id": "B",
+          "text": "12 g of carbon-12"
+        },
+        {
+          "id": "C",
+          "text": "18 g of water molecules"
+        },
+        {
+          "id": "D",
+          "text": "1 g of hydrogen gas (H₂)",
+          "whyWrong": "M(H₂) = 2 g/mol, so 1 g is 0.5 mol."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "hints": [
+        "Check each against n = m/M or N = n N_A.",
+        "Careful: hydrogen gas is diatomic."
+      ],
+      "solution": "A: N_A atoms is 1 mol. B: 12 g of ¹²C is 1 mol (M = 12 g/mol). C: 18 g of H₂O is 1 mol. D: 1 g of H₂ is 0.5 mol.",
+      "difficulty": 2,
+      "expectedTimeSec": 60,
+      "cognitiveLevel": "ANALYSE"
+    },
+    {
+      "id": "q-chem-08",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "Why is molality preferred over molarity when temperature changes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Molality uses the volume of solvent, which is fixed.",
+          "whyWrong": "Molality uses mass of solvent, not volume."
+        },
+        {
+          "id": "B",
+          "text": "Molality depends only on masses, which do not change with temperature."
+        },
+        {
+          "id": "C",
+          "text": "Molarity cannot be measured experimentally.",
+          "whyWrong": "Molarity is routinely measured."
+        },
+        {
+          "id": "D",
+          "text": "Molality is always numerically larger than molarity.",
+          "whyWrong": "Their relative sizes depend on the solution; this is not the reason."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "B"
+        ]
+      },
+      "hints": [
+        "What does each definition put in the denominator?",
+        "What happens to a liquid's volume when it is heated?"
+      ],
+      "solution": "Molality = mol solute / kg solvent. Masses do not change with temperature, while volumes (used in molarity) expand or contract.",
+      "difficulty": 2,
+      "expectedTimeSec": 45,
+      "cognitiveLevel": "UNDERSTAND"
+    },
+    {
+      "id": "q-chem-09",
+      "version": 1,
+      "qtype": "NUMERIC",
+      "stem": "What is the percentage by mass of oxygen in water? Give your answer to two decimal places. (H = 1, O = 16)",
+      "answerKey": {
+        "value": "88.89",
+        "absTol": "0.02"
+      },
+      "hints": [
+        "Mass percent = (mass of O in one mole / molar mass) × 100."
+      ],
+      "solution": "16 / 18 × 100 = 88.89%.",
+      "difficulty": 1,
+      "expectedTimeSec": 45,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-chem-10",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "A compound contains 40.0% C, 6.7% H and 53.3% O by mass. What is its empirical formula? (C = 12, H = 1, O = 16)",
+      "options": [
+        {
+          "id": "A",
+          "text": "CHO",
+          "whyWrong": "The H count is wrong: the mole ratio is 1 : 2 : 1."
+        },
+        {
+          "id": "B",
+          "text": "CH₂O"
+        },
+        {
+          "id": "C",
+          "text": "C₂H₄O",
+          "whyWrong": "The C : O ratio must be 1 : 1."
+        },
+        {
+          "id": "D",
+          "text": "CH₄O",
+          "whyWrong": "The H : C ratio is 2, not 4."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "B"
+        ]
+      },
+      "hints": [
+        "Assume 100 g and convert each mass to moles.",
+        "Divide by the smallest number of moles."
+      ],
+      "solution": "C: 40/12 = 3.33; H: 6.7/1 = 6.7; O: 53.3/16 = 3.33. Ratio 1 : 2 : 1, so the empirical formula is CH₂O.",
+      "difficulty": 3,
+      "expectedTimeSec": 90,
+      "cognitiveLevel": "APPLY"
+    }
+  ]
+}

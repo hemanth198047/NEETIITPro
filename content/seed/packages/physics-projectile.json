@@ -1,0 +1,662 @@
+{
+  "lesson": {
+    "id": "lesson-phy-projectile",
+    "version": 1,
+    "subject": "PHYSICS",
+    "conceptCode": "PHY.KIN.PROJECTILE",
+    "title": "Projectile Motion",
+    "body": {
+      "objectives": [
+        "Resolve a launch velocity into horizontal and vertical components.",
+        "Use the time of flight, maximum height and range formulas, and state when they apply.",
+        "Explain why the horizontal velocity stays constant while the vertical velocity changes.",
+        "Solve horizontal-launch problems from a height."
+      ],
+      "prerequisites": [
+        {
+          "conceptCode": "PHY.KIN.MOTION_1D",
+          "title": "Equations of motion with constant acceleration"
+        },
+        {
+          "conceptCode": "MATH.TRIG.RATIOS",
+          "title": "sin, cos and sin 2θ = 2 sin θ cos θ"
+        }
+      ],
+      "sections": [
+        {
+          "id": "idea",
+          "title": "The big idea",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A projectile is an object that, after launch, moves under gravity alone. If we ignore air resistance, the only force is its weight, so the acceleration is g, straight down, at every instant."
+            },
+            {
+              "type": "p",
+              "text": "Split the motion into two independent straight-line motions: horizontally there is no acceleration, so the horizontal velocity never changes; vertically the motion is uniformly accelerated with acceleration g downward. Time is the only quantity the two motions share."
+            },
+            {
+              "type": "analogy",
+              "text": "Imagine two shadows of the ball: one on the floor, sliding at a steady speed, and one on a wall, rising and falling like a ball thrown straight up. The real ball is just both shadows at the same moment.",
+              "label": "Analogy: a thinking aid, not a scientific statement"
+            }
+          ]
+        },
+        {
+          "id": "defs",
+          "title": "Definitions",
+          "modes": [
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "definition",
+              "term": "Projectile",
+              "text": "An object moving under the influence of gravity alone after being given an initial velocity."
+            },
+            {
+              "type": "definition",
+              "term": "Angle of projection (θ)",
+              "text": "The angle between the initial velocity and the horizontal."
+            },
+            {
+              "type": "definition",
+              "term": "Time of flight (T)",
+              "text": "Total time the projectile stays in the air before returning to its launch level."
+            },
+            {
+              "type": "definition",
+              "term": "Maximum height (H)",
+              "text": "Greatest vertical height above the launch level."
+            },
+            {
+              "type": "definition",
+              "term": "Horizontal range (R)",
+              "text": "Horizontal distance travelled when the projectile returns to its launch level."
+            }
+          ]
+        },
+        {
+          "id": "equations",
+          "title": "Equations",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "equation",
+              "latex": "x = (u\\cos\\theta)\\,t,\\qquad y = (u\\sin\\theta)\\,t - \\tfrac12 g t^2",
+              "plain": "x = (u cos θ) t ;  y = (u sin θ) t − ½ g t²",
+              "symbols": [
+                {
+                  "symbol": "x, y",
+                  "meaning": "horizontal and vertical displacement from the launch point",
+                  "unit": "m"
+                },
+                {
+                  "symbol": "u",
+                  "meaning": "launch speed",
+                  "unit": "m/s"
+                },
+                {
+                  "symbol": "θ",
+                  "meaning": "angle of projection above horizontal",
+                  "unit": "degree or rad"
+                },
+                {
+                  "symbol": "g",
+                  "meaning": "magnitude of acceleration due to gravity",
+                  "unit": "m/s²"
+                },
+                {
+                  "symbol": "t",
+                  "meaning": "time since launch",
+                  "unit": "s"
+                }
+              ],
+              "assumptions": [
+                "Air resistance is negligible.",
+                "g is constant in magnitude and direction (small heights, flat Earth approximation).",
+                "Upward is taken as positive y."
+              ]
+            },
+            {
+              "type": "equation",
+              "latex": "T = \\dfrac{2u\\sin\\theta}{g},\\qquad H = \\dfrac{u^2\\sin^2\\theta}{2g},\\qquad R = \\dfrac{u^2\\sin 2\\theta}{g}",
+              "plain": "T = 2u sin θ / g ;  H = u² sin² θ / (2g) ;  R = u² sin 2θ / g",
+              "symbols": [
+                {
+                  "symbol": "T",
+                  "meaning": "time of flight",
+                  "unit": "s"
+                },
+                {
+                  "symbol": "H",
+                  "meaning": "maximum height",
+                  "unit": "m"
+                },
+                {
+                  "symbol": "R",
+                  "meaning": "horizontal range",
+                  "unit": "m"
+                }
+              ],
+              "assumptions": [
+                "Valid only when the projectile lands at the same level it was launched from."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Dimensional check: u²/g has dimensions (L²T⁻²)/(LT⁻²) = L, a length, matching H and R. u/g has dimensions T, matching the time of flight."
+            }
+          ]
+        },
+        {
+          "id": "figures",
+          "title": "Pictures of the motion",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "figure",
+              "figureId": "fig-phy-traj"
+            },
+            {
+              "type": "figure",
+              "figureId": "fig-phy-comp"
+            }
+          ]
+        },
+        {
+          "id": "derivation",
+          "title": "Deeper: deriving T, H and R",
+          "modes": [
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "derivation",
+              "title": "From the component equations",
+              "steps": [
+                "Vertical velocity: v_y = u sin θ − g t. At the top v_y = 0, so t_top = u sin θ / g.",
+                "By symmetry for a level landing, T = 2 t_top = 2u sin θ / g.",
+                "Height: H = (u sin θ) t_top − ½ g t_top² = u² sin² θ / g − u² sin² θ / (2g) = u² sin² θ / (2g).",
+                "Range: R = (u cos θ) T = 2u² sin θ cos θ / g = u² sin 2θ / g.",
+                "Eliminating t from x and y gives y = x tan θ − g x² / (2u² cos² θ), a parabola."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "examples",
+          "title": "Worked examples",
+          "modes": [
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "example",
+              "title": "Example 1: all three quantities",
+              "problem": "A ball is launched at 20 m/s at 30° above the horizontal on level ground. Take g = 10 m/s². Find T, H and R.",
+              "steps": [
+                "Components: u cos 30° = 20 × 0.866 = 17.32 m/s; u sin 30° = 20 × 0.5 = 10 m/s.",
+                "T = 2 × 10 / 10 = 2 s.",
+                "H = (10)² / (2 × 10) = 5 m.",
+                "R = u² sin 60° / g = 400 × 0.866 / 10 ≈ 34.6 m (equivalently 17.32 m/s × 2 s)."
+              ],
+              "answer": "T = 2 s, H = 5 m, R ≈ 34.6 m"
+            },
+            {
+              "type": "example",
+              "title": "Example 2: horizontal launch from a cliff",
+              "problem": "A stone is thrown horizontally at 15 m/s from the top of a 45 m high cliff. Take g = 10 m/s². Find the time to reach the ground, the horizontal distance and the impact speed.",
+              "steps": [
+                "Initial vertical velocity is 0. Vertical: 45 = ½ × 10 × t², so t² = 9 and t = 3 s.",
+                "Horizontal distance = 15 × 3 = 45 m.",
+                "At impact v_x = 15 m/s and v_y = g t = 30 m/s downward.",
+                "Speed = √(15² + 30²) = √1125 ≈ 33.5 m/s."
+              ],
+              "answer": "3 s, 45 m, about 33.5 m/s"
+            },
+            {
+              "type": "example",
+              "title": "Example 3: complementary angles",
+              "problem": "With u = 20 m/s and g = 10 m/s², compare launches at 30° and 60°.",
+              "steps": [
+                "Range uses sin 2θ: sin 60° = sin 120°, so both ranges are 400 × 0.866 / 10 ≈ 34.6 m.",
+                "Heights differ: H(30°) = 400 × 0.25 / 20 = 5 m; H(60°) = 400 × 0.75 / 20 = 15 m.",
+                "Times differ: T(30°) = 2 s; T(60°) = 2 × 20 × 0.866 / 10 ≈ 3.46 s."
+              ],
+              "answer": "Same range, but the 60° launch goes three times higher and stays longer in the air."
+            }
+          ]
+        },
+        {
+          "id": "mistakes",
+          "title": "Common mistakes",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "mistake",
+              "mistake": "Saying the velocity is zero at the highest point.",
+              "fix": "Only the vertical component is zero there; the horizontal component u cos θ is still present."
+            },
+            {
+              "type": "mistake",
+              "mistake": "Using R = u² sin 2θ / g for a launch from a height.",
+              "fix": "That formula assumes landing at the launch level. For other cases, solve the vertical motion for t first."
+            },
+            {
+              "type": "mistake",
+              "mistake": "Mixing up sin and cos when resolving.",
+              "fix": "The component next to the angle (adjacent) uses cos. With θ measured from the horizontal, horizontal = u cos θ."
+            }
+          ]
+        },
+        {
+          "id": "misconception",
+          "title": "Misconception check",
+          "modes": [
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "check",
+              "prompt": "At the top of its path, is the projectile's acceleration zero?",
+              "answer": "No. The acceleration is g downward at every point, including the top. Only the vertical velocity is momentarily zero."
+            }
+          ]
+        },
+        {
+          "id": "recap",
+          "title": "Recap",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Horizontal: constant velocity u cos θ. Vertical: constant acceleration g downward.",
+                "T = 2u sin θ / g, H = u² sin² θ / (2g), R = u² sin 2θ / g (level ground, no air resistance).",
+                "Maximum range at 45°; angles θ and 90° − θ give equal ranges."
+              ]
+            }
+          ]
+        }
+      ],
+      "recallCheck": {
+        "prompt": "Without looking back: which quantity stays constant throughout projectile motion (no air resistance)?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The speed"
+          },
+          {
+            "id": "B",
+            "text": "The horizontal component of velocity"
+          },
+          {
+            "id": "C",
+            "text": "The vertical component of velocity"
+          },
+          {
+            "id": "D",
+            "text": "The height"
+          }
+        ],
+        "correct": "B",
+        "explanation": "With no horizontal force, the horizontal velocity u cos θ never changes. Speed changes because the vertical component changes."
+      },
+      "flashcards": [
+        {
+          "front": "Time of flight (level ground)",
+          "back": "T = 2u sin θ / g"
+        },
+        {
+          "front": "Maximum height",
+          "back": "H = u² sin² θ / (2g)"
+        },
+        {
+          "front": "Range",
+          "back": "R = u² sin 2θ / g; maximum at θ = 45°"
+        },
+        {
+          "front": "Acceleration at the top",
+          "back": "g, downward (never zero)"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "q-phy-01",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "A projectile moves without air resistance. At the highest point of its path, which statement is correct?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Velocity and acceleration are both zero.",
+          "whyWrong": "Acceleration is g downward everywhere; only the vertical velocity is zero at the top."
+        },
+        {
+          "id": "B",
+          "text": "Velocity is zero but acceleration is g downward.",
+          "whyWrong": "The horizontal velocity u cos θ is still present at the top."
+        },
+        {
+          "id": "C",
+          "text": "Velocity is horizontal and acceleration is g downward."
+        },
+        {
+          "id": "D",
+          "text": "Velocity and acceleration are both horizontal.",
+          "whyWrong": "Gravity always acts vertically downward, so the acceleration cannot be horizontal."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "C"
+        ]
+      },
+      "hints": [
+        "What happens to the vertical component of velocity at the top?",
+        "Is there any horizontal force to change u cos θ?"
+      ],
+      "solution": "At the top the vertical velocity is zero, leaving only the horizontal component, so velocity is horizontal. Gravity still acts, so acceleration is g downward.",
+      "difficulty": 1,
+      "expectedTimeSec": 40,
+      "cognitiveLevel": "UNDERSTAND"
+    },
+    {
+      "id": "q-phy-02",
+      "version": 1,
+      "qtype": "NUMERIC",
+      "stem": "A ball is projected at 20 m/s at 30° above the horizontal on level ground (g = 10 m/s², no air resistance). Find the time of flight in seconds.",
+      "answerKey": {
+        "value": "2",
+        "absTol": "0.01"
+      },
+      "hints": [
+        "T = 2u sin θ / g.",
+        "sin 30° = 0.5."
+      ],
+      "solution": "T = 2 × 20 × 0.5 / 10 = 2 s.",
+      "difficulty": 1,
+      "expectedTimeSec": 60,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-phy-03",
+      "version": 1,
+      "qtype": "NUMERIC",
+      "stem": "For the same ball (20 m/s at 30°, g = 10 m/s²), find the maximum height in metres.",
+      "answerKey": {
+        "value": "5",
+        "absTol": "0.01"
+      },
+      "hints": [
+        "H = u² sin² θ / (2g).",
+        "u sin θ = 10 m/s."
+      ],
+      "solution": "H = (10)² / (2 × 10) = 5 m.",
+      "difficulty": 1,
+      "expectedTimeSec": 60,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-phy-04",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "For a fixed launch speed on level ground (no air resistance), which angle of projection gives the maximum range?",
+      "options": [
+        {
+          "id": "A",
+          "text": "30°",
+          "whyWrong": "sin 60° ≈ 0.87 < 1, so the range is not maximum."
+        },
+        {
+          "id": "B",
+          "text": "45°"
+        },
+        {
+          "id": "C",
+          "text": "60°",
+          "whyWrong": "sin 120° ≈ 0.87 < 1; same range as 30°."
+        },
+        {
+          "id": "D",
+          "text": "90°",
+          "whyWrong": "A vertical launch has zero horizontal range."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "B"
+        ]
+      },
+      "hints": [
+        "R = u² sin 2θ / g.",
+        "When is sin 2θ largest?"
+      ],
+      "solution": "R is maximum when sin 2θ = 1, i.e. 2θ = 90°, so θ = 45°.",
+      "difficulty": 1,
+      "expectedTimeSec": 30,
+      "cognitiveLevel": "REMEMBER"
+    },
+    {
+      "id": "q-phy-05",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "Two projectiles have the same launch speed. One is launched at angle θ. At which other angle will the second have the same horizontal range (level ground)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "2θ",
+          "whyWrong": "sin 4θ is generally not equal to sin 2θ."
+        },
+        {
+          "id": "B",
+          "text": "90° − θ"
+        },
+        {
+          "id": "C",
+          "text": "180° − θ",
+          "whyWrong": "That angle points backwards; it is not a meaningful projection angle here."
+        },
+        {
+          "id": "D",
+          "text": "θ/2",
+          "whyWrong": "sin θ is generally not equal to sin 2θ."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "B"
+        ]
+      },
+      "hints": [
+        "Range depends on sin 2θ.",
+        "sin(180° − x) = sin x."
+      ],
+      "solution": "sin 2(90° − θ) = sin(180° − 2θ) = sin 2θ, so complementary angles give equal ranges.",
+      "difficulty": 2,
+      "expectedTimeSec": 45,
+      "cognitiveLevel": "UNDERSTAND"
+    },
+    {
+      "id": "q-phy-06",
+      "version": 1,
+      "qtype": "NUMERIC",
+      "stem": "A stone is thrown horizontally at 10 m/s from a height of 20 m (g = 10 m/s²). How far from the base (horizontal distance, in metres) does it land?",
+      "answerKey": {
+        "value": "20",
+        "absTol": "0.01"
+      },
+      "hints": [
+        "Initial vertical velocity is zero.",
+        "First find the time from 20 = ½ g t²."
+      ],
+      "solution": "t = √(2 × 20 / 10) = 2 s; distance = 10 × 2 = 20 m.",
+      "difficulty": 2,
+      "expectedTimeSec": 75,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-phy-07",
+      "version": 1,
+      "qtype": "MULTI",
+      "stem": "For a projectile with no air resistance, which quantities remain constant during the flight? Select all that apply.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Horizontal component of velocity"
+        },
+        {
+          "id": "B",
+          "text": "Vertical component of velocity",
+          "whyWrong": "It decreases by g every second (changes sign at the top)."
+        },
+        {
+          "id": "C",
+          "text": "Acceleration"
+        },
+        {
+          "id": "D",
+          "text": "Speed",
+          "whyWrong": "Speed changes because the vertical component changes."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "A",
+          "C"
+        ]
+      },
+      "hints": [
+        "Which forces act after launch?",
+        "Which components does that force affect?"
+      ],
+      "solution": "Only gravity acts, so acceleration is constant (g downward) and the horizontal velocity is unchanged. The vertical component, and therefore the speed, vary.",
+      "difficulty": 2,
+      "expectedTimeSec": 60,
+      "cognitiveLevel": "ANALYSE"
+    },
+    {
+      "id": "q-phy-08",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "If the launch speed of a projectile is doubled at the same angle (level ground), the horizontal range becomes:",
+      "options": [
+        {
+          "id": "A",
+          "text": "the same",
+          "whyWrong": "R depends on u²."
+        },
+        {
+          "id": "B",
+          "text": "2 times",
+          "whyWrong": "R is proportional to u², not u."
+        },
+        {
+          "id": "C",
+          "text": "4 times"
+        },
+        {
+          "id": "D",
+          "text": "½ times",
+          "whyWrong": "Increasing u increases R."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "C"
+        ]
+      },
+      "hints": [
+        "R = u² sin 2θ / g."
+      ],
+      "solution": "R ∝ u², so doubling u multiplies R by 2² = 4.",
+      "difficulty": 2,
+      "expectedTimeSec": 40,
+      "cognitiveLevel": "UNDERSTAND"
+    },
+    {
+      "id": "q-phy-09",
+      "version": 1,
+      "qtype": "NUMERIC",
+      "stem": "A projectile is launched at 30 m/s at 53° to the horizontal on level ground. Take sin 53° = 0.8, cos 53° = 0.6 and g = 10 m/s². Find the horizontal range in metres.",
+      "answerKey": {
+        "value": "86.4",
+        "absTol": "0.05"
+      },
+      "hints": [
+        "R = u² sin 2θ / g.",
+        "sin 2θ = 2 sin θ cos θ."
+      ],
+      "solution": "sin 2θ = 2 × 0.8 × 0.6 = 0.96. R = 900 × 0.96 / 10 = 86.4 m.",
+      "difficulty": 3,
+      "expectedTimeSec": 90,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-phy-10",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "Neglecting air resistance, the path of a projectile launched at an angle is a:",
+      "options": [
+        {
+          "id": "A",
+          "text": "straight line",
+          "whyWrong": "The vertical displacement depends on t², so the path curves."
+        },
+        {
+          "id": "B",
+          "text": "circle",
+          "whyWrong": "No centripetal constraint acts; the equation is quadratic in x."
+        },
+        {
+          "id": "C",
+          "text": "parabola"
+        },
+        {
+          "id": "D",
+          "text": "hyperbola",
+          "whyWrong": "y = x tan θ − g x² / (2u² cos² θ) is quadratic in x."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "C"
+        ]
+      },
+      "hints": [
+        "Eliminate t between x = (u cos θ) t and y = (u sin θ) t − ½ g t²."
+      ],
+      "solution": "Eliminating t gives y = x tan θ − g x²/(2u² cos² θ), which is a parabola.",
+      "difficulty": 1,
+      "expectedTimeSec": 30,
+      "cognitiveLevel": "REMEMBER"
+    }
+  ]
+}

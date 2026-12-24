@@ -1,15 +1,32 @@
+# build outputs / runtime state
+backend/build/
+.run/
+node_modules/
+frontend/web/dist/
+frontend/mobile/dist/
+frontend/mobile/.expo/
+__pycache__/
+*.pyc
+.env
+backups/
+*.log
+tests/e2e/node_modules/
+tests/e2e/test-results/
+tests/e2e/results.json
+tests/e2e/playwright-report/
+# secrets generated or filled in by scripts/run.mjs (never commit)
+infra/prod/prod.env
+infra/staging/staging.env
+
+# ---- From the GitHub Java template (kept when the repository was set up) ----
 # Compiled class file
 *.class
-
 # Log file
 *.log
-
 # BlueJ files
 *.ctxt
-
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
-
 # Package Files #
 *.jar
 *.war
@@ -18,7 +35,10 @@
 *.zip
 *.tar.gz
 *.rar
-
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# The backend is built without Maven or Gradle: its jars live in backend/libs and MUST stay in git
+# (the "*.jar" rule above would otherwise hide new or updated ones).
+!backend/libs/*.jar

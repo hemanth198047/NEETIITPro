@@ -1,0 +1,38 @@
+# Local staging: the production image and production-style settings on this computer (http://localhost:8090; not 8081, which Expo uses).
+# Started and stopped by the launcher, which also generates infra/staging/staging.env (secrets; never commit it):
+#   START-STAGING.cmd / STOP-STAGING.cmd (Windows)   or   ./scripts/start.sh staging / ./scripts/stop.sh staging
+# Differences from production: no Caddy/HTTPS (the app is published on localhost only), sandbox payments, its own database volume.
+name: neetiitpro-staging
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: neetiitpro
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in staging.env}
+      POSTGRES_DB: neetiitpro
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U neetiitpro -d neetiitpro"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # no published port: only the app container reaches the database
+  app:
+    build:
+      context: ../..
+      dockerfile: infra/prod/Dockerfile
+    image: neetiitpro:${APP_VERSION:-local}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: staging.env
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/neetiitpro
+      DB_USER: neetiitpro
+    ports:
+      - "127.0.0.1:${STAGING_PORT:-8090}:8080"
+volumes:
+  pgdata:

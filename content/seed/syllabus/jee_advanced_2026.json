@@ -1,0 +1,548 @@
+{
+  "profileId": "JEE_ADVANCED-2026",
+  "depth": "UNIT headings only; topic/objective extraction pending (Phase 2)",
+  "nodes": [
+    {
+      "id": "JA26-CHEMISTRY",
+      "parentId": null,
+      "level": "SUBJECT",
+      "subject": "CHEMISTRY",
+      "title": "Chemistry",
+      "ordinal": 0,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-MATHEMATICS",
+      "parentId": null,
+      "level": "SUBJECT",
+      "subject": "MATHEMATICS",
+      "title": "Mathematics",
+      "ordinal": 0,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-PHYSICS",
+      "parentId": null,
+      "level": "SUBJECT",
+      "subject": "PHYSICS",
+      "title": "Physics (unit list incomplete: brochure text truncated after Electricity and Magnetism)",
+      "ordinal": 0,
+      "verification": "UNVERIFIED_PARTIAL",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U01",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "General topics",
+      "ordinal": 1,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB",
+      "concepts": [
+        "CHEM.MOLE.STOICH"
+      ]
+    },
+    {
+      "id": "JA26-CHEM-U02",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "States of Matter: Gases and Liquids",
+      "ordinal": 2,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U03",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Atomic Structure",
+      "ordinal": 3,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U04",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Chemical Bonding and Molecular Structure",
+      "ordinal": 4,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U05",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Chemical Thermodynamics",
+      "ordinal": 5,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U06",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Chemical and Ionic Equilibrium",
+      "ordinal": 6,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U07",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Electrochemistry",
+      "ordinal": 7,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U08",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Chemical Kinetics",
+      "ordinal": 8,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U09",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Solid State",
+      "ordinal": 9,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U10",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Solutions",
+      "ordinal": 10,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U11",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Surface Chemistry",
+      "ordinal": 11,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U12",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Classification of Elements and Periodicity in Properties",
+      "ordinal": 12,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U13",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Hydrogen",
+      "ordinal": 13,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U14",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "s-Block Elements",
+      "ordinal": 14,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U15",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "p-Block Elements",
+      "ordinal": 15,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U16",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "d-Block Elements",
+      "ordinal": 16,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U17",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "f-Block Elements",
+      "ordinal": 17,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U18",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Coordination Compounds",
+      "ordinal": 18,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U19",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Isolation of Metals",
+      "ordinal": 19,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U20",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Principles of Qualitative Analysis",
+      "ordinal": 20,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U21",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Environmental Chemistry",
+      "ordinal": 21,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U22",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Basic Principles of Organic Chemistry",
+      "ordinal": 22,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U23",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Alkanes",
+      "ordinal": 23,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U24",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Alkenes and Alkynes",
+      "ordinal": 24,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U25",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Benzene",
+      "ordinal": 25,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U26",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Phenols",
+      "ordinal": 26,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U27",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Alkyl Halides",
+      "ordinal": 27,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U28",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Alcohols",
+      "ordinal": 28,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U29",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Ethers",
+      "ordinal": 29,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U30",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Aldehydes and Ketones",
+      "ordinal": 30,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U31",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Carboxylic Acids",
+      "ordinal": 31,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U32",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Amines",
+      "ordinal": 32,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U33",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Haloarenes",
+      "ordinal": 33,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U34",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Biomolecules",
+      "ordinal": 34,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U35",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Polymers",
+      "ordinal": 35,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U36",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Chemistry in Everyday Life",
+      "ordinal": 36,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-CHEM-U37",
+      "parentId": "JA26-CHEMISTRY",
+      "level": "UNIT",
+      "subject": "CHEMISTRY",
+      "title": "Practical Organic Chemistry",
+      "ordinal": 37,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-MATH-U01",
+      "parentId": "JA26-MATHEMATICS",
+      "level": "UNIT",
+      "subject": "MATHEMATICS",
+      "title": "Sets, Relations and Functions",
+      "ordinal": 1,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-MATH-U02",
+      "parentId": "JA26-MATHEMATICS",
+      "level": "UNIT",
+      "subject": "MATHEMATICS",
+      "title": "Algebra",
+      "ordinal": 2,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB",
+      "concepts": [
+        "MATH.ALG.QUADRATIC"
+      ]
+    },
+    {
+      "id": "JA26-MATH-U03",
+      "parentId": "JA26-MATHEMATICS",
+      "level": "UNIT",
+      "subject": "MATHEMATICS",
+      "title": "Matrices",
+      "ordinal": 3,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-MATH-U04",
+      "parentId": "JA26-MATHEMATICS",
+      "level": "UNIT",
+      "subject": "MATHEMATICS",
+      "title": "Probability and Statistics",
+      "ordinal": 4,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-MATH-U05",
+      "parentId": "JA26-MATHEMATICS",
+      "level": "UNIT",
+      "subject": "MATHEMATICS",
+      "title": "Trigonometry",
+      "ordinal": 5,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB",
+      "concepts": [
+        "MATH.TRIG.RATIOS"
+      ]
+    },
+    {
+      "id": "JA26-MATH-U06",
+      "parentId": "JA26-MATHEMATICS",
+      "level": "UNIT",
+      "subject": "MATHEMATICS",
+      "title": "Analytical Geometry",
+      "ordinal": 6,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-MATH-U07",
+      "parentId": "JA26-MATHEMATICS",
+      "level": "UNIT",
+      "subject": "MATHEMATICS",
+      "title": "Differential Calculus",
+      "ordinal": 7,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-MATH-U08",
+      "parentId": "JA26-MATHEMATICS",
+      "level": "UNIT",
+      "subject": "MATHEMATICS",
+      "title": "Integral Calculus",
+      "ordinal": 8,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-MATH-U09",
+      "parentId": "JA26-MATHEMATICS",
+      "level": "UNIT",
+      "subject": "MATHEMATICS",
+      "title": "Vectors",
+      "ordinal": 9,
+      "verification": "EXTRACTED_PENDING_REVIEW",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-PHYS-U01",
+      "parentId": "JA26-PHYSICS",
+      "level": "UNIT",
+      "subject": "PHYSICS",
+      "title": "General",
+      "ordinal": 1,
+      "verification": "UNVERIFIED_PARTIAL",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-PHYS-U02",
+      "parentId": "JA26-PHYSICS",
+      "level": "UNIT",
+      "subject": "PHYSICS",
+      "title": "Mechanics",
+      "ordinal": 2,
+      "verification": "UNVERIFIED_PARTIAL",
+      "sourceId": "SRC-JEEADV-2026-IB",
+      "concepts": [
+        "PHY.KIN.PROJECTILE"
+      ]
+    },
+    {
+      "id": "JA26-PHYS-U03",
+      "parentId": "JA26-PHYSICS",
+      "level": "UNIT",
+      "subject": "PHYSICS",
+      "title": "Thermal Physics",
+      "ordinal": 3,
+      "verification": "UNVERIFIED_PARTIAL",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    },
+    {
+      "id": "JA26-PHYS-U04",
+      "parentId": "JA26-PHYSICS",
+      "level": "UNIT",
+      "subject": "PHYSICS",
+      "title": "Electricity and Magnetism",
+      "ordinal": 4,
+      "verification": "UNVERIFIED_PARTIAL",
+      "sourceId": "SRC-JEEADV-2026-IB"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "concepts": [
+    {
+      "code": "PHY.KIN.MOTION_1D",
+      "subject": "PHYSICS",
+      "title": "Motion in a straight line with constant acceleration"
+    },
+    {
+      "code": "PHY.KIN.PROJECTILE",
+      "subject": "PHYSICS",
+      "title": "Projectile motion"
+    },
+    {
+      "code": "MATH.TRIG.RATIOS",
+      "subject": "MATHEMATICS",
+      "title": "Trigonometric ratios and identities (basic)"
+    },
+    {
+      "code": "CHEM.ATOM.MASS",
+      "subject": "CHEMISTRY",
+      "title": "Atomic and molecular mass"
+    },
+    {
+      "code": "CHEM.MOLE.STOICH",
+      "subject": "CHEMISTRY",
+      "title": "Mole concept, stoichiometry and limiting reagent"
+    },
+    {
+      "code": "BIO.BRIDGE.CELL9",
+      "subject": "BIOLOGY",
+      "title": "Bridge (Class 9): the cell as the basic unit of life"
+    },
+    {
+      "code": "BIO.CELL.STRUCTURE",
+      "subject": "BIOLOGY",
+      "title": "Cell: structure of prokaryotic and eukaryotic cells"
+    },
+    {
+      "code": "MATH.BRIDGE.POLY10",
+      "subject": "MATHEMATICS",
+      "title": "Bridge (Class 10): polynomials and factorisation"
+    },
+    {
+      "code": "MATH.ALG.QUADRATIC",
+      "subject": "MATHEMATICS",
+      "title": "Quadratic equations"
+    }
+  ],
+  "prerequisites": [
+    {
+      "concept": "PHY.KIN.PROJECTILE",
+      "requires": "PHY.KIN.MOTION_1D"
+    },
+    {
+      "concept": "PHY.KIN.PROJECTILE",
+      "requires": "MATH.TRIG.RATIOS"
+    },
+    {
+      "concept": "CHEM.MOLE.STOICH",
+      "requires": "CHEM.ATOM.MASS"
+    },
+    {
+      "concept": "BIO.CELL.STRUCTURE",
+      "requires": "BIO.BRIDGE.CELL9"
+    },
+    {
+      "concept": "MATH.ALG.QUADRATIC",
+      "requires": "MATH.BRIDGE.POLY10"
+    }
+  ]
+}

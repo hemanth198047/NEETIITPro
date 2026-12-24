@@ -1,0 +1,21 @@
+# Local PostgreSQL for development only. NOT executed in the build sandbox (no Docker there) - if it fails, use the manual steps in START_HERE.md.
+services:
+  db:
+    image: postgres:16
+    container_name: neetiitpro-db
+    environment:
+      POSTGRES_USER: neetiitpro
+      POSTGRES_PASSWORD: neetiitpro_dev_only
+      POSTGRES_DB: neetiitpro
+    ports:
+      - "5432:5432"
+    volumes:
+      - neetiitpro-pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U neetiitpro -d neetiitpro"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  neetiitpro-pgdata:

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "demo-mixed-short-01",
+    "title": "Mixed short test (demo)",
+    "demo": true,
+    "durationSec": 720,
+    "examProfileId": null,
+    "solutionRelease": "AFTER_SUBMIT",
+    "label": "Practice marking scheme. NOT an official NEET/JEE simulation; content is demo, academic review pending.",
+    "scheme": {
+      "id": "demo-practice-scheme-v1",
+      "label": "Practice scheme: single +4/−1; multi +4, partial +1 per correct option if no wrong option, −2 if any wrong; numeric +4/0",
+      "rules": {
+        "SINGLE": {
+          "correct": "4",
+          "wrong": "-1",
+          "unanswered": "0"
+        },
+        "MULTI": {
+          "correct": "4",
+          "wrong": "-2",
+          "unanswered": "0",
+          "partialPolicy": "PER_CORRECT_OPTION_IF_NO_WRONG",
+          "partialPerOption": "1"
+        },
+        "NUMERIC": {
+          "correct": "4",
+          "wrong": "0",
+          "unanswered": "0"
+        }
+      }
+    },
+    "questionIds": [
+      "q-phy-02",
+      "q-phy-07",
+      "q-chem-04",
+      "q-chem-06",
+      "q-bio-02",
+      "q-bio-08",
+      "q-math-03",
+      "q-math-05"
+    ]
+  }
+]

@@ -1,0 +1,592 @@
+{
+  "lesson": {
+    "id": "lesson-math-quadratic",
+    "version": 1,
+    "subject": "MATHEMATICS",
+    "conceptCode": "MATH.ALG.QUADRATIC",
+    "title": "Quadratic Equations",
+    "body": {
+      "objectives": [
+        "Solve quadratic equations by factorisation and by the quadratic formula.",
+        "Use the discriminant to decide the nature of the roots (real coefficients).",
+        "Use sum and product of roots without solving.",
+        "Connect roots, vertex and sign of a quadratic to its graph."
+      ],
+      "prerequisites": [
+        {
+          "conceptCode": "MATH.BRIDGE.POLY10",
+          "title": "Class 10 bridge: polynomials, zeros and factorisation"
+        }
+      ],
+      "sections": [
+        {
+          "id": "idea",
+          "title": "The big idea",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A quadratic equation has the form ax² + bx + c = 0 with a ≠ 0. Its roots are the x-values where the graph y = ax² + bx + c meets the x-axis."
+            },
+            {
+              "type": "p",
+              "text": "One number, the discriminant D = b² − 4ac, tells you how many times the parabola meets the x-axis, before you solve anything."
+            },
+            {
+              "type": "analogy",
+              "text": "Think of D as a 'crossing detector': positive means the curve crosses the axis twice, zero means it just touches, negative means it misses. This is a picture for real-coefficient quadratics only.",
+              "label": "Analogy: a thinking aid, not a scientific statement"
+            }
+          ]
+        },
+        {
+          "id": "defs",
+          "title": "Definitions",
+          "modes": [
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "definition",
+              "term": "Quadratic equation",
+              "text": "ax² + bx + c = 0 where a, b, c are constants and a ≠ 0."
+            },
+            {
+              "type": "definition",
+              "term": "Root",
+              "text": "A value of x that makes the equation true."
+            },
+            {
+              "type": "definition",
+              "term": "Discriminant",
+              "text": "D = b² − 4ac."
+            }
+          ]
+        },
+        {
+          "id": "equations",
+          "title": "Key results",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "equation",
+              "latex": "x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+              "plain": "x = (−b ± √(b² − 4ac)) / (2a)",
+              "symbols": [
+                {
+                  "symbol": "a, b, c",
+                  "meaning": "coefficients (a ≠ 0)",
+                  "unit": "none"
+                }
+              ],
+              "assumptions": [
+                "Valid for any quadratic with a ≠ 0."
+              ]
+            },
+            {
+              "type": "equation",
+              "latex": "\\alpha + \\beta = -\\dfrac{b}{a},\\qquad \\alpha\\beta = \\dfrac{c}{a}",
+              "plain": "α + β = −b/a ;  αβ = c/a",
+              "symbols": [
+                {
+                  "symbol": "α, β",
+                  "meaning": "the two roots (counted with multiplicity)",
+                  "unit": "none"
+                }
+              ],
+              "assumptions": []
+            },
+            {
+              "type": "list",
+              "items": [
+                "Real coefficients, D > 0: two distinct real roots.",
+                "D = 0: two equal real roots, x = −b/(2a).",
+                "D < 0: no real roots; the roots are a pair of complex conjugates."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "A quadratic with roots α and β can be written x² − (α + β)x + αβ = 0 (taking a = 1)."
+            }
+          ]
+        },
+        {
+          "id": "figures",
+          "title": "Graphs",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "figure",
+              "figureId": "fig-math-disc"
+            },
+            {
+              "type": "figure",
+              "figureId": "fig-math-vertex"
+            }
+          ]
+        },
+        {
+          "id": "derivation",
+          "title": "Deeper: completing the square",
+          "modes": [
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "derivation",
+              "title": "Deriving the quadratic formula",
+              "steps": [
+                "Divide by a: x² + (b/a)x + c/a = 0.",
+                "Add and subtract (b/2a)²: (x + b/2a)² = (b² − 4ac)/(4a²).",
+                "Take square roots: x + b/2a = ±√(b² − 4ac)/(2a).",
+                "So x = (−b ± √D)/(2a). The vertex of y = ax² + bx + c is at x = −b/(2a), and its minimum (a > 0) value is −D/(4a)."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "examples",
+          "title": "Worked examples",
+          "modes": [
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "example",
+              "title": "Example 1: factorise",
+              "problem": "Solve x² − 5x + 6 = 0.",
+              "steps": [
+                "Find two numbers with product 6 and sum −5: −2 and −3.",
+                "x² − 5x + 6 = (x − 2)(x − 3) = 0.",
+                "So x = 2 or x = 3."
+              ],
+              "answer": "x = 2 or x = 3"
+            },
+            {
+              "type": "example",
+              "title": "Example 2: symmetric function of roots",
+              "problem": "If α and β are the roots of x² − 3x + 1 = 0, find α² + β².",
+              "steps": [
+                "α + β = 3 and αβ = 1.",
+                "α² + β² = (α + β)² − 2αβ = 9 − 2 = 7."
+              ],
+              "answer": "7"
+            },
+            {
+              "type": "example",
+              "title": "Example 3: equal roots",
+              "problem": "Find k so that x² + kx + 9 = 0 has equal roots.",
+              "steps": [
+                "Equal roots need D = 0: k² − 4 × 1 × 9 = 0.",
+                "k² = 36, so k = 6 or k = −6."
+              ],
+              "answer": "k = ±6"
+            }
+          ]
+        },
+        {
+          "id": "mistakes",
+          "title": "Common mistakes",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "mistake",
+              "mistake": "Writing sum of roots = b/a.",
+              "fix": "The sum is −b/a; the product is c/a."
+            },
+            {
+              "type": "mistake",
+              "mistake": "Dividing both sides by x and losing the root x = 0.",
+              "fix": "Factorise instead: x(x − k) = 0 gives x = 0 or x = k."
+            },
+            {
+              "type": "mistake",
+              "mistake": "Concluding 'no solution' when D < 0.",
+              "fix": "There are no real roots, but there are two complex conjugate roots."
+            }
+          ]
+        },
+        {
+          "id": "misconception",
+          "title": "Misconception check",
+          "modes": [
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "check",
+              "prompt": "If a > 0 and D < 0, can ax² + bx + c ever be negative for real x?",
+              "answer": "No. The parabola opens upward and never meets the x-axis, so it is positive for every real x."
+            }
+          ]
+        },
+        {
+          "id": "recap",
+          "title": "Recap",
+          "modes": [
+            "quick",
+            "standard",
+            "deep"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "x = (−b ± √D)/(2a), D = b² − 4ac.",
+                "Sum −b/a, product c/a.",
+                "Vertex at x = −b/(2a); minimum value −D/(4a) when a > 0."
+              ]
+            }
+          ]
+        }
+      ],
+      "recallCheck": {
+        "prompt": "Without looking back: what is the sum of the roots of 2x² − 8x + 3 = 0?",
+        "options": [
+          {
+            "id": "A",
+            "text": "−4"
+          },
+          {
+            "id": "B",
+            "text": "4"
+          },
+          {
+            "id": "C",
+            "text": "3/2"
+          },
+          {
+            "id": "D",
+            "text": "8"
+          }
+        ],
+        "correct": "B",
+        "explanation": "Sum = −b/a = −(−8)/2 = 4."
+      },
+      "flashcards": [
+        {
+          "front": "Discriminant",
+          "back": "D = b² − 4ac"
+        },
+        {
+          "front": "Sum and product of roots",
+          "back": "−b/a and c/a"
+        },
+        {
+          "front": "Equal roots",
+          "back": "D = 0, root −b/(2a)"
+        },
+        {
+          "front": "Vertex x-coordinate",
+          "back": "−b/(2a)"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "q-math-01",
+      "version": 1,
+      "qtype": "NUMERIC",
+      "stem": "Find the sum of the roots of 2x² − 7x + 3 = 0.",
+      "answerKey": {
+        "value": "3.5",
+        "absTol": "0.001"
+      },
+      "hints": [
+        "Sum = −b/a."
+      ],
+      "solution": "−(−7)/2 = 3.5. (The roots are 3 and 1/2.)",
+      "difficulty": 1,
+      "expectedTimeSec": 40,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-math-02",
+      "version": 1,
+      "qtype": "NUMERIC",
+      "stem": "Find the product of the roots of 2x² − 7x + 3 = 0.",
+      "answerKey": {
+        "value": "1.5",
+        "absTol": "0.001"
+      },
+      "hints": [
+        "Product = c/a."
+      ],
+      "solution": "3/2 = 1.5.",
+      "difficulty": 1,
+      "expectedTimeSec": 40,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-math-03",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "The roots of x² + x + 1 = 0 are:",
+      "options": [
+        {
+          "id": "A",
+          "text": "real and distinct",
+          "whyWrong": "D = 1 − 4 = −3 < 0."
+        },
+        {
+          "id": "B",
+          "text": "real and equal",
+          "whyWrong": "That needs D = 0."
+        },
+        {
+          "id": "C",
+          "text": "non-real complex conjugates"
+        },
+        {
+          "id": "D",
+          "text": "rational",
+          "whyWrong": "D is negative, so the roots are not real."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "C"
+        ]
+      },
+      "hints": [
+        "Compute D = b² − 4ac."
+      ],
+      "solution": "D = 1 − 4 = −3 < 0 with real coefficients, so the roots are a pair of non-real complex conjugates.",
+      "difficulty": 1,
+      "expectedTimeSec": 40,
+      "cognitiveLevel": "UNDERSTAND"
+    },
+    {
+      "id": "q-math-04",
+      "version": 1,
+      "qtype": "MULTI",
+      "stem": "Which of the following equations have real and equal roots? Select all that apply.",
+      "options": [
+        {
+          "id": "A",
+          "text": "x² − 4x + 4 = 0"
+        },
+        {
+          "id": "B",
+          "text": "x² + 2x + 1 = 0"
+        },
+        {
+          "id": "C",
+          "text": "x² − 2x − 1 = 0",
+          "whyWrong": "D = 4 + 4 = 8 > 0, so the roots are distinct."
+        },
+        {
+          "id": "D",
+          "text": "4x² + 4x + 1 = 0"
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "hints": [
+        "Equal roots need D = 0.",
+        "Check each D carefully, including D."
+      ],
+      "solution": "A: 16 − 16 = 0. B: 4 − 4 = 0. C: 4 + 4 = 8. D: 16 − 16 = 0. So A, B and D have equal roots.",
+      "difficulty": 2,
+      "expectedTimeSec": 75,
+      "cognitiveLevel": "ANALYSE"
+    },
+    {
+      "id": "q-math-05",
+      "version": 1,
+      "qtype": "NUMERIC",
+      "stem": "If α and β are the roots of x² − 4x + 1 = 0, find α² + β².",
+      "answerKey": {
+        "value": "14",
+        "absTol": "0.001"
+      },
+      "hints": [
+        "Use α² + β² = (α + β)² − 2αβ.",
+        "α + β = 4, αβ = 1."
+      ],
+      "solution": "α² + β² = 16 − 2 = 14.",
+      "difficulty": 2,
+      "expectedTimeSec": 60,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-math-06",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "Which quadratic equation has roots 2 and −5?",
+      "options": [
+        {
+          "id": "A",
+          "text": "x² − 3x − 10 = 0",
+          "whyWrong": "This has roots 5 and −2 (sum 3)."
+        },
+        {
+          "id": "B",
+          "text": "x² + 3x − 10 = 0"
+        },
+        {
+          "id": "C",
+          "text": "x² + 3x + 10 = 0",
+          "whyWrong": "The product must be −10, not 10."
+        },
+        {
+          "id": "D",
+          "text": "x² − 7x + 10 = 0",
+          "whyWrong": "This has roots 2 and 5."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "B"
+        ]
+      },
+      "hints": [
+        "Use x² − (sum)x + product = 0.",
+        "Sum = −3, product = −10."
+      ],
+      "solution": "Sum = 2 + (−5) = −3; product = −10. So x² − (−3)x + (−10) = x² + 3x − 10 = 0.",
+      "difficulty": 2,
+      "expectedTimeSec": 50,
+      "cognitiveLevel": "UNDERSTAND"
+    },
+    {
+      "id": "q-math-07",
+      "version": 1,
+      "qtype": "NUMERIC",
+      "stem": "Find the positive value of k for which x² − kx + 16 = 0 has equal roots.",
+      "answerKey": {
+        "value": "8",
+        "absTol": "0.001"
+      },
+      "hints": [
+        "Set D = 0."
+      ],
+      "solution": "D = k² − 64 = 0 gives k = ±8; the positive value is 8.",
+      "difficulty": 2,
+      "expectedTimeSec": 45,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-math-08",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "The minimum value of x² − 6x + 10 for real x is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "10",
+          "whyWrong": "That is the value at x = 0, not the minimum."
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "3",
+          "whyWrong": "x = 3 is where the minimum occurs; the value there is 1."
+        },
+        {
+          "id": "D",
+          "text": "−1",
+          "whyWrong": "(x − 3)² + 1 is never less than 1."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "B"
+        ]
+      },
+      "hints": [
+        "Complete the square.",
+        "The minimum occurs at x = −b/(2a)."
+      ],
+      "solution": "x² − 6x + 10 = (x − 3)² + 1 ≥ 1, with equality at x = 3. The minimum value is 1.",
+      "difficulty": 2,
+      "expectedTimeSec": 50,
+      "cognitiveLevel": "UNDERSTAND"
+    },
+    {
+      "id": "q-math-09",
+      "version": 1,
+      "qtype": "NUMERIC",
+      "stem": "Find the larger root of x² − x − 12 = 0.",
+      "answerKey": {
+        "value": "4",
+        "absTol": "0.001"
+      },
+      "hints": [
+        "Look for two numbers with product −12 and sum −1."
+      ],
+      "solution": "x² − x − 12 = (x − 4)(x + 3), so the roots are 4 and −3. The larger is 4.",
+      "difficulty": 1,
+      "expectedTimeSec": 45,
+      "cognitiveLevel": "APPLY"
+    },
+    {
+      "id": "q-math-10",
+      "version": 1,
+      "qtype": "SINGLE",
+      "stem": "If a > 0 and b² − 4ac < 0, then for every real x the expression ax² + bx + c is:",
+      "options": [
+        {
+          "id": "A",
+          "text": "positive"
+        },
+        {
+          "id": "B",
+          "text": "negative",
+          "whyWrong": "An upward parabola that never touches the x-axis lies above it."
+        },
+        {
+          "id": "C",
+          "text": "zero for exactly one x",
+          "whyWrong": "That needs D = 0."
+        },
+        {
+          "id": "D",
+          "text": "sometimes positive and sometimes negative",
+          "whyWrong": "Changing sign would require crossing the x-axis, i.e. real roots."
+        }
+      ],
+      "answerKey": {
+        "correct": [
+          "A"
+        ]
+      },
+      "hints": [
+        "Sketch the parabola: which way does it open?",
+        "D < 0 means it never meets the x-axis."
+      ],
+      "solution": "With a > 0 the parabola opens upward, and with D < 0 it never meets the x-axis, so the expression is always positive.",
+      "difficulty": 3,
+      "expectedTimeSec": 60,
+      "cognitiveLevel": "ANALYSE"
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+[
+  {
+    "id": "JEE_ADVANCED-2026",
+    "examCode": "JEE_ADVANCED",
+    "editionYear": 2026,
+    "status": "DRAFT",
+    "label": "JEE (Advanced) 2026: rules extracted from the official 2026 brochure; human review pending. 2027 rules are not yet published.",
+    "sourceIds": [
+      "SRC-JEEADV-2026-IB",
+      "SRC-JEEADV-2026-HOME"
+    ],
+    "rules": {
+      "mode": "CBT",
+      "languages": [
+        "en",
+        "hi"
+      ],
+      "englishPrevails": true,
+      "papers": [
+        {
+          "id": "P1",
+          "durationMin": 180,
+          "sections": [
+            "PHYSICS",
+            "CHEMISTRY",
+            "MATHEMATICS"
+          ]
+        },
+        {
+          "id": "P2",
+          "durationMin": 180,
+          "sections": [
+            "PHYSICS",
+            "CHEMISTRY",
+            "MATHEMATICS"
+          ]
+        }
+      ],
+      "bothPapersCompulsory": true,
+      "questionTypesAndMarking": {
+        "status": "DISCLOSED_AT_EXAM",
+        "note": "Brochure clause 17: marking scheme is given in the instructions at the time of the exam and negative marks may apply to some questions. Enter per-paper schemes from each year's actual instructions; never reuse one fixed scheme."
+      },
+      "droppedQuestionPolicy": "Full marks to all candidates for a dropped question.",
+      "unattemptedReviewMarked": "Marked-for-review questions without an answer are not evaluated; answered + marked are evaluated.",
+      "timerEndsExam": true,
+      "aggregation": "Subject marks = Paper 1 part + Paper 2 part; aggregate = sum of Physics, Chemistry, Mathematics.",
+      "tieBreak": [
+        "Higher positive marks",
+        "Higher Mathematics marks",
+        "Higher Physics marks",
+        "Same rank"
+      ],
+      "rankListMinimumPercent": {
+        "CRL": {
+          "eachSubject": 10.0,
+          "aggregate": 35.0
+        },
+        "GEN-EWS": {
+          "eachSubject": 9.0,
+          "aggregate": 31.5
+        },
+        "OBC-NCL": {
+          "eachSubject": 9.0,
+          "aggregate": 31.5
+        },
+        "SC": {
+          "eachSubject": 5.0,
+          "aggregate": 17.5
+        },
+        "ST": {
+          "eachSubject": 5.0,
+          "aggregate": 17.5
+        },
+        "CRL-PwD": {
+          "eachSubject": 5.0,
+          "aggregate": 17.5
+        },
+        "preparatory": {
+          "eachSubject": 2.5,
+          "aggregate": 8.75
+        }
+      },
+      "compensatoryTimeMinutesPerPaper": {
+        "eligible": "PwD (>=40%) or <40% disability with difficulty in writing, with form",
+        "minutes": 60
+      },
+      "fieldVerification": "EXTRACTED_FROM_OFFICIAL_BROCHURE_PENDING_HUMAN_REVIEW"
+    }
+  },
+  {
+    "id": "NEET_UG-2026",
+    "examCode": "NEET_UG",
+    "editionYear": 2026,
+    "status": "DRAFT",
+    "label": "NEET (UG) 2026: DRAFT. Rules extracted from the official NTA bulletin text; human review pending. 2027 rules not published. Not an official simulation.",
+    "sourceIds": [
+      "SRC-NEET-2026-IB",
+      "SRC-NEET-2026-NMC",
+      "SRC-NEET-2026-PATTERN-SECONDARY"
+    ],
+    "rules": {
+      "mode": "PEN_AND_PAPER_OMR",
+      "sitting": "single day, single shift",
+      "durationMin": 180,
+      "sections": [
+        {
+          "subject": "PHYSICS",
+          "questions": 45,
+          "marks": 180
+        },
+        {
+          "subject": "CHEMISTRY",
+          "questions": 45,
+          "marks": 180
+        },
+        {
+          "subject": "BIOLOGY",
+          "questions": 90,
+          "marks": 360,
+          "note": "Botany & Zoology; the bulletin gives one combined count"
+        }
+      ],
+      "questionCount": 180,
+      "allCompulsory": true,
+      "maxMarks": 720,
+      "questionTypes": [
+        "SINGLE"
+      ],
+      "scheme": {
+        "id": "NEET_UG-2026-bulletin",
+        "label": "+4 correct / -1 incorrect / 0 unanswered (bulletin Ch.4 s.3)",
+        "rules": {
+          "SINGLE": {
+            "correct": "4",
+            "wrong": "-1",
+            "unanswered": "0"
+          }
+        }
+      },
+      "keyAnomalyPolicy": "More than one correct option: +4 to those marking any correct option. All options correct: +4 to all who attempted. No correct option / wrong / dropped question: +4 to all who appeared.",
+      "languages": 13,
+      "englishPrevails": true,
+      "compensatoryTime": "60 minutes for eligible PwD/PwBD candidates",
+      "qualifyingPercentile": {
+        "GEN_EWS": 50,
+        "SC_ST_OBC": 40,
+        "PwBD_GEN_EWS": 45,
+        "PwBD_SC_ST_OBC": 40
+      },
+      "tieBreak": [
+        "Biology marks",
+        "Chemistry marks",
+        "Physics marks",
+        "lower incorrect:correct ratio overall",
+        "... Biology",
+        "... Chemistry",
+        "... Physics",
+        "random process with independent expert committee"
+      ],
+      "events": [
+        "03 May 2026 exam followed by re-examination on 21 June 2026 (official public notices)"
+      ],
+      "fieldVerification": "EXTRACTED_FROM_OFFICIAL_BULLETIN_PENDING_HUMAN_REVIEW"
+    }
+  },
+  {
+    "id": "JEE_MAIN_P1-2026",
+    "examCode": "JEE_MAIN_P1",
+    "editionYear": 2026,
+    "status": "DRAFT",
+    "label": "JEE (Main) Paper 1 2026: DRAFT. Rules extracted from the official NTA bulletin text; human review pending. The 2027 bulletin is not yet published. Not an official simulation.",
+    "sourceIds": [
+      "SRC-JEEMAIN-2026-IB",
+      "SRC-JEEMAIN-2026-PATTERN-SECONDARY"
+    ],
+    "rules": {
+      "mode": "CBT",
+      "sessions": 2,
+      "durationMin": 180,
+      "durationMinPwDScribe": 240,
+      "sections": [
+        {
+          "subject": "MATHEMATICS",
+          "sectionA_MCQ": 20,
+          "sectionB_numerical": 5,
+          "marks": 100
+        },
+        {
+          "subject": "PHYSICS",
+          "sectionA_MCQ": 20,
+          "sectionB_numerical": 5,
+          "marks": 100
+        },
+        {
+          "subject": "CHEMISTRY",
+          "sectionA_MCQ": 20,
+          "sectionB_numerical": 5,
+          "marks": 100
+        }
+      ],
+      "questionCount": 75,
+      "maxMarks": 300,
+      "questionTypes": [
+        "SINGLE",
+        "NUMERIC"
+      ],
+      "numericAnswer": "integer entered on a virtual keypad; answer rounded off to the nearest integer",
+      "scheme": {
+        "id": "JEE_MAIN_P1-2026-bulletin",
+        "label": "+4 / -1 / 0 for MCQ and numerical (bulletin 2.4)",
+        "rules": {
+          "SINGLE": {
+            "correct": "4",
+            "wrong": "-1",
+            "unanswered": "0"
+          },
+          "NUMERIC": {
+            "correct": "4",
+            "wrong": "-1",
+            "unanswered": "0"
+          }
+        }
+      },
+      "keyAnomalyPolicy": "MCQ with more than one correct option: +4 to those marking any correct option; all correct: +4 to all who attempted; dropped: +4 to all in the shift.",
+      "scoreReporting": "NTA score = shift-wise percentile of the raw score to 7 decimals; best of the two session totals is used. The platform reports raw marks only and never estimates NTA scores or ranks.",
+      "tieBreak": [
+        "NTA score Mathematics",
+        "NTA score Physics",
+        "NTA score Chemistry",
+        "lower incorrect:correct ratio overall",
+        "... Mathematics",
+        "... Physics",
+        "... Chemistry",
+        "same rank"
+      ],
+      "advancedEligibility": "top 2,50,000 Paper 1 candidates (all categories), subject to other conditions",
+      "fieldVerification": "EXTRACTED_FROM_OFFICIAL_BULLETIN_PENDING_HUMAN_REVIEW"
+    }
+  }
+]
