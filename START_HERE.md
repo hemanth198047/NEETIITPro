@@ -28,7 +28,7 @@ The launcher checks your tools, **starts Docker Desktop if it is installed but n
 
 All of these call one launcher, `node scripts/run.mjs <command> [dev|staging|production]` (list of commands at the top of that file), so they behave the same everywhere.
 
-The first run takes a few minutes (it downloads the web libraries and, with Docker, PostgreSQL). Later runs take about half a minute. Running start again always replaces the running copy with a fresh build.
+The first run takes a few minutes (it downloads the web libraries and, with Docker, PostgreSQL). Later runs take about half a minute. Running start again always replaces the running copy with a fresh build. If a port is taken, the launcher uses the next free one and prints the address. In Docker Desktop the stacks appear as **neetiitpro-dev**, **neetiitpro-staging** and **neetiitpro-prod**.
 
 Open **http://localhost:8080** if the browser does not open by itself. Development accounts (password `NEETIITPro#Dev2026`): `student@demo.neetiitpro.local`, `parent@demo.neetiitpro.local`, `teacher@demo.neetiitpro.local`, `admin@demo.neetiitpro.local`, `author@neetiitpro.local`, `reviewer@neetiitpro.local`, `approver@neetiitpro.local`.
 
@@ -41,7 +41,7 @@ Open **http://localhost:8080** if the browser does not open by itself. Developme
 | "PostgreSQL is not running or not reachable" | Start the PostgreSQL service (Windows: Services -> postgresql-x64-16 -> Start), then run again |
 | It asks for a PostgreSQL administrator password | This only happens with your own PostgreSQL, when it cannot get in by itself. Type the password of the `postgres` user (typed characters show as `*`; empty is refused). If you did not install PostgreSQL yourself, press Ctrl+C and use Docker Desktop instead: then no password is ever needed |
 | It mentions a database or user from an older version | You have an old `.env` file in the project folder. The launcher now ignores such old values and says so; you can simply delete the `.env` file |
-| "Port 8080 is already used" | Close the other program, or create a file `.env` next to this one containing `PORT=8090` |
+| "Port 8080 is used by another program; using port 8082 instead" | Nothing to do: the launcher picked a free port and prints the address to open. It does the same for the dev database (5432), staging (8090) and Expo (8081), and remembers the choice in `.run/`. Only production cannot move: it needs ports 80 and 443 |
 | "The server did not become ready" | The launcher prints the last lines of `.run/backend.log`; send them to whoever is helping you |
 Create the database by hand instead (only if you prefer): in a PostgreSQL SQL window run `CREATE ROLE neetiitpro LOGIN PASSWORD 'neetiitpro_dev_only' CREATEDB; CREATE DATABASE neetiitpro OWNER neetiitpro; CREATE DATABASE neetiitpro_test OWNER neetiitpro;`.
 Settings (port, database, passwords) can be changed in a `.env` file; see `.env.example`.

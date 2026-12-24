@@ -30,6 +30,8 @@ All of these call one launcher, `node scripts/run.mjs <command> [dev|staging|pro
 
 **dev** runs, in order: tool check (JDK 21, Node 20) -> database (starts Docker Desktop and the `neetiitpro-db` container if needed) -> `java backend/Build.java` -> `npm ci` (only when the lock file changed) and `npm run build` in `frontend/web` -> starts the server from a private copy in `.run/runtime` -> waits for `/api/v1/ready` -> opens the browser. `--no-browser` and `--skip-web` are available; `node scripts/run.mjs build` compiles without starting.
 
+Docker project names are fixed: **neetiitpro-dev** (dev database), **neetiitpro-staging**, **neetiitpro-prod**. Before update 10 dev and production took their folder names ("infra", "prod"); the first start after the update backs up the old database, removes the old containers and copies each old volume into the new one. The old volumes are kept until you delete them (`docker volume rm infra_neetiitpro-pgdata`, `prod_pgdata`, `prod_caddy-data`, `prod_caddy-config`).
+
 **staging** and **production** run `docker compose up -d --build` on `infra/staging/docker-compose.staging.yml` or `infra/prod/docker-compose.prod.yml`, after creating the settings file with random secrets (a value already set is never changed; Docker gets only that file's settings, never your shell's). They wait until the app container is healthy and create the first accounts on an empty database. Production asks once for the site address, and backs up the database before every later start. `node scripts/run.mjs logs <env>` shows the server log; `create-admin production institute ...` adds an institute.
 
 ## 4. Sign in (development only)
@@ -75,7 +77,7 @@ Phase 8 adds: `MFA_ENCRYPTION_KEY` (required outside dev), `MFA_REQUIRED_FOR_PRI
 |---|---|
 | `connection refused` on 5432 | PostgreSQL not running. Unix: `sudo pg_ctlcluster 16 main start` (or `sudo systemctl start postgresql`). |
 | "Backend exited during startup" | `tail .run/backend.log`. A message about an exam profile means a VERIFIED profile's rules changed in the seed: create a new profile version instead. |
-| Port 8080 busy | set `PORT` in `.env`; `scripts/stop.sh` first. |
+| Port 8080 busy | Handled: the launcher uses the next free port (never 8081 or 8090) and prints the address; `.run/dev-port` remembers it for status, stop and the phone app. Same for the dev database (5432 -> 5433 and up, in `.run/dev-db-port`), staging (written into `staging.env`) and Expo. Production stops with a message, because it needs 80 and 443. |
 | Blank page at `/` | web not built: `cd frontend/web && npm run build`. |
 | Tests fail with `refusing to reset a non-test database` | intended safety guard; point `DB_URL` at a database whose name contains `test`. |
 | Login says too many failed attempts | wait 15 minutes. The limit is stored in the database (8 failures per email+address, 40 per address), so restarting does not reset it. |

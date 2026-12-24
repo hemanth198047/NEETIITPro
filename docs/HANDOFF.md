@@ -3,6 +3,9 @@
 ## Rename and launcher (read first)
 The project name is **NEETIITPro** (identifiers `neetiitpro`). Start everything with `node scripts/run.mjs start` (see `docs/RUNBOOK.md` section 3). Windows wrappers are untested here. Databases created under the previous project name are not used; old dumps are not compatible because migration text changed.
 
+## Update 10 in one line
+Compose projects are named in the files (`name:`); `adoptOldProject` in run.mjs moves pre-update-10 stacks ("infra", "prod") once. Ports: `portFree`/`findFreePort` in run.mjs; chosen dev ports live in `.run/dev-port` and `.run/dev-db-port`.
+
 ## Update 9 (scripts) in one paragraph
 Every start, stop and maintenance command goes through `scripts/run.mjs <command> [dev|staging|production]`; the `.cmd`, `.sh` and `.ps1` files only call it. Staging uses `infra/staging/docker-compose.staging.yml`, production `infra/prod/docker-compose.prod.yml`; their settings files are generated on the first start and are git-ignored. Docker Compose gets only the settings file's values (`composeEnv` in run.mjs), never the shell's. Never put a note after an empty setting in an env file (Docker reads it as the value).
 

@@ -23,13 +23,13 @@ public class DbSetup {
     if (user == null || pw == null || !IDENT.matcher(user).matches() || !IDENT.matcher(db).matches()) { System.err.println("Database and user names may contain only letters, digits and underscores"); System.exit(4); }
 
     if (mode.equals("check")) {
-      try (Connection c = DriverManager.getConnection(url, user, pw)) { System.out.println("OK: connected to " + db + " as " + user); return; }
+      try (Connection c = open(url, user, pw)) { System.out.println("OK: connected to " + db + " as " + user); return; }
       catch (SQLException e) { System.exit(classify(e)); }
     }
 
     if (mode.equals("reset")) {
       if (!db.equals("neetiitpro") && !db.equals("neetiitpro_test")) { System.err.println("Refusing to reset database " + db); System.exit(4); }
-      try (Connection c = DriverManager.getConnection(url, user, pw); Statement s = c.createStatement()) {
+      try (Connection c = open(url, user, pw); Statement s = c.createStatement()) {
         s.execute("DROP SCHEMA public CASCADE"); s.execute("CREATE SCHEMA public");
         System.out.println("Emptied database " + db); return;
       } catch (SQLException e) { System.exit(classify(e)); }
@@ -37,7 +37,7 @@ public class DbSetup {
 
     String admin = System.getenv("SETUP_ADMIN_USER"), adminPw = System.getenv("SETUP_ADMIN_PASSWORD");
     if (admin == null || adminPw == null) { System.err.println("Administrator credentials are required to provision"); System.exit(6); }
-    try (Connection c = DriverManager.getConnection("jdbc:postgresql://" + host + ":" + port + "/postgres", admin, adminPw); Statement s = c.createStatement()) {
+    try (Connection c = open("jdbc:postgresql://" + host + ":" + port + "/postgres", admin, adminPw); Statement s = c.createStatement()) {
       boolean role = exists(c, "SELECT 1 FROM pg_roles WHERE rolname = ?", user);
       String quotedPw = "'" + pw.replace("'", "''") + "'";
       s.execute((role ? "ALTER ROLE \"" + user + "\" WITH LOGIN CREATEDB PASSWORD " : "CREATE ROLE \"" + user + "\" LOGIN CREATEDB PASSWORD ") + quotedPw);
@@ -52,6 +52,14 @@ public class DbSetup {
       System.err.println("Could not provision: " + e.getMessage());
       System.exit(st.startsWith("28") ? 6 : classify(e));
     }
+  }
+
+  /** Connects with timeouts, so a program on the port that is not PostgreSQL cannot make the launcher wait forever. */
+  static Connection open(String url, String user, String pw) throws SQLException {
+    java.util.Properties p = new java.util.Properties();
+    p.setProperty("user", user); p.setProperty("password", pw);
+    p.setProperty("connectTimeout", "5"); p.setProperty("loginTimeout", "10"); p.setProperty("socketTimeout", "20");
+    return DriverManager.getConnection(url, p);
   }
 
   static boolean exists(Connection c, String sql, String arg) throws SQLException {

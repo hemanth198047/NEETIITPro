@@ -4,6 +4,8 @@
 #   ./scripts/stop.sh production
 # The launcher creates infra/prod/prod.env (random secrets; never commit it), backs up before each later start,
 # runs "docker compose ... up -d --build", waits for the health check and creates the first platform administrator.
+# Fixed project name ("neetiitpro-prod"), so containers, network and volumes do not take the folder name "prod".
+name: neetiitpro-prod
 services:
   db:
     image: postgres:16

@@ -1,4 +1,7 @@
-# Local PostgreSQL for development only. NOT executed in the build sandbox (no Docker there) - if it fails, use the manual steps in START_HERE.md.
+# Local PostgreSQL for development only. Started and stopped by the launcher (START.cmd / ./scripts/start.sh).
+# Project name is fixed, so Docker Desktop shows "neetiitpro-dev" (not the folder name "infra").
+# DEV_DB_PORT: the launcher picks another free port when 5432 is taken and remembers it in .run/dev-db-port.
+name: neetiitpro-dev
 services:
   db:
     image: postgres:16
@@ -8,9 +11,9 @@ services:
       POSTGRES_PASSWORD: neetiitpro_dev_only
       POSTGRES_DB: neetiitpro
     ports:
-      - "5432:5432"
+      - "${DEV_DB_PORT:-5432}:5432"
     volumes:
-      - neetiitpro-pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql/data
       - ./initdb:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U neetiitpro -d neetiitpro"]
@@ -18,4 +21,4 @@ services:
       timeout: 3s
       retries: 10
 volumes:
-  neetiitpro-pgdata:
+  pgdata:

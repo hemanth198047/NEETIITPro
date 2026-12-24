@@ -29,6 +29,7 @@ import { spawn, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
+import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import readline from "node:readline";
@@ -73,8 +74,37 @@ const STALE_KEYS = ["DB_URL", "DB_USER", "DB_PASSWORD"].filter((k) => OLD_NAME.t
 if (STALE_KEYS.length) { for (const k of ["DB_URL", "DB_USER", "DB_PASSWORD"]) ENV[k] = DEFAULTS[k]; }
 ENV.SEED_DIR = ENV.SEED_DIR || path.join(ROOT, "content", "seed");
 ENV.WEB_DIST = ENV.WEB_DIST || path.join(ROOT, "frontend", "web", "dist");
-const PORT = Number(ENV.PORT);
-const BASE = `http://localhost:${PORT}`;
+// Ports. A busy port is replaced by the next free one, and the choice is remembered in .run so that status, stop and
+// the phone app find the server again. Expo uses 8081 and staging 8090, so dev never takes those.
+const DEV_PORT_FILE = path.join(RUN_DIR, "dev-port"), DEV_DB_PORT_FILE = path.join(RUN_DIR, "dev-db-port");
+const readNum = (f) => { try { const n = Number(fs.readFileSync(f, "utf8").trim()); return Number.isInteger(n) && n > 0 && n < 65536 ? n : null; } catch { return null; } };
+const userDbUrl = STALE_KEYS.length ? undefined : (process.env.DB_URL ?? readDotEnv().DB_URL);
+const DB_URL_SET = Boolean(userDbUrl) && userDbUrl !== DEFAULTS.DB_URL; // the default URL may move to another port; one the user chose never does
+let DEV_DB_PORT = readNum(DEV_DB_PORT_FILE) ?? 5432;
+function setDbPort(p) { DEV_DB_PORT = p; ENV.DEV_DB_PORT = String(p); if (!DB_URL_SET) ENV.DB_URL = `jdbc:postgresql://localhost:${p}/neetiitpro`; fs.writeFileSync(DEV_DB_PORT_FILE, String(p)); }
+ENV.DEV_DB_PORT = String(DEV_DB_PORT);
+if (!DB_URL_SET) ENV.DB_URL = `jdbc:postgresql://localhost:${DEV_DB_PORT}/neetiitpro`;
+const CONFIGURED_PORT = Number(ENV.PORT);
+const runningPid = (() => { try { const p = Number(fs.readFileSync(PID_FILE, "utf8").trim()); process.kill(p, 0); return p; } catch { return null; } })();
+let PORT = (runningPid && readNum(DEV_PORT_FILE)) || CONFIGURED_PORT;
+let BASE = `http://localhost:${PORT}`;
+function setPort(p) { PORT = p; BASE = `http://localhost:${p}`; ENV.PORT = String(p); }
+const RESERVED = [5432, 8081, 8090]; // dev database, Expo, staging
+
+/** True when nothing listens on the port (IPv4 and IPv6). "Access denied" counts as busy unless allowDenied (ports below 1024 on Linux). */
+async function portFree(port, allowDenied = false) {
+  const tryHost = (host) => new Promise((resolve) => {
+    const srv = net.createServer();
+    srv.once("error", (e) => resolve(e.code === "EADDRINUSE" ? false : e.code === "EACCES" ? allowDenied : true)); // no IPv6 on this machine: not busy
+    srv.once("listening", () => srv.close(() => resolve(true)));
+    srv.listen({ port, host, exclusive: true });
+  });
+  return (await tryHost("0.0.0.0")) && (await tryHost("::"));
+}
+async function findFreePort(start, avoid = []) {
+  for (let p = start; p < start + 200 && p < 65536; p++) if (!avoid.includes(p) && !RESERVED.includes(p) && (await portFree(p))) return p;
+  return null;
+}
 const DB_NAME = () => ENV.DB_URL.split("/").pop();
 
 // ------------------------------------------------------------------ small helpers
@@ -257,6 +287,13 @@ async function prepareEnvFile(env) {
   return cur();
 }
 
+/** Changes one setting in a stack's env file (the line is replaced, the rest of the file is kept). */
+function setStackSetting(env, key, value) {
+  const f = STACKS[env].envFile; let t = fs.readFileSync(f, "utf8");
+  const re = new RegExp(`^(\\s*${key}\\s*=).*$`, "m");
+  t = re.test(t) ? t.replace(re, `${key}=${value}`) : t.replace(/\n?$/, `\n${key}=${value}\n`);
+  writePrivate(f, t);
+}
 const containerId = (env, service) => composeCapture(env, ["ps", "-q", service]).stdout.split(/\s+/)[0] || "";
 const health = (id) => (id ? capture("docker", ["inspect", "-f", "{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}", id]).stdout : "");
 function userCount(env) {
@@ -280,6 +317,22 @@ async function startStack(env) {
   head("Preparing settings");
   const settings = await prepareEnvFile(env);
   if (composeCapture(env, ["config", "-q"]).code !== 0) fail("The compose file or settings are not valid:\n" + composeCapture(env, ["config", "-q"]).out);
+  if (env === "production") adoptOldProd();
+  if (env === "staging" && !containerId(env, "app")) {
+    const want = Number(settings.STAGING_PORT || 8090);
+    if (!(await portFree(want))) {
+      const p = await findFreePort(want + 1, [8080, 8081, PORT]);
+      if (!p) fail(`Port ${want} and the ports after it are in use.`);
+      say(`  Port ${want} is used by another program; staging will use port ${p} (saved in infra/staging/staging.env).`);
+      setStackSetting(env, "STAGING_PORT", String(p));
+      if (/^http:\/\/localhost:\d+\/?$/.test(settings.PUBLIC_URL ?? "")) setStackSetting(env, "PUBLIC_URL", `http://localhost:${p}`);
+      Object.assign(settings, stackEnv(env));
+    }
+  }
+  if (env === "production" && !containerId(env, "caddy")) {
+    for (const p of [80, 443]) if (!(await portFree(p, true))) fail(`Port ${p} is used by another program (often a web server such as IIS, Apache or nginx).`,
+      "Production must use ports 80 and 443: browsers expect HTTPS there and the certificate is issued for them. Stop that program, then run this again.");
+  }
   if (env === "production") {
     const users = containerId(env, "db") && health(containerId(env, "db")) === "healthy" ? userCount(env) : null;
     if (users) { say("  Existing data found: taking a backup before the upgrade."); await backup(env); }
@@ -354,27 +407,98 @@ function dbTool(mode, extraEnv = {}) {
 const target = () => `database "${DB_NAME()}" on ${ENV.DB_URL.replace(/^jdbc:postgresql:\/\//, "").split("/")[0]} as user "${ENV.DB_USER}"`;
 const notUp = (r) => r.code === 2 || (r.code === 5 && /starting up|shutting down|reset/i.test(r.out));
 const DEV_COMPOSE = path.join(ROOT, "infra", "docker-compose.yml");
+
+/**
+ * Before update 10 the dev and production stacks took their folder names as Docker project names ("infra", "prod").
+ * They are now "neetiitpro-dev" and "neetiitpro-prod". Once, this removes the old containers (and network) and copies
+ * each old data volume into the new one. The old volumes are kept, so nothing can be lost; the user may delete them later.
+ */
+function adoptOldProject({ oldProject, configFile, composeCmd, volumes, label }) {
+  const mine = capture("docker", ["ps", "-a", "--filter", `label=com.docker.compose.project=${oldProject}`, "--format", '{{.ID}} {{.Label "com.docker.compose.project.config_files"}}'])
+    .stdout.split(/\r?\n/).filter((l) => l.trim() && l.replace(/\\/g, "/").includes(configFile));
+  const exists = (v) => capture("docker", ["volume", "inspect", v]).code === 0;
+  const copy = volumes.filter(([o, n]) => exists(o) && !exists(n));
+  if (!mine.length && !copy.length) return;
+  say(`  Renaming the Docker project "${oldProject}" to "${label}" (your data is kept)...`);
+  const oldDb = capture("docker", ["ps", "--filter", `label=com.docker.compose.project=${oldProject}`, "--filter", "label=com.docker.compose.service=db", "--format", "{{.ID}}"]).stdout.split(/\s+/)[0];
+  if (oldDb) { // a backup from the old container first, so the rename is never the only copy
+    fs.mkdirSync(path.join(ROOT, "backups"), { recursive: true });
+    const out = path.join(ROOT, "backups", `${label}-before-rename-${stamp()}.dump`);
+    const fd = fs.openSync(out, "w", 0o600);
+    const r = spawnSync("docker", ["exec", oldDb, "pg_dump", "-U", "neetiitpro", "-Fc", "neetiitpro"], { stdio: ["ignore", fd, "pipe"] });
+    fs.closeSync(fd);
+    if (r.status !== 0 || fs.statSync(out).size === 0) { fs.rmSync(out, { force: true }); fail(`Could not back up the old "${oldProject}" database before renaming it.`, String(r.stderr ?? "") + "\nNothing was changed."); }
+    say(`  Backup of the old database: ${path.relative(ROOT, out)}`);
+  }
+  if (mine.length) { const r = composeCmd(["-p", oldProject, "down"]); if (r !== 0) fail(`Could not remove the old "${oldProject}" containers.`, `Remove them in Docker Desktop (project "${oldProject}"), then run this again. Their data volumes are not touched.`); }
+  for (const [o, n] of copy) {
+    const vol = n.slice(label.length + 1);
+    if (capture("docker", ["volume", "create", "--label", `com.docker.compose.project=${label}`, "--label", `com.docker.compose.volume=${vol}`, n]).code !== 0) fail(`Could not create the volume ${n}.`);
+    const r = capture("docker", ["run", "--rm", "-v", `${o}:/from:ro`, "-v", `${n}:/to`, "--entrypoint", "sh", "postgres:16", "-c", "cp -a /from/. /to/"]);
+    if (r.code !== 0) { capture("docker", ["volume", "rm", n]); fail(`Could not copy the data from ${o} to ${n}:\n${r.out}`, "Nothing was deleted. Run this again, or ask for help with that message."); }
+    say(`  Copied ${o} -> ${n}. The old volume is kept; delete it once everything looks right: docker volume rm ${o}`);
+  }
+}
+const adoptOldDev = () => adoptOldProject({ oldProject: "infra", configFile: "infra/docker-compose.yml", label: "neetiitpro-dev",
+  volumes: [["infra_neetiitpro-pgdata", "neetiitpro-dev_pgdata"]], composeCmd: (a) => run("docker", ["compose", ...a.slice(0, 2), "-f", DEV_COMPOSE, ...a.slice(2)]) });
+const adoptOldProd = () => adoptOldProject({ oldProject: "prod", configFile: "docker-compose.prod.yml", label: "neetiitpro-prod",
+  volumes: ["pgdata", "caddy-data", "caddy-config"].map((v) => [`prod_${v}`, `neetiitpro-prod_${v}`]), composeCmd: (a) => run("docker", ["compose", ...a.slice(0, 2), ...composeArgs("production", a.slice(2)).slice(1)], { env: composeEnv("production") }) });
+
+/** Starts the dev database container. When its port is taken by another program, it moves to the next free port (remembered). */
+async function startDevDb() {
+  adoptOldDev();
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (!DB_URL_SET && !devDbContainer() && !(await portFree(DEV_DB_PORT))) {
+      const p = await findFreePort(DEV_DB_PORT === 5432 ? 5433 : DEV_DB_PORT + 1, [8080, PORT]);
+      if (!p) fail("No free port was found for the dev database.");
+      say(`  Port ${DEV_DB_PORT} is used by another program; the dev database will use port ${p} instead.`);
+      setDbPort(p);
+    }
+    const r = spawnSync("docker", ["compose", "-f", DEV_COMPOSE, "up", "-d", "--wait"], { cwd: ROOT, env: ENV, encoding: "utf8" });
+    const out = ((r.stdout ?? "") + (r.stderr ?? "")).trim();
+    if (r.status === 0) { if (!fs.existsSync(DEV_DB_PORT_FILE)) fs.writeFileSync(DEV_DB_PORT_FILE, String(DEV_DB_PORT)); return; }
+    if (!DB_URL_SET && /already allocated|address already in use|ports are not available|bind/i.test(out) && attempt === 0) {
+      capture("docker", ["compose", "-f", DEV_COMPOSE, "rm", "-f", "-s"]);
+      const p = await findFreePort(DEV_DB_PORT + 1, [8080, PORT]);
+      if (!p) break;
+      say(`  Port ${DEV_DB_PORT} is used by another program; the dev database will use port ${p} instead.`);
+      setDbPort(p); continue;
+    }
+    const logs = capture("docker", ["logs", "--tail", "20", "neetiitpro-db"]).out;
+    fail("Docker could not start PostgreSQL.\n" + out, logs ? "Last lines of the database container's log:\n" + logs : undefined);
+  }
+  fail("Docker could not start PostgreSQL: no free port was found.");
+}
 function devDbContainer() { if (!dockerInstalled() || !engineUp()) return false; const r = capture("docker", ["ps", "--filter", "name=^neetiitpro-db$", "--format", "{{.Names}}"]); return r.out.split(/\s+/).includes("neetiitpro-db"); }
 
 async function ensureDatabase() {
   head("Preparing the database");
   if (STALE_KEYS.length) say(`  Note: your .env (or environment) still used the previous project name for ${STALE_KEYS.join(", ")}. Ignoring it and using the NEETIITPro defaults. You can delete the old .env file.`);
+  if (!DB_URL_SET && dockerInstalled() && engineUp()) adoptOldDev(); // before the first check: an old "infra" container may still be running
   say(`  Using ${target()}`);
   let r = dbTool("check");
   if (notUp(r)) {
-    const local = /^jdbc:postgresql:\/\/(localhost|127\.0\.0\.1)(:5432)?\//.test(ENV.DB_URL);
-    if (local && (await ensureDocker(false, "for the dev database"))) {
+    if (!DB_URL_SET && (await ensureDocker(false, "for the dev database"))) {
       say("  PostgreSQL is not running; starting it with Docker (infra/docker-compose.yml). The first time this downloads PostgreSQL, so please wait...");
-      if (run("docker", ["compose", "-f", DEV_COMPOSE, "up", "-d", "--wait"]) !== 0) {
-        const logs = capture("docker", ["logs", "--tail", "20", "neetiitpro-db"]).out;
-        fail("Docker could not start PostgreSQL.", (logs ? "Last lines of the database container's log:\n" + logs + "\n" : "") + "If port 5432 is used by another PostgreSQL, stop that one, or point DB_URL in .env at it.");
-      }
+      const before = DEV_DB_PORT; await startDevDb();
+      if (DEV_DB_PORT !== before) say(`  Using ${target()}`);
     }
     for (let i = 0; i < 45 && notUp((r = dbTool("check"))); i++) { if (i === 0) say("  Waiting for PostgreSQL to accept connections..."); await sleep(2000); }
     if (notUp(r) && dockerInstalled() && !engineUp()) fail("PostgreSQL is not running, and Docker is installed but its engine is not running.",
       IS_WIN || process.platform === "darwin" ? "Open Docker Desktop, wait until it says it is running, then run this again." : "Start Docker (for example: sudo systemctl start docker), then run this again.");
     if (notUp(r)) fail("PostgreSQL is not running or not reachable at " + ENV.DB_URL.replace(/\/[^/]*$/, "") + ".",
       "Easiest: install Docker Desktop and run this again; it starts PostgreSQL for you and no password is needed.\nOr install PostgreSQL 16 (https://www.postgresql.org/download/), start its service, then run this again.");
+  }
+  // Another PostgreSQL (for example one installed on this computer) answers on the port but has no NEETIITPro database:
+  // rather than asking for its administrator password, run NEETIITPro's own database in Docker on a free port.
+  if ((r.code === 3 || (r.code === 5 && !notUp(r))) && !DB_URL_SET && !devDbContainer() && dockerInstalled() && (await ensureDocker(false, "for the dev database"))) {
+    const p = await findFreePort(DEV_DB_PORT === 5432 ? 5433 : DEV_DB_PORT + 1, [8080, PORT]);
+    if (p) {
+      say(`  Port ${DEV_DB_PORT} is used by ${r.code === 3 ? "another PostgreSQL without the NEETIITPro database" : "another program"}. Starting NEETIITPro's own database in Docker on port ${p} instead (no password needed).`);
+      setDbPort(p); await startDevDb();
+      for (let i = 0; i < 45 && notUp((r = dbTool("check"))); i++) await sleep(2000);
+      say(`  Using ${target()}`);
+    }
   }
   if (r.code === 3) {
     say(`  The role "${ENV.DB_USER}" or the database does not exist yet; creating it now.`);
@@ -450,9 +574,19 @@ async function stopDev(quiet = false) {
 
 async function startBackend() {
   head("Starting NEETIITPro");
-  await stopDev(true); // a fresh start always replaces a running copy, so the new build is what runs
-  const other = await httpGet(`${BASE}/api/v1/health`);
-  if (other) fail(`Port ${PORT} is already used by another program.`, `Close it, or set PORT=<another number> in a file named .env in ${ROOT}, then run this again.`);
+  const wasRunning = await stopDev(true); // a fresh start always replaces a running copy, so the new build is what runs
+  setPort(CONFIGURED_PORT);
+  let free = await portFree(PORT);
+  for (let i = 0; i < 8 && !free && wasRunning; i++) { await sleep(500); free = await portFree(PORT); } // the copy just stopped may take a moment to let go
+  if (!free) {
+    const other = (await httpGet(`${BASE}/api/v1/health`))?.body?.includes('"version"') ? "another NEETIITPro (staging, or a copy in another folder)" : "another program";
+    const p = await findFreePort(PORT + 1);
+    if (!p) fail(`Port ${PORT} and the 200 ports after it are in use.`, "Set PORT=<a free port> in a file named .env in " + ROOT + ", then run this again.");
+    say(`  Port ${PORT} is used by ${other}; using port ${p} instead.`);
+    setPort(p);
+  }
+  fs.writeFileSync(DEV_PORT_FILE, String(PORT));
+  if (!ENV.PUBLIC_URL || /^http:\/\/localhost:\d+\/?$/.test(ENV.PUBLIC_URL)) ENV.PUBLIC_URL = BASE; // password-reset links point at the port actually used
   // run from a private copy so rebuilding never touches the files of a running server (Windows locks them)
   const rt = path.join(RUN_DIR, "runtime"); fs.rmSync(rt, { recursive: true, force: true });
   fs.cpSync(path.join(ROOT, "backend", "build", "classes"), path.join(rt, "classes"), { recursive: true });
@@ -521,7 +655,9 @@ async function startMobile() {
   say("  On the phone: install \"Expo Go\", then scan the QR code below. (Android emulator: press a.)");
   if (IS_WIN) say("  If Windows asks whether Java may use the network, allow it on private networks; otherwise the phone cannot reach the server.");
   say("  Press Ctrl+C to stop Expo. The server keeps running (STOP.cmd or ./scripts/stop.sh stops it).\n");
-  process.exit(run("npx", ["expo", "start"], { cwd: dir, env: { ...ENV, EXPO_PUBLIC_API_URL: api } }));
+  let metro = 8081;
+  if (!(await portFree(metro))) { metro = await findFreePort(8082, [PORT]); if (!metro) fail("No free port was found for Expo."); say(`  Port 8081 is in use; Expo will use port ${metro}.`); }
+  process.exit(run("npx", ["expo", "start", "--port", String(metro)], { cwd: dir, env: { ...ENV, EXPO_PUBLIC_API_URL: api } }));
 }
 
 // ------------------------------------------------------------------ backup / restore / reset
@@ -621,7 +757,7 @@ async function main() {
       const env = envArg(1);
       if (env === "dev") {
         await stopDev();
-        if (flag("all") && devDbContainer()) { run("docker", ["compose", "-f", DEV_COMPOSE, "stop"]); say("Stopped the dev database container (data kept)."); }
+        if (flag("all") && devDbContainer()) { capture("docker", ["stop", "neetiitpro-db"]); say("Stopped the dev database container (data kept)."); }
         return;
       }
       if (!fs.existsSync(STACKS[env].envFile)) { say(`NEETIITPro ${env} was never started on this machine.`); return; }
