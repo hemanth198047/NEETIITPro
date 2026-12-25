@@ -3,7 +3,7 @@
  * NEETIITPro launcher: one command per environment. It builds everything that is needed and starts the application.
  *
  *   node scripts/run.mjs start   [dev|staging|production]   build and start (dev is the default)
- *   node scripts/run.mjs stop    [dev|staging|production]   stop (data is kept). dev: --all also stops the dev database container
+ *   node scripts/run.mjs stop    [dev|staging|production]   stop (data is kept). dev: stops the server and the database container (--keep-db keeps the database running)
  *   node scripts/run.mjs restart [dev|staging|production]
  *   node scripts/run.mjs status  [dev|staging|production]   running? healthy? (exit code 0 only when ready)
  *   node scripts/run.mjs logs    [dev|staging|production]   the last lines of the server log
@@ -21,7 +21,7 @@
  *            infra/prod/prod.env on the first start; only the site address is asked once (or pass --site=app.example.in).
  *            Starting production is the owner's decision: do not run it without the owner's authorisation.
  *
- * Options: --no-browser (or NO_BROWSER=1), --skip-web, --all, --site=<host>, --admin-email=<email>, --target=<scratch db>,
+ * Options: --no-browser (or NO_BROWSER=1), --skip-web, --keep-db, --site=<host>, --admin-email=<email>, --target=<scratch db>,
  *          --confirm=<database or environment name> (for reset-db without a prompt). Works the same on Windows, macOS and Linux.
  * Dev settings come from the environment, then a .env file, then defaults (see .env.example).
  */
@@ -637,14 +637,43 @@ function buildWeb() {
 }
 
 // ------------------------------------------------------------------ dev: 5. start
+/** The process listening on a local TCP port, or null. Used when the pid file is missing (a server started by an older
+ *  launcher, from another window, or after .run was cleared) so that stop can still find it. */
+function pidOnPort(port) {
+  if (IS_WIN) {
+    const r = capture("netstat", ["-ano", "-p", "TCP"]);
+    for (const line of r.out.split(/\r?\n/)) {
+      const m = line.trim().split(/\s+/);
+      // the state word is translated on some Windows versions, so a listening socket is also recognised by its foreign address ":0"
+      if (m.length >= 5 && (/LISTENING/i.test(m[3]) || /:0$/.test(m[2])) && m[1].endsWith(":" + port)) { const pid = Number(m[4]); if (pid > 0) return pid; }
+    }
+    return null;
+  }
+  const r = capture("lsof", ["-t", "-iTCP:" + port, "-sTCP:LISTEN"]);
+  const pid = Number((r.out || "").trim().split(/\s+/)[0]);
+  return pid > 0 ? pid : null;
+}
+
 async function stopDev(quiet = false) {
-  const pid = readPid();
-  if (!pid || !pidAlive(pid)) { fs.rmSync(PID_FILE, { force: true }); if (!quiet) say("NEETIITPro (dev) is not running."); return false; }
+  let pid = readPid();
+  if (!pid || !pidAlive(pid)) {
+    fs.rmSync(PID_FILE, { force: true });
+    pid = null;
+    // no pid file: look for a NEETIITPro server on the dev port anyway (only one that answers as NEETIITPro is stopped)
+    let port = CONFIGURED_PORT; try { port = Number(fs.readFileSync(DEV_PORT_FILE, "utf8").trim()) || port; } catch { /* default port */ }
+    const h = await httpGet(`http://localhost:${port}/api/v1/health`);
+    if (h?.body?.includes('"version"')) {
+      pid = pidOnPort(port);
+      if (pid && !quiet) say(`Found the NEETIITPro (dev) server on port ${port} (process ${pid}) without a launcher record; stopping it.`);
+      if (!pid && !quiet) say(`A NEETIITPro server answers on port ${port}, but its process could not be found. If it runs in Docker, stop it with: node scripts/run.mjs stop staging`);
+    }
+    if (!pid) { if (!quiet) say("The NEETIITPro (dev) server was not running."); return false; }
+  }
   killTree(pid);
   for (let i = 0; i < 40 && pidAlive(pid); i++) await sleep(250);
   if (pidAlive(pid)) { try { process.kill(pid, "SIGKILL"); } catch { /* ignore */ } }
   fs.rmSync(PID_FILE, { force: true });
-  if (!quiet) say("Stopped NEETIITPro (dev).");
+  if (!quiet) say("Stopped the NEETIITPro (dev) server.");
   return true;
 }
 
@@ -832,8 +861,15 @@ async function main() {
     case "stop": {
       const env = envArg(1);
       if (env === "dev") {
+        // dev = a Java server on this computer + the database container neetiitpro-db (Docker project neetiitpro-dev).
+        // Stop stops both; --keep-db leaves the database running (faster next start). --all is still accepted.
         await stopDev();
-        if (flag("all") && devDbContainer()) { capture("docker", ["stop", "neetiitpro-db"]); say("Stopped the dev database container (data kept)."); }
+        if (flag("keep-db")) { if (devDbContainer()) say("The dev database container neetiitpro-db keeps running (--keep-db)."); return; }
+        if (devDbContainer()) {
+          if (capture("docker", ["stop", "neetiitpro-db"]).code !== 0) fail("Could not stop the dev database container neetiitpro-db.", "Stop it in Docker Desktop, or run: docker stop neetiitpro-db");
+          say("Stopped the dev database container neetiitpro-db (data kept).");
+        } else say("The dev database container was not running.");
+        say("NEETIITPro (dev) is stopped. Start again with START.cmd (or: node scripts/run.mjs start).");
         return;
       }
       if (!fs.existsSync(STACKS[env].envFile)) { say(`NEETIITPro ${env} was never started on this machine.`); return; }

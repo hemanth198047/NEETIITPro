@@ -19,7 +19,7 @@ You normally do nothing: `node scripts/run.mjs start` checks the database. If Po
 | What | Windows (double-click, or run in the project folder) | macOS / Linux |
 |---|---|---|
 | **Start on this computer** (dev) | **START.cmd** | `./scripts/start.sh` |
-| Stop it | **STOP.cmd** (`STOP.cmd --all` also stops the dev database container) | `./scripts/stop.sh` (`--all`) |
+| Stop it | **STOP.cmd** (stops the server and the dev database container; `--keep-db` leaves the database running) | `./scripts/stop.sh` (`--keep-db`) |
 | **Phone app** (Expo Go on a phone on the same Wi-Fi) | **START-MOBILE.cmd** | `./scripts/mobile.sh` |
 | **Staging** on this computer (production image and settings, in Docker) | **START-STAGING.cmd** / **STOP-STAGING.cmd** | `./scripts/start.sh staging` / `./scripts/stop.sh staging` |
 | **Production** (a Linux server with Docker; the owner's decision) | - | `./scripts/start.sh production` / `./scripts/stop.sh production` |
@@ -39,7 +39,7 @@ Open http://localhost:8080. Password for every demo account: `NEETIITPro#Dev2026
 `student@demo.neetiitpro.local`, `student2@demo.neetiitpro.local` (used by tests), `parent@demo.neetiitpro.local`, `teacher@demo.neetiitpro.local`, `admin@demo.neetiitpro.local`, `author@neetiitpro.local`, `reviewer@neetiitpro.local`, `approver@neetiitpro.local`, `student@north.neetiitpro.local` and `parent@north.neetiitpro.local` (second institute, for isolation tests), `platform.admin@neetiitpro.local`. These are created only when `APP_ENV=dev`.
 
 ## 5. Stop
-`STOP.cmd` / `./scripts/stop.sh [staging|production]`. Dev stops only the process in `.run/backend.pid` (`--all` also stops the dev database container); staging and production stop their containers and keep the data. Dev log: `.run/backend.log` (JSON lines, secrets redacted).
+`STOP.cmd` / `./scripts/stop.sh [staging|production]`. Dev stops the server (from `.run/backend.pid`, or the process on the dev port if that file is missing) and the database container `neetiitpro-db` (`--keep-db` leaves it running); staging and production stop their containers and keep the data. Dev log: `.run/backend.log` (JSON lines, secrets redacted).
 
 ## 6. Reset data (destructive)
 `./scripts/reset-dev-db.sh` (or `.ps1`) empties the dev database after you type its name; the next start re-migrates and re-seeds. It refuses unless `APP_ENV=dev` and the database is `neetiitpro` or `neetiitpro_test`. `reset-dev-db.sh staging` deletes the staging database volume (type `staging`). Production is always refused.
