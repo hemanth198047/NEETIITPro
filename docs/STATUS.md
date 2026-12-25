@@ -2,6 +2,12 @@
 
 **Tests on the final build of update 11 (fresh databases):** backend 267/267; browser 52/52; web typecheck; API contract 351/351; design tokens and generated content up to date. (Update 8 also ran: mobile equation parser 3/3, mobile typecheck, Android and iOS bundles; the phone app is not redesigned yet, so these were not re-run.) **Not run:** any phone, real AI, real email, ClamAV or OCR, screen readers. NEETIITPro is still **not ready to launch** for the reasons under "What only people, accounts or devices can do now".
 
+## Fix (25 Dec): source monitor "Could not fetch"
+- Two official documents had moved (HTTP 404): the NEET (UG) 2026 syllabus now points at the NTA-hosted copy of the same NMC notice, and the JEE (Advanced) 2026 brochure at `IBEnglish_2026_1.pdf`. The seed now updates a source's address in existing databases.
+- The coaching site answered 503 to the monitor's robot name: requests now use ordinary browser headers (still naming the monitor), HTTP/1.1, and three tries for busy servers (429/502/503/504). Messages say what happened (moved, refused, busy) instead of `IllegalStateException`.
+- Bug fixed: every restart wiped each source's fingerprint and a reviewer's verification, so the monitor kept reporting "First check" and could never report a change. Now they are kept unless the source moves to a new address.
+- Tested: SourceMonitorIT (fake server: retry, 404, 403, browser headers; seed reload keeps and resets correctly); backend 269/269. Not tested: the real sites (blocked from the build machine).
+
 ## Fix (25 Dec): `stop` in development now stops the database container too
 In development the app runs on the PC and only the database runs in Docker (`neetiitpro-db`, project `neetiitpro-dev`). `stop` used to stop only the app and said "not running" when the app had already exited, leaving the database container up. Now `stop` stops the app (also when the launcher's record of it is missing: it finds the NEETIITPro server on the dev port) and then the database container, keeping the data; `--keep-db` leaves the database running. Tested here on Linux with Docker (normal stop, lost record, `--keep-db`, only the database running); not run on Windows (the Windows lookup uses `netstat -ano`).
 

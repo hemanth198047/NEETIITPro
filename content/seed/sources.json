@@ -2,15 +2,15 @@
   {
     "id": "SRC-JEEADV-2026-IB",
     "title": "JEE (Advanced) 2026 Information Brochure (English)",
-    "url": "https://jeeadv.ac.in/documents/IBEnglish_2026.pdf",
+    "url": "https://jeeadv.ac.in/documents/IBEnglish_2026_1.pdf",
     "publisher": "IIT Roorkee, Organizing Institute, JEE (Advanced) 2026 (under JAB 2026)",
     "examCode": "JEE_ADVANCED",
     "editionYear": 2026,
-    "retrievedOn": "2026-10-02",
+    "retrievedOn": "2026-12-25",
     "sha256": null,
     "retrievalStatus": "RETRIEVED_PARTIAL",
     "verificationStatus": "PARTIAL_OFFICIAL",
-    "extractionNotes": "Text extracted via web fetch tool (PDF text mode). Clauses 8-23 and Annexure-I Chemistry and Mathematics syllabi read in full; Physics syllabus text truncated after the 'Electricity and Magnetism' heading. SHA-256 not computed: the build sandbox cannot download the binary (domain not on its allow-list). Compute with scripts/verify-sources on a networked machine. Human reviewer approval pending."
+    "extractionNotes": "Text extracted via web fetch tool (PDF text mode). Clauses 8-23 and Annexure-I Chemistry and Mathematics syllabi read in full; Physics syllabus text truncated after the 'Electricity and Magnetism' heading. SHA-256 not computed: the build sandbox cannot download the binary (domain not on its allow-list). Compute with scripts/verify-sources on a networked machine. Human reviewer approval pending. Address updated 25 Dec 2026: IBEnglish_2026.pdf now answers HTTP 404; the brochure is at IBEnglish_2026_1.pdf."
   },
   {
     "id": "SRC-JEEADV-2026-HOME",
@@ -41,15 +41,15 @@
   {
     "id": "SRC-NEET-2026-NMC",
     "title": "Syllabus for NEET (UG)-2026, UGMEB, National Medical Commission (notice U-14023/19/NEET (UG Exam)/UGMEB)",
-    "url": "https://www.nmc.org.in/MCIRest/open/getDocument?path=%2FDocuments%2FPublic%2FPortal%2FLatestNews%2FPublic+Notice_NEET_removed.pdf",
+    "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/01/202601081066816297.pdf",
     "publisher": "National Medical Commission (UGMEB)",
     "examCode": "NEET_UG",
     "editionYear": 2026,
-    "retrievedOn": "2026-10-02",
+    "retrievedOn": "2026-12-25",
     "sha256": null,
     "retrievalStatus": "NOT_RETRIEVED",
     "verificationStatus": "UNVERIFIED",
-    "extractionNotes": "URL returned HTTP 404 on retrieval date. Secondary reports (not authoritative) state NMC finalised the 2026 syllabus in Dec 2025, unchanged from 2025. Obtain the official PDF and record its checksum before verifying."
+    "extractionNotes": "URL returned HTTP 404 on retrieval date. Secondary reports (not authoritative) state NMC finalised the 2026 syllabus in Dec 2025, unchanged from 2025. Obtain the official PDF and record its checksum before verifying. Address updated 25 Dec 2026: the NMC portal link stopped working (HTTP 404), so the source now points at the same public notice (U-14023/19/NEET(UG Exam)/UGMEB, 22 Dec 2025, with the syllabus attached) as hosted by the NTA on neet.nta.nic.in."
   },
   {
     "id": "SRC-NEET-2027",

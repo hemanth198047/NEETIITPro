@@ -84,11 +84,18 @@ public final class SeedLoader {
     }
   }
 
-  private static void sources(Connection c, JsonNode s) throws Exception {
+  /** Adds or updates one source from sources.json (public for SeedSourcesIT). */
+  public static void sources(Connection c, JsonNode s) throws Exception {
     Db.update(c, """
         INSERT INTO sources(id, title, url, publisher, exam_code, edition_year, retrieved_on, sha256, retrieval_status, verification_status, extraction_notes)
-        VALUES (?,?,?,?,?,?,?::date,?,?,?,?) ON CONFLICT (id) DO UPDATE SET retrieval_status = EXCLUDED.retrieval_status,
-          verification_status = EXCLUDED.verification_status, extraction_notes = EXCLUDED.extraction_notes, sha256 = EXCLUDED.sha256""",
+        VALUES (?,?,?,?,?,?,?::date,?,?,?,?) ON CONFLICT (id) DO UPDATE SET
+          title = EXCLUDED.title, url = EXCLUDED.url, publisher = EXCLUDED.publisher, exam_code = EXCLUDED.exam_code, edition_year = EXCLUDED.edition_year,
+          retrieved_on = EXCLUDED.retrieved_on, retrieval_status = EXCLUDED.retrieval_status, extraction_notes = EXCLUDED.extraction_notes,
+          -- keep what the source monitor and reviewers learned (fingerprint, verification) unless the seed moved the source to a new address
+          sha256 = CASE WHEN sources.url IS DISTINCT FROM EXCLUDED.url THEN EXCLUDED.sha256 ELSE COALESCE(EXCLUDED.sha256, sources.sha256) END,
+          verification_status = CASE WHEN sources.url IS DISTINCT FROM EXCLUDED.url OR sources.human_reviewer IS NULL THEN EXCLUDED.verification_status ELSE sources.verification_status END,
+          human_reviewer = CASE WHEN sources.url IS DISTINCT FROM EXCLUDED.url THEN NULL ELSE sources.human_reviewer END,
+          human_reviewed_on = CASE WHEN sources.url IS DISTINCT FROM EXCLUDED.url THEN NULL ELSE sources.human_reviewed_on END""",
         s.get("id").asText(), s.get("title").asText(), text(s, "url"), s.get("publisher").asText(), text(s, "examCode"),
         s.hasNonNull("editionYear") ? s.get("editionYear").asInt() : null, text(s, "retrievedOn"), text(s, "sha256"),
         s.get("retrievalStatus").asText(), s.get("verificationStatus").asText(), text(s, "extractionNotes"));

@@ -33,13 +33,35 @@ public final class ContentToolsModule {
   /** Fetches a source document. The real one uses HTTPS; tests use a fake. */
   public interface SourceFetcher { byte[] fetch(String url) throws Exception; }
   static final int MAX_SOURCE_BYTES = 50 * 1024 * 1024;
-  public static SourceFetcher httpFetcher() {
-    HttpClient client = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).connectTimeout(Duration.ofSeconds(20)).build();
+  /** Thrown when a source cannot be downloaded; the message is shown to admins as it is. */
+  public static final class FetchFailed extends Exception { public FetchFailed(String m) { super(m); } }
+
+  public static SourceFetcher httpFetcher() { return httpFetcher(false); }
+
+  /** allowPlainHttp is only for tests against a local fake server; real sources must be https. */
+  public static SourceFetcher httpFetcher(boolean allowPlainHttp) {
+    // HTTP/1.1 and ordinary browser headers: several exam and coaching sites answer 403/503 to unknown robot names or HTTP/2 clients
+    HttpClient client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).followRedirects(HttpClient.Redirect.NORMAL)
+        .connectTimeout(Duration.ofSeconds(20)).build();
     return (url) -> {
-      if (!url.startsWith("https://")) throw new IllegalArgumentException("Only https sources are fetched");
-      HttpResponse<byte[]> r = client.send(HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(60)).header("User-Agent", "NEETIITPro-source-monitor/1").GET().build(), HttpResponse.BodyHandlers.ofByteArray());
-      if (r.statusCode() != 200) throw new IllegalStateException("HTTP " + r.statusCode());
-      if (r.body().length > MAX_SOURCE_BYTES) throw new IllegalStateException("Document larger than 50 MB");
+      if (!url.startsWith("https://") && !(allowPlainHttp && url.startsWith("http://127.0.0.1:"))) throw new IllegalArgumentException("Only https sources are fetched");
+      HttpRequest req = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(60))
+          .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 NEETIITPro-source-monitor/2")
+          .header("Accept", "text/html,application/xhtml+xml,application/pdf,application/xml;q=0.9,*/*;q=0.8")
+          .header("Accept-Language", "en-IN,en;q=0.9").GET().build();
+      HttpResponse<byte[]> r = null;
+      for (int attempt = 1; attempt <= 3; attempt++) { // busy or rate-limited servers often answer on a later try
+        r = client.send(req, HttpResponse.BodyHandlers.ofByteArray());
+        int st = r.statusCode();
+        if (st != 429 && st != 502 && st != 503 && st != 504) break;
+        if (attempt < 3) Thread.sleep(attempt * 4000L);
+      }
+      int st = r.statusCode();
+      if (st == 404 || st == 410) throw new FetchFailed("HTTP " + st + ": the document is no longer at this address (moved or removed). Update its url in content/seed/sources.json.");
+      if (st == 401 || st == 403) throw new FetchFailed("HTTP " + st + ": the site refused the download (it may block automated tools). Check the page in a browser.");
+      if (st == 429 || st >= 500) throw new FetchFailed("HTTP " + st + ": the site was busy or unavailable after 3 tries. It will be tried again at the next check.");
+      if (st != 200) throw new FetchFailed("HTTP " + st);
+      if (r.body().length > MAX_SOURCE_BYTES) throw new FetchFailed("Document larger than 50 MB");
       return r.body();
     };
   }
@@ -267,7 +289,12 @@ public final class ContentToolsModule {
     for (var s : sources) {
       String outcome, sha = null, detail = null; Integer size = null;
       try { byte[] b = fetcher.fetch(s.str("url")); sha = hex(b); size = b.length; outcome = s.str("sha256") == null ? "FIRST_HASH" : s.str("sha256").equalsIgnoreCase(sha) ? "UNCHANGED" : "CHANGED"; }
-      catch (Exception e) { outcome = "FAILED"; detail = e.getClass().getSimpleName() + ": " + (e.getMessage() == null ? "" : e.getMessage().length() > 200 ? e.getMessage().substring(0, 200) : e.getMessage()); }
+      catch (Exception e) {
+        outcome = "FAILED";
+        String m = e.getMessage() == null ? "" : e.getMessage();
+        if (!(e instanceof FetchFailed)) m = (e instanceof java.net.http.HttpTimeoutException ? "Timed out" : e instanceof java.net.ConnectException || e instanceof java.nio.channels.UnresolvedAddressException ? "Could not connect" : e.getClass().getSimpleName()) + (m.isBlank() ? "" : ": " + m);
+        detail = m.length() > 300 ? m.substring(0, 300) : m;
+      }
       final String o = outcome, h = sha, d = detail; final Integer z = size;
       db.tx(c -> {
         Db.update(c, "INSERT INTO source_checks(source_id, outcome, new_sha256, size_bytes, detail) VALUES (?,?,?,?,?)", s.str("id"), o, h, z, d);
