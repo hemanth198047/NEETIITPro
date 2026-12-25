@@ -22,7 +22,7 @@ class PlanningIT {
 
   /** A brand-new student in the demo institute with no profile and no history. */
   static String newStudent(String tag) throws Exception {
-    String email = tag + "-" + UUID.randomUUID().toString().substring(0, 6) + "@demo.neetiitpro.local";
+    String email = tag + "-" + UUID.randomUUID().toString().replace("-", "").substring(0, 12) + "@demo.neetiitpro.local"; // 12 random hex digits: hundreds of students per run must not collide
     sql("INSERT INTO users(id, tenant_id, email, display_name, password_hash, status) SELECT gen_random_uuid(), tenant_id, '" + email + "', 'Planner " + tag + "', password_hash, 'ACTIVE' FROM users WHERE email = 'student@demo.neetiitpro.local'");
     sql("INSERT INTO user_roles(user_id, role) SELECT id, 'STUDENT' FROM users WHERE email = '" + email + "'");
     return email;

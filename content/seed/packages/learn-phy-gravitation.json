@@ -1,0 +1,1201 @@
+{
+ "lesson": {
+  "id": "learn-phy-gravitation",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.GRAVITATION",
+  "title": "Gravitation: understand gravity from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "One law explains falling apples and orbiting moons",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Newton realised that the force pulling an apple down is the same force that keeps the Moon in orbit. The Moon is falling towards the Earth all the time; it simply moves sideways fast enough to keep missing it."
+      },
+      {
+       "type": "p",
+       "text": "Almost every question in this chapter is a ratio question. Learn how each quantity depends on mass M, radius R and distance r, and you can answer most of them without a calculator."
+      }
+     ]
+    },
+    {
+     "id": "law",
+     "title": "Newton's law of gravitation",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Every two masses attract each other with a force proportional to the product of the masses and inversely proportional to the square of the distance between their centres. The force acts along the line joining them, and the pair obeys the third law."
+      },
+      {
+       "type": "equation",
+       "latex": "F = \\dfrac{Gm_1m_2}{r^2},\\qquad G = 6.67\\times10^{-11}\\ \\text{N m}^2/\\text{kg}^2",
+       "plain": "Newton's law of gravitation"
+      },
+      {
+       "type": "analogy",
+       "text": "Think of gravity spreading over the surface of a growing sphere: at twice the distance it is spread over four times the area, so it is a quarter as strong."
+      },
+      {
+       "type": "example",
+       "title": "Changing the distance",
+       "problem": "Two balls attract with a force F. What is the force if the distance between them is tripled?",
+       "steps": [
+        "F ∝ 1/r².",
+        "(1/3)² = 1/9."
+       ],
+       "answer": "F/9"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Halving the force when the distance doubles.",
+       "fix": "The force falls with the square of the distance: doubling r gives F/4."
+      },
+      {
+       "type": "check",
+       "prompt": "The Earth pulls an apple with 1 N. With what force does the apple pull the Earth?",
+       "answer": "1 N, upward (third law); the Earth's huge mass means it hardly accelerates."
+      }
+     ]
+    },
+    {
+     "id": "gvar",
+     "title": "Acceleration due to gravity and how it varies",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "At the surface, g = GM/R² ≈ 9.8 m/s². It does not depend on the falling body's mass. It decreases as you go up and also as you go down into the Earth."
+      },
+      {
+       "type": "equation",
+       "latex": "g = \\dfrac{GM}{R^2},\\qquad g_h = \\dfrac{g}{(1 + h/R)^2} \\approx g\\left(1 - \\dfrac{2h}{R}\\right),\\qquad g_d = g\\left(1 - \\dfrac{d}{R}\\right)",
+       "plain": "g at the surface, at height h, at depth d"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Height h ≪ R: g falls by about 2h/R.",
+        "Depth d: g falls by d/R, reaching zero at the centre.",
+        "At the poles g is slightly larger than at the equator (the Earth's spin and shape).",
+        "g is largest at the surface."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Height and depth",
+       "problem": "At what depth does g equal its value at a height of 32 km? (R = 6400 km)",
+       "steps": [
+        "Height: g(1 − 2h/R). Depth: g(1 − d/R).",
+        "Equal when d = 2h."
+       ],
+       "answer": "64 km"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking g is bigger deep inside a mine because you are closer to the centre.",
+       "fix": "Only the mass below you pulls, and that shrinks faster: g = g₀(1 − d/R)."
+      },
+      {
+       "type": "check",
+       "prompt": "A planet has twice the Earth's mass and twice its radius. What is g there?",
+       "answer": "g ∝ M/R² = 2/4, so g/2."
+      }
+     ]
+    },
+    {
+     "id": "escape",
+     "title": "Potential energy and escape velocity",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The gravitational potential energy of two masses a distance r apart is U = −GMm/r: zero when they are infinitely far apart and negative closer in. Near the surface, the change is mgh for small h."
+      },
+      {
+       "type": "p",
+       "text": "To escape completely, a body needs enough kinetic energy to climb to infinity: ½mvₑ² = GMm/R. The mass of the body cancels."
+      },
+      {
+       "type": "equation",
+       "latex": "U = -\\dfrac{GMm}{r},\\qquad v_e = \\sqrt{\\dfrac{2GM}{R}} = \\sqrt{2gR} \\approx 11.2\\ \\text{km/s (Earth)}",
+       "plain": "potential energy; escape velocity"
+      },
+      {
+       "type": "example",
+       "title": "Escape from a planet",
+       "problem": "A planet has the same density as the Earth and twice its radius. What is its escape velocity?",
+       "steps": [
+        "M ∝ ρR³, so vₑ = √(2GM/R) ∝ R√ρ.",
+        "Twice the radius, same density: twice the escape velocity."
+       ],
+       "answer": "about 22.4 km/s"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking a heavier rocket needs a higher escape velocity.",
+       "fix": "The rocket's mass cancels; it needs more energy, but the same speed."
+      },
+      {
+       "type": "check",
+       "prompt": "Why has the Moon no atmosphere?",
+       "answer": "Its escape velocity (about 2.4 km/s) is low enough that gas molecules escape over time."
+      }
+     ]
+    },
+    {
+     "id": "satellite",
+     "title": "Satellites",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A satellite in a circular orbit falls continuously: gravity supplies exactly the centripetal force. Setting GMm/r² = mv²/r gives the orbital speed, which does not depend on the satellite's mass."
+      },
+      {
+       "type": "equation",
+       "latex": "v_o = \\sqrt{\\dfrac{GM}{r}},\\qquad T = 2\\pi\\sqrt{\\dfrac{r^3}{GM}},\\qquad E = -\\dfrac{GMm}{2r},\\quad K = \\dfrac{GMm}{2r}",
+       "plain": "orbital speed, period and energy"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Close to the surface: vₒ = √(gR) ≈ 7.9 km/s and vₑ = √2 vₒ.",
+        "Higher orbits are slower and have longer periods.",
+        "Total energy is negative (bound) and equals −K.",
+        "A geostationary satellite orbits above the equator with T = 24 h, about 36 000 km up."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Moving to a higher orbit",
+       "problem": "A satellite's orbit radius is increased four times. How do its speed and period change?",
+       "steps": [
+        "v ∝ 1/√r: speed halves.",
+        "T ∝ r^(3/2): period becomes 8 times."
+       ],
+       "answer": "speed ½, period × 8"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying astronauts float because there is no gravity in space.",
+       "fix": "Gravity is still strong in orbit; they float because they and their craft are in free fall together."
+      },
+      {
+       "type": "check",
+       "prompt": "To move a satellite to a higher orbit, must you add or remove energy?",
+       "answer": "Add energy: the total energy −GMm/2r rises (becomes less negative) as r grows."
+      }
+     ]
+    },
+    {
+     "id": "kepler",
+     "title": "Kepler's laws",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "First law: planets move in ellipses with the Sun at one focus.",
+        "Second law: the line from the Sun to a planet sweeps equal areas in equal times, so a planet moves fastest when nearest the Sun (angular momentum is conserved).",
+        "Third law: T² ∝ r³, where r is the semi-major axis."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Kepler's third law",
+       "problem": "A planet is 4 times as far from the Sun as the Earth. How long is its year?",
+       "steps": [
+        "T² ∝ r³: T ∝ r^(3/2).",
+        "4^(3/2) = 8."
+       ],
+       "answer": "8 Earth years"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing T ∝ r.",
+       "fix": "T² ∝ r³: four times the distance gives eight times the period."
+      },
+      {
+       "type": "check",
+       "prompt": "Where in its orbit is a comet fastest?",
+       "answer": "Nearest the Sun (equal areas in equal times)."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Gravitational force",
+     "back": "Gm₁m₂/r²"
+    },
+    {
+     "front": "Tripling the distance",
+     "back": "force becomes 1/9"
+    },
+    {
+     "front": "g at height h (small h)",
+     "back": "g(1 − 2h/R)"
+    },
+    {
+     "front": "g at depth d",
+     "back": "g(1 − d/R), zero at the centre"
+    },
+    {
+     "front": "Escape velocity",
+     "back": "√(2GM/R) = √(2gR), 11.2 km/s for Earth"
+    },
+    {
+     "front": "Orbital speed near the surface",
+     "back": "√(gR) ≈ 7.9 km/s"
+    },
+    {
+     "front": "Escape vs orbital speed",
+     "back": "vₑ = √2 vₒ"
+    },
+    {
+     "front": "Satellite total energy",
+     "back": "−GMm/2r"
+    },
+    {
+     "front": "Kepler's third law",
+     "back": "T² ∝ r³"
+    },
+    {
+     "front": "Geostationary period",
+     "back": "24 hours"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "grav-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Two masses attract each other with a force F. If the distance between them is doubled, the force becomes",
+   "options": [
+    {
+     "id": "A",
+     "text": "F/4"
+    },
+    {
+     "id": "B",
+     "text": "F/2",
+     "whyWrong": "Gravity follows an inverse square law, not an inverse law.",
+     "misconception": "PHY.GRAV.M.INVERSE_LINEAR"
+    },
+    {
+     "id": "C",
+     "text": "2F",
+     "whyWrong": "More distance means less force.",
+     "misconception": "PHY.GRAV.M.INVERSE_LINEAR"
+    },
+    {
+     "id": "D",
+     "text": "4F",
+     "whyWrong": "The force decreases with distance.",
+     "misconception": "PHY.GRAV.M.INVERSE_LINEAR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "F ∝ 1/r²."
+   ],
+   "solution": "(1/2)² = 1/4, so the force becomes F/4.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.GRAV.LAW"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "If both masses are doubled and the distance between them is also doubled, the gravitational force",
+   "options": [
+    {
+     "id": "A",
+     "text": "stays the same"
+    },
+    {
+     "id": "B",
+     "text": "doubles",
+     "whyWrong": "The product of masses is 4 times larger and the r² is also 4 times larger.",
+     "misconception": "PHY.GRAV.M.INVERSE_LINEAR"
+    },
+    {
+     "id": "C",
+     "text": "becomes four times",
+     "whyWrong": "The larger distance cancels the larger masses.",
+     "misconception": "PHY.GRAV.M.INVERSE_LINEAR"
+    },
+    {
+     "id": "D",
+     "text": "halves",
+     "whyWrong": "Masses ×4, distance² ×4: no change.",
+     "misconception": "PHY.GRAV.M.INVERSE_LINEAR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "F ∝ m₁m₂/r²."
+   ],
+   "solution": "F' = (2 × 2)/2² × F = F.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.GRAV.LAW"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The Earth pulls an apple downward with a force of 1 N. The apple pulls the Earth",
+   "options": [
+    {
+     "id": "A",
+     "text": "upward with 1 N"
+    },
+    {
+     "id": "B",
+     "text": "upward with a force too small to count",
+     "whyWrong": "By the third law the forces are exactly equal; only the Earth's acceleration is tiny.",
+     "misconception": "PHY.LOM.M.ACTION_CANCEL"
+    },
+    {
+     "id": "C",
+     "text": "not at all",
+     "whyWrong": "Every mass attracts every other mass.",
+     "misconception": "PHY.LOM.M.ACTION_CANCEL"
+    },
+    {
+     "id": "D",
+     "text": "downward with 1 N",
+     "whyWrong": "The apple pulls the Earth towards the apple, which is upward.",
+     "misconception": "PHY.LOM.M.ACTION_CANCEL"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Gravitational forces come in third-law pairs."
+   ],
+   "solution": "Equal and opposite: 1 N upward on the Earth. The Earth hardly accelerates because of its huge mass.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.GRAV.LAW",
+    "PHY.LOM.THIRD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A planet has twice the mass of the Earth and twice its radius. Its surface gravity is",
+   "options": [
+    {
+     "id": "A",
+     "text": "g/2"
+    },
+    {
+     "id": "B",
+     "text": "g",
+     "whyWrong": "Mass doubles but R² quadruples.",
+     "misconception": "PHY.GRAV.M.INVERSE_LINEAR"
+    },
+    {
+     "id": "C",
+     "text": "2g",
+     "whyWrong": "The radius matters as R², which outweighs the doubled mass.",
+     "misconception": "PHY.GRAV.M.INVERSE_LINEAR"
+    },
+    {
+     "id": "D",
+     "text": "g/4",
+     "whyWrong": "The doubled mass doubles g; R² quarters it: net one half.",
+     "misconception": "PHY.GRAV.M.INVERSE_LINEAR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "g = GM/R²."
+   ],
+   "solution": "g' = g × 2/2² = g/2.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.GRAV.G_VARIATION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "As a body is taken from the Earth's surface down to its centre, g",
+   "options": [
+    {
+     "id": "A",
+     "text": "decreases steadily to zero"
+    },
+    {
+     "id": "B",
+     "text": "increases, because the body gets closer to the centre",
+     "whyWrong": "Only the mass below you pulls, and it shrinks: g = g₀(1 − d/R).",
+     "misconception": "PHY.GRAV.M.G_DEPTH"
+    },
+    {
+     "id": "C",
+     "text": "stays constant",
+     "whyWrong": "g changes with depth.",
+     "misconception": "PHY.GRAV.M.G_DEPTH"
+    },
+    {
+     "id": "D",
+     "text": "becomes infinite at the centre",
+     "whyWrong": "At the centre the pulls from all sides cancel: g = 0.",
+     "misconception": "PHY.GRAV.M.G_DEPTH"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "g at depth d = g(1 − d/R)."
+   ],
+   "solution": "g falls linearly with depth and is zero at the centre.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.GRAV.G_VARIATION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "At what depth below the surface is g equal to its value at a height of 32 km? (R = 6400 km, h ≪ R)",
+   "options": [
+    {
+     "id": "A",
+     "text": "64 km"
+    },
+    {
+     "id": "B",
+     "text": "32 km",
+     "whyWrong": "At height g falls by 2h/R, at depth only by d/R.",
+     "misconception": "PHY.GRAV.M.G_DEPTH"
+    },
+    {
+     "id": "C",
+     "text": "16 km",
+     "whyWrong": "g falls more slowly with depth than with height, so the depth is larger.",
+     "misconception": "PHY.GRAV.M.G_DEPTH"
+    },
+    {
+     "id": "D",
+     "text": "128 km",
+     "whyWrong": "Set 2h/R = d/R: d = 2h.",
+     "misconception": "PHY.MFP.M.APPROX_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "g(1 − 2h/R) = g(1 − d/R)."
+   ],
+   "solution": "d = 2h = 64 km.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.GRAV.G_VARIATION",
+    "PHY.MFP.APPROX"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-007",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "By what percentage does g decrease at a height of 64 km above the Earth's surface? (R = 6400 km)",
+   "answerKey": {
+    "value": "2",
+    "absTol": "0.05"
+   },
+   "hints": [
+    "Fractional decrease ≈ 2h/R."
+   ],
+   "solution": "2h/R = 2 × 64/6400 = 0.02, so about 2%.",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.GRAV.G_VARIATION",
+    "PHY.MFP.APPROX"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The escape velocity from the Earth for a 1 kg ball compared with a 1000 kg rocket is",
+   "options": [
+    {
+     "id": "A",
+     "text": "the same"
+    },
+    {
+     "id": "B",
+     "text": "larger for the rocket",
+     "whyWrong": "The launched body's mass cancels out of ½mv² = GMm/R.",
+     "misconception": "PHY.GRAV.M.ESCAPE_MASS"
+    },
+    {
+     "id": "C",
+     "text": "larger for the ball",
+     "whyWrong": "Mass cancels; both need about 11.2 km/s.",
+     "misconception": "PHY.GRAV.M.ESCAPE_MASS"
+    },
+    {
+     "id": "D",
+     "text": "1000 times larger for the rocket",
+     "whyWrong": "The rocket needs more energy, not more speed.",
+     "misconception": "PHY.GRAV.M.ESCAPE_MASS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "vₑ = √(2GM/R)."
+   ],
+   "solution": "vₑ depends only on the planet's M and R: both need about 11.2 km/s.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.GRAV.POTENTIAL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A planet has the same density as the Earth but twice its radius. Its escape velocity is",
+   "options": [
+    {
+     "id": "A",
+     "text": "twice the Earth's"
+    },
+    {
+     "id": "B",
+     "text": "the same as the Earth's",
+     "whyWrong": "Same density but bigger: more mass, higher escape speed.",
+     "misconception": "PHY.GRAV.M.ESCAPE_MASS"
+    },
+    {
+     "id": "C",
+     "text": "√2 times the Earth's",
+     "whyWrong": "vₑ ∝ R√ρ for the same density, so it scales with R.",
+     "misconception": "PHY.GRAV.M.INVERSE_LINEAR"
+    },
+    {
+     "id": "D",
+     "text": "four times the Earth's",
+     "whyWrong": "M ∝ R³, and vₑ = √(2GM/R) ∝ R, not R².",
+     "misconception": "PHY.GRAV.M.INVERSE_LINEAR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "M = (4/3)πR³ρ, so vₑ = √(2GM/R) ∝ R√ρ."
+   ],
+   "solution": "Twice the radius at the same density: vₑ doubles (about 22.4 km/s).",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.GRAV.POTENTIAL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "For a satellite just above the Earth's surface, the ratio of escape velocity to orbital velocity is",
+   "options": [
+    {
+     "id": "A",
+     "text": "√2"
+    },
+    {
+     "id": "B",
+     "text": "2",
+     "whyWrong": "vₑ = √(2gR) and vₒ = √(gR): the ratio is √2.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "1/√2",
+     "whyWrong": "Escape velocity is the larger one.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "1",
+     "whyWrong": "Escaping needs more speed than orbiting.",
+     "misconception": "PHY.GRAV.M.ORBIT_MASS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Compare √(2gR) with √(gR)."
+   ],
+   "solution": "vₑ/vₒ = √2 ≈ 1.41 (11.2 km/s against 7.9 km/s).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.GRAV.SATELLITE",
+    "PHY.GRAV.POTENTIAL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Astronauts float inside the International Space Station (about 400 km up) because",
+   "options": [
+    {
+     "id": "A",
+     "text": "they and the station are falling freely together"
+    },
+    {
+     "id": "B",
+     "text": "there is no gravity at that height",
+     "whyWrong": "Gravity there is still about 90% of its surface value.",
+     "misconception": "PHY.GRAV.M.ZERO_G_ORBIT"
+    },
+    {
+     "id": "C",
+     "text": "the air in the station holds them up",
+     "whyWrong": "Air pressure does not support their weight.",
+     "misconception": "PHY.GRAV.M.ZERO_G_ORBIT"
+    },
+    {
+     "id": "D",
+     "text": "the Earth's spin throws them outward",
+     "whyWrong": "They float because of free fall, not because of the Earth's spin.",
+     "misconception": "PHY.LOM.M.CENTRIFUGAL"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What would a scale under an astronaut read?"
+   ],
+   "solution": "The station and everything in it fall with the same acceleration, so nothing presses on anything: apparent weightlessness.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.GRAV.SATELLITE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Two satellites, of 100 kg and 1000 kg, orbit the Earth at the same height. Their orbital speeds are",
+   "options": [
+    {
+     "id": "A",
+     "text": "equal"
+    },
+    {
+     "id": "B",
+     "text": "larger for the heavier satellite",
+     "whyWrong": "vₒ = √(GM/r) does not contain the satellite's mass.",
+     "misconception": "PHY.GRAV.M.ORBIT_MASS"
+    },
+    {
+     "id": "C",
+     "text": "larger for the lighter satellite",
+     "whyWrong": "The satellite's mass cancels out.",
+     "misconception": "PHY.GRAV.M.ORBIT_MASS"
+    },
+    {
+     "id": "D",
+     "text": "in the ratio 1 : 10",
+     "whyWrong": "Orbital speed depends only on the planet and the radius.",
+     "misconception": "PHY.GRAV.M.ORBIT_MASS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "GMm/r² = mv²/r."
+   ],
+   "solution": "m cancels: v = √(GM/r), the same for both.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.GRAV.SATELLITE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "If the radius of a satellite's circular orbit is made four times larger, its orbital speed becomes",
+   "options": [
+    {
+     "id": "A",
+     "text": "half"
+    },
+    {
+     "id": "B",
+     "text": "one quarter",
+     "whyWrong": "v ∝ 1/√r, so the factor is 1/√4.",
+     "misconception": "PHY.GRAV.M.INVERSE_LINEAR"
+    },
+    {
+     "id": "C",
+     "text": "twice",
+     "whyWrong": "Higher orbits are slower.",
+     "misconception": "PHY.GRAV.M.INVERSE_LINEAR"
+    },
+    {
+     "id": "D",
+     "text": "unchanged",
+     "whyWrong": "Speed depends on the orbit radius.",
+     "misconception": "PHY.GRAV.M.ORBIT_MASS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "v = √(GM/r)."
+   ],
+   "solution": "v ∝ r^(−1/2): 4^(−1/2) = 1/2.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.GRAV.SATELLITE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The total mechanical energy of a satellite in a circular orbit is",
+   "options": [
+    {
+     "id": "A",
+     "text": "negative, and equal in size to its kinetic energy"
+    },
+    {
+     "id": "B",
+     "text": "positive, equal to its kinetic energy",
+     "whyWrong": "A bound orbit has negative total energy: E = −K.",
+     "misconception": "PHY.WEP.M.WORK_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "zero",
+     "whyWrong": "Zero total energy is the escape condition, not a circular orbit.",
+     "misconception": "PHY.GRAV.M.ESCAPE_MASS"
+    },
+    {
+     "id": "D",
+     "text": "equal to its potential energy",
+     "whyWrong": "E = K + U = −GMm/2r, which is half of U.",
+     "misconception": "PHY.WEP.M.WORK_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "K = GMm/2r and U = −GMm/r."
+   ],
+   "solution": "E = K + U = −GMm/2r = −K.",
+   "difficulty": 3,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.GRAV.SATELLITE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "If the radius of a planet's orbit is four times the Earth's, its period (year) is",
+   "options": [
+    {
+     "id": "A",
+     "text": "8 Earth years"
+    },
+    {
+     "id": "B",
+     "text": "4 Earth years",
+     "whyWrong": "T² ∝ r³, not T ∝ r.",
+     "misconception": "PHY.GRAV.M.KEPLER_POWER"
+    },
+    {
+     "id": "C",
+     "text": "16 Earth years",
+     "whyWrong": "T ∝ r^(3/2), not r².",
+     "misconception": "PHY.GRAV.M.KEPLER_POWER"
+    },
+    {
+     "id": "D",
+     "text": "2 Earth years",
+     "whyWrong": "The period grows faster than the radius.",
+     "misconception": "PHY.GRAV.M.KEPLER_POWER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "T² ∝ r³."
+   ],
+   "solution": "T = 4^(3/2) = 8 Earth years.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.GRAV.KEPLER"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-016",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A comet moves in a long elliptical orbit around the Sun. It moves fastest",
+   "options": [
+    {
+     "id": "A",
+     "text": "when it is nearest the Sun"
+    },
+    {
+     "id": "B",
+     "text": "when it is farthest from the Sun",
+     "whyWrong": "Equal areas in equal times: near the Sun the comet must sweep faster.",
+     "misconception": "PHY.ROT.M.KE_CONSERVED_SPIN"
+    },
+    {
+     "id": "C",
+     "text": "at the same speed everywhere",
+     "whyWrong": "Its speed changes because its distance changes.",
+     "misconception": "PHY.GRAV.M.KEPLER_POWER"
+    },
+    {
+     "id": "D",
+     "text": "halfway between the nearest and farthest points",
+     "whyWrong": "Speed is greatest at the nearest point.",
+     "misconception": "PHY.GRAV.M.KEPLER_POWER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Kepler's second law, or conservation of angular momentum mvr."
+   ],
+   "solution": "mvr is constant, so v is largest where r is smallest: at perihelion.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.GRAV.KEPLER",
+    "PHY.ROT.ANG_MOM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-017",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A geostationary satellite has a period of",
+   "options": [
+    {
+     "id": "A",
+     "text": "24 hours"
+    },
+    {
+     "id": "B",
+     "text": "84 minutes",
+     "whyWrong": "About 84 minutes is the period of a satellite skimming the surface.",
+     "misconception": "PHY.GRAV.M.KEPLER_POWER"
+    },
+    {
+     "id": "C",
+     "text": "12 hours",
+     "whyWrong": "It must keep pace with the Earth's rotation, once a day.",
+     "misconception": "PHY.GRAV.M.KEPLER_POWER"
+    },
+    {
+     "id": "D",
+     "text": "365 days",
+     "whyWrong": "That is the Earth's orbital period around the Sun.",
+     "misconception": "PHY.GRAV.M.KEPLER_POWER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It stays above the same point on the equator."
+   ],
+   "solution": "It must turn with the Earth: T = 24 h (strictly one sidereal day, about 23 h 56 min).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "PHY.GRAV.SATELLITE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-018",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "Taking g = 10 m/s² and R = 6400 km, find the orbital speed of a satellite just above the Earth's surface in km/s.",
+   "answerKey": {
+    "value": "8",
+    "absTol": "0.05"
+   },
+   "hints": [
+    "vₒ = √(gR) with R in metres."
+   ],
+   "solution": "vₒ = √(10 × 6.4 × 10⁶) = √(6.4 × 10⁷) = 8000 m/s = 8 km/s.",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.GRAV.SATELLITE",
+    "PHY.GRAV.G_VARIATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-019",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The work needed to take a body of mass m from the Earth's surface to infinity is",
+   "options": [
+    {
+     "id": "A",
+     "text": "GMm/R"
+    },
+    {
+     "id": "B",
+     "text": "mgh",
+     "whyWrong": "mgh is only for small heights where g is constant.",
+     "misconception": "PHY.WEP.M.PE_PATH"
+    },
+    {
+     "id": "C",
+     "text": "zero",
+     "whyWrong": "Moving away against gravity takes work.",
+     "misconception": "PHY.WEP.M.WORK_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "infinite",
+     "whyWrong": "The force falls as 1/r², so the total work is finite.",
+     "misconception": "PHY.GRAV.M.INVERSE_LINEAR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ΔU = 0 − (−GMm/R)."
+   ],
+   "solution": "W = U(∞) − U(R) = 0 − (−GMm/R) = GMm/R = mgR.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.GRAV.POTENTIAL",
+    "PHY.WEP.PE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "grav-020",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The value of g at the poles compared with the equator is",
+   "options": [
+    {
+     "id": "A",
+     "text": "slightly larger at the poles"
+    },
+    {
+     "id": "B",
+     "text": "slightly larger at the equator",
+     "whyWrong": "The equator is farther from the centre and spins fastest, both of which reduce g.",
+     "misconception": "PHY.GRAV.M.G_DEPTH"
+    },
+    {
+     "id": "C",
+     "text": "the same everywhere",
+     "whyWrong": "The Earth's shape and spin make g vary a little.",
+     "misconception": "PHY.GRAV.M.G_DEPTH"
+    },
+    {
+     "id": "D",
+     "text": "zero at the poles",
+     "whyWrong": "g is largest at the poles.",
+     "misconception": "PHY.GRAV.M.G_DEPTH"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The Earth bulges at the equator and spins."
+   ],
+   "solution": "The poles are nearer the centre and have no spin correction, so g is slightly larger there (about 9.83 vs 9.78 m/s²).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.GRAV.G_VARIATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

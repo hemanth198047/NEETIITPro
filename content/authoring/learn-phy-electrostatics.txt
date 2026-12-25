@@ -1,0 +1,274 @@
+# Electrostatics, built from scratch. k = 1/4πε₀ = 9 × 10⁹ N m²/C².
+
+=== LEARN learn-phy-electrostatics | PHY.U.ELECTROSTATICS | Electrostatics: understand charges and fields from scratch | PHYSICS
+## start | The idea that runs through the whole chapter | quick,standard,deep
+p: Charges create fields around them; fields push on other charges. Field (force per unit charge, a vector) and potential (energy per unit charge, a number) are two ways of describing the same thing, and they are linked: the field points the way the potential falls fastest, E = −dV/dr.
+p: Electrostatics mirrors gravitation, with two differences: charge comes in two signs (so forces can repel), and the constant k is enormous, which is why tiny charges give big forces.
+analogy: Potential is like height on a hill and the field is like the slope. A positive charge rolls downhill from high potential to low, just as a ball rolls down a slope.
+
+## coulomb | Charge and Coulomb's law | quick,standard,deep
+p: Charge is quantised (q = ne, e = 1.6 × 10⁻¹⁹ C) and conserved. Like charges repel, unlike attract, with a force that follows an inverse square law.
+eq: F = k\dfrac{q_1q_2}{r^2},\qquad k = \dfrac{1}{4\pi\varepsilon_0} = 9\times10^9\ \text{N m}^2/\text{C}^2 :: Coulomb's law
+p: In a medium of dielectric constant K the force is reduced to F/K. With several charges, find each force separately and add them as vectors (superposition).
+example: Two charges :: Two charges of 2 μC and 3 μC are 30 cm apart. Find the force between them. :: F = 9 × 10⁹ × 2 × 10⁻⁶ × 3 × 10⁻⁶ / (0.3)². || = 54 × 10⁻³ / 0.09. :: 0.6 N (repulsive)
+mistake: Forgetting to convert μC and cm to C and m. :: 1 μC = 10⁻⁶ C and 30 cm = 0.3 m; otherwise the answer is off by powers of ten.
+check: How many electrons make up a charge of −1 C? :: 1/(1.6 × 10⁻¹⁹) ≈ 6.25 × 10¹⁸ electrons.
+
+## field | Electric field and dipoles | quick,standard,deep
+p: The electric field at a point is the force on a unit positive charge placed there: E = F/q. For a point charge, E = kq/r², pointing away from a positive charge and towards a negative one. Fields from several charges add as vectors.
+p: An electric dipole is a pair +q and −q separated by 2a, with dipole moment p = q × 2a pointing from − to +. Its field falls as 1/r³. In a uniform field a dipole feels no net force but a torque that turns it into line with the field.
+eq: E = \dfrac{kq}{r^2},\qquad E_{axis} = \dfrac{2kp}{r^3},\qquad E_{equator} = \dfrac{kp}{r^3},\qquad \tau = pE\sin\theta,\qquad U = -pE\cos\theta :: point charge and dipole
+example: Midpoint of two charges :: Charges of +4 μC and +4 μC are 20 cm apart. What is the field at the midpoint? And if one were −4 μC? :: Equal like charges: the two fields are equal and opposite, so E = 0. || Opposite charges: both fields point towards the negative charge and add: E = 2 × 9 × 10⁹ × 4 × 10⁻⁶/(0.1)². || = 7.2 × 10⁶ N/C. :: zero; 7.2 × 10⁶ N/C towards the negative charge
+mistake: Adding the field magnitudes of two charges without directions. :: Fields are vectors: equal like charges cancel at the midpoint; unlike charges add there.
+check: What is the net force on a dipole in a uniform field? :: Zero (the forces on +q and −q cancel), though there is a torque.
+
+## gauss | Flux and Gauss's law | quick,standard,deep
+p: Electric flux counts the field lines through a surface: Φ = E·A. Gauss's law: the total flux out of any closed surface equals the charge enclosed divided by ε₀. Charges outside the surface add no net flux.
+eq: \oint\vec E\cdot d\vec A = \dfrac{q_{enc}}{\varepsilon_0},\qquad E_{wire} = \dfrac{\lambda}{2\pi\varepsilon_0 r},\qquad E_{sheet} = \dfrac{\sigma}{2\varepsilon_0},\qquad E_{shell,out} = \dfrac{kQ}{r^2},\ E_{shell,in} = 0 :: Gauss's law and its standard results
+list: Infinite line of charge: E ∝ 1/r. ;; Infinite plane sheet: E is the same at all distances. ;; Charged shell or conductor: outside it behaves like a point charge at the centre; inside E = 0. ;; Charge on a conductor sits on its outer surface.
+example: Flux through a cube :: A charge q sits at the centre of a cube. What is the flux through one face? :: Total flux = q/ε₀. || By symmetry each of the six faces gets an equal share. :: q/6ε₀
+mistake: Including a charge outside the surface in q_enc. :: Only the enclosed charge counts; an outside charge's field lines enter and leave, adding zero net flux.
+check: Why are you safe inside a car struck by lightning? :: The metal body is a conductor: charge stays on the outside and the field inside is zero.
+
+## potential | Potential and potential energy | quick,standard,deep
+p: Potential at a point is the work done per unit charge to bring a positive test charge from infinity to that point. For a point charge V = kq/r, a number with a sign. Potentials from several charges add as plain numbers (no directions), which makes them easier than fields.
+eq: V = \dfrac{kq}{r},\qquad U = \dfrac{kq_1q_2}{r},\qquad W = q\,\Delta V,\qquad E = -\dfrac{dV}{dr} :: potential, potential energy, work, link to field
+list: Equipotential surfaces are always perpendicular to field lines; no work is done moving along them. ;; Inside a charged conductor V is constant (equal to the surface value) because E = 0. ;; 1 eV is the energy an electron gains through 1 V: 1.6 × 10⁻¹⁹ J.
+example: Potential at the centre of a square :: Charges +q, +q, −q and −q sit at the corners of a square. What is the potential at the centre? :: All four are at the same distance r. || V = k(q + q − q − q)/r. :: zero (although the field there is not zero)
+mistake: Saying the potential is zero wherever the field is zero. :: Zero field means constant potential, not zero potential (inside a charged shell, V = kQ/R).
+check: How much work is needed to move a charge along an equipotential surface? :: None: ΔV = 0 along it.
+
+## capacitors | Capacitors | quick,standard,deep
+p: A capacitor stores charge (and energy) on two conductors separated by an insulator: Q = CV. For parallel plates C = ε₀A/d; filling the gap with a dielectric multiplies C by K.
+eq: C = \dfrac{K\varepsilon_0A}{d},\qquad C_{parallel} = C_1 + C_2,\qquad \dfrac{1}{C_{series}} = \dfrac{1}{C_1} + \dfrac{1}{C_2},\qquad U = \tfrac12CV^2 = \dfrac{Q^2}{2C} :: capacitance, combinations, stored energy
+list: Parallel: same voltage, charges add, capacitances add. ;; Series: same charge, voltages add, reciprocals add (so the total is smaller than the smallest). ;; Battery connected: V fixed. Battery disconnected: Q fixed. ;; Inserting a dielectric with the battery disconnected: C × K, V ÷ K, energy ÷ K.
+example: Two capacitors :: Find the equivalent of 2 μF and 3 μF in series and in parallel. If the series pair is joined to 10 V, what charge flows? :: Series: 1/C = 1/2 + 1/3 = 5/6, so C = 1.2 μF. || Parallel: 5 μF. || Q = 1.2 μF × 10 V = 12 μC on each capacitor in series. :: 1.2 μF and 5 μF; 12 μC
+mistake: Adding series capacitances directly, as for resistors. :: Capacitors combine the opposite way: in series add reciprocals.
+mistake: Keeping V fixed after the battery is removed. :: With the battery removed, Q is fixed; V changes when C changes.
+check: A dielectric slab is inserted into a capacitor still connected to its battery. What happens to Q? :: C increases by K and V is fixed, so Q increases by K.
+
+card: Coulomb's law :: F = kq₁q₂/r², k = 9 × 10⁹
+card: Field of a point charge :: kq/r², away from + charges
+card: Field at the midpoint of two equal like charges :: zero
+card: Dipole field on the axis :: 2kp/r³
+card: Gauss's law :: flux = q_enclosed/ε₀
+card: Field inside a charged conductor :: zero
+card: Potential of a point charge :: kq/r (a number, adds without directions)
+card: Parallel plate capacitor :: C = Kε₀A/d
+card: Capacitors in series :: 1/C = 1/C₁ + 1/C₂
+card: Battery disconnected :: Q stays fixed
+
+=== BANK PHY.U.ELECTROSTATICS | learn-phy-electrostatics
+
+--- Q es-001 | SINGLE | d2 | 60s | APPLY | skills: PHY.ES.COULOMB, PHY.MFP.ALGEBRA | diag
+stem: Two charges of 2 μC and 3 μC are 30 cm apart in air. The force between them is
+*A: 0.6 N
+B: 6 × 10⁵ N :: Convert μC to C: 1 μC = 10⁻⁶ C. :: PHY.MFP.M.POWER10
+C: 0.18 N :: Divide by r² (0.09), not r (0.3). :: PHY.GRAV.M.INVERSE_LINEAR
+D: 6 N :: Recheck the powers of ten: 54 × 10⁻³/0.09 = 0.6. :: PHY.MFP.M.POWER10
+hint: F = kq₁q₂/r² with SI units.
+solution: F = 9 × 10⁹ × 6 × 10⁻¹² / 0.09 = 0.6 N.
+calc: 9e9*2e-6*3e-6/0.3**2 = 0.6
+
+--- Q es-002 | SINGLE | d1 | 40s | APPLY | skills: PHY.ES.COULOMB | diag
+stem: The distance between two charges is halved. The force between them becomes
+*A: four times as large
+B: twice as large :: Coulomb's law is an inverse square law. :: PHY.GRAV.M.INVERSE_LINEAR
+C: half as large :: Bringing charges closer increases the force. :: PHY.GRAV.M.INVERSE_LINEAR
+D: unchanged :: Force depends on distance. :: PHY.GRAV.M.INVERSE_LINEAR
+hint: F ∝ 1/r².
+solution: (1/(1/2))² = 4: four times as large.
+
+--- Q es-003 | SINGLE | d2 | 40s | APPLY | skills: PHY.ES.COULOMB
+stem: Two charges are placed in water (dielectric constant 80) at the same distance as in air. The force between them becomes
+*A: 1/80 of the force in air
+B: 80 times the force in air :: A dielectric weakens the force. :: PHY.MFP.M.REARRANGE
+C: unchanged :: The medium matters: F = kq₁q₂/Kr². :: PHY.MFP.M.REARRANGE
+D: 1/√80 of the force in air :: The force is divided by K itself. :: PHY.MFP.M.REARRANGE
+hint: F_medium = F_air / K.
+solution: The force is reduced by the factor K = 80.
+
+--- Q es-004 | NUMERIC | d2 | 50s | APPLY | skills: PHY.ES.COULOMB, PHY.MFP.ALGEBRA
+stem: How many electrons must be removed from a neutral body to give it a charge of 4.8 μC? Give the answer in units of 10¹² electrons.
+answer: 30 ± 0.01
+hint: n = q/e with e = 1.6 × 10⁻¹⁹ C.
+solution: n = 4.8 × 10⁻⁶ / 1.6 × 10⁻¹⁹ = 3 × 10¹³ = 30 × 10¹² electrons.
+calc: 4.8e-6/1.6e-19/1e12 = 30
+
+--- Q es-005 | SINGLE | d2 | 50s | APPLY | skills: PHY.ES.FIELD | diag
+stem: Two equal positive charges are placed a distance apart. The electric field at the midpoint between them is
+*A: zero
+B: twice the field of one charge :: The two fields point in opposite directions at the midpoint. :: PHY.ES.M.FIELD_SCALAR
+C: equal to the field of one charge :: They are equal and opposite, so they cancel. :: PHY.ES.M.FIELD_SCALAR
+D: directed towards one of the charges :: By symmetry neither direction is preferred. :: PHY.ES.M.FIELD_SCALAR
+hint: In which direction does each charge's field point at the midpoint?
+solution: Each field points away from its charge, so at the midpoint they are equal and opposite: E = 0.
+
+--- Q es-006 | SINGLE | d3 | 70s | APPLY | skills: PHY.ES.FIELD | diag
+stem: Charges of +4 μC and −4 μC are 20 cm apart. The electric field at the midpoint is
+*A: 7.2 × 10⁶ N/C towards the negative charge
+B: zero :: Fields of unlike charges point the same way at the midpoint and add. :: PHY.ES.M.FIELD_SCALAR
+C: 3.6 × 10⁶ N/C towards the negative charge :: That is the field of only one charge. :: PHY.ES.M.FIELD_SCALAR
+D: 7.2 × 10⁶ N/C towards the positive charge :: The field points away from + and towards −. :: PHY.ES.M.FIELD_SCALAR
+hint: Each charge is 0.1 m away. Both fields point towards the negative charge.
+solution: E = 2 × 9 × 10⁹ × 4 × 10⁻⁶/(0.1)² = 7.2 × 10⁶ N/C towards −4 μC.
+calc: 2*9e9*4e-6/0.1**2 = 7.2e6
+
+--- Q es-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.ES.FIELD
+stem: An electric dipole is placed in a uniform electric field. It experiences
+*A: no net force but possibly a torque
+B: a net force and no torque :: The forces on +q and −q are equal and opposite. :: PHY.ES.M.FIELD_SCALAR
+C: both a net force and a torque :: In a uniform field the net force is zero. :: PHY.ES.M.FIELD_SCALAR
+D: neither force nor torque in any position :: The two forces form a couple unless the dipole lies along the field. :: PHY.ES.M.FIELD_SCALAR
+hint: Look at the two forces qE and −qE separately.
+solution: The forces cancel (no net force) but they act at different points, giving torque pE sin θ.
+
+--- Q es-008 | SINGLE | d3 | 50s | APPLY | skills: PHY.ES.FIELD
+stem: The field of a dipole at a point on its axis is E. At a point at the same distance on its equatorial line, the field is
+*A: E/2
+B: E :: The axial field is twice the equatorial field at the same distance. :: PHY.ES.M.FIELD_SCALAR
+C: 2E :: It is the axial field that is the larger one. :: PHY.ES.M.FIELD_SCALAR
+D: zero :: The equatorial field is not zero; it is kp/r³. :: PHY.ES.M.FIELD_SCALAR
+hint: E_axis = 2kp/r³, E_equator = kp/r³.
+solution: E_equator = E_axis/2 = E/2 (pointing opposite to p).
+
+--- Q es-009 | SINGLE | d2 | 50s | APPLY | skills: PHY.ES.GAUSS | diag
+stem: A charge q is placed at the centre of a cube. The electric flux through one face of the cube is
+*A: q/6ε₀
+B: q/ε₀ :: q/ε₀ is the flux through the whole closed surface. :: PHY.ES.M.GAUSS_OUTSIDE
+C: 6q/ε₀ :: The total flux is q/ε₀, shared among six faces. :: PHY.ES.M.GAUSS_OUTSIDE
+D: zero :: The face does have field lines passing through it. :: PHY.ES.M.GAUSS_OUTSIDE
+hint: Total flux q/ε₀, shared equally by symmetry.
+solution: Φ_face = q/6ε₀.
+
+--- Q es-010 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.ES.GAUSS | diag
+stem: A closed surface encloses a +2 μC charge, and a +5 μC charge sits just outside it. The net flux through the surface is
+*A: 2 μC/ε₀
+B: 7 μC/ε₀ :: The outside charge adds zero net flux. :: PHY.ES.M.GAUSS_OUTSIDE
+C: 3 μC/ε₀ :: Charges outside do not subtract either; they add nothing. :: PHY.ES.M.GAUSS_OUTSIDE
+D: zero :: The enclosed charge produces a net flux. :: PHY.ES.M.GAUSS_OUTSIDE
+hint: Gauss's law counts only enclosed charge.
+solution: Φ = q_enc/ε₀ = 2 μC/ε₀.
+
+--- Q es-011 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.ES.GAUSS
+stem: A hollow metal sphere carries a charge Q. The electric field inside it is
+*A: zero everywhere inside
+B: kQ/r², as for a point charge :: That holds only outside the sphere. :: PHY.ES.M.INSIDE_CONDUCTOR
+C: largest at the centre :: Inside, the field is zero everywhere. :: PHY.ES.M.INSIDE_CONDUCTOR
+D: kQ/R², the same as at the surface :: Inside, no charge is enclosed, so E = 0. :: PHY.ES.M.INSIDE_CONDUCTOR
+hint: Apply Gauss's law to a sphere inside it.
+solution: A Gaussian surface inside encloses no charge, so E = 0.
+
+--- Q es-012 | SINGLE | d3 | 50s | UNDERSTAND | skills: PHY.ES.GAUSS
+stem: How does the field of an infinite plane sheet of charge vary with distance from it?
+*A: It does not change with distance.
+B: It falls as 1/r². :: That is for a point charge. :: PHY.GRAV.M.INVERSE_LINEAR
+C: It falls as 1/r. :: That is for an infinite line of charge. :: PHY.GRAV.M.INVERSE_LINEAR
+D: It grows with distance. :: Field lines from a sheet stay parallel; they neither spread nor bunch. :: PHY.GRAV.M.INVERSE_LINEAR
+hint: E = σ/2ε₀.
+solution: E = σ/2ε₀, independent of distance (the field lines stay parallel).
+
+--- Q es-013 | SINGLE | d2 | 50s | APPLY | skills: PHY.ES.POTENTIAL | diag
+stem: Charges +q, +q, −q and −q sit at the four corners of a square. The potential at the centre is
+*A: zero
+B: 4kq/r :: Potentials add with their signs: two + and two −. :: PHY.ES.M.FIELD_SCALAR
+C: 2kq/r :: The two negative charges cancel the positive ones. :: PHY.ES.M.FIELD_SCALAR
+D: It cannot be found without directions :: Potential is a number; it needs no directions. :: PHY.ES.M.FIELD_SCALAR
+hint: V = Σkq/r, all at the same r.
+solution: V = k(q + q − q − q)/r = 0 (the field there is not zero, though).
+
+--- Q es-014 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.ES.POTENTIAL | diag
+stem: Inside a charged hollow conducting sphere of radius R carrying charge Q, the potential is
+*A: kQ/R everywhere inside
+B: zero, because the field is zero :: Zero field means constant potential, not zero potential. :: PHY.ES.M.FIELD_ZERO_POTENTIAL_ZERO
+C: kQ/r, rising towards the centre :: The potential stays at the surface value inside. :: PHY.ES.M.INVERSE_SQUARE_V
+D: kQ/R², the surface field :: That is a field, not a potential. :: PHY.ES.M.INVERSE_SQUARE_V
+hint: E = −dV/dr = 0 inside.
+solution: E = 0 inside, so V is constant and equal to its value at the surface, kQ/R.
+
+--- Q es-015 | SINGLE | d2 | 50s | APPLY | skills: PHY.ES.POTENTIAL
+stem: The potential at a distance r from a point charge is V. At a distance 2r it is
+*A: V/2
+B: V/4 :: Potential falls as 1/r; it is the field that falls as 1/r². :: PHY.ES.M.INVERSE_SQUARE_V
+C: 2V :: Potential decreases with distance. :: PHY.ES.M.INVERSE_SQUARE_V
+D: V :: Potential depends on distance. :: PHY.ES.M.INVERSE_SQUARE_V
+hint: V = kq/r.
+solution: V ∝ 1/r, so at 2r it is V/2.
+
+--- Q es-016 | NUMERIC | d2 | 50s | APPLY | skills: PHY.ES.POTENTIAL
+stem: A charge of 2 μC is moved from a point at 10 V to a point at 60 V. Find the work done on it in microjoules.
+answer: 100 ± 0.1
+hint: W = qΔV.
+solution: W = 2 × 10⁻⁶ × 50 = 1 × 10⁻⁴ J = 100 μJ.
+calc: 2*(60 - 10) = 100
+
+--- Q es-017 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.ES.POTENTIAL
+stem: The work done in moving a charge along an equipotential surface is
+*A: zero
+B: equal to the charge × the potential :: Work depends on the change in potential, which is zero here. :: PHY.ES.M.FIELD_ZERO_POTENTIAL_ZERO
+C: always positive :: ΔV = 0 along the surface. :: PHY.WEP.M.WORK_SIGN
+D: infinite :: No work is needed at all. :: PHY.ES.M.FIELD_ZERO_POTENTIAL_ZERO
+hint: W = qΔV.
+solution: ΔV = 0 along an equipotential, so W = 0 (the field is perpendicular to the surface).
+
+--- Q es-018 | SINGLE | d2 | 60s | APPLY | skills: PHY.ES.CAPACITOR | diag
+stem: Capacitors of 2 μF and 3 μF are connected in series. Their equivalent capacitance is
+*A: 1.2 μF
+B: 5 μF :: 5 μF is the parallel combination. :: PHY.ES.M.CAP_COMBINE
+C: 6 μF :: That multiplies; use 1/C = 1/2 + 1/3. :: PHY.ES.M.CAP_COMBINE
+D: 0.83 μF :: 0.83 is 1/C in μF⁻¹; take its reciprocal. :: PHY.MFP.M.REARRANGE
+hint: 1/C = 1/C₁ + 1/C₂.
+solution: 1/C = 5/6, C = 1.2 μF (smaller than either capacitor).
+calc: 1/(1/2 + 1/3) = 1.2
+
+--- Q es-019 | NUMERIC | d2 | 60s | APPLY | skills: PHY.ES.CAPACITOR
+stem: The 2 μF and 3 μF capacitors in series are connected to a 10 V battery. Find the charge on each capacitor in microcoulombs.
+answer: 12 ± 0.05
+hint: In series every capacitor carries the same charge Q = C_eq V.
+solution: Q = 1.2 μF × 10 V = 12 μC on each.
+calc: 1.2*10 = 12
+
+--- Q es-020 | SINGLE | d2 | 50s | APPLY | skills: PHY.ES.CAPACITOR
+stem: A parallel-plate capacitor's plate separation is doubled and the gap is filled with a dielectric of K = 4. Its capacitance becomes
+*A: twice the original
+B: eight times the original :: Doubling d halves C; it does not double it. :: PHY.MFP.M.REARRANGE
+C: half the original :: The dielectric multiplies C by 4. :: PHY.MFP.M.REARRANGE
+D: four times the original :: Do not forget the doubled separation. :: PHY.MFP.M.REARRANGE
+hint: C = Kε₀A/d.
+solution: C' = 4 × (1/2) × C = 2C.
+calc: 4/2 = 2
+
+--- Q es-021 | SINGLE | d3 | 60s | ANALYSE | skills: PHY.ES.CAPACITOR | diag
+stem: A charged capacitor is disconnected from its battery, and then a dielectric slab (K) is inserted to fill the gap. Which statement is correct?
+*A: The charge stays the same and the voltage falls to V/K.
+B: The voltage stays the same and the charge rises to KQ. :: With the battery removed, nothing can supply extra charge. :: PHY.ES.M.BATTERY_DISCONNECT
+C: Both charge and voltage stay the same. :: C rises by K, so V = Q/C must change. :: PHY.ES.M.BATTERY_DISCONNECT
+D: The stored energy rises to K times. :: U = Q²/2C falls when C rises with Q fixed. :: PHY.ES.M.BATTERY_DISCONNECT
+hint: Disconnected: Q fixed. Then V = Q/C.
+solution: Q is fixed, C becomes KC, so V = Q/KC = V/K and the energy Q²/2C falls by K.
+
+--- Q es-022 | NUMERIC | d2 | 50s | APPLY | skills: PHY.ES.CAPACITOR
+stem: A 4 μF capacitor is charged to 100 V. Find the energy stored in it in millijoules.
+answer: 20 ± 0.05
+hint: U = ½CV².
+solution: U = ½ × 4 × 10⁻⁶ × 10⁴ = 0.02 J = 20 mJ.
+calc: 0.5*4e-6*100**2*1000 = 20
+
+--- Q es-023 | SINGLE | d3 | 60s | APPLY | skills: PHY.ES.FIELD, PHY.LOM.SECOND
+stem: An electron (mass 9.1 × 10⁻³¹ kg) is placed in a uniform field of 1000 N/C. The size of its acceleration is about
+*A: 1.76 × 10¹⁴ m/s²
+B: 1.6 × 10⁻¹⁶ m/s² :: That is the force qE in newtons, not the acceleration. :: PHY.LOM.M.MASS_WEIGHT
+C: 9.8 m/s² :: Gravity is negligible compared with the electric force on an electron. :: PHY.MFP.M.POWER10
+D: 1.76 × 10¹¹ m/s² :: Recheck the powers of ten: 1.6 × 10⁻¹⁶/9.1 × 10⁻³¹. :: PHY.MFP.M.POWER10
+hint: a = eE/m.
+solution: a = 1.6 × 10⁻¹⁹ × 1000/9.1 × 10⁻³¹ ≈ 1.76 × 10¹⁴ m/s² (opposite to the field).
+calc: 1.6e-19*1000/9.1e-31 = 1.758e14
+
+--- Q es-024 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.ES.POTENTIAL, PHY.ES.FIELD
+stem: Electric field lines and equipotential surfaces are always
+*A: perpendicular to each other
+B: parallel to each other :: Moving along a field line changes the potential; along an equipotential it does not. :: PHY.ES.M.FIELD_ZERO_POTENTIAL_ZERO
+C: at 45° to each other :: No work is done along an equipotential, so the field has no component along it. :: PHY.ES.M.FIELD_ZERO_POTENTIAL_ZERO
+D: unrelated :: The field points the way the potential falls fastest, perpendicular to equipotentials. :: PHY.ES.M.FIELD_ZERO_POTENTIAL_ZERO
+hint: No work is done moving along an equipotential.
+solution: The field has no component along an equipotential, so it is perpendicular to it.

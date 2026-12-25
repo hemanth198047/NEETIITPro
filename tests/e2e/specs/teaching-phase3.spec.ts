@@ -43,7 +43,11 @@ test("teacher builds, assigns and reviews a test; student sees section navigatio
   await item.getByRole("button", { name: "Start test" }).click();
   await beginTest(page);
   await expect(page.getByRole("group", { name: "Sections" })).toBeVisible();
-  await page.locator("fieldset.options input").first().check();
+  // the paper is drawn from the whole bank, so the first question may be multiple choice or numeric
+  const numeric = page.getByRole("textbox", { name: "Your answer (a number)" });
+  await expect(page.locator("fieldset.options input").first().or(numeric)).toBeVisible();
+  if (await numeric.isVisible()) { await numeric.fill("12"); await numeric.blur(); }
+  else await page.locator("fieldset.options input").first().check();
   await expect(page.getByText("All answers saved")).toBeVisible();
   await expect(page.getByRole("button", { name: /^Physics \(1\/\d\)$/ })).toBeVisible();
   await page.getByRole("button", { name: /^Chemistry/ }).click();

@@ -139,7 +139,6 @@ Conventions
 | GET | `/dashboard` | Progress | session |
 | GET | `/dev/outbox` | Operations | public |
 | GET | `/diagnostic` | Planning | session |
-| GET | `/diagnostic/{concept}` | Planning | session |
 | GET | `/doubts` | Doubts | session |
 | POST | `/doubts` | Doubts | session |
 | GET | `/doubts/attachments/{aid}` | Doubts | session |
@@ -155,6 +154,8 @@ Conventions
 | GET | `/exam-profiles` | Curriculum | session |
 | GET | `/exam-profiles/{id}/syllabus` | Curriculum | session |
 | POST | `/feedback` | Studio | session |
+| GET | `/gaps/chapters` | Other | session |
+| GET | `/gaps/check/{concept}` | Other | session |
 | GET | `/glossary` | Studio | session |
 | GET | `/health` | Operations | public |
 | GET | `/i18n/{lang}` | Interface strings | public |

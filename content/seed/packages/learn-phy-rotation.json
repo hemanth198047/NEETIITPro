@@ -1,0 +1,1357 @@
+{
+ "lesson": {
+  "id": "learn-phy-rotation",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.ROTATION",
+  "title": "Rotational Motion: understand spinning from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Rotation is translation's twin",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Every idea in this chapter has a partner you already know from straight-line motion. Learn the pairs and the chapter becomes a translation exercise instead of a new subject."
+      },
+      {
+       "type": "list",
+       "items": [
+        "displacement x ↔ angle θ",
+        "velocity v ↔ angular velocity ω",
+        "acceleration a ↔ angular acceleration α",
+        "mass m ↔ moment of inertia I",
+        "force F ↔ torque τ",
+        "momentum p = mv ↔ angular momentum L = Iω",
+        "F = ma ↔ τ = Iα",
+        "KE = ½mv² ↔ KE = ½Iω²"
+       ]
+      },
+      {
+       "type": "p",
+       "text": "The equations of motion carry over too: ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ, and the links v = ωr, a_tangential = αr."
+      }
+     ]
+    },
+    {
+     "id": "com",
+     "title": "Centre of mass",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The centre of mass is the point that moves as if all the mass were concentrated there and all external forces acted on it. For two particles it lies on the line joining them, closer to the heavier one."
+      },
+      {
+       "type": "equation",
+       "latex": "x_{cm} = \\dfrac{m_1x_1 + m_2x_2}{m_1 + m_2}",
+       "plain": "centre of mass of two particles"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Uniform rod: at its middle.",
+        "Ring or disc: at the centre (for a ring, in empty space).",
+        "Triangle lamina: at the centroid.",
+        "With no external force, the centre of mass keeps its velocity, even if the parts fly apart (an exploding shell)."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Two masses",
+       "problem": "Masses of 1 kg and 3 kg are 4 m apart. How far is the centre of mass from the 1 kg mass?",
+       "steps": [
+        "Put 1 kg at x = 0 and 3 kg at x = 4.",
+        "x = (0 + 12)/4 = 3 m."
+       ],
+       "answer": "3 m from the 1 kg mass (1 m from the heavier one)"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying the centre of mass of a ring lies on the ring.",
+       "fix": "By symmetry it is at the centre, where there is no material."
+      },
+      {
+       "type": "check",
+       "prompt": "A shell explodes in mid-air into two pieces. What path does the centre of mass follow?",
+       "answer": "The same parabola as before the explosion (the explosion forces are internal)."
+      }
+     ]
+    },
+    {
+     "id": "torque",
+     "title": "Torque and equilibrium",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Torque measures the turning effect of a force: τ = r × F, with size rF sin θ, which equals the force times the perpendicular distance from the axis to the force's line of action (the lever arm). A door handle is far from the hinges to make the lever arm large."
+      },
+      {
+       "type": "equation",
+       "latex": "\\tau = rF\\sin\\theta = F\\,r_\\perp",
+       "plain": "torque"
+      },
+      {
+       "type": "p",
+       "text": "A rigid body is in equilibrium when both the net force and the net torque about any point are zero. Balance problems (see-saws, ladders, beams) use the second condition."
+      },
+      {
+       "type": "example",
+       "title": "See-saw",
+       "problem": "A 30 kg child sits 2 m from the pivot of a see-saw. Where must a 40 kg child sit to balance it?",
+       "steps": [
+        "Torques balance: 30g × 2 = 40g × d.",
+        "d = 60/40 = 1.5 m."
+       ],
+       "answer": "1.5 m on the other side"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using the distance to the point where the force acts instead of the perpendicular distance.",
+       "fix": "Only the perpendicular distance to the line of the force counts: rF sin θ."
+      },
+      {
+       "type": "check",
+       "prompt": "Why is it hard to open a door by pushing near the hinges?",
+       "answer": "The lever arm is small, so a larger force is needed for the same torque."
+      }
+     ]
+    },
+    {
+     "id": "moi",
+     "title": "Moment of inertia",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Moment of inertia is rotational inertia: how hard it is to change a body's spin. I = Σmr²: mass far from the axis counts much more than mass near it. The same body has different I about different axes."
+      },
+      {
+       "type": "list",
+       "items": [
+        "Ring about its axis: MR²",
+        "Disc about its axis: ½MR²",
+        "Solid sphere about a diameter: (2/5)MR²",
+        "Hollow sphere about a diameter: (2/3)MR²",
+        "Rod about its centre (perpendicular): ML²/12",
+        "Rod about one end: ML²/3"
+       ]
+      },
+      {
+       "type": "equation",
+       "latex": "I = I_{cm} + Md^2,\\qquad I_z = I_x + I_y\\ \\text{(flat bodies)},\\qquad I = Mk^2",
+       "plain": "parallel axis, perpendicular axis, radius of gyration"
+      },
+      {
+       "type": "example",
+       "title": "Rod about its end",
+       "problem": "Find the moment of inertia of a rod of mass 3 kg and length 2 m about an axis through one end.",
+       "steps": [
+        "I_cm = ML²/12 = 3 × 4/12 = 1 kg m².",
+        "d = L/2 = 1 m: I = 1 + 3 × 1² = 4 kg m². (Check: ML²/3 = 3 × 4/3 = 4.)"
+       ],
+       "answer": "4 kg m²"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Applying I = I_cm + Md² between two axes that do not pass through the centre of mass.",
+       "fix": "Go back to the centre-of-mass axis first, then out to the new axis."
+      },
+      {
+       "type": "check",
+       "prompt": "A ring and a disc have the same mass and radius. Which is harder to spin up?",
+       "answer": "The ring: all its mass is at the rim (I = MR² versus ½MR²)."
+      }
+     ]
+    },
+    {
+     "id": "dynamics",
+     "title": "τ = Iα and rotational kinetic energy",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For rotation about a fixed axis, net torque = moment of inertia × angular acceleration. A spinning body has kinetic energy ½Iω², and work done by a torque is τθ."
+      },
+      {
+       "type": "equation",
+       "latex": "\\tau = I\\alpha,\\qquad K_{rot} = \\tfrac12I\\omega^2,\\qquad W = \\tau\\theta,\\qquad P = \\tau\\omega",
+       "plain": "rotational dynamics"
+      },
+      {
+       "type": "example",
+       "title": "Wheel and string",
+       "problem": "A string wound on a wheel (I = 0.5 kg m², radius 0.2 m) is pulled with a constant 10 N. Find the angular acceleration.",
+       "steps": [
+        "τ = 10 × 0.2 = 2 N m.",
+        "α = τ/I = 2/0.5."
+       ],
+       "answer": "4 rad/s²"
+      },
+      {
+       "type": "check",
+       "prompt": "A flywheel of I = 2 kg m² spins at 10 rad/s. How much energy does it store?",
+       "answer": "½ × 2 × 100 = 100 J."
+      }
+     ]
+    },
+    {
+     "id": "angmom",
+     "title": "Angular momentum and its conservation",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Angular momentum L = Iω (for a particle, L = r × p = mvr⊥). With no external torque, L is conserved. If I changes, ω changes the opposite way."
+      },
+      {
+       "type": "list",
+       "items": [
+        "A skater pulls in her arms: I drops, ω rises.",
+        "A diver tucks to spin faster, then opens out to slow the spin before entering the water.",
+        "Kepler's second law (equal areas in equal times) is conservation of angular momentum for planets."
+       ]
+      },
+      {
+       "type": "equation",
+       "latex": "L = I\\omega,\\qquad I_1\\omega_1 = I_2\\omega_2\\ \\text{(no external torque)}",
+       "plain": "conservation of angular momentum"
+      },
+      {
+       "type": "example",
+       "title": "Skater",
+       "problem": "A skater spins at 2 rev/s with I = 4 kg m², then pulls in her arms to I = 1 kg m². Find her new spin rate and compare the kinetic energies.",
+       "steps": [
+        "ω₂ = 4 × 2/1 = 8 rev/s.",
+        "KE ∝ Iω²: before 4 × 4 = 16, after 1 × 64 = 64 (in the same units)."
+       ],
+       "answer": "8 rev/s; kinetic energy becomes four times larger (her muscles did work)"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Assuming the skater's kinetic energy stays the same.",
+       "fix": "Angular momentum is conserved; kinetic energy L²/2I increases as I falls."
+      },
+      {
+       "type": "check",
+       "prompt": "If the Earth shrank to half its radius with the same mass, what would happen to the length of a day?",
+       "answer": "I falls to a quarter, so ω becomes four times larger: a day would last about 6 hours."
+      }
+     ]
+    },
+    {
+     "id": "rolling",
+     "title": "Rolling without slipping",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "When a wheel rolls without slipping, the point touching the ground is momentarily at rest, so v = ωR. Its kinetic energy has two parts: ½mv² for moving along and ½Iω² for spinning: K = ½mv²(1 + k²/R²)."
+      },
+      {
+       "type": "equation",
+       "latex": "K = \\tfrac12mv^2\\left(1 + \\dfrac{k^2}{R^2}\\right),\\qquad a = \\dfrac{g\\sin\\theta}{1 + k^2/R^2}",
+       "plain": "rolling kinetic energy; acceleration down an incline"
+      },
+      {
+       "type": "list",
+       "items": [
+        "k²/R²: ring 1, disc or solid cylinder 1/2, solid sphere 2/5, hollow sphere 2/3.",
+        "Smaller k²/R² means faster down an incline: solid sphere, then disc, then hollow sphere, then ring.",
+        "The top of a rolling wheel moves at 2v; the bottom point is at rest."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Race down an incline",
+       "problem": "A solid sphere and a ring are released together at the top of the same incline. Which arrives first, and what fraction of the sphere's KE is rotational?",
+       "steps": [
+        "a ∝ 1/(1 + k²/R²): sphere 1/1.4, ring 1/2, so the sphere is faster.",
+        "Rotational share = (k²/R²)/(1 + k²/R²) = 0.4/1.4."
+       ],
+       "answer": "the sphere; 2/7 of its KE is rotational"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting all round bodies to roll down together.",
+       "fix": "The shape decides how much energy goes into spinning; mass and radius cancel out."
+      },
+      {
+       "type": "check",
+       "prompt": "What is the speed of the top of a bicycle wheel when the bicycle moves at 5 m/s?",
+       "answer": "10 m/s (2v)."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Torque",
+     "back": "rF sin θ = force × lever arm"
+    },
+    {
+     "front": "Ring about its axis",
+     "back": "MR²"
+    },
+    {
+     "front": "Disc about its axis",
+     "back": "½MR²"
+    },
+    {
+     "front": "Solid sphere about a diameter",
+     "back": "(2/5)MR²"
+    },
+    {
+     "front": "Rod about one end",
+     "back": "ML²/3"
+    },
+    {
+     "front": "Parallel axis theorem",
+     "back": "I = I_cm + Md²"
+    },
+    {
+     "front": "Rotational second law",
+     "back": "τ = Iα"
+    },
+    {
+     "front": "Skater pulls in her arms",
+     "back": "L conserved, ω up, KE up"
+    },
+    {
+     "front": "Rolling: speed of the top point",
+     "back": "2v"
+    },
+    {
+     "front": "Fastest down an incline",
+     "back": "solid sphere (k²/R² = 2/5)"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "rot-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Masses of 1 kg and 3 kg are placed 4 m apart. The centre of mass is at what distance from the 1 kg mass?",
+   "options": [
+    {
+     "id": "A",
+     "text": "3 m"
+    },
+    {
+     "id": "B",
+     "text": "1 m",
+     "whyWrong": "1 m is its distance from the 3 kg mass; it lies nearer the heavier mass.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "2 m",
+     "whyWrong": "The midpoint is the centre of mass only for equal masses.",
+     "misconception": "PHY.ROT.M.COM_ON_BODY"
+    },
+    {
+     "id": "D",
+     "text": "1.33 m",
+     "whyWrong": "That divides 4 by 3; use the weighted average.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "x = (m₁x₁ + m₂x₂)/(m₁ + m₂)."
+   ],
+   "solution": "x = (1 × 0 + 3 × 4)/4 = 3 m from the 1 kg mass.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.ROT.COM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The centre of mass of a uniform ring is",
+   "options": [
+    {
+     "id": "A",
+     "text": "at its centre, where there is no material"
+    },
+    {
+     "id": "B",
+     "text": "somewhere on the ring",
+     "whyWrong": "By symmetry it is at the centre; it need not lie on the material.",
+     "misconception": "PHY.ROT.M.COM_ON_BODY"
+    },
+    {
+     "id": "C",
+     "text": "undefined, because the centre is empty",
+     "whyWrong": "A centre of mass is defined for every body.",
+     "misconception": "PHY.ROT.M.COM_ON_BODY"
+    },
+    {
+     "id": "D",
+     "text": "at the top of the ring",
+     "whyWrong": "Nothing makes the top special for a uniform ring.",
+     "misconception": "PHY.ROT.M.COM_ON_BODY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Use symmetry."
+   ],
+   "solution": "Every bit of the ring is balanced by an opposite bit, so the centre of mass is at the geometric centre.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.ROT.COM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A shell moving along a parabolic path explodes in mid-air into two fragments. Ignoring air resistance, the centre of mass of the fragments",
+   "options": [
+    {
+     "id": "A",
+     "text": "continues along the original parabola"
+    },
+    {
+     "id": "B",
+     "text": "moves straight down",
+     "whyWrong": "Internal explosion forces cannot change the motion of the centre of mass.",
+     "misconception": "PHY.LOM.M.ACTION_CANCEL"
+    },
+    {
+     "id": "C",
+     "text": "stops at the point of explosion",
+     "whyWrong": "The only external force is still gravity.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    },
+    {
+     "id": "D",
+     "text": "moves along a straight line",
+     "whyWrong": "Gravity still curves its path.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Which forces can change the motion of the centre of mass?"
+   ],
+   "solution": "Only external forces (gravity) act on the centre of mass, so it keeps following the same parabola.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.ROT.COM",
+    "PHY.LOM.MOMENTUM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A force of 20 N acts at the end of a 0.5 m spanner, at 30° to the spanner. The torque about the bolt is",
+   "options": [
+    {
+     "id": "A",
+     "text": "5 N m"
+    },
+    {
+     "id": "B",
+     "text": "10 N m",
+     "whyWrong": "That uses the full 0.5 m; only the perpendicular part of the force turns the spanner.",
+     "misconception": "PHY.ROT.M.TORQUE_DISTANCE"
+    },
+    {
+     "id": "C",
+     "text": "8.66 N m",
+     "whyWrong": "That uses cos 30°; torque uses sin of the angle between r and F.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    },
+    {
+     "id": "D",
+     "text": "40 N m",
+     "whyWrong": "Torque is F × r, not F/r.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "τ = rF sin θ."
+   ],
+   "solution": "τ = 0.5 × 20 × sin 30° = 5 N m.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.ROT.TORQUE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 30 kg child sits 2 m from the pivot of a see-saw. Where must a 40 kg child sit, on the other side, to balance it?",
+   "options": [
+    {
+     "id": "A",
+     "text": "1.5 m from the pivot"
+    },
+    {
+     "id": "B",
+     "text": "2.67 m from the pivot",
+     "whyWrong": "The heavier child must sit closer, not farther.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "2 m from the pivot",
+     "whyWrong": "Equal distances balance only equal weights.",
+     "misconception": "PHY.ROT.M.TORQUE_DISTANCE"
+    },
+    {
+     "id": "D",
+     "text": "1 m from the pivot",
+     "whyWrong": "40 × 1 = 40 does not balance 30 × 2 = 60.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Clockwise torque = anticlockwise torque."
+   ],
+   "solution": "30 × 2 = 40 × d gives d = 1.5 m.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.ROT.TORQUE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "It is easier to open a door by pushing at the handle (far from the hinges) because",
+   "options": [
+    {
+     "id": "A",
+     "text": "the larger lever arm gives more torque for the same force"
+    },
+    {
+     "id": "B",
+     "text": "the door is lighter there",
+     "whyWrong": "The door's mass does not change along its width.",
+     "misconception": "PHY.ROT.M.TORQUE_DISTANCE"
+    },
+    {
+     "id": "C",
+     "text": "friction is less at the handle",
+     "whyWrong": "The difference is the lever arm, not friction.",
+     "misconception": "PHY.ROT.M.TORQUE_DISTANCE"
+    },
+    {
+     "id": "D",
+     "text": "the moment of inertia is smaller there",
+     "whyWrong": "The door's moment of inertia about the hinges is fixed.",
+     "misconception": "PHY.ROT.M.MOI_MASS_ONLY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "τ = F × perpendicular distance."
+   ],
+   "solution": "Torque = force × lever arm; a larger distance from the hinges gives the same torque with less force.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.ROT.TORQUE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The moment of inertia of a uniform disc of mass M and radius R about its central axis (perpendicular to its face) is",
+   "options": [
+    {
+     "id": "A",
+     "text": "½MR²"
+    },
+    {
+     "id": "B",
+     "text": "MR²",
+     "whyWrong": "MR² is for a ring, where all the mass is at the rim.",
+     "misconception": "PHY.ROT.M.MOI_MASS_ONLY"
+    },
+    {
+     "id": "C",
+     "text": "(2/5)MR²",
+     "whyWrong": "That is a solid sphere about a diameter.",
+     "misconception": "PHY.ROT.M.MOI_MASS_ONLY"
+    },
+    {
+     "id": "D",
+     "text": "¼MR²",
+     "whyWrong": "¼MR² is the disc about a diameter, not about its axis.",
+     "misconception": "PHY.ROT.M.MOI_MASS_ONLY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Mass spread from the centre to the rim."
+   ],
+   "solution": "I = ½MR² for a disc about its axis.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "PHY.ROT.MOI"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A uniform rod of mass 3 kg and length 2 m. Its moment of inertia about an axis through one end, perpendicular to the rod, is",
+   "options": [
+    {
+     "id": "A",
+     "text": "4 kg m²"
+    },
+    {
+     "id": "B",
+     "text": "1 kg m²",
+     "whyWrong": "1 kg m² is about the centre (ML²/12).",
+     "misconception": "PHY.ROT.M.PARALLEL_AXIS"
+    },
+    {
+     "id": "C",
+     "text": "12 kg m²",
+     "whyWrong": "ML² is not the formula for a rod about its end.",
+     "misconception": "PHY.ROT.M.MOI_MASS_ONLY"
+    },
+    {
+     "id": "D",
+     "text": "7 kg m²",
+     "whyWrong": "Shift by d = L/2 = 1 m, not by the full length.",
+     "misconception": "PHY.ROT.M.PARALLEL_AXIS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "I = ML²/12 + M(L/2)² = ML²/3."
+   ],
+   "solution": "I = 3 × 4/3 = 4 kg m².",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.ROT.MOI"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A ring and a disc have the same mass and radius. About their central axes,",
+   "options": [
+    {
+     "id": "A",
+     "text": "the ring has the larger moment of inertia"
+    },
+    {
+     "id": "B",
+     "text": "both have the same moment of inertia",
+     "whyWrong": "Same mass, but the ring's mass is all at the rim.",
+     "misconception": "PHY.ROT.M.MOI_MASS_ONLY"
+    },
+    {
+     "id": "C",
+     "text": "the disc has the larger moment of inertia",
+     "whyWrong": "The disc has mass close to the axis, which counts less.",
+     "misconception": "PHY.ROT.M.MOI_MASS_ONLY"
+    },
+    {
+     "id": "D",
+     "text": "it depends on how fast they spin",
+     "whyWrong": "Moment of inertia does not depend on speed.",
+     "misconception": "PHY.ROT.M.MOI_MASS_ONLY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "I = Σmr²: mass far from the axis counts more."
+   ],
+   "solution": "Ring: MR²; disc: ½MR². The ring's is twice as large.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.ROT.MOI"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The moment of inertia of a thin uniform ring of mass M and radius R about a diameter is",
+   "options": [
+    {
+     "id": "A",
+     "text": "½MR²"
+    },
+    {
+     "id": "B",
+     "text": "MR²",
+     "whyWrong": "MR² is about the central axis perpendicular to the ring.",
+     "misconception": "PHY.ROT.M.MOI_MASS_ONLY"
+    },
+    {
+     "id": "C",
+     "text": "2MR²",
+     "whyWrong": "2MR² is about a tangent perpendicular to the plane. About a diameter use I_z = I_x + I_y with I_x = I_y.",
+     "misconception": "PHY.ROT.M.PARALLEL_AXIS"
+    },
+    {
+     "id": "D",
+     "text": "(3/2)MR²",
+     "whyWrong": "(3/2)MR² is about a tangent lying in the plane of the ring, not about a diameter.",
+     "misconception": "PHY.ROT.M.PARALLEL_AXIS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Perpendicular axis theorem: MR² = 2 I_diameter."
+   ],
+   "solution": "I_diameter = MR²/2.",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.ROT.MOI"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A string wound round a wheel (I = 0.5 kg m², radius 0.2 m) is pulled with a constant force of 10 N. The angular acceleration of the wheel is",
+   "options": [
+    {
+     "id": "A",
+     "text": "4 rad/s²"
+    },
+    {
+     "id": "B",
+     "text": "20 rad/s²",
+     "whyWrong": "First find the torque: 10 × 0.2 = 2 N m.",
+     "misconception": "PHY.ROT.M.TORQUE_DISTANCE"
+    },
+    {
+     "id": "C",
+     "text": "1 rad/s²",
+     "whyWrong": "α = τ/I = 2/0.5, not 0.5/2.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "100 rad/s²",
+     "whyWrong": "Divide the torque by I; do not divide the force by r.",
+     "misconception": "PHY.ROT.M.TORQUE_DISTANCE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "τ = Fr, then α = τ/I."
+   ],
+   "solution": "τ = 2 N m, α = 2/0.5 = 4 rad/s².",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.ROT.DYNAMICS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-012",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A flywheel with moment of inertia 2 kg m² spins at 10 rad/s. Find its rotational kinetic energy in joules.",
+   "answerKey": {
+    "value": "100",
+    "absTol": "0.1"
+   },
+   "hints": [
+    "K = ½Iω²."
+   ],
+   "solution": "K = ½ × 2 × 100 = 100 J.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.ROT.DYNAMICS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A wheel starts from rest with a constant angular acceleration of 2 rad/s². Its angular velocity after 5 s is",
+   "options": [
+    {
+     "id": "A",
+     "text": "10 rad/s"
+    },
+    {
+     "id": "B",
+     "text": "25 rad/s",
+     "whyWrong": "25 rad is the angle turned (½αt²), not the angular velocity.",
+     "misconception": "PHY.KIN.M.NTH_SECOND"
+    },
+    {
+     "id": "C",
+     "text": "2.5 rad/s",
+     "whyWrong": "That divides; ω = αt = 2 × 5.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "7 rad/s",
+     "whyWrong": "Multiply α by t, do not add.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ω = ω₀ + αt."
+   ],
+   "solution": "ω = 0 + 2 × 5 = 10 rad/s.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.ROT.DYNAMICS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A skater spins at 2 revolutions per second with arms out (I = 4 kg m²). She pulls her arms in so that I = 1 kg m². Her new spin rate is",
+   "options": [
+    {
+     "id": "A",
+     "text": "8 rev/s"
+    },
+    {
+     "id": "B",
+     "text": "0.5 rev/s",
+     "whyWrong": "A smaller I means a faster spin, not a slower one.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "4 rev/s",
+     "whyWrong": "ω changes in proportion to 1/I, a factor of 4.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "2 rev/s",
+     "whyWrong": "With no external torque, L stays fixed, so ω must change when I changes.",
+     "misconception": "PHY.ROT.M.KE_CONSERVED_SPIN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "I₁ω₁ = I₂ω₂."
+   ],
+   "solution": "ω₂ = 4 × 2/1 = 8 rev/s.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.ROT.ANG_MOM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "When the skater in the previous question pulls her arms in, her rotational kinetic energy",
+   "options": [
+    {
+     "id": "A",
+     "text": "increases"
+    },
+    {
+     "id": "B",
+     "text": "stays the same",
+     "whyWrong": "Angular momentum is conserved, not kinetic energy.",
+     "misconception": "PHY.ROT.M.KE_CONSERVED_SPIN"
+    },
+    {
+     "id": "C",
+     "text": "decreases",
+     "whyWrong": "K = L²/2I: with L fixed and I smaller, K grows.",
+     "misconception": "PHY.ROT.M.KE_CONSERVED_SPIN"
+    },
+    {
+     "id": "D",
+     "text": "becomes zero",
+     "whyWrong": "She keeps spinning, faster than before.",
+     "misconception": "PHY.ROT.M.KE_CONSERVED_SPIN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "K = L²/2I."
+   ],
+   "solution": "L is fixed and I falls by a factor of 4, so K rises by a factor of 4. Her muscles supply the energy.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.ROT.ANG_MOM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-016",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "If the Earth contracted to half its present radius with no change in mass, the length of a day would become",
+   "options": [
+    {
+     "id": "A",
+     "text": "6 hours"
+    },
+    {
+     "id": "B",
+     "text": "12 hours",
+     "whyWrong": "I ∝ R², so I falls to a quarter, not a half.",
+     "misconception": "PHY.ROT.M.MOI_MASS_ONLY"
+    },
+    {
+     "id": "C",
+     "text": "48 hours",
+     "whyWrong": "A smaller Earth spins faster, so the day gets shorter.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "24 hours",
+     "whyWrong": "With I smaller, ω must grow to keep L constant.",
+     "misconception": "PHY.ROT.M.KE_CONSERVED_SPIN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "I ∝ MR², and Iω is constant."
+   ],
+   "solution": "I becomes I/4, so ω becomes 4ω and the day 24/4 = 6 hours.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.ROT.ANG_MOM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-017",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A bicycle moves at 5 m/s with its wheels rolling without slipping. The speed of the top point of a wheel relative to the ground is",
+   "options": [
+    {
+     "id": "A",
+     "text": "10 m/s"
+    },
+    {
+     "id": "B",
+     "text": "5 m/s",
+     "whyWrong": "The top moves at v from moving along plus v from spinning.",
+     "misconception": "PHY.ROT.M.ROLL_SAME_TIME"
+    },
+    {
+     "id": "C",
+     "text": "0 m/s",
+     "whyWrong": "It is the bottom point that is momentarily at rest.",
+     "misconception": "PHY.ROT.M.ROLL_SAME_TIME"
+    },
+    {
+     "id": "D",
+     "text": "7.07 m/s",
+     "whyWrong": "7.07 m/s (v√2) is for a point level with the axle.",
+     "misconception": "PHY.MFP.M.VEC_AS_NUMBERS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Add the velocity of the centre and ωR at the top."
+   ],
+   "solution": "v_top = v + ωR = 2v = 10 m/s.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.ROT.ROLLING"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-018",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A ring, a disc, a hollow sphere and a solid sphere are released together from the top of the same incline and roll without slipping. Which reaches the bottom first?",
+   "options": [
+    {
+     "id": "A",
+     "text": "the solid sphere"
+    },
+    {
+     "id": "B",
+     "text": "the ring",
+     "whyWrong": "The ring puts the most energy into spinning (k²/R² = 1), so it is slowest.",
+     "misconception": "PHY.ROT.M.ROLL_SAME_TIME"
+    },
+    {
+     "id": "C",
+     "text": "all together",
+     "whyWrong": "Shape decides how energy is shared between moving and spinning.",
+     "misconception": "PHY.ROT.M.ROLL_SAME_TIME"
+    },
+    {
+     "id": "D",
+     "text": "the heaviest one",
+     "whyWrong": "Mass cancels out: a = g sin θ/(1 + k²/R²).",
+     "misconception": "PHY.ROT.M.ROLL_SAME_TIME"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "a = g sin θ/(1 + k²/R²); smaller k²/R² is faster."
+   ],
+   "solution": "k²/R²: solid sphere 0.4, disc 0.5, hollow sphere 0.67, ring 1. The solid sphere arrives first.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.ROT.ROLLING"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-019",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "What fraction of the total kinetic energy of a solid sphere rolling without slipping is rotational?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2/7"
+    },
+    {
+     "id": "B",
+     "text": "2/5",
+     "whyWrong": "2/5 is k²/R²; the fraction is (2/5)/(1 + 2/5).",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "1/2",
+     "whyWrong": "A half would need k²/R² = 1 (a ring); for a solid sphere k²/R² = 2/5.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "5/7",
+     "whyWrong": "5/7 is the translational part.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Rotational/total = (k²/R²)/(1 + k²/R²)."
+   ],
+   "solution": "(2/5)/(7/5) = 2/7.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.ROT.ROLLING"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-020",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A solid cylinder rolls without slipping down an incline from a height of 3 m, starting from rest. Find its speed at the bottom in m/s (g = 10 m/s²).",
+   "answerKey": {
+    "value": "6.32",
+    "absTol": "0.05"
+   },
+   "hints": [
+    "mgh = ½mv²(1 + k²/R²) with k²/R² = 1/2."
+   ],
+   "solution": "30 = ½v²(1.5), so v² = 40 and v ≈ 6.32 m/s (less than √(2gh) = 7.75 m/s for sliding).",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.ROT.ROLLING",
+    "PHY.WEP.PE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-021",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Two discs of the same mass and thickness are made of different metals, so one has a larger radius. About their axes,",
+   "options": [
+    {
+     "id": "A",
+     "text": "the disc with the larger radius has the larger moment of inertia"
+    },
+    {
+     "id": "B",
+     "text": "both have the same moment of inertia",
+     "whyWrong": "I = ½MR² depends on R as well as M.",
+     "misconception": "PHY.ROT.M.MOI_MASS_ONLY"
+    },
+    {
+     "id": "C",
+     "text": "the denser disc has the larger moment of inertia",
+     "whyWrong": "The denser disc is smaller, so its mass is closer to the axis.",
+     "misconception": "PHY.ROT.M.MOI_MASS_ONLY"
+    },
+    {
+     "id": "D",
+     "text": "it cannot be decided without the densities",
+     "whyWrong": "With equal masses, only R matters in ½MR².",
+     "misconception": "PHY.ROT.M.MOI_MASS_ONLY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "I = ½MR² with the same M."
+   ],
+   "solution": "Same M, so I ∝ R²: the larger (less dense) disc has the larger moment of inertia.",
+   "difficulty": 4,
+   "expectedTimeSec": 80,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.ROT.MOI",
+    "PHY.ROT.DYNAMICS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rot-022",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A uniform 2 m beam of mass 10 kg rests on two supports at its ends. A 20 kg load sits 0.5 m from the left end. The force from the right support is (g = 10 m/s²)",
+   "options": [
+    {
+     "id": "A",
+     "text": "100 N"
+    },
+    {
+     "id": "B",
+     "text": "200 N",
+     "whyWrong": "200 N is the left support's force; the load is nearer the left end.",
+     "misconception": "PHY.ROT.M.TORQUE_DISTANCE"
+    },
+    {
+     "id": "C",
+     "text": "50 N",
+     "whyWrong": "Include the beam's own weight acting at its middle.",
+     "misconception": "PHY.ROT.M.COM_ON_BODY"
+    },
+    {
+     "id": "D",
+     "text": "300 N",
+     "whyWrong": "300 N is the total; the supports share it.",
+     "misconception": "PHY.ROT.M.TORQUE_DISTANCE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Take torques about the left end: R × 2 = 200 × 0.5 + 100 × 1."
+   ],
+   "solution": "2R = 100 + 100, so R = 100 N (and the left support gives 200 N).",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.ROT.TORQUE",
+    "PHY.ROT.COM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

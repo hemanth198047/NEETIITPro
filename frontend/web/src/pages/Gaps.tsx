@@ -14,11 +14,8 @@ export interface Diagnosis { answered: number; correct: number; summary: string;
 
 const STATUS_TAG: Record<string, string> = { STRONG: "ok", SHAKY: "info", WEAK: "bad", TOO_FEW: "neutral" };
 const STATUS_KEY = { STRONG: "gaps.statusStrong", SHAKY: "gaps.statusShaky", WEAK: "gaps.statusWeak", TOO_FEW: "gaps.statusTooFew" } as const;
-export const LEARN_CHAPTERS: { concept: string; title: string }[] = [
-  { concept: "PHY.U.MFP", title: "Maths for Physics" },
-  { concept: "PHY.U.KINEMATICS", title: "Kinematics" },
-];
-
+interface Chapter { concept: string; title: string; subject: string; questions: number }
+const short = (t: string) => t.split(":")[0];
 export function GapsReport({ d, student = true }: { d: Diagnosis; student?: boolean }) {
   const { t } = useI18n();
   if (d.notShared) return <div className="notice"><p>{d.note}</p></div>;
@@ -76,6 +73,8 @@ export function GapsReport({ d, student = true }: { d: Diagnosis; student?: bool
 export function GapsPage() {
   const { t } = useI18n();
   const [concept, setConcept] = useState<string>("");
+  const [chs] = useLoad(() => get<{ chapters: Chapter[] }>("/gaps/chapters"), []);
+  const chapters = chs?.chapters ?? [];
   const [d, err] = useLoad(() => (concept ? get<Diagnosis>(`/me/diagnosis?concept=${encodeURIComponent(concept)}`) : get<Diagnosis>("/me/diagnosis")), [concept]);
   return (
     <div className="page">
@@ -83,11 +82,11 @@ export function GapsPage() {
       <div className="panel">
         <h2 style={{ marginTop: 0 }}>{t("gaps.checkTitle")}</h2>
         <p className="small muted">{t("gaps.checkHelp")}</p>
-        <div className="row">{LEARN_CHAPTERS.map((c) => <Link key={c.concept} className="btn quiet sm" to={`/diagnose/${encodeURIComponent(c.concept)}`}>{t("gaps.checkChapter", { title: c.title })}</Link>)}</div>
+        <div className="row">{chapters.map((c) => <Link key={c.concept} className="btn quiet sm" to={`/diagnose/${encodeURIComponent(c.concept)}`}>{t("gaps.checkChapter", { title: short(c.title) })}</Link>)}</div>
       </div>
       <div className="chips" role="group" aria-label={t("gaps.showFor")} style={{ margin: "1rem 0" }}>
         <button type="button" className="chip" aria-pressed={concept === ""} onClick={() => setConcept("")}>{t("gaps.allChapters")}</button>
-        {LEARN_CHAPTERS.map((c) => <button key={c.concept} type="button" className="chip" aria-pressed={concept === c.concept} onClick={() => setConcept(c.concept)}>{c.title}</button>)}
+        {chapters.map((c) => <button key={c.concept} type="button" className="chip" aria-pressed={concept === c.concept} onClick={() => setConcept(c.concept)}>{short(c.title)}</button>)}
       </div>
       <ErrorNote error={err} />
       {d ? <GapsReport d={d} /> : err ? null : <Loading what={t("common.loading")} />}
@@ -100,7 +99,7 @@ interface Feedback { outcome: string; solution: string; optionFeedback: { id: st
 /** /diagnose/{concept}: the chapter's diagnostic questions one at a time, then the chapter's gaps report. */
 export function DiagnosePage({ concept }: { concept: string }) {
   const { t } = useI18n();
-  const [plan, err] = useLoad(() => get<{ title: string; count: number; questionIds: string[]; note: string }>(`/diagnostic/${encodeURIComponent(concept)}`), [concept]);
+  const [plan, err] = useLoad(() => get<{ title: string; count: number; questionIds: string[]; note: string }>(`/gaps/check/${encodeURIComponent(concept)}`), [concept]);
   const [i, setI] = useState(-1);
   const [q, setQ] = useState<ClientQuestion | null>(null);
   const [answer, setAnswer] = useState<Answer>(null);

@@ -32,7 +32,7 @@ class LearningEngineIT {
 
   @Test void catalogueAndDiagnosticAreSeeded() throws Exception {
     String s = PlanningIT.newStudent("diag");
-    var d = call("GET", "/api/v1/diagnostic/PHY.U.KINEMATICS", s, null);
+    var d = call("GET", "/api/v1/gaps/check/PHY.U.KINEMATICS", s, null);
     assertEquals(200, d.status(), d.body().toString());
     List<String> ids = new ArrayList<>(); d.body().get("questionIds").forEach(x -> ids.add(x.asText()));
     assertTrue(ids.size() >= 10 && ids.contains("kin-001"), ids.toString());
@@ -40,8 +40,12 @@ class LearningEngineIT {
     Set<String> firstSkills = new HashSet<>();
     for (String q : ids.subList(0, 6)) firstSkills.add(skillsOf(q).get(0));
     assertEquals(6, firstSkills.size(), "first six questions test six different skills");
-    assertEquals(404, call("GET", "/api/v1/diagnostic/NO.SUCH.CONCEPT", s, null).status());
-    assertEquals(403, call("GET", "/api/v1/diagnostic/PHY.U.KINEMATICS", "parent@demo.neetiitpro.local", null).status());
+    assertEquals(404, call("GET", "/api/v1/gaps/check/NO.SUCH.CONCEPT", s, null).status());
+    var chapters = call("GET", "/api/v1/gaps/chapters", s, null).body().get("chapters");
+    assertEquals("PHY.U.MFP", chapters.get(0).get("concept").asText(), "foundations first: " + chapters);
+    boolean kin = false; for (JsonNode ch : chapters) kin |= ch.get("concept").asText().equals("PHY.U.KINEMATICS");
+    assertTrue(kin);
+    assertEquals(403, call("GET", "/api/v1/gaps/check/PHY.U.KINEMATICS", "parent@demo.neetiitpro.local", null).status());
   }
 
   @Test void wrongAnswersBecomeAFixFirstListThatClearsWhenFixed() throws Exception {

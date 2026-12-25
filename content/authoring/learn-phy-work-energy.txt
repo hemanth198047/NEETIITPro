@@ -1,0 +1,284 @@
+# Work, Energy and Power, built from scratch. g = 10 m/s² unless stated.
+
+=== LEARN learn-phy-work-energy | PHY.U.WORK_ENERGY | Work, Energy and Power: understand energy from scratch | PHYSICS
+## start | Why energy makes problems easier | quick,standard,deep
+p: Forces and acceleration describe motion moment by moment. Energy is a shortcut: it connects the start and the end of a motion without caring about the details in between. When a question gives heights and speeds but no times, think energy first.
+analogy: Energy is like money in accounts. Work is a transfer between accounts (from your muscles to the ball's kinetic energy, from kinetic to potential energy as the ball rises). Friction is a fee that turns some money into heat you cannot get back.
+
+## work | Work: when a force really does work | quick,standard,deep
+p: A force does work when its point of application moves along the direction of the force. W = F·s = Fs cos θ, measured in joules (1 J = 1 N × 1 m).
+list: θ = 0°: full positive work (pushing a trolley forward). ;; θ = 90°: zero work (the normal force on a car on a level road, gravity on a body moving horizontally, the string pulling a stone in a circle). ;; θ = 180°: negative work (friction on a sliding box, gravity on a ball thrown up).
+p: For a force that changes with position, work is the area under the force-displacement graph. For a spring, F = kx and the work to stretch it by x is ½kx².
+eq: W = Fs\cos\theta,\qquad W = \int F\,dx,\qquad W_{spring} = \tfrac12kx^2 :: work by constant and variable forces
+example: Pulling a suitcase :: A suitcase is pulled 10 m along the floor with a force of 50 N at 60° to the horizontal. How much work is done by the pull? :: W = 50 × 10 × cos 60°. || = 250 J. :: 250 J
+mistake: Saying the normal force does work on a car moving along a level road. :: The normal force is perpendicular to the motion, so it does zero work.
+check: A coolie carries a load on his head and walks on a level platform. How much work does he do on the load against gravity? :: Zero: the force he exerts is vertical and the displacement is horizontal.
+
+## theorem | Kinetic energy and the work-energy theorem | quick,standard,deep
+p: Kinetic energy is the energy of motion: K = ½mv². The work-energy theorem says the total work done by all forces equals the change in kinetic energy: W_net = K_final − K_initial. It holds for any forces, constant or not.
+eq: K = \tfrac12mv^2 = \dfrac{p^2}{2m},\qquad W_{net} = \Delta K :: kinetic energy; work-energy theorem
+example: Stopping distance from energy :: A 1000 kg car moving at 20 m/s brakes with a constant friction force of 5000 N. How far does it go? :: Initial KE = ½ × 1000 × 400 = 2 × 10⁵ J. || Friction removes it: 5000 × s = 2 × 10⁵. || s = 40 m. :: 40 m
+mistake: Thinking doubling speed doubles kinetic energy. :: KE ∝ v²: doubling speed gives four times the KE (and four times the stopping distance).
+check: Two bodies have the same momentum. Which has more kinetic energy? :: The lighter one: K = p²/2m.
+
+## conservation | Potential energy and conservation of mechanical energy | quick,standard,deep
+p: For conservative forces (gravity, springs) the work done depends only on the start and end positions, so we can define potential energy: U = mgh near the Earth, U = ½kx² for a spring. If only conservative forces do work, mechanical energy K + U stays constant.
+eq: K_1 + U_1 = K_2 + U_2,\qquad v = \sqrt{2gh}\ \text{(falling from rest through } h) :: conservation of mechanical energy
+p: If friction acts, mechanical energy decreases by the work done against friction: K₁ + U₁ = K₂ + U₂ + W_friction.
+example: Slide in a park :: A child slides from rest down a smooth slide 5 m high. Find her speed at the bottom. :: mgh = ½mv², so v = √(2gh). || v = √(2 × 10 × 5) = 10 m/s. (The shape of the slide does not matter.) :: 10 m/s
+example: Spring launcher :: A spring of constant 200 N/m is compressed by 0.1 m and launches a 0.05 kg ball. Find the ball's speed. :: ½kx² = ½ × 200 × 0.01 = 1 J. || ½ × 0.05 × v² = 1, so v² = 40. :: about 6.3 m/s
+mistake: Thinking a ball sliding down a curved smooth track arrives faster than one sliding down a straight smooth ramp of the same height. :: Both arrive with the same speed √(2gh); gravity's work depends only on the height dropped.
+check: A ball is thrown up at 20 m/s. Using energy, how high does it go? :: ½v² = gh, so h = 400/20 = 20 m.
+
+## power | Power | standard,deep
+p: Power is the rate of doing work: P = W/t, and for a force moving at velocity v, P = F·v. Its unit is the watt (1 W = 1 J/s); 1 horsepower ≈ 746 W.
+eq: P = \dfrac{W}{t} = \vec F\cdot\vec v :: power
+example: Lifting water :: A pump lifts 200 kg of water through 10 m in 20 s. Find its power output. :: W = mgh = 200 × 10 × 10 = 20 000 J. || P = 20 000/20. :: 1000 W
+check: A car's engine gives a constant power. Why does its pulling force fall as it speeds up? :: F = P/v: at higher speed the same power gives less force.
+
+## collisions | Collisions | quick,standard,deep
+p: In every collision the total momentum is conserved (the impact forces are internal). Kinetic energy is conserved only in an elastic collision. In a perfectly inelastic collision the bodies stick together and the loss of KE is the largest possible.
+eq: e = \dfrac{v_2 - v_1}{u_1 - u_2},\qquad v_1 = \dfrac{(m_1 - m_2)u_1 + 2m_2u_2}{m_1 + m_2} :: coefficient of restitution; 1D elastic collision
+list: e = 1: elastic. 0 < e < 1: partly inelastic. e = 0: bodies stick together. ;; Equal masses, elastic, second at rest: they exchange velocities. ;; A very heavy body hitting a light one at rest: the light one flies off at about twice the speed.
+example: Trolleys that stick :: A 2 kg trolley at 3 m/s hits and sticks to a 1 kg trolley at rest. Find the common speed and the kinetic energy lost. :: Momentum: 6 = 3v, so v = 2 m/s. || KE before = ½ × 2 × 9 = 9 J; after = ½ × 3 × 4 = 6 J. :: 2 m/s; 3 J turned into heat and sound
+mistake: Using conservation of kinetic energy for a collision where bodies stick together. :: Use momentum; kinetic energy is lost when bodies stick.
+check: In an elastic collision of two equal masses with the second at rest, what happens? :: The first stops and the second moves off with the first's velocity.
+
+## vcircle | Motion in a vertical circle | standard,deep
+p: A stone on a string moving in a vertical circle slows down as it rises (kinetic energy turns into potential energy). At the top the string can only pull, so gravity alone must at least supply the centripetal force: v_top ≥ √(gr). Energy conservation then gives v_bottom ≥ √(5gr).
+eq: v_{top,min} = \sqrt{gr},\qquad v_{bottom,min} = \sqrt{5gr},\qquad T_{bottom} - T_{top} = 6mg :: vertical circle on a string
+example: Loop the loop :: What is the least speed at the bottom of a vertical circle of radius 1 m for a stone on a string to complete the loop? :: v_bottom = √(5gr) = √(5 × 10 × 1). :: about 7.1 m/s
+mistake: Taking the speed at the top of a string loop as zero. :: The string would go slack; the minimum at the top is √(gr).
+check: For a rod (which can push as well as pull) instead of a string, what is the least speed at the top? :: Zero: the rod can support the stone, so the bottom speed needs only √(4gr).
+
+card: Work by a force at angle θ :: Fs cos θ
+card: Work by the normal force on a level road :: zero
+card: Work-energy theorem :: net work = change in KE
+card: KE in terms of momentum :: p²/2m
+card: Speed after falling h from rest :: √(2gh)
+card: Spring potential energy :: ½kx²
+card: Power :: W/t = F·v
+card: Always conserved in a collision :: momentum
+card: Elastic, equal masses, one at rest :: they exchange velocities
+card: Minimum speed at the bottom of a vertical loop (string) :: √(5gr)
+
+=== BANK PHY.U.WORK_ENERGY | learn-phy-work-energy
+
+--- Q wep-001 | SINGLE | d1 | 40s | APPLY | skills: PHY.WEP.WORK | diag
+stem: A suitcase is pulled 10 m along the floor by a force of 50 N at 60° to the horizontal. The work done by this force is
+*A: 250 J
+B: 500 J :: Only the component along the motion (50 cos 60°) does work. :: PHY.WEP.M.FORCE_NO_WORK
+C: 433 J :: That uses sin 60°; the component along the motion uses cos 60°. :: PHY.MFP.M.COMP_SWAP
+D: 0 J :: The force has a component along the motion, so it does work. :: PHY.WEP.M.FORCE_NO_WORK
+hint: W = Fs cos θ.
+solution: W = 50 × 10 × cos 60° = 250 J.
+calc: 50*10*cosd(60) = 250
+
+--- Q wep-002 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.WEP.WORK | diag
+stem: A stone tied to a string moves in a horizontal circle at constant speed. The work done by the tension in one full revolution is
+*A: zero
+B: T × 2πr :: Tension is perpendicular to the motion at every instant. :: PHY.WEP.M.FORCE_NO_WORK
+C: negative :: Tension neither speeds up nor slows the stone. :: PHY.WEP.M.WORK_SIGN
+D: mv²/r :: That is the tension (a force), not work. :: PHY.WEP.M.FORCE_NO_WORK
+hint: What is the angle between the string and the velocity?
+solution: Tension points to the centre and velocity along the tangent: θ = 90°, so W = 0 (the speed does not change).
+
+--- Q wep-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.WEP.WORK
+stem: A ball is thrown vertically upward. While it rises, the work done on it by gravity is
+*A: negative
+B: positive :: Gravity points down while the ball moves up: θ = 180°. :: PHY.WEP.M.WORK_SIGN
+C: zero :: Gravity is along the line of motion, so it does work. :: PHY.WEP.M.FORCE_NO_WORK
+D: positive and then negative :: While rising the ball always moves opposite to gravity. :: PHY.WEP.M.WORK_SIGN
+hint: Compare the directions of the force and the displacement.
+solution: Gravity is opposite to the upward displacement, so it does negative work (the ball slows down).
+
+--- Q wep-004 | NUMERIC | d2 | 60s | APPLY | skills: PHY.WEP.WORK, PHY.MFP.INT
+stem: A spring of force constant 400 N/m is stretched by 5 cm from its natural length. Find the work done in joules.
+answer: 0.5 ± 0.005
+hint: W = ½kx² with x in metres.
+solution: W = ½ × 400 × (0.05)² = 0.5 J.
+calc: 0.5*400*0.05**2 = 0.5
+
+--- Q wep-005 | SINGLE | d1 | 40s | APPLY | skills: PHY.WEP.KE_THEOREM | diag
+stem: If the speed of a car is doubled, its kinetic energy becomes
+*A: four times
+B: twice :: KE depends on v², not v. :: PHY.WEP.M.KE_LINEAR
+C: half :: Faster means more kinetic energy. :: PHY.WEP.M.KE_LINEAR
+D: unchanged :: KE depends on speed. :: PHY.WEP.M.KE_LINEAR
+hint: K = ½mv².
+solution: K ∝ v², so doubling v multiplies K by 4.
+
+--- Q wep-006 | NUMERIC | d2 | 60s | APPLY | skills: PHY.WEP.KE_THEOREM
+stem: A 1000 kg car moving at 20 m/s is stopped by a constant braking force of 5000 N. Using the work-energy theorem, find the stopping distance in metres.
+answer: 40 ± 0.1
+hint: Friction × distance = initial kinetic energy.
+solution: ½ × 1000 × 400 = 2 × 10⁵ J = 5000 × s, so s = 40 m.
+calc: 0.5*1000*20**2/5000 = 40
+
+--- Q wep-007 | SINGLE | d2 | 50s | APPLY | skills: PHY.WEP.KE_THEOREM, PHY.LOM.MOMENTUM | diag
+stem: A 2 kg body has momentum 10 kg m/s. Its kinetic energy is
+*A: 25 J
+B: 50 J :: K = p²/2m: divide 100 by 4. :: PHY.MFP.M.REARRANGE
+C: 100 J :: That is p², not KE. :: PHY.MFP.M.REARRANGE
+D: 5 J :: 5 m/s is the speed; KE = ½ × 2 × 25. :: PHY.WEP.M.KE_LINEAR
+hint: K = p²/2m.
+solution: K = 100/(2 × 2) = 25 J (speed 5 m/s).
+calc: 10**2/(2*2) = 25
+
+--- Q wep-008 | SINGLE | d3 | 60s | ANALYSE | skills: PHY.WEP.KE_THEOREM
+stem: A light body and a heavy body have equal kinetic energies. Which has the larger momentum?
+*A: the heavy body
+B: the light body :: p = √(2mK): with equal K, larger m gives larger p. :: PHY.WEP.M.KE_LINEAR
+C: both have equal momentum :: Equal KE does not mean equal momentum unless the masses are equal. :: PHY.WEP.M.KE_LINEAR
+D: it depends on their speeds only :: Their speeds are fixed by K and m; p = √(2mK). :: PHY.WEP.M.KE_LINEAR
+hint: p = √(2mK).
+solution: For the same K, p ∝ √m, so the heavier body has more momentum.
+
+--- Q wep-009 | SINGLE | d1 | 40s | APPLY | skills: PHY.WEP.PE | diag
+stem: A child slides from rest down a smooth slide 5 m high. Her speed at the bottom is (g = 10 m/s²)
+*A: 10 m/s
+B: 50 m/s :: v² = 2gh = 100, so v = 10, not 50. :: PHY.MFP.M.REARRANGE
+C: 7.1 m/s :: √(gh) misses the factor 2. :: PHY.MFP.M.REARRANGE
+D: It depends on the shape of the slide :: Without friction only the height matters. :: PHY.WEP.M.PE_PATH
+hint: mgh = ½mv².
+solution: v = √(2gh) = √100 = 10 m/s, whatever the slide's shape.
+calc: sqrt(2*10*5) = 10
+
+--- Q wep-010 | SINGLE | d2 | 50s | UNDERSTAND | skills: PHY.WEP.PE
+stem: Two identical balls start from rest at the same height. One slides down a smooth straight ramp, the other down a smooth curved track. At the bottom
+*A: both have the same speed
+B: the ball on the curved track is faster :: The path does not change the work done by gravity. :: PHY.WEP.M.PE_PATH
+C: the ball on the straight ramp is faster :: Both lose the same height, so both gain the same KE. :: PHY.WEP.M.PE_PATH
+D: it depends on the length of each track :: Length matters for time, not for the final speed. :: PHY.WEP.M.PE_PATH
+hint: Gravity is a conservative force.
+solution: Both lose the same potential energy mgh, so both arrive with the same speed (they may take different times).
+
+--- Q wep-011 | NUMERIC | d3 | 70s | APPLY | skills: PHY.WEP.PE
+stem: A spring of constant 200 N/m is compressed by 0.1 m and releases a 0.05 kg ball on a smooth floor. Find the ball's speed in m/s.
+answer: 6.32 ± 0.05
+hint: ½kx² = ½mv².
+solution: ½ × 200 × 0.01 = 1 J = ½ × 0.05 × v², so v² = 40 and v ≈ 6.32 m/s.
+calc: sqrt(200*0.1**2/0.05) = 6.325
+
+--- Q wep-012 | SINGLE | d3 | 70s | APPLY | skills: PHY.WEP.PE, PHY.WEP.WORK
+stem: A 2 kg block slides from rest down a rough incline, falling a height of 5 m, and reaches the bottom at 8 m/s. The work done against friction is (g = 10 m/s²)
+*A: 36 J
+B: 100 J :: 100 J is the potential energy lost; part of it became kinetic energy. :: PHY.WEP.M.PE_PATH
+C: 64 J :: 64 J is the kinetic energy at the bottom. :: PHY.WEP.M.PE_PATH
+D: 0 J :: If there were no friction the speed would be 10 m/s, not 8. :: PHY.WEP.M.FORCE_NO_WORK
+hint: mgh = ½mv² + W_friction.
+solution: 100 = 64 + W, so W = 36 J.
+calc: 2*10*5 - 0.5*2*8**2 = 36
+
+--- Q wep-013 | SINGLE | d2 | 50s | APPLY | skills: PHY.WEP.POWER | diag
+stem: A pump lifts 200 kg of water through a height of 10 m in 20 s. Its power output is (g = 10 m/s²)
+*A: 1000 W
+B: 20 000 W :: 20 000 J is the work; power is work per second. :: PHY.MFP.M.REARRANGE
+C: 100 W :: Recheck: 20 000 J / 20 s. :: PHY.MFP.M.REARRANGE
+D: 400 000 W :: Divide by time, do not multiply. :: PHY.MFP.M.REARRANGE
+hint: P = mgh/t.
+solution: P = 200 × 10 × 10/20 = 1000 W.
+calc: 200*10*10/20 = 1000
+
+--- Q wep-014 | SINGLE | d2 | 50s | APPLY | skills: PHY.WEP.POWER
+stem: A car's engine delivers 30 kW when the car moves at a steady 20 m/s. The resistive force on the car is
+*A: 1500 N
+B: 600 000 N :: P = Fv, so F = P/v, not Pv. :: PHY.MFP.M.REARRANGE
+C: 667 N :: That divides by 45 instead of the speed, 20 m/s. :: PHY.MFP.M.REARRANGE
+D: 30 000 N :: Power is not force. :: PHY.MFP.M.REARRANGE
+hint: At steady speed the driving force equals the resistance, and P = Fv.
+solution: F = 30 000/20 = 1500 N.
+calc: 30000/20 = 1500
+
+--- Q wep-015 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.WEP.COLLISIONS | diag
+stem: Which quantity is conserved in every collision between two bodies (with no external force)?
+*A: total momentum
+B: total kinetic energy :: Kinetic energy is conserved only in elastic collisions. :: PHY.WEP.M.KE_CONSERVED_ALWAYS
+C: both momentum and kinetic energy :: Kinetic energy is lost in inelastic collisions. :: PHY.WEP.M.KE_CONSERVED_ALWAYS
+D: the speed of each body :: Speeds change in a collision. :: PHY.WEP.M.KE_CONSERVED_ALWAYS
+hint: Which law follows from Newton's third law?
+solution: The impact forces are internal, equal and opposite, so total momentum is conserved; kinetic energy only if the collision is elastic.
+
+--- Q wep-016 | SINGLE | d3 | 70s | APPLY | skills: PHY.WEP.COLLISIONS, PHY.LOM.MOMENTUM | diag
+stem: A 2 kg trolley at 3 m/s hits and sticks to a 1 kg trolley at rest. The kinetic energy lost is
+*A: 3 J
+B: 0 J :: Bodies that stick together always lose kinetic energy. :: PHY.WEP.M.KE_CONSERVED_ALWAYS
+C: 9 J :: Not all of it is lost: they still move at 2 m/s together. :: PHY.WEP.M.KE_CONSERVED_ALWAYS
+D: 6 J :: 6 J is the kinetic energy that remains after the collision. :: PHY.WEP.M.KE_CONSERVED_ALWAYS
+hint: Find the common speed from momentum, then compare KE before and after.
+solution: v = 6/3 = 2 m/s. KE before 9 J, after ½ × 3 × 4 = 6 J; lost 3 J.
+calc: 0.5*2*3**2 - 0.5*3*2**2 = 3
+
+--- Q wep-017 | SINGLE | d2 | 50s | UNDERSTAND | skills: PHY.WEP.COLLISIONS
+stem: A ball collides elastically and head-on with an identical ball at rest. After the collision
+*A: the first ball stops and the second moves off with the first's velocity
+B: both move together at half the speed :: Moving together happens only when they stick (perfectly inelastic). :: PHY.WEP.M.KE_CONSERVED_ALWAYS
+C: the first ball bounces back with the same speed :: That happens when a ball hits a very heavy wall. :: PHY.WEP.M.KE_CONSERVED_ALWAYS
+D: both stop :: Momentum must still be there after the collision. :: PHY.WEP.M.KE_CONSERVED_ALWAYS
+hint: Equal masses in an elastic collision exchange velocities.
+solution: Conserving both momentum and kinetic energy with equal masses gives an exchange of velocities.
+
+--- Q wep-018 | SINGLE | d3 | 60s | APPLY | skills: PHY.WEP.COLLISIONS
+stem: A ball dropped from 5 m rebounds to 1.25 m. The coefficient of restitution is
+*A: 0.5
+B: 0.25 :: 1.25/5 is the ratio of heights; e is the ratio of speeds, √(h₂/h₁). :: PHY.WEP.M.KE_LINEAR
+C: 0.75 :: e = √(1.25/5), not 1 − 0.25. :: PHY.MFP.M.REARRANGE
+D: 4 :: e cannot be more than 1. :: PHY.MFP.M.REARRANGE
+hint: Speed ∝ √h, and e = v_after/v_before.
+solution: e = √(1.25/5) = √0.25 = 0.5.
+calc: sqrt(1.25/5) = 0.5
+
+--- Q wep-019 | SINGLE | d3 | 60s | APPLY | skills: PHY.WEP.VERTICAL_CIRCLE | diag
+stem: A stone on a string moves in a vertical circle of radius 1 m. The minimum speed at the bottom for it to complete the circle is (g = 10 m/s²)
+*A: 7.07 m/s
+B: 3.16 m/s :: √(gr) is the minimum at the top, not the bottom. :: PHY.WEP.M.VCIRCLE_TOP
+C: 0 m/s :: It must have enough energy to rise 2 m and still keep the string taut. :: PHY.WEP.M.VCIRCLE_TOP
+D: 6.32 m/s :: √(4gr) would be enough only for a rigid rod. :: PHY.WEP.M.VCIRCLE_TOP
+hint: v_bottom = √(5gr).
+solution: v = √(5 × 10 × 1) = √50 ≈ 7.07 m/s.
+calc: sqrt(5*10*1) = 7.071
+
+--- Q wep-020 | SINGLE | d4 | 70s | ANALYSE | skills: PHY.WEP.VERTICAL_CIRCLE
+stem: For a stone of mass m whirled in a vertical circle on a string at the minimum speed, the difference between the tension at the bottom and at the top is
+*A: 6mg
+B: 2mg :: Work out both tensions: T_bottom = 6mg, T_top = 0. :: PHY.WEP.M.VCIRCLE_TOP
+C: mg :: The difference comes from both gravity and the change in speed. :: PHY.WEP.M.VCIRCLE_TOP
+D: 0 :: The stone moves faster at the bottom, so the tension is larger there. :: PHY.WEP.M.VCIRCLE_TOP
+hint: Top: T + mg = mv_t²/r. Bottom: T − mg = mv_b²/r, with v_b² = v_t² + 4gr.
+solution: T_b − T_t = 2mg + m(v_b² − v_t²)/r = 2mg + 4mg = 6mg (true at any speed, not only the minimum).
+
+--- Q wep-021 | SINGLE | d2 | 50s | APPLY | skills: PHY.WEP.PE, PHY.KIN.FREEFALL
+stem: Using energy, how high does a ball thrown upward at 20 m/s rise? (g = 10 m/s²)
+*A: 20 m
+B: 40 m :: h = v²/2g, not v²/g. :: PHY.MFP.M.REARRANGE
+C: 2 m :: 2 is the time to the top in seconds. :: PHY.MFP.M.REARRANGE
+D: 200 m :: Divide 400 by 20. :: PHY.MFP.M.REARRANGE
+hint: ½mv² = mgh.
+solution: h = v²/2g = 400/20 = 20 m.
+calc: 20**2/(2*10) = 20
+
+--- Q wep-022 | NUMERIC | d3 | 70s | APPLY | skills: PHY.WEP.WORK, PHY.MFP.GRAPHS
+stem: A force on a body rises linearly from 0 to 10 N as it moves from x = 0 to x = 4 m, then stays at 10 N until x = 6 m. Find the total work in joules.
+answer: 40 ± 0.1
+hint: Work = area under the F-x graph: a triangle plus a rectangle.
+solution: ½ × 4 × 10 + 2 × 10 = 20 + 20 = 40 J.
+calc: 0.5*4*10 + 2*10 = 40
+
+--- Q wep-023 | SINGLE | d2 | 50s | UNDERSTAND | skills: PHY.WEP.WORK
+stem: A man carries a 20 kg bag on his head and walks 100 m along a level road at constant speed. The work he does on the bag against gravity is
+*A: zero
+B: 20 000 J :: His force on the bag is vertical, but the bag moves horizontally. :: PHY.WEP.M.FORCE_NO_WORK
+C: 2000 J :: No height is gained, so no work is done against gravity. :: PHY.WEP.M.FORCE_NO_WORK
+D: 200 J :: The force and displacement are perpendicular. :: PHY.WEP.M.FORCE_NO_WORK
+hint: W = Fs cos θ with θ = 90°.
+solution: The supporting force is vertical and the displacement horizontal, so W = 0 (he gets tired for biological reasons, not because of work on the bag).
+
+--- Q wep-024 | SINGLE | d3 | 60s | APPLY | skills: PHY.WEP.POWER, PHY.WEP.KE_THEOREM
+stem: A 1000 kg car accelerates from rest to 20 m/s in 10 s on a level road (ignore friction). The average power delivered is
+*A: 20 kW
+B: 2 kW :: The KE gained is 2 × 10⁵ J; divide by 10 s. :: PHY.MFP.M.REARRANGE
+C: 200 kW :: Divide the energy by the time: 2 × 10⁵/10 = 2 × 10⁴ W. :: PHY.MFP.M.POWER10
+D: 40 kW :: KE = ½mv², not mv². :: PHY.WEP.M.KE_LINEAR
+hint: Average power = KE gained / time.
+solution: KE = ½ × 1000 × 400 = 2 × 10⁵ J; P = 2 × 10⁵/10 = 2 × 10⁴ W = 20 kW.
+calc: 0.5*1000*20**2/10/1000 = 20

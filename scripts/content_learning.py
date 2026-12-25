@@ -48,15 +48,25 @@ def calc(expr, where):
 
 def num(text):
     """The first number in an option or answer text ('12.5 m/s' -> 12.5; '2 × 10⁻³' -> 0.002)."""
-    t = text.replace("−", "-").replace(",", "")
-    t = re.sub(r"×\s*10\^?([⁻\-]?[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)", lambda m: "e" + m.group(1).translate(str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-0123456789")), t)
+    t = text.replace("−", "-").replace(",", "").strip()
+    if not re.match(r"-?\d", t):
+        return None  # symbolic answers such as F/4 or "twice the Earth's" are not compared with calc
+    t = sci(t)
+    f = re.match(r"\s*(-?\d+(?:\.\d+)?)\s*/\s*(\d+(?:\.\d+)?)", t)  # a leading fraction such as 2/7
+    if f:
+        return float(f.group(1)) / float(f.group(2))
     m = re.search(r"-?\d+(\.\d+)?(e-?\d+)?", t)
     return float(m.group(0)) if m else None
 
 
+def sci(t):
+    """'1.76 × 10¹⁴' -> '1.76e14' so that powers of ten count as part of the number."""
+    return re.sub(r"\s*×\s*10\^?([⁻\-]?[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)", lambda m: "e" + m.group(1).translate(str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-0123456789")), t)
+
+
 def nums(text):
-    t = text.replace("−", "-").replace(",", "")
-    return [float(m.group(0)) for m in re.finditer(r"-?\d+(\.\d+)?", t)]
+    t = sci(text.replace("−", "-").replace(",", ""))
+    return [float(m.group(0)) for m in re.finditer(r"-?\d+(\.\d+)?(e-?\d+)?", t)]
 
 
 def words(text):

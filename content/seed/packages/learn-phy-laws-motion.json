@@ -1,0 +1,2087 @@
+{
+ "lesson": {
+  "id": "learn-phy-laws-motion",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.LAWS_MOTION",
+  "title": "Laws of Motion: understand forces from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "What this chapter is really about",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Kinematics described motion; this chapter explains it. A force is a push or pull from another body (or from a field such as gravity). Forces do not keep things moving; they change how things move."
+      },
+      {
+       "type": "p",
+       "text": "Almost every problem is solved the same way: pick the body, draw every force acting on it (a free-body diagram), choose axes, and write ΣF = ma along each axis. If you can draw the diagram correctly, the algebra is usually short."
+      },
+      {
+       "type": "analogy",
+       "text": "Pushing a shopping trolley: a short push sets it rolling, and it keeps rolling until friction slows it. Your push changed its motion; nothing was needed to keep it moving except to fight friction."
+      }
+     ]
+    },
+    {
+     "id": "first",
+     "title": "Inertia and the first law",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "First law: a body stays at rest, or keeps moving in a straight line at constant speed, unless a net external force acts on it. The tendency to keep doing what it is doing is called inertia, and mass is its measure."
+      },
+      {
+       "type": "list",
+       "items": [
+        "Passengers lurch forward when a bus brakes: their bodies keep moving.",
+        "A tablecloth can be pulled from under dishes quickly: the dishes' inertia keeps them almost still.",
+        "In space, a probe coasts for years with its engines off."
+       ]
+      },
+      {
+       "type": "definition",
+       "term": "Inertial frame",
+       "text": "A frame of reference that is not accelerating, in which Newton's laws hold as stated (the ground is a good approximation for most problems)."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying a body moving at constant velocity must have a force pushing it forward.",
+       "fix": "Constant velocity means zero net force: any driving force is exactly balanced by friction or drag."
+      },
+      {
+       "type": "check",
+       "prompt": "A car moves at a steady 60 km/h on a straight road. What is the net force on it?",
+       "answer": "Zero: the engine's driving force balances friction and air resistance."
+      }
+     ]
+    },
+    {
+     "id": "fbd",
+     "title": "Free-body diagrams and the normal force",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Draw the body alone as a box or dot. Then add one arrow for each force on it: its weight mg (always, straight down), a normal force N perpendicular to every surface it touches, friction along each surface, tension along each string pulling away from the body, and any applied push or pull. Do not draw forces the body exerts on others."
+      },
+      {
+       "type": "p",
+       "text": "The normal force is not always mg. It is whatever the surface must push so that the body does not sink into it. On an incline N = mg cos θ; if you also press down with F, N = mg + F; if you pull up at an angle, N decreases."
+      },
+      {
+       "type": "example",
+       "title": "Pulling a box at an angle",
+       "problem": "A 10 kg box on the floor is pulled with 50 N at 37° above the horizontal (sin 37° ≈ 0.6, cos 37° ≈ 0.8). Find the normal force.",
+       "steps": [
+        "Vertical forces: N + 50 sin 37° − mg = 0.",
+        "N = 100 − 30."
+       ],
+       "answer": "N = 70 N (less than mg because the pull lifts a little)"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing N = mg for a block on an incline.",
+       "fix": "Resolve the weight: perpendicular to the incline it is mg cos θ, so N = mg cos θ."
+      },
+      {
+       "type": "check",
+       "prompt": "A 2 kg book lies on a table and you press down on it with 5 N. What is the normal force?",
+       "answer": "N = 20 + 5 = 25 N."
+      }
+     ]
+    },
+    {
+     "id": "second",
+     "title": "The second law, step by step",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The net force equals the rate of change of momentum: F = dp/dt, which for constant mass is F = ma. Acceleration is in the direction of the net force, and 1 N gives a 1 kg mass an acceleration of 1 m/s²."
+      },
+      {
+       "type": "equation",
+       "latex": "\\vec F_{net} = \\dfrac{d\\vec p}{dt} = m\\vec a",
+       "plain": "second law"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Step 1: choose the body (or a group of bodies moving together).",
+        "Step 2: free-body diagram.",
+        "Step 3: axes along and perpendicular to the acceleration.",
+        "Step 4: ΣF = ma along the motion and ΣF = 0 perpendicular to it.",
+        "Step 5: solve, then check units and whether the answer is sensible."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Two blocks pushed together",
+       "problem": "Blocks of 4 kg and 6 kg sit side by side on a smooth floor. A 20 N force pushes the 4 kg block, which pushes the 6 kg one. Find the acceleration and the force between them.",
+       "steps": [
+        "Treat both as one body: a = 20/(4 + 6) = 2 m/s².",
+        "The 6 kg block is pushed only by the contact force: N = 6 × 2 = 12 N."
+       ],
+       "answer": "2 m/s²; 12 N"
+      },
+      {
+       "type": "example",
+       "title": "Atwood machine",
+       "problem": "Masses of 3 kg and 5 kg hang over a light frictionless pulley. Find the acceleration and the string tension.",
+       "steps": [
+        "5 kg goes down: 5g − T = 5a; 3 kg goes up: T − 3g = 3a.",
+        "Adding: 2g = 8a, so a = 20/8 = 2.5 m/s².",
+        "T = 3(g + a) = 3 × 12.5 = 37.5 N."
+       ],
+       "answer": "2.5 m/s²; 37.5 N (between 30 N and 50 N, as it must be)"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Taking the tension as equal to the weight of the hanging mass when the masses accelerate.",
+       "fix": "Write the equation for the hanging mass: mg − T = ma, so T < mg when it moves down."
+      },
+      {
+       "type": "check",
+       "prompt": "Weight or mass: which is measured in newtons?",
+       "answer": "Weight (mg); mass is in kilograms."
+      }
+     ]
+    },
+    {
+     "id": "third",
+     "title": "The third law: action and reaction",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Forces come in pairs: if A pushes B, B pushes A back with an equal and opposite force at the same instant. The pair acts on two different bodies and is of the same type (both contact, both gravitational)."
+      },
+      {
+       "type": "analogy",
+       "text": "When you push off a wall on roller skates, the wall pushes you back and you roll away. The wall's push acts on you; your push acts on the wall."
+      },
+      {
+       "type": "list",
+       "items": [
+        "A book on a table: the table pushes the book up (normal force); the book pushes the table down. The book's weight is NOT the reaction to the normal force: the reaction to the Earth pulling the book is the book pulling the Earth.",
+        "A rocket pushes exhaust gas backward; the gas pushes the rocket forward.",
+        "Walking: your foot pushes the ground backward; friction from the ground pushes you forward."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying action and reaction cancel, so nothing can move.",
+       "fix": "They act on different bodies. Each body moves according to the forces on it alone."
+      },
+      {
+       "type": "check",
+       "prompt": "A horse pulls a cart. Why does the cart move if the cart pulls the horse back equally?",
+       "answer": "The cart moves because of the forces on the cart (the horse's pull is bigger than the friction on the cart); the horse moves because the ground pushes it forward."
+      }
+     ]
+    },
+    {
+     "id": "momentum",
+     "title": "Momentum, impulse and conservation",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Momentum p = mv. Impulse is force × time, and it equals the change in momentum: FΔt = Δp. For the same change in momentum, a longer stopping time means a smaller force."
+      },
+      {
+       "type": "p",
+       "text": "If no net external force acts on a system, its total momentum stays constant. This explains recoil: before firing, the gun and bullet have zero momentum, so afterwards their momenta are equal and opposite."
+      },
+      {
+       "type": "equation",
+       "latex": "J = F\\,\\Delta t = \\Delta p,\\qquad m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2",
+       "plain": "impulse; conservation of momentum"
+      },
+      {
+       "type": "example",
+       "title": "Recoil",
+       "problem": "A 4 kg gun fires a 20 g bullet at 400 m/s. Find the recoil speed of the gun.",
+       "steps": [
+        "Total momentum before = 0.",
+        "0.02 × 400 + 4 × V = 0, so V = −8/4."
+       ],
+       "answer": "2 m/s backward"
+      },
+      {
+       "type": "example",
+       "title": "Catching a ball",
+       "problem": "A 0.15 kg cricket ball moving at 20 m/s is stopped in 0.1 s by a fielder who moves her hands back. Find the average force. If she stopped it in 0.01 s instead?",
+       "steps": [
+        "Δp = 0.15 × 20 = 3 kg m/s.",
+        "F = 3/0.1 = 30 N; with 0.01 s, F = 300 N."
+       ],
+       "answer": "30 N, ten times less than 300 N"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking a longer stopping time needs a larger force.",
+       "fix": "F = Δp/Δt: more time, less force. That is why airbags and sand pits work."
+      },
+      {
+       "type": "check",
+       "prompt": "Is momentum conserved when a ball falls towards the Earth?",
+       "answer": "Not for the ball alone (gravity is an external force on it), but yes for the ball and Earth together."
+      }
+     ]
+    },
+    {
+     "id": "friction",
+     "title": "Friction",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Friction acts along the surfaces in contact and opposes their relative sliding, or the tendency to slide. Static friction adjusts itself to the applied force up to a maximum μₛN. Once sliding starts, kinetic friction is roughly constant at μₖN, and μₖ < μₛ."
+      },
+      {
+       "type": "equation",
+       "latex": "f_s \\le \\mu_s N,\\qquad f_k = \\mu_k N,\\qquad \\tan\\theta_{repose} = \\mu_s",
+       "plain": "friction laws and the angle of repose"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Push gently on a heavy box: it does not move, and friction equals your push.",
+        "Push harder: friction rises with you until it reaches μₛN.",
+        "Beyond that the box slides, and friction drops to μₖN.",
+        "A block on an incline starts sliding when tan θ exceeds μₛ."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Box on a rough floor",
+       "problem": "A 5 kg box rests on a floor with μₛ = 0.4 and μₖ = 0.3. What is the friction if you push with 10 N, and with 30 N?",
+       "steps": [
+        "Limiting friction = 0.4 × 50 = 20 N.",
+        "With 10 N, the box stays still, so friction = 10 N.",
+        "With 30 N it slides: friction = 0.3 × 50 = 15 N and a = (30 − 15)/5 = 3 m/s²."
+       ],
+       "answer": "10 N (static); 15 N (kinetic), a = 3 m/s²"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing friction = μN for a box that does not move.",
+       "fix": "Static friction equals only what is needed to stop sliding, up to μₛN."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying friction always opposes the motion of the body.",
+       "fix": "It opposes relative sliding. On an accelerating truck, friction pushes a crate forward so it can accelerate with the truck."
+      },
+      {
+       "type": "check",
+       "prompt": "Why do we push a car to start it moving and then need less force to keep it moving?",
+       "answer": "Static friction must first be overcome (μₛ > μₖ); after that only the smaller kinetic friction acts."
+      }
+     ]
+    },
+    {
+     "id": "lift",
+     "title": "Apparent weight and accelerating frames",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A weighing scale shows the normal force it pushes with, not your weight. In a lift accelerating upward at a, N − mg = ma, so the reading is m(g + a): you feel heavier. Accelerating downward, the reading is m(g − a). In free fall (a = g), the reading is zero: weightlessness."
+      },
+      {
+       "type": "equation",
+       "latex": "N = m(g + a)\\ \\text{(up)},\\qquad N = m(g - a)\\ \\text{(down)}",
+       "plain": "scale reading in an accelerating lift"
+      },
+      {
+       "type": "p",
+       "text": "Inside an accelerating frame you may add a pseudo force −ma to every body and then use the equilibrium conditions. It is a calculation tool, not a real interaction, and it has no reaction partner."
+      },
+      {
+       "type": "example",
+       "title": "Scale in a lift",
+       "problem": "A 50 kg student stands on a scale in a lift. What does it read when the lift accelerates up at 2 m/s², moves at constant speed, and accelerates down at 2 m/s²?",
+       "steps": [
+        "Up: 50 × (10 + 2) = 600 N.",
+        "Constant speed: 500 N (a = 0).",
+        "Down: 50 × (10 − 2) = 400 N."
+       ],
+       "answer": "600 N, 500 N, 400 N"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying a lift accelerating upward makes you feel lighter.",
+       "fix": "Upward acceleration needs a bigger push from the floor: you feel heavier."
+      },
+      {
+       "type": "check",
+       "prompt": "The cable of a lift snaps. What do the passengers' scales read?",
+       "answer": "Zero: everything falls together with acceleration g."
+      }
+     ]
+    },
+    {
+     "id": "circular",
+     "title": "Forces in circular motion",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A body moving in a circle needs a net inward force mv²/r (the centripetal force). It is not an extra force: it is supplied by real forces. For a stone on a string it is tension, for a car on a flat road it is friction, for the Moon it is gravity."
+      },
+      {
+       "type": "equation",
+       "latex": "F_c = \\dfrac{mv^2}{r},\\qquad v_{max}^{flat} = \\sqrt{\\mu r g},\\qquad \\tan\\theta = \\dfrac{v^2}{rg}\\ \\text{(banked, no friction)}",
+       "plain": "centripetal force, safe speed on a flat curve, banking angle"
+      },
+      {
+       "type": "example",
+       "title": "Car on a flat curve",
+       "problem": "A car takes a flat curve of radius 40 m. The coefficient of friction is 0.4. What is the maximum safe speed?",
+       "steps": [
+        "Friction supplies the centripetal force: μmg = mv²/r.",
+        "v = √(μrg) = √(0.4 × 40 × 10) = √160."
+       ],
+       "answer": "about 12.6 m/s (45 km/h)"
+      },
+      {
+       "type": "example",
+       "title": "Banked track",
+       "problem": "At what angle should a road of radius 90 m be banked so that cars at 15 m/s need no friction?",
+       "steps": [
+        "tan θ = v²/rg = 225/900 = 0.25.",
+        "θ ≈ 14°."
+       ],
+       "answer": "about 14°"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Drawing an outward 'centrifugal' force on a car going round a bend.",
+       "fix": "In the ground frame the only horizontal force is friction, pointing inward. The outward feeling is your inertia."
+      },
+      {
+       "type": "check",
+       "prompt": "A stone whirled on a string is released. In which direction does it move?",
+       "answer": "Along the tangent at the point of release, in a straight line (no more inward force)."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Net force on a body moving at constant velocity",
+     "back": "zero"
+    },
+    {
+     "front": "Normal force on an incline",
+     "back": "mg cos θ"
+    },
+    {
+     "front": "Atwood machine acceleration",
+     "back": "(m₁ − m₂)g/(m₁ + m₂)"
+    },
+    {
+     "front": "Do action and reaction cancel?",
+     "back": "No, they act on different bodies"
+    },
+    {
+     "front": "Impulse",
+     "back": "FΔt = change in momentum"
+    },
+    {
+     "front": "Recoil",
+     "back": "gun and bullet momenta are equal and opposite"
+    },
+    {
+     "front": "Static friction",
+     "back": "up to μₛN, equals the applied force until sliding"
+    },
+    {
+     "front": "Angle of repose",
+     "back": "tan θ = μₛ"
+    },
+    {
+     "front": "Scale reading in a lift accelerating up",
+     "back": "m(g + a)"
+    },
+    {
+     "front": "Maximum safe speed on a flat curve",
+     "back": "√(μrg)"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "lom-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A spacecraft far from all stars and planets is moving at 5 km/s with its engines off. What happens to its speed?",
+   "options": [
+    {
+     "id": "A",
+     "text": "It stays 5 km/s."
+    },
+    {
+     "id": "B",
+     "text": "It slowly decreases to zero.",
+     "whyWrong": "With no force there is nothing to slow it; it keeps moving by inertia.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    },
+    {
+     "id": "C",
+     "text": "It decreases because the engines are off.",
+     "whyWrong": "Engines are needed to change the speed, not to keep it.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    },
+    {
+     "id": "D",
+     "text": "It increases slowly.",
+     "whyWrong": "An increase needs a force too.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What does the first law say about a body with no net force?"
+   ],
+   "solution": "With no net force, velocity stays constant: it keeps moving at 5 km/s in a straight line.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.LOM.INERTIA"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A car moves at a constant 72 km/h on a straight level road. The net force on the car is",
+   "options": [
+    {
+     "id": "A",
+     "text": "zero"
+    },
+    {
+     "id": "B",
+     "text": "in the direction of motion",
+     "whyWrong": "A forward net force would make it speed up.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    },
+    {
+     "id": "C",
+     "text": "opposite to the motion",
+     "whyWrong": "A backward net force would slow it down.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    },
+    {
+     "id": "D",
+     "text": "equal to its weight",
+     "whyWrong": "Its weight is balanced by the normal force from the road.",
+     "misconception": "PHY.LOM.M.NORMAL_MG"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Constant velocity means what acceleration?"
+   ],
+   "solution": "Constant velocity means zero acceleration, so the net force is zero (the engine's push balances friction and air drag).",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.LOM.INERTIA"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "When a bus suddenly brakes, the standing passengers fall forward because",
+   "options": [
+    {
+     "id": "A",
+     "text": "their bodies tend to keep moving forward"
+    },
+    {
+     "id": "B",
+     "text": "the bus pushes them forward",
+     "whyWrong": "The bus slows down; it does not push them forward.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    },
+    {
+     "id": "C",
+     "text": "a forward force acts on them when brakes are applied",
+     "whyWrong": "No forward force appears; their feet are slowed by friction while the rest keeps moving.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    },
+    {
+     "id": "D",
+     "text": "gravity pulls them forward",
+     "whyWrong": "Gravity acts downward.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Think of inertia of motion."
+   ],
+   "solution": "Their feet slow down with the bus, but the upper body keeps moving forward by inertia.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.LOM.INERTIA"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 10 kg box on a level floor is pulled with 50 N at 37° above the horizontal (sin 37° = 0.6). The normal force on the box is (g = 10 m/s²)",
+   "options": [
+    {
+     "id": "A",
+     "text": "70 N"
+    },
+    {
+     "id": "B",
+     "text": "100 N",
+     "whyWrong": "The upward part of the pull reduces the normal force.",
+     "misconception": "PHY.LOM.M.NORMAL_MG"
+    },
+    {
+     "id": "C",
+     "text": "130 N",
+     "whyWrong": "Pulling upward reduces N; it does not add to it.",
+     "misconception": "PHY.LOM.M.NORMAL_MG"
+    },
+    {
+     "id": "D",
+     "text": "60 N",
+     "whyWrong": "That subtracts the whole 40 N horizontal part; only the vertical part (50 sin 37° = 30 N) matters.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Balance the vertical forces: N + 50 sin 37° = mg."
+   ],
+   "solution": "N = 100 − 50 × 0.6 = 70 N.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.FBD"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 4 kg block rests on an incline of 30°. The normal force on it is (g = 10 m/s²)",
+   "options": [
+    {
+     "id": "A",
+     "text": "34.6 N"
+    },
+    {
+     "id": "B",
+     "text": "40 N",
+     "whyWrong": "N = mg only on a level surface.",
+     "misconception": "PHY.LOM.M.NORMAL_MG"
+    },
+    {
+     "id": "C",
+     "text": "20 N",
+     "whyWrong": "20 N (mg sin 30°) is the component along the slope.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    },
+    {
+     "id": "D",
+     "text": "46.2 N",
+     "whyWrong": "N cannot exceed mg here; that divides by cos 30° instead of multiplying.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "N balances the component of weight perpendicular to the incline."
+   ],
+   "solution": "N = mg cos 30° = 40 × 0.866 ≈ 34.6 N.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.FBD",
+    "PHY.MFP.VEC_COMP"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-006",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A 2 kg book lies on a table. You press down on it with a force of 5 N. Find the normal force from the table in newtons (g = 10 m/s²).",
+   "answerKey": {
+    "value": "25",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "The table must support both the weight and your push."
+   ],
+   "solution": "N = mg + 5 = 20 + 5 = 25 N.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.FBD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A net force of 12 N acts on a 3 kg body. Its acceleration is",
+   "options": [
+    {
+     "id": "A",
+     "text": "4 m/s²"
+    },
+    {
+     "id": "B",
+     "text": "36 m/s²",
+     "whyWrong": "Multiply? a = F/m, so divide.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "0.25 m/s²",
+     "whyWrong": "That is m/F, upside down.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "9 m/s²",
+     "whyWrong": "Subtracting is not how F, m and a are related.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "a = F/m."
+   ],
+   "solution": "a = 12/3 = 4 m/s².",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.SECOND"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Blocks of 4 kg and 6 kg are side by side on a smooth floor. A 20 N horizontal force pushes the 4 kg block. The force the 4 kg block exerts on the 6 kg block is",
+   "options": [
+    {
+     "id": "A",
+     "text": "12 N"
+    },
+    {
+     "id": "B",
+     "text": "20 N",
+     "whyWrong": "Part of the 20 N is used to accelerate the 4 kg block itself.",
+     "misconception": "PHY.LOM.M.TENSION_WEIGHT"
+    },
+    {
+     "id": "C",
+     "text": "8 N",
+     "whyWrong": "8 N is what accelerates the 4 kg block (4 × 2); the 6 kg block needs 6 × 2.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "10 N",
+     "whyWrong": "The force is not shared equally; it depends on the mass being pushed.",
+     "misconception": "PHY.LOM.M.TENSION_WEIGHT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "First find a for both together, then look at the 6 kg block alone."
+   ],
+   "solution": "a = 20/10 = 2 m/s². The only horizontal force on the 6 kg block is the contact force: 6 × 2 = 12 N.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.SECOND"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Masses of 3 kg and 5 kg hang from the ends of a light string over a frictionless pulley. The acceleration of the masses is (g = 10 m/s²)",
+   "options": [
+    {
+     "id": "A",
+     "text": "2.5 m/s²"
+    },
+    {
+     "id": "B",
+     "text": "10 m/s²",
+     "whyWrong": "The masses do not fall freely; the 3 kg mass holds them back.",
+     "misconception": "PHY.LOM.M.TENSION_WEIGHT"
+    },
+    {
+     "id": "C",
+     "text": "6.25 m/s²",
+     "whyWrong": "The driving force (2g) accelerates the total mass, 8 kg, not 3.2 kg.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "4 m/s²",
+     "whyWrong": "Divide the net force 20 N by the total mass 8 kg.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "a = (m₁ − m₂)g/(m₁ + m₂)."
+   ],
+   "solution": "a = (5 − 3) × 10/(5 + 3) = 2.5 m/s².",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.SECOND"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the same pulley (3 kg and 5 kg, g = 10 m/s²), the tension in the string is",
+   "options": [
+    {
+     "id": "A",
+     "text": "37.5 N"
+    },
+    {
+     "id": "B",
+     "text": "50 N",
+     "whyWrong": "The 5 kg mass accelerates downward, so the tension is less than its weight.",
+     "misconception": "PHY.LOM.M.TENSION_WEIGHT"
+    },
+    {
+     "id": "C",
+     "text": "30 N",
+     "whyWrong": "The 3 kg mass accelerates upward, so the tension is more than its weight.",
+     "misconception": "PHY.LOM.M.TENSION_WEIGHT"
+    },
+    {
+     "id": "D",
+     "text": "80 N",
+     "whyWrong": "That adds both weights; the string carries one tension.",
+     "misconception": "PHY.LOM.M.TENSION_WEIGHT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "For the 3 kg mass: T − 3g = 3a."
+   ],
+   "solution": "T = 3(g + a) = 3 × 12.5 = 37.5 N, between the two weights as it must be.",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.LOM.SECOND"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An astronaut has a mass of 60 kg on Earth. On the Moon (g ≈ 1.6 m/s²) her mass is",
+   "options": [
+    {
+     "id": "A",
+     "text": "60 kg"
+    },
+    {
+     "id": "B",
+     "text": "9.6 kg",
+     "whyWrong": "Mass does not change from place to place; 96 N would be her weight on the Moon.",
+     "misconception": "PHY.LOM.M.MASS_WEIGHT"
+    },
+    {
+     "id": "C",
+     "text": "96 kg",
+     "whyWrong": "Mass is not changed by gravity.",
+     "misconception": "PHY.LOM.M.MASS_WEIGHT"
+    },
+    {
+     "id": "D",
+     "text": "10 kg",
+     "whyWrong": "The Moon's lower gravity changes weight, not mass.",
+     "misconception": "PHY.LOM.M.MASS_WEIGHT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Which quantity depends on gravity: mass or weight?"
+   ],
+   "solution": "Mass stays 60 kg; only her weight changes (60 × 1.6 = 96 N on the Moon).",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "PHY.LOM.SECOND"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 2 kg block is pulled up a smooth incline of 30° by a force of 16 N along the incline. Its acceleration is (g = 10 m/s²)",
+   "options": [
+    {
+     "id": "A",
+     "text": "3 m/s² up the incline"
+    },
+    {
+     "id": "B",
+     "text": "8 m/s² up the incline",
+     "whyWrong": "The weight component mg sin 30° = 10 N acts down the slope.",
+     "misconception": "PHY.LOM.M.NORMAL_MG"
+    },
+    {
+     "id": "C",
+     "text": "1.34 m/s² up the incline",
+     "whyWrong": "That uses mg cos 30° along the slope; along the slope it is mg sin 30°.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    },
+    {
+     "id": "D",
+     "text": "2 m/s² down the incline",
+     "whyWrong": "16 N up is larger than the 10 N down the slope.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Along the incline: F − mg sin θ = ma."
+   ],
+   "solution": "a = (16 − 2 × 10 × 0.5)/2 = 3 m/s² up the incline.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.SECOND",
+    "PHY.LOM.FBD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A horse pulls a cart forward. By the third law the cart pulls the horse back with an equal force. The cart still moves forward because",
+   "options": [
+    {
+     "id": "A",
+     "text": "the forces act on different bodies, and the forward forces on the cart exceed the friction on it"
+    },
+    {
+     "id": "B",
+     "text": "the horse's pull is slightly larger than the cart's pull",
+     "whyWrong": "Action and reaction are always exactly equal.",
+     "misconception": "PHY.LOM.M.ACTION_CANCEL"
+    },
+    {
+     "id": "C",
+     "text": "action and reaction cancel, so the third law does not apply to moving bodies",
+     "whyWrong": "The law always applies; the pair simply acts on two different bodies.",
+     "misconception": "PHY.LOM.M.ACTION_CANCEL"
+    },
+    {
+     "id": "D",
+     "text": "the reaction acts a little later than the action",
+     "whyWrong": "Action and reaction act at the same instant.",
+     "misconception": "PHY.LOM.M.ACTION_CANCEL"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "On which body does each force of the pair act?"
+   ],
+   "solution": "The pair acts on two different bodies and never cancels. The cart accelerates because, on the cart, the horse's pull exceeds the friction from the road.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.LOM.THIRD"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A book rests on a table. The reaction to the gravitational pull of the Earth on the book is",
+   "options": [
+    {
+     "id": "A",
+     "text": "the gravitational pull of the book on the Earth"
+    },
+    {
+     "id": "B",
+     "text": "the normal force of the table on the book",
+     "whyWrong": "Both act on the book; a third-law pair acts on two bodies and is the same type of force.",
+     "misconception": "PHY.LOM.M.ACTION_CANCEL"
+    },
+    {
+     "id": "C",
+     "text": "the push of the book on the table",
+     "whyWrong": "That is the reaction to the normal force, not to gravity.",
+     "misconception": "PHY.LOM.M.ACTION_CANCEL"
+    },
+    {
+     "id": "D",
+     "text": "there is no reaction because the book is at rest",
+     "whyWrong": "Every force has a reaction, whether or not bodies move.",
+     "misconception": "PHY.LOM.M.ACTION_CANCEL"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The pair must be the same type of force and act on the other body."
+   ],
+   "solution": "Earth pulls the book down; the book pulls the Earth up with an equal gravitational force.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.LOM.THIRD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "When you walk forward, the force that pushes you forward is",
+   "options": [
+    {
+     "id": "A",
+     "text": "friction from the ground on your foot"
+    },
+    {
+     "id": "B",
+     "text": "the force of your foot on the ground",
+     "whyWrong": "That force acts on the ground, pointing backward.",
+     "misconception": "PHY.LOM.M.ACTION_CANCEL"
+    },
+    {
+     "id": "C",
+     "text": "your muscles' force on your body",
+     "whyWrong": "Internal forces cannot accelerate the body as a whole.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    },
+    {
+     "id": "D",
+     "text": "your weight",
+     "whyWrong": "Weight acts downward.",
+     "misconception": "PHY.LOM.M.NORMAL_MG"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Your foot pushes the ground backward. What does the ground do?"
+   ],
+   "solution": "Your foot pushes backward on the ground; by the third law, static friction from the ground pushes you forward.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.LOM.THIRD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-016",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 4 kg gun fires a 20 g bullet at 400 m/s. The recoil speed of the gun is",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 m/s"
+    },
+    {
+     "id": "B",
+     "text": "2000 m/s",
+     "whyWrong": "Masses must be in the same unit: 20 g = 0.02 kg.",
+     "misconception": "PHY.MFP.M.POWER10"
+    },
+    {
+     "id": "C",
+     "text": "0.5 m/s",
+     "whyWrong": "Recheck: 0.02 × 400 = 8 kg m/s, divided by 4 kg.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "400 m/s",
+     "whyWrong": "The heavier gun moves much more slowly than the bullet.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Total momentum is zero before and after firing."
+   ],
+   "solution": "0.02 × 400 = 4 × V, so V = 2 m/s backward.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.MOMENTUM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-017",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A fielder moves her hands backward while catching a fast ball. This",
+   "options": [
+    {
+     "id": "A",
+     "text": "reduces the force on her hands by increasing the stopping time"
+    },
+    {
+     "id": "B",
+     "text": "reduces the change in momentum of the ball",
+     "whyWrong": "The ball still goes from moving to stopped; Δp is the same.",
+     "misconception": "PHY.LOM.M.IMPULSE_TIME"
+    },
+    {
+     "id": "C",
+     "text": "increases the force so that she can hold the ball",
+     "whyWrong": "A longer stopping time reduces the force.",
+     "misconception": "PHY.LOM.M.IMPULSE_TIME"
+    },
+    {
+     "id": "D",
+     "text": "reduces the ball's mass",
+     "whyWrong": "Mass does not change.",
+     "misconception": "PHY.LOM.M.MASS_WEIGHT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "F = Δp/Δt."
+   ],
+   "solution": "Δp is fixed, so stretching the time Δt reduces the average force F.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.LOM.MOMENTUM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-018",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A 0.15 kg ball moving at 20 m/s is stopped in 0.1 s. Find the average force on it in newtons.",
+   "answerKey": {
+    "value": "30",
+    "absTol": "0.1"
+   },
+   "hints": [
+    "F = Δp/Δt."
+   ],
+   "solution": "Δp = 0.15 × 20 = 3 kg m/s; F = 3/0.1 = 30 N.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.MOMENTUM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-019",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 0.5 kg ball hits a wall at 10 m/s and bounces straight back at 8 m/s. The impulse on the ball is",
+   "options": [
+    {
+     "id": "A",
+     "text": "9 N s, away from the wall"
+    },
+    {
+     "id": "B",
+     "text": "1 N s",
+     "whyWrong": "Velocity reverses, so the change is 10 − (−8) = 18 m/s, not 2.",
+     "misconception": "PHY.KIN.M.SIGNS"
+    },
+    {
+     "id": "C",
+     "text": "5 N s",
+     "whyWrong": "That counts only stopping the ball, not throwing it back.",
+     "misconception": "PHY.KIN.M.SIGNS"
+    },
+    {
+     "id": "D",
+     "text": "0",
+     "whyWrong": "The momentum changes direction, so it changes.",
+     "misconception": "PHY.KIN.M.SIGNS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Take away from the wall as positive: Δp = m(v − u) with u = −10, v = +8."
+   ],
+   "solution": "Δp = 0.5 × (8 − (−10)) = 9 N s away from the wall.",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.MOMENTUM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-020",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 2 kg trolley moving at 3 m/s collides and sticks to a 1 kg trolley at rest. Their common speed is",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 m/s"
+    },
+    {
+     "id": "B",
+     "text": "3 m/s",
+     "whyWrong": "The extra mass must share the same momentum, so the speed falls.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "1.5 m/s",
+     "whyWrong": "Total mass is 3 kg, not 4 kg.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "6 m/s",
+     "whyWrong": "Momentum is shared, not multiplied.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "2 × 3 = (2 + 1) × v."
+   ],
+   "solution": "v = 6/3 = 2 m/s.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.MOMENTUM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-021",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 2 kg block rests on a rough floor (μₛ = 0.5, g = 10 m/s²). A horizontal force of 6 N is applied. The friction force is",
+   "options": [
+    {
+     "id": "A",
+     "text": "6 N"
+    },
+    {
+     "id": "B",
+     "text": "10 N",
+     "whyWrong": "10 N is the maximum static friction; the block needs only 6 N to stay still.",
+     "misconception": "PHY.LOM.M.FRICTION_MAX"
+    },
+    {
+     "id": "C",
+     "text": "4 N",
+     "whyWrong": "Friction does not subtract from the push; it matches it.",
+     "misconception": "PHY.LOM.M.FRICTION_MAX"
+    },
+    {
+     "id": "D",
+     "text": "0 N",
+     "whyWrong": "Without friction the 6 N push would move the block.",
+     "misconception": "PHY.LOM.M.FRICTION_MAX"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Is 6 N more or less than μₛmg?"
+   ],
+   "solution": "Limiting friction = 0.5 × 20 = 10 N. The push (6 N) is less, so the block stays still and static friction is 6 N.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.FRICTION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-022",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 5 kg box on a floor (μₖ = 0.3, μₛ = 0.4) is pushed with 30 N. Its acceleration is (g = 10 m/s²)",
+   "options": [
+    {
+     "id": "A",
+     "text": "3 m/s²"
+    },
+    {
+     "id": "B",
+     "text": "6 m/s²",
+     "whyWrong": "Kinetic friction (15 N) opposes the push.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    },
+    {
+     "id": "C",
+     "text": "2 m/s²",
+     "whyWrong": "That uses static friction (20 N); once sliding, use μₖ.",
+     "misconception": "PHY.LOM.M.FRICTION_MAX"
+    },
+    {
+     "id": "D",
+     "text": "0",
+     "whyWrong": "30 N exceeds the limiting friction of 20 N, so the box slides.",
+     "misconception": "PHY.LOM.M.FRICTION_MAX"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It slides (30 N > 20 N), so friction = μₖmg."
+   ],
+   "solution": "a = (30 − 0.3 × 50)/5 = 3 m/s².",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.FRICTION",
+    "PHY.LOM.SECOND"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-023",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A crate rests on the floor of a truck that accelerates forward without the crate sliding. The friction on the crate is",
+   "options": [
+    {
+     "id": "A",
+     "text": "forward"
+    },
+    {
+     "id": "B",
+     "text": "backward, opposing motion",
+     "whyWrong": "Friction opposes relative sliding; the crate tends to slide back relative to the truck, so friction acts forward.",
+     "misconception": "PHY.LOM.M.FRICTION_DIRECTION"
+    },
+    {
+     "id": "C",
+     "text": "zero, because the crate does not slide",
+     "whyWrong": "Something must accelerate the crate forward with the truck.",
+     "misconception": "PHY.LOM.M.FRICTION_MAX"
+    },
+    {
+     "id": "D",
+     "text": "upward",
+     "whyWrong": "Friction acts along the surface, not perpendicular to it.",
+     "misconception": "PHY.LOM.M.FRICTION_DIRECTION"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What force makes the crate accelerate with the truck?"
+   ],
+   "solution": "The crate accelerates forward, so a forward horizontal force must act on it: static friction from the truck floor.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.LOM.FRICTION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-024",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A block just begins to slide down an incline when its angle reaches 37° (tan 37° = 0.75). The coefficient of static friction is",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.75"
+    },
+    {
+     "id": "B",
+     "text": "0.6",
+     "whyWrong": "sin 37° = 0.6 is not the condition; at the angle of repose μₛ = tan θ.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    },
+    {
+     "id": "C",
+     "text": "0.8",
+     "whyWrong": "cos 37° = 0.8 is not the condition.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    },
+    {
+     "id": "D",
+     "text": "1.33",
+     "whyWrong": "That is 1/tan 37°.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "At the angle of repose, mg sin θ = μₛ mg cos θ."
+   ],
+   "solution": "μₛ = tan θ = tan 37° = 0.75.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.FRICTION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-025",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 10 kg block on a horizontal table (μₖ = 0.2) is connected by a string over a smooth pulley to a hanging 5 kg block. The acceleration is (g = 10 m/s²)",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 m/s²"
+    },
+    {
+     "id": "B",
+     "text": "3.33 m/s²",
+     "whyWrong": "Friction on the table block (20 N) must be subtracted from the driving 50 N.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    },
+    {
+     "id": "C",
+     "text": "4 m/s²",
+     "whyWrong": "Divide by the total mass that moves, 15 kg.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "6 m/s²",
+     "whyWrong": "The net force is 50 − 20 = 30 N and the moving mass is 15 kg.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Net force = 5g − μ × 10g; mass = 15 kg."
+   ],
+   "solution": "a = (50 − 0.2 × 100)/15 = 30/15 = 2 m/s².",
+   "difficulty": 4,
+   "expectedTimeSec": 90,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.LOM.FRICTION",
+    "PHY.LOM.SECOND"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-026",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 50 kg student stands on a weighing scale in a lift that accelerates upward at 2 m/s². The scale reads (g = 10 m/s²)",
+   "options": [
+    {
+     "id": "A",
+     "text": "600 N"
+    },
+    {
+     "id": "B",
+     "text": "400 N",
+     "whyWrong": "That would be for a lift accelerating downward.",
+     "misconception": "PHY.LOM.M.LIFT_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "500 N",
+     "whyWrong": "500 N is the reading at rest or at constant speed.",
+     "misconception": "PHY.LOM.M.LIFT_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "100 N",
+     "whyWrong": "That is only the extra force ma.",
+     "misconception": "PHY.LOM.M.LIFT_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "N − mg = ma."
+   ],
+   "solution": "N = m(g + a) = 50 × 12 = 600 N.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.LIFT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-027",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A lift moves upward at a constant speed of 3 m/s. A 60 kg person in it has an apparent weight of (g = 10 m/s²)",
+   "options": [
+    {
+     "id": "A",
+     "text": "600 N"
+    },
+    {
+     "id": "B",
+     "text": "780 N",
+     "whyWrong": "Constant speed means zero acceleration, so no extra force.",
+     "misconception": "PHY.LOM.M.LIFT_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "420 N",
+     "whyWrong": "Moving up at constant speed does not reduce the reading.",
+     "misconception": "PHY.LOM.M.LIFT_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "0 N",
+     "whyWrong": "Weightlessness happens only in free fall.",
+     "misconception": "PHY.LOM.M.LIFT_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What is the acceleration?"
+   ],
+   "solution": "a = 0, so N = mg = 600 N.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.LOM.LIFT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-028",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The cable of a lift breaks and it falls freely. The reading of a scale on which a passenger stands becomes",
+   "options": [
+    {
+     "id": "A",
+     "text": "zero"
+    },
+    {
+     "id": "B",
+     "text": "twice the passenger's weight",
+     "whyWrong": "Falling freely, the floor does not need to push at all.",
+     "misconception": "PHY.LOM.M.LIFT_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "equal to the passenger's weight",
+     "whyWrong": "Weight still acts, but the scale shows the normal force, which is now zero.",
+     "misconception": "PHY.LOM.M.NORMAL_MG"
+    },
+    {
+     "id": "D",
+     "text": "negative",
+     "whyWrong": "A scale cannot pull; the reading drops to zero.",
+     "misconception": "PHY.LOM.M.LIFT_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "N = m(g − a) with a = g."
+   ],
+   "solution": "N = m(g − g) = 0: apparent weightlessness.",
+   "difficulty": 3,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.LOM.LIFT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-029",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A car goes round a flat circular bend at constant speed. The force that keeps it on the circle is",
+   "options": [
+    {
+     "id": "A",
+     "text": "friction from the road, pointing towards the centre"
+    },
+    {
+     "id": "B",
+     "text": "a centrifugal force pointing away from the centre",
+     "whyWrong": "In the ground frame there is no outward force; the car needs a net inward force.",
+     "misconception": "PHY.LOM.M.CENTRIFUGAL"
+    },
+    {
+     "id": "C",
+     "text": "the engine's driving force",
+     "whyWrong": "The engine pushes along the road, not towards the centre.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    },
+    {
+     "id": "D",
+     "text": "the car's weight",
+     "whyWrong": "Weight acts downward and is balanced by the normal force.",
+     "misconception": "PHY.LOM.M.NORMAL_MG"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Which real force can act sideways on the tyres?"
+   ],
+   "solution": "Sideways static friction on the tyres supplies the centripetal force mv²/r.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.LOM.CIRCULAR"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-030",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A car takes a flat curve of radius 40 m. The coefficient of friction between the tyres and the road is 0.4. The maximum safe speed is (g = 10 m/s²)",
+   "options": [
+    {
+     "id": "A",
+     "text": "12.6 m/s"
+    },
+    {
+     "id": "B",
+     "text": "16 m/s",
+     "whyWrong": "That forgets the square root: v² = μrg = 160.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "4 m/s",
+     "whyWrong": "That is √(μr), missing g.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "160 m/s",
+     "whyWrong": "160 is v², not v.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "μmg = mv²/r."
+   ],
+   "solution": "v = √(0.4 × 40 × 10) = √160 ≈ 12.6 m/s.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.CIRCULAR"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-031",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A road of radius 90 m is to be banked so that cars at 15 m/s need no friction. The banking angle θ satisfies tan θ =",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.25"
+    },
+    {
+     "id": "B",
+     "text": "4",
+     "whyWrong": "That is rg/v², upside down.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "2.5",
+     "whyWrong": "v²/r = 2.5 needs dividing by g as well.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "0.17",
+     "whyWrong": "15/90 uses v instead of v².",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "tan θ = v²/rg."
+   ],
+   "solution": "tan θ = 225/(90 × 10) = 0.25, so θ ≈ 14°.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.CIRCULAR"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-032",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A stone is whirled in a horizontal circle on a string, and the string breaks. The stone then moves",
+   "options": [
+    {
+     "id": "A",
+     "text": "along the tangent to the circle at that point"
+    },
+    {
+     "id": "B",
+     "text": "radially outward",
+     "whyWrong": "No outward force acts; it keeps its velocity, which is along the tangent.",
+     "misconception": "PHY.LOM.M.CENTRIFUGAL"
+    },
+    {
+     "id": "C",
+     "text": "along a curve towards the centre",
+     "whyWrong": "With the string gone, nothing pulls it inward.",
+     "misconception": "PHY.LOM.M.CENTRIFUGAL"
+    },
+    {
+     "id": "D",
+     "text": "in a spiral",
+     "whyWrong": "Without a force it moves in a straight line (ignoring gravity's vertical effect).",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What does the first law say once the inward force disappears?"
+   ],
+   "solution": "With no inward force, the stone continues in a straight line along the velocity it had: the tangent.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.LOM.CIRCULAR",
+    "PHY.LOM.INERTIA"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-033",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A 0.2 kg stone is whirled in a horizontal circle of radius 0.5 m at 5 m/s. Find the tension needed in the string in newtons (ignore gravity).",
+   "answerKey": {
+    "value": "10",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "T = mv²/r."
+   ],
+   "solution": "T = 0.2 × 25/0.5 = 10 N.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.CIRCULAR"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-034",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 1 kg ball hangs from the roof of a train by a string. When the train accelerates at 10 m/s², the string makes an angle θ with the vertical where tan θ =",
+   "options": [
+    {
+     "id": "A",
+     "text": "1"
+    },
+    {
+     "id": "B",
+     "text": "0",
+     "whyWrong": "The string tilts because the ball must accelerate with the train.",
+     "misconception": "PHY.LOM.M.MOTION_NEEDS_FORCE"
+    },
+    {
+     "id": "C",
+     "text": "0.5",
+     "whyWrong": "tan θ = a/g = 10/10 = 1, not one half.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "2",
+     "whyWrong": "tan θ = a/g, not 2a/g.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "T sin θ = ma and T cos θ = mg."
+   ],
+   "solution": "tan θ = a/g = 1, so the string hangs at 45° (tilted backward).",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.LOM.SECOND",
+    "PHY.LOM.FBD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-035",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The momentum of a body changes from 10 kg m/s to 30 kg m/s in 4 s. The average force on it is",
+   "options": [
+    {
+     "id": "A",
+     "text": "5 N"
+    },
+    {
+     "id": "B",
+     "text": "10 N",
+     "whyWrong": "Use the change in momentum, 20 kg m/s, divided by 4 s.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "80 N",
+     "whyWrong": "Divide by time; do not multiply.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "7.5 N",
+     "whyWrong": "30/4 uses the final momentum, not the change.",
+     "misconception": "PHY.LOM.M.IMPULSE_TIME"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "F = Δp/Δt."
+   ],
+   "solution": "F = (30 − 10)/4 = 5 N.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.LOM.MOMENTUM",
+    "PHY.LOM.SECOND"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lom-036",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 2 kg block is placed on a 4 kg block that rests on a smooth floor. The coefficient of static friction between the blocks is 0.5. What is the largest horizontal force on the lower block for which the blocks move together? (g = 10 m/s²)",
+   "options": [
+    {
+     "id": "A",
+     "text": "30 N"
+    },
+    {
+     "id": "B",
+     "text": "10 N",
+     "whyWrong": "10 N is the largest friction on the top block; the whole 6 kg system must get the same acceleration.",
+     "misconception": "PHY.LOM.M.FRICTION_MAX"
+    },
+    {
+     "id": "C",
+     "text": "20 N",
+     "whyWrong": "That uses the 4 kg lower block only; the force must accelerate both blocks.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "60 N",
+     "whyWrong": "The top block can accelerate at most μg = 5 m/s², so F = 6 × 5.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The top block is accelerated only by friction: its largest acceleration is μg."
+   ],
+   "solution": "a_max = 0.5 × 10 = 5 m/s²; F = (2 + 4) × 5 = 30 N.",
+   "difficulty": 4,
+   "expectedTimeSec": 80,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.LOM.FRICTION",
+    "PHY.LOM.SECOND"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

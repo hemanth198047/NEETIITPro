@@ -50,3 +50,98 @@
 @misc PHY.KIN.M.TOP_V_ZERO | PHY.U.KINEMATICS | PHY.KIN.PROJECTILE | Thinks a projectile's velocity is zero at the top | Only the vertical part is zero at the top; the horizontal part u cos θ never changes. | learn-phy-kinematics#projectile
 @misc PHY.KIN.M.HORIZ_CHANGES | PHY.U.KINEMATICS | PHY.KIN.PROJECTILE | Thinks the horizontal velocity of a projectile changes | With no air resistance there is no horizontal force, so the horizontal velocity stays u cos θ throughout. | learn-phy-kinematics#projectile
 @misc PHY.KIN.M.CIRC_NO_ACCEL | PHY.U.KINEMATICS | PHY.KIN.CIRCULAR | Thinks uniform circular motion has no acceleration | The speed is constant but the direction changes, so there is an acceleration v²/r towards the centre. | learn-phy-kinematics#circular
+
+# ---------- Laws of motion
+@skill PHY.LOM.INERTIA | PHY.U.LAWS_MOTION | Inertia and the first law | learn-phy-laws-motion#first
+@skill PHY.LOM.FBD | PHY.U.LAWS_MOTION | Free-body diagrams and the normal force | learn-phy-laws-motion#fbd
+@skill PHY.LOM.SECOND | PHY.U.LAWS_MOTION | Second law: single and connected bodies, pulleys | learn-phy-laws-motion#second
+@skill PHY.LOM.THIRD | PHY.U.LAWS_MOTION | Third law: action and reaction | learn-phy-laws-motion#third
+@skill PHY.LOM.MOMENTUM | PHY.U.LAWS_MOTION | Momentum, impulse and conservation | learn-phy-laws-motion#momentum
+@skill PHY.LOM.FRICTION | PHY.U.LAWS_MOTION | Static and kinetic friction | learn-phy-laws-motion#friction
+@skill PHY.LOM.LIFT | PHY.U.LAWS_MOTION | Apparent weight and accelerating frames | learn-phy-laws-motion#lift
+@skill PHY.LOM.CIRCULAR | PHY.U.LAWS_MOTION | Forces in circular motion and banked roads | learn-phy-laws-motion#circular
+
+@misc PHY.LOM.M.MOTION_NEEDS_FORCE | PHY.U.LAWS_MOTION | PHY.LOM.INERTIA | Thinks a moving body needs a force to keep it moving | A body keeps moving at constant velocity with no net force. Force changes motion (acceleration); it is not needed to maintain it. | learn-phy-laws-motion#first
+@misc PHY.LOM.M.ACTION_CANCEL | PHY.U.LAWS_MOTION | PHY.LOM.THIRD | Thinks action and reaction cancel because they are equal and opposite | Action and reaction act on different bodies, so they never cancel each other; only forces on the same body can cancel. | learn-phy-laws-motion#third
+@misc PHY.LOM.M.NORMAL_MG | PHY.U.LAWS_MOTION | PHY.LOM.FBD | Takes the normal force as always equal to mg | N is whatever the surface must push to stop the body sinking in: mg cos θ on an incline, more or less than mg in an accelerating lift or with extra vertical forces. | learn-phy-laws-motion#fbd
+@misc PHY.LOM.M.FRICTION_MAX | PHY.U.LAWS_MOTION | PHY.LOM.FRICTION | Takes friction as μN even when the body is not sliding | Static friction only matches the applied force, up to its limit μₛN. It equals μN only when sliding (kinetic) or about to slide. | learn-phy-laws-motion#friction
+@misc PHY.LOM.M.FRICTION_DIRECTION | PHY.U.LAWS_MOTION | PHY.LOM.FRICTION | Thinks friction always opposes the body's motion | Friction opposes relative motion (or its tendency) between the surfaces. It can push a body forward, as on a box resting on an accelerating truck. | learn-phy-laws-motion#friction
+@misc PHY.LOM.M.CENTRIFUGAL | PHY.U.LAWS_MOTION | PHY.LOM.CIRCULAR | Adds a separate centripetal or outward centrifugal force to the free-body diagram | Centripetal force is not a new force: it is the net inward force supplied by tension, gravity, friction or a normal force. In the ground frame there is no outward force. | learn-phy-laws-motion#circular
+@misc PHY.LOM.M.LIFT_SIGN | PHY.U.LAWS_MOTION | PHY.LOM.LIFT | Thinks a lift accelerating upward makes you feel lighter | Upward acceleration needs extra upward push: the scale reads m(g + a). It reads less only when the lift accelerates downward. | learn-phy-laws-motion#lift
+@misc PHY.LOM.M.TENSION_WEIGHT | PHY.U.LAWS_MOTION | PHY.LOM.SECOND | Takes the tension in an accelerating string as equal to the hanging weight | If the hanging mass accelerates, mg − T = ma, so T is less than mg when it moves down and more when it moves up. | learn-phy-laws-motion#second
+@misc PHY.LOM.M.MASS_WEIGHT | PHY.U.LAWS_MOTION | PHY.LOM.SECOND | Confuses mass (kg) with weight (newtons) | Mass is the amount of matter and resistance to acceleration; weight is the force of gravity on it, mg, in newtons. | learn-phy-laws-motion#second
+@misc PHY.LOM.M.IMPULSE_TIME | PHY.U.LAWS_MOTION | PHY.LOM.MOMENTUM | Thinks stopping over a longer time needs a larger force | Impulse FΔt equals the change in momentum; for the same change, a longer time means a smaller force (why we bend our knees on landing). | learn-phy-laws-motion#momentum
+
+# ---------- Work, energy and power
+@skill PHY.WEP.WORK | PHY.U.WORK_ENERGY | Work by constant and variable forces | learn-phy-work-energy#work
+@skill PHY.WEP.KE_THEOREM | PHY.U.WORK_ENERGY | Kinetic energy and the work-energy theorem | learn-phy-work-energy#theorem
+@skill PHY.WEP.PE | PHY.U.WORK_ENERGY | Potential energy and conservation of mechanical energy | learn-phy-work-energy#conservation
+@skill PHY.WEP.POWER | PHY.U.WORK_ENERGY | Power | learn-phy-work-energy#power
+@skill PHY.WEP.COLLISIONS | PHY.U.WORK_ENERGY | Elastic and inelastic collisions | learn-phy-work-energy#collisions
+@skill PHY.WEP.VERTICAL_CIRCLE | PHY.U.WORK_ENERGY | Motion in a vertical circle | learn-phy-work-energy#vcircle
+
+@misc PHY.WEP.M.FORCE_NO_WORK | PHY.U.WORK_ENERGY | PHY.WEP.WORK | Thinks any force on a moving body does work | Work = Fs cos θ. A force perpendicular to the motion (the normal force on a level road, the string in circular motion) does no work. | learn-phy-work-energy#work
+@misc PHY.WEP.M.WORK_SIGN | PHY.U.WORK_ENERGY | PHY.WEP.WORK | Thinks work is always positive | Work is negative when the force opposes the displacement (friction on a sliding box, gravity on a rising ball). | learn-phy-work-energy#work
+@misc PHY.WEP.M.KE_LINEAR | PHY.U.WORK_ENERGY | PHY.WEP.KE_THEOREM | Thinks kinetic energy doubles when speed doubles | KE = ½mv² grows with v²: doubling the speed makes it four times as large. | learn-phy-work-energy#theorem
+@misc PHY.WEP.M.KE_CONSERVED_ALWAYS | PHY.U.WORK_ENERGY | PHY.WEP.COLLISIONS | Thinks kinetic energy is conserved in every collision | Momentum is always conserved in a collision; kinetic energy only in elastic ones. | learn-phy-work-energy#collisions
+@misc PHY.WEP.M.PE_PATH | PHY.U.WORK_ENERGY | PHY.WEP.PE | Thinks the work done by gravity depends on the path | Gravity is conservative: its work depends only on the change in height, mgΔh, not on the path. | learn-phy-work-energy#conservation
+@misc PHY.WEP.M.VCIRCLE_TOP | PHY.U.WORK_ENERGY | PHY.WEP.VERTICAL_CIRCLE | Thinks the speed at the top of a vertical circle can be zero for a string | A string can only pull: at the top gravity alone must provide the centripetal force, so v ≥ √(gr) there, and the bottom speed must be at least √(5gr). | learn-phy-work-energy#vcircle
+
+# ---------- Rotational motion
+@skill PHY.ROT.COM | PHY.U.ROTATION | Centre of mass | learn-phy-rotation#com
+@skill PHY.ROT.TORQUE | PHY.U.ROTATION | Torque and rotational equilibrium | learn-phy-rotation#torque
+@skill PHY.ROT.MOI | PHY.U.ROTATION | Moment of inertia and the axis theorems | learn-phy-rotation#moi
+@skill PHY.ROT.DYNAMICS | PHY.U.ROTATION | τ = Iα and rotational kinetic energy | learn-phy-rotation#dynamics
+@skill PHY.ROT.ANG_MOM | PHY.U.ROTATION | Angular momentum and its conservation | learn-phy-rotation#angmom
+@skill PHY.ROT.ROLLING | PHY.U.ROTATION | Rolling without slipping | learn-phy-rotation#rolling
+
+@misc PHY.ROT.M.COM_ON_BODY | PHY.U.ROTATION | PHY.ROT.COM | Thinks the centre of mass must lie inside the material of the body | The centre of mass can lie in empty space, as for a ring (at its centre) or a boomerang. | learn-phy-rotation#com
+@misc PHY.ROT.M.TORQUE_DISTANCE | PHY.U.ROTATION | PHY.ROT.TORQUE | Uses the full distance instead of the perpendicular distance (lever arm) | Torque = force × perpendicular distance from the axis to the line of the force = rF sin θ. | learn-phy-rotation#torque
+@misc PHY.ROT.M.MOI_MASS_ONLY | PHY.U.ROTATION | PHY.ROT.MOI | Thinks moment of inertia depends only on mass | I depends on how the mass is spread about the chosen axis: the same body has different I about different axes. | learn-phy-rotation#moi
+@misc PHY.ROT.M.PARALLEL_AXIS | PHY.U.ROTATION | PHY.ROT.MOI | Uses the parallel axis theorem from an axis that is not through the centre of mass | I = I_cm + Md² starts from the axis through the centre of mass; between two other axes, go through the centre of mass. | learn-phy-rotation#moi
+@misc PHY.ROT.M.KE_CONSERVED_SPIN | PHY.U.ROTATION | PHY.ROT.ANG_MOM | Thinks rotational kinetic energy stays the same when a spinning skater pulls in her arms | Angular momentum Iω stays the same; I falls, ω rises and the kinetic energy L²/2I increases (she does work pulling in). | learn-phy-rotation#angmom
+@misc PHY.ROT.M.ROLL_SAME_TIME | PHY.U.ROTATION | PHY.ROT.ROLLING | Thinks all bodies rolling down the same incline arrive together | Bodies with smaller k²/R² (solid sphere 2/5) put less energy into spin and arrive first; a ring (k²/R² = 1) is slowest. | learn-phy-rotation#rolling
+
+# ---------- Gravitation
+@skill PHY.GRAV.LAW | PHY.U.GRAVITATION | Newton's law of gravitation | learn-phy-gravitation#law
+@skill PHY.GRAV.G_VARIATION | PHY.U.GRAVITATION | Acceleration due to gravity and how it varies | learn-phy-gravitation#gvar
+@skill PHY.GRAV.POTENTIAL | PHY.U.GRAVITATION | Gravitational potential energy and escape velocity | learn-phy-gravitation#escape
+@skill PHY.GRAV.SATELLITE | PHY.U.GRAVITATION | Satellites: orbital speed, period and energy | learn-phy-gravitation#satellite
+@skill PHY.GRAV.KEPLER | PHY.U.GRAVITATION | Kepler's laws | learn-phy-gravitation#kepler
+
+@misc PHY.GRAV.M.INVERSE_LINEAR | PHY.U.GRAVITATION | PHY.GRAV.LAW | Thinks gravity falls in proportion to distance (doubling distance halves the force) | The force follows an inverse square law: doubling the distance makes it one quarter. | learn-phy-gravitation#law
+@misc PHY.GRAV.M.G_DEPTH | PHY.U.GRAVITATION | PHY.GRAV.G_VARIATION | Thinks g increases as you go down into the Earth | Below the surface only the mass beneath you pulls: g = g₀(1 − d/R), falling to zero at the centre. | learn-phy-gravitation#gvar
+@misc PHY.GRAV.M.ESCAPE_MASS | PHY.U.GRAVITATION | PHY.GRAV.POTENTIAL | Thinks escape velocity depends on the mass of the object launched | vₑ = √(2GM/R) depends only on the planet; a pebble and a rocket need the same speed. | learn-phy-gravitation#escape
+@misc PHY.GRAV.M.ZERO_G_ORBIT | PHY.U.GRAVITATION | PHY.GRAV.SATELLITE | Thinks there is no gravity inside an orbiting spacecraft | Gravity in low orbit is about 90% of surface gravity; astronauts float because they and the craft fall together. | learn-phy-gravitation#satellite
+@misc PHY.GRAV.M.ORBIT_MASS | PHY.U.GRAVITATION | PHY.GRAV.SATELLITE | Thinks a heavier satellite needs a higher orbital speed | Orbital speed √(GM/r) depends on the planet and the orbit radius, not on the satellite's mass. | learn-phy-gravitation#satellite
+@misc PHY.GRAV.M.KEPLER_POWER | PHY.U.GRAVITATION | PHY.GRAV.KEPLER | Uses T ∝ r (or T² ∝ r²) instead of T² ∝ r³ | Kepler's third law: T² ∝ r³, so T ∝ r^(3/2). Four times the radius gives eight times the period. | learn-phy-gravitation#kepler
+
+# ---------- Electrostatics
+@skill PHY.ES.COULOMB | PHY.U.ELECTROSTATICS | Charge and Coulomb's law | learn-phy-electrostatics#coulomb
+@skill PHY.ES.FIELD | PHY.U.ELECTROSTATICS | Electric field and dipoles | learn-phy-electrostatics#field
+@skill PHY.ES.GAUSS | PHY.U.ELECTROSTATICS | Flux and Gauss's law | learn-phy-electrostatics#gauss
+@skill PHY.ES.POTENTIAL | PHY.U.ELECTROSTATICS | Potential and potential energy | learn-phy-electrostatics#potential
+@skill PHY.ES.CAPACITOR | PHY.U.ELECTROSTATICS | Capacitors, combinations, dielectrics and energy | learn-phy-electrostatics#capacitors
+
+@misc PHY.ES.M.FIELD_SCALAR | PHY.U.ELECTROSTATICS | PHY.ES.FIELD | Adds electric fields from several charges as plain numbers | Fields are vectors: add them with directions; fields of equal charges cancel at the midpoint. | learn-phy-electrostatics#field
+@misc PHY.ES.M.FIELD_ZERO_POTENTIAL_ZERO | PHY.U.ELECTROSTATICS | PHY.ES.POTENTIAL | Thinks zero field means zero potential (or the reverse) | E = −dV/dr: zero field means the potential is constant, not zero. Inside a charged conductor E = 0 but V equals its surface value. | learn-phy-electrostatics#potential
+@misc PHY.ES.M.GAUSS_OUTSIDE | PHY.U.ELECTROSTATICS | PHY.ES.GAUSS | Counts charges outside the closed surface in Gauss's law | Flux through a closed surface depends only on the charge enclosed; outside charges change the field but add zero net flux. | learn-phy-electrostatics#gauss
+@misc PHY.ES.M.INSIDE_CONDUCTOR | PHY.U.ELECTROSTATICS | PHY.ES.GAUSS | Thinks there is an electric field inside a charged conductor or hollow shell | In electrostatics the field inside a conductor is zero, and charge sits on its outer surface. | learn-phy-electrostatics#gauss
+@misc PHY.ES.M.CAP_COMBINE | PHY.U.ELECTROSTATICS | PHY.ES.CAPACITOR | Combines capacitors like resistors | Capacitors in parallel add (C = C₁ + C₂); in series their reciprocals add: the opposite of resistors. | learn-phy-electrostatics#capacitors
+@misc PHY.ES.M.BATTERY_DISCONNECT | PHY.U.ELECTROSTATICS | PHY.ES.CAPACITOR | Keeps the voltage fixed after the battery is disconnected | Disconnected: charge Q stays fixed. Connected: voltage V stays fixed. Decide which before changing C. | learn-phy-electrostatics#capacitors
+@misc PHY.ES.M.INVERSE_SQUARE_V | PHY.U.ELECTROSTATICS | PHY.ES.POTENTIAL | Uses 1/r² for potential (or 1/r for field) | Field of a point charge falls as 1/r²; potential falls as 1/r. | learn-phy-electrostatics#potential
+
+# ---------- Current electricity
+@skill PHY.CUR.DRIFT | PHY.U.CURRENT | Current, drift velocity and resistivity | learn-phy-current#basics
+@skill PHY.CUR.OHM | PHY.U.CURRENT | Ohm's law, power and heating | learn-phy-current#ohm
+@skill PHY.CUR.COMBINE | PHY.U.CURRENT | Series and parallel resistors | learn-phy-current#combine
+@skill PHY.CUR.CELL | PHY.U.CURRENT | EMF, internal resistance and cells | learn-phy-current#cells
+@skill PHY.CUR.KIRCHHOFF | PHY.U.CURRENT | Kirchhoff's laws | learn-phy-current#kirchhoff
+@skill PHY.CUR.BRIDGE | PHY.U.CURRENT | Wheatstone bridge and metre bridge | learn-phy-current#bridge
+
+@misc PHY.CUR.M.PARALLEL_ADD | PHY.U.CURRENT | PHY.CUR.COMBINE | Adds resistances in parallel directly | In parallel the reciprocals add: two equal resistors R give R/2, and the total is always smaller than the smallest resistor. | learn-phy-current#combine
+@misc PHY.CUR.M.CURRENT_USED_UP | PHY.U.CURRENT | PHY.CUR.KIRCHHOFF | Thinks current is used up as it flows through a resistor | Charge is conserved: the same current leaves a resistor as enters it. Energy (voltage) is used up, not current. | learn-phy-current#kirchhoff
+@misc PHY.CUR.M.STRETCH_LINEAR | PHY.U.CURRENT | PHY.CUR.DRIFT | Thinks stretching a wire to n times its length multiplies R by n | Volume stays the same, so the area falls by n too: R = ρl/A rises by n². | learn-phy-current#basics
+@misc PHY.CUR.M.BRIGHTER_SERIES | PHY.U.CURRENT | PHY.CUR.OHM | Thinks the higher-wattage bulb is always brighter | In series the same current flows, so the bulb with the larger resistance (the lower rated wattage) dissipates more power, I²R, and glows brighter. | learn-phy-current#ohm
+@misc PHY.CUR.M.EMF_EQ_TERMINAL | PHY.U.CURRENT | PHY.CUR.CELL | Takes the terminal voltage as equal to the emf while current flows | V = E − Ir: some voltage is lost inside the cell whenever it supplies current. | learn-phy-current#cells
+@misc PHY.CUR.M.DRIFT_SIGNAL | PHY.U.CURRENT | PHY.CUR.DRIFT | Thinks electrons travel round the circuit fast when a switch is closed | Drift speed is only about a millimetre per second; the electric field that sets all electrons moving spreads almost at the speed of light. | learn-phy-current#basics

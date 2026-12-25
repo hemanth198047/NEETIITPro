@@ -27,8 +27,21 @@ public final class DiagnosisModule {
   private final Db db; private final IdentityModule id;
   public DiagnosisModule(Db db, IdentityModule id) { this.db = db; this.id = id; }
 
+  /** Chapters that have a "Find my gaps" check, in syllabus-friendly order (foundations first, then by subject and title). */
+  @GetMapping("/api/v1/gaps/chapters")
+  public Object chapters(Http.Ctx ctx) {
+    Principal p = id.require(ctx).require(Role.STUDENT, Role.PARENT, Role.TEACHER);
+    return db.tx(c -> {
+      ArrayNode arr = Json.arr();
+      for (var r : Db.query(c, "SELECT ci.concept_code, k.title, k.subject, count(*) AS n, min(s.ordinal) AS first_skill " + PracticeModule.VISIBLE_QUESTIONS.replace("WHERE ci.item_type", "JOIN concepts k ON k.code = ci.concept_code LEFT JOIN skills s ON s.concept_code = ci.concept_code WHERE ci.item_type")
+          + " AND qv.diagnostic GROUP BY ci.concept_code, k.title, k.subject ORDER BY min(s.ordinal) NULLS LAST, k.subject, k.title", p.tenantId(), p.demoContentEnabled()))
+        arr.addObject().put("concept", r.str("concept_code")).put("title", r.str("title")).put("subject", r.str("subject")).put("questions", ((Number) r.get("n")).intValue());
+      ObjectNode out = Json.obj(); out.set("chapters", arr); return out;
+    });
+  }
+
   /** The diagnostic questions of one chapter, ordered so every skill is touched early. The client asks them one by one through practice. */
-  @GetMapping("/api/v1/diagnostic/{concept}")
+  @GetMapping("/api/v1/gaps/check/{concept}")
   public Object diagnostic(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
     String concept = ctx.param("concept");

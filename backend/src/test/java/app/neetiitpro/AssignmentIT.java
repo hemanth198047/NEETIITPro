@@ -70,11 +70,16 @@ class AssignmentIT {
     assertTrue(a1.body().get("complete").asBoolean());
     for (JsonNode r : a1.body().get("report")) assertEquals(0, r.get("shortfall").asInt());
     // asking for more than exists reports the shortfall instead of padding
-    // (the bank grows as content is added, so ask for five more physics questions than are stored)
+    // (the bank grows as content is added and a section is capped at 200, so narrow the section to one
+    // physics chapter and ask for five more of its questions than are stored)
     int physics = ApiSupport.db().tx(c -> ((Number) app.neetiitpro.platform.Db.one(c,
-        "SELECT count(*) AS n FROM content_items WHERE item_type = 'QUESTION' AND subject = 'PHYSICS' AND published_version IS NOT NULL").orElseThrow().get("n")).intValue());
+        "SELECT count(*) AS n FROM content_items WHERE item_type = 'QUESTION' AND subject = 'PHYSICS' AND concept_code = 'PHY.U.KINEMATICS' AND published_version IS NOT NULL").orElseThrow().get("n")).intValue());
     int ask = physics + 5;
-    var big = call("POST", "/api/v1/teacher/tests/assemble", TEACHER, blueprint(ask, 1, "PRACTICE", 1));
+    assertTrue(ask <= 200, "the chapter used for the shortfall check must stay under the section cap");
+    ObjectNode bigBp = blueprint(ask, 1, "PRACTICE", 1);
+    ((ObjectNode) bigBp.get("subjects").get(0)).putArray("conceptCodes").add("PHY.U.KINEMATICS");
+    var big = call("POST", "/api/v1/teacher/tests/assemble", TEACHER, bigBp);
+    assertEquals(200, big.status(), big.body().toString());
     assertFalse(big.body().get("complete").asBoolean());
     assertEquals(ask, big.body().get("report").get(0).get("shortfall").asInt() + big.body().get("report").get(0).get("selected").asInt());
     assertTrue(big.body().get("report").get(0).get("shortfall").asInt() > 0);

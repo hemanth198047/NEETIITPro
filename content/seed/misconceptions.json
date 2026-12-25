@@ -223,5 +223,374 @@
   "fix": "The speed is constant but the direction changes, so there is an acceleration v²/r towards the centre.",
   "lesson": "learn-phy-kinematics",
   "section": "circular"
+ },
+ {
+  "code": "PHY.LOM.M.MOTION_NEEDS_FORCE",
+  "concept": "PHY.U.LAWS_MOTION",
+  "skill": "PHY.LOM.INERTIA",
+  "title": "Thinks a moving body needs a force to keep it moving",
+  "fix": "A body keeps moving at constant velocity with no net force. Force changes motion (acceleration); it is not needed to maintain it.",
+  "lesson": "learn-phy-laws-motion",
+  "section": "first"
+ },
+ {
+  "code": "PHY.LOM.M.ACTION_CANCEL",
+  "concept": "PHY.U.LAWS_MOTION",
+  "skill": "PHY.LOM.THIRD",
+  "title": "Thinks action and reaction cancel because they are equal and opposite",
+  "fix": "Action and reaction act on different bodies, so they never cancel each other; only forces on the same body can cancel.",
+  "lesson": "learn-phy-laws-motion",
+  "section": "third"
+ },
+ {
+  "code": "PHY.LOM.M.NORMAL_MG",
+  "concept": "PHY.U.LAWS_MOTION",
+  "skill": "PHY.LOM.FBD",
+  "title": "Takes the normal force as always equal to mg",
+  "fix": "N is whatever the surface must push to stop the body sinking in: mg cos θ on an incline, more or less than mg in an accelerating lift or with extra vertical forces.",
+  "lesson": "learn-phy-laws-motion",
+  "section": "fbd"
+ },
+ {
+  "code": "PHY.LOM.M.FRICTION_MAX",
+  "concept": "PHY.U.LAWS_MOTION",
+  "skill": "PHY.LOM.FRICTION",
+  "title": "Takes friction as μN even when the body is not sliding",
+  "fix": "Static friction only matches the applied force, up to its limit μₛN. It equals μN only when sliding (kinetic) or about to slide.",
+  "lesson": "learn-phy-laws-motion",
+  "section": "friction"
+ },
+ {
+  "code": "PHY.LOM.M.FRICTION_DIRECTION",
+  "concept": "PHY.U.LAWS_MOTION",
+  "skill": "PHY.LOM.FRICTION",
+  "title": "Thinks friction always opposes the body's motion",
+  "fix": "Friction opposes relative motion (or its tendency) between the surfaces. It can push a body forward, as on a box resting on an accelerating truck.",
+  "lesson": "learn-phy-laws-motion",
+  "section": "friction"
+ },
+ {
+  "code": "PHY.LOM.M.CENTRIFUGAL",
+  "concept": "PHY.U.LAWS_MOTION",
+  "skill": "PHY.LOM.CIRCULAR",
+  "title": "Adds a separate centripetal or outward centrifugal force to the free-body diagram",
+  "fix": "Centripetal force is not a new force: it is the net inward force supplied by tension, gravity, friction or a normal force. In the ground frame there is no outward force.",
+  "lesson": "learn-phy-laws-motion",
+  "section": "circular"
+ },
+ {
+  "code": "PHY.LOM.M.LIFT_SIGN",
+  "concept": "PHY.U.LAWS_MOTION",
+  "skill": "PHY.LOM.LIFT",
+  "title": "Thinks a lift accelerating upward makes you feel lighter",
+  "fix": "Upward acceleration needs extra upward push: the scale reads m(g + a). It reads less only when the lift accelerates downward.",
+  "lesson": "learn-phy-laws-motion",
+  "section": "lift"
+ },
+ {
+  "code": "PHY.LOM.M.TENSION_WEIGHT",
+  "concept": "PHY.U.LAWS_MOTION",
+  "skill": "PHY.LOM.SECOND",
+  "title": "Takes the tension in an accelerating string as equal to the hanging weight",
+  "fix": "If the hanging mass accelerates, mg − T = ma, so T is less than mg when it moves down and more when it moves up.",
+  "lesson": "learn-phy-laws-motion",
+  "section": "second"
+ },
+ {
+  "code": "PHY.LOM.M.MASS_WEIGHT",
+  "concept": "PHY.U.LAWS_MOTION",
+  "skill": "PHY.LOM.SECOND",
+  "title": "Confuses mass (kg) with weight (newtons)",
+  "fix": "Mass is the amount of matter and resistance to acceleration; weight is the force of gravity on it, mg, in newtons.",
+  "lesson": "learn-phy-laws-motion",
+  "section": "second"
+ },
+ {
+  "code": "PHY.LOM.M.IMPULSE_TIME",
+  "concept": "PHY.U.LAWS_MOTION",
+  "skill": "PHY.LOM.MOMENTUM",
+  "title": "Thinks stopping over a longer time needs a larger force",
+  "fix": "Impulse FΔt equals the change in momentum; for the same change, a longer time means a smaller force (why we bend our knees on landing).",
+  "lesson": "learn-phy-laws-motion",
+  "section": "momentum"
+ },
+ {
+  "code": "PHY.WEP.M.FORCE_NO_WORK",
+  "concept": "PHY.U.WORK_ENERGY",
+  "skill": "PHY.WEP.WORK",
+  "title": "Thinks any force on a moving body does work",
+  "fix": "Work = Fs cos θ. A force perpendicular to the motion (the normal force on a level road, the string in circular motion) does no work.",
+  "lesson": "learn-phy-work-energy",
+  "section": "work"
+ },
+ {
+  "code": "PHY.WEP.M.WORK_SIGN",
+  "concept": "PHY.U.WORK_ENERGY",
+  "skill": "PHY.WEP.WORK",
+  "title": "Thinks work is always positive",
+  "fix": "Work is negative when the force opposes the displacement (friction on a sliding box, gravity on a rising ball).",
+  "lesson": "learn-phy-work-energy",
+  "section": "work"
+ },
+ {
+  "code": "PHY.WEP.M.KE_LINEAR",
+  "concept": "PHY.U.WORK_ENERGY",
+  "skill": "PHY.WEP.KE_THEOREM",
+  "title": "Thinks kinetic energy doubles when speed doubles",
+  "fix": "KE = ½mv² grows with v²: doubling the speed makes it four times as large.",
+  "lesson": "learn-phy-work-energy",
+  "section": "theorem"
+ },
+ {
+  "code": "PHY.WEP.M.KE_CONSERVED_ALWAYS",
+  "concept": "PHY.U.WORK_ENERGY",
+  "skill": "PHY.WEP.COLLISIONS",
+  "title": "Thinks kinetic energy is conserved in every collision",
+  "fix": "Momentum is always conserved in a collision; kinetic energy only in elastic ones.",
+  "lesson": "learn-phy-work-energy",
+  "section": "collisions"
+ },
+ {
+  "code": "PHY.WEP.M.PE_PATH",
+  "concept": "PHY.U.WORK_ENERGY",
+  "skill": "PHY.WEP.PE",
+  "title": "Thinks the work done by gravity depends on the path",
+  "fix": "Gravity is conservative: its work depends only on the change in height, mgΔh, not on the path.",
+  "lesson": "learn-phy-work-energy",
+  "section": "conservation"
+ },
+ {
+  "code": "PHY.WEP.M.VCIRCLE_TOP",
+  "concept": "PHY.U.WORK_ENERGY",
+  "skill": "PHY.WEP.VERTICAL_CIRCLE",
+  "title": "Thinks the speed at the top of a vertical circle can be zero for a string",
+  "fix": "A string can only pull: at the top gravity alone must provide the centripetal force, so v ≥ √(gr) there, and the bottom speed must be at least √(5gr).",
+  "lesson": "learn-phy-work-energy",
+  "section": "vcircle"
+ },
+ {
+  "code": "PHY.ROT.M.COM_ON_BODY",
+  "concept": "PHY.U.ROTATION",
+  "skill": "PHY.ROT.COM",
+  "title": "Thinks the centre of mass must lie inside the material of the body",
+  "fix": "The centre of mass can lie in empty space, as for a ring (at its centre) or a boomerang.",
+  "lesson": "learn-phy-rotation",
+  "section": "com"
+ },
+ {
+  "code": "PHY.ROT.M.TORQUE_DISTANCE",
+  "concept": "PHY.U.ROTATION",
+  "skill": "PHY.ROT.TORQUE",
+  "title": "Uses the full distance instead of the perpendicular distance (lever arm)",
+  "fix": "Torque = force × perpendicular distance from the axis to the line of the force = rF sin θ.",
+  "lesson": "learn-phy-rotation",
+  "section": "torque"
+ },
+ {
+  "code": "PHY.ROT.M.MOI_MASS_ONLY",
+  "concept": "PHY.U.ROTATION",
+  "skill": "PHY.ROT.MOI",
+  "title": "Thinks moment of inertia depends only on mass",
+  "fix": "I depends on how the mass is spread about the chosen axis: the same body has different I about different axes.",
+  "lesson": "learn-phy-rotation",
+  "section": "moi"
+ },
+ {
+  "code": "PHY.ROT.M.PARALLEL_AXIS",
+  "concept": "PHY.U.ROTATION",
+  "skill": "PHY.ROT.MOI",
+  "title": "Uses the parallel axis theorem from an axis that is not through the centre of mass",
+  "fix": "I = I_cm + Md² starts from the axis through the centre of mass; between two other axes, go through the centre of mass.",
+  "lesson": "learn-phy-rotation",
+  "section": "moi"
+ },
+ {
+  "code": "PHY.ROT.M.KE_CONSERVED_SPIN",
+  "concept": "PHY.U.ROTATION",
+  "skill": "PHY.ROT.ANG_MOM",
+  "title": "Thinks rotational kinetic energy stays the same when a spinning skater pulls in her arms",
+  "fix": "Angular momentum Iω stays the same; I falls, ω rises and the kinetic energy L²/2I increases (she does work pulling in).",
+  "lesson": "learn-phy-rotation",
+  "section": "angmom"
+ },
+ {
+  "code": "PHY.ROT.M.ROLL_SAME_TIME",
+  "concept": "PHY.U.ROTATION",
+  "skill": "PHY.ROT.ROLLING",
+  "title": "Thinks all bodies rolling down the same incline arrive together",
+  "fix": "Bodies with smaller k²/R² (solid sphere 2/5) put less energy into spin and arrive first; a ring (k²/R² = 1) is slowest.",
+  "lesson": "learn-phy-rotation",
+  "section": "rolling"
+ },
+ {
+  "code": "PHY.GRAV.M.INVERSE_LINEAR",
+  "concept": "PHY.U.GRAVITATION",
+  "skill": "PHY.GRAV.LAW",
+  "title": "Thinks gravity falls in proportion to distance (doubling distance halves the force)",
+  "fix": "The force follows an inverse square law: doubling the distance makes it one quarter.",
+  "lesson": "learn-phy-gravitation",
+  "section": "law"
+ },
+ {
+  "code": "PHY.GRAV.M.G_DEPTH",
+  "concept": "PHY.U.GRAVITATION",
+  "skill": "PHY.GRAV.G_VARIATION",
+  "title": "Thinks g increases as you go down into the Earth",
+  "fix": "Below the surface only the mass beneath you pulls: g = g₀(1 − d/R), falling to zero at the centre.",
+  "lesson": "learn-phy-gravitation",
+  "section": "gvar"
+ },
+ {
+  "code": "PHY.GRAV.M.ESCAPE_MASS",
+  "concept": "PHY.U.GRAVITATION",
+  "skill": "PHY.GRAV.POTENTIAL",
+  "title": "Thinks escape velocity depends on the mass of the object launched",
+  "fix": "vₑ = √(2GM/R) depends only on the planet; a pebble and a rocket need the same speed.",
+  "lesson": "learn-phy-gravitation",
+  "section": "escape"
+ },
+ {
+  "code": "PHY.GRAV.M.ZERO_G_ORBIT",
+  "concept": "PHY.U.GRAVITATION",
+  "skill": "PHY.GRAV.SATELLITE",
+  "title": "Thinks there is no gravity inside an orbiting spacecraft",
+  "fix": "Gravity in low orbit is about 90% of surface gravity; astronauts float because they and the craft fall together.",
+  "lesson": "learn-phy-gravitation",
+  "section": "satellite"
+ },
+ {
+  "code": "PHY.GRAV.M.ORBIT_MASS",
+  "concept": "PHY.U.GRAVITATION",
+  "skill": "PHY.GRAV.SATELLITE",
+  "title": "Thinks a heavier satellite needs a higher orbital speed",
+  "fix": "Orbital speed √(GM/r) depends on the planet and the orbit radius, not on the satellite's mass.",
+  "lesson": "learn-phy-gravitation",
+  "section": "satellite"
+ },
+ {
+  "code": "PHY.GRAV.M.KEPLER_POWER",
+  "concept": "PHY.U.GRAVITATION",
+  "skill": "PHY.GRAV.KEPLER",
+  "title": "Uses T ∝ r (or T² ∝ r²) instead of T² ∝ r³",
+  "fix": "Kepler's third law: T² ∝ r³, so T ∝ r^(3/2). Four times the radius gives eight times the period.",
+  "lesson": "learn-phy-gravitation",
+  "section": "kepler"
+ },
+ {
+  "code": "PHY.ES.M.FIELD_SCALAR",
+  "concept": "PHY.U.ELECTROSTATICS",
+  "skill": "PHY.ES.FIELD",
+  "title": "Adds electric fields from several charges as plain numbers",
+  "fix": "Fields are vectors: add them with directions; fields of equal charges cancel at the midpoint.",
+  "lesson": "learn-phy-electrostatics",
+  "section": "field"
+ },
+ {
+  "code": "PHY.ES.M.FIELD_ZERO_POTENTIAL_ZERO",
+  "concept": "PHY.U.ELECTROSTATICS",
+  "skill": "PHY.ES.POTENTIAL",
+  "title": "Thinks zero field means zero potential (or the reverse)",
+  "fix": "E = −dV/dr: zero field means the potential is constant, not zero. Inside a charged conductor E = 0 but V equals its surface value.",
+  "lesson": "learn-phy-electrostatics",
+  "section": "potential"
+ },
+ {
+  "code": "PHY.ES.M.GAUSS_OUTSIDE",
+  "concept": "PHY.U.ELECTROSTATICS",
+  "skill": "PHY.ES.GAUSS",
+  "title": "Counts charges outside the closed surface in Gauss's law",
+  "fix": "Flux through a closed surface depends only on the charge enclosed; outside charges change the field but add zero net flux.",
+  "lesson": "learn-phy-electrostatics",
+  "section": "gauss"
+ },
+ {
+  "code": "PHY.ES.M.INSIDE_CONDUCTOR",
+  "concept": "PHY.U.ELECTROSTATICS",
+  "skill": "PHY.ES.GAUSS",
+  "title": "Thinks there is an electric field inside a charged conductor or hollow shell",
+  "fix": "In electrostatics the field inside a conductor is zero, and charge sits on its outer surface.",
+  "lesson": "learn-phy-electrostatics",
+  "section": "gauss"
+ },
+ {
+  "code": "PHY.ES.M.CAP_COMBINE",
+  "concept": "PHY.U.ELECTROSTATICS",
+  "skill": "PHY.ES.CAPACITOR",
+  "title": "Combines capacitors like resistors",
+  "fix": "Capacitors in parallel add (C = C₁ + C₂); in series their reciprocals add: the opposite of resistors.",
+  "lesson": "learn-phy-electrostatics",
+  "section": "capacitors"
+ },
+ {
+  "code": "PHY.ES.M.BATTERY_DISCONNECT",
+  "concept": "PHY.U.ELECTROSTATICS",
+  "skill": "PHY.ES.CAPACITOR",
+  "title": "Keeps the voltage fixed after the battery is disconnected",
+  "fix": "Disconnected: charge Q stays fixed. Connected: voltage V stays fixed. Decide which before changing C.",
+  "lesson": "learn-phy-electrostatics",
+  "section": "capacitors"
+ },
+ {
+  "code": "PHY.ES.M.INVERSE_SQUARE_V",
+  "concept": "PHY.U.ELECTROSTATICS",
+  "skill": "PHY.ES.POTENTIAL",
+  "title": "Uses 1/r² for potential (or 1/r for field)",
+  "fix": "Field of a point charge falls as 1/r²; potential falls as 1/r.",
+  "lesson": "learn-phy-electrostatics",
+  "section": "potential"
+ },
+ {
+  "code": "PHY.CUR.M.PARALLEL_ADD",
+  "concept": "PHY.U.CURRENT",
+  "skill": "PHY.CUR.COMBINE",
+  "title": "Adds resistances in parallel directly",
+  "fix": "In parallel the reciprocals add: two equal resistors R give R/2, and the total is always smaller than the smallest resistor.",
+  "lesson": "learn-phy-current",
+  "section": "combine"
+ },
+ {
+  "code": "PHY.CUR.M.CURRENT_USED_UP",
+  "concept": "PHY.U.CURRENT",
+  "skill": "PHY.CUR.KIRCHHOFF",
+  "title": "Thinks current is used up as it flows through a resistor",
+  "fix": "Charge is conserved: the same current leaves a resistor as enters it. Energy (voltage) is used up, not current.",
+  "lesson": "learn-phy-current",
+  "section": "kirchhoff"
+ },
+ {
+  "code": "PHY.CUR.M.STRETCH_LINEAR",
+  "concept": "PHY.U.CURRENT",
+  "skill": "PHY.CUR.DRIFT",
+  "title": "Thinks stretching a wire to n times its length multiplies R by n",
+  "fix": "Volume stays the same, so the area falls by n too: R = ρl/A rises by n².",
+  "lesson": "learn-phy-current",
+  "section": "basics"
+ },
+ {
+  "code": "PHY.CUR.M.BRIGHTER_SERIES",
+  "concept": "PHY.U.CURRENT",
+  "skill": "PHY.CUR.OHM",
+  "title": "Thinks the higher-wattage bulb is always brighter",
+  "fix": "In series the same current flows, so the bulb with the larger resistance (the lower rated wattage) dissipates more power, I²R, and glows brighter.",
+  "lesson": "learn-phy-current",
+  "section": "ohm"
+ },
+ {
+  "code": "PHY.CUR.M.EMF_EQ_TERMINAL",
+  "concept": "PHY.U.CURRENT",
+  "skill": "PHY.CUR.CELL",
+  "title": "Takes the terminal voltage as equal to the emf while current flows",
+  "fix": "V = E − Ir: some voltage is lost inside the cell whenever it supplies current.",
+  "lesson": "learn-phy-current",
+  "section": "cells"
+ },
+ {
+  "code": "PHY.CUR.M.DRIFT_SIGNAL",
+  "concept": "PHY.U.CURRENT",
+  "skill": "PHY.CUR.DRIFT",
+  "title": "Thinks electrons travel round the circuit fast when a switch is closed",
+  "fix": "Drift speed is only about a millimetre per second; the electric field that sets all electrons moving spreads almost at the speed of light.",
+  "lesson": "learn-phy-current",
+  "section": "basics"
  }
 ]

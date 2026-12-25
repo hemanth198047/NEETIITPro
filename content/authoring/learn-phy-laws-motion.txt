@@ -1,0 +1,422 @@
+# Laws of Motion, built from scratch. g = 10 m/s² unless stated.
+
+=== LEARN learn-phy-laws-motion | PHY.U.LAWS_MOTION | Laws of Motion: understand forces from scratch | PHYSICS
+## start | What this chapter is really about | quick,standard,deep
+p: Kinematics described motion; this chapter explains it. A force is a push or pull from another body (or from a field such as gravity). Forces do not keep things moving; they change how things move.
+p: Almost every problem is solved the same way: pick the body, draw every force acting on it (a free-body diagram), choose axes, and write ΣF = ma along each axis. If you can draw the diagram correctly, the algebra is usually short.
+analogy: Pushing a shopping trolley: a short push sets it rolling, and it keeps rolling until friction slows it. Your push changed its motion; nothing was needed to keep it moving except to fight friction.
+
+## first | Inertia and the first law | quick,standard,deep
+p: First law: a body stays at rest, or keeps moving in a straight line at constant speed, unless a net external force acts on it. The tendency to keep doing what it is doing is called inertia, and mass is its measure.
+list: Passengers lurch forward when a bus brakes: their bodies keep moving. ;; A tablecloth can be pulled from under dishes quickly: the dishes' inertia keeps them almost still. ;; In space, a probe coasts for years with its engines off.
+def: Inertial frame :: A frame of reference that is not accelerating, in which Newton's laws hold as stated (the ground is a good approximation for most problems).
+mistake: Saying a body moving at constant velocity must have a force pushing it forward. :: Constant velocity means zero net force: any driving force is exactly balanced by friction or drag.
+check: A car moves at a steady 60 km/h on a straight road. What is the net force on it? :: Zero: the engine's driving force balances friction and air resistance.
+
+## fbd | Free-body diagrams and the normal force | quick,standard,deep
+p: Draw the body alone as a box or dot. Then add one arrow for each force on it: its weight mg (always, straight down), a normal force N perpendicular to every surface it touches, friction along each surface, tension along each string pulling away from the body, and any applied push or pull. Do not draw forces the body exerts on others.
+p: The normal force is not always mg. It is whatever the surface must push so that the body does not sink into it. On an incline N = mg cos θ; if you also press down with F, N = mg + F; if you pull up at an angle, N decreases.
+example: Pulling a box at an angle :: A 10 kg box on the floor is pulled with 50 N at 37° above the horizontal (sin 37° ≈ 0.6, cos 37° ≈ 0.8). Find the normal force. :: Vertical forces: N + 50 sin 37° − mg = 0. || N = 100 − 30. :: N = 70 N (less than mg because the pull lifts a little)
+mistake: Writing N = mg for a block on an incline. :: Resolve the weight: perpendicular to the incline it is mg cos θ, so N = mg cos θ.
+check: A 2 kg book lies on a table and you press down on it with 5 N. What is the normal force? :: N = 20 + 5 = 25 N.
+
+## second | The second law, step by step | quick,standard,deep
+p: The net force equals the rate of change of momentum: F = dp/dt, which for constant mass is F = ma. Acceleration is in the direction of the net force, and 1 N gives a 1 kg mass an acceleration of 1 m/s².
+eq: \vec F_{net} = \dfrac{d\vec p}{dt} = m\vec a :: second law
+list: Step 1: choose the body (or a group of bodies moving together). ;; Step 2: free-body diagram. ;; Step 3: axes along and perpendicular to the acceleration. ;; Step 4: ΣF = ma along the motion and ΣF = 0 perpendicular to it. ;; Step 5: solve, then check units and whether the answer is sensible.
+example: Two blocks pushed together :: Blocks of 4 kg and 6 kg sit side by side on a smooth floor. A 20 N force pushes the 4 kg block, which pushes the 6 kg one. Find the acceleration and the force between them. :: Treat both as one body: a = 20/(4 + 6) = 2 m/s². || The 6 kg block is pushed only by the contact force: N = 6 × 2 = 12 N. :: 2 m/s²; 12 N
+example: Atwood machine :: Masses of 3 kg and 5 kg hang over a light frictionless pulley. Find the acceleration and the string tension. :: 5 kg goes down: 5g − T = 5a; 3 kg goes up: T − 3g = 3a. || Adding: 2g = 8a, so a = 20/8 = 2.5 m/s². || T = 3(g + a) = 3 × 12.5 = 37.5 N. :: 2.5 m/s²; 37.5 N (between 30 N and 50 N, as it must be)
+mistake: Taking the tension as equal to the weight of the hanging mass when the masses accelerate. :: Write the equation for the hanging mass: mg − T = ma, so T < mg when it moves down.
+check: Weight or mass: which is measured in newtons? :: Weight (mg); mass is in kilograms.
+
+## third | The third law: action and reaction | quick,standard,deep
+p: Forces come in pairs: if A pushes B, B pushes A back with an equal and opposite force at the same instant. The pair acts on two different bodies and is of the same type (both contact, both gravitational).
+analogy: When you push off a wall on roller skates, the wall pushes you back and you roll away. The wall's push acts on you; your push acts on the wall.
+list: A book on a table: the table pushes the book up (normal force); the book pushes the table down. The book's weight is NOT the reaction to the normal force: the reaction to the Earth pulling the book is the book pulling the Earth. ;; A rocket pushes exhaust gas backward; the gas pushes the rocket forward. ;; Walking: your foot pushes the ground backward; friction from the ground pushes you forward.
+mistake: Saying action and reaction cancel, so nothing can move. :: They act on different bodies. Each body moves according to the forces on it alone.
+check: A horse pulls a cart. Why does the cart move if the cart pulls the horse back equally? :: The cart moves because of the forces on the cart (the horse's pull is bigger than the friction on the cart); the horse moves because the ground pushes it forward.
+
+## momentum | Momentum, impulse and conservation | quick,standard,deep
+p: Momentum p = mv. Impulse is force × time, and it equals the change in momentum: FΔt = Δp. For the same change in momentum, a longer stopping time means a smaller force.
+p: If no net external force acts on a system, its total momentum stays constant. This explains recoil: before firing, the gun and bullet have zero momentum, so afterwards their momenta are equal and opposite.
+eq: J = F\,\Delta t = \Delta p,\qquad m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2 :: impulse; conservation of momentum
+example: Recoil :: A 4 kg gun fires a 20 g bullet at 400 m/s. Find the recoil speed of the gun. :: Total momentum before = 0. || 0.02 × 400 + 4 × V = 0, so V = −8/4. :: 2 m/s backward
+example: Catching a ball :: A 0.15 kg cricket ball moving at 20 m/s is stopped in 0.1 s by a fielder who moves her hands back. Find the average force. If she stopped it in 0.01 s instead? :: Δp = 0.15 × 20 = 3 kg m/s. || F = 3/0.1 = 30 N; with 0.01 s, F = 300 N. :: 30 N, ten times less than 300 N
+mistake: Thinking a longer stopping time needs a larger force. :: F = Δp/Δt: more time, less force. That is why airbags and sand pits work.
+check: Is momentum conserved when a ball falls towards the Earth? :: Not for the ball alone (gravity is an external force on it), but yes for the ball and Earth together.
+
+## friction | Friction | quick,standard,deep
+p: Friction acts along the surfaces in contact and opposes their relative sliding, or the tendency to slide. Static friction adjusts itself to the applied force up to a maximum μₛN. Once sliding starts, kinetic friction is roughly constant at μₖN, and μₖ < μₛ.
+eq: f_s \le \mu_s N,\qquad f_k = \mu_k N,\qquad \tan\theta_{repose} = \mu_s :: friction laws and the angle of repose
+list: Push gently on a heavy box: it does not move, and friction equals your push. ;; Push harder: friction rises with you until it reaches μₛN. ;; Beyond that the box slides, and friction drops to μₖN. ;; A block on an incline starts sliding when tan θ exceeds μₛ.
+example: Box on a rough floor :: A 5 kg box rests on a floor with μₛ = 0.4 and μₖ = 0.3. What is the friction if you push with 10 N, and with 30 N? :: Limiting friction = 0.4 × 50 = 20 N. || With 10 N, the box stays still, so friction = 10 N. || With 30 N it slides: friction = 0.3 × 50 = 15 N and a = (30 − 15)/5 = 3 m/s². :: 10 N (static); 15 N (kinetic), a = 3 m/s²
+mistake: Writing friction = μN for a box that does not move. :: Static friction equals only what is needed to stop sliding, up to μₛN.
+mistake: Saying friction always opposes the motion of the body. :: It opposes relative sliding. On an accelerating truck, friction pushes a crate forward so it can accelerate with the truck.
+check: Why do we push a car to start it moving and then need less force to keep it moving? :: Static friction must first be overcome (μₛ > μₖ); after that only the smaller kinetic friction acts.
+
+## lift | Apparent weight and accelerating frames | standard,deep
+p: A weighing scale shows the normal force it pushes with, not your weight. In a lift accelerating upward at a, N − mg = ma, so the reading is m(g + a): you feel heavier. Accelerating downward, the reading is m(g − a). In free fall (a = g), the reading is zero: weightlessness.
+eq: N = m(g + a)\ \text{(up)},\qquad N = m(g - a)\ \text{(down)} :: scale reading in an accelerating lift
+p: Inside an accelerating frame you may add a pseudo force −ma to every body and then use the equilibrium conditions. It is a calculation tool, not a real interaction, and it has no reaction partner.
+example: Scale in a lift :: A 50 kg student stands on a scale in a lift. What does it read when the lift accelerates up at 2 m/s², moves at constant speed, and accelerates down at 2 m/s²? :: Up: 50 × (10 + 2) = 600 N. || Constant speed: 500 N (a = 0). || Down: 50 × (10 − 2) = 400 N. :: 600 N, 500 N, 400 N
+mistake: Saying a lift accelerating upward makes you feel lighter. :: Upward acceleration needs a bigger push from the floor: you feel heavier.
+check: The cable of a lift snaps. What do the passengers' scales read? :: Zero: everything falls together with acceleration g.
+
+## circular | Forces in circular motion | standard,deep
+p: A body moving in a circle needs a net inward force mv²/r (the centripetal force). It is not an extra force: it is supplied by real forces. For a stone on a string it is tension, for a car on a flat road it is friction, for the Moon it is gravity.
+eq: F_c = \dfrac{mv^2}{r},\qquad v_{max}^{flat} = \sqrt{\mu r g},\qquad \tan\theta = \dfrac{v^2}{rg}\ \text{(banked, no friction)} :: centripetal force, safe speed on a flat curve, banking angle
+example: Car on a flat curve :: A car takes a flat curve of radius 40 m. The coefficient of friction is 0.4. What is the maximum safe speed? :: Friction supplies the centripetal force: μmg = mv²/r. || v = √(μrg) = √(0.4 × 40 × 10) = √160. :: about 12.6 m/s (45 km/h)
+example: Banked track :: At what angle should a road of radius 90 m be banked so that cars at 15 m/s need no friction? :: tan θ = v²/rg = 225/900 = 0.25. || θ ≈ 14°. :: about 14°
+mistake: Drawing an outward 'centrifugal' force on a car going round a bend. :: In the ground frame the only horizontal force is friction, pointing inward. The outward feeling is your inertia.
+check: A stone whirled on a string is released. In which direction does it move? :: Along the tangent at the point of release, in a straight line (no more inward force).
+
+card: Net force on a body moving at constant velocity :: zero
+card: Normal force on an incline :: mg cos θ
+card: Atwood machine acceleration :: (m₁ − m₂)g/(m₁ + m₂)
+card: Do action and reaction cancel? :: No, they act on different bodies
+card: Impulse :: FΔt = change in momentum
+card: Recoil :: gun and bullet momenta are equal and opposite
+card: Static friction :: up to μₛN, equals the applied force until sliding
+card: Angle of repose :: tan θ = μₛ
+card: Scale reading in a lift accelerating up :: m(g + a)
+card: Maximum safe speed on a flat curve :: √(μrg)
+
+=== BANK PHY.U.LAWS_MOTION | learn-phy-laws-motion
+
+--- Q lom-001 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.LOM.INERTIA | diag
+stem: A spacecraft far from all stars and planets is moving at 5 km/s with its engines off. What happens to its speed?
+*A: It stays 5 km/s.
+B: It slowly decreases to zero. :: With no force there is nothing to slow it; it keeps moving by inertia. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+C: It decreases because the engines are off. :: Engines are needed to change the speed, not to keep it. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+D: It increases slowly. :: An increase needs a force too. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+hint: What does the first law say about a body with no net force?
+solution: With no net force, velocity stays constant: it keeps moving at 5 km/s in a straight line.
+
+--- Q lom-002 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.LOM.INERTIA
+stem: A car moves at a constant 72 km/h on a straight level road. The net force on the car is
+*A: zero
+B: in the direction of motion :: A forward net force would make it speed up. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+C: opposite to the motion :: A backward net force would slow it down. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+D: equal to its weight :: Its weight is balanced by the normal force from the road. :: PHY.LOM.M.NORMAL_MG
+hint: Constant velocity means what acceleration?
+solution: Constant velocity means zero acceleration, so the net force is zero (the engine's push balances friction and air drag).
+
+--- Q lom-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.LOM.INERTIA
+stem: When a bus suddenly brakes, the standing passengers fall forward because
+*A: their bodies tend to keep moving forward
+B: the bus pushes them forward :: The bus slows down; it does not push them forward. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+C: a forward force acts on them when brakes are applied :: No forward force appears; their feet are slowed by friction while the rest keeps moving. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+D: gravity pulls them forward :: Gravity acts downward. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+hint: Think of inertia of motion.
+solution: Their feet slow down with the bus, but the upper body keeps moving forward by inertia.
+
+--- Q lom-004 | SINGLE | d2 | 50s | APPLY | skills: PHY.LOM.FBD | diag
+stem: A 10 kg box on a level floor is pulled with 50 N at 37° above the horizontal (sin 37° = 0.6). The normal force on the box is (g = 10 m/s²)
+*A: 70 N
+B: 100 N :: The upward part of the pull reduces the normal force. :: PHY.LOM.M.NORMAL_MG
+C: 130 N :: Pulling upward reduces N; it does not add to it. :: PHY.LOM.M.NORMAL_MG
+D: 60 N :: That subtracts the whole 40 N horizontal part; only the vertical part (50 sin 37° = 30 N) matters. :: PHY.MFP.M.COMP_SWAP
+hint: Balance the vertical forces: N + 50 sin 37° = mg.
+solution: N = 100 − 50 × 0.6 = 70 N.
+calc: 100 - 50*0.6 = 70
+
+--- Q lom-005 | SINGLE | d2 | 50s | APPLY | skills: PHY.LOM.FBD, PHY.MFP.VEC_COMP | diag
+stem: A 4 kg block rests on an incline of 30°. The normal force on it is (g = 10 m/s²)
+*A: 34.6 N
+B: 40 N :: N = mg only on a level surface. :: PHY.LOM.M.NORMAL_MG
+C: 20 N :: 20 N (mg sin 30°) is the component along the slope. :: PHY.MFP.M.COMP_SWAP
+D: 46.2 N :: N cannot exceed mg here; that divides by cos 30° instead of multiplying. :: PHY.MFP.M.REARRANGE
+hint: N balances the component of weight perpendicular to the incline.
+solution: N = mg cos 30° = 40 × 0.866 ≈ 34.6 N.
+calc: 40*cosd(30) = 34.64
+
+--- Q lom-006 | NUMERIC | d1 | 40s | APPLY | skills: PHY.LOM.FBD
+stem: A 2 kg book lies on a table. You press down on it with a force of 5 N. Find the normal force from the table in newtons (g = 10 m/s²).
+answer: 25 ± 0.01
+hint: The table must support both the weight and your push.
+solution: N = mg + 5 = 20 + 5 = 25 N.
+calc: 2*10 + 5 = 25
+
+--- Q lom-007 | SINGLE | d1 | 40s | APPLY | skills: PHY.LOM.SECOND | diag
+stem: A net force of 12 N acts on a 3 kg body. Its acceleration is
+*A: 4 m/s²
+B: 36 m/s² :: Multiply? a = F/m, so divide. :: PHY.MFP.M.REARRANGE
+C: 0.25 m/s² :: That is m/F, upside down. :: PHY.MFP.M.REARRANGE
+D: 9 m/s² :: Subtracting is not how F, m and a are related. :: PHY.MFP.M.REARRANGE
+hint: a = F/m.
+solution: a = 12/3 = 4 m/s².
+calc: 12/3 = 4
+
+--- Q lom-008 | SINGLE | d2 | 60s | APPLY | skills: PHY.LOM.SECOND | diag
+stem: Blocks of 4 kg and 6 kg are side by side on a smooth floor. A 20 N horizontal force pushes the 4 kg block. The force the 4 kg block exerts on the 6 kg block is
+*A: 12 N
+B: 20 N :: Part of the 20 N is used to accelerate the 4 kg block itself. :: PHY.LOM.M.TENSION_WEIGHT
+C: 8 N :: 8 N is what accelerates the 4 kg block (4 × 2); the 6 kg block needs 6 × 2. :: PHY.MFP.M.REARRANGE
+D: 10 N :: The force is not shared equally; it depends on the mass being pushed. :: PHY.LOM.M.TENSION_WEIGHT
+hint: First find a for both together, then look at the 6 kg block alone.
+solution: a = 20/10 = 2 m/s². The only horizontal force on the 6 kg block is the contact force: 6 × 2 = 12 N.
+calc: 6 * 20/(4 + 6) = 12
+
+--- Q lom-009 | SINGLE | d3 | 70s | APPLY | skills: PHY.LOM.SECOND | diag
+stem: Masses of 3 kg and 5 kg hang from the ends of a light string over a frictionless pulley. The acceleration of the masses is (g = 10 m/s²)
+*A: 2.5 m/s²
+B: 10 m/s² :: The masses do not fall freely; the 3 kg mass holds them back. :: PHY.LOM.M.TENSION_WEIGHT
+C: 6.25 m/s² :: The driving force (2g) accelerates the total mass, 8 kg, not 3.2 kg. :: PHY.MFP.M.REARRANGE
+D: 4 m/s² :: Divide the net force 20 N by the total mass 8 kg. :: PHY.MFP.M.REARRANGE
+hint: a = (m₁ − m₂)g/(m₁ + m₂).
+solution: a = (5 − 3) × 10/(5 + 3) = 2.5 m/s².
+calc: (5 - 3)*10/(5 + 3) = 2.5
+
+--- Q lom-010 | SINGLE | d3 | 70s | ANALYSE | skills: PHY.LOM.SECOND
+stem: In the same pulley (3 kg and 5 kg, g = 10 m/s²), the tension in the string is
+*A: 37.5 N
+B: 50 N :: The 5 kg mass accelerates downward, so the tension is less than its weight. :: PHY.LOM.M.TENSION_WEIGHT
+C: 30 N :: The 3 kg mass accelerates upward, so the tension is more than its weight. :: PHY.LOM.M.TENSION_WEIGHT
+D: 80 N :: That adds both weights; the string carries one tension. :: PHY.LOM.M.TENSION_WEIGHT
+hint: For the 3 kg mass: T − 3g = 3a.
+solution: T = 3(g + a) = 3 × 12.5 = 37.5 N, between the two weights as it must be.
+calc: 3*(10 + 2.5) = 37.5
+
+--- Q lom-011 | SINGLE | d1 | 30s | REMEMBER | skills: PHY.LOM.SECOND
+stem: An astronaut has a mass of 60 kg on Earth. On the Moon (g ≈ 1.6 m/s²) her mass is
+*A: 60 kg
+B: 9.6 kg :: Mass does not change from place to place; 96 N would be her weight on the Moon. :: PHY.LOM.M.MASS_WEIGHT
+C: 96 kg :: Mass is not changed by gravity. :: PHY.LOM.M.MASS_WEIGHT
+D: 10 kg :: The Moon's lower gravity changes weight, not mass. :: PHY.LOM.M.MASS_WEIGHT
+hint: Which quantity depends on gravity: mass or weight?
+solution: Mass stays 60 kg; only her weight changes (60 × 1.6 = 96 N on the Moon).
+
+--- Q lom-012 | SINGLE | d2 | 60s | APPLY | skills: PHY.LOM.SECOND, PHY.LOM.FBD
+stem: A 2 kg block is pulled up a smooth incline of 30° by a force of 16 N along the incline. Its acceleration is (g = 10 m/s²)
+*A: 3 m/s² up the incline
+B: 8 m/s² up the incline :: The weight component mg sin 30° = 10 N acts down the slope. :: PHY.LOM.M.NORMAL_MG
+C: 1.34 m/s² up the incline :: That uses mg cos 30° along the slope; along the slope it is mg sin 30°. :: PHY.MFP.M.COMP_SWAP
+D: 2 m/s² down the incline :: 16 N up is larger than the 10 N down the slope. :: PHY.MFP.M.COMP_SWAP
+hint: Along the incline: F − mg sin θ = ma.
+solution: a = (16 − 2 × 10 × 0.5)/2 = 3 m/s² up the incline.
+calc: (16 - 2*10*sind(30))/2 = 3
+
+--- Q lom-013 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.LOM.THIRD | diag
+stem: A horse pulls a cart forward. By the third law the cart pulls the horse back with an equal force. The cart still moves forward because
+*A: the forces act on different bodies, and the forward forces on the cart exceed the friction on it
+B: the horse's pull is slightly larger than the cart's pull :: Action and reaction are always exactly equal. :: PHY.LOM.M.ACTION_CANCEL
+C: action and reaction cancel, so the third law does not apply to moving bodies :: The law always applies; the pair simply acts on two different bodies. :: PHY.LOM.M.ACTION_CANCEL
+D: the reaction acts a little later than the action :: Action and reaction act at the same instant. :: PHY.LOM.M.ACTION_CANCEL
+hint: On which body does each force of the pair act?
+solution: The pair acts on two different bodies and never cancels. The cart accelerates because, on the cart, the horse's pull exceeds the friction from the road.
+
+--- Q lom-014 | SINGLE | d2 | 50s | UNDERSTAND | skills: PHY.LOM.THIRD
+stem: A book rests on a table. The reaction to the gravitational pull of the Earth on the book is
+*A: the gravitational pull of the book on the Earth
+B: the normal force of the table on the book :: Both act on the book; a third-law pair acts on two bodies and is the same type of force. :: PHY.LOM.M.ACTION_CANCEL
+C: the push of the book on the table :: That is the reaction to the normal force, not to gravity. :: PHY.LOM.M.ACTION_CANCEL
+D: there is no reaction because the book is at rest :: Every force has a reaction, whether or not bodies move. :: PHY.LOM.M.ACTION_CANCEL
+hint: The pair must be the same type of force and act on the other body.
+solution: Earth pulls the book down; the book pulls the Earth up with an equal gravitational force.
+
+--- Q lom-015 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.LOM.THIRD
+stem: When you walk forward, the force that pushes you forward is
+*A: friction from the ground on your foot
+B: the force of your foot on the ground :: That force acts on the ground, pointing backward. :: PHY.LOM.M.ACTION_CANCEL
+C: your muscles' force on your body :: Internal forces cannot accelerate the body as a whole. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+D: your weight :: Weight acts downward. :: PHY.LOM.M.NORMAL_MG
+hint: Your foot pushes the ground backward. What does the ground do?
+solution: Your foot pushes backward on the ground; by the third law, static friction from the ground pushes you forward.
+
+--- Q lom-016 | SINGLE | d2 | 50s | APPLY | skills: PHY.LOM.MOMENTUM | diag
+stem: A 4 kg gun fires a 20 g bullet at 400 m/s. The recoil speed of the gun is
+*A: 2 m/s
+B: 2000 m/s :: Masses must be in the same unit: 20 g = 0.02 kg. :: PHY.MFP.M.POWER10
+C: 0.5 m/s :: Recheck: 0.02 × 400 = 8 kg m/s, divided by 4 kg. :: PHY.MFP.M.REARRANGE
+D: 400 m/s :: The heavier gun moves much more slowly than the bullet. :: PHY.MFP.M.REARRANGE
+hint: Total momentum is zero before and after firing.
+solution: 0.02 × 400 = 4 × V, so V = 2 m/s backward.
+calc: 0.02*400/4 = 2
+
+--- Q lom-017 | SINGLE | d2 | 50s | UNDERSTAND | skills: PHY.LOM.MOMENTUM | diag
+stem: A fielder moves her hands backward while catching a fast ball. This
+*A: reduces the force on her hands by increasing the stopping time
+B: reduces the change in momentum of the ball :: The ball still goes from moving to stopped; Δp is the same. :: PHY.LOM.M.IMPULSE_TIME
+C: increases the force so that she can hold the ball :: A longer stopping time reduces the force. :: PHY.LOM.M.IMPULSE_TIME
+D: reduces the ball's mass :: Mass does not change. :: PHY.LOM.M.MASS_WEIGHT
+hint: F = Δp/Δt.
+solution: Δp is fixed, so stretching the time Δt reduces the average force F.
+
+--- Q lom-018 | NUMERIC | d2 | 60s | APPLY | skills: PHY.LOM.MOMENTUM
+stem: A 0.15 kg ball moving at 20 m/s is stopped in 0.1 s. Find the average force on it in newtons.
+answer: 30 ± 0.1
+hint: F = Δp/Δt.
+solution: Δp = 0.15 × 20 = 3 kg m/s; F = 3/0.1 = 30 N.
+calc: 0.15*20/0.1 = 30
+
+--- Q lom-019 | SINGLE | d3 | 70s | APPLY | skills: PHY.LOM.MOMENTUM
+stem: A 0.5 kg ball hits a wall at 10 m/s and bounces straight back at 8 m/s. The impulse on the ball is
+*A: 9 N s, away from the wall
+B: 1 N s :: Velocity reverses, so the change is 10 − (−8) = 18 m/s, not 2. :: PHY.KIN.M.SIGNS
+C: 5 N s :: That counts only stopping the ball, not throwing it back. :: PHY.KIN.M.SIGNS
+D: 0 :: The momentum changes direction, so it changes. :: PHY.KIN.M.SIGNS
+hint: Take away from the wall as positive: Δp = m(v − u) with u = −10, v = +8.
+solution: Δp = 0.5 × (8 − (−10)) = 9 N s away from the wall.
+calc: 0.5*(8 + 10) = 9
+
+--- Q lom-020 | SINGLE | d3 | 60s | APPLY | skills: PHY.LOM.MOMENTUM
+stem: A 2 kg trolley moving at 3 m/s collides and sticks to a 1 kg trolley at rest. Their common speed is
+*A: 2 m/s
+B: 3 m/s :: The extra mass must share the same momentum, so the speed falls. :: PHY.MFP.M.REARRANGE
+C: 1.5 m/s :: Total mass is 3 kg, not 4 kg. :: PHY.MFP.M.REARRANGE
+D: 6 m/s :: Momentum is shared, not multiplied. :: PHY.MFP.M.REARRANGE
+hint: 2 × 3 = (2 + 1) × v.
+solution: v = 6/3 = 2 m/s.
+calc: 2*3/(2 + 1) = 2
+
+--- Q lom-021 | SINGLE | d2 | 50s | APPLY | skills: PHY.LOM.FRICTION | diag
+stem: A 2 kg block rests on a rough floor (μₛ = 0.5, g = 10 m/s²). A horizontal force of 6 N is applied. The friction force is
+*A: 6 N
+B: 10 N :: 10 N is the maximum static friction; the block needs only 6 N to stay still. :: PHY.LOM.M.FRICTION_MAX
+C: 4 N :: Friction does not subtract from the push; it matches it. :: PHY.LOM.M.FRICTION_MAX
+D: 0 N :: Without friction the 6 N push would move the block. :: PHY.LOM.M.FRICTION_MAX
+hint: Is 6 N more or less than μₛmg?
+solution: Limiting friction = 0.5 × 20 = 10 N. The push (6 N) is less, so the block stays still and static friction is 6 N.
+
+--- Q lom-022 | SINGLE | d2 | 60s | APPLY | skills: PHY.LOM.FRICTION, PHY.LOM.SECOND
+stem: A 5 kg box on a floor (μₖ = 0.3, μₛ = 0.4) is pushed with 30 N. Its acceleration is (g = 10 m/s²)
+*A: 3 m/s²
+B: 6 m/s² :: Kinetic friction (15 N) opposes the push. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+C: 2 m/s² :: That uses static friction (20 N); once sliding, use μₖ. :: PHY.LOM.M.FRICTION_MAX
+D: 0 :: 30 N exceeds the limiting friction of 20 N, so the box slides. :: PHY.LOM.M.FRICTION_MAX
+hint: It slides (30 N > 20 N), so friction = μₖmg.
+solution: a = (30 − 0.3 × 50)/5 = 3 m/s².
+calc: (30 - 0.3*5*10)/5 = 3
+
+--- Q lom-023 | SINGLE | d2 | 50s | UNDERSTAND | skills: PHY.LOM.FRICTION | diag
+stem: A crate rests on the floor of a truck that accelerates forward without the crate sliding. The friction on the crate is
+*A: forward
+B: backward, opposing motion :: Friction opposes relative sliding; the crate tends to slide back relative to the truck, so friction acts forward. :: PHY.LOM.M.FRICTION_DIRECTION
+C: zero, because the crate does not slide :: Something must accelerate the crate forward with the truck. :: PHY.LOM.M.FRICTION_MAX
+D: upward :: Friction acts along the surface, not perpendicular to it. :: PHY.LOM.M.FRICTION_DIRECTION
+hint: What force makes the crate accelerate with the truck?
+solution: The crate accelerates forward, so a forward horizontal force must act on it: static friction from the truck floor.
+
+--- Q lom-024 | SINGLE | d3 | 60s | APPLY | skills: PHY.LOM.FRICTION
+stem: A block just begins to slide down an incline when its angle reaches 37° (tan 37° = 0.75). The coefficient of static friction is
+*A: 0.75
+B: 0.6 :: sin 37° = 0.6 is not the condition; at the angle of repose μₛ = tan θ. :: PHY.MFP.M.TRIG_VALUES
+C: 0.8 :: cos 37° = 0.8 is not the condition. :: PHY.MFP.M.TRIG_VALUES
+D: 1.33 :: That is 1/tan 37°. :: PHY.MFP.M.TRIG_VALUES
+hint: At the angle of repose, mg sin θ = μₛ mg cos θ.
+solution: μₛ = tan θ = tan 37° = 0.75.
+calc: tand(36.87) = 0.75
+
+--- Q lom-025 | SINGLE | d4 | 90s | ANALYSE | skills: PHY.LOM.FRICTION, PHY.LOM.SECOND
+stem: A 10 kg block on a horizontal table (μₖ = 0.2) is connected by a string over a smooth pulley to a hanging 5 kg block. The acceleration is (g = 10 m/s²)
+*A: 2 m/s²
+B: 3.33 m/s² :: Friction on the table block (20 N) must be subtracted from the driving 50 N. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+C: 4 m/s² :: Divide by the total mass that moves, 15 kg. :: PHY.MFP.M.REARRANGE
+D: 6 m/s² :: The net force is 50 − 20 = 30 N and the moving mass is 15 kg. :: PHY.MFP.M.REARRANGE
+hint: Net force = 5g − μ × 10g; mass = 15 kg.
+solution: a = (50 − 0.2 × 100)/15 = 30/15 = 2 m/s².
+calc: (5*10 - 0.2*10*10)/15 = 2
+
+--- Q lom-026 | SINGLE | d2 | 50s | APPLY | skills: PHY.LOM.LIFT | diag
+stem: A 50 kg student stands on a weighing scale in a lift that accelerates upward at 2 m/s². The scale reads (g = 10 m/s²)
+*A: 600 N
+B: 400 N :: That would be for a lift accelerating downward. :: PHY.LOM.M.LIFT_SIGN
+C: 500 N :: 500 N is the reading at rest or at constant speed. :: PHY.LOM.M.LIFT_SIGN
+D: 100 N :: That is only the extra force ma. :: PHY.LOM.M.LIFT_SIGN
+hint: N − mg = ma.
+solution: N = m(g + a) = 50 × 12 = 600 N.
+calc: 50*(10 + 2) = 600
+
+--- Q lom-027 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.LOM.LIFT
+stem: A lift moves upward at a constant speed of 3 m/s. A 60 kg person in it has an apparent weight of (g = 10 m/s²)
+*A: 600 N
+B: 780 N :: Constant speed means zero acceleration, so no extra force. :: PHY.LOM.M.LIFT_SIGN
+C: 420 N :: Moving up at constant speed does not reduce the reading. :: PHY.LOM.M.LIFT_SIGN
+D: 0 N :: Weightlessness happens only in free fall. :: PHY.LOM.M.LIFT_SIGN
+hint: What is the acceleration?
+solution: a = 0, so N = mg = 600 N.
+calc: 60*10 = 600
+
+--- Q lom-028 | SINGLE | d3 | 50s | UNDERSTAND | skills: PHY.LOM.LIFT
+stem: The cable of a lift breaks and it falls freely. The reading of a scale on which a passenger stands becomes
+*A: zero
+B: twice the passenger's weight :: Falling freely, the floor does not need to push at all. :: PHY.LOM.M.LIFT_SIGN
+C: equal to the passenger's weight :: Weight still acts, but the scale shows the normal force, which is now zero. :: PHY.LOM.M.NORMAL_MG
+D: negative :: A scale cannot pull; the reading drops to zero. :: PHY.LOM.M.LIFT_SIGN
+hint: N = m(g − a) with a = g.
+solution: N = m(g − g) = 0: apparent weightlessness.
+
+--- Q lom-029 | SINGLE | d2 | 50s | UNDERSTAND | skills: PHY.LOM.CIRCULAR | diag
+stem: A car goes round a flat circular bend at constant speed. The force that keeps it on the circle is
+*A: friction from the road, pointing towards the centre
+B: a centrifugal force pointing away from the centre :: In the ground frame there is no outward force; the car needs a net inward force. :: PHY.LOM.M.CENTRIFUGAL
+C: the engine's driving force :: The engine pushes along the road, not towards the centre. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+D: the car's weight :: Weight acts downward and is balanced by the normal force. :: PHY.LOM.M.NORMAL_MG
+hint: Which real force can act sideways on the tyres?
+solution: Sideways static friction on the tyres supplies the centripetal force mv²/r.
+
+--- Q lom-030 | SINGLE | d3 | 60s | APPLY | skills: PHY.LOM.CIRCULAR
+stem: A car takes a flat curve of radius 40 m. The coefficient of friction between the tyres and the road is 0.4. The maximum safe speed is (g = 10 m/s²)
+*A: 12.6 m/s
+B: 16 m/s :: That forgets the square root: v² = μrg = 160. :: PHY.MFP.M.REARRANGE
+C: 4 m/s :: That is √(μr), missing g. :: PHY.MFP.M.REARRANGE
+D: 160 m/s :: 160 is v², not v. :: PHY.MFP.M.REARRANGE
+hint: μmg = mv²/r.
+solution: v = √(0.4 × 40 × 10) = √160 ≈ 12.6 m/s.
+calc: sqrt(0.4*40*10) = 12.65
+
+--- Q lom-031 | SINGLE | d3 | 60s | APPLY | skills: PHY.LOM.CIRCULAR
+stem: A road of radius 90 m is to be banked so that cars at 15 m/s need no friction. The banking angle θ satisfies tan θ =
+*A: 0.25
+B: 4 :: That is rg/v², upside down. :: PHY.MFP.M.REARRANGE
+C: 2.5 :: v²/r = 2.5 needs dividing by g as well. :: PHY.MFP.M.REARRANGE
+D: 0.17 :: 15/90 uses v instead of v². :: PHY.MFP.M.REARRANGE
+hint: tan θ = v²/rg.
+solution: tan θ = 225/(90 × 10) = 0.25, so θ ≈ 14°.
+calc: 15**2/(90*10) = 0.25
+
+--- Q lom-032 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.LOM.CIRCULAR, PHY.LOM.INERTIA
+stem: A stone is whirled in a horizontal circle on a string, and the string breaks. The stone then moves
+*A: along the tangent to the circle at that point
+B: radially outward :: No outward force acts; it keeps its velocity, which is along the tangent. :: PHY.LOM.M.CENTRIFUGAL
+C: along a curve towards the centre :: With the string gone, nothing pulls it inward. :: PHY.LOM.M.CENTRIFUGAL
+D: in a spiral :: Without a force it moves in a straight line (ignoring gravity's vertical effect). :: PHY.LOM.M.MOTION_NEEDS_FORCE
+hint: What does the first law say once the inward force disappears?
+solution: With no inward force, the stone continues in a straight line along the velocity it had: the tangent.
+
+--- Q lom-033 | NUMERIC | d2 | 50s | APPLY | skills: PHY.LOM.CIRCULAR
+stem: A 0.2 kg stone is whirled in a horizontal circle of radius 0.5 m at 5 m/s. Find the tension needed in the string in newtons (ignore gravity).
+answer: 10 ± 0.01
+hint: T = mv²/r.
+solution: T = 0.2 × 25/0.5 = 10 N.
+calc: 0.2*5**2/0.5 = 10
+
+--- Q lom-034 | SINGLE | d3 | 60s | ANALYSE | skills: PHY.LOM.SECOND, PHY.LOM.FBD
+stem: A 1 kg ball hangs from the roof of a train by a string. When the train accelerates at 10 m/s², the string makes an angle θ with the vertical where tan θ =
+*A: 1
+B: 0 :: The string tilts because the ball must accelerate with the train. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+C: 0.5 :: tan θ = a/g = 10/10 = 1, not one half. :: PHY.MFP.M.REARRANGE
+D: 2 :: tan θ = a/g, not 2a/g. :: PHY.MFP.M.REARRANGE
+hint: T sin θ = ma and T cos θ = mg.
+solution: tan θ = a/g = 1, so the string hangs at 45° (tilted backward).
+calc: 10/10 = 1
+
+--- Q lom-035 | SINGLE | d2 | 50s | APPLY | skills: PHY.LOM.MOMENTUM, PHY.LOM.SECOND
+stem: The momentum of a body changes from 10 kg m/s to 30 kg m/s in 4 s. The average force on it is
+*A: 5 N
+B: 10 N :: Use the change in momentum, 20 kg m/s, divided by 4 s. :: PHY.MFP.M.REARRANGE
+C: 80 N :: Divide by time; do not multiply. :: PHY.MFP.M.REARRANGE
+D: 7.5 N :: 30/4 uses the final momentum, not the change. :: PHY.LOM.M.IMPULSE_TIME
+hint: F = Δp/Δt.
+solution: F = (30 − 10)/4 = 5 N.
+calc: (30 - 10)/4 = 5
+
+--- Q lom-036 | SINGLE | d4 | 80s | ANALYSE | skills: PHY.LOM.FRICTION, PHY.LOM.SECOND
+stem: A 2 kg block is placed on a 4 kg block that rests on a smooth floor. The coefficient of static friction between the blocks is 0.5. What is the largest horizontal force on the lower block for which the blocks move together? (g = 10 m/s²)
+*A: 30 N
+B: 10 N :: 10 N is the largest friction on the top block; the whole 6 kg system must get the same acceleration. :: PHY.LOM.M.FRICTION_MAX
+C: 20 N :: That uses the 4 kg lower block only; the force must accelerate both blocks. :: PHY.MFP.M.REARRANGE
+D: 60 N :: The top block can accelerate at most μg = 5 m/s², so F = 6 × 5. :: PHY.MFP.M.REARRANGE
+hint: The top block is accelerated only by friction: its largest acceleration is μg.
+solution: a_max = 0.5 × 10 = 5 m/s²; F = (2 + 4) × 5 = 30 N.
+calc: (2 + 4)*0.5*10 = 30

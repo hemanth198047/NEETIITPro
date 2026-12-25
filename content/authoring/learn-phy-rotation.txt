@@ -1,0 +1,271 @@
+# Rotational Motion, built from scratch. g = 10 m/s² unless stated.
+
+=== LEARN learn-phy-rotation | PHY.U.ROTATION | Rotational Motion: understand spinning from scratch | PHYSICS
+## start | Rotation is translation's twin | quick,standard,deep
+p: Every idea in this chapter has a partner you already know from straight-line motion. Learn the pairs and the chapter becomes a translation exercise instead of a new subject.
+list: displacement x ↔ angle θ ;; velocity v ↔ angular velocity ω ;; acceleration a ↔ angular acceleration α ;; mass m ↔ moment of inertia I ;; force F ↔ torque τ ;; momentum p = mv ↔ angular momentum L = Iω ;; F = ma ↔ τ = Iα ;; KE = ½mv² ↔ KE = ½Iω²
+p: The equations of motion carry over too: ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ, and the links v = ωr, a_tangential = αr.
+
+## com | Centre of mass | quick,standard,deep
+p: The centre of mass is the point that moves as if all the mass were concentrated there and all external forces acted on it. For two particles it lies on the line joining them, closer to the heavier one.
+eq: x_{cm} = \dfrac{m_1x_1 + m_2x_2}{m_1 + m_2} :: centre of mass of two particles
+list: Uniform rod: at its middle. ;; Ring or disc: at the centre (for a ring, in empty space). ;; Triangle lamina: at the centroid. ;; With no external force, the centre of mass keeps its velocity, even if the parts fly apart (an exploding shell).
+example: Two masses :: Masses of 1 kg and 3 kg are 4 m apart. How far is the centre of mass from the 1 kg mass? :: Put 1 kg at x = 0 and 3 kg at x = 4. || x = (0 + 12)/4 = 3 m. :: 3 m from the 1 kg mass (1 m from the heavier one)
+mistake: Saying the centre of mass of a ring lies on the ring. :: By symmetry it is at the centre, where there is no material.
+check: A shell explodes in mid-air into two pieces. What path does the centre of mass follow? :: The same parabola as before the explosion (the explosion forces are internal).
+
+## torque | Torque and equilibrium | quick,standard,deep
+p: Torque measures the turning effect of a force: τ = r × F, with size rF sin θ, which equals the force times the perpendicular distance from the axis to the force's line of action (the lever arm). A door handle is far from the hinges to make the lever arm large.
+eq: \tau = rF\sin\theta = F\,r_\perp :: torque
+p: A rigid body is in equilibrium when both the net force and the net torque about any point are zero. Balance problems (see-saws, ladders, beams) use the second condition.
+example: See-saw :: A 30 kg child sits 2 m from the pivot of a see-saw. Where must a 40 kg child sit to balance it? :: Torques balance: 30g × 2 = 40g × d. || d = 60/40 = 1.5 m. :: 1.5 m on the other side
+mistake: Using the distance to the point where the force acts instead of the perpendicular distance. :: Only the perpendicular distance to the line of the force counts: rF sin θ.
+check: Why is it hard to open a door by pushing near the hinges? :: The lever arm is small, so a larger force is needed for the same torque.
+
+## moi | Moment of inertia | quick,standard,deep
+p: Moment of inertia is rotational inertia: how hard it is to change a body's spin. I = Σmr²: mass far from the axis counts much more than mass near it. The same body has different I about different axes.
+list: Ring about its axis: MR² ;; Disc about its axis: ½MR² ;; Solid sphere about a diameter: (2/5)MR² ;; Hollow sphere about a diameter: (2/3)MR² ;; Rod about its centre (perpendicular): ML²/12 ;; Rod about one end: ML²/3
+eq: I = I_{cm} + Md^2,\qquad I_z = I_x + I_y\ \text{(flat bodies)},\qquad I = Mk^2 :: parallel axis, perpendicular axis, radius of gyration
+example: Rod about its end :: Find the moment of inertia of a rod of mass 3 kg and length 2 m about an axis through one end. :: I_cm = ML²/12 = 3 × 4/12 = 1 kg m². || d = L/2 = 1 m: I = 1 + 3 × 1² = 4 kg m². (Check: ML²/3 = 3 × 4/3 = 4.) :: 4 kg m²
+mistake: Applying I = I_cm + Md² between two axes that do not pass through the centre of mass. :: Go back to the centre-of-mass axis first, then out to the new axis.
+check: A ring and a disc have the same mass and radius. Which is harder to spin up? :: The ring: all its mass is at the rim (I = MR² versus ½MR²).
+
+## dynamics | τ = Iα and rotational kinetic energy | quick,standard,deep
+p: For rotation about a fixed axis, net torque = moment of inertia × angular acceleration. A spinning body has kinetic energy ½Iω², and work done by a torque is τθ.
+eq: \tau = I\alpha,\qquad K_{rot} = \tfrac12I\omega^2,\qquad W = \tau\theta,\qquad P = \tau\omega :: rotational dynamics
+example: Wheel and string :: A string wound on a wheel (I = 0.5 kg m², radius 0.2 m) is pulled with a constant 10 N. Find the angular acceleration. :: τ = 10 × 0.2 = 2 N m. || α = τ/I = 2/0.5. :: 4 rad/s²
+check: A flywheel of I = 2 kg m² spins at 10 rad/s. How much energy does it store? :: ½ × 2 × 100 = 100 J.
+
+## angmom | Angular momentum and its conservation | quick,standard,deep
+p: Angular momentum L = Iω (for a particle, L = r × p = mvr⊥). With no external torque, L is conserved. If I changes, ω changes the opposite way.
+list: A skater pulls in her arms: I drops, ω rises. ;; A diver tucks to spin faster, then opens out to slow the spin before entering the water. ;; Kepler's second law (equal areas in equal times) is conservation of angular momentum for planets.
+eq: L = I\omega,\qquad I_1\omega_1 = I_2\omega_2\ \text{(no external torque)} :: conservation of angular momentum
+example: Skater :: A skater spins at 2 rev/s with I = 4 kg m², then pulls in her arms to I = 1 kg m². Find her new spin rate and compare the kinetic energies. :: ω₂ = 4 × 2/1 = 8 rev/s. || KE ∝ Iω²: before 4 × 4 = 16, after 1 × 64 = 64 (in the same units). :: 8 rev/s; kinetic energy becomes four times larger (her muscles did work)
+mistake: Assuming the skater's kinetic energy stays the same. :: Angular momentum is conserved; kinetic energy L²/2I increases as I falls.
+check: If the Earth shrank to half its radius with the same mass, what would happen to the length of a day? :: I falls to a quarter, so ω becomes four times larger: a day would last about 6 hours.
+
+## rolling | Rolling without slipping | quick,standard,deep
+p: When a wheel rolls without slipping, the point touching the ground is momentarily at rest, so v = ωR. Its kinetic energy has two parts: ½mv² for moving along and ½Iω² for spinning: K = ½mv²(1 + k²/R²).
+eq: K = \tfrac12mv^2\left(1 + \dfrac{k^2}{R^2}\right),\qquad a = \dfrac{g\sin\theta}{1 + k^2/R^2} :: rolling kinetic energy; acceleration down an incline
+list: k²/R²: ring 1, disc or solid cylinder 1/2, solid sphere 2/5, hollow sphere 2/3. ;; Smaller k²/R² means faster down an incline: solid sphere, then disc, then hollow sphere, then ring. ;; The top of a rolling wheel moves at 2v; the bottom point is at rest.
+example: Race down an incline :: A solid sphere and a ring are released together at the top of the same incline. Which arrives first, and what fraction of the sphere's KE is rotational? :: a ∝ 1/(1 + k²/R²): sphere 1/1.4, ring 1/2, so the sphere is faster. || Rotational share = (k²/R²)/(1 + k²/R²) = 0.4/1.4. :: the sphere; 2/7 of its KE is rotational
+mistake: Expecting all round bodies to roll down together. :: The shape decides how much energy goes into spinning; mass and radius cancel out.
+check: What is the speed of the top of a bicycle wheel when the bicycle moves at 5 m/s? :: 10 m/s (2v).
+
+card: Torque :: rF sin θ = force × lever arm
+card: Ring about its axis :: MR²
+card: Disc about its axis :: ½MR²
+card: Solid sphere about a diameter :: (2/5)MR²
+card: Rod about one end :: ML²/3
+card: Parallel axis theorem :: I = I_cm + Md²
+card: Rotational second law :: τ = Iα
+card: Skater pulls in her arms :: L conserved, ω up, KE up
+card: Rolling: speed of the top point :: 2v
+card: Fastest down an incline :: solid sphere (k²/R² = 2/5)
+
+=== BANK PHY.U.ROTATION | learn-phy-rotation
+
+--- Q rot-001 | SINGLE | d1 | 40s | APPLY | skills: PHY.ROT.COM | diag
+stem: Masses of 1 kg and 3 kg are placed 4 m apart. The centre of mass is at what distance from the 1 kg mass?
+*A: 3 m
+B: 1 m :: 1 m is its distance from the 3 kg mass; it lies nearer the heavier mass. :: PHY.MFP.M.REARRANGE
+C: 2 m :: The midpoint is the centre of mass only for equal masses. :: PHY.ROT.M.COM_ON_BODY
+D: 1.33 m :: That divides 4 by 3; use the weighted average. :: PHY.MFP.M.REARRANGE
+hint: x = (m₁x₁ + m₂x₂)/(m₁ + m₂).
+solution: x = (1 × 0 + 3 × 4)/4 = 3 m from the 1 kg mass.
+calc: 3*4/(1 + 3) = 3
+
+--- Q rot-002 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.ROT.COM
+stem: The centre of mass of a uniform ring is
+*A: at its centre, where there is no material
+B: somewhere on the ring :: By symmetry it is at the centre; it need not lie on the material. :: PHY.ROT.M.COM_ON_BODY
+C: undefined, because the centre is empty :: A centre of mass is defined for every body. :: PHY.ROT.M.COM_ON_BODY
+D: at the top of the ring :: Nothing makes the top special for a uniform ring. :: PHY.ROT.M.COM_ON_BODY
+hint: Use symmetry.
+solution: Every bit of the ring is balanced by an opposite bit, so the centre of mass is at the geometric centre.
+
+--- Q rot-003 | SINGLE | d2 | 50s | UNDERSTAND | skills: PHY.ROT.COM, PHY.LOM.MOMENTUM
+stem: A shell moving along a parabolic path explodes in mid-air into two fragments. Ignoring air resistance, the centre of mass of the fragments
+*A: continues along the original parabola
+B: moves straight down :: Internal explosion forces cannot change the motion of the centre of mass. :: PHY.LOM.M.ACTION_CANCEL
+C: stops at the point of explosion :: The only external force is still gravity. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+D: moves along a straight line :: Gravity still curves its path. :: PHY.LOM.M.MOTION_NEEDS_FORCE
+hint: Which forces can change the motion of the centre of mass?
+solution: Only external forces (gravity) act on the centre of mass, so it keeps following the same parabola.
+
+--- Q rot-004 | SINGLE | d1 | 40s | APPLY | skills: PHY.ROT.TORQUE | diag
+stem: A force of 20 N acts at the end of a 0.5 m spanner, at 30° to the spanner. The torque about the bolt is
+*A: 5 N m
+B: 10 N m :: That uses the full 0.5 m; only the perpendicular part of the force turns the spanner. :: PHY.ROT.M.TORQUE_DISTANCE
+C: 8.66 N m :: That uses cos 30°; torque uses sin of the angle between r and F. :: PHY.MFP.M.COMP_SWAP
+D: 40 N m :: Torque is F × r, not F/r. :: PHY.MFP.M.REARRANGE
+hint: τ = rF sin θ.
+solution: τ = 0.5 × 20 × sin 30° = 5 N m.
+calc: 0.5*20*sind(30) = 5
+
+--- Q rot-005 | SINGLE | d2 | 50s | APPLY | skills: PHY.ROT.TORQUE | diag
+stem: A 30 kg child sits 2 m from the pivot of a see-saw. Where must a 40 kg child sit, on the other side, to balance it?
+*A: 1.5 m from the pivot
+B: 2.67 m from the pivot :: The heavier child must sit closer, not farther. :: PHY.MFP.M.REARRANGE
+C: 2 m from the pivot :: Equal distances balance only equal weights. :: PHY.ROT.M.TORQUE_DISTANCE
+D: 1 m from the pivot :: 40 × 1 = 40 does not balance 30 × 2 = 60. :: PHY.MFP.M.REARRANGE
+hint: Clockwise torque = anticlockwise torque.
+solution: 30 × 2 = 40 × d gives d = 1.5 m.
+calc: 30*2/40 = 1.5
+
+--- Q rot-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.ROT.TORQUE
+stem: It is easier to open a door by pushing at the handle (far from the hinges) because
+*A: the larger lever arm gives more torque for the same force
+B: the door is lighter there :: The door's mass does not change along its width. :: PHY.ROT.M.TORQUE_DISTANCE
+C: friction is less at the handle :: The difference is the lever arm, not friction. :: PHY.ROT.M.TORQUE_DISTANCE
+D: the moment of inertia is smaller there :: The door's moment of inertia about the hinges is fixed. :: PHY.ROT.M.MOI_MASS_ONLY
+hint: τ = F × perpendicular distance.
+solution: Torque = force × lever arm; a larger distance from the hinges gives the same torque with less force.
+
+--- Q rot-007 | SINGLE | d1 | 30s | REMEMBER | skills: PHY.ROT.MOI | diag
+stem: The moment of inertia of a uniform disc of mass M and radius R about its central axis (perpendicular to its face) is
+*A: ½MR²
+B: MR² :: MR² is for a ring, where all the mass is at the rim. :: PHY.ROT.M.MOI_MASS_ONLY
+C: (2/5)MR² :: That is a solid sphere about a diameter. :: PHY.ROT.M.MOI_MASS_ONLY
+D: ¼MR² :: ¼MR² is the disc about a diameter, not about its axis. :: PHY.ROT.M.MOI_MASS_ONLY
+hint: Mass spread from the centre to the rim.
+solution: I = ½MR² for a disc about its axis.
+
+--- Q rot-008 | SINGLE | d2 | 60s | APPLY | skills: PHY.ROT.MOI | diag
+stem: A uniform rod of mass 3 kg and length 2 m. Its moment of inertia about an axis through one end, perpendicular to the rod, is
+*A: 4 kg m²
+B: 1 kg m² :: 1 kg m² is about the centre (ML²/12). :: PHY.ROT.M.PARALLEL_AXIS
+C: 12 kg m² :: ML² is not the formula for a rod about its end. :: PHY.ROT.M.MOI_MASS_ONLY
+D: 7 kg m² :: Shift by d = L/2 = 1 m, not by the full length. :: PHY.ROT.M.PARALLEL_AXIS
+hint: I = ML²/12 + M(L/2)² = ML²/3.
+solution: I = 3 × 4/3 = 4 kg m².
+calc: 3*2**2/3 = 4
+
+--- Q rot-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.ROT.MOI
+stem: A ring and a disc have the same mass and radius. About their central axes,
+*A: the ring has the larger moment of inertia
+B: both have the same moment of inertia :: Same mass, but the ring's mass is all at the rim. :: PHY.ROT.M.MOI_MASS_ONLY
+C: the disc has the larger moment of inertia :: The disc has mass close to the axis, which counts less. :: PHY.ROT.M.MOI_MASS_ONLY
+D: it depends on how fast they spin :: Moment of inertia does not depend on speed. :: PHY.ROT.M.MOI_MASS_ONLY
+hint: I = Σmr²: mass far from the axis counts more.
+solution: Ring: MR²; disc: ½MR². The ring's is twice as large.
+
+--- Q rot-010 | SINGLE | d3 | 70s | APPLY | skills: PHY.ROT.MOI
+stem: The moment of inertia of a thin uniform ring of mass M and radius R about a diameter is
+*A: ½MR²
+B: MR² :: MR² is about the central axis perpendicular to the ring. :: PHY.ROT.M.MOI_MASS_ONLY
+C: 2MR² :: 2MR² is about a tangent perpendicular to the plane. About a diameter use I_z = I_x + I_y with I_x = I_y. :: PHY.ROT.M.PARALLEL_AXIS
+D: (3/2)MR² :: (3/2)MR² is about a tangent lying in the plane of the ring, not about a diameter. :: PHY.ROT.M.PARALLEL_AXIS
+hint: Perpendicular axis theorem: MR² = 2 I_diameter.
+solution: I_diameter = MR²/2.
+
+--- Q rot-011 | SINGLE | d2 | 50s | APPLY | skills: PHY.ROT.DYNAMICS | diag
+stem: A string wound round a wheel (I = 0.5 kg m², radius 0.2 m) is pulled with a constant force of 10 N. The angular acceleration of the wheel is
+*A: 4 rad/s²
+B: 20 rad/s² :: First find the torque: 10 × 0.2 = 2 N m. :: PHY.ROT.M.TORQUE_DISTANCE
+C: 1 rad/s² :: α = τ/I = 2/0.5, not 0.5/2. :: PHY.MFP.M.REARRANGE
+D: 100 rad/s² :: Divide the torque by I; do not divide the force by r. :: PHY.ROT.M.TORQUE_DISTANCE
+hint: τ = Fr, then α = τ/I.
+solution: τ = 2 N m, α = 2/0.5 = 4 rad/s².
+calc: 10*0.2/0.5 = 4
+
+--- Q rot-012 | NUMERIC | d2 | 50s | APPLY | skills: PHY.ROT.DYNAMICS
+stem: A flywheel with moment of inertia 2 kg m² spins at 10 rad/s. Find its rotational kinetic energy in joules.
+answer: 100 ± 0.1
+hint: K = ½Iω².
+solution: K = ½ × 2 × 100 = 100 J.
+calc: 0.5*2*10**2 = 100
+
+--- Q rot-013 | SINGLE | d2 | 50s | APPLY | skills: PHY.ROT.DYNAMICS
+stem: A wheel starts from rest with a constant angular acceleration of 2 rad/s². Its angular velocity after 5 s is
+*A: 10 rad/s
+B: 25 rad/s :: 25 rad is the angle turned (½αt²), not the angular velocity. :: PHY.KIN.M.NTH_SECOND
+C: 2.5 rad/s :: That divides; ω = αt = 2 × 5. :: PHY.MFP.M.REARRANGE
+D: 7 rad/s :: Multiply α by t, do not add. :: PHY.MFP.M.REARRANGE
+hint: ω = ω₀ + αt.
+solution: ω = 0 + 2 × 5 = 10 rad/s.
+calc: 2*5 = 10
+
+--- Q rot-014 | SINGLE | d2 | 50s | APPLY | skills: PHY.ROT.ANG_MOM | diag
+stem: A skater spins at 2 revolutions per second with arms out (I = 4 kg m²). She pulls her arms in so that I = 1 kg m². Her new spin rate is
+*A: 8 rev/s
+B: 0.5 rev/s :: A smaller I means a faster spin, not a slower one. :: PHY.MFP.M.REARRANGE
+C: 4 rev/s :: ω changes in proportion to 1/I, a factor of 4. :: PHY.MFP.M.REARRANGE
+D: 2 rev/s :: With no external torque, L stays fixed, so ω must change when I changes. :: PHY.ROT.M.KE_CONSERVED_SPIN
+hint: I₁ω₁ = I₂ω₂.
+solution: ω₂ = 4 × 2/1 = 8 rev/s.
+calc: 4*2/1 = 8
+
+--- Q rot-015 | SINGLE | d3 | 60s | ANALYSE | skills: PHY.ROT.ANG_MOM
+stem: When the skater in the previous question pulls her arms in, her rotational kinetic energy
+*A: increases
+B: stays the same :: Angular momentum is conserved, not kinetic energy. :: PHY.ROT.M.KE_CONSERVED_SPIN
+C: decreases :: K = L²/2I: with L fixed and I smaller, K grows. :: PHY.ROT.M.KE_CONSERVED_SPIN
+D: becomes zero :: She keeps spinning, faster than before. :: PHY.ROT.M.KE_CONSERVED_SPIN
+hint: K = L²/2I.
+solution: L is fixed and I falls by a factor of 4, so K rises by a factor of 4. Her muscles supply the energy.
+
+--- Q rot-016 | SINGLE | d3 | 60s | APPLY | skills: PHY.ROT.ANG_MOM
+stem: If the Earth contracted to half its present radius with no change in mass, the length of a day would become
+*A: 6 hours
+B: 12 hours :: I ∝ R², so I falls to a quarter, not a half. :: PHY.ROT.M.MOI_MASS_ONLY
+C: 48 hours :: A smaller Earth spins faster, so the day gets shorter. :: PHY.MFP.M.REARRANGE
+D: 24 hours :: With I smaller, ω must grow to keep L constant. :: PHY.ROT.M.KE_CONSERVED_SPIN
+hint: I ∝ MR², and Iω is constant.
+solution: I becomes I/4, so ω becomes 4ω and the day 24/4 = 6 hours.
+calc: 24/4 = 6
+
+--- Q rot-017 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.ROT.ROLLING | diag
+stem: A bicycle moves at 5 m/s with its wheels rolling without slipping. The speed of the top point of a wheel relative to the ground is
+*A: 10 m/s
+B: 5 m/s :: The top moves at v from moving along plus v from spinning. :: PHY.ROT.M.ROLL_SAME_TIME
+C: 0 m/s :: It is the bottom point that is momentarily at rest. :: PHY.ROT.M.ROLL_SAME_TIME
+D: 7.07 m/s :: 7.07 m/s (v√2) is for a point level with the axle. :: PHY.MFP.M.VEC_AS_NUMBERS
+hint: Add the velocity of the centre and ωR at the top.
+solution: v_top = v + ωR = 2v = 10 m/s.
+calc: 2*5 = 10
+
+--- Q rot-018 | SINGLE | d3 | 60s | ANALYSE | skills: PHY.ROT.ROLLING | diag
+stem: A ring, a disc, a hollow sphere and a solid sphere are released together from the top of the same incline and roll without slipping. Which reaches the bottom first?
+*A: the solid sphere
+B: the ring :: The ring puts the most energy into spinning (k²/R² = 1), so it is slowest. :: PHY.ROT.M.ROLL_SAME_TIME
+C: all together :: Shape decides how energy is shared between moving and spinning. :: PHY.ROT.M.ROLL_SAME_TIME
+D: the heaviest one :: Mass cancels out: a = g sin θ/(1 + k²/R²). :: PHY.ROT.M.ROLL_SAME_TIME
+hint: a = g sin θ/(1 + k²/R²); smaller k²/R² is faster.
+solution: k²/R²: solid sphere 0.4, disc 0.5, hollow sphere 0.67, ring 1. The solid sphere arrives first.
+
+--- Q rot-019 | SINGLE | d3 | 60s | APPLY | skills: PHY.ROT.ROLLING
+stem: What fraction of the total kinetic energy of a solid sphere rolling without slipping is rotational?
+*A: 2/7
+B: 2/5 :: 2/5 is k²/R²; the fraction is (2/5)/(1 + 2/5). :: PHY.MFP.M.REARRANGE
+C: 1/2 :: A half would need k²/R² = 1 (a ring); for a solid sphere k²/R² = 2/5. :: PHY.MFP.M.REARRANGE
+D: 5/7 :: 5/7 is the translational part. :: PHY.MFP.M.REARRANGE
+hint: Rotational/total = (k²/R²)/(1 + k²/R²).
+solution: (2/5)/(7/5) = 2/7.
+calc: (2/5)/(1 + 2/5) = 0.2857
+
+--- Q rot-020 | NUMERIC | d3 | 70s | APPLY | skills: PHY.ROT.ROLLING, PHY.WEP.PE
+stem: A solid cylinder rolls without slipping down an incline from a height of 3 m, starting from rest. Find its speed at the bottom in m/s (g = 10 m/s²).
+answer: 6.32 ± 0.05
+hint: mgh = ½mv²(1 + k²/R²) with k²/R² = 1/2.
+solution: 30 = ½v²(1.5), so v² = 40 and v ≈ 6.32 m/s (less than √(2gh) = 7.75 m/s for sliding).
+calc: sqrt(2*10*3/1.5) = 6.325
+
+--- Q rot-021 | SINGLE | d4 | 80s | ANALYSE | skills: PHY.ROT.MOI, PHY.ROT.DYNAMICS
+stem: Two discs of the same mass and thickness are made of different metals, so one has a larger radius. About their axes,
+*A: the disc with the larger radius has the larger moment of inertia
+B: both have the same moment of inertia :: I = ½MR² depends on R as well as M. :: PHY.ROT.M.MOI_MASS_ONLY
+C: the denser disc has the larger moment of inertia :: The denser disc is smaller, so its mass is closer to the axis. :: PHY.ROT.M.MOI_MASS_ONLY
+D: it cannot be decided without the densities :: With equal masses, only R matters in ½MR². :: PHY.ROT.M.MOI_MASS_ONLY
+hint: I = ½MR² with the same M.
+solution: Same M, so I ∝ R²: the larger (less dense) disc has the larger moment of inertia.
+
+--- Q rot-022 | SINGLE | d3 | 60s | APPLY | skills: PHY.ROT.TORQUE, PHY.ROT.COM
+stem: A uniform 2 m beam of mass 10 kg rests on two supports at its ends. A 20 kg load sits 0.5 m from the left end. The force from the right support is (g = 10 m/s²)
+*A: 100 N
+B: 200 N :: 200 N is the left support's force; the load is nearer the left end. :: PHY.ROT.M.TORQUE_DISTANCE
+C: 50 N :: Include the beam's own weight acting at its middle. :: PHY.ROT.M.COM_ON_BODY
+D: 300 N :: 300 N is the total; the supports share it. :: PHY.ROT.M.TORQUE_DISTANCE
+hint: Take torques about the left end: R × 2 = 200 × 0.5 + 100 × 1.
+solution: 2R = 100 + 100, so R = 100 N (and the left support gives 200 N).
+calc: (200*0.5 + 100*1)/2 = 100

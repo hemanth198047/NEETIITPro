@@ -1,0 +1,1240 @@
+{
+ "lesson": {
+  "id": "learn-phy-current",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.CURRENT",
+  "title": "Current Electricity: understand circuits from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Two ideas solve almost every circuit",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Charge is conserved, so current is never used up: whatever flows into a junction flows out. Energy is conserved, so the voltage gained in cells round any closed loop equals the voltage dropped across resistors. These two facts are Kirchhoff's laws, and with Ohm's law (V = IR) they solve almost every circuit you will meet."
+      },
+      {
+       "type": "analogy",
+       "text": "Think of water in pipes: the pump (cell) lifts water to a height (voltage), the water flows through narrow pipes (resistors) losing height, and the amount of water per second (current) is the same all along a single pipe."
+      }
+     ]
+    },
+    {
+     "id": "basics",
+     "title": "Current, drift velocity and resistivity",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Current is the rate of flow of charge: I = Q/t, in amperes. In a metal, free electrons drift slowly against the field, with drift speed v_d about a millimetre per second, giving I = neAv_d. The circuit responds almost instantly because the field spreads at nearly the speed of light."
+      },
+      {
+       "type": "equation",
+       "latex": "I = \\dfrac{Q}{t} = neAv_d,\\qquad R = \\dfrac{\\rho l}{A},\\qquad R_T = R_0(1 + \\alpha\\,\\Delta T)",
+       "plain": "current, resistance from resistivity, temperature dependence"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Resistance rises with length and falls with area; resistivity ρ is a property of the material.",
+        "Stretching a wire n times longer (same volume) multiplies its resistance by n².",
+        "For metals R rises with temperature; for semiconductors it falls."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Stretching a wire",
+       "problem": "A wire of resistance 10 Ω is stretched to twice its length. What is its new resistance?",
+       "steps": [
+        "Volume is constant, so doubling l halves A.",
+        "R = ρl/A becomes ρ(2l)/(A/2) = 4R."
+       ],
+       "answer": "40 Ω"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Doubling the resistance when the wire's length is doubled by stretching.",
+       "fix": "The area also halves: R becomes four times."
+      },
+      {
+       "type": "check",
+       "prompt": "Why does a bulb light at once when the switch is closed, although electrons drift only millimetres per second?",
+       "answer": "The field drives all the electrons in the wire at once; no electron has to travel from the switch to the bulb."
+      }
+     ]
+    },
+    {
+     "id": "ohm",
+     "title": "Ohm's law, power and heating",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Ohm's law: for a metal at constant temperature, V = IR. The power turned into heat is P = VI = I²R = V²/R. Energy used = power × time; 1 kWh (a \"unit\" on the electricity bill) = 3.6 × 10⁶ J."
+      },
+      {
+       "type": "equation",
+       "latex": "V = IR,\\qquad P = VI = I^2R = \\dfrac{V^2}{R}",
+       "plain": "Ohm's law and electrical power"
+      },
+      {
+       "type": "example",
+       "title": "Two bulbs in series",
+       "problem": "A 100 W and a 60 W bulb (both rated for 220 V) are joined in series across 220 V. Which glows brighter?",
+       "steps": [
+        "R = V²/P: the 100 W bulb has 484 Ω, the 60 W bulb about 807 Ω.",
+        "In series the current is the same, so P = I²R is larger in the larger resistance."
+       ],
+       "answer": "the 60 W bulb"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking the 100 W bulb is always brighter.",
+       "fix": "Only at its rated voltage. In series, the bulb with the larger resistance (lower rating) gets more power."
+      },
+      {
+       "type": "check",
+       "prompt": "A heater of 1000 W runs for 3 hours. How many units of electricity does it use?",
+       "answer": "1 kW × 3 h = 3 kWh = 3 units."
+      }
+     ]
+    },
+    {
+     "id": "combine",
+     "title": "Series and parallel",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "In series the same current flows through each resistor and the voltages add: R = R₁ + R₂. In parallel the same voltage acts across each and the currents add: 1/R = 1/R₁ + 1/R₂. A parallel combination is always smaller than its smallest resistor."
+      },
+      {
+       "type": "equation",
+       "latex": "R_s = R_1 + R_2,\\qquad \\dfrac{1}{R_p} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2},\\qquad R_p = \\dfrac{R_1R_2}{R_1 + R_2}",
+       "plain": "series and parallel"
+      },
+      {
+       "type": "example",
+       "title": "A mixed circuit",
+       "problem": "A 4 Ω resistor is in series with a parallel pair of 6 Ω and 3 Ω, across a 12 V battery. Find the current from the battery and the current in the 6 Ω resistor.",
+       "steps": [
+        "Parallel pair: 6 × 3/9 = 2 Ω. Total: 4 + 2 = 6 Ω.",
+        "I = 12/6 = 2 A.",
+        "Voltage across the pair: 2 × 2 = 4 V, so the 6 Ω carries 4/6 ≈ 0.67 A."
+       ],
+       "answer": "2 A; about 0.67 A"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Adding parallel resistors directly (6 Ω and 3 Ω giving 9 Ω).",
+       "fix": "In parallel the reciprocals add: 2 Ω."
+      },
+      {
+       "type": "check",
+       "prompt": "n equal resistors R are in parallel. What is the total?",
+       "answer": "R/n."
+      }
+     ]
+    },
+    {
+     "id": "cells",
+     "title": "EMF, internal resistance and cells",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A cell's emf E is the energy it gives each coulomb. Real cells have internal resistance r, so when current flows the terminal voltage V = E − Ir is less than E. The current in an external resistor R is I = E/(R + r)."
+      },
+      {
+       "type": "equation",
+       "latex": "I = \\dfrac{E}{R + r},\\qquad V = E - Ir",
+       "plain": "current and terminal voltage"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Open circuit (no current): V = E.",
+        "Short circuit (R = 0): I = E/r, the largest possible.",
+        "Maximum power is delivered to the load when R = r.",
+        "n identical cells in series: emf nE, resistance nr; in parallel: emf E, resistance r/n."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Terminal voltage",
+       "problem": "A cell of emf 2 V and internal resistance 0.5 Ω supplies a 3.5 Ω resistor. Find the current and the terminal voltage.",
+       "steps": [
+        "I = 2/(3.5 + 0.5) = 0.5 A.",
+        "V = 2 − 0.5 × 0.5 = 1.75 V (= 0.5 × 3.5)."
+       ],
+       "answer": "0.5 A; 1.75 V"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using the emf as the voltage across the external resistor while current flows.",
+       "fix": "Subtract the internal drop: V = E − Ir."
+      },
+      {
+       "type": "check",
+       "prompt": "Why does a car's headlamp dim when the starter motor runs?",
+       "answer": "The large current causes a big Ir drop inside the battery, lowering its terminal voltage."
+      }
+     ]
+    },
+    {
+     "id": "kirchhoff",
+     "title": "Kirchhoff's laws",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Junction rule: the sum of currents entering a junction equals the sum leaving (charge conservation). Loop rule: round any closed loop, the sum of emfs equals the sum of IR drops (energy conservation). Mark current directions first; if one comes out negative, it simply flows the other way."
+      },
+      {
+       "type": "example",
+       "title": "Two cells in a loop",
+       "problem": "A 6 V cell and a 2 V cell are connected in a single loop with their positive terminals facing each other, through a total resistance of 4 Ω (internal resistances included). Find the current.",
+       "steps": [
+        "The emfs oppose each other: net emf = 6 − 2 = 4 V.",
+        "I = 4/4."
+       ],
+       "answer": "1 A (driven by the 6 V cell)"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking the current after a resistor is smaller than before it.",
+       "fix": "Current is the same on both sides of a resistor; only the potential drops."
+      },
+      {
+       "type": "check",
+       "prompt": "Three wires meet at a junction: 2 A and 3 A flow in. What flows out in the third wire?",
+       "answer": "5 A out."
+      }
+     ]
+    },
+    {
+     "id": "bridge",
+     "title": "Wheatstone bridge and metre bridge",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A Wheatstone bridge has four resistors P, Q, R, S with a galvanometer across the middle. It is balanced (no current through the galvanometer) when P/Q = R/S. Then the galvanometer branch can be removed when calculating the equivalent resistance."
+      },
+      {
+       "type": "equation",
+       "latex": "\\dfrac{P}{Q} = \\dfrac{R}{S},\\qquad X = R\\,\\dfrac{100 - l}{l}\\ \\text{(metre bridge)}",
+       "plain": "balanced bridge; metre bridge with balance length l cm"
+      },
+      {
+       "type": "example",
+       "title": "Balanced bridge",
+       "problem": "A bridge has P = 2 Ω, Q = 4 Ω, R = 3 Ω. What value of S balances it?",
+       "steps": [
+        "P/Q = R/S, so S = RQ/P.",
+        "S = 3 × 4/2."
+       ],
+       "answer": "6 Ω"
+      },
+      {
+       "type": "check",
+       "prompt": "In a balanced bridge, does the galvanometer's resistance affect the reading?",
+       "answer": "No: no current flows through it, so its resistance does not matter."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Drift speed in a wire",
+     "back": "about 1 mm/s"
+    },
+    {
+     "front": "Stretching a wire to n times its length",
+     "back": "R × n²"
+    },
+    {
+     "front": "Power",
+     "back": "VI = I²R = V²/R"
+    },
+    {
+     "front": "Two bulbs in series",
+     "back": "the lower-wattage (higher R) bulb is brighter"
+    },
+    {
+     "front": "Parallel resistors",
+     "back": "1/R = 1/R₁ + 1/R₂, total below the smallest"
+    },
+    {
+     "front": "Terminal voltage",
+     "back": "V = E − Ir"
+    },
+    {
+     "front": "Maximum power to the load",
+     "back": "when R = r"
+    },
+    {
+     "front": "Junction rule",
+     "back": "current in = current out"
+    },
+    {
+     "front": "Loop rule",
+     "back": "Σ emf = Σ IR"
+    },
+    {
+     "front": "Balanced Wheatstone bridge",
+     "back": "P/Q = R/S"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "cur-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A wire of resistance 10 Ω is stretched to twice its length (its volume stays the same). Its new resistance is",
+   "options": [
+    {
+     "id": "A",
+     "text": "40 Ω"
+    },
+    {
+     "id": "B",
+     "text": "20 Ω",
+     "whyWrong": "The cross-section also halves when the wire is stretched.",
+     "misconception": "PHY.CUR.M.STRETCH_LINEAR"
+    },
+    {
+     "id": "C",
+     "text": "10 Ω",
+     "whyWrong": "Changing the shape changes the resistance.",
+     "misconception": "PHY.CUR.M.STRETCH_LINEAR"
+    },
+    {
+     "id": "D",
+     "text": "5 Ω",
+     "whyWrong": "A longer, thinner wire has more resistance.",
+     "misconception": "PHY.CUR.M.STRETCH_LINEAR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "R = ρl/A with lA constant."
+   ],
+   "solution": "l doubles and A halves, so R becomes 4 × 10 = 40 Ω.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.DRIFT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "When a switch is closed, a bulb several metres away lights almost at once, although the electrons' drift speed is about 1 mm/s. This is because",
+   "options": [
+    {
+     "id": "A",
+     "text": "the electric field that pushes all the free electrons spreads through the wire almost at the speed of light"
+    },
+    {
+     "id": "B",
+     "text": "the electrons near the switch race to the bulb at very high speed",
+     "whyWrong": "Electrons drift slowly; none need to travel from the switch to the bulb.",
+     "misconception": "PHY.CUR.M.DRIFT_SIGNAL"
+    },
+    {
+     "id": "C",
+     "text": "the drift speed rises to the speed of light when the switch closes",
+     "whyWrong": "Drift speed stays tiny.",
+     "misconception": "PHY.CUR.M.DRIFT_SIGNAL"
+    },
+    {
+     "id": "D",
+     "text": "the bulb stores electrons in advance",
+     "whyWrong": "The bulb's filament already contains free electrons, as all metals do; it does not store extra ones.",
+     "misconception": "PHY.CUR.M.DRIFT_SIGNAL"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What starts moving all the electrons together?"
+   ],
+   "solution": "The field is set up throughout the circuit almost instantly, so electrons everywhere, including in the filament, start drifting at once.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.CUR.DRIFT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A current of 1.6 A flows through a wire. How many electrons pass a cross-section each second?",
+   "options": [
+    {
+     "id": "A",
+     "text": "10¹⁹"
+    },
+    {
+     "id": "B",
+     "text": "1.6 × 10¹⁹",
+     "whyWrong": "Divide the charge per second by e: 1.6/1.6 × 10⁻¹⁹.",
+     "misconception": "PHY.MFP.M.POWER10"
+    },
+    {
+     "id": "C",
+     "text": "10⁻¹⁹",
+     "whyWrong": "The number of electrons is huge, not tiny.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "2.56 × 10⁻¹⁹",
+     "whyWrong": "That multiplies by e; divide instead.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "n = I/e per second."
+   ],
+   "solution": "n = 1.6/(1.6 × 10⁻¹⁹) = 10¹⁹ electrons per second.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.DRIFT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 220 V supply drives a current of 0.5 A through a bulb. The bulb's power is",
+   "options": [
+    {
+     "id": "A",
+     "text": "110 W"
+    },
+    {
+     "id": "B",
+     "text": "440 W",
+     "whyWrong": "P = VI, not V/I.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "220 W",
+     "whyWrong": "Multiply by the current, 0.5 A.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "55 W",
+     "whyWrong": "55 W would need a current of 0.25 A.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "P = VI."
+   ],
+   "solution": "P = 220 × 0.5 = 110 W.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.OHM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 100 W and a 60 W bulb, both rated for 220 V, are connected in series across 220 V. Which glows brighter?",
+   "options": [
+    {
+     "id": "A",
+     "text": "the 60 W bulb"
+    },
+    {
+     "id": "B",
+     "text": "the 100 W bulb",
+     "whyWrong": "In series the current is the same; the bulb with larger R (60 W) gets more power.",
+     "misconception": "PHY.CUR.M.BRIGHTER_SERIES"
+    },
+    {
+     "id": "C",
+     "text": "both equally",
+     "whyWrong": "Their resistances differ, so their powers differ.",
+     "misconception": "PHY.CUR.M.BRIGHTER_SERIES"
+    },
+    {
+     "id": "D",
+     "text": "neither lights",
+     "whyWrong": "Both get some current.",
+     "misconception": "PHY.CUR.M.BRIGHTER_SERIES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "R = V²/P, then P = I²R with the same I."
+   ],
+   "solution": "The 60 W bulb has the larger resistance (807 Ω vs 484 Ω), so with the same current it dissipates more power and glows brighter.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.CUR.OHM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-006",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A 1000 W heater is used for 3 hours a day for 30 days. How many units (kWh) does it use?",
+   "answerKey": {
+    "value": "90",
+    "absTol": "0.1"
+   },
+   "hints": [
+    "Energy in kWh = power in kW × hours."
+   ],
+   "solution": "1 × 3 × 30 = 90 kWh.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.OHM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A resistor connected to a fixed voltage dissipates power P. If the resistance is halved, the power becomes",
+   "options": [
+    {
+     "id": "A",
+     "text": "2P"
+    },
+    {
+     "id": "B",
+     "text": "P/2",
+     "whyWrong": "P = V²/R: smaller R with the same V means more power.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "4P",
+     "whyWrong": "P depends on 1/R, not 1/R², at fixed voltage.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "P",
+     "whyWrong": "The power changes when R changes.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "At fixed V use P = V²/R."
+   ],
+   "solution": "P ∝ 1/R at fixed V, so halving R doubles P.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.OHM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Resistors of 6 Ω and 3 Ω are connected in parallel. Their equivalent resistance is",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 Ω"
+    },
+    {
+     "id": "B",
+     "text": "9 Ω",
+     "whyWrong": "9 Ω is the series combination.",
+     "misconception": "PHY.CUR.M.PARALLEL_ADD"
+    },
+    {
+     "id": "C",
+     "text": "4.5 Ω",
+     "whyWrong": "Parallel is not the average; use 1/R = 1/6 + 1/3.",
+     "misconception": "PHY.CUR.M.PARALLEL_ADD"
+    },
+    {
+     "id": "D",
+     "text": "18 Ω",
+     "whyWrong": "Product over sum: 18/9 = 2.",
+     "misconception": "PHY.CUR.M.PARALLEL_ADD"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "R = R₁R₂/(R₁ + R₂)."
+   ],
+   "solution": "R = 18/9 = 2 Ω (smaller than either).",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.COMBINE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 4 Ω resistor in series with a parallel pair of 6 Ω and 3 Ω is connected to a 12 V battery (no internal resistance). The current from the battery is",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 A"
+    },
+    {
+     "id": "B",
+     "text": "0.92 A",
+     "whyWrong": "13 Ω treats the parallel pair as series.",
+     "misconception": "PHY.CUR.M.PARALLEL_ADD"
+    },
+    {
+     "id": "C",
+     "text": "3 A",
+     "whyWrong": "The 4 Ω resistor alone would give 3 A; the pair adds 2 Ω.",
+     "misconception": "PHY.CUR.M.PARALLEL_ADD"
+    },
+    {
+     "id": "D",
+     "text": "6 A",
+     "whyWrong": "Total resistance is 6 Ω, so I = 12/6.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Combine the parallel pair first."
+   ],
+   "solution": "6 ∥ 3 = 2 Ω; total 6 Ω; I = 12/6 = 2 A.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.COMBINE",
+    "PHY.CUR.OHM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-010",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "In the circuit of the previous question (4 Ω in series with 6 Ω ∥ 3 Ω, across 12 V), find the current through the 6 Ω resistor in amperes.",
+   "answerKey": {
+    "value": "0.667",
+    "absTol": "0.005"
+   },
+   "hints": [
+    "Find the voltage across the parallel pair: 2 A × 2 Ω."
+   ],
+   "solution": "V_pair = 4 V; I₆ = 4/6 ≈ 0.667 A (and 1.333 A through the 3 Ω; together 2 A).",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.COMBINE",
+    "PHY.CUR.KIRCHHOFF"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A current of 2 A flows into a resistor. The current flowing out of the other end is",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 A"
+    },
+    {
+     "id": "B",
+     "text": "less than 2 A, because the resistor uses some up",
+     "whyWrong": "Charge is conserved; the resistor uses energy, not current.",
+     "misconception": "PHY.CUR.M.CURRENT_USED_UP"
+    },
+    {
+     "id": "C",
+     "text": "zero",
+     "whyWrong": "Current flows right through a resistor.",
+     "misconception": "PHY.CUR.M.CURRENT_USED_UP"
+    },
+    {
+     "id": "D",
+     "text": "more than 2 A",
+     "whyWrong": "Nothing adds charge inside a resistor.",
+     "misconception": "PHY.CUR.M.CURRENT_USED_UP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What does the junction rule say?"
+   ],
+   "solution": "The current is the same on both sides; only the potential drops across the resistor.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.CUR.KIRCHHOFF"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Currents of 2 A and 3 A flow into a junction from two wires. A third wire leaves it. Its current is",
+   "options": [
+    {
+     "id": "A",
+     "text": "5 A out of the junction"
+    },
+    {
+     "id": "B",
+     "text": "1 A out",
+     "whyWrong": "Currents in must equal currents out: 2 + 3.",
+     "misconception": "PHY.CUR.M.CURRENT_USED_UP"
+    },
+    {
+     "id": "C",
+     "text": "6 A out",
+     "whyWrong": "Add the currents, do not multiply.",
+     "misconception": "PHY.CUR.M.CURRENT_USED_UP"
+    },
+    {
+     "id": "D",
+     "text": "5 A into the junction",
+     "whyWrong": "All three cannot flow in; charge would pile up.",
+     "misconception": "PHY.CUR.M.CURRENT_USED_UP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Σ I_in = Σ I_out."
+   ],
+   "solution": "2 + 3 = 5 A out.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.KIRCHHOFF"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 6 V cell and a 2 V cell are connected in one loop with their positive terminals facing each other. The total resistance in the loop is 4 Ω. The current is",
+   "options": [
+    {
+     "id": "A",
+     "text": "1 A"
+    },
+    {
+     "id": "B",
+     "text": "2 A",
+     "whyWrong": "The cells oppose each other: the net emf is 6 − 2, not 6 + 2.",
+     "misconception": "PHY.CUR.M.EMF_EQ_TERMINAL"
+    },
+    {
+     "id": "C",
+     "text": "1.5 A",
+     "whyWrong": "That uses only the 6 V cell.",
+     "misconception": "PHY.CUR.M.EMF_EQ_TERMINAL"
+    },
+    {
+     "id": "D",
+     "text": "0.5 A",
+     "whyWrong": "That uses only the 2 V cell.",
+     "misconception": "PHY.CUR.M.EMF_EQ_TERMINAL"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Opposing cells: net emf = difference."
+   ],
+   "solution": "I = (6 − 2)/4 = 1 A, driven by the 6 V cell.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.KIRCHHOFF",
+    "PHY.CUR.CELL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A cell of emf 2 V and internal resistance 0.5 Ω is connected to a 3.5 Ω resistor. The terminal voltage is",
+   "options": [
+    {
+     "id": "A",
+     "text": "1.75 V"
+    },
+    {
+     "id": "B",
+     "text": "2 V",
+     "whyWrong": "2 V is the emf; some voltage is lost inside the cell.",
+     "misconception": "PHY.CUR.M.EMF_EQ_TERMINAL"
+    },
+    {
+     "id": "C",
+     "text": "0.25 V",
+     "whyWrong": "0.25 V is the drop inside the cell.",
+     "misconception": "PHY.CUR.M.EMF_EQ_TERMINAL"
+    },
+    {
+     "id": "D",
+     "text": "0.5 V",
+     "whyWrong": "0.5 is the current in amperes.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "I = E/(R + r), then V = IR."
+   ],
+   "solution": "I = 2/4 = 0.5 A; V = 0.5 × 3.5 = 1.75 V.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.CELL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Maximum power is delivered to an external resistor R by a cell of internal resistance r when",
+   "options": [
+    {
+     "id": "A",
+     "text": "R = r"
+    },
+    {
+     "id": "B",
+     "text": "R = 0",
+     "whyWrong": "With R = 0 the current is largest but no power is delivered to R.",
+     "misconception": "PHY.CUR.M.EMF_EQ_TERMINAL"
+    },
+    {
+     "id": "C",
+     "text": "R is very large",
+     "whyWrong": "A very large R takes almost no current.",
+     "misconception": "PHY.CUR.M.EMF_EQ_TERMINAL"
+    },
+    {
+     "id": "D",
+     "text": "R = 2r",
+     "whyWrong": "The maximum is exactly at R = r.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "P = E²R/(R + r)²; find its maximum."
+   ],
+   "solution": "dP/dR = 0 gives R = r (maximum power transfer).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.CUR.CELL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-016",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A cell of emf 1.5 V and internal resistance 0.3 Ω is short-circuited. Find the current in amperes.",
+   "answerKey": {
+    "value": "5",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "Short circuit: R = 0, so I = E/r."
+   ],
+   "solution": "I = 1.5/0.3 = 5 A.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.CELL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-017",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Four identical cells, each of emf 1.5 V and internal resistance 0.5 Ω, are connected in series to a 4 Ω resistor. The current is",
+   "options": [
+    {
+     "id": "A",
+     "text": "1 A"
+    },
+    {
+     "id": "B",
+     "text": "1.5 A",
+     "whyWrong": "Include the cells' total internal resistance, 4 × 0.5 = 2 Ω.",
+     "misconception": "PHY.CUR.M.EMF_EQ_TERMINAL"
+    },
+    {
+     "id": "C",
+     "text": "0.33 A",
+     "whyWrong": "The emfs add in series: 6 V, not 1.5 V.",
+     "misconception": "PHY.CUR.M.EMF_EQ_TERMINAL"
+    },
+    {
+     "id": "D",
+     "text": "0.75 A",
+     "whyWrong": "Total resistance is 4 + 2 = 6 Ω.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Series: emf 4E, internal resistance 4r."
+   ],
+   "solution": "I = 6/(4 + 2) = 1 A.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.CELL",
+    "PHY.CUR.COMBINE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-018",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A Wheatstone bridge has P = 2 Ω, Q = 4 Ω and R = 3 Ω. For balance, S must be",
+   "options": [
+    {
+     "id": "A",
+     "text": "6 Ω"
+    },
+    {
+     "id": "B",
+     "text": "1.5 Ω",
+     "whyWrong": "The ratio must be P/Q = R/S, not P/Q = S/R.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "4 Ω",
+     "whyWrong": "Balance needs equal ratios, not equal values.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "8 Ω",
+     "whyWrong": "S = RQ/P = 12/2.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "P/Q = R/S."
+   ],
+   "solution": "S = RQ/P = 3 × 4/2 = 6 Ω.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.BRIDGE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-019",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a metre bridge with a 10 Ω standard resistor, the balance point is at 40 cm from the end next to the unknown resistor X. Then X is",
+   "options": [
+    {
+     "id": "A",
+     "text": "6.67 Ω"
+    },
+    {
+     "id": "B",
+     "text": "15 Ω",
+     "whyWrong": "The unknown is on the 40 cm side, so it is the smaller one: X/10 = 40/60.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "4 Ω",
+     "whyWrong": "The ratio is 40/60, not 40/100.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "10 Ω",
+     "whyWrong": "Balance at 40 cm, not 50 cm, means X differs from 10 Ω.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "X/R = l/(100 − l) when X is on the l side."
+   ],
+   "solution": "X = 10 × 40/60 ≈ 6.67 Ω.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.BRIDGE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-020",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "As the temperature of a copper wire rises, its resistance",
+   "options": [
+    {
+     "id": "A",
+     "text": "increases"
+    },
+    {
+     "id": "B",
+     "text": "decreases",
+     "whyWrong": "That is the behaviour of semiconductors, not metals."
+    },
+    {
+     "id": "C",
+     "text": "stays the same",
+     "whyWrong": "Metals' resistance changes with temperature: R = R₀(1 + αΔT)."
+    },
+    {
+     "id": "D",
+     "text": "first decreases and then increases",
+     "whyWrong": "For metals it rises steadily in the usual range."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Hotter lattice ions vibrate more."
+   ],
+   "solution": "More vibration means more collisions for the drifting electrons, so a metal's resistance increases with temperature.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.CUR.DRIFT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cur-021",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Five resistors of 10 Ω each are connected in parallel. The equivalent resistance is",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 Ω"
+    },
+    {
+     "id": "B",
+     "text": "50 Ω",
+     "whyWrong": "50 Ω is the series total.",
+     "misconception": "PHY.CUR.M.PARALLEL_ADD"
+    },
+    {
+     "id": "C",
+     "text": "10 Ω",
+     "whyWrong": "Adding more parallel paths lowers the resistance.",
+     "misconception": "PHY.CUR.M.PARALLEL_ADD"
+    },
+    {
+     "id": "D",
+     "text": "0.5 Ω",
+     "whyWrong": "That is 1/R; take its reciprocal.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "n equal resistors in parallel: R/n."
+   ],
+   "solution": "10/5 = 2 Ω.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.CUR.COMBINE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

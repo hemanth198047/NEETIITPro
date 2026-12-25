@@ -1,0 +1,241 @@
+# Gravitation, built from scratch. g = 10 m/s² unless stated (9.8 m/s² where noted).
+
+=== LEARN learn-phy-gravitation | PHY.U.GRAVITATION | Gravitation: understand gravity from scratch | PHYSICS
+## start | One law explains falling apples and orbiting moons | quick,standard,deep
+p: Newton realised that the force pulling an apple down is the same force that keeps the Moon in orbit. The Moon is falling towards the Earth all the time; it simply moves sideways fast enough to keep missing it.
+p: Almost every question in this chapter is a ratio question. Learn how each quantity depends on mass M, radius R and distance r, and you can answer most of them without a calculator.
+
+## law | Newton's law of gravitation | quick,standard,deep
+p: Every two masses attract each other with a force proportional to the product of the masses and inversely proportional to the square of the distance between their centres. The force acts along the line joining them, and the pair obeys the third law.
+eq: F = \dfrac{Gm_1m_2}{r^2},\qquad G = 6.67\times10^{-11}\ \text{N m}^2/\text{kg}^2 :: Newton's law of gravitation
+analogy: Think of gravity spreading over the surface of a growing sphere: at twice the distance it is spread over four times the area, so it is a quarter as strong.
+example: Changing the distance :: Two balls attract with a force F. What is the force if the distance between them is tripled? :: F ∝ 1/r². || (1/3)² = 1/9. :: F/9
+mistake: Halving the force when the distance doubles. :: The force falls with the square of the distance: doubling r gives F/4.
+check: The Earth pulls an apple with 1 N. With what force does the apple pull the Earth? :: 1 N, upward (third law); the Earth's huge mass means it hardly accelerates.
+
+## gvar | Acceleration due to gravity and how it varies | quick,standard,deep
+p: At the surface, g = GM/R² ≈ 9.8 m/s². It does not depend on the falling body's mass. It decreases as you go up and also as you go down into the Earth.
+eq: g = \dfrac{GM}{R^2},\qquad g_h = \dfrac{g}{(1 + h/R)^2} \approx g\left(1 - \dfrac{2h}{R}\right),\qquad g_d = g\left(1 - \dfrac{d}{R}\right) :: g at the surface, at height h, at depth d
+list: Height h ≪ R: g falls by about 2h/R. ;; Depth d: g falls by d/R, reaching zero at the centre. ;; At the poles g is slightly larger than at the equator (the Earth's spin and shape). ;; g is largest at the surface.
+example: Height and depth :: At what depth does g equal its value at a height of 32 km? (R = 6400 km) :: Height: g(1 − 2h/R). Depth: g(1 − d/R). || Equal when d = 2h. :: 64 km
+mistake: Thinking g is bigger deep inside a mine because you are closer to the centre. :: Only the mass below you pulls, and that shrinks faster: g = g₀(1 − d/R).
+check: A planet has twice the Earth's mass and twice its radius. What is g there? :: g ∝ M/R² = 2/4, so g/2.
+
+## escape | Potential energy and escape velocity | standard,deep
+p: The gravitational potential energy of two masses a distance r apart is U = −GMm/r: zero when they are infinitely far apart and negative closer in. Near the surface, the change is mgh for small h.
+p: To escape completely, a body needs enough kinetic energy to climb to infinity: ½mvₑ² = GMm/R. The mass of the body cancels.
+eq: U = -\dfrac{GMm}{r},\qquad v_e = \sqrt{\dfrac{2GM}{R}} = \sqrt{2gR} \approx 11.2\ \text{km/s (Earth)} :: potential energy; escape velocity
+example: Escape from a planet :: A planet has the same density as the Earth and twice its radius. What is its escape velocity? :: M ∝ ρR³, so vₑ = √(2GM/R) ∝ R√ρ. || Twice the radius, same density: twice the escape velocity. :: about 22.4 km/s
+mistake: Thinking a heavier rocket needs a higher escape velocity. :: The rocket's mass cancels; it needs more energy, but the same speed.
+check: Why has the Moon no atmosphere? :: Its escape velocity (about 2.4 km/s) is low enough that gas molecules escape over time.
+
+## satellite | Satellites | quick,standard,deep
+p: A satellite in a circular orbit falls continuously: gravity supplies exactly the centripetal force. Setting GMm/r² = mv²/r gives the orbital speed, which does not depend on the satellite's mass.
+eq: v_o = \sqrt{\dfrac{GM}{r}},\qquad T = 2\pi\sqrt{\dfrac{r^3}{GM}},\qquad E = -\dfrac{GMm}{2r},\quad K = \dfrac{GMm}{2r} :: orbital speed, period and energy
+list: Close to the surface: vₒ = √(gR) ≈ 7.9 km/s and vₑ = √2 vₒ. ;; Higher orbits are slower and have longer periods. ;; Total energy is negative (bound) and equals −K. ;; A geostationary satellite orbits above the equator with T = 24 h, about 36 000 km up.
+example: Moving to a higher orbit :: A satellite's orbit radius is increased four times. How do its speed and period change? :: v ∝ 1/√r: speed halves. || T ∝ r^(3/2): period becomes 8 times. :: speed ½, period × 8
+mistake: Saying astronauts float because there is no gravity in space. :: Gravity is still strong in orbit; they float because they and their craft are in free fall together.
+check: To move a satellite to a higher orbit, must you add or remove energy? :: Add energy: the total energy −GMm/2r rises (becomes less negative) as r grows.
+
+## kepler | Kepler's laws | standard,deep
+list: First law: planets move in ellipses with the Sun at one focus. ;; Second law: the line from the Sun to a planet sweeps equal areas in equal times, so a planet moves fastest when nearest the Sun (angular momentum is conserved). ;; Third law: T² ∝ r³, where r is the semi-major axis.
+example: Kepler's third law :: A planet is 4 times as far from the Sun as the Earth. How long is its year? :: T² ∝ r³: T ∝ r^(3/2). || 4^(3/2) = 8. :: 8 Earth years
+mistake: Writing T ∝ r. :: T² ∝ r³: four times the distance gives eight times the period.
+check: Where in its orbit is a comet fastest? :: Nearest the Sun (equal areas in equal times).
+
+card: Gravitational force :: Gm₁m₂/r²
+card: Tripling the distance :: force becomes 1/9
+card: g at height h (small h) :: g(1 − 2h/R)
+card: g at depth d :: g(1 − d/R), zero at the centre
+card: Escape velocity :: √(2GM/R) = √(2gR), 11.2 km/s for Earth
+card: Orbital speed near the surface :: √(gR) ≈ 7.9 km/s
+card: Escape vs orbital speed :: vₑ = √2 vₒ
+card: Satellite total energy :: −GMm/2r
+card: Kepler's third law :: T² ∝ r³
+card: Geostationary period :: 24 hours
+
+=== BANK PHY.U.GRAVITATION | learn-phy-gravitation
+
+--- Q grav-001 | SINGLE | d1 | 30s | APPLY | skills: PHY.GRAV.LAW | diag
+stem: Two masses attract each other with a force F. If the distance between them is doubled, the force becomes
+*A: F/4
+B: F/2 :: Gravity follows an inverse square law, not an inverse law. :: PHY.GRAV.M.INVERSE_LINEAR
+C: 2F :: More distance means less force. :: PHY.GRAV.M.INVERSE_LINEAR
+D: 4F :: The force decreases with distance. :: PHY.GRAV.M.INVERSE_LINEAR
+hint: F ∝ 1/r².
+solution: (1/2)² = 1/4, so the force becomes F/4.
+calc: 1/2**2 = 0.25
+
+--- Q grav-002 | SINGLE | d2 | 40s | APPLY | skills: PHY.GRAV.LAW
+stem: If both masses are doubled and the distance between them is also doubled, the gravitational force
+*A: stays the same
+B: doubles :: The product of masses is 4 times larger and the r² is also 4 times larger. :: PHY.GRAV.M.INVERSE_LINEAR
+C: becomes four times :: The larger distance cancels the larger masses. :: PHY.GRAV.M.INVERSE_LINEAR
+D: halves :: Masses ×4, distance² ×4: no change. :: PHY.GRAV.M.INVERSE_LINEAR
+hint: F ∝ m₁m₂/r².
+solution: F' = (2 × 2)/2² × F = F.
+calc: 2*2/2**2 = 1
+
+--- Q grav-003 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.GRAV.LAW, PHY.LOM.THIRD
+stem: The Earth pulls an apple downward with a force of 1 N. The apple pulls the Earth
+*A: upward with 1 N
+B: upward with a force too small to count :: By the third law the forces are exactly equal; only the Earth's acceleration is tiny. :: PHY.LOM.M.ACTION_CANCEL
+C: not at all :: Every mass attracts every other mass. :: PHY.LOM.M.ACTION_CANCEL
+D: downward with 1 N :: The apple pulls the Earth towards the apple, which is upward. :: PHY.LOM.M.ACTION_CANCEL
+hint: Gravitational forces come in third-law pairs.
+solution: Equal and opposite: 1 N upward on the Earth. The Earth hardly accelerates because of its huge mass.
+
+--- Q grav-004 | SINGLE | d2 | 50s | APPLY | skills: PHY.GRAV.G_VARIATION | diag
+stem: A planet has twice the mass of the Earth and twice its radius. Its surface gravity is
+*A: g/2
+B: g :: Mass doubles but R² quadruples. :: PHY.GRAV.M.INVERSE_LINEAR
+C: 2g :: The radius matters as R², which outweighs the doubled mass. :: PHY.GRAV.M.INVERSE_LINEAR
+D: g/4 :: The doubled mass doubles g; R² quarters it: net one half. :: PHY.GRAV.M.INVERSE_LINEAR
+hint: g = GM/R².
+solution: g' = g × 2/2² = g/2.
+calc: 2/2**2 = 0.5
+
+--- Q grav-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.GRAV.G_VARIATION | diag
+stem: As a body is taken from the Earth's surface down to its centre, g
+*A: decreases steadily to zero
+B: increases, because the body gets closer to the centre :: Only the mass below you pulls, and it shrinks: g = g₀(1 − d/R). :: PHY.GRAV.M.G_DEPTH
+C: stays constant :: g changes with depth. :: PHY.GRAV.M.G_DEPTH
+D: becomes infinite at the centre :: At the centre the pulls from all sides cancel: g = 0. :: PHY.GRAV.M.G_DEPTH
+hint: g at depth d = g(1 − d/R).
+solution: g falls linearly with depth and is zero at the centre.
+
+--- Q grav-006 | SINGLE | d3 | 60s | APPLY | skills: PHY.GRAV.G_VARIATION, PHY.MFP.APPROX
+stem: At what depth below the surface is g equal to its value at a height of 32 km? (R = 6400 km, h ≪ R)
+*A: 64 km
+B: 32 km :: At height g falls by 2h/R, at depth only by d/R. :: PHY.GRAV.M.G_DEPTH
+C: 16 km :: g falls more slowly with depth than with height, so the depth is larger. :: PHY.GRAV.M.G_DEPTH
+D: 128 km :: Set 2h/R = d/R: d = 2h. :: PHY.MFP.M.APPROX_SIGN
+hint: g(1 − 2h/R) = g(1 − d/R).
+solution: d = 2h = 64 km.
+calc: 2*32 = 64
+
+--- Q grav-007 | NUMERIC | d3 | 70s | APPLY | skills: PHY.GRAV.G_VARIATION, PHY.MFP.APPROX
+stem: By what percentage does g decrease at a height of 64 km above the Earth's surface? (R = 6400 km)
+answer: 2 ± 0.05
+hint: Fractional decrease ≈ 2h/R.
+solution: 2h/R = 2 × 64/6400 = 0.02, so about 2%.
+calc: 2*64/6400*100 = 2
+
+--- Q grav-008 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.GRAV.POTENTIAL | diag
+stem: The escape velocity from the Earth for a 1 kg ball compared with a 1000 kg rocket is
+*A: the same
+B: larger for the rocket :: The launched body's mass cancels out of ½mv² = GMm/R. :: PHY.GRAV.M.ESCAPE_MASS
+C: larger for the ball :: Mass cancels; both need about 11.2 km/s. :: PHY.GRAV.M.ESCAPE_MASS
+D: 1000 times larger for the rocket :: The rocket needs more energy, not more speed. :: PHY.GRAV.M.ESCAPE_MASS
+hint: vₑ = √(2GM/R).
+solution: vₑ depends only on the planet's M and R: both need about 11.2 km/s.
+
+--- Q grav-009 | SINGLE | d3 | 60s | APPLY | skills: PHY.GRAV.POTENTIAL
+stem: A planet has the same density as the Earth but twice its radius. Its escape velocity is
+*A: twice the Earth's
+B: the same as the Earth's :: Same density but bigger: more mass, higher escape speed. :: PHY.GRAV.M.ESCAPE_MASS
+C: √2 times the Earth's :: vₑ ∝ R√ρ for the same density, so it scales with R. :: PHY.GRAV.M.INVERSE_LINEAR
+D: four times the Earth's :: M ∝ R³, and vₑ = √(2GM/R) ∝ R, not R². :: PHY.GRAV.M.INVERSE_LINEAR
+hint: M = (4/3)πR³ρ, so vₑ = √(2GM/R) ∝ R√ρ.
+solution: Twice the radius at the same density: vₑ doubles (about 22.4 km/s).
+calc: 2*11.2/11.2 = 2
+
+--- Q grav-010 | SINGLE | d2 | 40s | APPLY | skills: PHY.GRAV.SATELLITE, PHY.GRAV.POTENTIAL
+stem: For a satellite just above the Earth's surface, the ratio of escape velocity to orbital velocity is
+*A: √2
+B: 2 :: vₑ = √(2gR) and vₒ = √(gR): the ratio is √2. :: PHY.MFP.M.REARRANGE
+C: 1/√2 :: Escape velocity is the larger one. :: PHY.MFP.M.REARRANGE
+D: 1 :: Escaping needs more speed than orbiting. :: PHY.GRAV.M.ORBIT_MASS
+hint: Compare √(2gR) with √(gR).
+solution: vₑ/vₒ = √2 ≈ 1.41 (11.2 km/s against 7.9 km/s).
+calc: sqrt(2) = 1.414
+
+--- Q grav-011 | SINGLE | d2 | 50s | UNDERSTAND | skills: PHY.GRAV.SATELLITE | diag
+stem: Astronauts float inside the International Space Station (about 400 km up) because
+*A: they and the station are falling freely together
+B: there is no gravity at that height :: Gravity there is still about 90% of its surface value. :: PHY.GRAV.M.ZERO_G_ORBIT
+C: the air in the station holds them up :: Air pressure does not support their weight. :: PHY.GRAV.M.ZERO_G_ORBIT
+D: the Earth's spin throws them outward :: They float because of free fall, not because of the Earth's spin. :: PHY.LOM.M.CENTRIFUGAL
+hint: What would a scale under an astronaut read?
+solution: The station and everything in it fall with the same acceleration, so nothing presses on anything: apparent weightlessness.
+
+--- Q grav-012 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.GRAV.SATELLITE | diag
+stem: Two satellites, of 100 kg and 1000 kg, orbit the Earth at the same height. Their orbital speeds are
+*A: equal
+B: larger for the heavier satellite :: vₒ = √(GM/r) does not contain the satellite's mass. :: PHY.GRAV.M.ORBIT_MASS
+C: larger for the lighter satellite :: The satellite's mass cancels out. :: PHY.GRAV.M.ORBIT_MASS
+D: in the ratio 1 : 10 :: Orbital speed depends only on the planet and the radius. :: PHY.GRAV.M.ORBIT_MASS
+hint: GMm/r² = mv²/r.
+solution: m cancels: v = √(GM/r), the same for both.
+
+--- Q grav-013 | SINGLE | d3 | 60s | APPLY | skills: PHY.GRAV.SATELLITE
+stem: If the radius of a satellite's circular orbit is made four times larger, its orbital speed becomes
+*A: half
+B: one quarter :: v ∝ 1/√r, so the factor is 1/√4. :: PHY.GRAV.M.INVERSE_LINEAR
+C: twice :: Higher orbits are slower. :: PHY.GRAV.M.INVERSE_LINEAR
+D: unchanged :: Speed depends on the orbit radius. :: PHY.GRAV.M.ORBIT_MASS
+hint: v = √(GM/r).
+solution: v ∝ r^(−1/2): 4^(−1/2) = 1/2.
+calc: 4**-0.5 = 0.5
+
+--- Q grav-014 | SINGLE | d3 | 50s | UNDERSTAND | skills: PHY.GRAV.SATELLITE
+stem: The total mechanical energy of a satellite in a circular orbit is
+*A: negative, and equal in size to its kinetic energy
+B: positive, equal to its kinetic energy :: A bound orbit has negative total energy: E = −K. :: PHY.WEP.M.WORK_SIGN
+C: zero :: Zero total energy is the escape condition, not a circular orbit. :: PHY.GRAV.M.ESCAPE_MASS
+D: equal to its potential energy :: E = K + U = −GMm/2r, which is half of U. :: PHY.WEP.M.WORK_SIGN
+hint: K = GMm/2r and U = −GMm/r.
+solution: E = K + U = −GMm/2r = −K.
+
+--- Q grav-015 | SINGLE | d2 | 40s | APPLY | skills: PHY.GRAV.KEPLER | diag
+stem: If the radius of a planet's orbit is four times the Earth's, its period (year) is
+*A: 8 Earth years
+B: 4 Earth years :: T² ∝ r³, not T ∝ r. :: PHY.GRAV.M.KEPLER_POWER
+C: 16 Earth years :: T ∝ r^(3/2), not r². :: PHY.GRAV.M.KEPLER_POWER
+D: 2 Earth years :: The period grows faster than the radius. :: PHY.GRAV.M.KEPLER_POWER
+hint: T² ∝ r³.
+solution: T = 4^(3/2) = 8 Earth years.
+calc: 4**1.5 = 8
+
+--- Q grav-016 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.GRAV.KEPLER, PHY.ROT.ANG_MOM
+stem: A comet moves in a long elliptical orbit around the Sun. It moves fastest
+*A: when it is nearest the Sun
+B: when it is farthest from the Sun :: Equal areas in equal times: near the Sun the comet must sweep faster. :: PHY.ROT.M.KE_CONSERVED_SPIN
+C: at the same speed everywhere :: Its speed changes because its distance changes. :: PHY.GRAV.M.KEPLER_POWER
+D: halfway between the nearest and farthest points :: Speed is greatest at the nearest point. :: PHY.GRAV.M.KEPLER_POWER
+hint: Kepler's second law, or conservation of angular momentum mvr.
+solution: mvr is constant, so v is largest where r is smallest: at perihelion.
+
+--- Q grav-017 | SINGLE | d2 | 40s | REMEMBER | skills: PHY.GRAV.SATELLITE
+stem: A geostationary satellite has a period of
+*A: 24 hours
+B: 84 minutes :: About 84 minutes is the period of a satellite skimming the surface. :: PHY.GRAV.M.KEPLER_POWER
+C: 12 hours :: It must keep pace with the Earth's rotation, once a day. :: PHY.GRAV.M.KEPLER_POWER
+D: 365 days :: That is the Earth's orbital period around the Sun. :: PHY.GRAV.M.KEPLER_POWER
+hint: It stays above the same point on the equator.
+solution: It must turn with the Earth: T = 24 h (strictly one sidereal day, about 23 h 56 min).
+
+--- Q grav-018 | NUMERIC | d3 | 70s | APPLY | skills: PHY.GRAV.SATELLITE, PHY.GRAV.G_VARIATION
+stem: Taking g = 10 m/s² and R = 6400 km, find the orbital speed of a satellite just above the Earth's surface in km/s.
+answer: 8 ± 0.05
+hint: vₒ = √(gR) with R in metres.
+solution: vₒ = √(10 × 6.4 × 10⁶) = √(6.4 × 10⁷) = 8000 m/s = 8 km/s.
+calc: sqrt(10*6.4e6)/1000 = 8
+
+--- Q grav-019 | SINGLE | d3 | 60s | ANALYSE | skills: PHY.GRAV.POTENTIAL, PHY.WEP.PE
+stem: The work needed to take a body of mass m from the Earth's surface to infinity is
+*A: GMm/R
+B: mgh :: mgh is only for small heights where g is constant. :: PHY.WEP.M.PE_PATH
+C: zero :: Moving away against gravity takes work. :: PHY.WEP.M.WORK_SIGN
+D: infinite :: The force falls as 1/r², so the total work is finite. :: PHY.GRAV.M.INVERSE_LINEAR
+hint: ΔU = 0 − (−GMm/R).
+solution: W = U(∞) − U(R) = 0 − (−GMm/R) = GMm/R = mgR.
+
+--- Q grav-020 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.GRAV.G_VARIATION
+stem: The value of g at the poles compared with the equator is
+*A: slightly larger at the poles
+B: slightly larger at the equator :: The equator is farther from the centre and spins fastest, both of which reduce g. :: PHY.GRAV.M.G_DEPTH
+C: the same everywhere :: The Earth's shape and spin make g vary a little. :: PHY.GRAV.M.G_DEPTH
+D: zero at the poles :: g is largest at the poles. :: PHY.GRAV.M.G_DEPTH
+hint: The Earth bulges at the equator and spins.
+solution: The poles are nearer the centre and have no spin correction, so g is slightly larger there (about 9.83 vs 9.78 m/s²).
