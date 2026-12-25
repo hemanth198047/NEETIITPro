@@ -70,9 +70,13 @@ class AssignmentIT {
     assertTrue(a1.body().get("complete").asBoolean());
     for (JsonNode r : a1.body().get("report")) assertEquals(0, r.get("shortfall").asInt());
     // asking for more than exists reports the shortfall instead of padding
-    var big = call("POST", "/api/v1/teacher/tests/assemble", TEACHER, blueprint(50, 1, "PRACTICE", 1));
+    // (the bank grows as content is added, so ask for five more physics questions than are stored)
+    int physics = ApiSupport.db().tx(c -> ((Number) app.neetiitpro.platform.Db.one(c,
+        "SELECT count(*) AS n FROM content_items WHERE item_type = 'QUESTION' AND subject = 'PHYSICS' AND published_version IS NOT NULL").orElseThrow().get("n")).intValue());
+    int ask = physics + 5;
+    var big = call("POST", "/api/v1/teacher/tests/assemble", TEACHER, blueprint(ask, 1, "PRACTICE", 1));
     assertFalse(big.body().get("complete").asBoolean());
-    assertEquals(50, big.body().get("report").get(0).get("shortfall").asInt() + big.body().get("report").get(0).get("selected").asInt());
+    assertEquals(ask, big.body().get("report").get(0).get("shortfall").asInt() + big.body().get("report").get(0).get("selected").asInt());
     assertTrue(big.body().get("report").get(0).get("shortfall").asInt() > 0);
     assertTrue(big.body().get("warnings").toString().contains("PHYSICS"));
     // NEET draft scheme only defines SINGLE: numeric and multi questions must not be selected

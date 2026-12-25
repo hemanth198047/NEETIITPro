@@ -1,0 +1,2106 @@
+{
+ "lesson": {
+  "id": "learn-phy-mfp",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.MFP",
+  "title": "Maths for Physics: the tools you need",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "why",
+     "title": "Start here: why physics feels hard",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Physics ideas are usually simple; what makes problems feel impossible is often a small gap in the maths that carries them. If you cannot split a vector into components, every inclined-plane problem looks like a wall, even though the physics is one line."
+      },
+      {
+       "type": "p",
+       "text": "NEET has no mathematics section. You do not need JEE-level maths. You need about nine tools, used again and again: rearranging formulas, trigonometry, vectors (adding, components, products), graphs, and the basic ideas of differentiation, integration and approximation."
+      },
+      {
+       "type": "analogy",
+       "text": "Think of these tools as the grammar of physics. You can know every word (formula), but without grammar you cannot read a sentence (a problem). Learn the grammar once and every chapter becomes easier."
+      },
+      {
+       "type": "list",
+       "items": [
+        "Take the \"Find my gaps\" check for this chapter first; it tells you which tool to fix.",
+        "Fix one tool at a time: read its section, try its worked example yourself before looking at the steps, then do its practice questions.",
+        "Come back to a tool whenever a physics question goes wrong because of the maths: the mistake journal will show you the pattern."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "algebra",
+     "title": "Tool 1: rearranging formulas and powers of ten",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "To make one quantity the subject, undo what is being done to it, in reverse order. If v² = u² + 2as and you want s, first subtract u², then divide by 2a: s = (v² − u²)/2a."
+      },
+      {
+       "type": "p",
+       "text": "Powers of ten: 10³ × 10⁴ = 10⁷ (add powers); 10⁶ / 10² = 10⁴ (subtract powers); (10²)³ = 10⁶ (multiply powers)."
+      },
+      {
+       "type": "p",
+       "text": "Unit conversion with squares and cubes is the most common slip. 1 cm = 10⁻² m, so 1 cm² = (10⁻² m)² = 10⁻⁴ m², and 1 cm³ = 10⁻⁶ m³."
+      },
+      {
+       "type": "definition",
+       "term": "Prefixes",
+       "text": "milli (m) 10⁻³, micro (μ) 10⁻⁶, nano (n) 10⁻⁹, kilo (k) 10³, mega (M) 10⁶, giga (G) 10⁹."
+      },
+      {
+       "type": "example",
+       "title": "Making T the subject",
+       "problem": "The period of a pendulum is T = 2π√(l/g). Find g in terms of T and l.",
+       "steps": [
+        "Divide by 2π: T/2π = √(l/g).",
+        "Square both sides: T²/4π² = l/g.",
+        "Rearrange: g = 4π² l / T²."
+       ],
+       "answer": "g = 4π²l/T²"
+      },
+      {
+       "type": "example",
+       "title": "Converting density",
+       "problem": "Water has density 1 g/cm³. Write it in kg/m³.",
+       "steps": [
+        "1 g = 10⁻³ kg.",
+        "1 cm³ = 10⁻⁶ m³.",
+        "1 g/cm³ = 10⁻³ kg / 10⁻⁶ m³ = 10³ kg/m³."
+       ],
+       "answer": "1000 kg/m³"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing 1 cm² = 10⁻² m².",
+       "fix": "Square the conversion factor: 1 cm² = 10⁻⁴ m²."
+      },
+      {
+       "type": "check",
+       "prompt": "Make a the subject of s = ut + ½at².",
+       "answer": "a = 2(s − ut)/t²."
+      }
+     ]
+    },
+    {
+     "id": "trig",
+     "title": "Tool 2: sine, cosine, tangent",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "In a right triangle with angle θ: sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent. \"Adjacent\" is the side next to the angle (not the hypotenuse)."
+      },
+      {
+       "type": "equation",
+       "latex": "\\sin\\theta = \\dfrac{\\text{opp}}{\\text{hyp}},\\quad \\cos\\theta = \\dfrac{\\text{adj}}{\\text{hyp}},\\quad \\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}",
+       "plain": "sin = opp/hyp, cos = adj/hyp, tan = sin/cos"
+      },
+      {
+       "type": "list",
+       "items": [
+        "sin 0° = 0, sin 30° = 1/2, sin 45° = 1/√2 ≈ 0.71, sin 60° = √3/2 ≈ 0.87, sin 90° = 1",
+        "cos runs the same list backwards: cos 0° = 1, cos 30° = 0.87, cos 45° = 0.71, cos 60° = 1/2, cos 90° = 0",
+        "tan 30° = 1/√3 ≈ 0.58, tan 45° = 1, tan 60° = √3 ≈ 1.73",
+        "For the 37°-53° triangle (sides 3-4-5): sin 37° ≈ 3/5, cos 37° ≈ 4/5, sin 53° ≈ 4/5, cos 53° ≈ 3/5"
+       ]
+      },
+      {
+       "type": "analogy",
+       "text": "Picture a ladder leaning on a wall. As the ladder becomes steeper (θ with the ground grows), its top climbs higher (sin θ grows towards 1) and its foot comes closer to the wall (cos θ shrinks towards 0)."
+      },
+      {
+       "type": "p",
+       "text": "Radians: π rad = 180°, so 1 rad ≈ 57.3°. Angles in ω = θ/t and in sin θ ≈ θ must be in radians."
+      },
+      {
+       "type": "example",
+       "title": "Height of a ramp",
+       "problem": "A ramp 10 m long rises at 30° to the ground. How high is its top?",
+       "steps": [
+        "The height is opposite the 30° angle and the ramp is the hypotenuse.",
+        "height = 10 × sin 30° = 10 × 0.5."
+       ],
+       "answer": "5 m"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Remembering sin 30° = √3/2.",
+       "fix": "Sine is small for small angles: sin 30° = 1/2; sin 60° = √3/2."
+      },
+      {
+       "type": "check",
+       "prompt": "Which is larger, sin 70° or cos 70°?",
+       "answer": "sin 70°, because sine grows and cosine shrinks as the angle approaches 90°."
+      }
+     ]
+    },
+    {
+     "id": "vectors",
+     "title": "Tool 3: adding vectors",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A vector has size and direction (displacement, velocity, force). Two vectors add by placing them head to tail; the resultant goes from the first tail to the last head (triangle law)."
+      },
+      {
+       "type": "equation",
+       "latex": "R = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta},\\qquad \\tan\\alpha = \\dfrac{B\\sin\\theta}{A + B\\cos\\theta}",
+       "plain": "resultant of A and B with angle θ between them; α is the angle of R from A"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Same direction (θ = 0°): R = A + B, the largest possible.",
+        "Opposite (θ = 180°): R = |A − B|, the smallest possible.",
+        "Perpendicular (θ = 90°): R = √(A² + B²).",
+        "Equal vectors at 120°: R equals each of them."
+       ]
+      },
+      {
+       "type": "analogy",
+       "text": "Walking 3 m east and then 4 m north does not put you 7 m from the start; you end up 5 m away, along the diagonal. Directions matter."
+      },
+      {
+       "type": "example",
+       "title": "Two forces at 60°",
+       "problem": "Forces of 3 N and 5 N act on a body with 60° between them. Find the resultant.",
+       "steps": [
+        "R² = 3² + 5² + 2 × 3 × 5 × cos 60° = 9 + 25 + 15 = 49.",
+        "R = 7 N."
+       ],
+       "answer": "7 N"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Adding 3 N and 4 N forces at right angles to get 7 N.",
+       "fix": "Use R = √(3² + 4²) = 5 N; magnitudes add directly only for the same direction."
+      },
+      {
+       "type": "check",
+       "prompt": "Can two forces of 4 N and 10 N have a resultant of 5 N?",
+       "answer": "No. The resultant must lie between 10 − 4 = 6 N and 10 + 4 = 14 N."
+      }
+     ]
+    },
+    {
+     "id": "components",
+     "title": "Tool 4: resolving a vector into components",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Any vector can be replaced by two perpendicular pieces. For a vector A at angle θ to the x-axis: Aₓ = A cos θ (along the side next to θ) and A_y = A sin θ (opposite θ)."
+      },
+      {
+       "type": "equation",
+       "latex": "A_x = A\\cos\\theta,\\quad A_y = A\\sin\\theta,\\quad A = \\sqrt{A_x^2 + A_y^2},\\quad \\tan\\theta = \\dfrac{A_y}{A_x}",
+       "plain": "components and back again"
+      },
+      {
+       "type": "p",
+       "text": "On an inclined plane at angle θ, gravity mg splits into mg sin θ down the slope and mg cos θ into the slope. The angle between mg and the perpendicular to the slope is θ, which is why cos goes with the \"into the slope\" part."
+      },
+      {
+       "type": "analogy",
+       "text": "A shadow: the x-component is the shadow of the vector on the floor when the light is overhead; the y-component is its shadow on a wall."
+      },
+      {
+       "type": "example",
+       "title": "Components of a throw",
+       "problem": "A ball is thrown at 20 m/s at 30° above the horizontal. Find its horizontal and vertical velocities.",
+       "steps": [
+        "Horizontal (next to the 30° angle): 20 cos 30° = 20 × 0.866 ≈ 17.3 m/s.",
+        "Vertical (opposite the angle): 20 sin 30° = 20 × 0.5 = 10 m/s."
+       ],
+       "answer": "17.3 m/s horizontal, 10 m/s vertical"
+      },
+      {
+       "type": "example",
+       "title": "Adding by components",
+       "problem": "Find the resultant of 10 N along +x and 10 N at 90° to it, plus 10 N along −x.",
+       "steps": [
+        "x-components: 10 − 10 = 0.",
+        "y-component: 10.",
+        "Resultant = 10 N along +y."
+       ],
+       "answer": "10 N along +y"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing the horizontal component of a 30° throw as u sin 30°.",
+       "fix": "The horizontal side is next to the 30° angle: u cos 30°."
+      },
+      {
+       "type": "check",
+       "prompt": "A 10 N force makes 60° with the vertical. What is its horizontal component?",
+       "answer": "The horizontal side is opposite the 60° angle: 10 sin 60° ≈ 8.7 N."
+      }
+     ]
+    },
+    {
+     "id": "products",
+     "title": "Tool 5: dot and cross products",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The dot product gives a number: A·B = AB cos θ. It measures how much two vectors point the same way. Work W = F·s is a dot product."
+      },
+      {
+       "type": "p",
+       "text": "The cross product gives a vector: |A × B| = AB sin θ, perpendicular to both A and B (right-hand rule). Torque τ = r × F and the magnetic force F = q v × B are cross products."
+      },
+      {
+       "type": "equation",
+       "latex": "\\vec A\\cdot\\vec B = AB\\cos\\theta = A_xB_x + A_yB_y + A_zB_z,\\qquad |\\vec A\\times\\vec B| = AB\\sin\\theta",
+       "plain": "dot and cross products"
+      },
+      {
+       "type": "list",
+       "items": [
+        "î·î = 1, î·ĵ = 0",
+        "î × ĵ = k̂, ĵ × k̂ = î, k̂ × î = ĵ (and reversing the order gives a minus sign)",
+        "Perpendicular vectors: dot product zero. Parallel vectors: cross product zero."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Work done",
+       "problem": "A force F = (3î + 4ĵ) N moves a body through s = (2î + 1ĵ) m. Find the work.",
+       "steps": [
+        "W = F·s = 3 × 2 + 4 × 1."
+       ],
+       "answer": "10 J"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using AB sin θ for work.",
+       "fix": "Work is a dot product: Fs cos θ. It is zero when force is perpendicular to motion."
+      },
+      {
+       "type": "check",
+       "prompt": "When is the cross product of two non-zero vectors zero?",
+       "answer": "When they are parallel or antiparallel (θ = 0° or 180°)."
+      }
+     ]
+    },
+    {
+     "id": "graphs",
+     "title": "Tool 6: reading graphs (value, slope, area)",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Every graph question asks one of three things: the value (how high the line is), the slope (how steep it is) or the area under it. Decide which before you calculate."
+      },
+      {
+       "type": "list",
+       "items": [
+        "Slope of position-time = velocity.",
+        "Slope of velocity-time = acceleration.",
+        "Area under velocity-time = displacement.",
+        "Area under acceleration-time = change in velocity.",
+        "Area under force-displacement = work.",
+        "Area under force-time = impulse."
+       ]
+      },
+      {
+       "type": "equation",
+       "latex": "\\text{slope} = \\dfrac{\\Delta y}{\\Delta x},\\qquad y = mx + c",
+       "plain": "slope = rise / run; a straight line has slope m and intercept c"
+      },
+      {
+       "type": "p",
+       "text": "Area below the time axis counts as negative (for example, motion backwards). For total distance, add the sizes of the areas."
+      },
+      {
+       "type": "analogy",
+       "text": "A speedometer shows the value of speed; how fast the needle moves is the slope (acceleration); the trip meter counts the area (distance)."
+      },
+      {
+       "type": "example",
+       "title": "Displacement from a v-t graph",
+       "problem": "Velocity rises steadily from 0 to 10 m/s in 4 s and then stays at 10 m/s for 2 s. Find the displacement in 6 s.",
+       "steps": [
+        "Triangle: ½ × 4 × 10 = 20 m.",
+        "Rectangle: 2 × 10 = 20 m.",
+        "Total area = 40 m."
+       ],
+       "answer": "40 m"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Reading the velocity from the height of a position-time graph.",
+       "fix": "The height is position; velocity is the slope."
+      },
+      {
+       "type": "check",
+       "prompt": "A position-time graph is a horizontal line. What is the velocity?",
+       "answer": "Zero: the slope is zero, the body is at rest."
+      }
+     ]
+    },
+    {
+     "id": "diff",
+     "title": "Tool 7: differentiation means rate of change",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "dy/dx tells you how fast y changes when x changes, at one instant. Velocity v = dx/dt (rate of change of position) and acceleration a = dv/dt. On a graph, the derivative is the slope of the tangent."
+      },
+      {
+       "type": "equation",
+       "latex": "\\dfrac{d}{dx}x^n = n\\,x^{n-1},\\quad \\dfrac{d}{dx}\\sin x = \\cos x,\\quad \\dfrac{d}{dx}\\cos x = -\\sin x,\\quad \\dfrac{d}{dx}e^x = e^x",
+       "plain": "the rules you need most"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Constant: derivative 0.",
+        "Constant multiple: d(5x³)/dx = 15x².",
+        "Sum: differentiate each term.",
+        "A maximum or minimum is where the derivative is zero."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Velocity and acceleration from position",
+       "problem": "x = 2t³ − 3t² + 4 (metres, seconds). Find v and a at t = 2 s.",
+       "steps": [
+        "v = dx/dt = 6t² − 6t, so v(2) = 24 − 12 = 12 m/s.",
+        "a = dv/dt = 12t − 6, so a(2) = 24 − 6 = 18 m/s²."
+       ],
+       "answer": "12 m/s and 18 m/s²"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing d(t³)/dt = t².",
+       "fix": "Bring the power down: d(t³)/dt = 3t²."
+      },
+      {
+       "type": "check",
+       "prompt": "When is the body with x = t² − 4t at rest?",
+       "answer": "v = 2t − 4 = 0, so at t = 2 s."
+      }
+     ]
+    },
+    {
+     "id": "integ",
+     "title": "Tool 8: integration means adding up",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Integration is the reverse of differentiation, and also a way of adding up very many small pieces. The definite integral from a to b equals the area under the curve between a and b. Displacement is the integral of velocity: x = ∫v dt."
+      },
+      {
+       "type": "equation",
+       "latex": "\\int x^n\\,dx = \\dfrac{x^{n+1}}{n+1} + C\\ (n\\ne -1),\\quad \\int\\dfrac{dx}{x} = \\ln x + C,\\quad \\int_a^b f(x)\\,dx = F(b) - F(a)",
+       "plain": "integration rules"
+      },
+      {
+       "type": "example",
+       "title": "Displacement from velocity",
+       "problem": "v = 3t² (m/s). Find the displacement from t = 0 to t = 2 s.",
+       "steps": [
+        "x = ∫₀² 3t² dt = [t³]₀².",
+        "= 8 − 0."
+       ],
+       "answer": "8 m"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing ∫t² dt = t³.",
+       "fix": "Divide by the new power: ∫t² dt = t³/3 + C."
+      },
+      {
+       "type": "check",
+       "prompt": "What is ∫₀³ 2x dx?",
+       "answer": "[x²]₀³ = 9."
+      }
+     ]
+    },
+    {
+     "id": "approx",
+     "title": "Tool 9: approximations",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For small x (|x| ≪ 1): (1 + x)ⁿ ≈ 1 + nx. This works for any n, including negatives and fractions. For small angles in radians: sin θ ≈ θ, tan θ ≈ θ, cos θ ≈ 1 − θ²/2."
+      },
+      {
+       "type": "equation",
+       "latex": "(1 + x)^n \\approx 1 + nx,\\qquad \\sin\\theta \\approx \\theta\\ (\\theta\\ \\text{in radians})",
+       "plain": "binomial and small-angle approximations"
+      },
+      {
+       "type": "example",
+       "title": "Gravity at a height",
+       "problem": "Use g' = g(1 + h/R)⁻² to estimate g at h = 32 km (R = 6400 km).",
+       "steps": [
+        "h/R = 32/6400 = 0.005.",
+        "(1 + 0.005)⁻² ≈ 1 − 2 × 0.005 = 0.99.",
+        "g' ≈ 0.99g, a 1% decrease."
+       ],
+       "answer": "about 0.99 g"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using (1 + x)⁻² ≈ 1 + 2x.",
+       "fix": "With n = −2: 1 + nx = 1 − 2x."
+      },
+      {
+       "type": "check",
+       "prompt": "Estimate √1.02.",
+       "answer": "(1 + 0.02)^(1/2) ≈ 1 + 0.01 = 1.01."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "sin 30°",
+     "back": "1/2 (= cos 60°)"
+    },
+    {
+     "front": "sin 60°",
+     "back": "√3/2 ≈ 0.87 (= cos 30°)"
+    },
+    {
+     "front": "Resultant of A and B at angle θ",
+     "back": "√(A² + B² + 2AB cos θ)"
+    },
+    {
+     "front": "Component next to the angle",
+     "back": "A cos θ"
+    },
+    {
+     "front": "Slope of v-t graph",
+     "back": "acceleration"
+    },
+    {
+     "front": "Area under v-t graph",
+     "back": "displacement"
+    },
+    {
+     "front": "d(xⁿ)/dx",
+     "back": "n xⁿ⁻¹"
+    },
+    {
+     "front": "∫xⁿ dx",
+     "back": "xⁿ⁺¹/(n + 1) + C"
+    },
+    {
+     "front": "(1 + x)ⁿ for small x",
+     "back": "≈ 1 + nx"
+    },
+    {
+     "front": "1 cm² in m²",
+     "back": "10⁻⁴ m²"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "mfp-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The area of a sheet is 50 cm². What is its area in m²?",
+   "options": [
+    {
+     "id": "A",
+     "text": "5 × 10⁻⁵ m²",
+     "whyWrong": "That uses 1 cm² = 10⁻⁶ m², the factor for cm³. Square the factor once: 10⁻⁴.",
+     "misconception": "PHY.MFP.M.POWER10"
+    },
+    {
+     "id": "B",
+     "text": "0.5 m²",
+     "whyWrong": "Divided by 100 as if converting cm to m, but area needs the factor squared.",
+     "misconception": "PHY.MFP.M.POWER10"
+    },
+    {
+     "id": "C",
+     "text": "5 × 10⁻² m²",
+     "whyWrong": "Not a valid conversion for area.",
+     "misconception": "PHY.MFP.M.POWER10"
+    },
+    {
+     "id": "D",
+     "text": "0.005 m²"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "D"
+    ]
+   },
+   "hints": [
+    "1 cm = 10⁻² m. What is 1 cm²?"
+   ],
+   "solution": "1 cm² = (10⁻² m)² = 10⁻⁴ m², so 50 cm² = 50 × 10⁻⁴ m² = 5 × 10⁻³ m² = 0.005 m².",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.ALGEBRA"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Make v the subject of K = ½mv².",
+   "options": [
+    {
+     "id": "A",
+     "text": "v = 2K/m",
+     "whyWrong": "The square must become a square root.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "B",
+     "text": "v = √(2K/m)"
+    },
+    {
+     "id": "C",
+     "text": "v = √(K/2m)",
+     "whyWrong": "Multiplying by 2 should put 2 on top, not below.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "v = 2√(K/m)",
+     "whyWrong": "The 2 belongs inside the root.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "B"
+    ]
+   },
+   "hints": [
+    "First multiply both sides by 2, then divide by m.",
+    "Undo the square last."
+   ],
+   "solution": "2K = mv², so v² = 2K/m and v = √(2K/m).",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.ALGEBRA"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-003",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A density of 2.7 g/cm³ (aluminium) is how many kg/m³?",
+   "answerKey": {
+    "value": "2700",
+    "absTol": "1"
+   },
+   "hints": [
+    "Convert grams to kilograms and cm³ to m³ separately."
+   ],
+   "solution": "2.7 g/cm³ = 2.7 × 10⁻³ kg / 10⁻⁶ m³ = 2.7 × 10³ kg/m³ = 2700 kg/m³.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.ALGEBRA"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "From v² = u² + 2as, which expression gives s?",
+   "options": [
+    {
+     "id": "A",
+     "text": "(v² − u²)/2a"
+    },
+    {
+     "id": "B",
+     "text": "(v − u)²/2a",
+     "whyWrong": "(v − u)² is not v² − u²; subtract the squares first.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "2a/(v² − u²)",
+     "whyWrong": "This is the reciprocal; s must be on top.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "(v² + u²)/2a",
+     "whyWrong": "u² moves across by subtraction, not addition.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Subtract u² from both sides first."
+   ],
+   "solution": "v² − u² = 2as, so s = (v² − u²)/2a.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.ALGEBRA"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "What is the value of sin 30°?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.5"
+    },
+    {
+     "id": "B",
+     "text": "0.87",
+     "whyWrong": "That is sin 60° (= cos 30°).",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    },
+    {
+     "id": "C",
+     "text": "0.71",
+     "whyWrong": "That is sin 45°.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    },
+    {
+     "id": "D",
+     "text": "1",
+     "whyWrong": "That is sin 90°.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Sine is small for small angles and reaches 1 at 90°."
+   ],
+   "solution": "sin 30° = 1/2 = 0.5.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "PHY.MFP.TRIG"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A ladder 5 m long leans against a wall, making 60° with the ground. How high up the wall does it reach?",
+   "options": [
+    {
+     "id": "A",
+     "text": "4.33 m"
+    },
+    {
+     "id": "B",
+     "text": "2.5 m",
+     "whyWrong": "That uses cos 60°, which gives the distance of the foot from the wall.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    },
+    {
+     "id": "C",
+     "text": "5 m",
+     "whyWrong": "Only a vertical ladder would reach 5 m.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    },
+    {
+     "id": "D",
+     "text": "2.89 m",
+     "whyWrong": "That uses tan 30° and is not a side of this triangle.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The height is opposite the 60° angle."
+   ],
+   "solution": "height = 5 sin 60° = 5 × 0.866 ≈ 4.33 m.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.TRIG"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "How many degrees is π/6 radian?",
+   "options": [
+    {
+     "id": "A",
+     "text": "60°",
+     "whyWrong": "π/3 is 60°.",
+     "misconception": "PHY.MFP.M.DEG_RAD"
+    },
+    {
+     "id": "B",
+     "text": "30°"
+    },
+    {
+     "id": "C",
+     "text": "0.52°",
+     "whyWrong": "0.52 is the value in radians, not degrees.",
+     "misconception": "PHY.MFP.M.DEG_RAD"
+    },
+    {
+     "id": "D",
+     "text": "6°",
+     "whyWrong": "π rad = 180°, so divide 180° by 6.",
+     "misconception": "PHY.MFP.M.DEG_RAD"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "B"
+    ]
+   },
+   "hints": [
+    "π rad = 180°."
+   ],
+   "solution": "π/6 rad = 180°/6 = 30°.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MFP.TRIG"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a right triangle the sides are 3, 4 and 5. If θ is the angle opposite the side 3, what is tan θ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.75"
+    },
+    {
+     "id": "B",
+     "text": "0.6",
+     "whyWrong": "3/5 is sin θ, not tan θ.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    },
+    {
+     "id": "C",
+     "text": "0.8",
+     "whyWrong": "4/5 is cos θ.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    },
+    {
+     "id": "D",
+     "text": "1.33",
+     "whyWrong": "4/3 is tan of the other angle.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "tan = opposite / adjacent."
+   ],
+   "solution": "Opposite = 3, adjacent = 4, so tan θ = 3/4 = 0.75 (θ ≈ 37°).",
+   "difficulty": 2,
+   "expectedTimeSec": 45,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.TRIG"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "You walk 3 m east and then 4 m north. How far are you from the start?",
+   "options": [
+    {
+     "id": "A",
+     "text": "7 m",
+     "whyWrong": "That adds the distances as numbers; the directions are perpendicular.",
+     "misconception": "PHY.MFP.M.VEC_AS_NUMBERS"
+    },
+    {
+     "id": "B",
+     "text": "5 m"
+    },
+    {
+     "id": "C",
+     "text": "1 m",
+     "whyWrong": "The difference applies only to opposite directions.",
+     "misconception": "PHY.MFP.M.VEC_AS_NUMBERS"
+    },
+    {
+     "id": "D",
+     "text": "12 m",
+     "whyWrong": "Multiplying magnitudes does not give a resultant.",
+     "misconception": "PHY.MFP.M.VEC_AS_NUMBERS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "B"
+    ]
+   },
+   "hints": [
+    "The two walks are at right angles."
+   ],
+   "solution": "Displacement = √(3² + 4²) = 5 m (towards north-east, about 53° north of east).",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.VEC_ADD"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Two forces of 3 N and 5 N act at a point with 60° between them. The resultant is",
+   "options": [
+    {
+     "id": "A",
+     "text": "7 N"
+    },
+    {
+     "id": "B",
+     "text": "8 N",
+     "whyWrong": "8 N is the resultant only when the forces point the same way.",
+     "misconception": "PHY.MFP.M.VEC_AS_NUMBERS"
+    },
+    {
+     "id": "C",
+     "text": "5.83 N",
+     "whyWrong": "√34 is the resultant only at 90°.",
+     "misconception": "PHY.MFP.M.VEC_AS_NUMBERS"
+    },
+    {
+     "id": "D",
+     "text": "4.36 N",
+     "whyWrong": "That uses a minus sign before 2AB cos θ, which gives the difference of the vectors.",
+     "misconception": "PHY.MFP.M.VEC_AS_NUMBERS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "R² = A² + B² + 2AB cos θ."
+   ],
+   "solution": "R² = 9 + 25 + 2 × 3 × 5 × 0.5 = 49, so R = 7 N.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.VEC_ADD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Two forces of 4 N and 10 N act on a body. Which of these cannot be their resultant?",
+   "options": [
+    {
+     "id": "A",
+     "text": "6 N",
+     "whyWrong": "6 N is possible when the forces are opposite.",
+     "misconception": "PHY.MFP.M.RESULTANT_RANGE"
+    },
+    {
+     "id": "B",
+     "text": "10 N",
+     "whyWrong": "10 N lies between 6 N and 14 N, so it is possible.",
+     "misconception": "PHY.MFP.M.RESULTANT_RANGE"
+    },
+    {
+     "id": "C",
+     "text": "15 N"
+    },
+    {
+     "id": "D",
+     "text": "14 N",
+     "whyWrong": "14 N is possible when the forces point the same way.",
+     "misconception": "PHY.MFP.M.RESULTANT_RANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "C"
+    ]
+   },
+   "hints": [
+    "The resultant lies between |A − B| and A + B."
+   ],
+   "solution": "The resultant must lie between 10 − 4 = 6 N and 10 + 4 = 14 N, so 15 N is impossible.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MFP.VEC_ADD"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Two equal forces F act at a point. For what angle between them is the resultant also F?",
+   "options": [
+    {
+     "id": "A",
+     "text": "60°",
+     "whyWrong": "At 60° the resultant is √3 F ≈ 1.73F.",
+     "misconception": "PHY.MFP.M.VEC_AS_NUMBERS"
+    },
+    {
+     "id": "B",
+     "text": "90°",
+     "whyWrong": "At 90° the resultant is √2 F.",
+     "misconception": "PHY.MFP.M.VEC_AS_NUMBERS"
+    },
+    {
+     "id": "C",
+     "text": "120°"
+    },
+    {
+     "id": "D",
+     "text": "180°",
+     "whyWrong": "At 180° the forces cancel and the resultant is zero.",
+     "misconception": "PHY.MFP.M.RESULTANT_RANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "C"
+    ]
+   },
+   "hints": [
+    "Put A = B = R = F in R² = A² + B² + 2AB cos θ."
+   ],
+   "solution": "F² = 2F² + 2F² cos θ gives cos θ = −1/2, so θ = 120°.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.MFP.VEC_ADD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A ball is thrown at 20 m/s at 30° above the horizontal. Its horizontal velocity is",
+   "options": [
+    {
+     "id": "A",
+     "text": "17.3 m/s"
+    },
+    {
+     "id": "B",
+     "text": "10 m/s",
+     "whyWrong": "10 m/s is the vertical part, 20 sin 30°.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    },
+    {
+     "id": "C",
+     "text": "20 m/s",
+     "whyWrong": "The whole velocity is not horizontal.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    },
+    {
+     "id": "D",
+     "text": "11.5 m/s",
+     "whyWrong": "20 tan 30° is not a component.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The horizontal side is next to the 30° angle."
+   ],
+   "solution": "vₓ = 20 cos 30° = 20 × 0.866 ≈ 17.3 m/s.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.VEC_COMP"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A block of mass 2 kg rests on a smooth incline of 30°. Take g = 10 m/s². The component of its weight along the incline is",
+   "options": [
+    {
+     "id": "A",
+     "text": "10 N"
+    },
+    {
+     "id": "B",
+     "text": "17.3 N",
+     "whyWrong": "That is mg cos 30°, the part pressing into the incline.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    },
+    {
+     "id": "C",
+     "text": "20 N",
+     "whyWrong": "The full weight acts vertically, not along the slope.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    },
+    {
+     "id": "D",
+     "text": "11.5 N",
+     "whyWrong": "mg tan 30° is not a component of the weight.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Along the slope: mg sin θ. Into the slope: mg cos θ."
+   ],
+   "solution": "Along the incline: mg sin 30° = 2 × 10 × 0.5 = 10 N.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.VEC_COMP"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A force of 10 N acts at 60° to the vertical. Its horizontal component is",
+   "options": [
+    {
+     "id": "A",
+     "text": "8.66 N"
+    },
+    {
+     "id": "B",
+     "text": "5 N",
+     "whyWrong": "5 N is the vertical component (10 cos 60°): the angle is measured from the vertical.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    },
+    {
+     "id": "C",
+     "text": "10 N",
+     "whyWrong": "Only part of the force is horizontal.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    },
+    {
+     "id": "D",
+     "text": "17.3 N",
+     "whyWrong": "A component can never exceed the vector.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Which side is next to the 60° angle: the vertical or the horizontal one?"
+   ],
+   "solution": "The angle is with the vertical, so the vertical component is 10 cos 60° = 5 N and the horizontal one is 10 sin 60° ≈ 8.66 N.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.VEC_COMP"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-016",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A vector has components Aₓ = 6 and A_y = 8. Find its magnitude.",
+   "answerKey": {
+    "value": "10",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "A = √(Aₓ² + A_y²)."
+   ],
+   "solution": "A = √(36 + 64) = 10.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.VEC_COMP"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-017",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Three forces of 10 N each act at a point: one along +x, one along +y and one along −x. Their resultant is",
+   "options": [
+    {
+     "id": "A",
+     "text": "10 N along +y"
+    },
+    {
+     "id": "B",
+     "text": "30 N",
+     "whyWrong": "Forces in different directions cannot be added as numbers.",
+     "misconception": "PHY.MFP.M.VEC_AS_NUMBERS"
+    },
+    {
+     "id": "C",
+     "text": "14.1 N along the 45° line",
+     "whyWrong": "The +x and −x forces cancel each other.",
+     "misconception": "PHY.MFP.M.VEC_AS_NUMBERS"
+    },
+    {
+     "id": "D",
+     "text": "zero",
+     "whyWrong": "Only the x-components cancel; the +y force remains.",
+     "misconception": "PHY.MFP.M.VEC_AS_NUMBERS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Add the x-components and the y-components separately."
+   ],
+   "solution": "x: 10 − 10 = 0; y: 10. Resultant = 10 N along +y.",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.MFP.VEC_COMP",
+    "PHY.MFP.VEC_ADD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-018",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A force F = (3î + 4ĵ) N moves a body through s = (2î + 1ĵ) m. The work done is",
+   "options": [
+    {
+     "id": "A",
+     "text": "10 J"
+    },
+    {
+     "id": "B",
+     "text": "11 J",
+     "whyWrong": "Adding all components (3 + 4 + 2 + 1 + ...) is not a dot product.",
+     "misconception": "PHY.MFP.M.DOT_CROSS"
+    },
+    {
+     "id": "C",
+     "text": "5 J",
+     "whyWrong": "Work is F·s, not |F| alone.",
+     "misconception": "PHY.MFP.M.DOT_CROSS"
+    },
+    {
+     "id": "D",
+     "text": "21 J",
+     "whyWrong": "(3 + 4) × (2 + 1) multiplies the sums; a dot product multiplies matching components and adds them.",
+     "misconception": "PHY.MFP.M.DOT_CROSS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "W = FₓSₓ + F_yS_y."
+   ],
+   "solution": "W = 3 × 2 + 4 × 1 = 10 J.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.VEC_PRODUCT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-019",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The dot product of two non-zero vectors is zero. The angle between them is",
+   "options": [
+    {
+     "id": "A",
+     "text": "90°"
+    },
+    {
+     "id": "B",
+     "text": "0°",
+     "whyWrong": "At 0° the dot product is largest (AB).",
+     "misconception": "PHY.MFP.M.DOT_CROSS"
+    },
+    {
+     "id": "C",
+     "text": "180°",
+     "whyWrong": "At 180° the dot product is −AB, not zero.",
+     "misconception": "PHY.MFP.M.DOT_CROSS"
+    },
+    {
+     "id": "D",
+     "text": "45°",
+     "whyWrong": "cos 45° is not zero.",
+     "misconception": "PHY.MFP.M.DOT_CROSS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A·B = AB cos θ."
+   ],
+   "solution": "AB cos θ = 0 with A, B ≠ 0 means cos θ = 0, so θ = 90°.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MFP.VEC_PRODUCT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-020",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "What is ĵ × î?",
+   "options": [
+    {
+     "id": "A",
+     "text": "k̂",
+     "whyWrong": "î × ĵ = k̂; reversing the order changes the sign.",
+     "misconception": "PHY.MFP.M.DOT_CROSS"
+    },
+    {
+     "id": "B",
+     "text": "−k̂"
+    },
+    {
+     "id": "C",
+     "text": "0",
+     "whyWrong": "î and ĵ are perpendicular, so their cross product is not zero.",
+     "misconception": "PHY.MFP.M.DOT_CROSS"
+    },
+    {
+     "id": "D",
+     "text": "1",
+     "whyWrong": "A cross product is a vector, not the number 1.",
+     "misconception": "PHY.MFP.M.DOT_CROSS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "B"
+    ]
+   },
+   "hints": [
+    "î × ĵ = k̂. What happens when you swap the order?"
+   ],
+   "solution": "ĵ × î = −(î × ĵ) = −k̂.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "PHY.MFP.VEC_PRODUCT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-021",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Vectors of magnitude 4 and 5 have a cross product of magnitude 10. The angle between them is",
+   "options": [
+    {
+     "id": "A",
+     "text": "30°"
+    },
+    {
+     "id": "B",
+     "text": "60°",
+     "whyWrong": "sin 60° ≈ 0.87 would give |A × B| ≈ 17.3.",
+     "misconception": "PHY.MFP.M.DOT_CROSS"
+    },
+    {
+     "id": "C",
+     "text": "90°",
+     "whyWrong": "At 90° the cross product would be 20.",
+     "misconception": "PHY.MFP.M.DOT_CROSS"
+    },
+    {
+     "id": "D",
+     "text": "0°",
+     "whyWrong": "Parallel vectors have zero cross product.",
+     "misconception": "PHY.MFP.M.DOT_CROSS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "|A × B| = AB sin θ."
+   ],
+   "solution": "4 × 5 × sin θ = 10, so sin θ = 0.5 and θ = 30°.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.VEC_PRODUCT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-022",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "On a velocity-time graph, the slope of the line gives",
+   "options": [
+    {
+     "id": "A",
+     "text": "acceleration"
+    },
+    {
+     "id": "B",
+     "text": "displacement",
+     "whyWrong": "Displacement is the area under a v-t graph.",
+     "misconception": "PHY.MFP.M.VALUE_NOT_SLOPE"
+    },
+    {
+     "id": "C",
+     "text": "velocity",
+     "whyWrong": "The height of the line is the velocity; the question asks for the slope.",
+     "misconception": "PHY.MFP.M.VALUE_NOT_SLOPE"
+    },
+    {
+     "id": "D",
+     "text": "distance",
+     "whyWrong": "Distance comes from areas, not slopes.",
+     "misconception": "PHY.MFP.M.VALUE_NOT_SLOPE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Slope = change in y / change in x."
+   ],
+   "solution": "Slope = Δv/Δt = acceleration.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MFP.GRAPHS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-023",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A body's velocity rises steadily from 0 to 10 m/s in 4 s and then stays at 10 m/s for 2 s. Its displacement in the 6 s is",
+   "options": [
+    {
+     "id": "A",
+     "text": "40 m"
+    },
+    {
+     "id": "B",
+     "text": "60 m",
+     "whyWrong": "10 × 6 treats the whole motion as if the speed were 10 m/s from the start.",
+     "misconception": "PHY.MFP.M.VALUE_NOT_SLOPE"
+    },
+    {
+     "id": "C",
+     "text": "20 m",
+     "whyWrong": "That counts only the triangle (first 4 s).",
+     "misconception": "PHY.MFP.M.AREA_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "10 m",
+     "whyWrong": "10 m/s is the final velocity, not the displacement.",
+     "misconception": "PHY.MFP.M.VALUE_NOT_SLOPE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Displacement = area under the v-t graph: a triangle plus a rectangle."
+   ],
+   "solution": "½ × 4 × 10 + 2 × 10 = 20 + 20 = 40 m.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.GRAPHS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-024",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A body moves at +4 m/s for 3 s and then at −2 m/s for 3 s. Find its displacement and the distance travelled.",
+   "options": [
+    {
+     "id": "A",
+     "text": "displacement 6 m, distance 18 m"
+    },
+    {
+     "id": "B",
+     "text": "displacement 18 m, distance 18 m",
+     "whyWrong": "The second part is backwards, so its area counts as negative for displacement.",
+     "misconception": "PHY.MFP.M.AREA_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "displacement 6 m, distance 6 m",
+     "whyWrong": "Distance adds the sizes of both parts.",
+     "misconception": "PHY.MFP.M.AREA_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "displacement 12 m, distance 6 m",
+     "whyWrong": "12 m is only the first part; distance can never be less than displacement.",
+     "misconception": "PHY.MFP.M.AREA_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Area above the axis is positive and below is negative for displacement."
+   ],
+   "solution": "Displacement = 4 × 3 − 2 × 3 = 6 m; distance = 12 + 6 = 18 m.",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.MFP.GRAPHS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-025",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A position-time graph is a straight line rising from the origin. The body is moving with",
+   "options": [
+    {
+     "id": "A",
+     "text": "constant velocity"
+    },
+    {
+     "id": "B",
+     "text": "constant acceleration",
+     "whyWrong": "A straight x-t line has a constant slope: constant velocity, zero acceleration.",
+     "misconception": "PHY.MFP.M.VALUE_NOT_SLOPE"
+    },
+    {
+     "id": "C",
+     "text": "increasing velocity",
+     "whyWrong": "Increasing velocity would make the x-t graph curve upwards.",
+     "misconception": "PHY.MFP.M.VALUE_NOT_SLOPE"
+    },
+    {
+     "id": "D",
+     "text": "zero velocity",
+     "whyWrong": "Zero velocity would be a horizontal line.",
+     "misconception": "PHY.MFP.M.VALUE_NOT_SLOPE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What does a constant slope on an x-t graph mean?"
+   ],
+   "solution": "The slope (velocity) is constant, so the body moves with constant velocity.",
+   "difficulty": 2,
+   "expectedTimeSec": 45,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MFP.GRAPHS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-026",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "If x = 5t³, then dx/dt is",
+   "options": [
+    {
+     "id": "A",
+     "text": "15t²"
+    },
+    {
+     "id": "B",
+     "text": "5t²",
+     "whyWrong": "Bring the power down as a factor: 3 × 5 = 15.",
+     "misconception": "PHY.MFP.M.POWER_RULE"
+    },
+    {
+     "id": "C",
+     "text": "15t³",
+     "whyWrong": "The power must also drop by one.",
+     "misconception": "PHY.MFP.M.POWER_RULE"
+    },
+    {
+     "id": "D",
+     "text": "5t⁴/4",
+     "whyWrong": "That is the integral, not the derivative.",
+     "misconception": "PHY.MFP.M.INT_RULE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "d(tⁿ)/dt = n tⁿ⁻¹."
+   ],
+   "solution": "dx/dt = 5 × 3t² = 15t².",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.DIFF"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-027",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "The position of a particle is x = 2t³ − 3t² + 4 (x in m, t in s). Find its velocity in m/s at t = 2 s.",
+   "answerKey": {
+    "value": "12",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "v = dx/dt. Differentiate term by term."
+   ],
+   "solution": "v = 6t² − 6t; at t = 2 s, v = 24 − 12 = 12 m/s.",
+   "difficulty": 2,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.DIFF"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-028",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "For the same particle (x = 2t³ − 3t² + 4), find its acceleration in m/s² at t = 2 s.",
+   "answerKey": {
+    "value": "18",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "a = dv/dt, where v = 6t² − 6t."
+   ],
+   "solution": "a = 12t − 6; at t = 2 s, a = 24 − 6 = 18 m/s².",
+   "difficulty": 3,
+   "expectedTimeSec": 80,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.DIFF"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-029",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A particle moves with x = t² − 4t. When is it momentarily at rest?",
+   "options": [
+    {
+     "id": "A",
+     "text": "t = 2 s"
+    },
+    {
+     "id": "B",
+     "text": "t = 4 s",
+     "whyWrong": "At t = 4 s the particle is back at x = 0, but it is moving.",
+     "misconception": "PHY.MFP.M.VALUE_NOT_SLOPE"
+    },
+    {
+     "id": "C",
+     "text": "t = 0 s",
+     "whyWrong": "At t = 0, v = −4 m/s.",
+     "misconception": "PHY.MFP.M.POWER_RULE"
+    },
+    {
+     "id": "D",
+     "text": "never",
+     "whyWrong": "v = 2t − 4 becomes zero at one instant.",
+     "misconception": "PHY.MFP.M.POWER_RULE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "At rest means v = dx/dt = 0."
+   ],
+   "solution": "v = 2t − 4 = 0 gives t = 2 s.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MFP.DIFF"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-030",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "∫ t² dt equals",
+   "options": [
+    {
+     "id": "A",
+     "text": "t³/3 + C"
+    },
+    {
+     "id": "B",
+     "text": "t³ + C",
+     "whyWrong": "Divide by the new power, 3.",
+     "misconception": "PHY.MFP.M.INT_RULE"
+    },
+    {
+     "id": "C",
+     "text": "2t + C",
+     "whyWrong": "That is the derivative of t².",
+     "misconception": "PHY.MFP.M.POWER_RULE"
+    },
+    {
+     "id": "D",
+     "text": "3t³ + C",
+     "whyWrong": "Divide by 3, do not multiply.",
+     "misconception": "PHY.MFP.M.INT_RULE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "∫tⁿ dt = tⁿ⁺¹/(n + 1) + C."
+   ],
+   "solution": "∫t² dt = t³/3 + C.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.INT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-031",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A particle has velocity v = 3t² m/s. Find its displacement in metres from t = 0 to t = 2 s.",
+   "answerKey": {
+    "value": "8",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "x = ∫v dt from 0 to 2."
+   ],
+   "solution": "∫₀² 3t² dt = [t³]₀² = 8 m.",
+   "difficulty": 2,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.INT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-032",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A force F = 2x newton acts on a body as it moves from x = 0 to x = 3 m. Find the work done in joules.",
+   "answerKey": {
+    "value": "9",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "W = ∫F dx, the area under the F-x graph."
+   ],
+   "solution": "W = ∫₀³ 2x dx = [x²]₀³ = 9 J. (The F-x graph is a triangle of base 3 and height 6: area 9.)",
+   "difficulty": 3,
+   "expectedTimeSec": 80,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.INT",
+    "PHY.MFP.GRAPHS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-033",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Using (1 + x)ⁿ ≈ 1 + nx, the value of (1.01)⁻² is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.98"
+    },
+    {
+     "id": "B",
+     "text": "1.02",
+     "whyWrong": "With n = −2, 1 + nx = 1 − 0.02.",
+     "misconception": "PHY.MFP.M.APPROX_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "0.99",
+     "whyWrong": "That drops the power 2: n multiplies x.",
+     "misconception": "PHY.MFP.M.APPROX_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "1.01",
+     "whyWrong": "That ignores the power altogether.",
+     "misconception": "PHY.MFP.M.APPROX_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Here x = 0.01 and n = −2."
+   ],
+   "solution": "(1 + 0.01)⁻² ≈ 1 − 2 × 0.01 = 0.98.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.APPROX"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-034",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Estimate √(1.06) using the binomial approximation.",
+   "options": [
+    {
+     "id": "A",
+     "text": "1.03"
+    },
+    {
+     "id": "B",
+     "text": "1.06",
+     "whyWrong": "The square root halves the small part: n = 1/2.",
+     "misconception": "PHY.MFP.M.APPROX_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "1.12",
+     "whyWrong": "That doubles instead of halving.",
+     "misconception": "PHY.MFP.M.APPROX_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "0.97",
+     "whyWrong": "The power 1/2 is positive, so the result is above 1.",
+     "misconception": "PHY.MFP.M.APPROX_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "√(1 + x) = (1 + x)^(1/2) ≈ 1 + x/2."
+   ],
+   "solution": "√1.06 ≈ 1 + 0.06/2 = 1.03.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MFP.APPROX"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-035",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "For a small angle of 0.05 rad, sin θ is closest to",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.05"
+    },
+    {
+     "id": "B",
+     "text": "0.87",
+     "whyWrong": "That would be sin of a large angle (60°).",
+     "misconception": "PHY.MFP.M.DEG_RAD"
+    },
+    {
+     "id": "C",
+     "text": "2.86",
+     "whyWrong": "2.86 is the angle in degrees, not its sine.",
+     "misconception": "PHY.MFP.M.DEG_RAD"
+    },
+    {
+     "id": "D",
+     "text": "1",
+     "whyWrong": "sin θ is 1 only at 90°.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "For small angles in radians, sin θ ≈ θ."
+   ],
+   "solution": "sin 0.05 ≈ 0.05 (the exact value is 0.04998).",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MFP.APPROX",
+    "PHY.MFP.TRIG"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mfp-036",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Gravity at height h is g' = g(1 + h/R)⁻². At h = 64 km above the Earth (R = 6400 km), g' is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.98 g"
+    },
+    {
+     "id": "B",
+     "text": "1.02 g",
+     "whyWrong": "Gravity decreases with height; the power is negative.",
+     "misconception": "PHY.MFP.M.APPROX_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "0.99 g",
+     "whyWrong": "That forgets the factor 2 from the power −2.",
+     "misconception": "PHY.MFP.M.APPROX_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "0.90 g",
+     "whyWrong": "h/R is 0.01, not 0.05.",
+     "misconception": "PHY.MFP.M.APPROX_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "h/R = 64/6400 = 0.01."
+   ],
+   "solution": "g' ≈ g(1 − 2 × 0.01) = 0.98g.",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.MFP.APPROX"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

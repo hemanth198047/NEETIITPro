@@ -18,6 +18,8 @@ content/authoring/notes-*.txt  one block per chapter:
 content/authoring/exams.txt  the three syllabus trees; see the comments in that file.
 """
 import json, re, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import content_learning
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 AUTH = ROOT / "content" / "authoring"
@@ -225,7 +227,8 @@ def outputs():
         out[SEED / "packages" / f"notes-{slug(n['code'])}.json"] = lesson(n)
     concepts = json.loads((SEED / "concepts.json").read_text(encoding="utf-8"))
     keep = [c for c in concepts["concepts"] if not c.get("generated")]
-    known = {c["code"] for c in keep}
+    declared = content_learning.declared_concepts(AUTH)
+    known = {c["code"] for c in keep} | {d["code"] for d in declared}
     for e in exams:
         for s in e["subjects"]:
             for u in s["units"]:
@@ -234,6 +237,15 @@ def outputs():
                         if k not in known:
                             fail(f"{x['where']}: {k} is not in concepts.json")
     keep += [{"code": n["code"], "subject": n["subject"], "title": n["title"], "generated": True} for n in notes.values()]
+    keep += [{**d, "generated": True} for d in declared]
+    try:
+        packages, skills, miscs = content_learning.build(AUTH, {c["code"] for c in keep})
+    except content_learning.AuthoringError as e:
+        fail(str(e))
+    for lid, pkg in packages.items():
+        out[SEED / "packages" / f"{lid}.json"] = pkg
+    out[SEED / "skills.json"] = skills
+    out[SEED / "misconceptions.json"] = miscs
     out[SEED / "concepts.json"] = {**concepts, "concepts": keep}
     return out
 
@@ -241,12 +253,11 @@ def outputs():
 def coverage(out):
     """docs/CONTENT_COVERAGE.csv: one row per syllabus node that maps to content, with what exists for it in the seed."""
     import csv, io
-    pkgs = []
+    generated = {f.name: obj for f, obj in out.items() if f.parent.name == "packages"}
+    pkgs = [generated[n] for n in sorted(generated)]
     for f in sorted((SEED / "packages").glob("*.json")):
-        pkgs.append(out.get(f) or json.loads(f.read_text(encoding="utf-8")))
-    for f, obj in out.items():
-        if f.parent.name == "packages" and obj not in pkgs:
-            pkgs.append(obj)
+        if f.name not in generated and not f.name.startswith(("notes-", "learn-")):
+            pkgs.append(json.loads(f.read_text(encoding="utf-8")))  # hand-made demo packages
     by = {}
     for p in pkgs:
         l = p["lesson"]
@@ -280,7 +291,7 @@ def main():
     out = outputs()
     stale = []
     expected = {p.name for p in out if p.parent.name == "packages"}
-    for p in (SEED / "packages").glob("notes-*.json"):
+    for p in list((SEED / "packages").glob("notes-*.json")) + list((SEED / "packages").glob("learn-*.json")):
         if p.name not in expected:
             stale.append(str(p.relative_to(ROOT)) + " (no longer generated)")
             if not check:
@@ -297,8 +308,10 @@ def main():
             fail("out of date, run python3 scripts/gen-content.py: " + ", ".join(stale[:10]))
         print("gen-content: up to date")
     else:
-        notes = sum(1 for p in out if p.parent.name == "packages")
-        print(f"gen-content: {notes} chapter notes, {len([p for p in out if p.parent.name == 'syllabus'])} syllabi, {len(stale)} files written")
+        names = [p.name for p in out if p.parent.name == "packages"]
+        qs = sum(len(out[p]["questions"]) for p in out if p.parent.name == "packages")
+        print(f"gen-content: {sum(n.startswith('notes-') for n in names)} chapter notes, {sum(n.startswith('learn-') for n in names)} concept builders, "
+              f"{qs} checked questions, {len([p for p in out if p.parent.name == 'syllabus'])} syllabi, {len(stale)} files written")
 
 
 if __name__ == "__main__":

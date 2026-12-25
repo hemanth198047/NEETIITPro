@@ -82,6 +82,7 @@ public final class App implements AutoCloseable {
     app.neetiitpro.content.PdfImportModule.configure(env.get("OCR_PROVIDER"), env.get("OCR_URL"), env.get("OCR_API_KEY")); // CNT-07
     http.register(new app.neetiitpro.content.PdfImportModule(db, identity));
     http.register(new PracticeModule(db, identity));
+    http.register(new app.neetiitpro.learner.DiagnosisModule(db, identity));
     http.register(assessment);
     http.register(new app.neetiitpro.assessment.AssignmentModule(db, identity));
     http.register(new app.neetiitpro.assessment.PairModule(db, identity));

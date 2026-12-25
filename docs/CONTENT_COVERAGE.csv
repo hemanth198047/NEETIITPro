@@ -1,7 +1,7 @@
 profile,node_id,subject,level,title,syllabus_verification,language,lesson_ids,worked_examples,figures,questions,content_status,human_reviewed_items,other_languages
-JEE_ADVANCED-2026,JA26-PHY-U01-C01,PHYSICS,CHAPTER,"Units, dimensions and errors",EXTRACTED_PENDING_REVIEW,en,notes-phy-measure,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U01-C01,PHYSICS,CHAPTER,"Units, dimensions and errors",EXTRACTED_PENDING_REVIEW,en,notes-phy-measure;learn-phy-mfp,11,0,36,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-PHY-U01-C02,PHYSICS,CHAPTER,Experiments,EXTRACTED_PENDING_REVIEW,en,notes-phy-experiments,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_ADVANCED-2026,JA26-PHY-U02-C01,PHYSICS,CHAPTER,Kinematics,EXTRACTED_PENDING_REVIEW,en,notes-phy-kinematics;lesson-phy-projectile,3,2,10,AI_DRAFT_REVIEW_PENDING+DEMO_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U02-C01,PHYSICS,CHAPTER,Kinematics,EXTRACTED_PENDING_REVIEW,en,learn-phy-kinematics;notes-phy-kinematics;lesson-phy-projectile,13,2,50,AI_DRAFT_REVIEW_PENDING+DEMO_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-PHY-U02-C02,PHYSICS,CHAPTER,Laws of motion,EXTRACTED_PENDING_REVIEW,en,notes-phy-laws-motion,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-PHY-U02-C03,PHYSICS,CHAPTER,"Work, energy and collisions",EXTRACTED_PENDING_REVIEW,en,notes-phy-work-energy,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-PHY-U02-C04,PHYSICS,CHAPTER,Rigid body dynamics,EXTRACTED_PENDING_REVIEW,en,notes-phy-rotation,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
@@ -72,8 +72,8 @@ JEE_ADVANCED-2026,JA26-MAT-U07,MATHEMATICS,UNIT,Unit 7: Differential Calculus,EX
 JEE_ADVANCED-2026,JA26-MAT-U08-C01,MATHEMATICS,CHAPTER,Integration and its applications,EXTRACTED_PENDING_REVIEW,en,notes-mat-integrals,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-MAT-U08-C02,MATHEMATICS,CHAPTER,Differential equations,EXTRACTED_PENDING_REVIEW,en,notes-mat-diff-eq,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-MAT-U09,MATHEMATICS,UNIT,Unit 9: Vectors,EXTRACTED_PENDING_REVIEW,en,notes-mat-vectors,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U01,PHYSICS,UNIT,Unit 1: Units and Measurements,EXTRACTED_PENDING_REVIEW,en,notes-phy-measure,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U02,PHYSICS,UNIT,Unit 2: Kinematics,EXTRACTED_PENDING_REVIEW,en,notes-phy-kinematics;lesson-phy-projectile,3,2,10,AI_DRAFT_REVIEW_PENDING+DEMO_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U01,PHYSICS,UNIT,Unit 1: Units and Measurements,EXTRACTED_PENDING_REVIEW,en,notes-phy-measure;learn-phy-mfp,11,0,36,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U02,PHYSICS,UNIT,Unit 2: Kinematics,EXTRACTED_PENDING_REVIEW,en,learn-phy-kinematics;notes-phy-kinematics;lesson-phy-projectile,13,2,50,AI_DRAFT_REVIEW_PENDING+DEMO_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-PHY-U03,PHYSICS,UNIT,Unit 3: Laws of Motion,EXTRACTED_PENDING_REVIEW,en,notes-phy-laws-motion,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-PHY-U04,PHYSICS,UNIT,"Unit 4: Work, Energy and Power",EXTRACTED_PENDING_REVIEW,en,notes-phy-work-energy,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-PHY-U05,PHYSICS,UNIT,Unit 5: Rotational Motion,EXTRACTED_PENDING_REVIEW,en,notes-phy-rotation,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
@@ -126,8 +126,8 @@ JEE_MAIN_P1-2026,JM26-MAT-U11,MATHEMATICS,UNIT,Unit 11: Three Dimensional Geomet
 JEE_MAIN_P1-2026,JM26-MAT-U12,MATHEMATICS,UNIT,Unit 12: Vector Algebra,EXTRACTED_PENDING_REVIEW,en,notes-mat-vectors,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-MAT-U13,MATHEMATICS,UNIT,Unit 13: Statistics and Probability,EXTRACTED_PENDING_REVIEW,en,notes-mat-stats-prob,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-MAT-U14,MATHEMATICS,UNIT,Unit 14: Trigonometry,EXTRACTED_PENDING_REVIEW,en,notes-mat-trigonometry,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U01,PHYSICS,UNIT,Unit 1: Physics and Measurement,EXTRACTED_PENDING_REVIEW,en,notes-phy-measure,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U02,PHYSICS,UNIT,Unit 2: Kinematics,EXTRACTED_PENDING_REVIEW,en,notes-phy-kinematics;lesson-phy-projectile,3,2,10,AI_DRAFT_REVIEW_PENDING+DEMO_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U01,PHYSICS,UNIT,Unit 1: Physics and Measurement,EXTRACTED_PENDING_REVIEW,en,notes-phy-measure;learn-phy-mfp,11,0,36,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U02,PHYSICS,UNIT,Unit 2: Kinematics,EXTRACTED_PENDING_REVIEW,en,learn-phy-kinematics;notes-phy-kinematics;lesson-phy-projectile,13,2,50,AI_DRAFT_REVIEW_PENDING+DEMO_REVIEW_PENDING,0,hi/te: not started
 NEET_UG-2026,NU26-PHY-U03,PHYSICS,UNIT,Unit 3: Laws of Motion,EXTRACTED_PENDING_REVIEW,en,notes-phy-laws-motion,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 NEET_UG-2026,NU26-PHY-U04,PHYSICS,UNIT,"Unit 4: Work, Energy and Power",EXTRACTED_PENDING_REVIEW,en,notes-phy-work-energy,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 NEET_UG-2026,NU26-PHY-U05,PHYSICS,UNIT,Unit 5: Rotational Motion,EXTRACTED_PENDING_REVIEW,en,notes-phy-rotation,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started

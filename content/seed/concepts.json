@@ -614,6 +614,12 @@
    "subject": "PHYSICS",
    "title": "Experimental Skills",
    "generated": true
+  },
+  {
+   "code": "PHY.U.MFP",
+   "subject": "PHYSICS",
+   "title": "Maths for Physics: the tools you need",
+   "generated": true
   }
  ],
  "prerequisites": [

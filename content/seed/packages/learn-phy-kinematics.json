@@ -1,0 +1,2214 @@
+{
+ "lesson": {
+  "id": "learn-phy-kinematics",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.KINEMATICS",
+  "title": "Kinematics: understand motion from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "What this chapter is really about",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Kinematics answers three questions about a moving body: where is it, how fast is its position changing, and how fast is its velocity changing. That is all: position, velocity, acceleration. Every formula in the chapter is one of these three ideas written in symbols."
+      },
+      {
+       "type": "p",
+       "text": "You do not need forces here (that is the next chapter). You need two maths tools: vectors (to handle direction) and graphs (slope and area). If either feels shaky, do those sections of \"Maths for Physics\" first."
+      },
+      {
+       "type": "analogy",
+       "text": "Position is where you are on a road, velocity is what the speedometer shows plus the direction you face, and acceleration is how hard you press the accelerator or the brake."
+      }
+     ]
+    },
+    {
+     "id": "describe",
+     "title": "Distance, displacement, speed and velocity",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Distance is the total length of the path (a number, never negative). Displacement is the straight arrow from start to finish (it has direction, and can be zero)."
+      },
+      {
+       "type": "p",
+       "text": "Speed = distance / time. Velocity = displacement / time, with direction. Average speed and average velocity use the totals for the whole trip, not the mean of the values along the way."
+      },
+      {
+       "type": "equation",
+       "latex": "\\bar v_{speed} = \\dfrac{\\text{total distance}}{\\text{total time}},\\qquad \\bar{\\vec v} = \\dfrac{\\text{total displacement}}{\\text{total time}}",
+       "plain": "average speed and average velocity"
+      },
+      {
+       "type": "p",
+       "text": "For two equal distances covered at speeds v₁ and v₂, the average speed is 2v₁v₂/(v₁ + v₂), always less than the plain mean, because you spend more time at the slower speed."
+      },
+      {
+       "type": "analogy",
+       "text": "A runner who completes one lap of a 400 m track in 50 s has run 400 m (distance) but is back where she began (displacement zero). Her average speed is 8 m/s, but her average velocity is zero."
+      },
+      {
+       "type": "example",
+       "title": "Round trip",
+       "problem": "A car goes 60 km to a town at 60 km/h and returns at 40 km/h. Find the average speed for the whole trip.",
+       "steps": [
+        "Time out = 60/60 = 1 h.",
+        "Time back = 60/40 = 1.5 h.",
+        "Average speed = 120 km / 2.5 h."
+       ],
+       "answer": "48 km/h (not 50)"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Averaging 60 and 40 to get 50 km/h.",
+       "fix": "Divide the total distance by the total time: 120/2.5 = 48 km/h."
+      },
+      {
+       "type": "check",
+       "prompt": "Can average speed be zero while the body has moved? Can average velocity?",
+       "answer": "Average speed is zero only if the body never moved. Average velocity is zero whenever it ends where it started."
+      }
+     ]
+    },
+    {
+     "id": "accel",
+     "title": "Acceleration and what its sign means",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Acceleration is the rate of change of velocity: a = Δv/Δt. Velocity can change in size (speeding up, slowing down) or in direction (turning), and both need acceleration."
+      },
+      {
+       "type": "p",
+       "text": "The sign of acceleration alone does not tell you whether a body speeds up or slows down. Compare the directions: same direction as velocity means speeding up; opposite means slowing down."
+      },
+      {
+       "type": "list",
+       "items": [
+        "v positive, a positive: speeding up in the + direction.",
+        "v positive, a negative: slowing down.",
+        "v negative, a negative: speeding up in the − direction.",
+        "v = 0 at an instant, a ≠ 0: momentarily at rest, about to move (the top of a throw)."
+       ]
+      },
+      {
+       "type": "analogy",
+       "text": "A car reversing faster and faster has negative velocity and negative acceleration, yet it is speeding up."
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying a ball at the top of its flight has zero acceleration because it is momentarily at rest.",
+       "fix": "Its acceleration is g downward throughout; that is why it starts falling."
+      },
+      {
+       "type": "check",
+       "prompt": "A body has v = −5 m/s and a = −2 m/s². Is it speeding up or slowing down?",
+       "answer": "Speeding up: velocity and acceleration point the same way."
+      }
+     ]
+    },
+    {
+     "id": "graphs",
+     "title": "Reading motion graphs",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Position-time (x-t) graph: the slope is velocity. A straight line means constant velocity; a curve bending upward means increasing velocity."
+      },
+      {
+       "type": "p",
+       "text": "Velocity-time (v-t) graph: the slope is acceleration and the area under it is displacement. A horizontal line means constant velocity; a straight sloping line means constant acceleration."
+      },
+      {
+       "type": "list",
+       "items": [
+        "x-t horizontal: at rest.",
+        "x-t straight and sloping: constant velocity.",
+        "v-t horizontal: constant velocity, zero acceleration.",
+        "v-t crossing the time axis: the body turns back at that instant.",
+        "Area of a v-t graph below the axis: displacement backwards (negative)."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "From a v-t graph",
+       "problem": "A body starts from rest, accelerates uniformly to 20 m/s in 5 s, runs at 20 m/s for 10 s, then decelerates uniformly to rest in 5 s. Find its acceleration in the first part and the total displacement.",
+       "steps": [
+        "Acceleration = slope = 20/5 = 4 m/s².",
+        "Displacement = area of the trapezium = ½ × 20 × 5 + 20 × 10 + ½ × 20 × 5.",
+        "= 50 + 200 + 50."
+       ],
+       "answer": "4 m/s²; 300 m"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Reading the velocity from the height of an x-t graph.",
+       "fix": "On an x-t graph, height is position and slope is velocity."
+      },
+      {
+       "type": "check",
+       "prompt": "On a v-t graph a line falls from +10 m/s to −10 m/s. What happens at the moment it crosses the axis?",
+       "answer": "The velocity is zero for an instant and the body reverses direction."
+      }
+     ]
+    },
+    {
+     "id": "equations",
+     "title": "The equations of motion, and where they come from",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "When acceleration is constant, the v-t graph is a straight line. Its slope gives v = u + at, and its area (a trapezium) gives s = ut + ½at². Eliminating t gives v² = u² + 2as. You do not need to memorise them blindly: you can rebuild them from one graph."
+      },
+      {
+       "type": "derivation",
+       "title": "Building the equations from the v-t graph",
+       "steps": [
+        "The line starts at u and has slope a, so after time t: v = u + at.",
+        "The area under it is a rectangle (u × t) plus a triangle (½ × t × at): s = ut + ½at².",
+        "Put t = (v − u)/a into the second equation and simplify: v² = u² + 2as.",
+        "The distance in the nth second is s(n) − s(n − 1) = u + a(2n − 1)/2."
+       ]
+      },
+      {
+       "type": "equation",
+       "latex": "v = u + at,\\qquad s = ut + \\tfrac12at^2,\\qquad v^2 = u^2 + 2as,\\qquad s_n = u + \\tfrac{a}{2}(2n-1)",
+       "plain": "the four results for constant acceleration"
+      },
+      {
+       "type": "p",
+       "text": "How to choose: list what you know and what you want (u, v, a, s, t). Each equation leaves out one quantity: pick the one that leaves out the quantity you neither know nor need."
+      },
+      {
+       "type": "example",
+       "title": "Braking car",
+       "problem": "A car moving at 20 m/s brakes with a constant deceleration of 5 m/s². How far does it travel before stopping, and how long does it take?",
+       "steps": [
+        "Known: u = 20, v = 0, a = −5.",
+        "Distance: 0 = 20² + 2(−5)s, so s = 400/10 = 40 m.",
+        "Time: 0 = 20 − 5t, so t = 4 s."
+       ],
+       "answer": "40 m in 4 s"
+      },
+      {
+       "type": "example",
+       "title": "Distance in a particular second",
+       "problem": "A body starts from rest with a = 4 m/s². How far does it go in the 3rd second?",
+       "steps": [
+        "s₃ = u + a(2n − 1)/2 = 0 + 4 × 5/2.",
+        "= 10 m. (Check: s(3) − s(2) = 18 − 8 = 10 m.)"
+       ],
+       "answer": "10 m"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using s = ut + ½at² when the acceleration changes with time.",
+       "fix": "The equations need constant acceleration; for a(t) or v(t), differentiate or integrate."
+      },
+      {
+       "type": "check",
+       "prompt": "If the stopping distance at 20 m/s is 40 m, what is it at 40 m/s with the same braking?",
+       "answer": "s ∝ u² for the same deceleration, so 160 m (four times)."
+      }
+     ]
+    },
+    {
+     "id": "freefall",
+     "title": "Falling and throwing vertically",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Near the Earth, without air resistance, every body has the same downward acceleration g ≈ 9.8 m/s² (often 10 m/s² in problems), whatever its mass. A feather falls as fast as a hammer in a vacuum."
+      },
+      {
+       "type": "p",
+       "text": "Choose a positive direction and keep it. With up positive: a = −g. A ball thrown up at u rises for t = u/g to a height H = u²/2g, and takes the same time to come back, landing with the same speed."
+      },
+      {
+       "type": "list",
+       "items": [
+        "Dropped from rest: v = gt, h = ½gt².",
+        "Distances in successive equal seconds from rest are in the ratio 1 : 3 : 5 : 7 (Galileo).",
+        "Thrown up at u: time of flight 2u/g, maximum height u²/2g.",
+        "At the top: v = 0, a = g downward."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Ball thrown up",
+       "problem": "A ball is thrown up at 20 m/s. Find the maximum height and the total time in the air.",
+       "steps": [
+        "At the top v = 0: 0 = 20² − 2 × 10 × H, so H = 20 m.",
+        "Time up = 20/10 = 2 s; time down is the same.",
+        "Total time = 4 s."
+       ],
+       "answer": "20 m; 4 s"
+      },
+      {
+       "type": "example",
+       "title": "Stone dropped from a tower",
+       "problem": "A stone dropped from a tower reaches the ground in 3 s. How high is the tower and how fast does the stone hit the ground?",
+       "steps": [
+        "h = ½ × 10 × 3² = 45 m.",
+        "v = 10 × 3 = 30 m/s."
+       ],
+       "answer": "45 m; 30 m/s"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Taking up as positive but writing a = +10 m/s².",
+       "fix": "With up positive, gravity gives a = −10 m/s²."
+      },
+      {
+       "type": "check",
+       "prompt": "Two balls, of 1 kg and 5 kg, are dropped together from the same height. Which lands first?",
+       "answer": "They land together (ignoring air resistance)."
+      }
+     ]
+    },
+    {
+     "id": "relative",
+     "title": "Relative velocity",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The velocity of A as seen by B is v_AB = v_A − v_B (as vectors). Two cars moving the same way at 60 and 40 km/h see each other at 20 km/h; moving towards each other, at 100 km/h."
+      },
+      {
+       "type": "equation",
+       "latex": "\\vec v_{AB} = \\vec v_A - \\vec v_B",
+       "plain": "velocity of A relative to B"
+      },
+      {
+       "type": "p",
+       "text": "River problems: the boat's velocity relative to the ground is the boat's velocity in still water plus the river's velocity. To cross in the shortest time, point straight across. To cross to the point directly opposite, point upstream so that the downstream drift cancels."
+      },
+      {
+       "type": "example",
+       "title": "Trains passing",
+       "problem": "A train 200 m long at 20 m/s overtakes a train 100 m long moving at 10 m/s on a parallel track. How long does the overtaking take?",
+       "steps": [
+        "Relative speed = 20 − 10 = 10 m/s.",
+        "Distance to cover = 200 + 100 = 300 m.",
+        "Time = 300/10 = 30 s."
+       ],
+       "answer": "30 s"
+      },
+      {
+       "type": "example",
+       "title": "Crossing a river",
+       "problem": "A river 100 m wide flows at 3 m/s. A swimmer can swim at 5 m/s in still water and heads straight across. How long does she take and how far downstream does she land?",
+       "steps": [
+        "Time depends only on the across component: 100/5 = 20 s.",
+        "Drift = 3 × 20 = 60 m downstream."
+       ],
+       "answer": "20 s; 60 m downstream"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Adding the speeds of two cars moving in the same direction.",
+       "fix": "Same direction: subtract. Opposite directions: add."
+      },
+      {
+       "type": "check",
+       "prompt": "To land directly opposite in the river above, at what angle upstream must she swim?",
+       "answer": "sin θ = 3/5, so θ ≈ 37° upstream from the straight-across line."
+      }
+     ]
+    },
+    {
+     "id": "projectile",
+     "title": "Projectile motion",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A projectile is two independent motions sharing one clock: horizontally, constant velocity u cos θ (no horizontal force); vertically, uniformly accelerated motion with a = −g starting at u sin θ."
+      },
+      {
+       "type": "equation",
+       "latex": "T = \\dfrac{2u\\sin\\theta}{g},\\qquad H = \\dfrac{u^2\\sin^2\\theta}{2g},\\qquad R = \\dfrac{u^2\\sin2\\theta}{g},\\qquad y = x\\tan\\theta - \\dfrac{gx^2}{2u^2\\cos^2\\theta}",
+       "plain": "time of flight, maximum height, range, path (level ground)"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Range is maximum at 45°: R_max = u²/g.",
+        "Complementary angles (θ and 90° − θ) give the same range.",
+        "At the top only the vertical velocity is zero; speed there is u cos θ.",
+        "Horizontal throw from height h: time √(2h/g), range u√(2h/g)."
+       ]
+      },
+      {
+       "type": "simulation",
+       "kind": "projectile",
+       "textAlternative": "The simulation lets you change the launch speed, angle and g and shows the path with its time of flight, height and range. In words: raising the angle from 0° to 45° increases the range; beyond 45° the range falls again, while the height keeps increasing up to 90°."
+      },
+      {
+       "type": "example",
+       "title": "Kicked football",
+       "problem": "A ball is kicked at 20 m/s at 30° above the horizontal. Find T, H and R.",
+       "steps": [
+        "Components: 20 cos 30° ≈ 17.3 m/s and 20 sin 30° = 10 m/s.",
+        "T = 2 × 10/10 = 2 s; H = 10²/(2 × 10) = 5 m.",
+        "R = 17.3 × 2 ≈ 34.6 m."
+       ],
+       "answer": "2 s, 5 m, about 34.6 m"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying the velocity is zero at the highest point.",
+       "fix": "The horizontal velocity u cos θ remains; only the vertical velocity is zero."
+      },
+      {
+       "type": "check",
+       "prompt": "Two balls are released from the same height at the same moment, one dropped and one thrown horizontally. Which lands first?",
+       "answer": "Both together: the vertical motion is the same for both."
+      }
+     ]
+    },
+    {
+     "id": "circular",
+     "title": "Uniform circular motion",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "In uniform circular motion the speed stays the same but the direction keeps changing, so the body accelerates towards the centre with a = v²/r = ω²r (centripetal acceleration)."
+      },
+      {
+       "type": "equation",
+       "latex": "v = \\omega r,\\qquad a_c = \\dfrac{v^2}{r} = \\omega^2 r,\\qquad \\omega = \\dfrac{2\\pi}{T} = 2\\pi f",
+       "plain": "angular speed, centripetal acceleration"
+      },
+      {
+       "type": "example",
+       "title": "Stone on a string",
+       "problem": "A stone tied to a 0.5 m string is whirled in a horizontal circle making 2 revolutions per second. Find its speed and acceleration.",
+       "steps": [
+        "ω = 2π × 2 = 4π rad/s ≈ 12.6 rad/s.",
+        "v = ωr ≈ 6.28 m/s.",
+        "a = ω²r = 16π² × 0.5 ≈ 79 m/s²."
+       ],
+       "answer": "about 6.3 m/s and 79 m/s² towards the centre"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying a body moving in a circle at constant speed has no acceleration.",
+       "fix": "Its velocity direction changes, so it accelerates towards the centre."
+      },
+      {
+       "type": "check",
+       "prompt": "If the speed doubles on the same circle, what happens to the centripetal acceleration?",
+       "answer": "a = v²/r, so it becomes four times as large."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Displacement after one full lap",
+     "back": "zero"
+    },
+    {
+     "front": "Average speed for equal distances at v₁ and v₂",
+     "back": "2v₁v₂/(v₁ + v₂)"
+    },
+    {
+     "front": "Speeding up or slowing down?",
+     "back": "Speeding up if a and v point the same way"
+    },
+    {
+     "front": "Slope of x-t",
+     "back": "velocity"
+    },
+    {
+     "front": "Area under v-t",
+     "back": "displacement"
+    },
+    {
+     "front": "Distance in the nth second",
+     "back": "u + a(2n − 1)/2"
+    },
+    {
+     "front": "Thrown up at u: max height and flight time",
+     "back": "u²/2g and 2u/g"
+    },
+    {
+     "front": "Projectile range",
+     "back": "u² sin 2θ / g, maximum at 45°"
+    },
+    {
+     "front": "Speed at the top of a projectile",
+     "back": "u cos θ"
+    },
+    {
+     "front": "Centripetal acceleration",
+     "back": "v²/r = ω²r"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "kin-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An athlete runs one full lap of a circular track of radius 50 m. What is her displacement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "zero"
+    },
+    {
+     "id": "B",
+     "text": "314 m",
+     "whyWrong": "314 m (2πr) is the distance, not the displacement.",
+     "misconception": "PHY.KIN.M.DIST_DISP"
+    },
+    {
+     "id": "C",
+     "text": "100 m",
+     "whyWrong": "100 m is the diameter; that would be her displacement after half a lap.",
+     "misconception": "PHY.KIN.M.DIST_DISP"
+    },
+    {
+     "id": "D",
+     "text": "50 m",
+     "whyWrong": "The radius is not her displacement at any point of a full lap.",
+     "misconception": "PHY.KIN.M.DIST_DISP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Where does she finish compared with where she started?"
+   ],
+   "solution": "She ends where she started, so her displacement is zero (the distance is 2π × 50 ≈ 314 m).",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.KIN.DISP"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A person walks 4 km east and then 3 km west in 2 hours. What are the average speed and the average velocity?",
+   "options": [
+    {
+     "id": "A",
+     "text": "3.5 km/h and 0.5 km/h east"
+    },
+    {
+     "id": "B",
+     "text": "3.5 km/h and 3.5 km/h east",
+     "whyWrong": "Velocity uses displacement (1 km east), not distance.",
+     "misconception": "PHY.KIN.M.DIST_DISP"
+    },
+    {
+     "id": "C",
+     "text": "0.5 km/h and 3.5 km/h east",
+     "whyWrong": "The two are swapped: speed uses distance, velocity uses displacement.",
+     "misconception": "PHY.KIN.M.DIST_DISP"
+    },
+    {
+     "id": "D",
+     "text": "0.5 km/h and 0.5 km/h east",
+     "whyWrong": "Average speed uses the total distance of 7 km.",
+     "misconception": "PHY.KIN.M.DIST_DISP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Distance = 7 km; displacement = 1 km east."
+   ],
+   "solution": "Average speed = 7/2 = 3.5 km/h; average velocity = 1/2 = 0.5 km/h east.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.DISP"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A car travels the first half of a distance at 40 km/h and the second half at 60 km/h. Its average speed is",
+   "options": [
+    {
+     "id": "A",
+     "text": "48 km/h"
+    },
+    {
+     "id": "B",
+     "text": "50 km/h",
+     "whyWrong": "That is the plain mean; the car spends longer at 40 km/h.",
+     "misconception": "PHY.KIN.M.AVG_MEAN"
+    },
+    {
+     "id": "C",
+     "text": "52 km/h",
+     "whyWrong": "The average must be closer to the slower speed, not the faster one.",
+     "misconception": "PHY.KIN.M.AVG_MEAN"
+    },
+    {
+     "id": "D",
+     "text": "100 km/h",
+     "whyWrong": "Speeds are not added.",
+     "misconception": "PHY.KIN.M.AVG_MEAN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Average speed = total distance / total time. Try a distance of 120 km."
+   ],
+   "solution": "For equal distances, v = 2v₁v₂/(v₁ + v₂) = 2 × 40 × 60/100 = 48 km/h.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.DISP"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A car moves for half the time at 40 km/h and the other half of the time at 60 km/h. Its average speed is",
+   "options": [
+    {
+     "id": "A",
+     "text": "50 km/h"
+    },
+    {
+     "id": "B",
+     "text": "48 km/h",
+     "whyWrong": "48 km/h is the answer for equal distances; here the times are equal.",
+     "misconception": "PHY.KIN.M.AVG_MEAN"
+    },
+    {
+     "id": "C",
+     "text": "52 km/h",
+     "whyWrong": "For equal times the average is the plain mean.",
+     "misconception": "PHY.KIN.M.AVG_MEAN"
+    },
+    {
+     "id": "D",
+     "text": "100 km/h",
+     "whyWrong": "Speeds are not added.",
+     "misconception": "PHY.KIN.M.AVG_MEAN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "For equal times, distance = v₁t + v₂t."
+   ],
+   "solution": "Average speed = (40t + 60t)/2t = 50 km/h.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.DISP"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A ball is thrown straight up. At the highest point of its flight,",
+   "options": [
+    {
+     "id": "A",
+     "text": "its velocity is zero and its acceleration is g downward"
+    },
+    {
+     "id": "B",
+     "text": "its velocity and acceleration are both zero",
+     "whyWrong": "If the acceleration were zero there, the ball would stay at the top.",
+     "misconception": "PHY.KIN.M.ZERO_V_ZERO_A"
+    },
+    {
+     "id": "C",
+     "text": "its velocity is g and its acceleration is zero",
+     "whyWrong": "Velocity is zero at the top; g is an acceleration.",
+     "misconception": "PHY.KIN.M.ZERO_V_ZERO_A"
+    },
+    {
+     "id": "D",
+     "text": "its acceleration changes direction",
+     "whyWrong": "Gravity acts downward throughout the flight.",
+     "misconception": "PHY.KIN.M.ZERO_V_ZERO_A"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Why does the ball start to fall again?"
+   ],
+   "solution": "At the top the velocity is zero for an instant, but gravity still acts, so the acceleration is g downward.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.KIN.ACCEL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A body has velocity −6 m/s and acceleration −2 m/s². It is",
+   "options": [
+    {
+     "id": "A",
+     "text": "speeding up"
+    },
+    {
+     "id": "B",
+     "text": "slowing down",
+     "whyWrong": "Slowing down needs acceleration opposite to velocity; here both are negative.",
+     "misconception": "PHY.KIN.M.NEG_SLOWING"
+    },
+    {
+     "id": "C",
+     "text": "at rest",
+     "whyWrong": "Its velocity is −6 m/s, not zero.",
+     "misconception": "PHY.KIN.M.NEG_SLOWING"
+    },
+    {
+     "id": "D",
+     "text": "moving at constant speed",
+     "whyWrong": "A non-zero acceleration along the velocity changes the speed.",
+     "misconception": "PHY.KIN.M.NEG_SLOWING"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Compare the directions of velocity and acceleration."
+   ],
+   "solution": "Both point in the − direction, so the speed increases.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.KIN.ACCEL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these is possible?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A body has zero velocity but non-zero acceleration."
+    },
+    {
+     "id": "B",
+     "text": "A body moving in a circle at constant speed has zero acceleration.",
+     "whyWrong": "Changing direction needs acceleration.",
+     "misconception": "PHY.KIN.M.CIRC_NO_ACCEL"
+    },
+    {
+     "id": "C",
+     "text": "A body moving with constant velocity has non-zero acceleration.",
+     "whyWrong": "Constant velocity means acceleration is zero.",
+     "misconception": "PHY.KIN.M.ZERO_V_ZERO_A"
+    },
+    {
+     "id": "D",
+     "text": "A body whose speed is changing has zero acceleration.",
+     "whyWrong": "A changing speed means a changing velocity, so acceleration is not zero.",
+     "misconception": "PHY.KIN.M.ZERO_V_ZERO_A"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Think of a ball at the top of a vertical throw."
+   ],
+   "solution": "At the top of a vertical throw v = 0 while a = g. The other statements contradict the definition of acceleration.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.KIN.ACCEL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A position-time graph is a horizontal straight line. The body is",
+   "options": [
+    {
+     "id": "A",
+     "text": "at rest"
+    },
+    {
+     "id": "B",
+     "text": "moving with constant velocity",
+     "whyWrong": "Constant velocity gives a sloping straight line on an x-t graph.",
+     "misconception": "PHY.MFP.M.VALUE_NOT_SLOPE"
+    },
+    {
+     "id": "C",
+     "text": "moving with constant acceleration",
+     "whyWrong": "Constant acceleration gives a curve on an x-t graph.",
+     "misconception": "PHY.MFP.M.VALUE_NOT_SLOPE"
+    },
+    {
+     "id": "D",
+     "text": "moving with constant speed in a circle",
+     "whyWrong": "Its position does not change at all.",
+     "misconception": "PHY.MFP.M.VALUE_NOT_SLOPE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The slope of an x-t graph is the velocity."
+   ],
+   "solution": "Zero slope means zero velocity: the body is at rest.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.KIN.GRAPHS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-009",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A body starts from rest, accelerates uniformly to 20 m/s in 5 s, moves at 20 m/s for 10 s and then decelerates uniformly to rest in 5 s. Find the total distance in metres.",
+   "answerKey": {
+    "value": "300",
+    "absTol": "0.5"
+   },
+   "hints": [
+    "Distance = area under the v-t graph (a trapezium)."
+   ],
+   "solution": "½ × 5 × 20 + 10 × 20 + ½ × 5 × 20 = 50 + 200 + 50 = 300 m.",
+   "difficulty": 2,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.GRAPHS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "On a v-t graph, velocity falls in a straight line from 30 m/s to 0 in 6 s. The acceleration is",
+   "options": [
+    {
+     "id": "A",
+     "text": "−5 m/s²"
+    },
+    {
+     "id": "B",
+     "text": "5 m/s²",
+     "whyWrong": "The velocity is decreasing, so the slope is negative.",
+     "misconception": "PHY.KIN.M.NEG_SLOWING"
+    },
+    {
+     "id": "C",
+     "text": "−180 m/s²",
+     "whyWrong": "Multiplying velocity by time gives an area (displacement), not a slope.",
+     "misconception": "PHY.MFP.M.VALUE_NOT_SLOPE"
+    },
+    {
+     "id": "D",
+     "text": "0",
+     "whyWrong": "The velocity changes, so the acceleration is not zero.",
+     "misconception": "PHY.MFP.M.VALUE_NOT_SLOPE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Acceleration = slope = Δv/Δt."
+   ],
+   "solution": "a = (0 − 30)/6 = −5 m/s².",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.GRAPHS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A v-t graph is a straight line from +10 m/s at t = 0 to −10 m/s at t = 4 s. Over these 4 s, the displacement and distance are",
+   "options": [
+    {
+     "id": "A",
+     "text": "0 m and 20 m"
+    },
+    {
+     "id": "B",
+     "text": "20 m and 20 m",
+     "whyWrong": "The part below the axis counts as negative displacement.",
+     "misconception": "PHY.MFP.M.AREA_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "0 m and 0 m",
+     "whyWrong": "Distance adds the sizes of both triangles.",
+     "misconception": "PHY.MFP.M.AREA_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "40 m and 20 m",
+     "whyWrong": "Displacement can never exceed distance.",
+     "misconception": "PHY.MFP.M.AREA_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The line crosses the axis at t = 2 s, making two equal triangles."
+   ],
+   "solution": "Each triangle has area ½ × 2 × 10 = 10 m, one positive and one negative. Displacement 0 m, distance 20 m.",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.KIN.GRAPHS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A car moving at 20 m/s brakes with a uniform deceleration of 5 m/s². The distance it travels before stopping is",
+   "options": [
+    {
+     "id": "A",
+     "text": "40 m"
+    },
+    {
+     "id": "B",
+     "text": "80 m",
+     "whyWrong": "That forgets the 2 in s = u²/2a.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "4 m",
+     "whyWrong": "4 is the stopping time in seconds, not the distance.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "100 m",
+     "whyWrong": "Check the rearrangement: s = u²/2a.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Use v² = u² + 2as with v = 0 and a = −5 m/s²."
+   ],
+   "solution": "0 = 400 − 10s, so s = 40 m.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.SUVAT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-013",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A body starts from rest with a uniform acceleration of 4 m/s². How far does it travel in the 3rd second (in metres)?",
+   "answerKey": {
+    "value": "10",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "sₙ = u + a(2n − 1)/2."
+   ],
+   "solution": "s₃ = 0 + 4 × (2 × 3 − 1)/2 = 10 m. (Check: in 3 s it covers 18 m and in 2 s 8 m.)",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.SUVAT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A body starting from rest with constant acceleration covers 18 m in the first 3 s. How far does it go in the 3rd second alone?",
+   "options": [
+    {
+     "id": "A",
+     "text": "10 m"
+    },
+    {
+     "id": "B",
+     "text": "18 m",
+     "whyWrong": "18 m is the distance in all three seconds.",
+     "misconception": "PHY.KIN.M.NTH_SECOND"
+    },
+    {
+     "id": "C",
+     "text": "6 m",
+     "whyWrong": "18/3 is the average per second, not the distance in the 3rd second.",
+     "misconception": "PHY.KIN.M.NTH_SECOND"
+    },
+    {
+     "id": "D",
+     "text": "8 m",
+     "whyWrong": "8 m is the distance in the first 2 s.",
+     "misconception": "PHY.KIN.M.NTH_SECOND"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "First find a from 18 = ½a(3)²."
+   ],
+   "solution": "a = 4 m/s². Distance in 3 s = 18 m, in 2 s = 8 m, so in the 3rd second 10 m.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.SUVAT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A car's stopping distance is 40 m when it moves at 20 m/s. With the same braking, its stopping distance at 40 m/s is",
+   "options": [
+    {
+     "id": "A",
+     "text": "160 m"
+    },
+    {
+     "id": "B",
+     "text": "80 m",
+     "whyWrong": "Stopping distance depends on u², not u.",
+     "misconception": "PHY.KIN.M.SUVAT_VARIABLE"
+    },
+    {
+     "id": "C",
+     "text": "40 m",
+     "whyWrong": "A faster car needs more distance to stop.",
+     "misconception": "PHY.KIN.M.SUVAT_VARIABLE"
+    },
+    {
+     "id": "D",
+     "text": "120 m",
+     "whyWrong": "Doubling the speed multiplies the distance by four.",
+     "misconception": "PHY.KIN.M.SUVAT_VARIABLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "s = u²/2a for the same a."
+   ],
+   "solution": "s ∝ u², so doubling u gives 4 × 40 = 160 m.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.KIN.SUVAT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-016",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The velocity of a particle is v = 3t² m/s. Why can't you use s = ut + ½at² to find its displacement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Its acceleration (6t) changes with time."
+    },
+    {
+     "id": "B",
+     "text": "It starts from rest.",
+     "whyWrong": "Starting from rest (u = 0) is allowed in the equations.",
+     "misconception": "PHY.KIN.M.SUVAT_VARIABLE"
+    },
+    {
+     "id": "C",
+     "text": "Velocity is not given as a constant.",
+     "whyWrong": "Velocity may change; what must be constant is the acceleration.",
+     "misconception": "PHY.KIN.M.SUVAT_VARIABLE"
+    },
+    {
+     "id": "D",
+     "text": "The equation works; the displacement is 3t³/2.",
+     "whyWrong": "That treats a = 3t as constant; integrate v instead: s = t³.",
+     "misconception": "PHY.KIN.M.SUVAT_VARIABLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Find a = dv/dt."
+   ],
+   "solution": "a = 6t, which changes with time, so the constant-acceleration equations do not apply; integrate: s = ∫3t² dt = t³.",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.KIN.SUVAT",
+    "PHY.MFP.DIFF"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-017",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A train accelerates uniformly from 10 m/s to 30 m/s in 10 s. How far does it travel in that time, in metres?",
+   "answerKey": {
+    "value": "200",
+    "absTol": "0.5"
+   },
+   "hints": [
+    "s = (u + v)t/2 for constant acceleration."
+   ],
+   "solution": "s = (10 + 30)/2 × 10 = 200 m.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.SUVAT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-018",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 1 kg ball and a 5 kg ball are dropped together from the same height (ignore air resistance). Which reaches the ground first?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Both reach together."
+    },
+    {
+     "id": "B",
+     "text": "The 5 kg ball",
+     "whyWrong": "Heavier bodies do not fall faster without air resistance.",
+     "misconception": "PHY.KIN.M.HEAVY_FASTER"
+    },
+    {
+     "id": "C",
+     "text": "The 1 kg ball",
+     "whyWrong": "Lighter bodies do not fall faster either.",
+     "misconception": "PHY.KIN.M.HEAVY_FASTER"
+    },
+    {
+     "id": "D",
+     "text": "It depends on the height.",
+     "whyWrong": "Both fall with the same acceleration g from any height.",
+     "misconception": "PHY.KIN.M.HEAVY_FASTER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What is the acceleration of each ball?"
+   ],
+   "solution": "Both have acceleration g, start together from rest and fall the same height, so they land together.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.KIN.FREEFALL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-019",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A ball is thrown vertically up at 20 m/s. Its maximum height is (g = 10 m/s²)",
+   "options": [
+    {
+     "id": "A",
+     "text": "20 m"
+    },
+    {
+     "id": "B",
+     "text": "40 m",
+     "whyWrong": "H = u²/2g; the 2 belongs in the denominator.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "2 m",
+     "whyWrong": "2 is the time to reach the top in seconds.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "10 m",
+     "whyWrong": "Recheck: 400/20 = 20.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "At the top v = 0: 0 = u² − 2gH."
+   ],
+   "solution": "H = u²/2g = 400/20 = 20 m.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.FREEFALL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-020",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "For the same ball (thrown up at 20 m/s), how long does it stay in the air before returning to the hand?",
+   "options": [
+    {
+     "id": "A",
+     "text": "4 s"
+    },
+    {
+     "id": "B",
+     "text": "2 s",
+     "whyWrong": "2 s is only the time to go up.",
+     "misconception": "PHY.KIN.M.ZERO_V_ZERO_A"
+    },
+    {
+     "id": "C",
+     "text": "20 s",
+     "whyWrong": "Divide u by g: 20/10.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "8 s",
+     "whyWrong": "Time of flight is 2u/g.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Time up = u/g, and the fall takes as long."
+   ],
+   "solution": "T = 2u/g = 2 × 20/10 = 4 s.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.FREEFALL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-021",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A stone dropped from the top of a tower hits the ground after 3 s. Find the height of the tower in metres (g = 10 m/s²).",
+   "answerKey": {
+    "value": "45",
+    "absTol": "0.1"
+   },
+   "hints": [
+    "h = ½gt²."
+   ],
+   "solution": "h = ½ × 10 × 9 = 45 m.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.FREEFALL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-022",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A ball is thrown up at 10 m/s from the edge of a cliff 15 m high. Taking up as positive and g = 10 m/s², how long does it take to reach the ground below?",
+   "options": [
+    {
+     "id": "A",
+     "text": "3 s"
+    },
+    {
+     "id": "B",
+     "text": "1 s",
+     "whyWrong": "At t = 1 s the ball is only at the top of its path.",
+     "misconception": "PHY.KIN.M.SIGNS"
+    },
+    {
+     "id": "C",
+     "text": "2 s",
+     "whyWrong": "At t = 2 s it is back at the cliff edge, still 15 m above the ground.",
+     "misconception": "PHY.KIN.M.SIGNS"
+    },
+    {
+     "id": "D",
+     "text": "−1 s",
+     "whyWrong": "The negative root is not a physical time.",
+     "misconception": "PHY.KIN.M.SIGNS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The ground is 15 m below the start, so s = −15 m. Use s = ut − ½gt²."
+   ],
+   "solution": "−15 = 10t − 5t², so t² − 2t − 3 = 0 and t = 3 s (the other root, −1, is rejected).",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.FREEFALL",
+    "PHY.KIN.SUVAT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-023",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A body falls from rest. The distances it covers in the 1st, 2nd and 3rd seconds are in the ratio",
+   "options": [
+    {
+     "id": "A",
+     "text": "1 : 3 : 5"
+    },
+    {
+     "id": "B",
+     "text": "1 : 2 : 3",
+     "whyWrong": "The body speeds up, so each second covers more than in proportion to 1, 2, 3.",
+     "misconception": "PHY.KIN.M.NTH_SECOND"
+    },
+    {
+     "id": "C",
+     "text": "1 : 4 : 9",
+     "whyWrong": "1 : 4 : 9 is the ratio of total distances after 1, 2 and 3 s.",
+     "misconception": "PHY.KIN.M.NTH_SECOND"
+    },
+    {
+     "id": "D",
+     "text": "1 : 1 : 1",
+     "whyWrong": "Equal distances would mean constant speed.",
+     "misconception": "PHY.KIN.M.NTH_SECOND"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "sₙ = a(2n − 1)/2 when u = 0."
+   ],
+   "solution": "With u = 0, sₙ ∝ (2n − 1): 1 : 3 : 5.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.KIN.FREEFALL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-024",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Two cars move on a straight road in the same direction at 60 km/h and 40 km/h. The speed of the faster car as seen from the slower one is",
+   "options": [
+    {
+     "id": "A",
+     "text": "20 km/h"
+    },
+    {
+     "id": "B",
+     "text": "100 km/h",
+     "whyWrong": "Speeds add only when the cars move towards each other.",
+     "misconception": "PHY.KIN.M.REL_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "50 km/h",
+     "whyWrong": "Relative velocity is not an average.",
+     "misconception": "PHY.KIN.M.REL_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "60 km/h",
+     "whyWrong": "That is the speed relative to the road.",
+     "misconception": "PHY.KIN.M.REL_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "v_AB = v_A − v_B."
+   ],
+   "solution": "60 − 40 = 20 km/h.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.RELATIVE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-025",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 200 m train moving at 20 m/s overtakes a 100 m train moving at 10 m/s on a parallel track. How long does the overtaking take?",
+   "options": [
+    {
+     "id": "A",
+     "text": "30 s"
+    },
+    {
+     "id": "B",
+     "text": "10 s",
+     "whyWrong": "The faster train must gain both lengths, 300 m, not 100 m.",
+     "misconception": "PHY.KIN.M.REL_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "15 s",
+     "whyWrong": "The relative speed is 10 m/s, not 20 m/s.",
+     "misconception": "PHY.KIN.M.REL_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "20 s",
+     "whyWrong": "That counts only the faster train's own length; it must also pass the 100 m train.",
+     "misconception": "PHY.KIN.M.REL_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Relative speed = 20 − 10. Distance = sum of the lengths."
+   ],
+   "solution": "t = (200 + 100)/(20 − 10) = 30 s.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.RELATIVE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-026",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A river 100 m wide flows at 3 m/s. A swimmer who swims at 5 m/s in still water heads straight across. How far downstream does she land?",
+   "options": [
+    {
+     "id": "A",
+     "text": "60 m"
+    },
+    {
+     "id": "B",
+     "text": "100 m",
+     "whyWrong": "100 m is the width of the river.",
+     "misconception": "PHY.KIN.M.REL_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "37.5 m",
+     "whyWrong": "The drift is river speed × crossing time (20 s), not 3/8 of the width.",
+     "misconception": "PHY.KIN.M.REL_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "0 m",
+     "whyWrong": "Heading straight across does not cancel the river's flow.",
+     "misconception": "PHY.KIN.M.REL_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Crossing time uses only the across speed: 100/5 s."
+   ],
+   "solution": "Time = 100/5 = 20 s; drift = 3 × 20 = 60 m downstream.",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.RELATIVE",
+    "PHY.MFP.VEC_ADD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-027",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Rain falls vertically at 6 m/s. A woman walks east at 8 m/s. Relative to her, the rain falls at",
+   "options": [
+    {
+     "id": "A",
+     "text": "10 m/s, slanting towards her from the east"
+    },
+    {
+     "id": "B",
+     "text": "14 m/s vertically",
+     "whyWrong": "The velocities are perpendicular; they combine as vectors.",
+     "misconception": "PHY.MFP.M.VEC_AS_NUMBERS"
+    },
+    {
+     "id": "C",
+     "text": "2 m/s",
+     "whyWrong": "The difference applies only to parallel velocities.",
+     "misconception": "PHY.KIN.M.REL_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "10 m/s, slanting towards her from the west",
+     "whyWrong": "v_rain − v_woman has a westward part, so the rain seems to come from in front of her (the east).",
+     "misconception": "PHY.KIN.M.REL_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "v_rain,woman = v_rain − v_woman. Its size is √(6² + 8²)."
+   ],
+   "solution": "Relative velocity = 6 m/s down plus 8 m/s west, size 10 m/s; it hits her from the front (east), so she should tilt her umbrella forward.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.KIN.RELATIVE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-028",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "For a projectile without air resistance, at the highest point of its path",
+   "options": [
+    {
+     "id": "A",
+     "text": "velocity is horizontal and acceleration is g downward"
+    },
+    {
+     "id": "B",
+     "text": "velocity and acceleration are both zero",
+     "whyWrong": "Only the vertical velocity is zero at the top.",
+     "misconception": "PHY.KIN.M.TOP_V_ZERO"
+    },
+    {
+     "id": "C",
+     "text": "velocity is zero and acceleration is g downward",
+     "whyWrong": "The horizontal velocity u cos θ is still there.",
+     "misconception": "PHY.KIN.M.TOP_V_ZERO"
+    },
+    {
+     "id": "D",
+     "text": "velocity and acceleration are both horizontal",
+     "whyWrong": "Gravity always acts downward.",
+     "misconception": "PHY.KIN.M.HORIZ_CHANGES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What happens to each component of velocity separately?"
+   ],
+   "solution": "The vertical velocity is zero at the top; the horizontal velocity u cos θ remains, and g acts downward throughout.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.KIN.PROJECTILE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-029",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A ball is kicked at 20 m/s at 30° above the horizontal on level ground. Its time of flight is (g = 10 m/s²)",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 s"
+    },
+    {
+     "id": "B",
+     "text": "4 s",
+     "whyWrong": "4 s would need the full 20 m/s to be vertical.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    },
+    {
+     "id": "C",
+     "text": "3.46 s",
+     "whyWrong": "That uses u cos 30° as the vertical velocity.",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    },
+    {
+     "id": "D",
+     "text": "1 s",
+     "whyWrong": "1 s is the time to reach the top only.",
+     "misconception": "PHY.KIN.M.TOP_V_ZERO"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "T = 2u sin θ/g."
+   ],
+   "solution": "T = 2 × 20 × sin 30°/10 = 2 s.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.PROJECTILE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-030",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "The same ball (20 m/s at 30°, g = 10 m/s²): find its horizontal range in metres.",
+   "answerKey": {
+    "value": "34.6",
+    "absTol": "0.3"
+   },
+   "hints": [
+    "R = u² sin 2θ/g."
+   ],
+   "solution": "R = 400 × sin 60°/10 ≈ 34.6 m.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.PROJECTILE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-031",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Two projectiles are launched with the same speed at 30° and 60°. Their horizontal ranges are",
+   "options": [
+    {
+     "id": "A",
+     "text": "equal"
+    },
+    {
+     "id": "B",
+     "text": "in the ratio 1 : 2",
+     "whyWrong": "Range depends on sin 2θ, not on θ itself.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    },
+    {
+     "id": "C",
+     "text": "in the ratio 1 : √3",
+     "whyWrong": "That would be the ratio of sin 30° to sin 60°, but range uses sin 2θ.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    },
+    {
+     "id": "D",
+     "text": "in the ratio 1 : 3",
+     "whyWrong": "1 : 3 is the ratio of their maximum heights.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "sin 60° = sin 120°."
+   ],
+   "solution": "R ∝ sin 2θ and sin 60° = sin 120°, so complementary angles give equal ranges.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.KIN.PROJECTILE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-032",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A stone is thrown horizontally at 15 m/s from a cliff 45 m high (g = 10 m/s²). How far from the foot of the cliff does it land?",
+   "options": [
+    {
+     "id": "A",
+     "text": "45 m"
+    },
+    {
+     "id": "B",
+     "text": "15 m",
+     "whyWrong": "That is the distance covered in 1 s, but the fall takes 3 s.",
+     "misconception": "PHY.KIN.M.HORIZ_CHANGES"
+    },
+    {
+     "id": "C",
+     "text": "22.5 m",
+     "whyWrong": "The fall time is √(2h/g) = 3 s, not 1.5 s.",
+     "misconception": "PHY.KIN.M.SIGNS"
+    },
+    {
+     "id": "D",
+     "text": "0 m",
+     "whyWrong": "The horizontal velocity carries it away from the cliff.",
+     "misconception": "PHY.KIN.M.HORIZ_CHANGES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The fall time depends only on the height: t = √(2h/g)."
+   ],
+   "solution": "t = √(90/10) = 3 s; distance = 15 × 3 = 45 m.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.PROJECTILE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-033",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "One ball is dropped and another is thrown horizontally from the same height at the same moment. Ignoring air resistance,",
+   "options": [
+    {
+     "id": "A",
+     "text": "both hit the ground at the same time"
+    },
+    {
+     "id": "B",
+     "text": "the dropped ball lands first",
+     "whyWrong": "Horizontal motion does not affect the vertical fall.",
+     "misconception": "PHY.KIN.M.HORIZ_CHANGES"
+    },
+    {
+     "id": "C",
+     "text": "the thrown ball lands first",
+     "whyWrong": "Its horizontal speed does not make it fall faster.",
+     "misconception": "PHY.KIN.M.HORIZ_CHANGES"
+    },
+    {
+     "id": "D",
+     "text": "it depends on the throwing speed",
+     "whyWrong": "The fall time depends only on height and g.",
+     "misconception": "PHY.KIN.M.HORIZ_CHANGES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Compare their vertical motions."
+   ],
+   "solution": "Both start with zero vertical velocity and fall with g, so they land together.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.KIN.PROJECTILE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-034",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A projectile is launched at 40 m/s at 60° above the horizontal. Its speed at the highest point is",
+   "options": [
+    {
+     "id": "A",
+     "text": "20 m/s"
+    },
+    {
+     "id": "B",
+     "text": "0 m/s",
+     "whyWrong": "Only the vertical component is zero at the top.",
+     "misconception": "PHY.KIN.M.TOP_V_ZERO"
+    },
+    {
+     "id": "C",
+     "text": "34.6 m/s",
+     "whyWrong": "That is the vertical component at launch (40 sin 60°).",
+     "misconception": "PHY.MFP.M.COMP_SWAP"
+    },
+    {
+     "id": "D",
+     "text": "40 m/s",
+     "whyWrong": "The vertical part has been lost by the top.",
+     "misconception": "PHY.KIN.M.TOP_V_ZERO"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "At the top only the horizontal component remains."
+   ],
+   "solution": "Speed at the top = 40 cos 60° = 20 m/s.",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.PROJECTILE",
+    "PHY.MFP.VEC_COMP"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-035",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "What is the maximum range of a projectile launched at 20 m/s on level ground (g = 10 m/s²)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "40 m"
+    },
+    {
+     "id": "B",
+     "text": "20 m",
+     "whyWrong": "That is u²/2g, the maximum height for a vertical throw.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "80 m",
+     "whyWrong": "R_max = u²/g, not 2u²/g.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "34.6 m",
+     "whyWrong": "34.6 m is the range at 30° or 60°, not the maximum.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The range is largest at 45°."
+   ],
+   "solution": "R_max = u²/g = 400/10 = 40 m.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.PROJECTILE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-036",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A car goes round a circular track at a constant speed of 20 m/s. Its acceleration is",
+   "options": [
+    {
+     "id": "A",
+     "text": "directed towards the centre of the circle"
+    },
+    {
+     "id": "B",
+     "text": "zero, because the speed is constant",
+     "whyWrong": "The direction of velocity changes, so there is an acceleration.",
+     "misconception": "PHY.KIN.M.CIRC_NO_ACCEL"
+    },
+    {
+     "id": "C",
+     "text": "along the direction of motion",
+     "whyWrong": "Along the motion the speed would change; here only the direction changes.",
+     "misconception": "PHY.KIN.M.CIRC_NO_ACCEL"
+    },
+    {
+     "id": "D",
+     "text": "directed away from the centre",
+     "whyWrong": "The acceleration points inward, towards the centre.",
+     "misconception": "PHY.KIN.M.CIRC_NO_ACCEL"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Is the velocity constant, or only the speed?"
+   ],
+   "solution": "The velocity keeps changing direction, so there is a centripetal acceleration v²/r towards the centre.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.KIN.CIRCULAR"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-037",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A car moves at 10 m/s on a circular road of radius 50 m. Find its centripetal acceleration in m/s².",
+   "answerKey": {
+    "value": "2",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "a = v²/r."
+   ],
+   "solution": "a = 100/50 = 2 m/s² towards the centre.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.CIRCULAR"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-038",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A body moves in a circle at constant speed. If its speed is doubled on the same circle, its centripetal acceleration becomes",
+   "options": [
+    {
+     "id": "A",
+     "text": "four times as large"
+    },
+    {
+     "id": "B",
+     "text": "twice as large",
+     "whyWrong": "a depends on v², not v.",
+     "misconception": "PHY.KIN.M.CIRC_NO_ACCEL"
+    },
+    {
+     "id": "C",
+     "text": "half as large",
+     "whyWrong": "A faster body needs more acceleration to stay on the circle.",
+     "misconception": "PHY.KIN.M.CIRC_NO_ACCEL"
+    },
+    {
+     "id": "D",
+     "text": "unchanged",
+     "whyWrong": "The acceleration depends on the speed.",
+     "misconception": "PHY.KIN.M.CIRC_NO_ACCEL"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "a = v²/r."
+   ],
+   "solution": "a ∝ v², so doubling v multiplies a by 4.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.KIN.CIRCULAR"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-039",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A stone tied to a 0.5 m string makes 2 revolutions per second in a horizontal circle. Find its speed in m/s.",
+   "answerKey": {
+    "value": "6.28",
+    "absTol": "0.05"
+   },
+   "hints": [
+    "ω = 2πf and v = ωr."
+   ],
+   "solution": "ω = 2π × 2 = 4π rad/s; v = 4π × 0.5 = 2π ≈ 6.28 m/s.",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.KIN.CIRCULAR",
+    "PHY.MFP.ALGEBRA"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "kin-040",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A car starts from rest with acceleration 2 m/s² at the moment a truck passes it at a constant 20 m/s. After how long does the car catch the truck?",
+   "options": [
+    {
+     "id": "A",
+     "text": "20 s"
+    },
+    {
+     "id": "B",
+     "text": "10 s",
+     "whyWrong": "At 10 s the car only reaches the truck's speed; it is still behind.",
+     "misconception": "PHY.KIN.M.SUVAT_VARIABLE"
+    },
+    {
+     "id": "C",
+     "text": "40 s",
+     "whyWrong": "Equate the distances: ½ × 2 × t² = 20t gives t = 20 s.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "5 s",
+     "whyWrong": "The car covers only 25 m in 5 s while the truck covers 100 m.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "They meet when both have covered the same distance: ½at² = vt."
+   ],
+   "solution": "t² = 20t, so t = 20 s (the car has then covered 400 m, as has the truck).",
+   "difficulty": 4,
+   "expectedTimeSec": 90,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.KIN.SUVAT",
+    "PHY.KIN.RELATIVE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

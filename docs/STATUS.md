@@ -2,6 +2,17 @@
 
 **Tests on the final build of update 11 (fresh databases):** backend 267/267; browser 52/52; web typecheck; API contract 351/351; design tokens and generated content up to date. (Update 8 also ran: mobile equation parser 3/3, mobile typecheck, Android and iOS bundles; the phone app is not redesigned yet, so these were not re-run.) **Not run:** any phone, real AI, real email, ClamAV or OCR, screen readers. NEETIITPro is still **not ready to launch** for the reasons under "What only people, accounts or devices can do now".
 
+## Learning engine, part 1 (26 Dec): find the gaps, fix them, learn from mistakes
+Built for one purpose: help a student who works hard but "doesn't get" physics find exactly what is missing and fix it.
+- **Maths for Physics** (new foundation chapter): rearranging formulas, trigonometry, vectors, components, dot and cross products, graphs, differentiation, integration, approximations. Taught from zero with analogies, worked examples and common mistakes; 36 questions.
+- **Kinematics, learn from scratch:** a concept-builder lesson (motion described, acceleration and its sign, graphs, the equations and where they come from, free fall, relative velocity, projectiles, circular motion, with the projectile simulation) and 40 questions.
+- **Every question is tagged** with the skills it tests, and every wrong option with the misconception it reveals (25 skills and misconceptions so far). Every number in every answer key is recomputed by the build (`calc:` lines); a wrong key, a wrong value or a wrong option equal to the answer stops the build.
+- **Find my gaps:** a short check per chapter (questions spread over all skills, "I don't know" allowed), then **My gaps**: misconceptions shown more than once first, then weak skills, each with the right idea, a link to the exact lesson section and skill-only practice. Fixed misconceptions disappear once the same questions are answered correctly.
+- **Mistake journal** (the error notebook, now with more): one tap under a wrong answer names the cause; the journal shows open, logged this week, fixed this week, the pattern and what to do about it; **Redo my mistakes** serves open mistakes until each is answered correctly, which marks it fixed.
+- Parents can see the diagnosis when the student shares progress (`/parent/children/{id}/diagnosis`).
+- Also fixed: the AI switch on the dashboard flicked back for a moment after being turned on; free-text doubts that share only two everyday words with a lesson are no longer treated as on-topic.
+- Tested: backend 273/273 (LearningEngineIT 4, SourceMonitorIT 2 new), browser 54/54 (learning-engine spec: full diagnostic run, gaps report, one-tap cause, journal, redo). Not yet done: the other physics chapters, chemistry and biology builders, the parent screen for the diagnosis, the step-by-step tutor mode.
+
 ## Fix (25 Dec): source monitor "Could not fetch"
 - Two official documents had moved (HTTP 404): the NEET (UG) 2026 syllabus now points at the NTA-hosted copy of the same NMC notice, and the JEE (Advanced) 2026 brochure at `IBEnglish_2026_1.pdf`. The seed now updates a source's address in existing databases.
 - The coaching site answered 503 to the monitor's robot name: requests now use ordinary browser headers (still naming the monitor), HTTP/1.1, and three tries for busy servers (429/502/503/504). Messages say what happened (moved, refused, busy) instead of `IllegalStateException`.

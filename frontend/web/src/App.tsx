@@ -4,7 +4,7 @@ import { get } from "./api";
 import { AuthProvider, useAuth } from "./auth";
 import { ROLE_NAME } from "./api";
 import { Link, match, navigate, usePath } from "./router";
-import { Bell, BookOpen, Building2, CalendarCheck, ChartColumn, CircleUser, ClipboardList, CreditCard, FileText, GraduationCap, HeartHandshake, LayoutDashboard, LifeBuoy, ListChecks, ListTree, LogOut, Megaphone, MessageCircleQuestion, MessagesSquare, NotebookPen, PenTool, Presentation, Rocket, School, Search, Settings, ShieldCheck, Sparkles, Target, Users, Video, Wallet, Wrench } from "lucide-react";
+import { Bell, BookOpen, Building2, CalendarCheck, ChartColumn, CircleUser, ClipboardList, CreditCard, FileText, GraduationCap, HeartHandshake, LayoutDashboard, LifeBuoy, ListChecks, ListTree, LogOut, Stethoscope, Megaphone, MessageCircleQuestion, MessagesSquare, NotebookPen, PenTool, Presentation, Rocket, School, Search, Settings, ShieldCheck, Sparkles, Target, Users, Video, Wallet, Wrench } from "lucide-react";
 import { Logo } from "./components/Brand";
 import { Loading } from "./components/ui";
 import { LessonPage, LessonsPage } from "./pages/Lessons";
@@ -12,6 +12,8 @@ import { PracticePage } from "./pages/Practice";
 import { AttemptPage, TestsPage } from "./pages/Tests";
 import { CurriculumPage, FamilyPage } from "./pages/Other";
 import { DashboardPage, LandingPage, LoginPage } from "./pages/Home";
+const GapsPage = lazy(() => import("./pages/Gaps").then((m) => ({ default: m.GapsPage })));
+const DiagnosePage = lazy(() => import("./pages/Gaps").then((m) => ({ default: m.DiagnosePage })));
 const SyllabusPage = lazy(() => import("./pages/Syllabus").then((m) => ({ default: m.SyllabusPage })));
 const SettingsPage = lazy(() => import("./pages/Settings").then((m) => ({ default: m.SettingsPage })));
 const TeacherPage = lazy(() => import("./pages/Teacher").then((m) => ({ default: m.TeacherPage })));
@@ -37,6 +39,7 @@ const NAV: NavItem[] = [
   { to: "/", label: "nav.dashboard", roles: ["STUDENT"], icon: I(LayoutDashboard), group: "navg.learn" },
   { to: "/plan", label: "nav.plan", roles: ["STUDENT"], icon: I(CalendarCheck), group: "navg.learn" },
   { to: "/syllabus", label: "nav.syllabus", roles: ["STUDENT", "TEACHER", "PARENT", ...CONTENT], icon: I(ListChecks), group: "navg.learn" },
+  { to: "/gaps", label: "nav.gaps", roles: ["STUDENT"], icon: I(Stethoscope), group: "navg.learn" },
   { to: "/lessons", label: "nav.lessons", roles: ["STUDENT", "TEACHER", "PARENT", ...CONTENT], icon: I(BookOpen), group: "navg.learn" },
   { to: "/practice", label: "nav.practice", roles: ["STUDENT"], icon: I(Target), group: "navg.learn" },
   { to: "/tests", label: "nav.tests", roles: ["STUDENT"], icon: I(ClipboardList), group: "navg.learn" },
@@ -157,6 +160,9 @@ function Routes({ path }: { path: string }) {
   if (path.startsWith("/studio")) return ["CONTENT_AUTHOR", "CONTENT_REVIEWER", "CONTENT_APPROVER"].some(has) ? <Suspense fallback={<Loading what={tx("app.loadingStudio")} />}><StudioPage /></Suspense> : <Denied />;
   if (path.startsWith("/curriculum")) return <CurriculumPage />;
   if (path.startsWith("/syllabus")) return <SyllabusPage />;
+  if (path === "/gaps") return <GapsPage />;
+  if (path.startsWith("/diagnose/")) return <DiagnosePage concept={decodeURIComponent(path.slice("/diagnose/".length))} />;
+  if (path === "/mistakes") return <Redirect to="/notebook" />;
   if ((m = match("/billing/sandbox/:id", path))) return has("STUDENT") || has("PARENT") ? <SandboxCheckoutPage orderId={m.id} /> : <Denied />;
   if (path.startsWith("/billing")) return has("STUDENT") || has("PARENT") ? <BillingPage /> : <Denied />;
   if (path.startsWith("/finance")) return has("INSTITUTE_ADMIN") ? <AdminBillingPage /> : <Denied />;
@@ -175,6 +181,8 @@ const Landing = () => {
   const { me } = useAuth(); const { t } = useI18n();
   return <div className="page"><h1>{t("page.welcome", { name: me?.displayName ?? "" })}</h1><p className="lede">{t("page.welcomeLede")}</p></div>;
 };
+
+function Redirect({ to }: { to: string }) { useEffect(() => { navigate(to); }, [to]); return null; }
 
 function ToHome() { useEffect(() => navigate("/"), []); return <Loading what={tx("app.starting")} />; }
 

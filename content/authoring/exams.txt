@@ -7,7 +7,7 @@
 
 @profile NEET_UG-2026 | NU26 | SRC-NEET-2026-NMC | neet_ug_2026.json | Complete unit, chapter and topic map of the NMC NEET-UG 2026 syllabus (20 Physics, 20 Chemistry, 10 Biology units). Unit titles as in the official document; topic wording paraphrased. Pending subject-expert check against the official PDF.
 # PHYSICS
-U Physics and Measurement = PHY.U.MEASURE
+U Physics and Measurement = PHY.U.MEASURE + PHY.U.MFP
 U Kinematics = PHY.U.KINEMATICS + PHY.KIN.MOTION_1D + PHY.KIN.PROJECTILE
 U Laws of Motion = PHY.U.LAWS_MOTION
 U Work, Energy and Power = PHY.U.WORK_ENERGY
@@ -94,7 +94,7 @@ U Ecology and Environment
 
 @profile JEE_MAIN_P1-2026 | JM26 | SRC-JEEMAIN-2026-IB | jee_main_2026.json | Complete unit and topic map of the NTA JEE Main Paper 1 syllabus (20 Physics, 20 Chemistry, 14 Mathematics units), the same in the 2026 and 2027 bulletins as reported. Unit titles as in the official document; topic wording paraphrased. Pending subject-expert check against the official PDF.
 # PHYSICS
-U Units and Measurements = PHY.U.MEASURE
+U Units and Measurements = PHY.U.MEASURE + PHY.U.MFP
 U Kinematics = PHY.U.KINEMATICS + PHY.KIN.MOTION_1D + PHY.KIN.PROJECTILE
 U Laws of Motion = PHY.U.LAWS_MOTION
 U Work, Energy and Power = PHY.U.WORK_ENERGY
@@ -154,7 +154,7 @@ U Trigonometry = MAT.U.TRIGONOMETRY + MATH.TRIG.RATIOS
 @profile JEE_ADVANCED-2026 | JA26 | SRC-JEEADV-2026-IB | jee_advanced_2026.json | Complete topic map of the JEE (Advanced) 2026 syllabus (IIT Roorkee), grouped under the official headings. Topic wording paraphrased. Pending subject-expert check against the official PDF.
 # PHYSICS
 U General
-  C Units, dimensions and errors = PHY.U.MEASURE; topics: units and dimensions; dimensional analysis; least count; significant figures; methods of measurement and error analysis
+  C Units, dimensions and errors = PHY.U.MEASURE + PHY.U.MFP; topics: units and dimensions; dimensional analysis; least count; significant figures; methods of measurement and error analysis
   C Experiments = PHY.U.EXPERIMENTS; topics: experiments on vernier calipers and screw gauge; simple pendulum; Young's modulus by Searle's method; specific heat of a liquid by calorimetry; focal length of a concave mirror and a convex lens by the u-v method; speed of sound by a resonance column; verification of Ohm's law with a voltmeter and ammeter; specific resistance of a wire with a metre bridge and a post office box
 U Mechanics
   C Kinematics = PHY.U.KINEMATICS + PHY.KIN.MOTION_1D + PHY.KIN.PROJECTILE; topics: kinematics in one and two dimensions (Cartesian coordinates only); projectiles; uniform circular motion; relative velocity

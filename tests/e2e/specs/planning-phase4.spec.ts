@@ -53,16 +53,16 @@ test("error notebook: the student's own cause is separate from the suggestion", 
   const status = await page.evaluate(async (opt) => (await fetch("/api/v1/practice/answer", { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ questionId: "q-phy-04", clientEventId: crypto.randomUUID(), answer: { selected: [opt] }, confidence: "HIGH", hintsUsed: 0, timeMs: 9000 }) })).status, wrong);
   expect(status).toBe(200);
-  await page.getByRole("link", { name: "Error notebook" }).click();
-  await expect(page.getByRole("heading", { name: "Error notebook" })).toBeVisible();
+  await page.getByRole("link", { name: "Mistake journal" }).click();
+  await expect(page.getByRole("heading", { name: "Mistake journal" })).toBeVisible();
   const entry = page.locator("li", { hasText: stem });
   await expect(entry).toContainText("you were sure");
   await expect(entry.getByLabel(/suggested: I believed something wrong/)).toBeVisible();
-  await expect(page.getByText(/Your pattern/)).toHaveCount(0); // suggestions are not counted
+  await expect(page.getByText(/Tap why each open mistake happened/)).toBeVisible(); // suggestions are not counted in the pattern
   await entry.getByLabel(/Why did it go wrong/).selectOption("READING");
   await entry.getByLabel("Note to yourself").fill("Missed a word in the question");
   await entry.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(page.getByText(/Your pattern: Misread the question: 1/)).toBeVisible();
+  await expect(page.getByText(/Most of your open mistakes are 'misread the question' mistakes/)).toBeVisible();
   await scan(page, "notebook page");
   await entry.getByRole("button", { name: "Mark reviewed" }).click();
   await expect(entry.getByText("Reviewed", { exact: true })).toBeVisible();

@@ -132,6 +132,15 @@ export function LessonPage({ id }: { id: string }) {
   const [hlTick, setHlTick] = useState(0);
 
   useEffect(() => { if (lesson && !lesson.progress) post(`/lessons/${id}/progress`, { status: "OPENED" }).catch(() => undefined); }, [lesson, id]);
+  // links from the gaps report point at a section (#section-id): open the deep view if needed and scroll there
+  useEffect(() => {
+    const target = decodeURIComponent(location.hash.slice(1));
+    if (!lesson || !target) return;
+    const sec = lesson.body.sections.find((x) => x.id === target);
+    if (sec && !sec.modes.includes(mode)) { setMode(sec.modes.includes("standard") ? "standard" : sec.modes[0] as Mode); return; }
+    const el = document.querySelector(`[data-section="${CSS.escape(target)}"]`)?.closest("section");
+    if (el) { el.scrollIntoView({ block: "start" }); (el.querySelector("h2") as HTMLElement | null)?.focus?.(); }
+  }, [lesson, mode]);
 
   if (error) return <ErrorNote error={error} />;
   if (!lesson) return <Loading what={t("common.loading")} />;
@@ -156,7 +165,7 @@ export function LessonPage({ id }: { id: string }) {
         <DemoTag status={lesson.academicStatus} provenance={lesson.provenance} /> <span>{t("lessons.version", { n: lesson.version })}</span> <span>{lesson.authorLabel}</span>
       </div>
       {lesson.academicStatus !== "HUMAN_REVIEWED" ? (
-        <div className="notice warn"><p>{lesson.provenance === "AI_DRAFT" ? t("lessons.aiDraftWarning") : t("lessons.demoWarning")}</p></div>
+        <div className="notice warn"><p>{lesson.provenance === "AI_DRAFT" ? ((lesson.body as { kind?: string; authorNote?: string }).kind === "BUILDER" ? (lesson.body as { authorNote?: string }).authorNote : t("lessons.aiDraftWarning")) : t("lessons.demoWarning")}</p></div>
       ) : null}
 
       <div className="row">

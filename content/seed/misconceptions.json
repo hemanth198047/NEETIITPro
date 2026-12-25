@@ -1,0 +1,227 @@
+[
+ {
+  "code": "PHY.MFP.M.POWER10",
+  "concept": "PHY.U.MFP",
+  "skill": "PHY.MFP.ALGEBRA",
+  "title": "Converts squared or cubed units with the plain factor (1 cm² = 10⁻² m²)",
+  "fix": "Square or cube the conversion factor too: 1 cm = 10⁻² m, so 1 cm² = 10⁻⁴ m² and 1 cm³ = 10⁻⁶ m³.",
+  "lesson": "learn-phy-mfp",
+  "section": "algebra"
+ },
+ {
+  "code": "PHY.MFP.M.REARRANGE",
+  "concept": "PHY.U.MFP",
+  "skill": "PHY.MFP.ALGEBRA",
+  "title": "Moves a quantity across the equals sign without inverting the operation",
+  "fix": "Undo operations in reverse order: what multiplies on one side divides on the other; a square becomes a square root.",
+  "lesson": "learn-phy-mfp",
+  "section": "algebra"
+ },
+ {
+  "code": "PHY.MFP.M.TRIG_VALUES",
+  "concept": "PHY.U.MFP",
+  "skill": "PHY.MFP.TRIG",
+  "title": "Mixes up the standard values (for example sin 30° = √3/2)",
+  "fix": "sin 30° = cos 60° = 1/2 and sin 60° = cos 30° = √3/2 ≈ 0.87; sine grows from 0 to 1 as the angle grows from 0° to 90°.",
+  "lesson": "learn-phy-mfp",
+  "section": "trig"
+ },
+ {
+  "code": "PHY.MFP.M.DEG_RAD",
+  "concept": "PHY.U.MFP",
+  "skill": "PHY.MFP.TRIG",
+  "title": "Mixes degrees and radians",
+  "fix": "π rad = 180°. Small-angle rules (sin θ ≈ θ) and ω = θ/t need radians.",
+  "lesson": "learn-phy-mfp",
+  "section": "trig"
+ },
+ {
+  "code": "PHY.MFP.M.VEC_AS_NUMBERS",
+  "concept": "PHY.U.MFP",
+  "skill": "PHY.MFP.VEC_ADD",
+  "title": "Adds vector magnitudes like ordinary numbers, ignoring direction",
+  "fix": "Magnitudes add directly only when vectors point the same way; otherwise R = √(A² + B² + 2AB cos θ).",
+  "lesson": "learn-phy-mfp",
+  "section": "vectors"
+ },
+ {
+  "code": "PHY.MFP.M.RESULTANT_RANGE",
+  "concept": "PHY.U.MFP",
+  "skill": "PHY.MFP.VEC_ADD",
+  "title": "Thinks a resultant can be bigger than A + B or smaller than the difference of the magnitudes",
+  "fix": "The resultant of two vectors always lies between the difference of their sizes (A − B, larger minus smaller) and their sum A + B.",
+  "lesson": "learn-phy-mfp",
+  "section": "vectors"
+ },
+ {
+  "code": "PHY.MFP.M.COMP_SWAP",
+  "concept": "PHY.U.MFP",
+  "skill": "PHY.MFP.VEC_COMP",
+  "title": "Uses sine for the component next to the angle (swaps sine and cosine)",
+  "fix": "The component along the side next to the angle uses cos θ; the component opposite the angle uses sin θ.",
+  "lesson": "learn-phy-mfp",
+  "section": "components"
+ },
+ {
+  "code": "PHY.MFP.M.DOT_CROSS",
+  "concept": "PHY.U.MFP",
+  "skill": "PHY.MFP.VEC_PRODUCT",
+  "title": "Confuses the dot product with the cross product",
+  "fix": "A·B = AB cos θ is a number, largest when parallel; the cross product has size AB sin θ, is a vector, and is largest when perpendicular.",
+  "lesson": "learn-phy-mfp",
+  "section": "products"
+ },
+ {
+  "code": "PHY.MFP.M.VALUE_NOT_SLOPE",
+  "concept": "PHY.U.MFP",
+  "skill": "PHY.MFP.GRAPHS",
+  "title": "Reads the height of a graph when the question needs its slope",
+  "fix": "Ask what the slope means: on a position-time graph the slope is velocity, not the position itself.",
+  "lesson": "learn-phy-mfp",
+  "section": "graphs"
+ },
+ {
+  "code": "PHY.MFP.M.AREA_SIGN",
+  "concept": "PHY.U.MFP",
+  "skill": "PHY.MFP.GRAPHS",
+  "title": "Counts area below the time axis as positive",
+  "fix": "Area below the axis is negative (for example negative displacement); for distance add the sizes.",
+  "lesson": "learn-phy-mfp",
+  "section": "graphs"
+ },
+ {
+  "code": "PHY.MFP.M.POWER_RULE",
+  "concept": "PHY.U.MFP",
+  "skill": "PHY.MFP.DIFF",
+  "title": "Differentiates xⁿ as xⁿ⁻¹, dropping the factor n",
+  "fix": "d(xⁿ)/dx = n xⁿ⁻¹: bring the power down, then reduce it by one.",
+  "lesson": "learn-phy-mfp",
+  "section": "diff"
+ },
+ {
+  "code": "PHY.MFP.M.INT_RULE",
+  "concept": "PHY.U.MFP",
+  "skill": "PHY.MFP.INT",
+  "title": "Integrates xⁿ as xⁿ⁺¹, forgetting to divide by n + 1",
+  "fix": "∫xⁿ dx = xⁿ⁺¹/(n + 1) + C: raise the power by one, then divide by the new power.",
+  "lesson": "learn-phy-mfp",
+  "section": "integ"
+ },
+ {
+  "code": "PHY.MFP.M.APPROX_SIGN",
+  "concept": "PHY.U.MFP",
+  "skill": "PHY.MFP.APPROX",
+  "title": "Uses (1 + x)ⁿ ≈ 1 + x, dropping n, or gets the sign wrong for negative powers",
+  "fix": "(1 + x)ⁿ ≈ 1 + nx for small x, including negative and fractional n: (1 + x)⁻² ≈ 1 − 2x.",
+  "lesson": "learn-phy-mfp",
+  "section": "approx"
+ },
+ {
+  "code": "PHY.KIN.M.DIST_DISP",
+  "concept": "PHY.U.KINEMATICS",
+  "skill": "PHY.KIN.DISP",
+  "title": "Treats distance and displacement as the same thing",
+  "fix": "Displacement is the straight-line change in position with direction; after a round trip it is zero although the distance is not.",
+  "lesson": "learn-phy-kinematics",
+  "section": "describe"
+ },
+ {
+  "code": "PHY.KIN.M.AVG_MEAN",
+  "concept": "PHY.U.KINEMATICS",
+  "skill": "PHY.KIN.DISP",
+  "title": "Takes average speed as the plain mean of the speeds",
+  "fix": "Average speed = total distance / total time. For equal distances at v₁ and v₂ it is 2v₁v₂/(v₁ + v₂), not (v₁ + v₂)/2.",
+  "lesson": "learn-phy-kinematics",
+  "section": "describe"
+ },
+ {
+  "code": "PHY.KIN.M.NEG_SLOWING",
+  "concept": "PHY.U.KINEMATICS",
+  "skill": "PHY.KIN.ACCEL",
+  "title": "Thinks negative acceleration always means slowing down",
+  "fix": "A body slows down only when acceleration and velocity point opposite ways. Negative acceleration with negative velocity means speeding up.",
+  "lesson": "learn-phy-kinematics",
+  "section": "accel"
+ },
+ {
+  "code": "PHY.KIN.M.ZERO_V_ZERO_A",
+  "concept": "PHY.U.KINEMATICS",
+  "skill": "PHY.KIN.ACCEL",
+  "title": "Thinks zero velocity means zero acceleration",
+  "fix": "At the top of a vertical throw the velocity is zero for an instant but the acceleration is still g downward; that is why the ball comes back.",
+  "lesson": "learn-phy-kinematics",
+  "section": "accel"
+ },
+ {
+  "code": "PHY.KIN.M.SUVAT_VARIABLE",
+  "concept": "PHY.U.KINEMATICS",
+  "skill": "PHY.KIN.SUVAT",
+  "title": "Uses the equations of motion when acceleration is not constant",
+  "fix": "v = u + at and the others hold only for constant acceleration; otherwise use v = dx/dt, a = dv/dt and integrate.",
+  "lesson": "learn-phy-kinematics",
+  "section": "equations"
+ },
+ {
+  "code": "PHY.KIN.M.NTH_SECOND",
+  "concept": "PHY.U.KINEMATICS",
+  "skill": "PHY.KIN.SUVAT",
+  "title": "Confuses the distance in the nth second with the distance in n seconds",
+  "fix": "Distance in the nth second = u + a(2n − 1)/2: the distance in n seconds minus the distance in (n − 1) seconds.",
+  "lesson": "learn-phy-kinematics",
+  "section": "equations"
+ },
+ {
+  "code": "PHY.KIN.M.SIGNS",
+  "concept": "PHY.U.KINEMATICS",
+  "skill": "PHY.KIN.FREEFALL",
+  "title": "Mixes sign conventions (for example takes up as positive and g as +10)",
+  "fix": "Choose one positive direction and keep it: with up positive, a = −g, and a point below the start has negative displacement.",
+  "lesson": "learn-phy-kinematics",
+  "section": "freefall"
+ },
+ {
+  "code": "PHY.KIN.M.HEAVY_FASTER",
+  "concept": "PHY.U.KINEMATICS",
+  "skill": "PHY.KIN.FREEFALL",
+  "title": "Thinks heavier bodies fall faster",
+  "fix": "Without air resistance every body falls with the same acceleration g, whatever its mass.",
+  "lesson": "learn-phy-kinematics",
+  "section": "freefall"
+ },
+ {
+  "code": "PHY.KIN.M.REL_SIGN",
+  "concept": "PHY.U.KINEMATICS",
+  "skill": "PHY.KIN.RELATIVE",
+  "title": "Adds velocities when they should be subtracted (or the reverse)",
+  "fix": "v_AB = v_A − v_B as vectors: same direction gives the difference of speeds, opposite directions the sum.",
+  "lesson": "learn-phy-kinematics",
+  "section": "relative"
+ },
+ {
+  "code": "PHY.KIN.M.TOP_V_ZERO",
+  "concept": "PHY.U.KINEMATICS",
+  "skill": "PHY.KIN.PROJECTILE",
+  "title": "Thinks a projectile's velocity is zero at the top",
+  "fix": "Only the vertical part is zero at the top; the horizontal part u cos θ never changes.",
+  "lesson": "learn-phy-kinematics",
+  "section": "projectile"
+ },
+ {
+  "code": "PHY.KIN.M.HORIZ_CHANGES",
+  "concept": "PHY.U.KINEMATICS",
+  "skill": "PHY.KIN.PROJECTILE",
+  "title": "Thinks the horizontal velocity of a projectile changes",
+  "fix": "With no air resistance there is no horizontal force, so the horizontal velocity stays u cos θ throughout.",
+  "lesson": "learn-phy-kinematics",
+  "section": "projectile"
+ },
+ {
+  "code": "PHY.KIN.M.CIRC_NO_ACCEL",
+  "concept": "PHY.U.KINEMATICS",
+  "skill": "PHY.KIN.CIRCULAR",
+  "title": "Thinks uniform circular motion has no acceleration",
+  "fix": "The speed is constant but the direction changes, so there is an acceleration v²/r towards the centre.",
+  "lesson": "learn-phy-kinematics",
+  "section": "circular"
+ }
+]

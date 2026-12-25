@@ -126,18 +126,20 @@ export function SyllabusPage() {
 
 function ChapterBlock({ c, single, needle }: { c: Chapter; single: boolean; needle: string }) {
   const { t } = useI18n();
-  const notes = c.lessons[0];
-  const more = c.lessons.slice(1);
+  const learn = c.lessons.find((l) => l.id.startsWith("learn-"));
+  const notes = c.lessons.find((l) => l.id.startsWith("notes-"));
+  const more = c.lessons.filter((l) => l !== learn && l !== notes);
+  const done = (l?: LessonRow) => !!l?.progress && DONE.has(l.progress);
   return (
     <div className="chapter">
       <div className="chapter-head">
         {!single ? <h3>{c.node.title}</h3> : null}
-        {notes ? (
-          <span className="row" style={{ gap: ".4rem" }}>
-            <Link className="btn sm" to={`/lessons/${notes.id}`}>{notes.progress && DONE.has(notes.progress) ? t("syl.reviseNotes") : t("syl.readNotes")}</Link>
-            <DemoTag status={notes.academicStatus} provenance={notes.provenance} />
-          </span>
-        ) : <span className="small muted">{t("syl.noNotes")}</span>}
+        <span className="row" style={{ gap: ".4rem" }}>
+          {learn ? <Link className="btn sm" to={`/lessons/${learn.id}`}>{done(learn) ? t("syl.reviseLearn") : t("syl.learn")}</Link> : null}
+          {notes ? <Link className={"btn sm" + (learn ? " quiet" : "")} to={`/lessons/${notes.id}`}>{done(notes) ? t("syl.reviseNotes") : t("syl.readNotes")}</Link> : null}
+          {learn ? <Link className="btn quiet sm" to={`/diagnose/${encodeURIComponent(learn.conceptCode)}`}>{t("syl.findGaps")}</Link> : null}
+          {learn || notes ? <DemoTag status={(learn ?? notes)!.academicStatus} provenance={(learn ?? notes)!.provenance} /> : <span className="small muted">{t("syl.noNotes")}</span>}
+        </span>
       </div>
       <ul className="topic-list">
         {c.topics.map((x) => <li key={x.id} className={needle && x.title.toLowerCase().includes(needle) ? "hit" : undefined}>{x.title}</li>)}

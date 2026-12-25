@@ -49,7 +49,12 @@ public final class Retriever {
   }
 
   /** Passages ranked for the query; those below the relevance floor are dropped so an unrelated question retrieves nothing and the answer abstains. */
-  public static List<Passage> search(List<Passage> corpus, String query, int k, double minScore) {
+  public static List<Passage> search(List<Passage> corpus, String query, int k, double minScore) { return search(corpus, query, k, minScore, 0); }
+
+  /** minCoverage: share of the query's distinct words a passage must contain (free-text doubts use 0.3, so two everyday words such as
+   *  "next" and "runs" in an eight-word cricket question do not make it look like physics). The tutor passes the question stem as well,
+   *  so it keeps 0. */
+  public static List<Passage> search(List<Passage> corpus, String query, int k, double minScore, double minCoverage) {
     List<String> q = tokens(query); if (q.isEmpty() || corpus.isEmpty()) return List.of();
     Map<String, Integer> df = new HashMap<>(); List<Set<String>> sets = new ArrayList<>();
     for (Passage p : corpus) { Set<String> s = new HashSet<>(tokens(p.text() + " " + p.title())); sets.add(s); for (String w : s) df.merge(w, 1, Integer::sum); }
@@ -57,7 +62,8 @@ public final class Retriever {
     for (int i = 0; i < corpus.size(); i++) {
       List<String> pt = tokens(corpus.get(i).text() + " " + corpus.get(i).title()); double score = 0; int matched = 0;
       for (String w : new HashSet<>(q)) { if (!sets.get(i).contains(w)) continue; matched++; long tf = pt.stream().filter(w::equals).count(); score += Math.log(1 + (double) corpus.size() / (1 + df.getOrDefault(w, 0))) * Math.min(tf, 3); }
-      if (score >= minScore && (matched >= 2 || new HashSet<>(q).size() < 2)) scored.add(Map.entry(corpus.get(i), score));
+      int distinct = new HashSet<>(q).size();
+      if (score >= minScore && (matched >= 2 || distinct < 2) && matched >= minCoverage * distinct) scored.add(Map.entry(corpus.get(i), score));
     }
     scored.sort((a, b) -> Double.compare(b.getValue(), a.getValue()));
     List<Passage> out = new ArrayList<>(); for (var e : scored) { if (out.size() >= k) break; out.add(e.getKey()); }

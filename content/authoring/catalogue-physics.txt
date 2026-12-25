@@ -1,0 +1,52 @@
+# Skills and misconceptions for physics. A question names the skills it tests; each wrong option can name the misconception it reveals.
+# The diagnostic turns a student's wrong answers into "fix these first", pointing at the lesson section that teaches the fix.
+
+@concept PHY.U.MFP | PHYSICS | Maths for Physics: the tools you need
+
+# ---------- Maths for physics
+@skill PHY.MFP.ALGEBRA | PHY.U.MFP | Rearranging formulas, powers of ten and unit conversion | learn-phy-mfp#algebra
+@skill PHY.MFP.TRIG | PHY.U.MFP | Sine, cosine and tangent in right triangles; standard angle values | learn-phy-mfp#trig
+@skill PHY.MFP.VEC_ADD | PHY.U.MFP | Adding vectors: triangle law and the resultant formula | learn-phy-mfp#vectors
+@skill PHY.MFP.VEC_COMP | PHY.U.MFP | Resolving a vector into components | learn-phy-mfp#components
+@skill PHY.MFP.VEC_PRODUCT | PHY.U.MFP | Dot and cross products | learn-phy-mfp#products
+@skill PHY.MFP.GRAPHS | PHY.U.MFP | Reading graphs: value, slope and area | learn-phy-mfp#graphs
+@skill PHY.MFP.DIFF | PHY.U.MFP | Differentiation as rate of change | learn-phy-mfp#diff
+@skill PHY.MFP.INT | PHY.U.MFP | Integration as adding up (area under a curve) | learn-phy-mfp#integ
+@skill PHY.MFP.APPROX | PHY.U.MFP | Approximations: small angles and (1 + x)ⁿ | learn-phy-mfp#approx
+
+@misc PHY.MFP.M.POWER10 | PHY.U.MFP | PHY.MFP.ALGEBRA | Converts squared or cubed units with the plain factor (1 cm² = 10⁻² m²) | Square or cube the conversion factor too: 1 cm = 10⁻² m, so 1 cm² = 10⁻⁴ m² and 1 cm³ = 10⁻⁶ m³. | learn-phy-mfp#algebra
+@misc PHY.MFP.M.REARRANGE | PHY.U.MFP | PHY.MFP.ALGEBRA | Moves a quantity across the equals sign without inverting the operation | Undo operations in reverse order: what multiplies on one side divides on the other; a square becomes a square root. | learn-phy-mfp#algebra
+@misc PHY.MFP.M.TRIG_VALUES | PHY.U.MFP | PHY.MFP.TRIG | Mixes up the standard values (for example sin 30° = √3/2) | sin 30° = cos 60° = 1/2 and sin 60° = cos 30° = √3/2 ≈ 0.87; sine grows from 0 to 1 as the angle grows from 0° to 90°. | learn-phy-mfp#trig
+@misc PHY.MFP.M.DEG_RAD | PHY.U.MFP | PHY.MFP.TRIG | Mixes degrees and radians | π rad = 180°. Small-angle rules (sin θ ≈ θ) and ω = θ/t need radians. | learn-phy-mfp#trig
+@misc PHY.MFP.M.VEC_AS_NUMBERS | PHY.U.MFP | PHY.MFP.VEC_ADD | Adds vector magnitudes like ordinary numbers, ignoring direction | Magnitudes add directly only when vectors point the same way; otherwise R = √(A² + B² + 2AB cos θ). | learn-phy-mfp#vectors
+@misc PHY.MFP.M.RESULTANT_RANGE | PHY.U.MFP | PHY.MFP.VEC_ADD | Thinks a resultant can be bigger than A + B or smaller than the difference of the magnitudes | The resultant of two vectors always lies between the difference of their sizes (A − B, larger minus smaller) and their sum A + B. | learn-phy-mfp#vectors
+@misc PHY.MFP.M.COMP_SWAP | PHY.U.MFP | PHY.MFP.VEC_COMP | Uses sine for the component next to the angle (swaps sine and cosine) | The component along the side next to the angle uses cos θ; the component opposite the angle uses sin θ. | learn-phy-mfp#components
+@misc PHY.MFP.M.DOT_CROSS | PHY.U.MFP | PHY.MFP.VEC_PRODUCT | Confuses the dot product with the cross product | A·B = AB cos θ is a number, largest when parallel; the cross product has size AB sin θ, is a vector, and is largest when perpendicular. | learn-phy-mfp#products
+@misc PHY.MFP.M.VALUE_NOT_SLOPE | PHY.U.MFP | PHY.MFP.GRAPHS | Reads the height of a graph when the question needs its slope | Ask what the slope means: on a position-time graph the slope is velocity, not the position itself. | learn-phy-mfp#graphs
+@misc PHY.MFP.M.AREA_SIGN | PHY.U.MFP | PHY.MFP.GRAPHS | Counts area below the time axis as positive | Area below the axis is negative (for example negative displacement); for distance add the sizes. | learn-phy-mfp#graphs
+@misc PHY.MFP.M.POWER_RULE | PHY.U.MFP | PHY.MFP.DIFF | Differentiates xⁿ as xⁿ⁻¹, dropping the factor n | d(xⁿ)/dx = n xⁿ⁻¹: bring the power down, then reduce it by one. | learn-phy-mfp#diff
+@misc PHY.MFP.M.INT_RULE | PHY.U.MFP | PHY.MFP.INT | Integrates xⁿ as xⁿ⁺¹, forgetting to divide by n + 1 | ∫xⁿ dx = xⁿ⁺¹/(n + 1) + C: raise the power by one, then divide by the new power. | learn-phy-mfp#integ
+@misc PHY.MFP.M.APPROX_SIGN | PHY.U.MFP | PHY.MFP.APPROX | Uses (1 + x)ⁿ ≈ 1 + x, dropping n, or gets the sign wrong for negative powers | (1 + x)ⁿ ≈ 1 + nx for small x, including negative and fractional n: (1 + x)⁻² ≈ 1 − 2x. | learn-phy-mfp#approx
+
+# ---------- Kinematics
+@skill PHY.KIN.DISP | PHY.U.KINEMATICS | Distance and displacement, speed and velocity, averages | learn-phy-kinematics#describe
+@skill PHY.KIN.ACCEL | PHY.U.KINEMATICS | What acceleration means, and its sign | learn-phy-kinematics#accel
+@skill PHY.KIN.GRAPHS | PHY.U.KINEMATICS | Position-time and velocity-time graphs | learn-phy-kinematics#graphs
+@skill PHY.KIN.SUVAT | PHY.U.KINEMATICS | Equations of motion for constant acceleration | learn-phy-kinematics#equations
+@skill PHY.KIN.FREEFALL | PHY.U.KINEMATICS | Vertical motion under gravity | learn-phy-kinematics#freefall
+@skill PHY.KIN.RELATIVE | PHY.U.KINEMATICS | Relative velocity | learn-phy-kinematics#relative
+@skill PHY.KIN.PROJECTILE | PHY.U.KINEMATICS | Projectile motion | learn-phy-kinematics#projectile
+@skill PHY.KIN.CIRCULAR | PHY.U.KINEMATICS | Uniform circular motion | learn-phy-kinematics#circular
+
+@misc PHY.KIN.M.DIST_DISP | PHY.U.KINEMATICS | PHY.KIN.DISP | Treats distance and displacement as the same thing | Displacement is the straight-line change in position with direction; after a round trip it is zero although the distance is not. | learn-phy-kinematics#describe
+@misc PHY.KIN.M.AVG_MEAN | PHY.U.KINEMATICS | PHY.KIN.DISP | Takes average speed as the plain mean of the speeds | Average speed = total distance / total time. For equal distances at v₁ and v₂ it is 2v₁v₂/(v₁ + v₂), not (v₁ + v₂)/2. | learn-phy-kinematics#describe
+@misc PHY.KIN.M.NEG_SLOWING | PHY.U.KINEMATICS | PHY.KIN.ACCEL | Thinks negative acceleration always means slowing down | A body slows down only when acceleration and velocity point opposite ways. Negative acceleration with negative velocity means speeding up. | learn-phy-kinematics#accel
+@misc PHY.KIN.M.ZERO_V_ZERO_A | PHY.U.KINEMATICS | PHY.KIN.ACCEL | Thinks zero velocity means zero acceleration | At the top of a vertical throw the velocity is zero for an instant but the acceleration is still g downward; that is why the ball comes back. | learn-phy-kinematics#accel
+@misc PHY.KIN.M.SUVAT_VARIABLE | PHY.U.KINEMATICS | PHY.KIN.SUVAT | Uses the equations of motion when acceleration is not constant | v = u + at and the others hold only for constant acceleration; otherwise use v = dx/dt, a = dv/dt and integrate. | learn-phy-kinematics#equations
+@misc PHY.KIN.M.NTH_SECOND | PHY.U.KINEMATICS | PHY.KIN.SUVAT | Confuses the distance in the nth second with the distance in n seconds | Distance in the nth second = u + a(2n − 1)/2: the distance in n seconds minus the distance in (n − 1) seconds. | learn-phy-kinematics#equations
+@misc PHY.KIN.M.SIGNS | PHY.U.KINEMATICS | PHY.KIN.FREEFALL | Mixes sign conventions (for example takes up as positive and g as +10) | Choose one positive direction and keep it: with up positive, a = −g, and a point below the start has negative displacement. | learn-phy-kinematics#freefall
+@misc PHY.KIN.M.HEAVY_FASTER | PHY.U.KINEMATICS | PHY.KIN.FREEFALL | Thinks heavier bodies fall faster | Without air resistance every body falls with the same acceleration g, whatever its mass. | learn-phy-kinematics#freefall
+@misc PHY.KIN.M.REL_SIGN | PHY.U.KINEMATICS | PHY.KIN.RELATIVE | Adds velocities when they should be subtracted (or the reverse) | v_AB = v_A − v_B as vectors: same direction gives the difference of speeds, opposite directions the sum. | learn-phy-kinematics#relative
+@misc PHY.KIN.M.TOP_V_ZERO | PHY.U.KINEMATICS | PHY.KIN.PROJECTILE | Thinks a projectile's velocity is zero at the top | Only the vertical part is zero at the top; the horizontal part u cos θ never changes. | learn-phy-kinematics#projectile
+@misc PHY.KIN.M.HORIZ_CHANGES | PHY.U.KINEMATICS | PHY.KIN.PROJECTILE | Thinks the horizontal velocity of a projectile changes | With no air resistance there is no horizontal force, so the horizontal velocity stays u cos θ throughout. | learn-phy-kinematics#projectile
+@misc PHY.KIN.M.CIRC_NO_ACCEL | PHY.U.KINEMATICS | PHY.KIN.CIRCULAR | Thinks uniform circular motion has no acceleration | The speed is constant but the direction changes, so there is an acceleration v²/r towards the centre. | learn-phy-kinematics#circular

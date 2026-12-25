@@ -1,0 +1,457 @@
+# Kinematics, built from scratch. Uses g = 10 m/s² unless a question says otherwise.
+
+=== LEARN learn-phy-kinematics | PHY.U.KINEMATICS | Kinematics: understand motion from scratch | PHYSICS
+## start | What this chapter is really about | quick,standard,deep
+p: Kinematics answers three questions about a moving body: where is it, how fast is its position changing, and how fast is its velocity changing. That is all: position, velocity, acceleration. Every formula in the chapter is one of these three ideas written in symbols.
+p: You do not need forces here (that is the next chapter). You need two maths tools: vectors (to handle direction) and graphs (slope and area). If either feels shaky, do those sections of "Maths for Physics" first.
+analogy: Position is where you are on a road, velocity is what the speedometer shows plus the direction you face, and acceleration is how hard you press the accelerator or the brake.
+
+## describe | Distance, displacement, speed and velocity | quick,standard,deep
+p: Distance is the total length of the path (a number, never negative). Displacement is the straight arrow from start to finish (it has direction, and can be zero).
+p: Speed = distance / time. Velocity = displacement / time, with direction. Average speed and average velocity use the totals for the whole trip, not the mean of the values along the way.
+eq: \bar v_{speed} = \dfrac{\text{total distance}}{\text{total time}},\qquad \bar{\vec v} = \dfrac{\text{total displacement}}{\text{total time}} :: average speed and average velocity
+p: For two equal distances covered at speeds v₁ and v₂, the average speed is 2v₁v₂/(v₁ + v₂), always less than the plain mean, because you spend more time at the slower speed.
+analogy: A runner who completes one lap of a 400 m track in 50 s has run 400 m (distance) but is back where she began (displacement zero). Her average speed is 8 m/s, but her average velocity is zero.
+example: Round trip :: A car goes 60 km to a town at 60 km/h and returns at 40 km/h. Find the average speed for the whole trip. :: Time out = 60/60 = 1 h. || Time back = 60/40 = 1.5 h. || Average speed = 120 km / 2.5 h. :: 48 km/h (not 50)
+mistake: Averaging 60 and 40 to get 50 km/h. :: Divide the total distance by the total time: 120/2.5 = 48 km/h.
+check: Can average speed be zero while the body has moved? Can average velocity? :: Average speed is zero only if the body never moved. Average velocity is zero whenever it ends where it started.
+
+## accel | Acceleration and what its sign means | quick,standard,deep
+p: Acceleration is the rate of change of velocity: a = Δv/Δt. Velocity can change in size (speeding up, slowing down) or in direction (turning), and both need acceleration.
+p: The sign of acceleration alone does not tell you whether a body speeds up or slows down. Compare the directions: same direction as velocity means speeding up; opposite means slowing down.
+list: v positive, a positive: speeding up in the + direction. ;; v positive, a negative: slowing down. ;; v negative, a negative: speeding up in the − direction. ;; v = 0 at an instant, a ≠ 0: momentarily at rest, about to move (the top of a throw).
+analogy: A car reversing faster and faster has negative velocity and negative acceleration, yet it is speeding up.
+mistake: Saying a ball at the top of its flight has zero acceleration because it is momentarily at rest. :: Its acceleration is g downward throughout; that is why it starts falling.
+check: A body has v = −5 m/s and a = −2 m/s². Is it speeding up or slowing down? :: Speeding up: velocity and acceleration point the same way.
+
+## graphs | Reading motion graphs | quick,standard,deep
+p: Position-time (x-t) graph: the slope is velocity. A straight line means constant velocity; a curve bending upward means increasing velocity.
+p: Velocity-time (v-t) graph: the slope is acceleration and the area under it is displacement. A horizontal line means constant velocity; a straight sloping line means constant acceleration.
+list: x-t horizontal: at rest. ;; x-t straight and sloping: constant velocity. ;; v-t horizontal: constant velocity, zero acceleration. ;; v-t crossing the time axis: the body turns back at that instant. ;; Area of a v-t graph below the axis: displacement backwards (negative).
+example: From a v-t graph :: A body starts from rest, accelerates uniformly to 20 m/s in 5 s, runs at 20 m/s for 10 s, then decelerates uniformly to rest in 5 s. Find its acceleration in the first part and the total displacement. :: Acceleration = slope = 20/5 = 4 m/s². || Displacement = area of the trapezium = ½ × 20 × 5 + 20 × 10 + ½ × 20 × 5. || = 50 + 200 + 50. :: 4 m/s²; 300 m
+mistake: Reading the velocity from the height of an x-t graph. :: On an x-t graph, height is position and slope is velocity.
+check: On a v-t graph a line falls from +10 m/s to −10 m/s. What happens at the moment it crosses the axis? :: The velocity is zero for an instant and the body reverses direction.
+
+## equations | The equations of motion, and where they come from | quick,standard,deep
+p: When acceleration is constant, the v-t graph is a straight line. Its slope gives v = u + at, and its area (a trapezium) gives s = ut + ½at². Eliminating t gives v² = u² + 2as. You do not need to memorise them blindly: you can rebuild them from one graph.
+derive: Building the equations from the v-t graph :: The line starts at u and has slope a, so after time t: v = u + at. || The area under it is a rectangle (u × t) plus a triangle (½ × t × at): s = ut + ½at². || Put t = (v − u)/a into the second equation and simplify: v² = u² + 2as. || The distance in the nth second is s(n) − s(n − 1) = u + a(2n − 1)/2.
+eq: v = u + at,\qquad s = ut + \tfrac12at^2,\qquad v^2 = u^2 + 2as,\qquad s_n = u + \tfrac{a}{2}(2n-1) :: the four results for constant acceleration
+p: How to choose: list what you know and what you want (u, v, a, s, t). Each equation leaves out one quantity: pick the one that leaves out the quantity you neither know nor need.
+example: Braking car :: A car moving at 20 m/s brakes with a constant deceleration of 5 m/s². How far does it travel before stopping, and how long does it take? :: Known: u = 20, v = 0, a = −5. || Distance: 0 = 20² + 2(−5)s, so s = 400/10 = 40 m. || Time: 0 = 20 − 5t, so t = 4 s. :: 40 m in 4 s
+example: Distance in a particular second :: A body starts from rest with a = 4 m/s². How far does it go in the 3rd second? :: s₃ = u + a(2n − 1)/2 = 0 + 4 × 5/2. || = 10 m. (Check: s(3) − s(2) = 18 − 8 = 10 m.) :: 10 m
+mistake: Using s = ut + ½at² when the acceleration changes with time. :: The equations need constant acceleration; for a(t) or v(t), differentiate or integrate.
+check: If the stopping distance at 20 m/s is 40 m, what is it at 40 m/s with the same braking? :: s ∝ u² for the same deceleration, so 160 m (four times).
+
+## freefall | Falling and throwing vertically | quick,standard,deep
+p: Near the Earth, without air resistance, every body has the same downward acceleration g ≈ 9.8 m/s² (often 10 m/s² in problems), whatever its mass. A feather falls as fast as a hammer in a vacuum.
+p: Choose a positive direction and keep it. With up positive: a = −g. A ball thrown up at u rises for t = u/g to a height H = u²/2g, and takes the same time to come back, landing with the same speed.
+list: Dropped from rest: v = gt, h = ½gt². ;; Distances in successive equal seconds from rest are in the ratio 1 : 3 : 5 : 7 (Galileo). ;; Thrown up at u: time of flight 2u/g, maximum height u²/2g. ;; At the top: v = 0, a = g downward.
+example: Ball thrown up :: A ball is thrown up at 20 m/s. Find the maximum height and the total time in the air. :: At the top v = 0: 0 = 20² − 2 × 10 × H, so H = 20 m. || Time up = 20/10 = 2 s; time down is the same. || Total time = 4 s. :: 20 m; 4 s
+example: Stone dropped from a tower :: A stone dropped from a tower reaches the ground in 3 s. How high is the tower and how fast does the stone hit the ground? :: h = ½ × 10 × 3² = 45 m. || v = 10 × 3 = 30 m/s. :: 45 m; 30 m/s
+mistake: Taking up as positive but writing a = +10 m/s². :: With up positive, gravity gives a = −10 m/s².
+check: Two balls, of 1 kg and 5 kg, are dropped together from the same height. Which lands first? :: They land together (ignoring air resistance).
+
+## relative | Relative velocity | standard,deep
+p: The velocity of A as seen by B is v_AB = v_A − v_B (as vectors). Two cars moving the same way at 60 and 40 km/h see each other at 20 km/h; moving towards each other, at 100 km/h.
+eq: \vec v_{AB} = \vec v_A - \vec v_B :: velocity of A relative to B
+p: River problems: the boat's velocity relative to the ground is the boat's velocity in still water plus the river's velocity. To cross in the shortest time, point straight across. To cross to the point directly opposite, point upstream so that the downstream drift cancels.
+example: Trains passing :: A train 200 m long at 20 m/s overtakes a train 100 m long moving at 10 m/s on a parallel track. How long does the overtaking take? :: Relative speed = 20 − 10 = 10 m/s. || Distance to cover = 200 + 100 = 300 m. || Time = 300/10 = 30 s. :: 30 s
+example: Crossing a river :: A river 100 m wide flows at 3 m/s. A swimmer can swim at 5 m/s in still water and heads straight across. How long does she take and how far downstream does she land? :: Time depends only on the across component: 100/5 = 20 s. || Drift = 3 × 20 = 60 m downstream. :: 20 s; 60 m downstream
+mistake: Adding the speeds of two cars moving in the same direction. :: Same direction: subtract. Opposite directions: add.
+check: To land directly opposite in the river above, at what angle upstream must she swim? :: sin θ = 3/5, so θ ≈ 37° upstream from the straight-across line.
+
+## projectile | Projectile motion | quick,standard,deep
+p: A projectile is two independent motions sharing one clock: horizontally, constant velocity u cos θ (no horizontal force); vertically, uniformly accelerated motion with a = −g starting at u sin θ.
+eq: T = \dfrac{2u\sin\theta}{g},\qquad H = \dfrac{u^2\sin^2\theta}{2g},\qquad R = \dfrac{u^2\sin2\theta}{g},\qquad y = x\tan\theta - \dfrac{gx^2}{2u^2\cos^2\theta} :: time of flight, maximum height, range, path (level ground)
+list: Range is maximum at 45°: R_max = u²/g. ;; Complementary angles (θ and 90° − θ) give the same range. ;; At the top only the vertical velocity is zero; speed there is u cos θ. ;; Horizontal throw from height h: time √(2h/g), range u√(2h/g).
+sim: projectile :: The simulation lets you change the launch speed, angle and g and shows the path with its time of flight, height and range. In words: raising the angle from 0° to 45° increases the range; beyond 45° the range falls again, while the height keeps increasing up to 90°.
+example: Kicked football :: A ball is kicked at 20 m/s at 30° above the horizontal. Find T, H and R. :: Components: 20 cos 30° ≈ 17.3 m/s and 20 sin 30° = 10 m/s. || T = 2 × 10/10 = 2 s; H = 10²/(2 × 10) = 5 m. || R = 17.3 × 2 ≈ 34.6 m. :: 2 s, 5 m, about 34.6 m
+mistake: Saying the velocity is zero at the highest point. :: The horizontal velocity u cos θ remains; only the vertical velocity is zero.
+check: Two balls are released from the same height at the same moment, one dropped and one thrown horizontally. Which lands first? :: Both together: the vertical motion is the same for both.
+
+## circular | Uniform circular motion | standard,deep
+p: In uniform circular motion the speed stays the same but the direction keeps changing, so the body accelerates towards the centre with a = v²/r = ω²r (centripetal acceleration).
+eq: v = \omega r,\qquad a_c = \dfrac{v^2}{r} = \omega^2 r,\qquad \omega = \dfrac{2\pi}{T} = 2\pi f :: angular speed, centripetal acceleration
+example: Stone on a string :: A stone tied to a 0.5 m string is whirled in a horizontal circle making 2 revolutions per second. Find its speed and acceleration. :: ω = 2π × 2 = 4π rad/s ≈ 12.6 rad/s. || v = ωr ≈ 6.28 m/s. || a = ω²r = 16π² × 0.5 ≈ 79 m/s². :: about 6.3 m/s and 79 m/s² towards the centre
+mistake: Saying a body moving in a circle at constant speed has no acceleration. :: Its velocity direction changes, so it accelerates towards the centre.
+check: If the speed doubles on the same circle, what happens to the centripetal acceleration? :: a = v²/r, so it becomes four times as large.
+
+card: Displacement after one full lap :: zero
+card: Average speed for equal distances at v₁ and v₂ :: 2v₁v₂/(v₁ + v₂)
+card: Speeding up or slowing down? :: Speeding up if a and v point the same way
+card: Slope of x-t :: velocity
+card: Area under v-t :: displacement
+card: Distance in the nth second :: u + a(2n − 1)/2
+card: Thrown up at u: max height and flight time :: u²/2g and 2u/g
+card: Projectile range :: u² sin 2θ / g, maximum at 45°
+card: Speed at the top of a projectile :: u cos θ
+card: Centripetal acceleration :: v²/r = ω²r
+
+=== BANK PHY.U.KINEMATICS | learn-phy-kinematics
+
+--- Q kin-001 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.KIN.DISP | diag
+stem: An athlete runs one full lap of a circular track of radius 50 m. What is her displacement?
+*A: zero
+B: 314 m :: 314 m (2πr) is the distance, not the displacement. :: PHY.KIN.M.DIST_DISP
+C: 100 m :: 100 m is the diameter; that would be her displacement after half a lap. :: PHY.KIN.M.DIST_DISP
+D: 50 m :: The radius is not her displacement at any point of a full lap. :: PHY.KIN.M.DIST_DISP
+hint: Where does she finish compared with where she started?
+solution: She ends where she started, so her displacement is zero (the distance is 2π × 50 ≈ 314 m).
+
+--- Q kin-002 | SINGLE | d2 | 50s | APPLY | skills: PHY.KIN.DISP
+stem: A person walks 4 km east and then 3 km west in 2 hours. What are the average speed and the average velocity?
+*A: 3.5 km/h and 0.5 km/h east
+B: 3.5 km/h and 3.5 km/h east :: Velocity uses displacement (1 km east), not distance. :: PHY.KIN.M.DIST_DISP
+C: 0.5 km/h and 3.5 km/h east :: The two are swapped: speed uses distance, velocity uses displacement. :: PHY.KIN.M.DIST_DISP
+D: 0.5 km/h and 0.5 km/h east :: Average speed uses the total distance of 7 km. :: PHY.KIN.M.DIST_DISP
+hint: Distance = 7 km; displacement = 1 km east.
+solution: Average speed = 7/2 = 3.5 km/h; average velocity = 1/2 = 0.5 km/h east.
+calc: 7 / 2 = 3.5
+
+--- Q kin-003 | SINGLE | d2 | 60s | APPLY | skills: PHY.KIN.DISP | diag
+stem: A car travels the first half of a distance at 40 km/h and the second half at 60 km/h. Its average speed is
+*A: 48 km/h
+B: 50 km/h :: That is the plain mean; the car spends longer at 40 km/h. :: PHY.KIN.M.AVG_MEAN
+C: 52 km/h :: The average must be closer to the slower speed, not the faster one. :: PHY.KIN.M.AVG_MEAN
+D: 100 km/h :: Speeds are not added. :: PHY.KIN.M.AVG_MEAN
+hint: Average speed = total distance / total time. Try a distance of 120 km.
+solution: For equal distances, v = 2v₁v₂/(v₁ + v₂) = 2 × 40 × 60/100 = 48 km/h.
+calc: 2*40*60/(40+60) = 48
+
+--- Q kin-004 | SINGLE | d3 | 60s | APPLY | skills: PHY.KIN.DISP
+stem: A car moves for half the time at 40 km/h and the other half of the time at 60 km/h. Its average speed is
+*A: 50 km/h
+B: 48 km/h :: 48 km/h is the answer for equal distances; here the times are equal. :: PHY.KIN.M.AVG_MEAN
+C: 52 km/h :: For equal times the average is the plain mean. :: PHY.KIN.M.AVG_MEAN
+D: 100 km/h :: Speeds are not added. :: PHY.KIN.M.AVG_MEAN
+hint: For equal times, distance = v₁t + v₂t.
+solution: Average speed = (40t + 60t)/2t = 50 km/h.
+calc: (40 + 60) / 2 = 50
+
+--- Q kin-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.KIN.ACCEL | diag
+stem: A ball is thrown straight up. At the highest point of its flight,
+*A: its velocity is zero and its acceleration is g downward
+B: its velocity and acceleration are both zero :: If the acceleration were zero there, the ball would stay at the top. :: PHY.KIN.M.ZERO_V_ZERO_A
+C: its velocity is g and its acceleration is zero :: Velocity is zero at the top; g is an acceleration. :: PHY.KIN.M.ZERO_V_ZERO_A
+D: its acceleration changes direction :: Gravity acts downward throughout the flight. :: PHY.KIN.M.ZERO_V_ZERO_A
+hint: Why does the ball start to fall again?
+solution: At the top the velocity is zero for an instant, but gravity still acts, so the acceleration is g downward.
+
+--- Q kin-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.KIN.ACCEL | diag
+stem: A body has velocity −6 m/s and acceleration −2 m/s². It is
+*A: speeding up
+B: slowing down :: Slowing down needs acceleration opposite to velocity; here both are negative. :: PHY.KIN.M.NEG_SLOWING
+C: at rest :: Its velocity is −6 m/s, not zero. :: PHY.KIN.M.NEG_SLOWING
+D: moving at constant speed :: A non-zero acceleration along the velocity changes the speed. :: PHY.KIN.M.NEG_SLOWING
+hint: Compare the directions of velocity and acceleration.
+solution: Both point in the − direction, so the speed increases.
+
+--- Q kin-007 | SINGLE | d2 | 50s | UNDERSTAND | skills: PHY.KIN.ACCEL
+stem: Which of these is possible?
+*A: A body has zero velocity but non-zero acceleration.
+B: A body moving in a circle at constant speed has zero acceleration. :: Changing direction needs acceleration. :: PHY.KIN.M.CIRC_NO_ACCEL
+C: A body moving with constant velocity has non-zero acceleration. :: Constant velocity means acceleration is zero. :: PHY.KIN.M.ZERO_V_ZERO_A
+D: A body whose speed is changing has zero acceleration. :: A changing speed means a changing velocity, so acceleration is not zero. :: PHY.KIN.M.ZERO_V_ZERO_A
+hint: Think of a ball at the top of a vertical throw.
+solution: At the top of a vertical throw v = 0 while a = g. The other statements contradict the definition of acceleration.
+
+--- Q kin-008 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.KIN.GRAPHS | diag
+stem: A position-time graph is a horizontal straight line. The body is
+*A: at rest
+B: moving with constant velocity :: Constant velocity gives a sloping straight line on an x-t graph. :: PHY.MFP.M.VALUE_NOT_SLOPE
+C: moving with constant acceleration :: Constant acceleration gives a curve on an x-t graph. :: PHY.MFP.M.VALUE_NOT_SLOPE
+D: moving with constant speed in a circle :: Its position does not change at all. :: PHY.MFP.M.VALUE_NOT_SLOPE
+hint: The slope of an x-t graph is the velocity.
+solution: Zero slope means zero velocity: the body is at rest.
+
+--- Q kin-009 | NUMERIC | d2 | 70s | APPLY | skills: PHY.KIN.GRAPHS | diag
+stem: A body starts from rest, accelerates uniformly to 20 m/s in 5 s, moves at 20 m/s for 10 s and then decelerates uniformly to rest in 5 s. Find the total distance in metres.
+answer: 300 ± 0.5
+hint: Distance = area under the v-t graph (a trapezium).
+solution: ½ × 5 × 20 + 10 × 20 + ½ × 5 × 20 = 50 + 200 + 50 = 300 m.
+calc: 0.5*5*20 + 10*20 + 0.5*5*20 = 300
+
+--- Q kin-010 | SINGLE | d2 | 50s | APPLY | skills: PHY.KIN.GRAPHS
+stem: On a v-t graph, velocity falls in a straight line from 30 m/s to 0 in 6 s. The acceleration is
+*A: −5 m/s²
+B: 5 m/s² :: The velocity is decreasing, so the slope is negative. :: PHY.KIN.M.NEG_SLOWING
+C: −180 m/s² :: Multiplying velocity by time gives an area (displacement), not a slope. :: PHY.MFP.M.VALUE_NOT_SLOPE
+D: 0 :: The velocity changes, so the acceleration is not zero. :: PHY.MFP.M.VALUE_NOT_SLOPE
+hint: Acceleration = slope = Δv/Δt.
+solution: a = (0 − 30)/6 = −5 m/s².
+calc: (0 - 30) / 6 = -5
+
+--- Q kin-011 | SINGLE | d3 | 70s | ANALYSE | skills: PHY.KIN.GRAPHS
+stem: A v-t graph is a straight line from +10 m/s at t = 0 to −10 m/s at t = 4 s. Over these 4 s, the displacement and distance are
+*A: 0 m and 20 m
+B: 20 m and 20 m :: The part below the axis counts as negative displacement. :: PHY.MFP.M.AREA_SIGN
+C: 0 m and 0 m :: Distance adds the sizes of both triangles. :: PHY.MFP.M.AREA_SIGN
+D: 40 m and 20 m :: Displacement can never exceed distance. :: PHY.MFP.M.AREA_SIGN
+hint: The line crosses the axis at t = 2 s, making two equal triangles.
+solution: Each triangle has area ½ × 2 × 10 = 10 m, one positive and one negative. Displacement 0 m, distance 20 m.
+calc: 0.5*2*10 + 0.5*2*10 = 20
+calc: 0.5*2*10 - 0.5*2*10 = 0
+
+--- Q kin-012 | SINGLE | d2 | 50s | APPLY | skills: PHY.KIN.SUVAT | diag
+stem: A car moving at 20 m/s brakes with a uniform deceleration of 5 m/s². The distance it travels before stopping is
+*A: 40 m
+B: 80 m :: That forgets the 2 in s = u²/2a. :: PHY.MFP.M.REARRANGE
+C: 4 m :: 4 is the stopping time in seconds, not the distance. :: PHY.MFP.M.REARRANGE
+D: 100 m :: Check the rearrangement: s = u²/2a. :: PHY.MFP.M.REARRANGE
+hint: Use v² = u² + 2as with v = 0 and a = −5 m/s².
+solution: 0 = 400 − 10s, so s = 40 m.
+calc: 20**2 / (2*5) = 40
+
+--- Q kin-013 | NUMERIC | d2 | 50s | APPLY | skills: PHY.KIN.SUVAT
+stem: A body starts from rest with a uniform acceleration of 4 m/s². How far does it travel in the 3rd second (in metres)?
+answer: 10 ± 0.01
+hint: sₙ = u + a(2n − 1)/2.
+solution: s₃ = 0 + 4 × (2 × 3 − 1)/2 = 10 m. (Check: in 3 s it covers 18 m and in 2 s 8 m.)
+calc: 4*(2*3 - 1)/2 = 10
+
+--- Q kin-014 | SINGLE | d3 | 60s | APPLY | skills: PHY.KIN.SUVAT | diag
+stem: A body starting from rest with constant acceleration covers 18 m in the first 3 s. How far does it go in the 3rd second alone?
+*A: 10 m
+B: 18 m :: 18 m is the distance in all three seconds. :: PHY.KIN.M.NTH_SECOND
+C: 6 m :: 18/3 is the average per second, not the distance in the 3rd second. :: PHY.KIN.M.NTH_SECOND
+D: 8 m :: 8 m is the distance in the first 2 s. :: PHY.KIN.M.NTH_SECOND
+hint: First find a from 18 = ½a(3)².
+solution: a = 4 m/s². Distance in 3 s = 18 m, in 2 s = 8 m, so in the 3rd second 10 m.
+calc: 18 - 0.5*4*2**2 = 10
+
+--- Q kin-015 | SINGLE | d3 | 60s | ANALYSE | skills: PHY.KIN.SUVAT
+stem: A car's stopping distance is 40 m when it moves at 20 m/s. With the same braking, its stopping distance at 40 m/s is
+*A: 160 m
+B: 80 m :: Stopping distance depends on u², not u. :: PHY.KIN.M.SUVAT_VARIABLE
+C: 40 m :: A faster car needs more distance to stop. :: PHY.KIN.M.SUVAT_VARIABLE
+D: 120 m :: Doubling the speed multiplies the distance by four. :: PHY.KIN.M.SUVAT_VARIABLE
+hint: s = u²/2a for the same a.
+solution: s ∝ u², so doubling u gives 4 × 40 = 160 m.
+calc: 40 * (40/20)**2 = 160
+
+--- Q kin-016 | SINGLE | d3 | 70s | ANALYSE | skills: PHY.KIN.SUVAT, PHY.MFP.DIFF
+stem: The velocity of a particle is v = 3t² m/s. Why can't you use s = ut + ½at² to find its displacement?
+*A: Its acceleration (6t) changes with time.
+B: It starts from rest. :: Starting from rest (u = 0) is allowed in the equations. :: PHY.KIN.M.SUVAT_VARIABLE
+C: Velocity is not given as a constant. :: Velocity may change; what must be constant is the acceleration. :: PHY.KIN.M.SUVAT_VARIABLE
+D: The equation works; the displacement is 3t³/2. :: That treats a = 3t as constant; integrate v instead: s = t³. :: PHY.KIN.M.SUVAT_VARIABLE
+hint: Find a = dv/dt.
+solution: a = 6t, which changes with time, so the constant-acceleration equations do not apply; integrate: s = ∫3t² dt = t³.
+
+--- Q kin-017 | NUMERIC | d2 | 60s | APPLY | skills: PHY.KIN.SUVAT
+stem: A train accelerates uniformly from 10 m/s to 30 m/s in 10 s. How far does it travel in that time, in metres?
+answer: 200 ± 0.5
+hint: s = (u + v)t/2 for constant acceleration.
+solution: s = (10 + 30)/2 × 10 = 200 m.
+calc: (10 + 30)/2*10 = 200
+
+--- Q kin-018 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.KIN.FREEFALL | diag
+stem: A 1 kg ball and a 5 kg ball are dropped together from the same height (ignore air resistance). Which reaches the ground first?
+*A: Both reach together.
+B: The 5 kg ball :: Heavier bodies do not fall faster without air resistance. :: PHY.KIN.M.HEAVY_FASTER
+C: The 1 kg ball :: Lighter bodies do not fall faster either. :: PHY.KIN.M.HEAVY_FASTER
+D: It depends on the height. :: Both fall with the same acceleration g from any height. :: PHY.KIN.M.HEAVY_FASTER
+hint: What is the acceleration of each ball?
+solution: Both have acceleration g, start together from rest and fall the same height, so they land together.
+
+--- Q kin-019 | SINGLE | d2 | 50s | APPLY | skills: PHY.KIN.FREEFALL | diag
+stem: A ball is thrown vertically up at 20 m/s. Its maximum height is (g = 10 m/s²)
+*A: 20 m
+B: 40 m :: H = u²/2g; the 2 belongs in the denominator. :: PHY.MFP.M.REARRANGE
+C: 2 m :: 2 is the time to reach the top in seconds. :: PHY.MFP.M.REARRANGE
+D: 10 m :: Recheck: 400/20 = 20. :: PHY.MFP.M.REARRANGE
+hint: At the top v = 0: 0 = u² − 2gH.
+solution: H = u²/2g = 400/20 = 20 m.
+calc: 20**2 / (2*10) = 20
+
+--- Q kin-020 | SINGLE | d2 | 50s | APPLY | skills: PHY.KIN.FREEFALL
+stem: For the same ball (thrown up at 20 m/s), how long does it stay in the air before returning to the hand?
+*A: 4 s
+B: 2 s :: 2 s is only the time to go up. :: PHY.KIN.M.ZERO_V_ZERO_A
+C: 20 s :: Divide u by g: 20/10. :: PHY.MFP.M.REARRANGE
+D: 8 s :: Time of flight is 2u/g. :: PHY.MFP.M.REARRANGE
+hint: Time up = u/g, and the fall takes as long.
+solution: T = 2u/g = 2 × 20/10 = 4 s.
+calc: 2*20/10 = 4
+
+--- Q kin-021 | NUMERIC | d2 | 50s | APPLY | skills: PHY.KIN.FREEFALL
+stem: A stone dropped from the top of a tower hits the ground after 3 s. Find the height of the tower in metres (g = 10 m/s²).
+answer: 45 ± 0.1
+hint: h = ½gt².
+solution: h = ½ × 10 × 9 = 45 m.
+calc: 0.5*10*3**2 = 45
+
+--- Q kin-022 | SINGLE | d3 | 70s | APPLY | skills: PHY.KIN.FREEFALL, PHY.KIN.SUVAT | diag
+stem: A ball is thrown up at 10 m/s from the edge of a cliff 15 m high. Taking up as positive and g = 10 m/s², how long does it take to reach the ground below?
+*A: 3 s
+B: 1 s :: At t = 1 s the ball is only at the top of its path. :: PHY.KIN.M.SIGNS
+C: 2 s :: At t = 2 s it is back at the cliff edge, still 15 m above the ground. :: PHY.KIN.M.SIGNS
+D: −1 s :: The negative root is not a physical time. :: PHY.KIN.M.SIGNS
+hint: The ground is 15 m below the start, so s = −15 m. Use s = ut − ½gt².
+solution: −15 = 10t − 5t², so t² − 2t − 3 = 0 and t = 3 s (the other root, −1, is rejected).
+calc: 1 + sqrt(1 + 3) = 3
+
+--- Q kin-023 | SINGLE | d3 | 60s | UNDERSTAND | skills: PHY.KIN.FREEFALL
+stem: A body falls from rest. The distances it covers in the 1st, 2nd and 3rd seconds are in the ratio
+*A: 1 : 3 : 5
+B: 1 : 2 : 3 :: The body speeds up, so each second covers more than in proportion to 1, 2, 3. :: PHY.KIN.M.NTH_SECOND
+C: 1 : 4 : 9 :: 1 : 4 : 9 is the ratio of total distances after 1, 2 and 3 s. :: PHY.KIN.M.NTH_SECOND
+D: 1 : 1 : 1 :: Equal distances would mean constant speed. :: PHY.KIN.M.NTH_SECOND
+hint: sₙ = a(2n − 1)/2 when u = 0.
+solution: With u = 0, sₙ ∝ (2n − 1): 1 : 3 : 5.
+
+--- Q kin-024 | SINGLE | d1 | 40s | APPLY | skills: PHY.KIN.RELATIVE | diag
+stem: Two cars move on a straight road in the same direction at 60 km/h and 40 km/h. The speed of the faster car as seen from the slower one is
+*A: 20 km/h
+B: 100 km/h :: Speeds add only when the cars move towards each other. :: PHY.KIN.M.REL_SIGN
+C: 50 km/h :: Relative velocity is not an average. :: PHY.KIN.M.REL_SIGN
+D: 60 km/h :: That is the speed relative to the road. :: PHY.KIN.M.REL_SIGN
+hint: v_AB = v_A − v_B.
+solution: 60 − 40 = 20 km/h.
+calc: 60 - 40 = 20
+
+--- Q kin-025 | SINGLE | d2 | 60s | APPLY | skills: PHY.KIN.RELATIVE
+stem: A 200 m train moving at 20 m/s overtakes a 100 m train moving at 10 m/s on a parallel track. How long does the overtaking take?
+*A: 30 s
+B: 10 s :: The faster train must gain both lengths, 300 m, not 100 m. :: PHY.KIN.M.REL_SIGN
+C: 15 s :: The relative speed is 10 m/s, not 20 m/s. :: PHY.KIN.M.REL_SIGN
+D: 20 s :: That counts only the faster train's own length; it must also pass the 100 m train. :: PHY.KIN.M.REL_SIGN
+hint: Relative speed = 20 − 10. Distance = sum of the lengths.
+solution: t = (200 + 100)/(20 − 10) = 30 s.
+calc: (200 + 100)/(20 - 10) = 30
+
+--- Q kin-026 | SINGLE | d3 | 70s | APPLY | skills: PHY.KIN.RELATIVE, PHY.MFP.VEC_ADD
+stem: A river 100 m wide flows at 3 m/s. A swimmer who swims at 5 m/s in still water heads straight across. How far downstream does she land?
+*A: 60 m
+B: 100 m :: 100 m is the width of the river. :: PHY.KIN.M.REL_SIGN
+C: 37.5 m :: The drift is river speed × crossing time (20 s), not 3/8 of the width. :: PHY.KIN.M.REL_SIGN
+D: 0 m :: Heading straight across does not cancel the river's flow. :: PHY.KIN.M.REL_SIGN
+hint: Crossing time uses only the across speed: 100/5 s.
+solution: Time = 100/5 = 20 s; drift = 3 × 20 = 60 m downstream.
+calc: 3 * 100/5 = 60
+
+--- Q kin-027 | SINGLE | d3 | 60s | ANALYSE | skills: PHY.KIN.RELATIVE
+stem: Rain falls vertically at 6 m/s. A woman walks east at 8 m/s. Relative to her, the rain falls at
+*A: 10 m/s, slanting towards her from the east
+B: 14 m/s vertically :: The velocities are perpendicular; they combine as vectors. :: PHY.MFP.M.VEC_AS_NUMBERS
+C: 2 m/s :: The difference applies only to parallel velocities. :: PHY.KIN.M.REL_SIGN
+D: 10 m/s, slanting towards her from the west :: v_rain − v_woman has a westward part, so the rain seems to come from in front of her (the east). :: PHY.KIN.M.REL_SIGN
+hint: v_rain,woman = v_rain − v_woman. Its size is √(6² + 8²).
+solution: Relative velocity = 6 m/s down plus 8 m/s west, size 10 m/s; it hits her from the front (east), so she should tilt her umbrella forward.
+calc: hypot(6, 8) = 10
+
+--- Q kin-028 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.KIN.PROJECTILE | diag
+stem: For a projectile without air resistance, at the highest point of its path
+*A: velocity is horizontal and acceleration is g downward
+B: velocity and acceleration are both zero :: Only the vertical velocity is zero at the top. :: PHY.KIN.M.TOP_V_ZERO
+C: velocity is zero and acceleration is g downward :: The horizontal velocity u cos θ is still there. :: PHY.KIN.M.TOP_V_ZERO
+D: velocity and acceleration are both horizontal :: Gravity always acts downward. :: PHY.KIN.M.HORIZ_CHANGES
+hint: What happens to each component of velocity separately?
+solution: The vertical velocity is zero at the top; the horizontal velocity u cos θ remains, and g acts downward throughout.
+
+--- Q kin-029 | SINGLE | d2 | 60s | APPLY | skills: PHY.KIN.PROJECTILE | diag
+stem: A ball is kicked at 20 m/s at 30° above the horizontal on level ground. Its time of flight is (g = 10 m/s²)
+*A: 2 s
+B: 4 s :: 4 s would need the full 20 m/s to be vertical. :: PHY.MFP.M.COMP_SWAP
+C: 3.46 s :: That uses u cos 30° as the vertical velocity. :: PHY.MFP.M.COMP_SWAP
+D: 1 s :: 1 s is the time to reach the top only. :: PHY.KIN.M.TOP_V_ZERO
+hint: T = 2u sin θ/g.
+solution: T = 2 × 20 × sin 30°/10 = 2 s.
+calc: 2*20*sind(30)/10 = 2
+
+--- Q kin-030 | NUMERIC | d2 | 60s | APPLY | skills: PHY.KIN.PROJECTILE
+stem: The same ball (20 m/s at 30°, g = 10 m/s²): find its horizontal range in metres.
+answer: 34.6 ± 0.3
+hint: R = u² sin 2θ/g.
+solution: R = 400 × sin 60°/10 ≈ 34.6 m.
+calc: 400*sind(60)/10 = 34.64
+
+--- Q kin-031 | SINGLE | d2 | 50s | UNDERSTAND | skills: PHY.KIN.PROJECTILE
+stem: Two projectiles are launched with the same speed at 30° and 60°. Their horizontal ranges are
+*A: equal
+B: in the ratio 1 : 2 :: Range depends on sin 2θ, not on θ itself. :: PHY.MFP.M.TRIG_VALUES
+C: in the ratio 1 : √3 :: That would be the ratio of sin 30° to sin 60°, but range uses sin 2θ. :: PHY.MFP.M.TRIG_VALUES
+D: in the ratio 1 : 3 :: 1 : 3 is the ratio of their maximum heights. :: PHY.MFP.M.TRIG_VALUES
+hint: sin 60° = sin 120°.
+solution: R ∝ sin 2θ and sin 60° = sin 120°, so complementary angles give equal ranges.
+
+--- Q kin-032 | SINGLE | d2 | 60s | APPLY | skills: PHY.KIN.PROJECTILE | diag
+stem: A stone is thrown horizontally at 15 m/s from a cliff 45 m high (g = 10 m/s²). How far from the foot of the cliff does it land?
+*A: 45 m
+B: 15 m :: That is the distance covered in 1 s, but the fall takes 3 s. :: PHY.KIN.M.HORIZ_CHANGES
+C: 22.5 m :: The fall time is √(2h/g) = 3 s, not 1.5 s. :: PHY.KIN.M.SIGNS
+D: 0 m :: The horizontal velocity carries it away from the cliff. :: PHY.KIN.M.HORIZ_CHANGES
+hint: The fall time depends only on the height: t = √(2h/g).
+solution: t = √(90/10) = 3 s; distance = 15 × 3 = 45 m.
+calc: 15*sqrt(2*45/10) = 45
+
+--- Q kin-033 | SINGLE | d3 | 60s | ANALYSE | skills: PHY.KIN.PROJECTILE
+stem: One ball is dropped and another is thrown horizontally from the same height at the same moment. Ignoring air resistance,
+*A: both hit the ground at the same time
+B: the dropped ball lands first :: Horizontal motion does not affect the vertical fall. :: PHY.KIN.M.HORIZ_CHANGES
+C: the thrown ball lands first :: Its horizontal speed does not make it fall faster. :: PHY.KIN.M.HORIZ_CHANGES
+D: it depends on the throwing speed :: The fall time depends only on height and g. :: PHY.KIN.M.HORIZ_CHANGES
+hint: Compare their vertical motions.
+solution: Both start with zero vertical velocity and fall with g, so they land together.
+
+--- Q kin-034 | SINGLE | d3 | 70s | APPLY | skills: PHY.KIN.PROJECTILE, PHY.MFP.VEC_COMP
+stem: A projectile is launched at 40 m/s at 60° above the horizontal. Its speed at the highest point is
+*A: 20 m/s
+B: 0 m/s :: Only the vertical component is zero at the top. :: PHY.KIN.M.TOP_V_ZERO
+C: 34.6 m/s :: That is the vertical component at launch (40 sin 60°). :: PHY.MFP.M.COMP_SWAP
+D: 40 m/s :: The vertical part has been lost by the top. :: PHY.KIN.M.TOP_V_ZERO
+hint: At the top only the horizontal component remains.
+solution: Speed at the top = 40 cos 60° = 20 m/s.
+calc: 40*cosd(60) = 20
+
+--- Q kin-035 | SINGLE | d3 | 60s | APPLY | skills: PHY.KIN.PROJECTILE
+stem: What is the maximum range of a projectile launched at 20 m/s on level ground (g = 10 m/s²)?
+*A: 40 m
+B: 20 m :: That is u²/2g, the maximum height for a vertical throw. :: PHY.MFP.M.REARRANGE
+C: 80 m :: R_max = u²/g, not 2u²/g. :: PHY.MFP.M.REARRANGE
+D: 34.6 m :: 34.6 m is the range at 30° or 60°, not the maximum. :: PHY.MFP.M.TRIG_VALUES
+hint: The range is largest at 45°.
+solution: R_max = u²/g = 400/10 = 40 m.
+calc: 20**2/10 = 40
+
+--- Q kin-036 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.KIN.CIRCULAR | diag
+stem: A car goes round a circular track at a constant speed of 20 m/s. Its acceleration is
+*A: directed towards the centre of the circle
+B: zero, because the speed is constant :: The direction of velocity changes, so there is an acceleration. :: PHY.KIN.M.CIRC_NO_ACCEL
+C: along the direction of motion :: Along the motion the speed would change; here only the direction changes. :: PHY.KIN.M.CIRC_NO_ACCEL
+D: directed away from the centre :: The acceleration points inward, towards the centre. :: PHY.KIN.M.CIRC_NO_ACCEL
+hint: Is the velocity constant, or only the speed?
+solution: The velocity keeps changing direction, so there is a centripetal acceleration v²/r towards the centre.
+
+--- Q kin-037 | NUMERIC | d2 | 60s | APPLY | skills: PHY.KIN.CIRCULAR
+stem: A car moves at 10 m/s on a circular road of radius 50 m. Find its centripetal acceleration in m/s².
+answer: 2 ± 0.01
+hint: a = v²/r.
+solution: a = 100/50 = 2 m/s² towards the centre.
+calc: 10**2/50 = 2
+
+--- Q kin-038 | SINGLE | d3 | 60s | ANALYSE | skills: PHY.KIN.CIRCULAR
+stem: A body moves in a circle at constant speed. If its speed is doubled on the same circle, its centripetal acceleration becomes
+*A: four times as large
+B: twice as large :: a depends on v², not v. :: PHY.KIN.M.CIRC_NO_ACCEL
+C: half as large :: A faster body needs more acceleration to stay on the circle. :: PHY.KIN.M.CIRC_NO_ACCEL
+D: unchanged :: The acceleration depends on the speed. :: PHY.KIN.M.CIRC_NO_ACCEL
+hint: a = v²/r.
+solution: a ∝ v², so doubling v multiplies a by 4.
+
+--- Q kin-039 | NUMERIC | d3 | 70s | APPLY | skills: PHY.KIN.CIRCULAR, PHY.MFP.ALGEBRA
+stem: A stone tied to a 0.5 m string makes 2 revolutions per second in a horizontal circle. Find its speed in m/s.
+answer: 6.28 ± 0.05
+hint: ω = 2πf and v = ωr.
+solution: ω = 2π × 2 = 4π rad/s; v = 4π × 0.5 = 2π ≈ 6.28 m/s.
+calc: 2*pi*2*0.5 = 6.283
+
+--- Q kin-040 | SINGLE | d4 | 90s | ANALYSE | skills: PHY.KIN.SUVAT, PHY.KIN.RELATIVE
+stem: A car starts from rest with acceleration 2 m/s² at the moment a truck passes it at a constant 20 m/s. After how long does the car catch the truck?
+*A: 20 s
+B: 10 s :: At 10 s the car only reaches the truck's speed; it is still behind. :: PHY.KIN.M.SUVAT_VARIABLE
+C: 40 s :: Equate the distances: ½ × 2 × t² = 20t gives t = 20 s. :: PHY.MFP.M.REARRANGE
+D: 5 s :: The car covers only 25 m in 5 s while the truck covers 100 m. :: PHY.MFP.M.REARRANGE
+hint: They meet when both have covered the same distance: ½at² = vt.
+solution: t² = 20t, so t = 20 s (the car has then covered 400 m, as has the truck).
+calc: 2*20/2 = 20

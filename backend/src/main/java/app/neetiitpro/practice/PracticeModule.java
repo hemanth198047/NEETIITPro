@@ -85,7 +85,8 @@ public final class PracticeModule {
   @GetMapping("/api/v1/practice/next")
   public Object next(Http.Ctx ctx) {
     Principal p = id.require(ctx).require(Role.STUDENT);
-    String concept = ctx.query("concept"), subject = ctx.query("subject"), exclude = ctx.query("exclude");
+    String concept = ctx.query("concept"), subject = ctx.query("subject"), exclude = ctx.query("exclude"), skill = ctx.query("skill");
+    boolean mistakes = "mistakes".equals(ctx.query("mode"));
     Set<String> excluded = new HashSet<>();
     if (exclude != null && !exclude.isBlank()) excluded.addAll(Arrays.asList(exclude.split(",")));
     return db.tx(c -> {
@@ -97,24 +98,32 @@ public final class PracticeModule {
           """ + VISIBLE_QUESTIONS;
       if (concept != null) { sql += " AND ci.concept_code = ?"; params.add(concept); }
       if (subject != null) { sql += " AND ci.subject = ?"; params.add(subject.toUpperCase()); }
-      sql += " ORDER BY qv.difficulty, qv.question_id";
+      if (skill != null) { sql += " AND ? = ANY(qv.skills)"; params.add(skill); }
+      if (mistakes) app.neetiitpro.planning.PlanningModule.syncNotebook(c, p);
+      if (mistakes) { // redo my mistakes: questions with an open journal entry, oldest first, even if once answered correctly long ago
+        sql += " AND EXISTS (SELECT 1 FROM error_notebook m WHERE m.user_id = ? AND m.question_id = qv.question_id AND m.resolved_at IS NULL)";
+        params.add(p.userId());
+        sql += " ORDER BY (SELECT min(m.created_at) FROM error_notebook m WHERE m.user_id = ? AND m.question_id = qv.question_id AND m.resolved_at IS NULL)";
+        params.add(p.userId());
+      } else sql += " ORDER BY qv.difficulty, qv.question_id";
       Db.Row pick = null; int remaining = 0;
       List<Db.Row> rows = Db.query(c, sql, params.toArray());
       // Priority: unseen (easy -> hard ladder), then previously wrong. Correctly answered questions are not repeated.
       for (int pass = 0; pass < 2 && pick == null; pass++) {
         for (var r : rows) {
-          if (excluded.contains(r.str("question_id")) || Boolean.TRUE.equals(r.get("ever_correct"))) continue;
+          if (excluded.contains(r.str("question_id")) || (!mistakes && Boolean.TRUE.equals(r.get("ever_correct")))) continue;
           if (inActiveAttempt(c, p.userId(), r.str("question_id"))) continue;
           long seen = ((Number) r.get("seen")).longValue();
-          if ((pass == 0 && seen == 0) || pass == 1) { pick = r; break; }
+          if (mistakes || (pass == 0 && seen == 0) || pass == 1) { pick = r; break; }
         }
       }
-      for (var r : rows) if (!Boolean.TRUE.equals(r.get("ever_correct"))) remaining++;
+      for (var r : rows) if (mistakes || !Boolean.TRUE.equals(r.get("ever_correct"))) remaining++;
       ObjectNode out = Json.obj();
       out.put("remainingNotYetCorrect", remaining);
       if (pick == null) {
         out.putNull("question");
-        out.put("message", "You have answered every available question here correctly. More reviewed questions will appear as the bank grows.");
+        out.put("message", mistakes ? "No open mistakes left to redo. Well done."
+            : "You have answered every available question here correctly. More reviewed questions will appear as the bank grows.");
       } else { ObjectNode cq = localize(c, clientQuestion(pick), ctx.query("lang"), "1".equals(ctx.query("bilingual"))); cq.put("previousYear", app.neetiitpro.learner.StudyToolsModule.pyqLabel(c, pick.str("question_id"))); out.set("question", cq); }
       return out;
     });
@@ -186,6 +195,7 @@ public final class PracticeModule {
             UUID.randomUUID(), p.tenantId(), p.userId(), q.str("question_id"), q.integer("version"),
             answer == null ? Json.obj() : answer, answered ? s.outcome() == ScoringEngine.Outcome.CORRECT : null,
             cls.outcome().name(), cls.slow(), confidence, hintsUsed, timeMs, eventId);
+        if (answered && s.outcome() == ScoringEngine.Outcome.CORRECT) app.neetiitpro.learner.DiagnosisModule.resolve(c, p.userId(), q.str("question_id"));
       }
       ObjectNode out = Json.obj();
       out.put("outcome", cls.outcome().name()); out.put("slow", cls.slow()); out.put("idempotentReplay", prior.isPresent());

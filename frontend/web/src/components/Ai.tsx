@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { get, post, put } from "../api";
 import { useLoad, ErrorNote, Loading } from "./ui";
 import { Link } from "../router";
@@ -67,6 +67,8 @@ export function DoubtSuggest({ doubtId, onUse }: { doubtId: string; onUse(text: 
 export function AiStudentCard() {
   const [st, e, reload] = useLoad(() => get<any>("/ai/status"), []);
   const [err, setErr] = useState<unknown>(); const [local, setLocal] = useState<boolean | null>(null); // the switch moves at once; it goes back only if saving fails
+  // keep the new position until the reloaded status agrees (clearing it earlier made the switch flick back for a moment)
+  useEffect(() => { if (local !== null && st && st.userEnabled === local) setLocal(null); }, [st, local]);
   if (e) return <ErrorNote error={e} />;
   if (!st) return <Loading />;
   return (
@@ -74,7 +76,7 @@ export function AiStudentCard() {
       <p className="small muted">{st.note}</p>
       {st.available || st.reason === "USER_OPTED_OUT" ? (
         <><p>{st.available ? tx("ai.yourInstituteHasTurnedOn") : tx("ai.youHaveTurnedTheHelpers")} {tx("ai.provider")}{" "}{st.provider.name}{st.provider.usesExternalModel ? (" " + tx("ai.anExternalAiService")) : (" " + tx("ai.notAnAiModel"))}.</p>
-          <label className="opt" style={{ maxWidth: "26rem" }}><input type="checkbox" checked={local ?? st.userEnabled} onChange={async (ev) => { setErr(undefined); setLocal(ev.target.checked); try { await put("/me/ai", { enabled: ev.target.checked }); reload(); } catch (x) { setErr(x); } finally { setLocal(null); } }} /><span>{tx("ai.useAiHelpers")}</span></label></>
+          <label className="opt" style={{ maxWidth: "26rem" }}><input type="checkbox" checked={local ?? st.userEnabled} onChange={async (ev) => { const v = ev.target.checked; setErr(undefined); setLocal(v); try { await put("/me/ai", { enabled: v }); reload(); } catch (x) { setErr(x); setLocal(null); } }} /><span>{tx("ai.useAiHelpers")}</span></label></>
       ) : <p>{st.reasonText ?? tx("ai.aiHelpersAreNotAvailable")} {tx("ai.hintsLessonsAndYourTeachers")}</p>}
       <ErrorNote error={err} />
     </section>

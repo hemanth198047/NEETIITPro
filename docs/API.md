@@ -139,6 +139,7 @@ Conventions
 | GET | `/dashboard` | Progress | session |
 | GET | `/dev/outbox` | Operations | public |
 | GET | `/diagnostic` | Planning | session |
+| GET | `/diagnostic/{concept}` | Planning | session |
 | GET | `/doubts` | Doubts | session |
 | POST | `/doubts` | Doubts | session |
 | GET | `/doubts/attachments/{aid}` | Doubts | session |
@@ -189,6 +190,7 @@ Conventions
 | POST | `/me/deletion-request` | Privacy | session |
 | POST | `/me/devices` | Identity | session |
 | DELETE | `/me/devices/{did}` | Identity | session |
+| GET | `/me/diagnosis` | Identity | session |
 | POST | `/me/email/verify-request` | Identity | session |
 | GET | `/me/entitlement` | Billing | session |
 | GET | `/me/export` | Privacy | session |
@@ -244,6 +246,7 @@ Conventions
 | POST | `/meetings/{mid}/{action}` | Meetings | session |
 | GET | `/metrics` | Operations | public |
 | GET | `/notebook` | Planning | session |
+| POST | `/notebook/by-question` | Planning | session |
 | POST | `/notebook/{nid}` | Planning | session |
 | POST | `/notebook/{nid}/review` | Planning | session |
 | GET | `/notices` | Notices | session |
@@ -256,6 +259,7 @@ Conventions
 | GET | `/parent/children/{sid}/attendance` | Family | session |
 | POST | `/parent/children/{sid}/consent` | Privacy | session |
 | GET | `/parent/children/{sid}/weekly` | Family | session |
+| GET | `/parent/children/{studentId}/diagnosis` | Family | session |
 | GET | `/parent/children/{studentId}/summary` | Family | session |
 | GET | `/parent/links` | Family | session |
 | POST | `/parent/links` | Family | session |

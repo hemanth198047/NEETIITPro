@@ -240,7 +240,7 @@ public final class AiModule {
       boolean mine = p.has(Role.INSTITUTE_ADMIN) || p.userId().equals(d.uuid("assigned_to")) || (d.get("assigned_to") == null && Db.one(c, "SELECT 1 FROM staff_subjects WHERE user_id = ? AND subject = ?", p.userId(), d.str("subject")).isPresent());
       if (!mine) throw ApiException.notFound("Doubt");
       String text = Guardrails.redact(d.str("title") + " " + Db.query(c, "SELECT body FROM doubt_messages WHERE doubt_id = ? AND author_role = 'STUDENT' AND NOT hidden ORDER BY id LIMIT 1", did).stream().map((r) -> r.str("body")).findFirst().orElse(""));
-      var passages = Retriever.search(Retriever.corpus(c, p), text, 3, 1.0);
+      var passages = Retriever.search(Retriever.corpus(c, p), text, 3, 1.0, 0.3);
       List<AiProvider.Evidence> ev = new ArrayList<>(); List<Cite> cites = new ArrayList<>(); int k = 1;
       for (var ps : passages) { String eid = "E" + k++; ev.add(new AiProvider.Evidence(eid, "lesson \"" + ps.title() + "\" (v" + ps.version() + ")", ps.text())); cites.add(new Cite(eid, "LESSON", ps.lessonId(), ps.version(), ps.title())); }
       String fallback = passages.isEmpty() ? "No approved material matches this doubt. It needs a teacher's own answer." : "Related approved lessons to point the student to: " + String.join("; ", passages.stream().map((x) -> x.title() + " [E" + (passages.indexOf(x) + 1) + "]").toList());

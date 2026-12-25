@@ -8,6 +8,7 @@ import { ExplainButton, TutorPanel } from "../components/Ai";
 import { AltMethods, BookmarkButton, QuickNote } from "../components/StudyBits";
 import { QuestionText } from "../components/Cbt";
 import { Key, useI18n, tx } from "../i18n";
+import { MistakeReason } from "./Mistakes";
 
 type PQ = ClientQuestion & { previousYear?: string | null };
 interface Feedback {
@@ -23,6 +24,8 @@ export function PracticePage() {
   const concept = query("concept");
   const subject = query("subject");
   const only = query("q"); // one named question: from a bookmark, the daily set, search or the previous-year list
+  const skill = query("skill"); // practise one skill (from the gaps report)
+  const mode = query("mode"); // "mistakes": redo open mistakes from the journal
   const [q, setQ] = useState<PQ | null | undefined>(undefined);
   const [remaining, setRemaining] = useState(0);
   const [message, setMessage] = useState("");
@@ -44,6 +47,8 @@ export function PracticePage() {
     const p = new URLSearchParams();
     if (concept) p.set("concept", concept);
     if (subject) p.set("subject", subject);
+    if (skill) p.set("skill", skill);
+    if (mode === "mistakes") p.set("mode", "mistakes");
     if (seen.current.length) p.set("exclude", seen.current.join(","));
     if (lang !== "en") p.set("lang", lang);
     if (lang !== "en" && bilingual) p.set("bilingual", "1");
@@ -59,7 +64,7 @@ export function PracticePage() {
     } catch (e) { setError(e); setQ(null); }
   };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { loadNext(); }, [concept, subject, lang, bilingual, only]);
+  useEffect(() => { loadNext(); }, [concept, subject, skill, mode, lang, bilingual, only]);
 
   const showHint = async () => {
     if (!q) return;
@@ -81,8 +86,8 @@ export function PracticePage() {
 
   return (
     <div className="page">
-      <h1>{t("nav.practice")}</h1>
-      <p className="lede">{concept ? t("practice.ledeTopic") : t("practice.ledeMixed")} {t("practice.ledeFresh")}</p>
+      <h1>{mode === "mistakes" ? t("practice.redoTitle") : t("nav.practice")}</h1>
+      <p className="lede">{mode === "mistakes" ? t("practice.redoLede") : skill ? t("practice.skillLede") : <>{concept ? t("practice.ledeTopic") : t("practice.ledeMixed")} {t("practice.ledeFresh")}</>}</p>
       <div className="row">
         <div className="field"><label htmlFor="plang">{t("common.contentLanguage")}</label>
           <select id="plang" value={lang} onChange={(e) => { seen.current = []; setLang(e.target.value); }}><option value="en">{tx("practice.english")}</option><option value="hi">{tx("practice.hindi")}</option><option value="te">{tx("practice.telugu")}</option></select></div>
@@ -138,6 +143,7 @@ export function PracticePage() {
             <div aria-live="polite">
               <div className={"notice " + (OUTCOME[fb.outcome]?.[0] ?? "")}><p>{OUTCOME[fb.outcome] ? t(OUTCOME[fb.outcome][1]) : fb.outcome}{fb.slow ? " " + t("practice.slow") : ""}</p></div>
               {q.qtype === "NUMERIC" ? <p><strong>{t("practice.correctAnswer")}</strong> {fb.answerKey.value}</p> : null}
+              {["WRONG", "CONFIDENTLY_WRONG"].includes(fb.outcome) ? <MistakeReason key={"m" + q.id} questionId={q.id} /> : null}
               <h3>{t("practice.solution")}</h3>
               <p className="stem">{fb.solution}</p>
               <AltMethods questionId={q.id} />

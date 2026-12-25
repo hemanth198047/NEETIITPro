@@ -18,7 +18,7 @@ public final class SeedLoader {
   public static final UUID NORTH_TENANT = UUID.fromString("00000000-0000-0000-0000-00000000a003");
   private static final String DEMO_AUTHOR = "NEETIITPro demo content (agent-authored; academic review pending)";
   private static final String DEMO_LICENSE = "Original demo content; intended licence CC BY-NC-SA 4.0 (pending legal confirmation)";
-  private static final String AI_DRAFT_AUTHOR = "NEETIITPro chapter notes (AI-drafted with Claude; teacher review pending)";
+  private static final String AI_DRAFT_AUTHOR = "NEETIITPro learning content (AI-drafted with Claude; teacher review pending)";
 
   private SeedLoader() {}
 
@@ -39,6 +39,7 @@ public final class SeedLoader {
       try (var files = Files.list(dir.resolve("syllabus"))) {
         for (Path f : files.filter(x -> x.toString().endsWith(".json")).sorted().toList()) syllabus(c, read(f));
       }
+      catalogue(c, dir);
       for (JsonNode f : read(dir.resolve("figures/figures.json"))) figure(c, dir.resolve("figures"), f);
       try (var files = Files.list(dir.resolve("packages"))) {
         for (Path f : files.filter(x -> x.toString().endsWith(".json")).sorted().toList()) pkg(c, read(f));
@@ -159,7 +160,7 @@ public final class SeedLoader {
       String qid = q.get("id").asText();
       int qv = q.get("version").asInt();
       String qsha = Migrator.sha256(Json.write(q));
-      item(c, "QUESTION", qid, l.get("subject").asText(), q.path("conceptCode").asText(l.get("conceptCode").asText()), qv, "DEMO");
+      item(c, "QUESTION", qid, l.get("subject").asText(), q.path("conceptCode").asText(l.get("conceptCode").asText()), qv, q.path("provenance").asText(l.path("provenance").asText("DEMO")));
       var qe = Db.one(c, "SELECT content_sha256 FROM question_versions WHERE question_id = ? AND version = ?", qid, qv);
       if (qe.isPresent()) {
         if (!qe.get().str("content_sha256").equals(qsha)) throw new IllegalStateException("Seed question " + qid + " v" + qv + " changed; bump its version.");
@@ -167,10 +168,11 @@ public final class SeedLoader {
       }
       ScoringValidation.check(q); // keys must be well-formed before they can be stored
       Db.update(c, """
-          INSERT INTO question_versions(question_id, version, qtype, stem, options, answer_key, hints, solution, difficulty, expected_time_sec, cognitive_level, content_sha256)
-          VALUES (?,?,?,?,?::jsonb,?::jsonb,?::jsonb,?,?,?,?,?)""",
+          INSERT INTO question_versions(question_id, version, qtype, stem, options, answer_key, hints, solution, difficulty, expected_time_sec, cognitive_level, content_sha256, skills, diagnostic)
+          VALUES (?,?,?,?,?::jsonb,?::jsonb,?::jsonb,?,?,?,?,?,?,?)""",
           qid, qv, q.get("qtype").asText(), q.get("stem").asText(), q.has("options") ? q.get("options") : null, q.get("answerKey"),
-          q.get("hints"), q.get("solution").asText(), q.get("difficulty").asInt(), q.get("expectedTimeSec").asInt(), q.get("cognitiveLevel").asText(), qsha);
+          q.get("hints"), q.get("solution").asText(), q.get("difficulty").asInt(), q.get("expectedTimeSec").asInt(), q.get("cognitiveLevel").asText(), qsha,
+          c.createArrayOf("text", strings(q.get("skills"))), q.path("diagnostic").asBoolean(false));
     }
   }
 
@@ -180,7 +182,8 @@ public final class SeedLoader {
         INSERT INTO content_items(item_type, item_id, tenant_id, subject, concept_code, latest_version, published_version, workflow_state,
           academic_status, author_id, author_label, license, rights_status, provenance)
         VALUES (?,?,NULL,?,?,?,?,'PUBLISHED_DEMO','DEMO_REVIEW_PENDING',NULL,?,?,'ORIGINAL',?)
-        ON CONFLICT (item_type, item_id) DO NOTHING""", type, id, subject, concept, version, version,
+        ON CONFLICT (item_type, item_id) DO UPDATE SET author_label = EXCLUDED.author_label
+          WHERE content_items.provenance = 'AI_DRAFT' AND content_items.author_label IS DISTINCT FROM EXCLUDED.author_label""", type, id, subject, concept, version, version,
         "AI_DRAFT".equals(provenance) ? AI_DRAFT_AUTHOR : DEMO_AUTHOR, DEMO_LICENSE, provenance);
     if (Db.update(c, "UPDATE content_items SET latest_version = ? WHERE item_type = ? AND item_id = ? AND latest_version < ?", version, type, id, version) > 0)
       Log.info("seed.version_added", "type", type, "id", id, "version", version);
@@ -193,6 +196,26 @@ public final class SeedLoader {
         VALUES (?,NULL,?,?,?,?::jsonb,?,?::jsonb,?,?) ON CONFLICT (id) DO NOTHING""",
         t.get("id").asText(), t.get("title").asText(), t.get("label").asText(), text(t, "examProfileId"), t.get("scheme"),
         t.get("durationSec").asInt(), t.get("questionIds"), t.get("solutionRelease").asText(), t.path("demo").asBoolean(true));
+  }
+
+  private static String[] strings(JsonNode a) {
+    if (a == null || !a.isArray()) return new String[0];
+    String[] out = new String[a.size()]; for (int i = 0; i < out.length; i++) out[i] = a.get(i).asText(); return out;
+  }
+
+  /** skills.json and misconceptions.json (generated from content/authoring/catalogue-*.txt). */
+  private static void catalogue(Connection c, Path dir) throws Exception {
+    Path sk = dir.resolve("skills.json"), mc = dir.resolve("misconceptions.json");
+    if (Files.exists(sk)) for (JsonNode s : read(sk)) Db.update(c, """
+        INSERT INTO skills(code, concept_code, title, learn_lesson_id, learn_section, ordinal) VALUES (?,?,?,?,?,?)
+        ON CONFLICT (code) DO UPDATE SET concept_code = EXCLUDED.concept_code, title = EXCLUDED.title, learn_lesson_id = EXCLUDED.learn_lesson_id,
+          learn_section = EXCLUDED.learn_section, ordinal = EXCLUDED.ordinal""",
+        s.get("code").asText(), s.get("concept").asText(), s.get("title").asText(), text(s, "lesson"), text(s, "section"), s.path("ordinal").asInt(0));
+    if (Files.exists(mc)) for (JsonNode m : read(mc)) Db.update(c, """
+        INSERT INTO misconceptions(code, concept_code, skill_code, title, fix, learn_lesson_id, learn_section) VALUES (?,?,?,?,?,?,?)
+        ON CONFLICT (code) DO UPDATE SET concept_code = EXCLUDED.concept_code, skill_code = EXCLUDED.skill_code, title = EXCLUDED.title,
+          fix = EXCLUDED.fix, learn_lesson_id = EXCLUDED.learn_lesson_id, learn_section = EXCLUDED.learn_section""",
+        m.get("code").asText(), m.get("concept").asText(), text(m, "skill"), m.get("title").asText(), m.get("fix").asText(), text(m, "lesson"), text(m, "section"));
   }
 
   private static String text(JsonNode n, String k) { return n.hasNonNull(k) ? n.get(k).asText() : null; }

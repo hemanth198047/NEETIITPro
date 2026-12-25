@@ -1,3 +1,4 @@
+import { CircleCheck, NotebookPen, PenLine, Trophy } from "lucide-react";
 import { useId, useState } from "react";
 import { client, get, post, put, uuid } from "../api";
 import { Answer, ClientQuestion, ErrorNote, Loading, QuestionInputs, useLoad } from "../components/ui";
@@ -162,30 +163,52 @@ function Outcomes() {
 }
 
 // ------------------------------------------------------------------ error notebook
+/** The mistake journal (the error notebook, merged with the learning engine's journal on 26 Dec 2026): wrong answers arrive by
+ *  themselves; the student names the cause, sees her pattern, and redoes open mistakes until they are fixed. */
 export function NotebookPage() {
   const [show, setShow] = useState("");
   const [d, e, reload] = useLoad(() => client.getNotebook<any>({ show: show || undefined }), [show]);
   const [err, setErr] = useState<unknown>(); const [drafts, setDrafts] = useState<Record<number, { cause: string; note: string }>>({});
   const save = async (id: number, entry: any) => { setErr(undefined); const dr = drafts[id] ?? { cause: entry.cause ?? "", note: entry.note ?? "" }; try { await post(`/notebook/${id}`, { cause: dr.cause || null, note: dr.note || null }); reload(); } catch (x) { setErr(x); } };
   const review = async (id: number) => { setErr(undefined); try { await post(`/notebook/${id}/review`); reload(); } catch (x) { setErr(x); } };
+  const sum = d?.summary ?? { open: 0, loggedWeek: 0, fixedWeek: 0, fixedAll: 0, total: 0 };
+  const causes = Object.entries((d?.openByCause ?? {}) as Record<string, number>);
+  const maxN = Math.max(1, ...causes.map(([, n]) => n));
   return (
-    <div className="page"><h1>{tx("plan.errorNotebook")}</h1>
-      <p className="lede">{tx("plan.wrongAnswersCollectHereSay")}</p>
+    <div className="page">
+      <div className="page-head"><div><h1>{tx("nav.notebook")}</h1><p className="lede">{tx("mistakes.lede")}</p></div>
+        {sum.open ? <Link className="btn" to="/practice?mode=mistakes">{tx("mistakes.redo", { n: sum.open })}</Link> : null}</div>
       <ErrorNote error={e ?? err} />
-      <div className="field" style={{ maxWidth: "14rem" }}><label htmlFor="nbs">{tx("plan.show")}</label><select id="nbs" value={show} onChange={(x) => setShow(x.target.value)}><option value="">{tx("plan.all")}</option><option value="open">{tx("plan.notReviewedYet")}</option></select></div>
       {!d ? <Loading /> : (
         <>
-          {Object.keys(d.byCause).length ? <p className="small"><strong>{tx("plan.yourPattern")}</strong> {Object.entries(d.byCause).map(([k, v]) => `${CAUSE[k]}: ${v}`).join("; ")}</p> : null}
+          <div className="stats grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(13rem, 1fr))", marginBottom: "1rem" }}>
+            <div className="kpi"><span className="ic amber"><NotebookPen aria-hidden /></span><div><b>{sum.open}</b><span>{tx("mistakes.open")}</span></div></div>
+            <div className="kpi"><span className="ic blue"><PenLine aria-hidden /></span><div><b>{sum.loggedWeek}</b><span>{tx("mistakes.loggedWeek")}</span></div></div>
+            <div className="kpi"><span className="ic green"><CircleCheck aria-hidden /></span><div><b>{sum.fixedWeek}</b><span>{tx("mistakes.fixedWeek")}</span></div></div>
+            <div className="kpi"><span className="ic teal"><Trophy aria-hidden /></span><div><b>{sum.fixedAll}/{sum.total}</b><span>{tx("mistakes.fixedAll")}</span></div></div>
+          </div>
+          <div className="notice"><p><strong>{tx("plan.yourPattern")}</strong> {d.pattern}</p></div>
+          {causes.length ? (
+            <>
+              <h2>{tx("mistakes.byReason")}</h2>
+              <ul className="skill-bars">{causes.map(([k, n]) => (
+                <li key={k}><div className="row" style={{ justifyContent: "space-between" }}><span>{CAUSE[k] ?? k}</span><span className="small muted">{n}</span></div>
+                  <div className="bar" aria-hidden><span className="bar-fill bad" style={{ width: `${(n / maxN) * 100}%` }} /></div></li>))}</ul>
+            </>
+          ) : null}
+          <div className="field" style={{ maxWidth: "16rem" }}><label htmlFor="nbs">{tx("plan.show")}</label><select id="nbs" value={show} onChange={(x) => setShow(x.target.value)}><option value="">{tx("plan.all")}</option><option value="unfixed">{tx("mistakes.notFixed")}</option><option value="open">{tx("plan.notReviewedYet")}</option></select></div>
           {d.entries.length === 0 ? <p className="empty">{tx("plan.noWrongAnswersRecordedYet")}</p> :
             <ul className="list">{d.entries.map((n: any) => { const dr = drafts[n.id] ?? { cause: n.cause ?? "", note: n.note ?? "" }; return (
               <li key={n.id} style={{ display: "block" }}>
-                <div className="title">{n.conceptTitle} <span className="small muted">({n.source === "TEST" ? tx("plan.fromATest") : tx("plan.fromPractice")}{n.outcome === "CONFIDENTLY_WRONG" ? tx("plan.youWereSure") : ""})</span></div>
+                <div className="title">{n.conceptTitle} <span className="small muted">({n.source === "TEST" ? tx("plan.fromATest") : tx("plan.fromPractice")}{n.outcome === "CONFIDENTLY_WRONG" ? tx("plan.youWereSure") : ""})</span>
+                  {" "}{n.fixed ? <span className="tag ok">{tx("mistakes.fixedTag")}</span> : <span className="tag neutral">{tx("mistakes.notFixed")}</span>}</div>
                 <p style={{ margin: ".25rem 0", maxWidth: "46rem" }}>{n.stem}</p>
                 <div className="row" style={{ alignItems: "flex-end" }}>
                   <div className="field"><label htmlFor={`c-${n.id}`}>{tx("plan.whyDidItGoWrong")}{n.suggestedCause && !n.cause ? ` (suggested: ${CAUSE[n.suggestedCause]})` : ""}</label>
                     <select id={`c-${n.id}`} value={dr.cause} onChange={(x) => setDrafts({ ...drafts, [n.id]: { ...dr, cause: x.target.value } })}><option value="">{tx("plan.notSureYet")}</option>{Object.entries(CAUSE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
                   <div className="field"><label htmlFor={`n-${n.id}`}>{tx("plan.noteToYourself")}</label><input id={`n-${n.id}`} type="text" value={dr.note} onChange={(x) => setDrafts({ ...drafts, [n.id]: { ...dr, note: x.target.value } })} style={{ maxWidth: "22rem" }} /></div>
                   <button className="btn quiet" onClick={() => save(n.id, n)}>{tx("plan.save")}</button>
+                  {!n.fixed ? <Link className="btn quiet" to={`/practice?q=${encodeURIComponent(n.questionId)}`}>{tx("mistakes.tryAgain")}</Link> : null}
                   <Link className="btn quiet" to={`/practice?concept=${encodeURIComponent(n.conceptCode)}`}>{tx("plan.tryFreshQuestions")}</Link>
                   {!n.reviewed ? <button className="btn quiet" onClick={() => review(n.id)}>{tx("plan.markReviewed")}</button> : <span className="tag ok">{tx("plan.reviewed")}</span>}
                 </div></li>); })}</ul>}

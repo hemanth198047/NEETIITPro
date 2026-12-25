@@ -555,7 +555,8 @@ public final class PlanningModule {
   }
 
   // ------------------------------------------------------------------ error notebook
-  private void syncNotebook(Connection c, Principal p) throws Exception {
+  /** Brings wrong practice answers and released test mistakes into the notebook (also used by practice's "redo my mistakes"). */
+  public static void syncNotebook(Connection c, Principal p) throws Exception {
     for (var r : Db.query(c, "SELECT pr.id, pr.question_id, pr.question_version, pr.outcome, pr.slow, ci.concept_code FROM practice_responses pr JOIN content_items ci ON ci.item_type = 'QUESTION' AND ci.item_id = pr.question_id WHERE pr.user_id = ? AND pr.outcome IN ('WRONG','CONFIDENTLY_WRONG')", p.userId()))
       Db.update(c, "INSERT INTO error_notebook(tenant_id, user_id, source, source_ref, question_id, question_version, concept_code, outcome, suggested_cause) VALUES (?,?,'PRACTICE',?,?,?,?,?,?) ON CONFLICT (user_id, source, source_ref, question_id) DO NOTHING",
           p.tenantId(), p.userId(), r.str("id"), r.str("question_id"), r.integer("question_version"), r.str("concept_code"), r.str("outcome"), r.str("outcome").equals("CONFIDENTLY_WRONG") ? "MISCONCEPTION" : r.bool("slow") ? "TIME_PRESSURE" : null);
@@ -575,13 +576,32 @@ public final class PlanningModule {
       syncNotebook(c, p);
       Map<String, String> titles = conceptTitles(c);
       ArrayNode arr = Json.arr(); Map<String, Integer> byCause = new TreeMap<>();
-      for (var r : Db.query(c, "SELECT n.*, qv.stem FROM error_notebook n JOIN question_versions qv ON qv.question_id = n.question_id AND qv.version = n.question_version WHERE n.user_id = ?" + ("open".equals(show) ? " AND n.reviewed_at IS NULL" : "") + " ORDER BY n.created_at DESC LIMIT 200", p.userId())) {
+      String filter = "open".equals(show) ? " AND n.reviewed_at IS NULL" : "unfixed".equals(show) ? " AND n.resolved_at IS NULL" : "";
+      for (var r : Db.query(c, "SELECT n.*, qv.stem FROM error_notebook n JOIN question_versions qv ON qv.question_id = n.question_id AND qv.version = n.question_version WHERE n.user_id = ?" + filter + " ORDER BY n.created_at DESC LIMIT 200", p.userId())) {
         ObjectNode n = arr.addObject(); n.put("id", ((Number) r.get("id")).longValue()); n.put("source", r.str("source")); n.put("questionId", r.str("question_id")); n.put("stem", r.str("stem"));
         n.put("conceptCode", r.str("concept_code")); n.put("conceptTitle", titles.getOrDefault(r.str("concept_code"), r.str("concept_code"))); n.put("outcome", r.str("outcome"));
         n.put("suggestedCause", r.str("suggested_cause")); n.put("cause", r.str("cause")); n.put("note", r.str("note")); n.put("reviewed", r.get("reviewed_at") != null); n.put("createdAt", r.instant("created_at").toString());
+        n.put("fixed", r.get("resolved_at") != null);
         if (r.str("cause") != null) byCause.merge(r.str("cause"), 1, Integer::sum);
       }
       ObjectNode out = Json.obj(); out.set("entries", arr); out.set("byCause", Json.obj().setAll(toNode(byCause)));
+      // learning engine (26 Dec 2026): open = not yet answered correctly again; the pattern is taken from the causes of open entries
+      var sum = Db.one(c, """
+          SELECT count(DISTINCT question_id) FILTER (WHERE resolved_at IS NULL) AS open,
+                 count(*) FILTER (WHERE created_at > now() - interval '7 days') AS logged_week,
+                 count(DISTINCT question_id) FILTER (WHERE resolved_at > now() - interval '7 days') AS fixed_week,
+                 count(DISTINCT question_id) FILTER (WHERE resolved_at IS NOT NULL) AS fixed_all, count(DISTINCT question_id) AS total
+          FROM error_notebook WHERE user_id = ?""", p.userId()).orElseThrow();
+      ObjectNode s2 = out.putObject("summary");
+      for (String k : new String[] {"open", "logged_week", "fixed_week", "fixed_all", "total"}) s2.put(k.replace("_w", "W").replace("_a", "A"), ((Number) sum.get(k)).intValue());
+      Map<String, Integer> openCause = new LinkedHashMap<>();
+      for (var r : Db.query(c, "SELECT cause, count(*) AS n FROM error_notebook WHERE user_id = ? AND resolved_at IS NULL AND cause IS NOT NULL GROUP BY cause ORDER BY n DESC, cause", p.userId()))
+        openCause.put(r.str("cause"), ((Number) r.get("n")).intValue());
+      out.set("openByCause", Json.obj().setAll(toNode(openCause)));
+      String top = openCause.isEmpty() ? null : openCause.keySet().iterator().next();
+      out.put("pattern", top == null ? (((Number) sum.get("open")).intValue() == 0 ? "No open mistakes. Keep going, and tap the reason whenever an answer goes wrong."
+              : "Tap why each open mistake happened; the pattern appears here once a few are named.")
+          : "Most of your open mistakes are '" + CAUSE_WORDS.get(top) + "' mistakes. " + CAUSE_TIPS.get(top));
       out.put("note", "“Suggested cause” is a guess from how you answered. “Your cause” is what you decide, and only that is counted below.");
       return out;
     });
@@ -599,6 +619,32 @@ public final class PlanningModule {
     return db.tx(c -> {
       if (Db.update(c, "UPDATE error_notebook SET cause = ?, note = ? WHERE id = ? AND user_id = ?", cause, note, nid, p.userId()) != 1) throw ApiException.notFound("Entry");
       return Json.obj().put("ok", true);
+    });
+  }
+
+  static final Map<String, String> CAUSE_WORDS = Map.of("KNOWLEDGE_GAP", "didn't know the idea", "MISCONCEPTION", "believed something wrong",
+      "CALCULATION", "calculation", "READING", "misread the question", "TIME_PRESSURE", "ran out of time", "GUESSING", "guessed");
+  static final Map<String, String> CAUSE_TIPS = Map.of(
+      "KNOWLEDGE_GAP", "Learn the idea from the chapter's 'Learn from scratch' lesson, then answer the question again tomorrow without help.",
+      "MISCONCEPTION", "Open My gaps: it names the wrong belief and the right idea. Fix that one idea and several questions get easier.",
+      "CALCULATION", "Slow down on arithmetic: write each step, keep units, and estimate the answer before calculating.",
+      "READING", "Underline what is asked and the units before solving; watch words like 'not', 'maximum' and 'in the nth second'.",
+      "TIME_PRESSURE", "Practise this type under a timer and learn the shortcut from the worked examples.",
+      "GUESSING", "A guess means a gap: read the concept and solve two similar questions before moving on.");
+
+  /** One tap under a wrong answer: name the cause of the open notebook entry for this question (learning engine, 26 Dec 2026). */
+  @PostMapping("/api/v1/notebook/by-question")
+  public Object classifyByQuestion(Http.Ctx ctx) throws Exception {
+    Principal p = id.require(ctx).require(Role.STUDENT);
+    JsonNode b = ctx.body();
+    String qid = b.path("questionId").asText(""), cause = b.path("cause").asText(""), note = b.hasNonNull("note") ? b.get("note").asText().strip() : null;
+    if (!CAUSES.contains(cause)) throw ApiException.badRequest("cause must be one of " + new TreeSet<>(CAUSES));
+    if (note != null && note.length() > 500) throw ApiException.badRequest("note is limited to 500 characters");
+    return db.tx(c -> {
+      syncNotebook(c, p);
+      int n = Db.update(c, "UPDATE error_notebook SET cause = ?, note = COALESCE(?, note) WHERE user_id = ? AND question_id = ? AND resolved_at IS NULL", cause, note == null || note.isEmpty() ? null : note, p.userId(), qid);
+      if (n == 0) throw ApiException.notFound("Open notebook entry for this question");
+      return Json.obj().put("ok", true).put("tip", CAUSE_TIPS.get(cause));
     });
   }
 

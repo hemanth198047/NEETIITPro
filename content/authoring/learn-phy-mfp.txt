@@ -1,0 +1,434 @@
+# Maths for Physics: the foundation. Many students who "don't understand physics" are really stuck on one of these tools.
+
+=== LEARN learn-phy-mfp | PHY.U.MFP | Maths for Physics: the tools you need | PHYSICS
+## why | Start here: why physics feels hard | quick,standard,deep
+p: Physics ideas are usually simple; what makes problems feel impossible is often a small gap in the maths that carries them. If you cannot split a vector into components, every inclined-plane problem looks like a wall, even though the physics is one line.
+p: NEET has no mathematics section. You do not need JEE-level maths. You need about nine tools, used again and again: rearranging formulas, trigonometry, vectors (adding, components, products), graphs, and the basic ideas of differentiation, integration and approximation.
+analogy: Think of these tools as the grammar of physics. You can know every word (formula), but without grammar you cannot read a sentence (a problem). Learn the grammar once and every chapter becomes easier.
+list: Take the "Find my gaps" check for this chapter first; it tells you which tool to fix. ;; Fix one tool at a time: read its section, try its worked example yourself before looking at the steps, then do its practice questions. ;; Come back to a tool whenever a physics question goes wrong because of the maths: the mistake journal will show you the pattern.
+
+## algebra | Tool 1: rearranging formulas and powers of ten | quick,standard,deep
+p: To make one quantity the subject, undo what is being done to it, in reverse order. If v² = u² + 2as and you want s, first subtract u², then divide by 2a: s = (v² − u²)/2a.
+p: Powers of ten: 10³ × 10⁴ = 10⁷ (add powers); 10⁶ / 10² = 10⁴ (subtract powers); (10²)³ = 10⁶ (multiply powers).
+p: Unit conversion with squares and cubes is the most common slip. 1 cm = 10⁻² m, so 1 cm² = (10⁻² m)² = 10⁻⁴ m², and 1 cm³ = 10⁻⁶ m³.
+def: Prefixes :: milli (m) 10⁻³, micro (μ) 10⁻⁶, nano (n) 10⁻⁹, kilo (k) 10³, mega (M) 10⁶, giga (G) 10⁹.
+example: Making T the subject :: The period of a pendulum is T = 2π√(l/g). Find g in terms of T and l. :: Divide by 2π: T/2π = √(l/g). || Square both sides: T²/4π² = l/g. || Rearrange: g = 4π² l / T². :: g = 4π²l/T²
+example: Converting density :: Water has density 1 g/cm³. Write it in kg/m³. :: 1 g = 10⁻³ kg. || 1 cm³ = 10⁻⁶ m³. || 1 g/cm³ = 10⁻³ kg / 10⁻⁶ m³ = 10³ kg/m³. :: 1000 kg/m³
+mistake: Writing 1 cm² = 10⁻² m². :: Square the conversion factor: 1 cm² = 10⁻⁴ m².
+check: Make a the subject of s = ut + ½at². :: a = 2(s − ut)/t².
+
+## trig | Tool 2: sine, cosine, tangent | quick,standard,deep
+p: In a right triangle with angle θ: sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent. "Adjacent" is the side next to the angle (not the hypotenuse).
+eq: \sin\theta = \dfrac{\text{opp}}{\text{hyp}},\quad \cos\theta = \dfrac{\text{adj}}{\text{hyp}},\quad \tan\theta = \dfrac{\sin\theta}{\cos\theta} :: sin = opp/hyp, cos = adj/hyp, tan = sin/cos
+list: sin 0° = 0, sin 30° = 1/2, sin 45° = 1/√2 ≈ 0.71, sin 60° = √3/2 ≈ 0.87, sin 90° = 1 ;; cos runs the same list backwards: cos 0° = 1, cos 30° = 0.87, cos 45° = 0.71, cos 60° = 1/2, cos 90° = 0 ;; tan 30° = 1/√3 ≈ 0.58, tan 45° = 1, tan 60° = √3 ≈ 1.73 ;; For the 37°-53° triangle (sides 3-4-5): sin 37° ≈ 3/5, cos 37° ≈ 4/5, sin 53° ≈ 4/5, cos 53° ≈ 3/5
+analogy: Picture a ladder leaning on a wall. As the ladder becomes steeper (θ with the ground grows), its top climbs higher (sin θ grows towards 1) and its foot comes closer to the wall (cos θ shrinks towards 0).
+p: Radians: π rad = 180°, so 1 rad ≈ 57.3°. Angles in ω = θ/t and in sin θ ≈ θ must be in radians.
+example: Height of a ramp :: A ramp 10 m long rises at 30° to the ground. How high is its top? :: The height is opposite the 30° angle and the ramp is the hypotenuse. || height = 10 × sin 30° = 10 × 0.5. :: 5 m
+mistake: Remembering sin 30° = √3/2. :: Sine is small for small angles: sin 30° = 1/2; sin 60° = √3/2.
+check: Which is larger, sin 70° or cos 70°? :: sin 70°, because sine grows and cosine shrinks as the angle approaches 90°.
+
+## vectors | Tool 3: adding vectors | quick,standard,deep
+p: A vector has size and direction (displacement, velocity, force). Two vectors add by placing them head to tail; the resultant goes from the first tail to the last head (triangle law).
+eq: R = \sqrt{A^2 + B^2 + 2AB\cos\theta},\qquad \tan\alpha = \dfrac{B\sin\theta}{A + B\cos\theta} :: resultant of A and B with angle θ between them; α is the angle of R from A
+list: Same direction (θ = 0°): R = A + B, the largest possible. ;; Opposite (θ = 180°): R = |A − B|, the smallest possible. ;; Perpendicular (θ = 90°): R = √(A² + B²). ;; Equal vectors at 120°: R equals each of them.
+analogy: Walking 3 m east and then 4 m north does not put you 7 m from the start; you end up 5 m away, along the diagonal. Directions matter.
+example: Two forces at 60° :: Forces of 3 N and 5 N act on a body with 60° between them. Find the resultant. :: R² = 3² + 5² + 2 × 3 × 5 × cos 60° = 9 + 25 + 15 = 49. || R = 7 N. :: 7 N
+mistake: Adding 3 N and 4 N forces at right angles to get 7 N. :: Use R = √(3² + 4²) = 5 N; magnitudes add directly only for the same direction.
+check: Can two forces of 4 N and 10 N have a resultant of 5 N? :: No. The resultant must lie between 10 − 4 = 6 N and 10 + 4 = 14 N.
+
+## components | Tool 4: resolving a vector into components | quick,standard,deep
+p: Any vector can be replaced by two perpendicular pieces. For a vector A at angle θ to the x-axis: Aₓ = A cos θ (along the side next to θ) and A_y = A sin θ (opposite θ).
+eq: A_x = A\cos\theta,\quad A_y = A\sin\theta,\quad A = \sqrt{A_x^2 + A_y^2},\quad \tan\theta = \dfrac{A_y}{A_x} :: components and back again
+p: On an inclined plane at angle θ, gravity mg splits into mg sin θ down the slope and mg cos θ into the slope. The angle between mg and the perpendicular to the slope is θ, which is why cos goes with the "into the slope" part.
+analogy: A shadow: the x-component is the shadow of the vector on the floor when the light is overhead; the y-component is its shadow on a wall.
+example: Components of a throw :: A ball is thrown at 20 m/s at 30° above the horizontal. Find its horizontal and vertical velocities. :: Horizontal (next to the 30° angle): 20 cos 30° = 20 × 0.866 ≈ 17.3 m/s. || Vertical (opposite the angle): 20 sin 30° = 20 × 0.5 = 10 m/s. :: 17.3 m/s horizontal, 10 m/s vertical
+example: Adding by components :: Find the resultant of 10 N along +x and 10 N at 90° to it, plus 10 N along −x. :: x-components: 10 − 10 = 0. || y-component: 10. || Resultant = 10 N along +y. :: 10 N along +y
+mistake: Writing the horizontal component of a 30° throw as u sin 30°. :: The horizontal side is next to the 30° angle: u cos 30°.
+check: A 10 N force makes 60° with the vertical. What is its horizontal component? :: The horizontal side is opposite the 60° angle: 10 sin 60° ≈ 8.7 N.
+
+## products | Tool 5: dot and cross products | standard,deep
+p: The dot product gives a number: A·B = AB cos θ. It measures how much two vectors point the same way. Work W = F·s is a dot product.
+p: The cross product gives a vector: |A × B| = AB sin θ, perpendicular to both A and B (right-hand rule). Torque τ = r × F and the magnetic force F = q v × B are cross products.
+eq: \vec A\cdot\vec B = AB\cos\theta = A_xB_x + A_yB_y + A_zB_z,\qquad |\vec A\times\vec B| = AB\sin\theta :: dot and cross products
+list: î·î = 1, î·ĵ = 0 ;; î × ĵ = k̂, ĵ × k̂ = î, k̂ × î = ĵ (and reversing the order gives a minus sign) ;; Perpendicular vectors: dot product zero. Parallel vectors: cross product zero.
+example: Work done :: A force F = (3î + 4ĵ) N moves a body through s = (2î + 1ĵ) m. Find the work. :: W = F·s = 3 × 2 + 4 × 1. :: 10 J
+mistake: Using AB sin θ for work. :: Work is a dot product: Fs cos θ. It is zero when force is perpendicular to motion.
+check: When is the cross product of two non-zero vectors zero? :: When they are parallel or antiparallel (θ = 0° or 180°).
+
+## graphs | Tool 6: reading graphs (value, slope, area) | quick,standard,deep
+p: Every graph question asks one of three things: the value (how high the line is), the slope (how steep it is) or the area under it. Decide which before you calculate.
+list: Slope of position-time = velocity. ;; Slope of velocity-time = acceleration. ;; Area under velocity-time = displacement. ;; Area under acceleration-time = change in velocity. ;; Area under force-displacement = work. ;; Area under force-time = impulse.
+eq: \text{slope} = \dfrac{\Delta y}{\Delta x},\qquad y = mx + c :: slope = rise / run; a straight line has slope m and intercept c
+p: Area below the time axis counts as negative (for example, motion backwards). For total distance, add the sizes of the areas.
+analogy: A speedometer shows the value of speed; how fast the needle moves is the slope (acceleration); the trip meter counts the area (distance).
+example: Displacement from a v-t graph :: Velocity rises steadily from 0 to 10 m/s in 4 s and then stays at 10 m/s for 2 s. Find the displacement in 6 s. :: Triangle: ½ × 4 × 10 = 20 m. || Rectangle: 2 × 10 = 20 m. || Total area = 40 m. :: 40 m
+mistake: Reading the velocity from the height of a position-time graph. :: The height is position; velocity is the slope.
+check: A position-time graph is a horizontal line. What is the velocity? :: Zero: the slope is zero, the body is at rest.
+
+## diff | Tool 7: differentiation means rate of change | quick,standard,deep
+p: dy/dx tells you how fast y changes when x changes, at one instant. Velocity v = dx/dt (rate of change of position) and acceleration a = dv/dt. On a graph, the derivative is the slope of the tangent.
+eq: \dfrac{d}{dx}x^n = n\,x^{n-1},\quad \dfrac{d}{dx}\sin x = \cos x,\quad \dfrac{d}{dx}\cos x = -\sin x,\quad \dfrac{d}{dx}e^x = e^x :: the rules you need most
+list: Constant: derivative 0. ;; Constant multiple: d(5x³)/dx = 15x². ;; Sum: differentiate each term. ;; A maximum or minimum is where the derivative is zero.
+example: Velocity and acceleration from position :: x = 2t³ − 3t² + 4 (metres, seconds). Find v and a at t = 2 s. :: v = dx/dt = 6t² − 6t, so v(2) = 24 − 12 = 12 m/s. || a = dv/dt = 12t − 6, so a(2) = 24 − 6 = 18 m/s². :: 12 m/s and 18 m/s²
+mistake: Writing d(t³)/dt = t². :: Bring the power down: d(t³)/dt = 3t².
+check: When is the body with x = t² − 4t at rest? :: v = 2t − 4 = 0, so at t = 2 s.
+
+## integ | Tool 8: integration means adding up | standard,deep
+p: Integration is the reverse of differentiation, and also a way of adding up very many small pieces. The definite integral from a to b equals the area under the curve between a and b. Displacement is the integral of velocity: x = ∫v dt.
+eq: \int x^n\,dx = \dfrac{x^{n+1}}{n+1} + C\ (n\ne -1),\quad \int\dfrac{dx}{x} = \ln x + C,\quad \int_a^b f(x)\,dx = F(b) - F(a) :: integration rules
+example: Displacement from velocity :: v = 3t² (m/s). Find the displacement from t = 0 to t = 2 s. :: x = ∫₀² 3t² dt = [t³]₀². || = 8 − 0. :: 8 m
+mistake: Writing ∫t² dt = t³. :: Divide by the new power: ∫t² dt = t³/3 + C.
+check: What is ∫₀³ 2x dx? :: [x²]₀³ = 9.
+
+## approx | Tool 9: approximations | standard,deep
+p: For small x (|x| ≪ 1): (1 + x)ⁿ ≈ 1 + nx. This works for any n, including negatives and fractions. For small angles in radians: sin θ ≈ θ, tan θ ≈ θ, cos θ ≈ 1 − θ²/2.
+eq: (1 + x)^n \approx 1 + nx,\qquad \sin\theta \approx \theta\ (\theta\ \text{in radians}) :: binomial and small-angle approximations
+example: Gravity at a height :: Use g' = g(1 + h/R)⁻² to estimate g at h = 32 km (R = 6400 km). :: h/R = 32/6400 = 0.005. || (1 + 0.005)⁻² ≈ 1 − 2 × 0.005 = 0.99. || g' ≈ 0.99g, a 1% decrease. :: about 0.99 g
+mistake: Using (1 + x)⁻² ≈ 1 + 2x. :: With n = −2: 1 + nx = 1 − 2x.
+check: Estimate √1.02. :: (1 + 0.02)^(1/2) ≈ 1 + 0.01 = 1.01.
+
+card: sin 30° :: 1/2 (= cos 60°)
+card: sin 60° :: √3/2 ≈ 0.87 (= cos 30°)
+card: Resultant of A and B at angle θ :: √(A² + B² + 2AB cos θ)
+card: Component next to the angle :: A cos θ
+card: Slope of v-t graph :: acceleration
+card: Area under v-t graph :: displacement
+card: d(xⁿ)/dx :: n xⁿ⁻¹
+card: ∫xⁿ dx :: xⁿ⁺¹/(n + 1) + C
+card: (1 + x)ⁿ for small x :: ≈ 1 + nx
+card: 1 cm² in m² :: 10⁻⁴ m²
+
+=== BANK PHY.U.MFP | learn-phy-mfp
+
+--- Q mfp-001 | SINGLE | d1 | 40s | APPLY | skills: PHY.MFP.ALGEBRA | diag
+stem: The area of a sheet is 50 cm². What is its area in m²?
+A: 5 × 10⁻⁵ m² :: That uses 1 cm² = 10⁻⁶ m², the factor for cm³. Square the factor once: 10⁻⁴. :: PHY.MFP.M.POWER10
+B: 0.5 m² :: Divided by 100 as if converting cm to m, but area needs the factor squared. :: PHY.MFP.M.POWER10
+C: 5 × 10⁻² m² :: Not a valid conversion for area. :: PHY.MFP.M.POWER10
+*D: 0.005 m²
+hint: 1 cm = 10⁻² m. What is 1 cm²?
+solution: 1 cm² = (10⁻² m)² = 10⁻⁴ m², so 50 cm² = 50 × 10⁻⁴ m² = 5 × 10⁻³ m² = 0.005 m².
+calc: 50 * 1e-4 = 0.005
+
+--- Q mfp-002 | SINGLE | d1 | 40s | APPLY | skills: PHY.MFP.ALGEBRA
+stem: Make v the subject of K = ½mv².
+A: v = 2K/m :: The square must become a square root. :: PHY.MFP.M.REARRANGE
+*B: v = √(2K/m)
+C: v = √(K/2m) :: Multiplying by 2 should put 2 on top, not below. :: PHY.MFP.M.REARRANGE
+D: v = 2√(K/m) :: The 2 belongs inside the root. :: PHY.MFP.M.REARRANGE
+hint: First multiply both sides by 2, then divide by m.
+hint: Undo the square last.
+solution: 2K = mv², so v² = 2K/m and v = √(2K/m).
+
+--- Q mfp-003 | NUMERIC | d2 | 60s | APPLY | skills: PHY.MFP.ALGEBRA
+stem: A density of 2.7 g/cm³ (aluminium) is how many kg/m³?
+answer: 2700 ± 1
+hint: Convert grams to kilograms and cm³ to m³ separately.
+solution: 2.7 g/cm³ = 2.7 × 10⁻³ kg / 10⁻⁶ m³ = 2.7 × 10³ kg/m³ = 2700 kg/m³.
+calc: 2.7 * 1e-3 / 1e-6 = 2700
+
+--- Q mfp-004 | SINGLE | d2 | 50s | APPLY | skills: PHY.MFP.ALGEBRA | diag
+stem: From v² = u² + 2as, which expression gives s?
+*A: (v² − u²)/2a
+B: (v − u)²/2a :: (v − u)² is not v² − u²; subtract the squares first. :: PHY.MFP.M.REARRANGE
+C: 2a/(v² − u²) :: This is the reciprocal; s must be on top. :: PHY.MFP.M.REARRANGE
+D: (v² + u²)/2a :: u² moves across by subtraction, not addition. :: PHY.MFP.M.REARRANGE
+hint: Subtract u² from both sides first.
+solution: v² − u² = 2as, so s = (v² − u²)/2a.
+
+--- Q mfp-005 | SINGLE | d1 | 30s | REMEMBER | skills: PHY.MFP.TRIG | diag
+stem: What is the value of sin 30°?
+*A: 0.5
+B: 0.87 :: That is sin 60° (= cos 30°). :: PHY.MFP.M.TRIG_VALUES
+C: 0.71 :: That is sin 45°. :: PHY.MFP.M.TRIG_VALUES
+D: 1 :: That is sin 90°. :: PHY.MFP.M.TRIG_VALUES
+hint: Sine is small for small angles and reaches 1 at 90°.
+solution: sin 30° = 1/2 = 0.5.
+calc: sind(30) = 0.5
+
+--- Q mfp-006 | SINGLE | d1 | 40s | APPLY | skills: PHY.MFP.TRIG
+stem: A ladder 5 m long leans against a wall, making 60° with the ground. How high up the wall does it reach?
+*A: 4.33 m
+B: 2.5 m :: That uses cos 60°, which gives the distance of the foot from the wall. :: PHY.MFP.M.TRIG_VALUES
+C: 5 m :: Only a vertical ladder would reach 5 m. :: PHY.MFP.M.TRIG_VALUES
+D: 2.89 m :: That uses tan 30° and is not a side of this triangle. :: PHY.MFP.M.TRIG_VALUES
+hint: The height is opposite the 60° angle.
+solution: height = 5 sin 60° = 5 × 0.866 ≈ 4.33 m.
+calc: 5 * sind(60) = 4.33
+
+--- Q mfp-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.MFP.TRIG | diag
+stem: How many degrees is π/6 radian?
+A: 60° :: π/3 is 60°. :: PHY.MFP.M.DEG_RAD
+*B: 30°
+C: 0.52° :: 0.52 is the value in radians, not degrees. :: PHY.MFP.M.DEG_RAD
+D: 6° :: π rad = 180°, so divide 180° by 6. :: PHY.MFP.M.DEG_RAD
+hint: π rad = 180°.
+solution: π/6 rad = 180°/6 = 30°.
+calc: 180 / 6 = 30
+
+--- Q mfp-008 | SINGLE | d2 | 45s | APPLY | skills: PHY.MFP.TRIG
+stem: In a right triangle the sides are 3, 4 and 5. If θ is the angle opposite the side 3, what is tan θ?
+*A: 0.75
+B: 0.6 :: 3/5 is sin θ, not tan θ. :: PHY.MFP.M.TRIG_VALUES
+C: 0.8 :: 4/5 is cos θ. :: PHY.MFP.M.TRIG_VALUES
+D: 1.33 :: 4/3 is tan of the other angle. :: PHY.MFP.M.TRIG_VALUES
+hint: tan = opposite / adjacent.
+solution: Opposite = 3, adjacent = 4, so tan θ = 3/4 = 0.75 (θ ≈ 37°).
+calc: 3 / 4 = 0.75
+
+--- Q mfp-009 | SINGLE | d1 | 40s | APPLY | skills: PHY.MFP.VEC_ADD | diag
+stem: You walk 3 m east and then 4 m north. How far are you from the start?
+A: 7 m :: That adds the distances as numbers; the directions are perpendicular. :: PHY.MFP.M.VEC_AS_NUMBERS
+*B: 5 m
+C: 1 m :: The difference applies only to opposite directions. :: PHY.MFP.M.VEC_AS_NUMBERS
+D: 12 m :: Multiplying magnitudes does not give a resultant. :: PHY.MFP.M.VEC_AS_NUMBERS
+hint: The two walks are at right angles.
+solution: Displacement = √(3² + 4²) = 5 m (towards north-east, about 53° north of east).
+calc: hypot(3, 4) = 5
+
+--- Q mfp-010 | SINGLE | d2 | 60s | APPLY | skills: PHY.MFP.VEC_ADD
+stem: Two forces of 3 N and 5 N act at a point with 60° between them. The resultant is
+*A: 7 N
+B: 8 N :: 8 N is the resultant only when the forces point the same way. :: PHY.MFP.M.VEC_AS_NUMBERS
+C: 5.83 N :: √34 is the resultant only at 90°. :: PHY.MFP.M.VEC_AS_NUMBERS
+D: 4.36 N :: That uses a minus sign before 2AB cos θ, which gives the difference of the vectors. :: PHY.MFP.M.VEC_AS_NUMBERS
+hint: R² = A² + B² + 2AB cos θ.
+solution: R² = 9 + 25 + 2 × 3 × 5 × 0.5 = 49, so R = 7 N.
+calc: sqrt(3**2 + 5**2 + 2*3*5*cosd(60)) = 7
+
+--- Q mfp-011 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.MFP.VEC_ADD | diag
+stem: Two forces of 4 N and 10 N act on a body. Which of these cannot be their resultant?
+A: 6 N :: 6 N is possible when the forces are opposite. :: PHY.MFP.M.RESULTANT_RANGE
+B: 10 N :: 10 N lies between 6 N and 14 N, so it is possible. :: PHY.MFP.M.RESULTANT_RANGE
+*C: 15 N
+D: 14 N :: 14 N is possible when the forces point the same way. :: PHY.MFP.M.RESULTANT_RANGE
+hint: The resultant lies between |A − B| and A + B.
+solution: The resultant must lie between 10 − 4 = 6 N and 10 + 4 = 14 N, so 15 N is impossible.
+
+--- Q mfp-012 | SINGLE | d3 | 60s | ANALYSE | skills: PHY.MFP.VEC_ADD
+stem: Two equal forces F act at a point. For what angle between them is the resultant also F?
+A: 60° :: At 60° the resultant is √3 F ≈ 1.73F. :: PHY.MFP.M.VEC_AS_NUMBERS
+B: 90° :: At 90° the resultant is √2 F. :: PHY.MFP.M.VEC_AS_NUMBERS
+*C: 120°
+D: 180° :: At 180° the forces cancel and the resultant is zero. :: PHY.MFP.M.RESULTANT_RANGE
+hint: Put A = B = R = F in R² = A² + B² + 2AB cos θ.
+solution: F² = 2F² + 2F² cos θ gives cos θ = −1/2, so θ = 120°.
+calc: acosd(-0.5) = 120
+
+--- Q mfp-013 | SINGLE | d1 | 40s | APPLY | skills: PHY.MFP.VEC_COMP | diag
+stem: A ball is thrown at 20 m/s at 30° above the horizontal. Its horizontal velocity is
+*A: 17.3 m/s
+B: 10 m/s :: 10 m/s is the vertical part, 20 sin 30°. :: PHY.MFP.M.COMP_SWAP
+C: 20 m/s :: The whole velocity is not horizontal. :: PHY.MFP.M.COMP_SWAP
+D: 11.5 m/s :: 20 tan 30° is not a component. :: PHY.MFP.M.COMP_SWAP
+hint: The horizontal side is next to the 30° angle.
+solution: vₓ = 20 cos 30° = 20 × 0.866 ≈ 17.3 m/s.
+calc: 20 * cosd(30) = 17.32
+
+--- Q mfp-014 | SINGLE | d2 | 50s | APPLY | skills: PHY.MFP.VEC_COMP | diag
+stem: A block of mass 2 kg rests on a smooth incline of 30°. Take g = 10 m/s². The component of its weight along the incline is
+*A: 10 N
+B: 17.3 N :: That is mg cos 30°, the part pressing into the incline. :: PHY.MFP.M.COMP_SWAP
+C: 20 N :: The full weight acts vertically, not along the slope. :: PHY.MFP.M.COMP_SWAP
+D: 11.5 N :: mg tan 30° is not a component of the weight. :: PHY.MFP.M.COMP_SWAP
+hint: Along the slope: mg sin θ. Into the slope: mg cos θ.
+solution: Along the incline: mg sin 30° = 2 × 10 × 0.5 = 10 N.
+calc: 2 * 10 * sind(30) = 10
+
+--- Q mfp-015 | SINGLE | d2 | 50s | APPLY | skills: PHY.MFP.VEC_COMP
+stem: A force of 10 N acts at 60° to the vertical. Its horizontal component is
+*A: 8.66 N
+B: 5 N :: 5 N is the vertical component (10 cos 60°): the angle is measured from the vertical. :: PHY.MFP.M.COMP_SWAP
+C: 10 N :: Only part of the force is horizontal. :: PHY.MFP.M.COMP_SWAP
+D: 17.3 N :: A component can never exceed the vector. :: PHY.MFP.M.COMP_SWAP
+hint: Which side is next to the 60° angle: the vertical or the horizontal one?
+solution: The angle is with the vertical, so the vertical component is 10 cos 60° = 5 N and the horizontal one is 10 sin 60° ≈ 8.66 N.
+calc: 10 * sind(60) = 8.66
+
+--- Q mfp-016 | NUMERIC | d2 | 60s | APPLY | skills: PHY.MFP.VEC_COMP
+stem: A vector has components Aₓ = 6 and A_y = 8. Find its magnitude.
+answer: 10 ± 0.01
+hint: A = √(Aₓ² + A_y²).
+solution: A = √(36 + 64) = 10.
+calc: hypot(6, 8) = 10
+
+--- Q mfp-017 | SINGLE | d3 | 70s | ANALYSE | skills: PHY.MFP.VEC_COMP, PHY.MFP.VEC_ADD
+stem: Three forces of 10 N each act at a point: one along +x, one along +y and one along −x. Their resultant is
+*A: 10 N along +y
+B: 30 N :: Forces in different directions cannot be added as numbers. :: PHY.MFP.M.VEC_AS_NUMBERS
+C: 14.1 N along the 45° line :: The +x and −x forces cancel each other. :: PHY.MFP.M.VEC_AS_NUMBERS
+D: zero :: Only the x-components cancel; the +y force remains. :: PHY.MFP.M.VEC_AS_NUMBERS
+hint: Add the x-components and the y-components separately.
+solution: x: 10 − 10 = 0; y: 10. Resultant = 10 N along +y.
+
+--- Q mfp-018 | SINGLE | d2 | 50s | APPLY | skills: PHY.MFP.VEC_PRODUCT | diag
+stem: A force F = (3î + 4ĵ) N moves a body through s = (2î + 1ĵ) m. The work done is
+*A: 10 J
+B: 11 J :: Adding all components (3 + 4 + 2 + 1 + ...) is not a dot product. :: PHY.MFP.M.DOT_CROSS
+C: 5 J :: Work is F·s, not |F| alone. :: PHY.MFP.M.DOT_CROSS
+D: 21 J :: (3 + 4) × (2 + 1) multiplies the sums; a dot product multiplies matching components and adds them. :: PHY.MFP.M.DOT_CROSS
+hint: W = FₓSₓ + F_yS_y.
+solution: W = 3 × 2 + 4 × 1 = 10 J.
+calc: 3*2 + 4*1 = 10
+
+--- Q mfp-019 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.MFP.VEC_PRODUCT
+stem: The dot product of two non-zero vectors is zero. The angle between them is
+*A: 90°
+B: 0° :: At 0° the dot product is largest (AB). :: PHY.MFP.M.DOT_CROSS
+C: 180° :: At 180° the dot product is −AB, not zero. :: PHY.MFP.M.DOT_CROSS
+D: 45° :: cos 45° is not zero. :: PHY.MFP.M.DOT_CROSS
+hint: A·B = AB cos θ.
+solution: AB cos θ = 0 with A, B ≠ 0 means cos θ = 0, so θ = 90°.
+
+--- Q mfp-020 | SINGLE | d2 | 40s | REMEMBER | skills: PHY.MFP.VEC_PRODUCT
+stem: What is ĵ × î?
+A: k̂ :: î × ĵ = k̂; reversing the order changes the sign. :: PHY.MFP.M.DOT_CROSS
+*B: −k̂
+C: 0 :: î and ĵ are perpendicular, so their cross product is not zero. :: PHY.MFP.M.DOT_CROSS
+D: 1 :: A cross product is a vector, not the number 1. :: PHY.MFP.M.DOT_CROSS
+hint: î × ĵ = k̂. What happens when you swap the order?
+solution: ĵ × î = −(î × ĵ) = −k̂.
+
+--- Q mfp-021 | SINGLE | d2 | 50s | APPLY | skills: PHY.MFP.VEC_PRODUCT
+stem: Vectors of magnitude 4 and 5 have a cross product of magnitude 10. The angle between them is
+*A: 30°
+B: 60° :: sin 60° ≈ 0.87 would give |A × B| ≈ 17.3. :: PHY.MFP.M.DOT_CROSS
+C: 90° :: At 90° the cross product would be 20. :: PHY.MFP.M.DOT_CROSS
+D: 0° :: Parallel vectors have zero cross product. :: PHY.MFP.M.DOT_CROSS
+hint: |A × B| = AB sin θ.
+solution: 4 × 5 × sin θ = 10, so sin θ = 0.5 and θ = 30°.
+calc: asind(10 / 20) = 30
+
+--- Q mfp-022 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.MFP.GRAPHS | diag
+stem: On a velocity-time graph, the slope of the line gives
+*A: acceleration
+B: displacement :: Displacement is the area under a v-t graph. :: PHY.MFP.M.VALUE_NOT_SLOPE
+C: velocity :: The height of the line is the velocity; the question asks for the slope. :: PHY.MFP.M.VALUE_NOT_SLOPE
+D: distance :: Distance comes from areas, not slopes. :: PHY.MFP.M.VALUE_NOT_SLOPE
+hint: Slope = change in y / change in x.
+solution: Slope = Δv/Δt = acceleration.
+
+--- Q mfp-023 | SINGLE | d2 | 60s | APPLY | skills: PHY.MFP.GRAPHS | diag
+stem: A body's velocity rises steadily from 0 to 10 m/s in 4 s and then stays at 10 m/s for 2 s. Its displacement in the 6 s is
+*A: 40 m
+B: 60 m :: 10 × 6 treats the whole motion as if the speed were 10 m/s from the start. :: PHY.MFP.M.VALUE_NOT_SLOPE
+C: 20 m :: That counts only the triangle (first 4 s). :: PHY.MFP.M.AREA_SIGN
+D: 10 m :: 10 m/s is the final velocity, not the displacement. :: PHY.MFP.M.VALUE_NOT_SLOPE
+hint: Displacement = area under the v-t graph: a triangle plus a rectangle.
+solution: ½ × 4 × 10 + 2 × 10 = 20 + 20 = 40 m.
+calc: 0.5*4*10 + 2*10 = 40
+
+--- Q mfp-024 | SINGLE | d3 | 70s | ANALYSE | skills: PHY.MFP.GRAPHS
+stem: A body moves at +4 m/s for 3 s and then at −2 m/s for 3 s. Find its displacement and the distance travelled.
+*A: displacement 6 m, distance 18 m
+B: displacement 18 m, distance 18 m :: The second part is backwards, so its area counts as negative for displacement. :: PHY.MFP.M.AREA_SIGN
+C: displacement 6 m, distance 6 m :: Distance adds the sizes of both parts. :: PHY.MFP.M.AREA_SIGN
+D: displacement 12 m, distance 6 m :: 12 m is only the first part; distance can never be less than displacement. :: PHY.MFP.M.AREA_SIGN
+hint: Area above the axis is positive and below is negative for displacement.
+solution: Displacement = 4 × 3 − 2 × 3 = 6 m; distance = 12 + 6 = 18 m.
+calc: 4*3 - 2*3 = 6
+
+--- Q mfp-025 | SINGLE | d2 | 45s | UNDERSTAND | skills: PHY.MFP.GRAPHS
+stem: A position-time graph is a straight line rising from the origin. The body is moving with
+*A: constant velocity
+B: constant acceleration :: A straight x-t line has a constant slope: constant velocity, zero acceleration. :: PHY.MFP.M.VALUE_NOT_SLOPE
+C: increasing velocity :: Increasing velocity would make the x-t graph curve upwards. :: PHY.MFP.M.VALUE_NOT_SLOPE
+D: zero velocity :: Zero velocity would be a horizontal line. :: PHY.MFP.M.VALUE_NOT_SLOPE
+hint: What does a constant slope on an x-t graph mean?
+solution: The slope (velocity) is constant, so the body moves with constant velocity.
+
+--- Q mfp-026 | SINGLE | d1 | 40s | APPLY | skills: PHY.MFP.DIFF | diag
+stem: If x = 5t³, then dx/dt is
+*A: 15t²
+B: 5t² :: Bring the power down as a factor: 3 × 5 = 15. :: PHY.MFP.M.POWER_RULE
+C: 15t³ :: The power must also drop by one. :: PHY.MFP.M.POWER_RULE
+D: 5t⁴/4 :: That is the integral, not the derivative. :: PHY.MFP.M.INT_RULE
+hint: d(tⁿ)/dt = n tⁿ⁻¹.
+solution: dx/dt = 5 × 3t² = 15t².
+
+--- Q mfp-027 | NUMERIC | d2 | 70s | APPLY | skills: PHY.MFP.DIFF
+stem: The position of a particle is x = 2t³ − 3t² + 4 (x in m, t in s). Find its velocity in m/s at t = 2 s.
+answer: 12 ± 0.01
+hint: v = dx/dt. Differentiate term by term.
+solution: v = 6t² − 6t; at t = 2 s, v = 24 − 12 = 12 m/s.
+calc: 6*2**2 - 6*2 = 12
+
+--- Q mfp-028 | NUMERIC | d3 | 80s | APPLY | skills: PHY.MFP.DIFF
+stem: For the same particle (x = 2t³ − 3t² + 4), find its acceleration in m/s² at t = 2 s.
+answer: 18 ± 0.01
+hint: a = dv/dt, where v = 6t² − 6t.
+solution: a = 12t − 6; at t = 2 s, a = 24 − 6 = 18 m/s².
+calc: 12*2 - 6 = 18
+
+--- Q mfp-029 | SINGLE | d2 | 50s | UNDERSTAND | skills: PHY.MFP.DIFF
+stem: A particle moves with x = t² − 4t. When is it momentarily at rest?
+*A: t = 2 s
+B: t = 4 s :: At t = 4 s the particle is back at x = 0, but it is moving. :: PHY.MFP.M.VALUE_NOT_SLOPE
+C: t = 0 s :: At t = 0, v = −4 m/s. :: PHY.MFP.M.POWER_RULE
+D: never :: v = 2t − 4 becomes zero at one instant. :: PHY.MFP.M.POWER_RULE
+hint: At rest means v = dx/dt = 0.
+solution: v = 2t − 4 = 0 gives t = 2 s.
+calc: 4 / 2 = 2
+
+--- Q mfp-030 | SINGLE | d1 | 40s | APPLY | skills: PHY.MFP.INT | diag
+stem: ∫ t² dt equals
+*A: t³/3 + C
+B: t³ + C :: Divide by the new power, 3. :: PHY.MFP.M.INT_RULE
+C: 2t + C :: That is the derivative of t². :: PHY.MFP.M.POWER_RULE
+D: 3t³ + C :: Divide by 3, do not multiply. :: PHY.MFP.M.INT_RULE
+hint: ∫tⁿ dt = tⁿ⁺¹/(n + 1) + C.
+solution: ∫t² dt = t³/3 + C.
+
+--- Q mfp-031 | NUMERIC | d2 | 70s | APPLY | skills: PHY.MFP.INT
+stem: A particle has velocity v = 3t² m/s. Find its displacement in metres from t = 0 to t = 2 s.
+answer: 8 ± 0.01
+hint: x = ∫v dt from 0 to 2.
+solution: ∫₀² 3t² dt = [t³]₀² = 8 m.
+calc: 2**3 = 8
+
+--- Q mfp-032 | NUMERIC | d3 | 80s | APPLY | skills: PHY.MFP.INT, PHY.MFP.GRAPHS
+stem: A force F = 2x newton acts on a body as it moves from x = 0 to x = 3 m. Find the work done in joules.
+answer: 9 ± 0.01
+hint: W = ∫F dx, the area under the F-x graph.
+solution: W = ∫₀³ 2x dx = [x²]₀³ = 9 J. (The F-x graph is a triangle of base 3 and height 6: area 9.)
+calc: 3**2 = 9
+
+--- Q mfp-033 | SINGLE | d2 | 60s | APPLY | skills: PHY.MFP.APPROX | diag
+stem: Using (1 + x)ⁿ ≈ 1 + nx, the value of (1.01)⁻² is about
+*A: 0.98
+B: 1.02 :: With n = −2, 1 + nx = 1 − 0.02. :: PHY.MFP.M.APPROX_SIGN
+C: 0.99 :: That drops the power 2: n multiplies x. :: PHY.MFP.M.APPROX_SIGN
+D: 1.01 :: That ignores the power altogether. :: PHY.MFP.M.APPROX_SIGN
+hint: Here x = 0.01 and n = −2.
+solution: (1 + 0.01)⁻² ≈ 1 − 2 × 0.01 = 0.98.
+calc: 1 - 2*0.01 = 0.98
+
+--- Q mfp-034 | SINGLE | d2 | 50s | APPLY | skills: PHY.MFP.APPROX
+stem: Estimate √(1.06) using the binomial approximation.
+*A: 1.03
+B: 1.06 :: The square root halves the small part: n = 1/2. :: PHY.MFP.M.APPROX_SIGN
+C: 1.12 :: That doubles instead of halving. :: PHY.MFP.M.APPROX_SIGN
+D: 0.97 :: The power 1/2 is positive, so the result is above 1. :: PHY.MFP.M.APPROX_SIGN
+hint: √(1 + x) = (1 + x)^(1/2) ≈ 1 + x/2.
+solution: √1.06 ≈ 1 + 0.06/2 = 1.03.
+calc: 1 + 0.06/2 = 1.03
+
+--- Q mfp-035 | SINGLE | d3 | 60s | UNDERSTAND | skills: PHY.MFP.APPROX, PHY.MFP.TRIG
+stem: For a small angle of 0.05 rad, sin θ is closest to
+*A: 0.05
+B: 0.87 :: That would be sin of a large angle (60°). :: PHY.MFP.M.DEG_RAD
+C: 2.86 :: 2.86 is the angle in degrees, not its sine. :: PHY.MFP.M.DEG_RAD
+D: 1 :: sin θ is 1 only at 90°. :: PHY.MFP.M.TRIG_VALUES
+hint: For small angles in radians, sin θ ≈ θ.
+solution: sin 0.05 ≈ 0.05 (the exact value is 0.04998).
+calc: sin(0.05) = 0.05
+
+--- Q mfp-036 | SINGLE | d3 | 70s | ANALYSE | skills: PHY.MFP.APPROX
+stem: Gravity at height h is g' = g(1 + h/R)⁻². At h = 64 km above the Earth (R = 6400 km), g' is about
+*A: 0.98 g
+B: 1.02 g :: Gravity decreases with height; the power is negative. :: PHY.MFP.M.APPROX_SIGN
+C: 0.99 g :: That forgets the factor 2 from the power −2. :: PHY.MFP.M.APPROX_SIGN
+D: 0.90 g :: h/R is 0.01, not 0.05. :: PHY.MFP.M.APPROX_SIGN
+hint: h/R = 64/6400 = 0.01.
+solution: g' ≈ g(1 − 2 × 0.01) = 0.98g.
+calc: 1 - 2*64/6400 = 0.98
