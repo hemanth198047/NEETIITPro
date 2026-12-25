@@ -1,0 +1,499 @@
+{
+ "lesson": {
+  "id": "learn-bio-anatomy",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.ANATOMY",
+  "title": "Anatomy of flowering plants: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "tissues",
+     "title": "Tissues and internal structure",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Meristems: apical (root and shoot tips), intercalary (at the base of leaves and internodes in grasses), lateral (vascular cambium and cork cambium).",
+        "Simple permanent tissues: parenchyma (thin walls), collenchyma (thickened at corners with cellulose, hemicellulose and pectin; in dicot hypodermis, not in monocots), sclerenchyma (lignified; fibres and sclereids, as in the pulp of guava and pear).",
+        "Xylem: tracheids, vessels (absent in gymnosperms), xylem fibres and xylem parenchyma; protoxylem (first formed) and metaxylem. Stems are endarch (protoxylem towards the centre); roots are exarch.",
+        "Phloem: sieve tubes, companion cells, phloem parenchyma, fibres (bast). Gymnosperms have albuminous cells and sieve cells instead.",
+        "Vascular bundles: radial (roots), conjoint (stems and leaves); open (with cambium, dicot stems) or closed (monocots).",
+        "Dicot root: 2–4 xylem bundles; monocot root: more than 6 (polyarch), large pith. The pericycle gives lateral roots and cambium. Endodermis has Casparian strips of suberin.",
+        "Dicot stem: vascular bundles in a ring; monocot stem: scattered bundles with a sclerenchymatous sheath and water cavities.",
+        "Dicot (dorsiventral) leaf: palisade and spongy mesophyll; monocot (isobilateral) leaf: undifferentiated mesophyll and bulliform cells that roll the leaf in water stress.",
+        "Stomata: kidney-shaped guard cells in dicots, dumb-bell-shaped in grasses.",
+        "Secondary growth: vascular cambium makes secondary xylem (inwards) and phloem (outwards); spring wood (early wood, light, wide vessels) and autumn wood (late wood, dark, narrow) form annual rings. Heartwood is dark and dead; sapwood is light and conducts water. Cork cambium (phellogen) makes cork (phellem) outside and phelloderm inside; together they are the periderm. Bark is all tissue outside the vascular cambium. Lenticels allow gas exchange."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling monocot stem bundles open.",
+       "fix": "Monocot stem bundles have no cambium: they are closed and scattered."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Intercalary meristem",
+     "back": "base of internodes in grasses"
+    },
+    {
+     "front": "Collenchyma thickening",
+     "back": "cellulose, hemicellulose and pectin at the corners"
+    },
+    {
+     "front": "Vessels are absent in",
+     "back": "gymnosperms"
+    },
+    {
+     "front": "Stems are",
+     "back": "endarch (protoxylem towards the pith)"
+    },
+    {
+     "front": "Roots are",
+     "back": "exarch"
+    },
+    {
+     "front": "Casparian strips",
+     "back": "suberin in the endodermis"
+    },
+    {
+     "front": "Monocot root xylem bundles",
+     "back": "more than six (polyarch)"
+    },
+    {
+     "front": "Bulliform cells",
+     "back": "roll grass leaves during water stress"
+    },
+    {
+     "front": "Dumb-bell-shaped guard cells",
+     "back": "grasses"
+    },
+    {
+     "front": "Heartwood",
+     "back": "dark, dead, non-conducting"
+    },
+    {
+     "front": "Periderm",
+     "back": "phellem + phellogen + phelloderm"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "ana-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a monocot stem, the vascular bundles are",
+   "options": [
+    {
+     "id": "A",
+     "text": "scattered and closed, each with a sclerenchymatous sheath"
+    },
+    {
+     "id": "B",
+     "text": "arranged in a ring and open",
+     "whyWrong": "That describes a dicot stem.",
+     "misconception": "BIO.ANA.M.DICOT_MONOCOT"
+    },
+    {
+     "id": "C",
+     "text": "radial",
+     "whyWrong": "Radial bundles occur in roots.",
+     "misconception": "BIO.ANA.M.DICOT_MONOCOT"
+    },
+    {
+     "id": "D",
+     "text": "scattered and open",
+     "whyWrong": "Monocot bundles have no cambium, so they are closed.",
+     "misconception": "BIO.ANA.M.DICOT_MONOCOT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "No secondary growth in most monocots."
+   ],
+   "solution": "Monocot stem bundles are scattered, conjoint, closed and sheathed in sclerenchyma.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ANA.TISSUES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ana-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A root section shows more than six xylem bundles and a large pith. It is most likely a",
+   "options": [
+    {
+     "id": "A",
+     "text": "monocot root"
+    },
+    {
+     "id": "B",
+     "text": "dicot root",
+     "whyWrong": "Dicot roots usually have 2–4 xylem bundles and little pith.",
+     "misconception": "BIO.ANA.M.DICOT_MONOCOT"
+    },
+    {
+     "id": "C",
+     "text": "dicot stem",
+     "whyWrong": "Stems have conjoint bundles, not radial ones.",
+     "misconception": "BIO.ANA.M.DICOT_MONOCOT"
+    },
+    {
+     "id": "D",
+     "text": "monocot stem",
+     "whyWrong": "Stems have scattered conjoint bundles.",
+     "misconception": "BIO.ANA.M.DICOT_MONOCOT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Polyarch."
+   ],
+   "solution": "Monocot roots are polyarch with a large, well-developed pith.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ANA.TISSUES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ana-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Vessels are absent in the xylem of",
+   "options": [
+    {
+     "id": "A",
+     "text": "gymnosperms"
+    },
+    {
+     "id": "B",
+     "text": "angiosperms",
+     "whyWrong": "Vessels are characteristic of angiosperms."
+    },
+    {
+     "id": "C",
+     "text": "dicot stems",
+     "whyWrong": "Dicot stems have vessels."
+    },
+    {
+     "id": "D",
+     "text": "monocot roots",
+     "whyWrong": "Monocot roots have vessels."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Pinus, Cycas."
+   ],
+   "solution": "Gymnosperms lack vessels; they conduct through tracheids.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.ANA.TISSUES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ana-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Casparian strips in the endodermis are made of",
+   "options": [
+    {
+     "id": "A",
+     "text": "suberin"
+    },
+    {
+     "id": "B",
+     "text": "lignin",
+     "whyWrong": "Lignin thickens xylem walls."
+    },
+    {
+     "id": "C",
+     "text": "cutin",
+     "whyWrong": "Cutin forms the cuticle."
+    },
+    {
+     "id": "D",
+     "text": "pectin",
+     "whyWrong": "Pectin is found in the middle lamella and collenchyma."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A waxy, water-impermeable substance."
+   ],
+   "solution": "The radial and inner tangential walls of endodermal cells have suberin: Casparian strips.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ANA.TISSUES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ana-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Bulliform cells, which make grass leaves roll inwards during water stress, are found in",
+   "options": [
+    {
+     "id": "A",
+     "text": "the upper epidermis of monocot leaves"
+    },
+    {
+     "id": "B",
+     "text": "dicot stems",
+     "whyWrong": "They are in grass leaves."
+    },
+    {
+     "id": "C",
+     "text": "the endodermis of roots",
+     "whyWrong": "The endodermis has Casparian strips."
+    },
+    {
+     "id": "D",
+     "text": "the lower epidermis of dicot leaves",
+     "whyWrong": "They are a monocot leaf feature."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Large, empty, colourless cells."
+   ],
+   "solution": "Bulliform cells in the adaxial epidermis of grass leaves lose turgor and roll the leaf.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.ANA.TISSUES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ana-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In stems the protoxylem lies towards the centre (pith). This arrangement is called",
+   "options": [
+    {
+     "id": "A",
+     "text": "endarch"
+    },
+    {
+     "id": "B",
+     "text": "exarch",
+     "whyWrong": "Exarch is the root arrangement."
+    },
+    {
+     "id": "C",
+     "text": "mesarch",
+     "whyWrong": "Mesarch has protoxylem in the middle of the bundle."
+    },
+    {
+     "id": "D",
+     "text": "polyarch",
+     "whyWrong": "Polyarch refers to many xylem bundles."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "\"Endo\" = inside."
+   ],
+   "solution": "Stems are endarch; roots are exarch.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ANA.TISSUES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ana-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Spring wood (early wood), compared with autumn wood, has",
+   "options": [
+    {
+     "id": "A",
+     "text": "lighter colour, lower density and vessels with wider cavities"
+    },
+    {
+     "id": "B",
+     "text": "darker colour and higher density",
+     "whyWrong": "That describes autumn wood."
+    },
+    {
+     "id": "C",
+     "text": "no vessels",
+     "whyWrong": "Spring wood has many vessels."
+    },
+    {
+     "id": "D",
+     "text": "only phloem cells",
+     "whyWrong": "Wood is secondary xylem."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The cambium is very active in spring."
+   ],
+   "solution": "Spring wood is light, less dense, with wide vessels; autumn wood is dark and dense.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ANA.TISSUES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ana-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The periderm consists of",
+   "options": [
+    {
+     "id": "A",
+     "text": "phellem, phellogen and phelloderm"
+    },
+    {
+     "id": "B",
+     "text": "xylem, phloem and cambium",
+     "whyWrong": "These are vascular tissues."
+    },
+    {
+     "id": "C",
+     "text": "epidermis, cortex and pith",
+     "whyWrong": "These are primary tissues."
+    },
+    {
+     "id": "D",
+     "text": "sapwood and heartwood",
+     "whyWrong": "These are parts of wood."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Cork, cork cambium and secondary cortex."
+   ],
+   "solution": "Phellem (cork), phellogen (cork cambium) and phelloderm (secondary cortex) together make the periderm.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.ANA.TISSUES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ana-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The pulp of guava and pear owes its gritty texture to",
+   "options": [
+    {
+     "id": "A",
+     "text": "sclereids"
+    },
+    {
+     "id": "B",
+     "text": "collenchyma",
+     "whyWrong": "Collenchyma gives flexible support."
+    },
+    {
+     "id": "C",
+     "text": "parenchyma",
+     "whyWrong": "Parenchyma is soft."
+    },
+    {
+     "id": "D",
+     "text": "tracheids",
+     "whyWrong": "Tracheids are xylem elements."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A type of sclerenchyma."
+   ],
+   "solution": "Sclereids (stone cells) occur in the pulp of guava and pear.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.ANA.TISSUES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

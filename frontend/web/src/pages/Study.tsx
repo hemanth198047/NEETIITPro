@@ -43,14 +43,23 @@ function DailySet() {
   );
 }
 
+const REVISE_SUBJECTS = [["", "study.allSubjects"], ["BIOLOGY", "study.biologyRevision"], ["PHYSICS", "study.physicsRevision"], ["CHEMISTRY", "study.chemistryRevision"]] as const;
 function Flashcards() {
-  const [d, err, reload] = useLoad(() => get<any>("/me/flashcards/due"), []);
+  const [subject, setSubject] = useState("");
+  const [d, err, reload] = useLoad(() => subject ? get<any>(`/me/flashcards/due?subject=${subject}`) : get<any>("/me/flashcards/due"), [subject]);
   const [i, setI] = useState(0); const [shown, setShown] = useState(false); const [act, aerr, busy] = useAct();
   if (err) return <ErrorNote error={err} />; if (!d) return <Loading what={tx("study.loadingCards")} />;
   const cards = d.cards as any[]; const c = cards[i];
   const grade = (g: number) => act(async () => { await post("/me/flashcards/review", { lessonId: c.lessonId, cardIndex: c.cardIndex, grade: g }); setShown(false); if (i + 1 < cards.length) setI(i + 1); else { setI(0); reload(); } });
   return (
     <section aria-labelledby="fc"><h2 id="fc">{tx("study.flashcardsDue")}{" "}{cards.length}</h2>
+      <div className="chips" role="group" aria-label={tx("study.reviseWhich")}>
+        {REVISE_SUBJECTS.map(([v, k]) => (
+          <button key={v} type="button" className={"chip" + (subject === v ? " on" : "")} aria-pressed={subject === v} onClick={() => { setSubject(v); setI(0); setShown(false); }}>
+            {tx(k)}{v && d.dueBySubject?.[v] ? ` (${d.dueBySubject[v]})` : ""}
+          </button>
+        ))}
+      </div>
       <p className="small muted">{d.note}</p>
       {!c ? <p className="empty">{tx("study.noCardsDueCardsCome")}</p> : (
         <div className="card" aria-live="polite">

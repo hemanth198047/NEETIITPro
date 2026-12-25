@@ -1,0 +1,699 @@
+{
+ "lesson": {
+  "id": "learn-bio-hormones",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.CHEMICAL_COORD",
+  "title": "Hormones: NCERT revision with every gland",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "One table",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Make one table with four columns: gland, hormone, action, and disorder (too little and too much). Almost every question in this chapter is a row of that table."
+      }
+     ]
+    },
+    {
+     "id": "glands",
+     "title": "Glands and hormones",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Hypothalamus: releasing and inhibiting hormones (GnRH, somatostatin) reach the anterior pituitary through the portal system; neurosecretory axons carry oxytocin and vasopressin to the posterior pituitary.",
+        "Anterior pituitary (pars distalis): GH, prolactin, TSH, ACTH, LH, FSH; pars intermedia: MSH.",
+        "Posterior pituitary (pars nervosa): stores and releases oxytocin (uterine contraction, milk ejection) and vasopressin/ADH (water reabsorption).",
+        "Pineal: melatonin (24-hour rhythm, sleep–wake cycle).",
+        "Thyroid: thyroxine (T₄) and T₃ (basal metabolic rate, RBC formation), and thyrocalcitonin (lowers blood calcium).",
+        "Parathyroid: parathyroid hormone (PTH) raises blood calcium.",
+        "Thymus: thymosins (T-lymphocyte maturation); it shrinks in old age.",
+        "Adrenal medulla: adrenaline and noradrenaline (emergency, fight or flight). Adrenal cortex: glucocorticoids (cortisol), mineralocorticoids (aldosterone), some androgens.",
+        "Pancreas (islets of Langerhans): α cells make glucagon (raises blood glucose); β cells make insulin (lowers it).",
+        "Testis: androgens (testosterone) from Leydig cells. Ovary: oestrogen and progesterone.",
+        "Other: atrial natriuretic factor (heart), erythropoietin (kidney), gastrin, secretin, CCK and GIP (gut)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying the posterior pituitary makes oxytocin.",
+       "fix": "The hypothalamus makes it; the posterior pituitary stores and releases it."
+      }
+     ]
+    },
+    {
+     "id": "action",
+     "title": "Action and disorders",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Protein and peptide hormones and adrenaline bind receptors on the membrane and act through second messengers (cAMP, IP₃, Ca²⁺).",
+        "Steroid hormones, iodothyronines and others bind intracellular receptors and change gene expression.",
+        "Too little GH in childhood: pituitary dwarfism; too much: gigantism; too much in adults: acromegaly.",
+        "Iodine deficiency: goitre. Hypothyroidism during pregnancy: cretinism in the child. Hyperthyroidism: exophthalmic goitre (Graves' disease).",
+        "Too little adrenal cortex hormone: Addison's disease.",
+        "Lack of insulin: diabetes mellitus (glucose in urine, ketone bodies). Lack of ADH: diabetes insipidus."
+       ]
+      },
+      {
+       "type": "check",
+       "prompt": "Which hormone raises blood calcium and which lowers it?",
+       "answer": "PTH raises it; thyrocalcitonin lowers it."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Oxytocin and ADH are made by",
+     "back": "the hypothalamus (released from the posterior pituitary)"
+    },
+    {
+     "front": "Melatonin",
+     "back": "pineal gland"
+    },
+    {
+     "front": "Thyrocalcitonin",
+     "back": "lowers blood calcium"
+    },
+    {
+     "front": "Parathyroid hormone",
+     "back": "raises blood calcium"
+    },
+    {
+     "front": "Thymosins",
+     "back": "T-lymphocyte maturation"
+    },
+    {
+     "front": "Adrenaline",
+     "back": "adrenal medulla (emergency hormone)"
+    },
+    {
+     "front": "Aldosterone",
+     "back": "adrenal cortex (Na⁺ and water reabsorption)"
+    },
+    {
+     "front": "Glucagon / insulin",
+     "back": "α cells / β cells"
+    },
+    {
+     "front": "Erythropoietin",
+     "back": "kidney"
+    },
+    {
+     "front": "Acromegaly",
+     "back": "excess GH in adults"
+    },
+    {
+     "front": "Cretinism",
+     "back": "hypothyroidism during pregnancy"
+    },
+    {
+     "front": "Addison's disease",
+     "back": "underproduction of adrenal cortex hormones"
+    },
+    {
+     "front": "cAMP is a",
+     "back": "second messenger for peptide hormones"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "hor-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Oxytocin and vasopressin are",
+   "options": [
+    {
+     "id": "A",
+     "text": "made in the hypothalamus and released from the posterior pituitary"
+    },
+    {
+     "id": "B",
+     "text": "made in the anterior pituitary",
+     "whyWrong": "The anterior pituitary makes GH, PRL, TSH, ACTH, LH and FSH.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    },
+    {
+     "id": "C",
+     "text": "made and stored in the adrenal medulla",
+     "whyWrong": "The adrenal medulla makes adrenaline.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    },
+    {
+     "id": "D",
+     "text": "made in the posterior pituitary itself",
+     "whyWrong": "The posterior pituitary only stores and releases them.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Neurosecretory axons."
+   ],
+   "solution": "Hypothalamic neurons make them; their axons carry them to the pars nervosa for release.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HOR.GLANDS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hor-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The hormone that lowers blood calcium is",
+   "options": [
+    {
+     "id": "A",
+     "text": "thyrocalcitonin"
+    },
+    {
+     "id": "B",
+     "text": "parathyroid hormone",
+     "whyWrong": "PTH raises blood calcium.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    },
+    {
+     "id": "C",
+     "text": "thyroxine",
+     "whyWrong": "Thyroxine controls metabolic rate.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    },
+    {
+     "id": "D",
+     "text": "aldosterone",
+     "whyWrong": "Aldosterone controls Na⁺.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Made by the thyroid, but not thyroxine."
+   ],
+   "solution": "Thyrocalcitonin (TCT) from the thyroid lowers blood calcium; PTH raises it.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HOR.GLANDS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hor-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The \"emergency hormone\" adrenaline is secreted by the",
+   "options": [
+    {
+     "id": "A",
+     "text": "adrenal medulla"
+    },
+    {
+     "id": "B",
+     "text": "adrenal cortex",
+     "whyWrong": "The cortex makes cortisol and aldosterone.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    },
+    {
+     "id": "C",
+     "text": "thyroid",
+     "whyWrong": "The thyroid makes thyroxine.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    },
+    {
+     "id": "D",
+     "text": "pituitary",
+     "whyWrong": "The pituitary does not make adrenaline.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The inner part of the adrenal gland."
+   ],
+   "solution": "The adrenal medulla secretes adrenaline and noradrenaline (catecholamines).",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HOR.GLANDS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hor-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Glucagon is secreted by the",
+   "options": [
+    {
+     "id": "A",
+     "text": "α cells of the islets of Langerhans"
+    },
+    {
+     "id": "B",
+     "text": "β cells of the islets of Langerhans",
+     "whyWrong": "β cells make insulin.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    },
+    {
+     "id": "C",
+     "text": "adrenal cortex",
+     "whyWrong": "The adrenal cortex makes glucocorticoids.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    },
+    {
+     "id": "D",
+     "text": "liver",
+     "whyWrong": "The liver responds to glucagon.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It raises blood glucose."
+   ],
+   "solution": "α cells secrete glucagon; β cells secrete insulin.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HOR.GLANDS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hor-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Melatonin, which regulates the 24-hour (diurnal) rhythm, is secreted by the",
+   "options": [
+    {
+     "id": "A",
+     "text": "pineal gland"
+    },
+    {
+     "id": "B",
+     "text": "thymus",
+     "whyWrong": "The thymus secretes thymosins.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    },
+    {
+     "id": "C",
+     "text": "pituitary",
+     "whyWrong": "The pituitary does not make melatonin.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    },
+    {
+     "id": "D",
+     "text": "thyroid",
+     "whyWrong": "The thyroid makes thyroxine and TCT.",
+     "misconception": "BIO.HOR.M.SOURCE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "On the dorsal side of the forebrain."
+   ],
+   "solution": "The pineal gland secretes melatonin.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HOR.GLANDS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hor-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Erythropoietin, which stimulates RBC formation, is produced by the",
+   "options": [
+    {
+     "id": "A",
+     "text": "kidney"
+    },
+    {
+     "id": "B",
+     "text": "liver",
+     "whyWrong": "The liver is not the NCERT source of erythropoietin."
+    },
+    {
+     "id": "C",
+     "text": "bone marrow",
+     "whyWrong": "Bone marrow responds to it by making RBCs."
+    },
+    {
+     "id": "D",
+     "text": "spleen",
+     "whyWrong": "The spleen destroys old RBCs."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A non-endocrine organ that also filters blood."
+   ],
+   "solution": "Juxtaglomerular cells of the kidney produce erythropoietin.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HOR.GLANDS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hor-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Excess growth hormone in adults, especially in middle age, causes",
+   "options": [
+    {
+     "id": "A",
+     "text": "acromegaly"
+    },
+    {
+     "id": "B",
+     "text": "gigantism",
+     "whyWrong": "Gigantism results when excess GH acts in childhood.",
+     "misconception": "BIO.HOR.M.DISORDER"
+    },
+    {
+     "id": "C",
+     "text": "dwarfism",
+     "whyWrong": "Dwarfism is due to too little GH.",
+     "misconception": "BIO.HOR.M.DISORDER"
+    },
+    {
+     "id": "D",
+     "text": "cretinism",
+     "whyWrong": "Cretinism is due to hypothyroidism.",
+     "misconception": "BIO.HOR.M.DISORDER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Bones can no longer grow longer, only thicker."
+   ],
+   "solution": "Excess GH in adults causes acromegaly (disfigurement, especially of the face).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HOR.ACTION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hor-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Hypothyroidism during pregnancy can cause, in the growing baby,",
+   "options": [
+    {
+     "id": "A",
+     "text": "cretinism"
+    },
+    {
+     "id": "B",
+     "text": "exophthalmic goitre",
+     "whyWrong": "That is a form of hyperthyroidism.",
+     "misconception": "BIO.HOR.M.DISORDER"
+    },
+    {
+     "id": "C",
+     "text": "Addison's disease",
+     "whyWrong": "That is due to low adrenal cortex hormones.",
+     "misconception": "BIO.HOR.M.DISORDER"
+    },
+    {
+     "id": "D",
+     "text": "acromegaly",
+     "whyWrong": "That is due to excess GH in adults.",
+     "misconception": "BIO.HOR.M.DISORDER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Stunted growth and mental retardation."
+   ],
+   "solution": "Maternal hypothyroidism causes cretinism: stunted growth, mental retardation, deaf-mutism.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HOR.ACTION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hor-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Underproduction of hormones by the adrenal cortex causes",
+   "options": [
+    {
+     "id": "A",
+     "text": "Addison's disease"
+    },
+    {
+     "id": "B",
+     "text": "diabetes insipidus",
+     "whyWrong": "That is due to lack of ADH.",
+     "misconception": "BIO.HOR.M.DISORDER"
+    },
+    {
+     "id": "C",
+     "text": "Graves' disease",
+     "whyWrong": "That is hyperthyroidism.",
+     "misconception": "BIO.HOR.M.DISORDER"
+    },
+    {
+     "id": "D",
+     "text": "goitre",
+     "whyWrong": "Goitre is enlargement of the thyroid.",
+     "misconception": "BIO.HOR.M.DISORDER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Weakness, low blood pressure, skin pigmentation."
+   ],
+   "solution": "Addison's disease results from low adrenal cortical hormones.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HOR.ACTION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hor-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Hormones that act through intracellular receptors and change gene expression include",
+   "options": [
+    {
+     "id": "A",
+     "text": "steroid hormones such as cortisol and oestrogen"
+    },
+    {
+     "id": "B",
+     "text": "insulin and glucagon",
+     "whyWrong": "These bind membrane receptors."
+    },
+    {
+     "id": "C",
+     "text": "adrenaline",
+     "whyWrong": "Adrenaline binds membrane receptors and uses cAMP."
+    },
+    {
+     "id": "D",
+     "text": "FSH and LH",
+     "whyWrong": "These peptide hormones use membrane receptors."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Lipid-soluble hormones cross the membrane."
+   ],
+   "solution": "Steroids and iodothyronines enter the cell, bind intracellular receptors and regulate genes.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HOR.ACTION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hor-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Thymosins help in the",
+   "options": [
+    {
+     "id": "A",
+     "text": "differentiation of T-lymphocytes"
+    },
+    {
+     "id": "B",
+     "text": "formation of RBCs",
+     "whyWrong": "That is erythropoietin."
+    },
+    {
+     "id": "C",
+     "text": "release of milk",
+     "whyWrong": "That is oxytocin."
+    },
+    {
+     "id": "D",
+     "text": "regulation of blood calcium",
+     "whyWrong": "That is PTH and TCT."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The thymus and immunity."
+   ],
+   "solution": "Thymosins play a major role in T-lymphocyte differentiation, giving cell-mediated immunity.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HOR.GLANDS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hor-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Cyclic AMP acts in the action of peptide hormones as a",
+   "options": [
+    {
+     "id": "A",
+     "text": "second messenger inside the cell"
+    },
+    {
+     "id": "B",
+     "text": "hormone receptor on the membrane",
+     "whyWrong": "The receptor is a membrane protein; cAMP is made after binding."
+    },
+    {
+     "id": "C",
+     "text": "carrier in the blood",
+     "whyWrong": "cAMP works inside the target cell."
+    },
+    {
+     "id": "D",
+     "text": "hormone made by the hypothalamus",
+     "whyWrong": "cAMP is not a hormone."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The hormone itself is the first messenger."
+   ],
+   "solution": "Binding of the hormone to its membrane receptor produces cAMP, which carries the signal inside.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HOR.ACTION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

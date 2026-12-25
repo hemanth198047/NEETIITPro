@@ -1,0 +1,92 @@
+# Reproductive health (NCERT Class 12, chapter 3). Revision and a checked question bank.
+
+=== LEARN learn-bio-repro-health | BIO.C.REPRO_HEALTH | Reproductive health: NCERT revision | BIOLOGY
+## methods | Contraception, MTP, STIs, ART | quick,standard,deep
+list: India was among the first countries to start a nationwide reproductive health programme ("family planning", 1951); RCH programmes followed. Amniocentesis for sex determination is banned. ;; Natural methods: periodic abstinence (days 10–17), withdrawal, lactational amenorrhoea (up to six months after birth). ;; Barriers: condoms (also protect against STIs), diaphragms, cervical caps, vaults; spermicidal creams. ;; IUDs: non-medicated (Lippes loop), copper-releasing (CuT, Cu7, Multiload 375: Cu ions suppress sperm motility), hormone-releasing (Progestasert, LNG-20: make the uterus unsuitable and the cervix hostile to sperms). IUDs are ideal for women who want to delay or space children. ;; Oral pills: progestogens or progestogen–oestrogen combinations; Saheli (a non-steroidal once-a-week pill, from CDRI Lucknow). Pills inhibit ovulation and implantation and change cervical mucus. ;; Emergency contraception within 72 hours. ;; Surgical (terminal) methods: vasectomy in males, tubectomy in females. ;; MTP was legalised in India in 1971 (amended 2017); safest in the first trimester. ;; STIs: gonorrhoea, syphilis, genital herpes, chlamydiasis, genital warts, trichomoniasis, hepatitis B, HIV. Hepatitis B, genital herpes and HIV are not completely curable. ;; Infertility and ART: IVF followed by embryo transfer (ET); ZIFT transfers a zygote or early embryo (up to 8 blastomeres) into the fallopian tube; IUT transfers embryos with more than 8 blastomeres into the uterus; GIFT transfers an ovum into the fallopian tube; ICSI injects a sperm directly into an ovum; artificial insemination (AI, IUI) for low sperm counts.
+mistake: Calling ZIFT a transfer into the uterus. :: ZIFT puts the zygote or early embryo (up to 8 cells) into the fallopian tube; IUT uses the uterus for embryos with more than 8 cells.
+
+card: Non-medicated IUD :: Lippes loop
+card: Copper-releasing IUDs :: CuT, Cu7, Multiload 375
+card: Hormone-releasing IUDs :: Progestasert, LNG-20
+card: Once-a-week non-steroidal pill :: Saheli
+card: Emergency contraception :: within 72 hours
+card: Male / female sterilisation :: vasectomy / tubectomy
+card: MTP legalised in India :: 1971
+card: Incurable STIs :: hepatitis B, genital herpes, HIV
+card: ZIFT :: zygote or embryo up to 8 cells into the fallopian tube
+card: IUT :: embryo with more than 8 cells into the uterus
+card: ICSI :: sperm injected directly into the ovum
+
+=== BANK BIO.C.REPRO_HEALTH | learn-bio-repro-health
+
+--- Q rh-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.RH.CONTRACEPTION | diag
+stem: Which of these is a hormone-releasing IUD?
+*A: LNG-20
+B: CuT :: CuT releases copper. :: BIO.RH.M.METHOD
+C: Lippes loop :: Lippes loop is non-medicated. :: BIO.RH.M.METHOD
+D: Multiload 375 :: Multiload 375 releases copper. :: BIO.RH.M.METHOD
+hint: Levonorgestrel.
+solution: LNG-20 and Progestasert release hormones.
+
+--- Q rh-002 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.RH.CONTRACEPTION | diag
+stem: In ZIFT, the zygote or early embryo (up to 8 blastomeres) is transferred into the
+*A: fallopian tube
+B: uterus :: Embryos with more than 8 blastomeres go into the uterus (IUT). :: BIO.RH.M.METHOD
+C: ovary :: Embryos are never transferred into the ovary. :: BIO.RH.M.METHOD
+D: cervix :: The cervix is not the site of transfer. :: BIO.RH.M.METHOD
+hint: Zygote intra-fallopian transfer.
+solution: ZIFT places the zygote or early embryo in the fallopian tube.
+
+--- Q rh-003 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.RH.CONTRACEPTION
+stem: Saheli, the once-a-week oral contraceptive pill, is
+*A: non-steroidal
+B: a combination of progestogen and oestrogen :: Saheli is non-steroidal.
+C: a copper-releasing device :: It is a pill.
+D: a barrier method :: It is a pill.
+hint: Developed at CDRI, Lucknow.
+solution: Saheli is a non-steroidal preparation taken once a week.
+
+--- Q rh-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.RH.CONTRACEPTION
+stem: Copper ions released by CuT prevent pregnancy mainly by
+*A: suppressing sperm motility and their fertilising capacity
+B: stopping ovulation :: Pills stop ovulation.
+C: blocking the vas deferens :: That is vasectomy.
+D: killing the embryo after implantation :: They act before fertilisation.
+hint: They act on sperms.
+solution: Cu ions suppress sperm motility and fertilising ability.
+
+--- Q rh-005 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.RH.CONTRACEPTION
+stem: Which of these sexually transmitted infections is NOT completely curable?
+*A: genital herpes
+B: gonorrhoea :: Gonorrhoea is curable if detected early.
+C: syphilis :: Syphilis is curable if treated early.
+D: chlamydiasis :: Chlamydiasis is curable if treated early.
+hint: Hepatitis B, HIV and one more.
+solution: Hepatitis B, genital herpes and HIV infections are not completely curable.
+
+--- Q rh-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.RH.CONTRACEPTION
+stem: In ICSI,
+*A: a sperm is injected directly into the ovum
+B: semen is placed into the uterus :: That is intra-uterine insemination.
+C: an ovum is transferred into the fallopian tube :: That is GIFT.
+D: an embryo with more than 8 cells is placed into the uterus :: That is IUT.
+hint: Intra-cytoplasmic.
+solution: Intra-cytoplasmic sperm injection places one sperm into the ovum to form an embryo in the laboratory.
+
+--- Q rh-007 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.RH.CONTRACEPTION
+stem: Medical termination of pregnancy (MTP) is considered relatively safe during
+*A: the first trimester (up to 12 weeks)
+B: the second trimester :: Second-trimester abortions are much riskier.
+C: the third trimester :: That is very risky.
+D: any stage equally :: Risk rises with the stage of pregnancy.
+hint: Early pregnancy.
+solution: MTP is relatively safe in the first trimester.
+
+--- Q rh-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.RH.CONTRACEPTION
+stem: Lactational amenorrhoea works as a natural contraceptive
+*A: only for up to about six months after childbirth, while breastfeeding fully
+B: for as long as the mother wishes :: It is effective only up to about six months.
+C: only if pills are also taken :: It is a natural method.
+D: by blocking the fallopian tubes :: It works because ovulation does not happen while breastfeeding intensely.
+hint: Absence of menstruation.
+solution: Ovulation, and so the cycle, does not occur during intense lactation, up to about six months.

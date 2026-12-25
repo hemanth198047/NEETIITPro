@@ -66,6 +66,22 @@ class StudyToolsIT {
     for (JsonNode c : call("GET", "/api/v1/me/flashcards/due", s, null).body().get("cards")) assertNotEquals(idx, c.get("cardIndex").asInt(), "a reviewed card is not due again today");
   }
 
+  @Test void flashcardsCanBeRevisedOneSubjectAtATime() throws Exception {
+    String s = PlanningIT.newStudent("biorev");
+    for (String l : List.of("learn-bio-cell", "learn-phy-kinematics"))
+      assertEquals(200, call("POST", "/api/v1/lessons/" + l + "/progress", s, o().put("status", "READ")).status());
+    var bio = call("GET", "/api/v1/me/flashcards/due?subject=BIOLOGY", s, null).body().get("cards");
+    assertTrue(bio.size() > 0);
+    for (JsonNode c : bio) assertEquals("learn-bio-cell", c.get("lessonId").asText(), "only biology cards: " + c);
+    boolean phy = false; for (JsonNode c : call("GET", "/api/v1/me/flashcards/due", s, null).body().get("cards")) phy |= c.get("lessonId").asText().equals("learn-phy-kinematics");
+    assertTrue(phy, "without a filter every read lesson counts");
+    // a reviewed biology card later shows up in the per-subject count of reviews due
+    PlanningIT.sql("INSERT INTO flashcard_reviews(user_id, lesson_id, card_index, ease, interval_days, repetitions, due_on, last_grade, reviews) "
+        + "SELECT id, 'learn-bio-cell', 0, 2.5, 1, 1, current_date - 1, 4, 1 FROM users WHERE email = '" + s + "'");
+    assertEquals(1, call("GET", "/api/v1/me/flashcards/due?subject=PHYSICS", s, null).body().at("/dueBySubject/BIOLOGY").asInt());
+    assertEquals(400, call("GET", "/api/v1/me/flashcards/due?subject=HISTORY", s, null).status());
+  }
+
   @Test void dailySetIsFixedForTheDay() throws Exception {
     String s = PlanningIT.newStudent("daily");
     JsonNode a = call("GET", "/api/v1/me/daily-practice", s, null).body(), b = call("GET", "/api/v1/me/daily-practice", s, null).body();

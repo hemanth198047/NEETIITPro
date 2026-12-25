@@ -1,0 +1,974 @@
+{
+ "lesson": {
+  "id": "learn-bio-molecular",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.MOLECULAR_BASIS",
+  "title": "Molecular basis of inheritance: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "DNA → RNA → protein",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "This is the highest-scoring chapter in NEET biology. Hold one picture: DNA stores the message, RNA copies it, ribosomes read it three letters at a time to build proteins, and the cell switches genes on and off as needed (the lac operon). Learn the experiments by what each one proved."
+      }
+     ]
+    },
+    {
+     "id": "dna",
+     "title": "DNA",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "A nucleotide has a nitrogen base, a pentose sugar and a phosphate; nucleotides join by 3′–5′ phosphodiester bonds.",
+        "Chargaff: in double-stranded DNA A = T and G = C.",
+        "Watson and Crick (1953) proposed the double helix using Wilkins and Franklin's X-ray data: antiparallel strands, A=T by two hydrogen bonds, G≡C by three; pitch 3.4 nm with about 10 base pairs per turn (0.34 nm apart).",
+        "Human DNA has about 6.6 × 10⁹ bp (diploid) and is about 2.2 m long.",
+        "Packaging: DNA wraps a histone octamer to form a nucleosome (about 200 bp); histones are rich in lysine and arginine (positive). Euchromatin is loosely packed and active; heterochromatin is dense and inactive.",
+        "Griffith: transformation of R by heat-killed S Streptococcus pneumoniae. Avery, MacLeod and McCarty: the transforming principle is DNA. Hershey and Chase: radioactive ³²P (DNA) entered bacteria, ³⁵S (protein) did not, so DNA is the genetic material.",
+        "RNA was the first genetic material; DNA is more stable because of 2′-deoxyribose and thymine."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Chargaff's rule",
+       "problem": "A DNA sample has 20% adenine. What are the percentages of the other bases?",
+       "steps": [
+        "A = T = 20%.",
+        "G + C = 60%, and G = C."
+       ],
+       "answer": "T 20%, G 30%, C 30%"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Taking A = G or A = C.",
+       "fix": "Base pairing gives A = T and G = C only."
+      }
+     ]
+    },
+    {
+     "id": "replication",
+     "title": "Replication",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Meselson and Stahl (1958) grew E. coli in ¹⁵N, then moved it to ¹⁴N: after one generation all DNA was hybrid (¹⁵N¹⁴N); after two, half hybrid and half light. This proved semi-conservative replication.",
+        "Taylor used radioactive thymidine in Vicia faba to show it in chromosomes.",
+        "DNA-dependent DNA polymerase builds only 5′ → 3′, so one strand is continuous (leading) and the other is discontinuous (lagging, Okazaki fragments joined by DNA ligase).",
+        "Replication starts at the origin and happens in S phase."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting some fully heavy DNA after the first generation in ¹⁴N.",
+       "fix": "Each new molecule keeps one heavy and one light strand, so all are hybrid."
+      }
+     ]
+    },
+    {
+     "id": "expression",
+     "title": "Transcription and translation",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "A transcription unit has a promoter (upstream), the structural gene and a terminator (downstream). The template strand runs 3′ → 5′; the coding strand has the same sequence as the mRNA (with T in place of U).",
+        "Bacteria have one RNA polymerase; σ factor helps start, ρ factor helps stop.",
+        "Eukaryotes: RNA polymerase I makes rRNAs (28S, 18S, 5.8S), II makes hnRNA (the mRNA precursor), III makes tRNA, 5S rRNA and snRNAs.",
+        "Processing in eukaryotes: splicing removes introns, a methyl guanosine cap is added at the 5′ end, and a poly-A tail at the 3′ end.",
+        "Genetic code: triplet, 61 codons for 20 amino acids, 3 stop codons (UAA, UAG, UGA); AUG is the start codon (methionine); the code is degenerate, unambiguous and nearly universal.",
+        "tRNA is the adapter, with an anticodon loop and an amino-acid acceptor end.",
+        "Translation: aminoacylation (charging tRNA), then initiation at AUG, elongation, and termination at a stop codon by a release factor. The ribosome's 23S rRNA acts as the peptidyl transferase ribozyme.",
+        "mRNA also has untranslated regions (UTRs) at both ends."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing the mRNA from the template strand without complementing it.",
+       "fix": "The mRNA matches the coding strand (U for T) and is complementary to the template."
+      }
+     ]
+    },
+    {
+     "id": "regulation",
+     "title": "Regulation, genome and fingerprinting",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Lac operon (Jacob and Monod): regulator gene i makes the repressor; structural genes z (β-galactosidase), y (permease) and a (transacetylase).",
+        "Without lactose the repressor binds the operator and blocks transcription. Lactose (as allolactose) is the inducer: it binds the repressor, which then cannot bind the operator. This is negative regulation.",
+        "Human Genome Project (1990–2003): about 3164.7 million bp; about 30,000 genes (the NCERT estimate); less than 2% of the genome codes for proteins; repeated sequences make up a large part; chromosome 1 has the most genes (2968), Y the fewest (231); SNPs are found at about 1.4 million places.",
+        "DNA fingerprinting (Alec Jeffreys) uses VNTRs (satellite DNA) as probes, with Southern blotting.",
+        "In India, DNA fingerprinting is used in forensics and paternity tests."
+       ]
+      },
+      {
+       "type": "check",
+       "prompt": "What is the inducer of the lac operon?",
+       "answer": "Lactose (allolactose), which inactivates the repressor."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Base pairing hydrogen bonds",
+     "back": "A=T two, G≡C three"
+    },
+    {
+     "front": "Distance between base pairs",
+     "back": "0.34 nm (10 bp per turn, pitch 3.4 nm)"
+    },
+    {
+     "front": "Proved DNA is the genetic material (³²P, ³⁵S)",
+     "back": "Hershey and Chase"
+    },
+    {
+     "front": "Transforming principle is DNA",
+     "back": "Avery, MacLeod and McCarty"
+    },
+    {
+     "front": "Semi-conservative replication",
+     "back": "Meselson and Stahl (¹⁵N/¹⁴N)"
+    },
+    {
+     "front": "Okazaki fragments are joined by",
+     "back": "DNA ligase"
+    },
+    {
+     "front": "Eukaryotic RNA pol II makes",
+     "back": "hnRNA (mRNA precursor)"
+    },
+    {
+     "front": "Stop codons",
+     "back": "UAA, UAG, UGA"
+    },
+    {
+     "front": "Start codon",
+     "back": "AUG (methionine)"
+    },
+    {
+     "front": "Peptidyl transferase ribozyme",
+     "back": "23S rRNA"
+    },
+    {
+     "front": "Lac operon inducer",
+     "back": "lactose (allolactose)"
+    },
+    {
+     "front": "Lac z / y / a",
+     "back": "β-galactosidase / permease / transacetylase"
+    },
+    {
+     "front": "Human genome size",
+     "back": "about 3164.7 million bp, about 30,000 genes (NCERT)"
+    },
+    {
+     "front": "DNA fingerprinting probes",
+     "back": "VNTRs (Alec Jeffreys)"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "mol-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A double-stranded DNA sample contains 20% adenine. Its guanine content is",
+   "options": [
+    {
+     "id": "A",
+     "text": "30%"
+    },
+    {
+     "id": "B",
+     "text": "20%",
+     "whyWrong": "20% is thymine (A = T).",
+     "misconception": "BIO.MOL.M.CHARGAFF"
+    },
+    {
+     "id": "C",
+     "text": "60%",
+     "whyWrong": "60% is G + C together.",
+     "misconception": "BIO.MOL.M.CHARGAFF"
+    },
+    {
+     "id": "D",
+     "text": "80%",
+     "whyWrong": "The four bases total 100%; G and C share 60%.",
+     "misconception": "BIO.MOL.M.CHARGAFF"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A = T, G = C."
+   ],
+   "solution": "A + T = 40%, so G + C = 60% and G = 30%.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.MOL.DNA"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The distance between two consecutive base pairs in the DNA double helix is",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.34 nm"
+    },
+    {
+     "id": "B",
+     "text": "3.4 nm",
+     "whyWrong": "3.4 nm is the pitch (one full turn)."
+    },
+    {
+     "id": "C",
+     "text": "34 nm",
+     "whyWrong": "That is far too large."
+    },
+    {
+     "id": "D",
+     "text": "2 nm",
+     "whyWrong": "2 nm is about the width of the helix."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Ten base pairs make one 3.4 nm turn."
+   ],
+   "solution": "Base pairs are 0.34 nm apart; the pitch of 3.4 nm holds about 10 bp.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOL.DNA"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Hershey and Chase showed that DNA is the genetic material because",
+   "options": [
+    {
+     "id": "A",
+     "text": "radioactive phosphorus (³²P) entered the bacteria but radioactive sulphur (³⁵S) did not"
+    },
+    {
+     "id": "B",
+     "text": "radioactive sulphur entered the bacteria",
+     "whyWrong": "³⁵S labelled the protein coat, which stayed outside."
+    },
+    {
+     "id": "C",
+     "text": "heat-killed S cells transformed R cells",
+     "whyWrong": "That was Griffith's experiment."
+    },
+    {
+     "id": "D",
+     "text": "DNase destroyed the transforming principle",
+     "whyWrong": "That was Avery, MacLeod and McCarty's work."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Phosphorus labels DNA; sulphur labels protein."
+   ],
+   "solution": "Only ³²P-labelled DNA entered the bacteria and produced new phages, so DNA carries the genetic information.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.MOL.DNA"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Histones are rich in the basic amino acids",
+   "options": [
+    {
+     "id": "A",
+     "text": "lysine and arginine"
+    },
+    {
+     "id": "B",
+     "text": "glutamic acid and aspartic acid",
+     "whyWrong": "These are acidic amino acids."
+    },
+    {
+     "id": "C",
+     "text": "glycine and alanine",
+     "whyWrong": "These are neutral amino acids."
+    },
+    {
+     "id": "D",
+     "text": "cysteine and methionine",
+     "whyWrong": "These contain sulphur; they are not what makes histones positive."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Positively charged side chains bind the negative DNA."
+   ],
+   "solution": "Histones carry positive charges because they are rich in lysine and arginine.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOL.DNA"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Euchromatin, compared with heterochromatin, is",
+   "options": [
+    {
+     "id": "A",
+     "text": "loosely packed and transcriptionally active"
+    },
+    {
+     "id": "B",
+     "text": "densely packed and inactive",
+     "whyWrong": "That describes heterochromatin."
+    },
+    {
+     "id": "C",
+     "text": "found only in prokaryotes",
+     "whyWrong": "Both types are eukaryotic."
+    },
+    {
+     "id": "D",
+     "text": "made of RNA",
+     "whyWrong": "Both are DNA with proteins."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Light-staining."
+   ],
+   "solution": "Euchromatin is loosely packed, stains light and is active; heterochromatin is dense, stains dark and is inactive.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.MOL.DNA"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "E. coli grown for many generations in ¹⁵N is moved to ¹⁴N. After two generations, the DNA is",
+   "options": [
+    {
+     "id": "A",
+     "text": "half hybrid and half light"
+    },
+    {
+     "id": "B",
+     "text": "all hybrid",
+     "whyWrong": "That is after one generation.",
+     "misconception": "BIO.MOL.M.SEMICONS"
+    },
+    {
+     "id": "C",
+     "text": "half heavy and half light",
+     "whyWrong": "No fully heavy DNA remains after the first generation.",
+     "misconception": "BIO.MOL.M.SEMICONS"
+    },
+    {
+     "id": "D",
+     "text": "all light",
+     "whyWrong": "The original heavy strands are still present in hybrid molecules.",
+     "misconception": "BIO.MOL.M.SEMICONS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Each new molecule keeps one old strand."
+   ],
+   "solution": "Generation 1: all ¹⁵N¹⁴N. Generation 2: half ¹⁵N¹⁴N, half ¹⁴N¹⁴N.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.MOL.REPLICATION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Okazaki fragments are formed on the lagging strand because DNA polymerase",
+   "options": [
+    {
+     "id": "A",
+     "text": "can add nucleotides only in the 5′ → 3′ direction"
+    },
+    {
+     "id": "B",
+     "text": "can add nucleotides only in the 3′ → 5′ direction",
+     "whyWrong": "Polymerases build only 5′ → 3′.",
+     "misconception": "BIO.MOL.M.POLYMERASE"
+    },
+    {
+     "id": "C",
+     "text": "works only on RNA templates",
+     "whyWrong": "DNA polymerase uses DNA templates."
+    },
+    {
+     "id": "D",
+     "text": "cannot unwind DNA",
+     "whyWrong": "Unwinding is done by helicase; the fragments come from the direction of synthesis."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The two template strands run in opposite directions."
+   ],
+   "solution": "Polymerisation is only 5′ → 3′, so one strand is made continuously and the other in short pieces joined by ligase.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.MOL.REPLICATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In eukaryotes, hnRNA (the precursor of mRNA) is transcribed by",
+   "options": [
+    {
+     "id": "A",
+     "text": "RNA polymerase II"
+    },
+    {
+     "id": "B",
+     "text": "RNA polymerase I",
+     "whyWrong": "Pol I makes rRNAs (28S, 18S, 5.8S).",
+     "misconception": "BIO.MOL.M.POLYMERASE"
+    },
+    {
+     "id": "C",
+     "text": "RNA polymerase III",
+     "whyWrong": "Pol III makes tRNA, 5S rRNA and snRNA.",
+     "misconception": "BIO.MOL.M.POLYMERASE"
+    },
+    {
+     "id": "D",
+     "text": "DNA polymerase",
+     "whyWrong": "DNA polymerase replicates DNA.",
+     "misconception": "BIO.MOL.M.POLYMERASE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The middle one."
+   ],
+   "solution": "RNA polymerase II transcribes hnRNA.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOL.EXPRESSION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The coding strand of a gene reads 5′-ATGCAT-3′. The mRNA made from this gene reads",
+   "options": [
+    {
+     "id": "A",
+     "text": "5′-AUGCAU-3′"
+    },
+    {
+     "id": "B",
+     "text": "5′-UACGUA-3′",
+     "whyWrong": "That is complementary to the coding strand; mRNA matches it."
+    },
+    {
+     "id": "C",
+     "text": "3′-AUGCAU-5′",
+     "whyWrong": "The mRNA runs 5′ → 3′ like the coding strand."
+    },
+    {
+     "id": "D",
+     "text": "5′-ATGCAT-3′",
+     "whyWrong": "RNA has uracil in place of thymine."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Same as the coding strand, with U for T."
+   ],
+   "solution": "mRNA has the coding-strand sequence with U in place of T: 5′-AUGCAU-3′.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.MOL.EXPRESSION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these is NOT a stop codon?",
+   "options": [
+    {
+     "id": "A",
+     "text": "AUG"
+    },
+    {
+     "id": "B",
+     "text": "UAA",
+     "whyWrong": "UAA is a stop codon."
+    },
+    {
+     "id": "C",
+     "text": "UAG",
+     "whyWrong": "UAG is a stop codon."
+    },
+    {
+     "id": "D",
+     "text": "UGA",
+     "whyWrong": "UGA is a stop codon."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "One of them starts translation."
+   ],
+   "solution": "AUG is the start codon (methionine); UAA, UAG and UGA are stop codons.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOL.EXPRESSION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The genetic code is called degenerate because",
+   "options": [
+    {
+     "id": "A",
+     "text": "some amino acids are coded by more than one codon"
+    },
+    {
+     "id": "B",
+     "text": "one codon codes for several amino acids",
+     "whyWrong": "The code is unambiguous: one codon, one amino acid."
+    },
+    {
+     "id": "C",
+     "text": "the code differs in every organism",
+     "whyWrong": "The code is nearly universal."
+    },
+    {
+     "id": "D",
+     "text": "codons overlap",
+     "whyWrong": "The code is read without overlaps."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "61 codons for 20 amino acids."
+   ],
+   "solution": "Several codons can code for the same amino acid.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.MOL.EXPRESSION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the ribosome, the enzyme that forms peptide bonds is",
+   "options": [
+    {
+     "id": "A",
+     "text": "23S rRNA, acting as a ribozyme"
+    },
+    {
+     "id": "B",
+     "text": "a ribosomal protein",
+     "whyWrong": "The catalyst is rRNA, not protein."
+    },
+    {
+     "id": "C",
+     "text": "RNA polymerase",
+     "whyWrong": "RNA polymerase makes RNA."
+    },
+    {
+     "id": "D",
+     "text": "aminoacyl tRNA synthetase",
+     "whyWrong": "That enzyme charges tRNA."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "An RNA enzyme."
+   ],
+   "solution": "In bacteria, 23S rRNA is the peptidyl transferase.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOL.EXPRESSION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In eukaryotic mRNA processing, a methyl guanosine cap is added to the",
+   "options": [
+    {
+     "id": "A",
+     "text": "5′ end, and a poly-A tail to the 3′ end"
+    },
+    {
+     "id": "B",
+     "text": "3′ end, and a poly-A tail to the 5′ end",
+     "whyWrong": "The positions are swapped."
+    },
+    {
+     "id": "C",
+     "text": "middle of the intron",
+     "whyWrong": "Introns are removed by splicing."
+    },
+    {
+     "id": "D",
+     "text": "5′ end only, with no tail",
+     "whyWrong": "A poly-A tail is added too."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Capping starts the molecule."
+   ],
+   "solution": "Capping is at the 5′ end; tailing (polyadenylation) at the 3′ end; introns are spliced out.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.MOL.EXPRESSION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the lac operon, lactose acts as",
+   "options": [
+    {
+     "id": "A",
+     "text": "the inducer, which inactivates the repressor"
+    },
+    {
+     "id": "B",
+     "text": "the repressor",
+     "whyWrong": "The repressor is made by the i gene.",
+     "misconception": "BIO.MOL.M.OPERON"
+    },
+    {
+     "id": "C",
+     "text": "the operator",
+     "whyWrong": "The operator is a DNA site.",
+     "misconception": "BIO.MOL.M.OPERON"
+    },
+    {
+     "id": "D",
+     "text": "a structural gene",
+     "whyWrong": "Structural genes are z, y and a.",
+     "misconception": "BIO.MOL.M.OPERON"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It switches the operon on."
+   ],
+   "solution": "Lactose (allolactose) binds the repressor so it cannot block the operator.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.MOL.REGULATION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The z gene of the lac operon codes for",
+   "options": [
+    {
+     "id": "A",
+     "text": "β-galactosidase"
+    },
+    {
+     "id": "B",
+     "text": "permease",
+     "whyWrong": "Permease is coded by y.",
+     "misconception": "BIO.MOL.M.OPERON"
+    },
+    {
+     "id": "C",
+     "text": "transacetylase",
+     "whyWrong": "Transacetylase is coded by a.",
+     "misconception": "BIO.MOL.M.OPERON"
+    },
+    {
+     "id": "D",
+     "text": "the repressor",
+     "whyWrong": "The repressor is coded by i.",
+     "misconception": "BIO.MOL.M.OPERON"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It splits lactose."
+   ],
+   "solution": "z → β-galactosidase (hydrolyses lactose into glucose and galactose).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOL.REGULATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-016",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "According to the Human Genome Project, the chromosome with the most genes is",
+   "options": [
+    {
+     "id": "A",
+     "text": "chromosome 1"
+    },
+    {
+     "id": "B",
+     "text": "the Y chromosome",
+     "whyWrong": "Y has the fewest genes (231)."
+    },
+    {
+     "id": "C",
+     "text": "the X chromosome",
+     "whyWrong": "Chromosome 1 has more (2968)."
+    },
+    {
+     "id": "D",
+     "text": "chromosome 21",
+     "whyWrong": "It is one of the smallest chromosomes."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The largest human chromosome."
+   ],
+   "solution": "Chromosome 1 has the most genes (2968); Y has the fewest (231).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOL.REGULATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mol-017",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "DNA fingerprinting depends on differences in",
+   "options": [
+    {
+     "id": "A",
+     "text": "repetitive DNA such as VNTRs"
+    },
+    {
+     "id": "B",
+     "text": "the genetic code between people",
+     "whyWrong": "The code is the same in everyone."
+    },
+    {
+     "id": "C",
+     "text": "the number of chromosomes",
+     "whyWrong": "Normal people have the same number."
+    },
+    {
+     "id": "D",
+     "text": "protein-coding exons only",
+     "whyWrong": "It uses repetitive, non-coding sequences."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Satellite DNA."
+   ],
+   "solution": "VNTRs vary in copy number between people and are used as probes in DNA fingerprinting.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOL.REGULATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

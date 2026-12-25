@@ -1,0 +1,691 @@
+{
+ "lesson": {
+  "id": "learn-bio-neural",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.NEURAL",
+  "title": "Neural control and coordination: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Ions and parts",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Two things carry most of the marks here: the ion story of a nerve impulse (who is where at rest, who rushes in when it fires) and the job of each part of the brain. Learn both as short tables."
+      }
+     ]
+    },
+    {
+     "id": "impulse",
+     "title": "Neurons and the impulse",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "A neuron: cell body (with Nissl's granules), dendrites (carry impulses towards the cell body) and an axon (away from it).",
+        "Neurons can be multipolar (cerebral cortex), bipolar (retina) or unipolar (embryonic stage).",
+        "Myelinated axons have Schwann cells with gaps called nodes of Ranvier; the impulse jumps from node to node (saltatory conduction).",
+        "Resting potential: the membrane is more permeable to K⁺; the Na⁺/K⁺ pump moves 3 Na⁺ out and 2 K⁺ in; the inside is negative (polarised).",
+        "Stimulus: the membrane becomes freely permeable to Na⁺, Na⁺ rushes in and the inside becomes positive (depolarisation: the action potential).",
+        "At a chemical synapse, neurotransmitters such as acetylcholine are released from synaptic vesicles and bind receptors on the post-synaptic membrane. Electrical synapses are rare and faster."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying K⁺ rushes in to cause the action potential.",
+       "fix": "Na⁺ rushes in during depolarisation; K⁺ moves out during repolarisation."
+      }
+     ]
+    },
+    {
+     "id": "brain",
+     "title": "The human brain",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "The brain is protected by three meninges: dura mater (outer), arachnoid (middle) and pia mater (inner).",
+        "Forebrain: cerebrum (two hemispheres joined by the corpus callosum; grey cerebral cortex), thalamus (relay of sensory and motor signals), hypothalamus (body temperature, hunger, thirst; neurosecretory cells release hormones).",
+        "The limbic system (with amygdala and hippocampus) and hypothalamus regulate emotions, sexual behaviour and motivation.",
+        "Midbrain: corpora quadrigemina (four lobes).",
+        "Hindbrain: pons, cerebellum (very convoluted; maintains balance and posture) and medulla (respiration, heart, gastric secretions).",
+        "The brain stem = midbrain + pons + medulla.",
+        "The eye: retina has rods (dim light, rhodopsin) and cones (colour, bright light); the fovea has only cones; the blind spot has no photoreceptors.",
+        "The ear: the organ of Corti in the cochlea has hair cells for hearing; the vestibular apparatus (crista ampullaris and macula) maintains balance."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Giving balance to the cerebrum.",
+       "fix": "The cerebellum keeps balance; the cerebrum handles thinking, memory and voluntary actions."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Carries impulses towards the cell body",
+     "back": "dendrites"
+    },
+    {
+     "front": "Saltatory conduction",
+     "back": "impulse jumps between nodes of Ranvier"
+    },
+    {
+     "front": "Na⁺/K⁺ pump",
+     "back": "3 Na⁺ out, 2 K⁺ in"
+    },
+    {
+     "front": "Depolarisation",
+     "back": "Na⁺ rushes in; inside becomes positive"
+    },
+    {
+     "front": "Joins the two cerebral hemispheres",
+     "back": "corpus callosum"
+    },
+    {
+     "front": "Controls temperature, hunger and thirst",
+     "back": "hypothalamus"
+    },
+    {
+     "front": "Balance and posture",
+     "back": "cerebellum"
+    },
+    {
+     "front": "Breathing and heart centres",
+     "back": "medulla oblongata"
+    },
+    {
+     "front": "Brain stem",
+     "back": "midbrain + pons + medulla"
+    },
+    {
+     "front": "Innermost meninx",
+     "back": "pia mater"
+    },
+    {
+     "front": "Photopigment of rods",
+     "back": "rhodopsin"
+    },
+    {
+     "front": "Organ of hearing",
+     "back": "organ of Corti"
+    },
+    {
+     "front": "Point of no photoreceptors",
+     "back": "blind spot"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "neu-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The action potential of a neuron begins when",
+   "options": [
+    {
+     "id": "A",
+     "text": "Na⁺ ions rush into the axon, making the inside positive"
+    },
+    {
+     "id": "B",
+     "text": "K⁺ ions rush into the axon",
+     "whyWrong": "K⁺ moves out, during repolarisation.",
+     "misconception": "BIO.NEU.M.IONS"
+    },
+    {
+     "id": "C",
+     "text": "Na⁺ ions are pumped out",
+     "whyWrong": "Pumping out restores the resting state.",
+     "misconception": "BIO.NEU.M.IONS"
+    },
+    {
+     "id": "D",
+     "text": "Cl⁻ ions leave the axon",
+     "whyWrong": "The rising phase is driven by Na⁺ entry.",
+     "misconception": "BIO.NEU.M.IONS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Depolarisation."
+   ],
+   "solution": "A stimulus opens the membrane to Na⁺, which rushes in and reverses the polarity.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.NEU.IMPULSE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "neu-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The sodium–potassium pump moves",
+   "options": [
+    {
+     "id": "A",
+     "text": "3 Na⁺ out and 2 K⁺ in for each ATP"
+    },
+    {
+     "id": "B",
+     "text": "2 Na⁺ out and 3 K⁺ in",
+     "whyWrong": "The numbers are swapped.",
+     "misconception": "BIO.NEU.M.IONS"
+    },
+    {
+     "id": "C",
+     "text": "3 K⁺ out and 2 Na⁺ in",
+     "whyWrong": "Na⁺ is pumped out, K⁺ in.",
+     "misconception": "BIO.NEU.M.IONS"
+    },
+    {
+     "id": "D",
+     "text": "equal numbers of Na⁺ and K⁺",
+     "whyWrong": "It is unequal, which helps make the inside negative.",
+     "misconception": "BIO.NEU.M.IONS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "More positive charge leaves than enters."
+   ],
+   "solution": "The pump sends 3 Na⁺ out and brings 2 K⁺ in.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.NEU.IMPULSE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "neu-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a myelinated nerve fibre, impulses jump from one",
+   "options": [
+    {
+     "id": "A",
+     "text": "node of Ranvier to the next"
+    },
+    {
+     "id": "B",
+     "text": "Schwann cell nucleus to the next",
+     "whyWrong": "The impulse jumps at gaps between myelin, the nodes."
+    },
+    {
+     "id": "C",
+     "text": "synapse to the next",
+     "whyWrong": "Synapses are between neurons."
+    },
+    {
+     "id": "D",
+     "text": "dendrite to the next",
+     "whyWrong": "Dendrites receive impulses."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Saltatory conduction."
+   ],
+   "solution": "Saltatory conduction: the impulse jumps between nodes of Ranvier.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.NEU.IMPULSE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "neu-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Bipolar neurons are found in the",
+   "options": [
+    {
+     "id": "A",
+     "text": "retina of the eye"
+    },
+    {
+     "id": "B",
+     "text": "cerebral cortex",
+     "whyWrong": "The cortex has multipolar neurons."
+    },
+    {
+     "id": "C",
+     "text": "spinal cord motor neurons",
+     "whyWrong": "Motor neurons are multipolar."
+    },
+    {
+     "id": "D",
+     "text": "embryo only",
+     "whyWrong": "Unipolar neurons are found in the embryonic stage."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "One axon and one dendrite."
+   ],
+   "solution": "Bipolar neurons occur in the retina.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.NEU.IMPULSE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "neu-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "At a chemical synapse, the impulse crosses the synaptic cleft by means of",
+   "options": [
+    {
+     "id": "A",
+     "text": "neurotransmitters such as acetylcholine"
+    },
+    {
+     "id": "B",
+     "text": "direct flow of current",
+     "whyWrong": "That happens at rare electrical synapses."
+    },
+    {
+     "id": "C",
+     "text": "movement of Na⁺ across the cleft",
+     "whyWrong": "Ions move across membranes, not across the cleft."
+    },
+    {
+     "id": "D",
+     "text": "hormones carried in blood",
+     "whyWrong": "Hormones work over long distances."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Released from vesicles."
+   ],
+   "solution": "Neurotransmitters are released, cross the cleft and bind receptors on the post-synaptic membrane.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.NEU.IMPULSE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "neu-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The two cerebral hemispheres are connected by the",
+   "options": [
+    {
+     "id": "A",
+     "text": "corpus callosum"
+    },
+    {
+     "id": "B",
+     "text": "pons",
+     "whyWrong": "The pons is part of the hindbrain.",
+     "misconception": "BIO.NEU.M.BRAIN_PART"
+    },
+    {
+     "id": "C",
+     "text": "corpora quadrigemina",
+     "whyWrong": "They are four lobes of the midbrain.",
+     "misconception": "BIO.NEU.M.BRAIN_PART"
+    },
+    {
+     "id": "D",
+     "text": "thalamus",
+     "whyWrong": "The thalamus is a relay centre.",
+     "misconception": "BIO.NEU.M.BRAIN_PART"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A band of nerve fibres."
+   ],
+   "solution": "The corpus callosum connects the two hemispheres.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.NEU.BRAIN"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "neu-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Body temperature, hunger and thirst are controlled by the",
+   "options": [
+    {
+     "id": "A",
+     "text": "hypothalamus"
+    },
+    {
+     "id": "B",
+     "text": "cerebellum",
+     "whyWrong": "The cerebellum controls balance.",
+     "misconception": "BIO.NEU.M.BRAIN_PART"
+    },
+    {
+     "id": "C",
+     "text": "medulla",
+     "whyWrong": "The medulla controls breathing and heart rate.",
+     "misconception": "BIO.NEU.M.BRAIN_PART"
+    },
+    {
+     "id": "D",
+     "text": "corpus callosum",
+     "whyWrong": "It only joins the hemispheres.",
+     "misconception": "BIO.NEU.M.BRAIN_PART"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Below the thalamus."
+   ],
+   "solution": "The hypothalamus regulates temperature, hunger and thirst, and releases hypothalamic hormones.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.NEU.BRAIN"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "neu-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The part of the brain that maintains balance and posture is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "cerebellum"
+    },
+    {
+     "id": "B",
+     "text": "cerebrum",
+     "whyWrong": "The cerebrum handles thought and voluntary action.",
+     "misconception": "BIO.NEU.M.BRAIN_PART"
+    },
+    {
+     "id": "C",
+     "text": "hypothalamus",
+     "whyWrong": "The hypothalamus controls temperature and hunger.",
+     "misconception": "BIO.NEU.M.BRAIN_PART"
+    },
+    {
+     "id": "D",
+     "text": "medulla",
+     "whyWrong": "The medulla controls breathing and heart rate.",
+     "misconception": "BIO.NEU.M.BRAIN_PART"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The \"little brain\" in the hindbrain."
+   ],
+   "solution": "The cerebellum integrates information for balance and posture.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.NEU.BRAIN"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "neu-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The brain stem consists of the",
+   "options": [
+    {
+     "id": "A",
+     "text": "midbrain, pons and medulla"
+    },
+    {
+     "id": "B",
+     "text": "cerebrum, cerebellum and pons",
+     "whyWrong": "The cerebrum and cerebellum are not part of the stem.",
+     "misconception": "BIO.NEU.M.BRAIN_PART"
+    },
+    {
+     "id": "C",
+     "text": "thalamus and hypothalamus",
+     "whyWrong": "They are in the forebrain.",
+     "misconception": "BIO.NEU.M.BRAIN_PART"
+    },
+    {
+     "id": "D",
+     "text": "medulla and spinal cord",
+     "whyWrong": "The spinal cord is not part of the brain.",
+     "misconception": "BIO.NEU.M.BRAIN_PART"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Three parts linking the brain and spinal cord."
+   ],
+   "solution": "The brain stem is the midbrain, pons and medulla oblongata.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.NEU.BRAIN"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "neu-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The innermost of the three meninges covering the brain is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "pia mater"
+    },
+    {
+     "id": "B",
+     "text": "dura mater",
+     "whyWrong": "The dura is the outermost layer."
+    },
+    {
+     "id": "C",
+     "text": "arachnoid",
+     "whyWrong": "The arachnoid is the middle layer."
+    },
+    {
+     "id": "D",
+     "text": "corpus callosum",
+     "whyWrong": "That is not a membrane."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "In contact with brain tissue."
+   ],
+   "solution": "From outside in: dura mater, arachnoid, pia mater.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.NEU.BRAIN"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "neu-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The fovea of the retina is the point of sharpest vision because it",
+   "options": [
+    {
+     "id": "A",
+     "text": "has only densely packed cones"
+    },
+    {
+     "id": "B",
+     "text": "has only rods",
+     "whyWrong": "Rods work in dim light and are absent at the fovea."
+    },
+    {
+     "id": "C",
+     "text": "has no photoreceptors",
+     "whyWrong": "That is the blind spot."
+    },
+    {
+     "id": "D",
+     "text": "is where the optic nerve leaves",
+     "whyWrong": "That is the blind spot too."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Colour and detail."
+   ],
+   "solution": "The fovea is a thinned area with only cones, giving the greatest visual acuity.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.NEU.BRAIN"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "neu-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The organ of Corti, which contains hair cells for hearing, is found in the",
+   "options": [
+    {
+     "id": "A",
+     "text": "cochlea"
+    },
+    {
+     "id": "B",
+     "text": "semicircular canals",
+     "whyWrong": "These sense rotation, for balance."
+    },
+    {
+     "id": "C",
+     "text": "middle ear",
+     "whyWrong": "The middle ear has the ossicles."
+    },
+    {
+     "id": "D",
+     "text": "Eustachian tube",
+     "whyWrong": "It equalises pressure across the eardrum."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The coiled part of the inner ear."
+   ],
+   "solution": "The organ of Corti sits on the basilar membrane in the cochlea.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.NEU.BRAIN"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

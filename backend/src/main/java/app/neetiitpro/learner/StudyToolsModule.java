@@ -229,25 +229,30 @@ public final class StudyToolsModule {
   @GetMapping("/api/v1/me/flashcards/due")
   public Object dueCards(Http.Ctx ctx) {
     Principal p = student(ctx); LocalDate today = LocalDate.now(IST);
+    String subject = ctx.query("subject"); // optional: one subject's revision only (e.g. daily NCERT biology revision)
+    if (subject != null && !subject.isBlank() && !subject.matches("PHYSICS|CHEMISTRY|BIOLOGY|MATHEMATICS")) throw ApiException.badRequest("subject must be PHYSICS, CHEMISTRY, BIOLOGY or MATHEMATICS");
     return db.tx(c -> {
-      ArrayNode due = Json.arr(); int newCount = 0;
+      ArrayNode due = Json.arr(); int newCount = 0; Map<String, Integer> bySubject = new TreeMap<>();
       Set<String> known = new HashSet<>();
       for (var r : Db.query(c, "SELECT * FROM flashcard_reviews WHERE user_id = ?", p.userId())) known.add(r.str("lesson_id") + "#" + r.integer("card_index"));
       // read lessons, newest first; reviewed cards that are due, then up to NEW_CARDS_PER_DAY never-seen cards
       for (var lp : Db.query(c, "SELECT lesson_id FROM lesson_progress WHERE user_id = ? AND status IN ('READ','RECALL_CHECKED') ORDER BY updated_at DESC LIMIT 200", p.userId())) {
         Db.Row l; try { l = ContentModule.visibleLesson(c, p, lp.str("lesson_id")); } catch (ApiException gone) { continue; }
+        boolean wanted = subject == null || subject.isBlank() || subject.equals(l.str("subject"));
         JsonNode cards = l.json("body").path("flashcards");
         for (int i = 0; i < cards.size(); i++) {
           String k = l.str("item_id") + "#" + i;
           if (known.contains(k)) {
             var rv = Db.one(c, "SELECT due_on FROM flashcard_reviews WHERE user_id = ? AND lesson_id = ? AND card_index = ?", p.userId(), l.str("item_id"), i).orElseThrow();
             LocalDate d = ((java.sql.Date) rv.get("due_on")).toLocalDate(); if (d.isAfter(today)) continue;
-          } else if (newCount >= NEW_CARDS_PER_DAY) continue; else newCount++;
+            bySubject.merge(l.str("subject"), 1, Integer::sum); // reviews due, per subject, whatever the filter
+            if (!wanted) continue;
+          } else if (!wanted || newCount >= NEW_CARDS_PER_DAY) continue; else newCount++;
           due.addObject().put("lessonId", l.str("item_id")).put("lessonTitle", l.str("title")).put("cardIndex", i).put("front", cards.get(i).path("front").asText()).put("back", cards.get(i).path("back").asText()).put("isNew", !known.contains(k));
         }
       }
       ObjectNode out = Json.obj().put("rules", FLASHCARD_RULES).put("note", "Cards come from lessons you have read. Rate each card honestly; the schedule adapts. Self-ratings never count as evidence of mastery.");
-      out.set("cards", due); return out;
+      out.set("cards", due); ObjectNode counts = out.putObject("dueBySubject"); bySubject.forEach(counts::put); return out;
     });
   }
   @PostMapping("/api/v1/me/flashcards/review")

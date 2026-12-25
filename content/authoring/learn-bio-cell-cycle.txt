@@ -1,0 +1,167 @@
+# Cell cycle and cell division (NCERT Class 11, chapter 10). NCERT-line revision and a checked question bank.
+
+=== LEARN learn-bio-cell-cycle | BIO.C.CELL_CYCLE | Cell cycle and cell division: NCERT revision | BIOLOGY
+## start | Track two numbers | quick,standard,deep
+p: The secret of this chapter is to track two numbers at every stage: the chromosome number (n or 2n) and the DNA content (C). DNA doubles in S phase but the chromosome number does not. The chromosome number halves only in meiosis I. If you can fill a table of n and C for every stage, you can answer every question here.
+
+## cycle | The cell cycle | quick,standard,deep
+list: A typical human cell divides about once in 24 hours; yeast about every 90 minutes. ;; Interphase lasts over 95% of the cycle: G₁ (growth), S (DNA synthesis), G₂ (proteins made for mitosis). ;; In S phase the DNA doubles from 2C to 4C, but the chromosome number stays 2n. In animal cells the centriole also duplicates in S phase. ;; Cells that stop dividing leave G₁ for the quiescent stage G₀ (for example heart cells).
+mistake: Saying a 2n cell becomes 4n after S phase. :: It is still 2n; each chromosome now has two sister chromatids (4C DNA).
+
+## mitosis | Mitosis | quick,standard,deep
+list: Prophase: chromatin condenses; the Golgi, ER, nucleolus and nuclear envelope disappear. ;; Metaphase: chromosomes line up at the metaphase plate; each is made of two sister chromatids joined at the centromere, with kinetochores. Metaphase is the best stage to study chromosome shape. ;; Anaphase: centromeres split and chromatids move to opposite poles. ;; Telophase: nuclear envelope and nucleolus re-form. ;; Cytokinesis: a furrow in animal cells; a cell plate (middle lamella) growing from the centre outwards in plant cells. ;; Karyokinesis without cytokinesis gives a multinucleate syncytium (the free-nuclear endosperm of coconut). ;; Mitosis is equational: it keeps the chromosome number, repairs and grows tissues, and restores the nucleo-cytoplasmic ratio.
+check: Which stage is best for counting and studying chromosomes? :: Metaphase.
+
+## meiosis | Meiosis | quick,standard,deep
+list: Meiosis happens in diploid meiocytes and gives four haploid cells. ;; Prophase I: leptotene (chromosomes visible), zygotene (synapsis forms bivalents with the synaptonemal complex), pachytene (crossing over by recombinase; recombination nodules), diplotene (synaptonemal complex dissolves; X-shaped chiasmata; diplotene can last months or years in oocytes), diakinesis (terminalisation of chiasmata). ;; Anaphase I: homologous chromosomes separate, while sister chromatids stay together: this is where the number halves. ;; Interkinesis has no DNA replication. ;; Meiosis II resembles mitosis: sister chromatids separate. ;; Significance: keeps the chromosome number constant across generations and creates variation.
+mistake: Thinking crossing over happens in zygotene. :: Synapsis is zygotene; crossing over is pachytene.
+
+card: Longest phase of the cell cycle :: interphase (over 95%)
+card: DNA doubles in :: S phase (2C → 4C, still 2n)
+card: Quiescent stage :: G₀
+card: Best stage to study chromosome shape :: metaphase
+card: Chromatids separate in :: anaphase (mitosis and meiosis II)
+card: Homologous chromosomes separate in :: anaphase I
+card: Synapsis :: zygotene
+card: Crossing over :: pachytene (enzyme: recombinase)
+card: Chiasmata appear :: diplotene
+card: Terminalisation of chiasmata :: diakinesis
+card: Plant cytokinesis :: cell plate, from the centre outwards
+card: Free-nuclear endosperm of coconut :: karyokinesis without cytokinesis
+
+=== BANK BIO.C.CELL_CYCLE | learn-bio-cell-cycle
+
+--- Q cc-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.CC.PHASES | diag
+stem: A cell with 2n = 14 chromosomes and DNA content 2C passes through S phase. Afterwards it has
+*A: 14 chromosomes and 4C DNA
+B: 28 chromosomes and 4C DNA :: The chromosome number does not double; each chromosome gains a sister chromatid. :: BIO.CC.M.DNA_VS_CHROMOSOME
+C: 14 chromosomes and 2C DNA :: DNA content doubles in S phase. :: BIO.CC.M.DNA_VS_CHROMOSOME
+D: 7 chromosomes and 2C DNA :: Halving happens only in meiosis I. :: BIO.CC.M.REDUCTION_WHEN
+hint: Track n and C separately.
+solution: S phase doubles DNA (2C → 4C) but the chromosome number stays 2n = 14.
+
+--- Q cc-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CC.PHASES | diag
+stem: Cells that do not divide further, such as heart muscle cells, exit G₁ and enter
+*A: G₀, the quiescent stage
+B: G₂ :: G₂ prepares a cell for mitosis.
+C: S phase :: S phase is DNA synthesis.
+D: M phase :: M phase is division itself.
+hint: A resting state outside the cycle.
+solution: Non-dividing cells enter the quiescent stage, G₀.
+
+--- Q cc-003 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CC.PHASES
+stem: In animal cells, the centriole duplicates during
+*A: S phase
+B: G₁ phase :: In G₁ the cell grows but does not replicate DNA or centrioles.
+C: prophase :: In prophase the duplicated centrioles move apart.
+D: telophase :: Telophase re-forms the nuclei.
+hint: It happens alongside DNA replication.
+solution: In animal cells the centriole duplicates in the cytoplasm during S phase.
+
+--- Q cc-004 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CC.MITOSIS | diag
+stem: The best stage of mitosis for studying the shape of chromosomes is
+*A: metaphase
+B: prophase :: Chromosomes are still condensing in prophase.
+C: anaphase :: Chromatids are moving apart in anaphase.
+D: telophase :: Chromosomes decondense in telophase.
+hint: They are most condensed and lined up.
+solution: In metaphase chromosomes are fully condensed and aligned on the metaphase plate.
+
+--- Q cc-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.CC.MITOSIS
+stem: In anaphase of mitosis,
+*A: centromeres split and sister chromatids move to opposite poles
+B: homologous chromosomes separate :: That is anaphase I of meiosis. :: BIO.CC.M.REDUCTION_WHEN
+C: the nuclear envelope re-forms :: That is telophase.
+D: chromosomes line up at the equator :: That is metaphase.
+hint: What is pulled apart?
+solution: Centromeres split and the chromatids (now daughter chromosomes) move to opposite poles.
+
+--- Q cc-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.CC.MITOSIS | diag
+stem: In plant cells, cytokinesis takes place by
+*A: a cell plate that forms in the centre and grows outwards
+B: a furrow in the plasma membrane that deepens inwards :: That is how animal cells divide.
+C: budding :: Budding is a kind of asexual reproduction.
+D: no cytokinesis at all :: Plant cells do divide their cytoplasm.
+hint: A rigid wall cannot be pinched in.
+solution: A cell plate (the future middle lamella) forms at the centre and grows outwards to the walls.
+
+--- Q cc-007 | SINGLE | d2 | 40s | APPLY | skills: BIO.CC.MITOSIS
+stem: The free-nuclear endosperm of coconut forms because
+*A: karyokinesis is not followed by cytokinesis
+B: meiosis takes place repeatedly :: Endosperm nuclei form by mitosis.
+C: cytokinesis happens without karyokinesis :: It is the other way round.
+D: the cells fuse after division :: The nuclei simply divide without cell walls forming between them.
+hint: Many nuclei, one cell.
+solution: Repeated nuclear division without cytokinesis gives a multinucleate syncytium.
+
+--- Q cc-008 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.CC.MEIOSIS | diag
+stem: Crossing over takes place during
+*A: pachytene
+B: zygotene :: Zygotene is synapsis; crossing over follows in pachytene. :: BIO.CC.M.PROPHASE_ORDER
+C: diplotene :: Chiasmata become visible in diplotene, after crossing over. :: BIO.CC.M.PROPHASE_ORDER
+D: diakinesis :: Diakinesis shows terminalisation. :: BIO.CC.M.PROPHASE_ORDER
+hint: The third sub-stage of prophase I.
+solution: Crossing over between non-sister chromatids happens in pachytene, catalysed by recombinase.
+
+--- Q cc-009 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.CC.MEIOSIS | diag
+stem: Synapsis of homologous chromosomes, forming bivalents, takes place in
+*A: zygotene
+B: leptotene :: In leptotene chromosomes just become visible. :: BIO.CC.M.PROPHASE_ORDER
+C: pachytene :: Pachytene is crossing over. :: BIO.CC.M.PROPHASE_ORDER
+D: diakinesis :: Diakinesis is terminalisation. :: BIO.CC.M.PROPHASE_ORDER
+hint: Zygon means a yoke.
+solution: In zygotene homologues pair up, aided by the synaptonemal complex.
+
+--- Q cc-010 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.CC.MEIOSIS
+stem: The stage of prophase I that can last for months or years in the oocytes of some vertebrates is
+*A: diplotene
+B: leptotene :: Leptotene is short. :: BIO.CC.M.PROPHASE_ORDER
+C: zygotene :: Zygotene is not the long-lasting stage. :: BIO.CC.M.PROPHASE_ORDER
+D: diakinesis :: Diakinesis is the last, transitional stage. :: BIO.CC.M.PROPHASE_ORDER
+hint: The stage with X-shaped chiasmata.
+solution: Diplotene can last months or years in oocytes.
+
+--- Q cc-011 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.CC.MEIOSIS | diag
+stem: The chromosome number is halved during
+*A: anaphase I, when homologous chromosomes separate
+B: anaphase II, when sister chromatids separate :: Meiosis II is equational, like mitosis. :: BIO.CC.M.REDUCTION_WHEN
+C: S phase :: S phase doubles DNA. :: BIO.CC.M.DNA_VS_CHROMOSOME
+D: interkinesis :: Nothing separates in interkinesis. :: BIO.CC.M.REDUCTION_WHEN
+hint: Which division is reductional?
+solution: Homologues separate in anaphase I, halving the chromosome number.
+
+--- Q cc-012 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.CC.MEIOSIS
+stem: Interkinesis, between meiosis I and meiosis II, differs from interphase because
+*A: there is no DNA replication
+B: the cell doubles its chromosome number :: No replication happens at all. :: BIO.CC.M.DNA_VS_CHROMOSOME
+C: crossing over takes place :: Crossing over is in prophase I.
+D: it lasts longer than interphase :: It is usually short.
+hint: What does S phase do that interkinesis does not?
+solution: Interkinesis is short and has no DNA replication.
+
+--- Q cc-013 | SINGLE | d2 | 40s | APPLY | skills: BIO.CC.MEIOSIS, BIO.CC.PHASES
+stem: A meiocyte has 2n = 8. After meiosis I, each daughter cell has
+*A: 4 chromosomes, each with two chromatids
+B: 8 chromosomes, each with one chromatid :: Homologues have separated, so the number is now 4. :: BIO.CC.M.REDUCTION_WHEN
+C: 4 chromosomes, each with one chromatid :: Sister chromatids separate only in meiosis II. :: BIO.CC.M.REDUCTION_WHEN
+D: 2 chromosomes :: The number halves once, to 4. :: BIO.CC.M.REDUCTION_WHEN
+hint: Meiosis I separates homologues, not chromatids.
+solution: After meiosis I: n = 4 chromosomes, each still with two sister chromatids.
+
+--- Q cc-014 | SINGLE | d1 | 30s | UNDERSTAND | skills: BIO.CC.MEIOSIS
+stem: Meiosis is important because it
+*A: keeps the chromosome number constant across generations and creates variation
+B: repairs damaged tissues :: Repair is done by mitosis.
+C: produces identical daughter cells :: Meiosis produces genetically different cells.
+D: doubles the chromosome number :: It halves the chromosome number.
+hint: Think of gametes.
+solution: Meiosis halves the number so fertilisation restores it, and crossing over and independent assortment create variation.
+
+--- Q cc-015 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.CC.PHASES
+stem: In a typical eukaryotic cell cycle, interphase takes up
+*A: more than 95% of the cycle
+B: about half of the cycle :: Interphase is far longer than the M phase.
+C: less than 5% of the cycle :: That is the M phase.
+D: none of the cycle in fast-dividing cells :: Interphase is always needed to replicate DNA.
+hint: A human cell takes about 24 hours, of which mitosis takes about one.
+solution: The M phase lasts about an hour; interphase is over 95% of the cycle.

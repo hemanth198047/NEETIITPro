@@ -1,0 +1,156 @@
+# Human health and disease (NCERT Class 12, chapter 7). Revision and a checked question bank.
+
+=== LEARN learn-bio-health | BIO.C.HEALTH_DISEASE | Human health and disease: NCERT revision | BIOLOGY
+## start | Pathogen, vector, symptom, test | quick,standard,deep
+p: For each disease learn four things: the pathogen, how it spreads (and the vector), the main symptom, and any test or treatment named in NCERT. For immunity, learn the two families (innate and acquired, active and passive) and the antibody types.
+
+## diseases | Common diseases | quick,standard,deep
+list: Typhoid: Salmonella typhi; contaminated food and water; sustained high fever; confirmed by the Widal test. ;; Pneumonia: Streptococcus pneumoniae and Haemophilus influenzae; alveoli fill with fluid; lips and nails may turn grey to bluish. ;; Common cold: rhinoviruses; nose and respiratory passage, not the lungs. ;; Malaria: Plasmodium vivax, P. malariae, P. falciparum (most serious, malignant malaria); spread by the female Anopheles mosquito; haemozoin released when RBCs rupture causes the chill and fever. Sporozoites are the infective stage injected by the mosquito; sexual stages (gametocytes) develop in RBCs; fertilisation happens in the mosquito's gut. ;; Amoebiasis: Entamoeba histolytica; houseflies are mechanical carriers. ;; Ascariasis: Ascaris (roundworm); eggs in contaminated water and food. ;; Filariasis (elephantiasis): Wuchereria bancrofti and W. malayi; spread by the female Culex mosquito. ;; Ringworm: fungi (Microsporum, Trichophyton, Epidermophyton); dry scaly lesions.
+mistake: Giving Anopheles as the vector of filariasis. :: Filariasis is spread by Culex; malaria by Anopheles.
+
+## immunity | Immunity, AIDS, cancer, drugs | quick,standard,deep
+list: Innate immunity: barriers (physical: skin, mucus; physiological: acid, saliva, tears; cellular: neutrophils, monocytes, NK cells, macrophages; cytokine: interferons from virus-infected cells). ;; Acquired immunity has memory: primary response is weak; secondary (anamnestic) response is strong. ;; B-lymphocytes make antibodies (humoral immunity); T-lymphocytes give cell-mediated immunity, which rejects grafts. ;; An antibody has two heavy and two light chains (H₂L₂); types IgA, IgM, IgE, IgG. IgE is linked to allergy, with histamine and serotonin released by mast cells. ;; Active immunity: the body makes antibodies (infection, vaccination). Passive immunity: ready-made antibodies (IgA in colostrum, IgG across the placenta, anti-tetanus serum). ;; Vaccines like the hepatitis B vaccine are made in yeast by recombinant DNA technology. ;; Autoimmunity: rheumatoid arthritis. Primary lymphoid organs: bone marrow and thymus; secondary: spleen, lymph nodes, tonsils, Peyer's patches, MALT (about 50% of lymphoid tissue). ;; AIDS: HIV, a retrovirus; infects helper T-cells (T_H) and macrophages (the HIV factory); diagnosed by ELISA; treated (not cured) with anti-retroviral drugs. ;; Cancer: loss of contact inhibition; benign vs malignant tumours; metastasis; detection by biopsy, CT, MRI; proto-oncogenes become oncogenes. α-interferon activates the immune system against tumours. ;; Drugs: opioids (heroin, smack, from morphine, a depressant), cannabinoids (marijuana, hashish, charas, ganja: affect the heart), coca alkaloids (cocaine, a stimulant). Alcohol and drug abuse damage the liver (cirrhosis) and nervous system.
+mistake: Calling a vaccine passive immunity. :: The body makes its own antibodies after a vaccine: active immunity.
+
+card: Widal test :: typhoid
+card: Malignant malaria :: Plasmodium falciparum
+card: Malaria vector :: female Anopheles
+card: Filariasis vector :: female Culex
+card: Infective stage of Plasmodium for humans :: sporozoite
+card: Chill and fever in malaria :: haemozoin
+card: Antibody structure :: H₂L₂ (two heavy, two light chains)
+card: Antibody of allergy :: IgE
+card: Colostrum antibody :: IgA (passive immunity)
+card: Graft rejection is due to :: cell-mediated immunity (T-lymphocytes)
+card: HIV attacks :: helper T-lymphocytes
+card: Test for HIV :: ELISA
+card: About 50% of lymphoid tissue :: MALT
+card: Cocaine acts on :: dopamine transport (a stimulant)
+
+=== BANK BIO.C.HEALTH_DISEASE | learn-bio-health
+
+--- Q hd-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HD.DISEASES | diag
+stem: Typhoid fever is caused by
+*A: Salmonella typhi
+B: Streptococcus pneumoniae :: That causes pneumonia. :: BIO.HD.M.PATHOGEN
+C: Plasmodium vivax :: That causes malaria. :: BIO.HD.M.PATHOGEN
+D: Entamoeba histolytica :: That causes amoebiasis. :: BIO.HD.M.PATHOGEN
+hint: Confirmed by the Widal test.
+solution: Salmonella typhi causes typhoid.
+
+--- Q hd-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HD.DISEASES | diag
+stem: Filariasis is spread by the
+*A: female Culex mosquito
+B: female Anopheles mosquito :: Anopheles spreads malaria. :: BIO.HD.M.PATHOGEN
+C: housefly :: Houseflies carry amoebiasis cysts mechanically. :: BIO.HD.M.PATHOGEN
+D: Aedes mosquito :: NCERT names Culex for filariasis. :: BIO.HD.M.PATHOGEN
+hint: The pathogen is Wuchereria.
+solution: Wuchereria is transmitted by the bite of the female Culex mosquito.
+
+--- Q hd-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HD.DISEASES | diag
+stem: The chill and high fever of malaria recur every few days because of the release of
+*A: haemozoin when infected RBCs rupture
+B: sporozoites into the blood :: Sporozoites start the infection in the liver.
+C: gametocytes into the mosquito :: That happens in the mosquito.
+D: histamine from mast cells :: Histamine is part of allergy.
+hint: A toxin from inside the red cells.
+solution: Rupture of RBCs releases haemozoin, which causes the chill and fever.
+
+--- Q hd-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HD.DISEASES
+stem: The infective stage of Plasmodium that enters the human body with a mosquito bite is the
+*A: sporozoite
+B: gametocyte :: Gametocytes form in human RBCs and infect the mosquito.
+C: merozoite :: Merozoites form inside human liver cells and RBCs.
+D: zygote :: Fertilisation happens in the mosquito's gut.
+hint: It comes from the mosquito's salivary glands.
+solution: Sporozoites are injected into human blood with the mosquito's bite.
+
+--- Q hd-005 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HD.DISEASES
+stem: Ringworm in humans is caused by
+*A: fungi
+B: a roundworm :: Despite the name, no worm is involved. :: BIO.HD.M.PATHOGEN
+C: bacteria :: It is a fungal infection. :: BIO.HD.M.PATHOGEN
+D: viruses :: It is a fungal infection. :: BIO.HD.M.PATHOGEN
+hint: Microsporum, Trichophyton, Epidermophyton.
+solution: Ringworm is caused by fungi of these three genera.
+
+--- Q hd-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HD.IMMUNITY | diag
+stem: Antibodies passed from mother to baby through colostrum give the baby
+*A: passive immunity
+B: active immunity :: The baby does not make these antibodies itself. :: BIO.HD.M.IMMUNITY_TYPE
+C: innate immunity :: Innate immunity is present from birth without antibodies. :: BIO.HD.M.IMMUNITY_TYPE
+D: autoimmunity :: Autoimmunity is an attack on one's own cells. :: BIO.HD.M.IMMUNITY_TYPE
+hint: Ready-made antibodies.
+solution: IgA in colostrum is a ready-made antibody: passive immunity.
+
+--- Q hd-007 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HD.IMMUNITY | diag
+stem: The antibody involved in allergic reactions is
+*A: IgE
+B: IgA :: IgA is found in colostrum and secretions. :: BIO.HD.M.IMMUNITY_TYPE
+C: IgG :: IgG crosses the placenta. :: BIO.HD.M.IMMUNITY_TYPE
+D: IgM :: IgM is produced first in a primary response. :: BIO.HD.M.IMMUNITY_TYPE
+hint: Mast cells release histamine.
+solution: IgE triggers mast cells to release histamine and serotonin.
+
+--- Q hd-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HD.IMMUNITY
+stem: Rejection of a transplanted organ is mainly due to
+*A: cell-mediated immunity by T-lymphocytes
+B: antibodies made by B-lymphocytes :: Graft rejection is mainly cell-mediated. :: BIO.HD.M.IMMUNITY_TYPE
+C: passive immunity :: Passive immunity uses ready-made antibodies. :: BIO.HD.M.IMMUNITY_TYPE
+D: physical barriers :: Barriers are innate immunity. :: BIO.HD.M.IMMUNITY_TYPE
+hint: Tissue matching and immunosuppressants.
+solution: T-lymphocytes mediate graft rejection.
+
+--- Q hd-009 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HD.IMMUNITY
+stem: An antibody molecule is made of
+*A: two heavy and two light polypeptide chains (H₂L₂)
+B: one heavy and one light chain :: There are four chains.
+C: four heavy chains :: Two are heavy and two are light.
+D: a single long chain :: It has four chains.
+hint: A Y-shaped molecule.
+solution: Each antibody has two heavy and two light chains: H₂L₂.
+
+--- Q hd-010 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HD.IMMUNITY | diag
+stem: HIV mainly infects
+*A: helper T-lymphocytes
+B: red blood cells :: HIV does not infect RBCs.
+C: B-lymphocytes only :: HIV attacks helper T-cells and macrophages.
+D: platelets :: HIV does not infect platelets.
+hint: Their numbers fall in AIDS.
+solution: HIV enters macrophages and then helper T-lymphocytes (T_H), whose numbers fall.
+
+--- Q hd-011 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HD.IMMUNITY
+stem: A widely used test to diagnose AIDS is
+*A: ELISA
+B: the Widal test :: Widal is for typhoid.
+C: biopsy :: Biopsy is used for cancer.
+D: MRI :: MRI images soft tissues.
+hint: Enzyme-linked immunosorbent assay.
+solution: ELISA is the common test for HIV infection.
+
+--- Q hd-012 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HD.IMMUNITY
+stem: Cancer cells differ from normal cells because they have lost
+*A: contact inhibition
+B: their nucleus :: Cancer cells have nuclei and divide rapidly.
+C: the ability to divide :: They divide uncontrollably.
+D: all their genes :: Changes in some genes (oncogenes) cause cancer.
+hint: Normal cells stop dividing when they touch neighbours.
+solution: Cancer cells lose contact inhibition and keep dividing, forming tumours.
+
+--- Q hd-013 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.HD.IMMUNITY
+stem: The hepatitis B vaccine is produced using
+*A: yeast, by recombinant DNA technology
+B: heat-killed hepatitis viruses :: It is made from a recombinant protein produced in yeast.
+C: antibodies from horses :: That is an antitoxin, giving passive immunity.
+D: human blood plasma :: It is made in yeast.
+hint: Genetically engineered microbes.
+solution: Recombinant DNA technology lets yeast produce the antigen used in the hepatitis B vaccine.
+
+--- Q hd-014 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.HD.IMMUNITY
+stem: Mucosa-associated lymphoid tissue (MALT) forms about
+*A: 50% of the lymphoid tissue in the human body
+B: 5% of the lymphoid tissue :: The NCERT figure is about half.
+C: 90% of the lymphoid tissue :: The figure is about half.
+D: all of the primary lymphoid tissue :: Primary organs are bone marrow and thymus.
+hint: Linings of the respiratory, digestive and urogenital tracts.
+solution: MALT makes up about 50% of the lymphoid tissue.

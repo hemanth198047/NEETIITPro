@@ -1,0 +1,89 @@
+# Structural organisation in animals (NCERT Class 11, chapter 7). Revision and a checked question bank.
+
+=== LEARN learn-bio-animal-org | BIO.C.ANIMAL_ORG | Animal tissues and the frog: NCERT revision | BIOLOGY
+## tissues | Tissues | quick,standard,deep
+list: Four tissues: epithelial, connective, muscular, neural. ;; Simple squamous epithelium: walls of blood vessels and the air sacs of lungs. Cuboidal: ducts of glands and tubular parts of nephrons (with microvilli in the PCT). Columnar: lining of stomach and intestine (with microvilli in the intestine). Ciliated: bronchioles and fallopian tubes. ;; Compound epithelium: skin, buccal cavity, pharynx; gives protection. ;; Glands: exocrine (ducts: mucus, saliva, earwax, milk) and endocrine (no ducts: hormones). ;; Cell junctions: tight (stop leakage), adhering (cement cells), gap (let ions and small molecules pass). ;; Loose connective tissue: areolar (under skin), adipose (fat). Dense connective tissue: tendons (muscle to bone) and ligaments (bone to bone). Specialised: cartilage (chondrocytes; nose tip, outer ear, between vertebrae), bone (osteocytes in lacunae; bone marrow makes blood cells), blood. ;; Muscle: skeletal (striated), smooth (visceral, involuntary), cardiac (striated, intercalated discs). ;; Neural tissue: neurons and neuroglia (more than half of neural tissue volume). ;; Frog (Rana tigrina): cold-blooded (poikilotherm); camouflage; aestivation and hibernation. Skin and lungs for breathing; urea excretion (ureotelic); cloaca; three-chambered heart; no external ear; tympanum present. Fertilisation is external.
+
+card: Lines blood vessels and air sacs :: simple squamous epithelium
+card: Lines ducts and PCT :: cuboidal epithelium
+card: Lines stomach and intestine :: columnar epithelium
+card: Ciliated epithelium :: bronchioles, fallopian tubes
+card: Tendon / ligament :: muscle to bone / bone to bone
+card: Gap junction :: lets ions and small molecules pass between cells
+card: Cardiac muscle cells are joined by :: intercalated discs
+card: Frog excretes :: urea (ureotelic)
+card: Frog's heart :: three chambers
+
+=== BANK BIO.C.ANIMAL_ORG | learn-bio-animal-org
+
+--- Q ao-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.AO.TISSUES | diag
+stem: The walls of blood vessels and the air sacs of the lungs are lined by
+*A: simple squamous epithelium
+B: columnar epithelium :: Columnar epithelium lines the stomach and intestine. :: BIO.AO.M.EPITHELIUM
+C: cuboidal epithelium :: Cuboidal epithelium lines ducts. :: BIO.AO.M.EPITHELIUM
+D: compound epithelium :: Compound epithelium covers the skin. :: BIO.AO.M.EPITHELIUM
+hint: Thin, flat cells for diffusion.
+solution: Squamous epithelium forms thin diffusion surfaces.
+
+--- Q ao-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.AO.TISSUES | diag
+stem: Tendons connect
+*A: muscles to bones
+B: bones to bones :: Ligaments connect bones.
+C: nerves to muscles :: That is a neuromuscular junction.
+D: skin to muscle :: That is loose connective tissue.
+hint: Dense regular connective tissue.
+solution: Tendons attach skeletal muscles to bones; ligaments join bones.
+
+--- Q ao-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.AO.TISSUES
+stem: Junctions that let ions, small molecules and sometimes large molecules pass quickly between neighbouring cells are
+*A: gap junctions
+B: tight junctions :: Tight junctions stop substances leaking across.
+C: adhering junctions :: Adhering junctions hold cells together.
+D: synapses :: Synapses are between neurons.
+hint: They connect the cytoplasm.
+solution: Gap junctions connect the cytoplasm of adjoining cells.
+
+--- Q ao-004 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.AO.TISSUES
+stem: Ciliated epithelium is found lining the
+*A: bronchioles and fallopian tubes
+B: skin :: Skin has compound epithelium. :: BIO.AO.M.EPITHELIUM
+C: walls of blood vessels :: These have squamous epithelium. :: BIO.AO.M.EPITHELIUM
+D: ducts of salivary glands :: These have cuboidal epithelium. :: BIO.AO.M.EPITHELIUM
+hint: Cilia move particles or mucus.
+solution: Cilia move mucus in bronchioles and the egg along the fallopian tube.
+
+--- Q ao-005 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.AO.TISSUES
+stem: The cells of cardiac muscle are joined end to end by
+*A: intercalated discs
+B: tendons :: Tendons join muscle to bone.
+C: tight junctions only :: Intercalated discs are the special feature.
+D: Z lines :: Z lines are inside a sarcomere.
+hint: They let the heart contract as a unit.
+solution: Intercalated discs allow cardiac cells to contract together.
+
+--- Q ao-006 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.AO.TISSUES
+stem: Frogs excrete their nitrogenous waste mainly as
+*A: urea
+B: uric acid :: Uric acid is excreted by birds and reptiles.
+C: ammonia :: Tadpoles excrete ammonia; adult frogs are ureotelic.
+D: guanine :: Guanine is excreted by spiders.
+hint: Ureotelic.
+solution: Adult frogs are ureotelic.
+
+--- Q ao-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.AO.TISSUES
+stem: Cartilage, bone and blood are all
+*A: specialised connective tissues
+B: epithelial tissues :: They are connective tissues.
+C: muscle tissues :: They are not contractile.
+D: neural tissues :: They do not conduct impulses.
+hint: Cells in an intercellular matrix.
+solution: All three are specialised connective tissues.
+
+--- Q ao-008 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.AO.TISSUES
+stem: The heart of a frog has
+*A: three chambers: two atria and one ventricle
+B: four chambers :: Birds and mammals have four.
+C: two chambers :: Fish have two.
+D: one chamber :: The frog heart has three chambers.
+hint: Amphibians.
+solution: The frog's heart has two atria and one ventricle.

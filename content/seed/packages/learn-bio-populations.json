@@ -1,0 +1,451 @@
+{
+ "lesson": {
+  "id": "learn-bio-populations",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.ORGANISMS_POPULATIONS",
+  "title": "Organisms and populations: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "populations",
+     "title": "Adaptation, populations, interactions",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Organisms either regulate (homeostasis, mammals and birds), conform (most animals and nearly all plants), migrate, or suspend activity (hibernation of bears, aestivation of snails and fish, diapause of zooplankton).",
+        "Adaptations: kangaroo rat meets its water needs by oxidising internal fat and concentrates urine; desert plants have a thick cuticle, sunken stomata and CAM; Allen's rule: mammals of colder climates have shorter ears and limbs; seals have blubber; at high altitude the body makes more RBCs and breathes faster.",
+        "Population attributes: birth rate (natality), death rate (mortality), sex ratio, age pyramids (expanding, stable, declining).",
+        "Population density changes by natality and immigration (increase) and mortality and emigration (decrease).",
+        "Exponential growth: dN/dt = rN (J-shaped curve); Nₜ = N₀eʳᵗ. Logistic growth: dN/dt = rN(K − N)/K (sigmoid, S-shaped) with carrying capacity K. r for the Norway rat is 0.015 and for the flour beetle 0.12; in India in 1981, r was 0.0205.",
+        "Life history: some organisms breed once (Pacific salmon, bamboo), others many times (most birds and mammals).",
+        "Interactions: mutualism (+/+): lichens, mycorrhiza, fig and wasp, orchid Ophrys and bee (sexual deceit); competition (−/−): Gause's competitive exclusion principle, resource partitioning in MacArthur's warblers; predation (+/−): prickly pear cactus controlled in Australia by a moth; parasitism (+/−): cuckoo (brood parasitism), Cuscuta; commensalism (+/0): orchid on a mango branch, barnacles on whales, cattle egret and cattle, clownfish and sea anemone; amensalism (−/0)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling the orchid growing on a mango branch a parasite.",
+       "fix": "It is an epiphyte that takes nothing from the tree: commensalism."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Kangaroo rat gets water by",
+     "back": "oxidising internal fat"
+    },
+    {
+     "front": "Allen's rule",
+     "back": "shorter ears and limbs in colder climates"
+    },
+    {
+     "front": "Exponential growth",
+     "back": "dN/dt = rN (J-shaped)"
+    },
+    {
+     "front": "Logistic growth",
+     "back": "dN/dt = rN(K − N)/K (S-shaped)"
+    },
+    {
+     "front": "K stands for",
+     "back": "carrying capacity"
+    },
+    {
+     "front": "Competitive exclusion principle",
+     "back": "Gause"
+    },
+    {
+     "front": "Sexual deceit",
+     "back": "orchid Ophrys and bee"
+    },
+    {
+     "front": "Brood parasitism",
+     "back": "cuckoo laying eggs in a crow's nest"
+    },
+    {
+     "front": "Commensalism examples",
+     "back": "orchid on mango, barnacles on whale, egret and cattle"
+    },
+    {
+     "front": "Mutualism examples",
+     "back": "lichens, mycorrhiza, fig and wasp"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "pop-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An orchid growing as an epiphyte on a mango branch is an example of",
+   "options": [
+    {
+     "id": "A",
+     "text": "commensalism"
+    },
+    {
+     "id": "B",
+     "text": "parasitism",
+     "whyWrong": "The orchid takes nothing from the mango tree.",
+     "misconception": "BIO.ORG.M.INTERACTION"
+    },
+    {
+     "id": "C",
+     "text": "mutualism",
+     "whyWrong": "The mango tree gets no benefit.",
+     "misconception": "BIO.ORG.M.INTERACTION"
+    },
+    {
+     "id": "D",
+     "text": "amensalism",
+     "whyWrong": "Neither species is harmed.",
+     "misconception": "BIO.ORG.M.INTERACTION"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "One benefits, the other is unaffected."
+   ],
+   "solution": "The orchid benefits and the tree is neither helped nor harmed.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ORG.POPULATION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pop-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The relationship between a fig tree and its pollinator wasp is",
+   "options": [
+    {
+     "id": "A",
+     "text": "mutualism"
+    },
+    {
+     "id": "B",
+     "text": "commensalism",
+     "whyWrong": "Both partners benefit.",
+     "misconception": "BIO.ORG.M.INTERACTION"
+    },
+    {
+     "id": "C",
+     "text": "parasitism",
+     "whyWrong": "Neither is harmed overall.",
+     "misconception": "BIO.ORG.M.INTERACTION"
+    },
+    {
+     "id": "D",
+     "text": "competition",
+     "whyWrong": "They do not compete.",
+     "misconception": "BIO.ORG.M.INTERACTION"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The wasp lays eggs inside the fruit and pollinates the flowers."
+   ],
+   "solution": "The wasp pollinates the fig; the fig gives the wasp a site for its eggs and food: mutualism.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ORG.POPULATION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pop-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The cuckoo lays its eggs in the nest of a crow. This is",
+   "options": [
+    {
+     "id": "A",
+     "text": "brood parasitism"
+    },
+    {
+     "id": "B",
+     "text": "commensalism",
+     "whyWrong": "The crow is harmed by raising another bird's young.",
+     "misconception": "BIO.ORG.M.INTERACTION"
+    },
+    {
+     "id": "C",
+     "text": "mutualism",
+     "whyWrong": "The crow gains nothing.",
+     "misconception": "BIO.ORG.M.INTERACTION"
+    },
+    {
+     "id": "D",
+     "text": "predation",
+     "whyWrong": "The cuckoo does not eat the crow.",
+     "misconception": "BIO.ORG.M.INTERACTION"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The host incubates the parasite's eggs."
+   ],
+   "solution": "Brood parasitism: the host bird raises the cuckoo's young.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ORG.POPULATION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pop-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the logistic growth equation dN/dt = rN(K − N)/K, the symbol K stands for",
+   "options": [
+    {
+     "id": "A",
+     "text": "the carrying capacity"
+    },
+    {
+     "id": "B",
+     "text": "the intrinsic rate of natural increase",
+     "whyWrong": "That is r."
+    },
+    {
+     "id": "C",
+     "text": "the population density",
+     "whyWrong": "That is N."
+    },
+    {
+     "id": "D",
+     "text": "the birth rate",
+     "whyWrong": "The birth rate is part of r."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The plateau of the S-shaped curve."
+   ],
+   "solution": "K is the carrying capacity, the maximum population the environment can support.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ORG.POPULATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pop-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Unlimited resources give a population growth curve that is",
+   "options": [
+    {
+     "id": "A",
+     "text": "J-shaped (exponential)"
+    },
+    {
+     "id": "B",
+     "text": "S-shaped (sigmoid)",
+     "whyWrong": "Sigmoid growth happens when resources are limited."
+    },
+    {
+     "id": "C",
+     "text": "a straight horizontal line",
+     "whyWrong": "The population grows."
+    },
+    {
+     "id": "D",
+     "text": "bell-shaped",
+     "whyWrong": "That is not a growth curve of numbers."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "dN/dt = rN."
+   ],
+   "solution": "Exponential growth with unlimited resources gives a J-shaped curve.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ORG.POPULATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pop-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The kangaroo rat of North American deserts meets its water needs mainly by",
+   "options": [
+    {
+     "id": "A",
+     "text": "oxidising its internal fat and concentrating its urine"
+    },
+    {
+     "id": "B",
+     "text": "drinking water from desert pools",
+     "whyWrong": "It can live without drinking water."
+    },
+    {
+     "id": "C",
+     "text": "storing water in its tail",
+     "whyWrong": "It has no such store."
+    },
+    {
+     "id": "D",
+     "text": "eating cactus stems",
+     "whyWrong": "Its key adaptation is metabolic water."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Metabolic water."
+   ],
+   "solution": "It makes water by oxidising fat and excretes very concentrated urine.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.ORG.POPULATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pop-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Gause's competitive exclusion principle states that",
+   "options": [
+    {
+     "id": "A",
+     "text": "two closely related species competing for the same resource cannot coexist indefinitely"
+    },
+    {
+     "id": "B",
+     "text": "all species in a habitat coexist peacefully",
+     "whyWrong": "Competition can exclude the weaker species."
+    },
+    {
+     "id": "C",
+     "text": "predators always eliminate their prey",
+     "whyWrong": "That is not the principle."
+    },
+    {
+     "id": "D",
+     "text": "populations grow exponentially",
+     "whyWrong": "That is a growth model."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The inferior competitor is eliminated."
+   ],
+   "solution": "Two species using the same limiting resource cannot coexist for ever; the weaker one is excluded.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ORG.POPULATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pop-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Mammals from colder climates have shorter ears and limbs to reduce heat loss. This is",
+   "options": [
+    {
+     "id": "A",
+     "text": "Allen's rule"
+    },
+    {
+     "id": "B",
+     "text": "Gause's principle",
+     "whyWrong": "That is about competition."
+    },
+    {
+     "id": "C",
+     "text": "Blackman's law",
+     "whyWrong": "That is about limiting factors in photosynthesis."
+    },
+    {
+     "id": "D",
+     "text": "the Hardy–Weinberg principle",
+     "whyWrong": "That is about allele frequencies."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Body extremities."
+   ],
+   "solution": "Allen's rule.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.ORG.POPULATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

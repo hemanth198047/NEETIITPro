@@ -1,0 +1,110 @@
+# Animal kingdom (NCERT Class 11, chapter 4). Revision and a checked question bank.
+
+=== LEARN learn-bio-animal-kingdom | BIO.C.ANIMAL_KINGDOM | Animal kingdom: NCERT revision | BIOLOGY
+## phyla | Basis of classification and phyla | quick,standard,deep
+list: Levels: cellular (sponges), tissue (coelenterates, ctenophores), organ (Platyhelminthes), organ system (others). ;; Symmetry: asymmetrical (most sponges), radial (coelenterates, ctenophores, adult echinoderms), bilateral (annelids, arthropods and others). ;; Diploblastic: coelenterates and ctenophores; triploblastic: Platyhelminthes to chordates. ;; Coelom: acoelomate (Platyhelminthes), pseudocoelomate (Aschelminthes), coelomate (annelids onwards). Metamerism: annelids, arthropods, chordates. ;; Porifera: canal system, ostia, spongocoel, choanocytes; sexes not separate. Examples: Sycon, Spongilla, Euspongia. ;; Coelenterata (Cnidaria): cnidoblasts; polyp and medusa (metagenesis in Obelia); Physalia, Adamsia, Pennatula, Gorgonia, Meandrina. ;; Ctenophora: comb plates; bioluminescence (Pleurobrachia, Ctenoplana). ;; Platyhelminthes: flame cells; Taenia, Fasciola; Planaria regenerates. ;; Aschelminthes: pseudocoelom; Ascaris, Wuchereria, Ancylostoma; separate sexes. ;; Annelida: nephridia; Nereis, Pheretima (earthworm), Hirudinaria (leech). ;; Arthropoda: largest phylum; jointed appendages, chitin exoskeleton; Malpighian tubules; Apis, Bombyx, Laccifer, Anopheles, Limulus (living fossil). ;; Mollusca: second largest; mantle, radula; Pila, Pinctada, Sepia, Loligo, Octopus. ;; Echinodermata: water vascular system, spiny skin; adults radial, larvae bilateral; Asterias, Echinus, Antedon, Cucumaria, Ophiura. ;; Hemichordata: Balanoglossus, Saccoglossus. ;; Chordata: notochord, dorsal hollow nerve cord, pharyngeal gill slits; Cyclostomata (Petromyzon), Chondrichthyes (cartilage; Scoliodon, Pristis, Trygon, Torpedo with electric organs), Osteichthyes (bone; air bladder; Labeo, Catla, Hippocampus), Amphibia (Rana, Bufo, Ichthyophis), Reptilia (Chelone, Testudo, Naja), Aves (feathers, pneumatic bones; Corvus, Columba), Mammalia (mammary glands, hair; Ornithorhynchus lays eggs, Macropus).
+mistake: Calling Planaria a nematode. :: Planaria is a flatworm (Platyhelminthes), known for regeneration.
+
+card: Collar cells of sponges :: choanocytes
+card: Stinging cells :: cnidoblasts (Coelenterata)
+card: Comb plates :: Ctenophora
+card: Flame cells :: Platyhelminthes
+card: Pseudocoelom :: Aschelminthes
+card: Nephridia :: Annelida
+card: Largest animal phylum :: Arthropoda
+card: Living fossil arthropod :: Limulus (king crab)
+card: Water vascular system :: Echinodermata
+card: Electric organ :: Torpedo (electric ray)
+card: Egg-laying mammal :: Ornithorhynchus (platypus)
+
+=== BANK BIO.C.ANIMAL_KINGDOM | learn-bio-animal-kingdom
+
+--- Q ak-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.AK.PHYLA | diag
+stem: Flame cells, which help in excretion and osmoregulation, are found in
+*A: Platyhelminthes
+B: Annelida :: Annelids have nephridia. :: BIO.AK.M.FEATURE
+C: Arthropoda :: Arthropods have Malpighian tubules or green glands. :: BIO.AK.M.FEATURE
+D: Coelenterata :: Coelenterates have no flame cells. :: BIO.AK.M.FEATURE
+hint: Flatworms.
+solution: Flame cells occur in flatworms such as Planaria.
+
+--- Q ak-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.AK.PHYLA | diag
+stem: The water vascular system is the characteristic feature of
+*A: Echinodermata
+B: Porifera :: Sponges have a canal system, not a water vascular system. :: BIO.AK.M.FEATURE
+C: Mollusca :: Molluscs have a mantle and radula. :: BIO.AK.M.FEATURE
+D: Annelida :: Annelids have a closed blood circulation. :: BIO.AK.M.FEATURE
+hint: Starfish use tube feet.
+solution: Echinoderms have a water vascular system for locomotion, feeding and respiration.
+
+--- Q ak-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.AK.PHYLA | diag
+stem: Animals with a body cavity not lined completely by mesoderm (a pseudocoelom) are
+*A: roundworms such as Ascaris
+B: flatworms such as Fasciola :: Flatworms are acoelomate. :: BIO.AK.M.FEATURE
+C: earthworms :: Earthworms are true coelomates. :: BIO.AK.M.FEATURE
+D: jellyfish :: Coelenterates are diploblastic and lack a coelom. :: BIO.AK.M.FEATURE
+hint: Aschelminthes.
+solution: Aschelminthes (roundworms) are pseudocoelomates.
+
+--- Q ak-004 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.AK.PHYLA
+stem: The largest phylum of the animal kingdom is
+*A: Arthropoda
+B: Mollusca :: Mollusca is the second largest. :: BIO.AK.M.FEATURE
+C: Chordata :: Chordata is much smaller. :: BIO.AK.M.FEATURE
+D: Annelida :: Annelida is smaller. :: BIO.AK.M.FEATURE
+hint: About two-thirds of named species.
+solution: Arthropoda includes over two-thirds of all named species.
+
+--- Q ak-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.AK.PHYLA | diag
+stem: Cnidoblasts, used for anchorage, defence and capturing prey, are characteristic of
+*A: Coelenterata
+B: Ctenophora :: Ctenophores have comb plates, not cnidoblasts. :: BIO.AK.M.FEATURE
+C: Porifera :: Sponges have choanocytes. :: BIO.AK.M.FEATURE
+D: Platyhelminthes :: Flatworms have flame cells. :: BIO.AK.M.FEATURE
+hint: Hydra and jellyfish.
+solution: Cnidarians (coelenterates) are named after their cnidoblasts.
+
+--- Q ak-006 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.AK.PHYLA
+stem: Which of these is an egg-laying mammal?
+*A: Ornithorhynchus
+B: Macropus :: Macropus (kangaroo) is a pouched mammal.
+C: Pteropus :: Pteropus (flying fox) is a placental bat.
+D: Balaenoptera :: Balaenoptera (blue whale) gives birth to young.
+hint: The platypus.
+solution: Ornithorhynchus (platypus) is oviparous.
+
+--- Q ak-007 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.AK.PHYLA
+stem: Bioluminescence is well marked in
+*A: ctenophores
+B: sponges :: Sponges are not noted for it. :: BIO.AK.M.FEATURE
+C: flatworms :: Flatworms are not noted for it. :: BIO.AK.M.FEATURE
+D: echinoderms :: Echinoderms are not the NCERT example. :: BIO.AK.M.FEATURE
+hint: Sea walnuts or comb jellies.
+solution: Ctenophores (Pleurobrachia, Ctenoplana) show bioluminescence.
+
+--- Q ak-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.AK.PHYLA
+stem: Torpedo, the electric ray, belongs to
+*A: Chondrichthyes
+B: Osteichthyes :: Torpedo has a cartilaginous skeleton.
+C: Cyclostomata :: Cyclostomes are jawless.
+D: Amphibia :: Torpedo is a fish.
+hint: Cartilaginous fish.
+solution: Torpedo is a cartilaginous fish (Chondrichthyes) with electric organs.
+
+--- Q ak-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.AK.PHYLA
+stem: Metagenesis, the alternation between polyp and medusa, is seen in
+*A: Obelia
+B: Hydra :: Hydra exists only as a polyp.
+C: Planaria :: Planaria is a flatworm.
+D: Spongilla :: Spongilla is a sponge.
+hint: A colonial coelenterate.
+solution: Obelia alternates between polyps (asexual) and medusae (sexual).
+
+--- Q ak-010 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.AK.PHYLA
+stem: Limulus, often called a living fossil, belongs to
+*A: Arthropoda
+B: Mollusca :: Limulus has jointed legs.
+C: Echinodermata :: Limulus has no water vascular system.
+D: Annelida :: Limulus is not segmented like annelids.
+hint: The king crab.
+solution: Limulus, the king crab, is an arthropod.

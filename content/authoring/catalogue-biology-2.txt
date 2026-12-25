@@ -1,0 +1,41 @@
+# Biology skills and misconceptions, part 2 (diversity, structure, plant physiology, reproduction, ecology).
+
+# ---------- The living world and biological classification
+@skill BIO.LW.TAXONOMY | BIO.C.LIVING_WORLD | Characteristics of life, taxonomy and nomenclature | learn-bio-living-world#taxonomy
+@misc BIO.LW.M.HIERARCHY | BIO.C.LIVING_WORLD | BIO.LW.TAXONOMY | Gets the taxonomic hierarchy order or naming rule wrong | Kingdom → phylum/division → class → order → family → genus → species. The genus starts with a capital letter, the species with a small letter. | learn-bio-living-world#taxonomy
+@skill BIO.BC.KINGDOMS | BIO.C.BIO_CLASSIFICATION | Five kingdoms: Monera, Protista, Fungi; viruses and lichens | learn-bio-classification#kingdoms
+@misc BIO.BC.M.GROUP | BIO.C.BIO_CLASSIFICATION | BIO.BC.KINGDOMS | Puts an organism in the wrong kingdom or group | Bacteria and cyanobacteria: Monera. Diatoms, dinoflagellates, euglenoids, slime moulds, protozoa: Protista. Yeast, Rhizopus, Penicillium, Agaricus: Fungi. Viruses fit no kingdom. | learn-bio-classification#kingdoms
+
+# ---------- Plant kingdom and animal kingdom
+@skill BIO.PK.GROUPS | BIO.C.PLANT_KINGDOM | Algae, bryophytes, pteridophytes, gymnosperms, angiosperms; life cycles | learn-bio-plant-kingdom#groups
+@misc BIO.PK.M.DOMINANT | BIO.C.PLANT_KINGDOM | BIO.PK.GROUPS | Gets the dominant phase of a plant group wrong | Bryophytes: gametophyte dominant. Pteridophytes, gymnosperms and angiosperms: sporophyte dominant. | learn-bio-plant-kingdom#groups
+@skill BIO.AK.PHYLA | BIO.C.ANIMAL_KINGDOM | Basis of classification and the animal phyla | learn-bio-animal-kingdom#phyla
+@misc BIO.AK.M.FEATURE | BIO.C.ANIMAL_KINGDOM | BIO.AK.PHYLA | Assigns a feature to the wrong phylum | Coelenterates: cnidoblasts, diploblastic. Platyhelminthes: flame cells, acoelomate. Aschelminthes: pseudocoelom. Annelida: metameric segments, nephridia. Arthropoda: jointed legs, largest phylum. Echinodermata: water vascular system. | learn-bio-animal-kingdom#phyla
+
+# ---------- Structure
+@skill BIO.MOR.PARTS | BIO.C.MORPHOLOGY | Root, stem, leaf, inflorescence, flower, fruit, families | learn-bio-morphology#parts
+@misc BIO.MOR.M.MODIFICATION | BIO.C.MORPHOLOGY | BIO.MOR.PARTS | Mistakes which organ a modification comes from | Potato tuber, ginger, onion bulb and Opuntia phylloclade are stems; sweet potato and carrot are roots; pea tendrils and cactus spines are leaves. | learn-bio-morphology#parts
+@skill BIO.ANA.TISSUES | BIO.C.ANATOMY | Plant tissues and the anatomy of dicots and monocots | learn-bio-anatomy#tissues
+@misc BIO.ANA.M.DICOT_MONOCOT | BIO.C.ANATOMY | BIO.ANA.TISSUES | Mixes up dicot and monocot anatomy | Dicot stem: vascular bundles in a ring, open (with cambium). Monocot stem: scattered, closed bundles with a sclerenchymatous sheath. Dicot root: 2–4 xylem bundles; monocot root: more than 6 (polyarch). | learn-bio-anatomy#tissues
+@skill BIO.AO.TISSUES | BIO.C.ANIMAL_ORG | Animal tissues and the frog | learn-bio-animal-org#tissues
+@misc BIO.AO.M.EPITHELIUM | BIO.C.ANIMAL_ORG | BIO.AO.TISSUES | Puts an epithelium or connective tissue in the wrong place | Squamous: blood vessel walls, air sacs. Cuboidal: ducts, PCT. Columnar: stomach and intestine lining. Ciliated: bronchioles, fallopian tubes. Cartilage, bone, blood are specialised connective tissues. | learn-bio-animal-org#tissues
+
+# ---------- Plant growth and development
+@skill BIO.PG.HORMONES | BIO.C.PLANT_GROWTH | Growth and plant growth regulators | learn-bio-plant-growth#regulators
+@misc BIO.PG.M.PGR | BIO.C.PLANT_GROWTH | BIO.PG.HORMONES | Assigns an effect to the wrong plant hormone | Auxin: apical dominance, rooting. Gibberellin: stem elongation, bolting, malting. Cytokinin: cell division, delays senescence. Ethylene: fruit ripening, a gas. ABA: stress hormone, stomatal closure, dormancy. | learn-bio-plant-growth#regulators
+
+# ---------- Reproduction
+@skill BIO.RP.POLLINATION | BIO.C.REPRO_PLANTS | Flower, gametophytes, pollination and double fertilisation | learn-bio-repro-plants#flower
+@misc BIO.RP.M.PLOIDY | BIO.C.REPRO_PLANTS | BIO.RP.POLLINATION | Gets the ploidy of a seed or embryo-sac part wrong | Embryo 2n; endosperm 3n (triple fusion); nucellus and integuments 2n (maternal); embryo sac 7-celled, 8-nucleate. | learn-bio-repro-plants#flower
+@skill BIO.RH.CONTRACEPTION | BIO.C.REPRO_HEALTH | Contraception, MTP, STIs and ART | learn-bio-repro-health#methods
+@misc BIO.RH.M.METHOD | BIO.C.REPRO_HEALTH | BIO.RH.CONTRACEPTION | Puts a contraceptive or ART method in the wrong category | Barrier: condoms, diaphragms. IUDs: Lippes loop (non-medicated), CuT (copper), LNG-20 (hormone). Surgical: vasectomy, tubectomy. ART: IVF-ET, ZIFT (up to 8 cells into tube), IUT (more than 8 cells), GIFT, ICSI, AI. | learn-bio-repro-health#methods
+
+# ---------- Microbes and ecology
+@skill BIO.MIC.USES | BIO.C.MICROBES | Microbes in food, industry, sewage, biogas, biocontrol, biofertilisers | learn-bio-microbes#uses
+@misc BIO.MIC.M.SOURCE | BIO.C.MICROBES | BIO.MIC.USES | Links a product to the wrong microbe | Lactobacillus: curd. Saccharomyces: bread, alcohol. Penicillium notatum: penicillin. Trichoderma: cyclosporin A. Monascus: statins. Aspergillus niger: citric acid. Streptococcus: streptokinase. Methanogens: biogas. | learn-bio-microbes#uses
+@skill BIO.ORG.POPULATION | BIO.C.ORGANISMS_POPULATIONS | Adaptations, population attributes, growth and interactions | learn-bio-populations#populations
+@misc BIO.ORG.M.INTERACTION | BIO.C.ORGANISMS_POPULATIONS | BIO.ORG.POPULATION | Names the wrong population interaction | Mutualism (+/+): lichens, mycorrhiza, fig and wasp. Commensalism (+/0): orchid on mango, barnacles on whale. Amensalism (−/0). Parasitism and predation (+/−). Competition (−/−). | learn-bio-populations#populations
+@skill BIO.ECO.FLOW | BIO.C.ECOSYSTEM | Productivity, decomposition, energy flow and pyramids | learn-bio-ecosystem#energy
+@misc BIO.ECO.M.PYRAMID | BIO.C.ECOSYSTEM | BIO.ECO.FLOW | Gets the shape or the 10% rule wrong | Energy pyramids are always upright; only about 10% passes to the next level. The biomass pyramid in the sea is inverted; the number pyramid of a tree is inverted. | learn-bio-ecosystem#energy
+@skill BIO.BD.CONSERVE | BIO.C.BIODIVERSITY | Patterns, loss and conservation of biodiversity | learn-bio-biodiversity#conservation
+@misc BIO.BD.M.INSITU | BIO.C.BIODIVERSITY | BIO.BD.CONSERVE | Confuses in situ and ex situ conservation | In situ: hotspots, national parks, sanctuaries, biosphere reserves, sacred groves. Ex situ: zoos, botanical gardens, seed banks, cryopreservation. | learn-bio-biodiversity#conservation

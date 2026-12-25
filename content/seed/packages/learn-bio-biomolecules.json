@@ -1,0 +1,974 @@
+{
+ "lesson": {
+  "id": "learn-bio-biomolecules",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.BIOMOLECULES",
+  "title": "Biomolecules: NCERT revision with every line that gets asked",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "How to revise this chapter",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn the building block and the bond for each class: sugars join by glycosidic bonds, amino acids by peptide bonds, nucleotides by phosphodiester bonds, and fatty acids attach to glycerol by ester bonds. Then learn enzymes as a story: how they lower activation energy, what changes their speed, and how they are classified."
+      }
+     ]
+    },
+    {
+     "id": "molecules",
+     "title": "Building blocks",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Chemical analysis: tissue ground in trichloroacetic acid gives an acid-soluble fraction (small molecules) and an acid-insoluble fraction (macromolecules: proteins, nucleic acids, polysaccharides, and lipids).",
+        "Lipids are not polymers (molecular mass under 800 Da); they are in the acid-insoluble fraction because membranes break into water-insoluble vesicles.",
+        "Amino acids: an amino group, a carboxyl group, a hydrogen and an R group on the α-carbon; glycine has R = H, alanine R = CH₃.",
+        "Amino acids are zwitterions; their structure changes with pH.",
+        "Fatty acids can be saturated (no double bonds) or unsaturated; lecithin is a phospholipid.",
+        "Nitrogen bases: adenine and guanine are purines; cytosine, uracil and thymine are pyrimidines.",
+        "Nucleoside = base + sugar; nucleotide = nucleoside + phosphate.",
+        "Cellulose (unbranched) holds no iodine; starch forms helices that hold iodine (blue colour). Glycogen is animal starch. Chitin is a complex polysaccharide of the insect exoskeleton."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling lipids polymers.",
+       "fix": "They are small molecules that only appear in the macromolecular fraction because membranes form vesicles."
+      }
+     ]
+    },
+    {
+     "id": "proteins",
+     "title": "Proteins",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Primary structure: the sequence of amino acids, from the N-terminal to the C-terminal end.",
+        "Secondary structure: the chain folds, for example into a right-handed α-helix.",
+        "Tertiary structure: the whole chain folds into a 3-D shape, needed for biological activity.",
+        "Quaternary structure: several subunits together; adult haemoglobin has 2 α and 2 β chains.",
+        "RuBisCO is the most abundant protein in the biosphere; collagen is the most abundant protein in animals."
+       ]
+      },
+      {
+       "type": "check",
+       "prompt": "How many subunits does adult human haemoglobin have?",
+       "answer": "Four: two α and two β."
+      }
+     ]
+    },
+    {
+     "id": "enzymes",
+     "title": "Enzymes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Almost all enzymes are proteins; some nucleic acids act as enzymes (ribozymes).",
+        "Enzymes lower the activation energy; they do not change the equilibrium.",
+        "The enzyme–substrate complex is short-lived.",
+        "Rate rises with temperature and pH up to an optimum; high temperature denatures enzymes; low temperature only inactivates them.",
+        "With rising substrate concentration the rate levels off at Vmax; Km is the substrate concentration at half Vmax.",
+        "Competitive inhibitor: resembles the substrate (malonate inhibits succinic dehydrogenase).",
+        "Six classes: oxidoreductases/dehydrogenases, transferases, hydrolases, lyases, isomerases, ligases.",
+        "Cofactors: prosthetic groups are tightly bound (haem in peroxidase and catalase); coenzymes are loosely bound (NAD, NADP, often from vitamins); metal ions such as zinc for carboxypeptidase.",
+        "Apoenzyme + cofactor = holoenzyme."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking enzymes shift the equilibrium.",
+       "fix": "They only speed up reaching it, by lowering activation energy."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Bond joining amino acids",
+     "back": "peptide bond"
+    },
+    {
+     "front": "Bond joining monosaccharides",
+     "back": "glycosidic bond"
+    },
+    {
+     "front": "Bond joining nucleotides",
+     "back": "phosphodiester bond"
+    },
+    {
+     "front": "Purines",
+     "back": "adenine and guanine"
+    },
+    {
+     "front": "Pyrimidines",
+     "back": "cytosine, thymine, uracil"
+    },
+    {
+     "front": "Most abundant protein in the biosphere",
+     "back": "RuBisCO"
+    },
+    {
+     "front": "Most abundant protein in animals",
+     "back": "collagen"
+    },
+    {
+     "front": "Competitive inhibition example",
+     "back": "malonate inhibits succinic dehydrogenase"
+    },
+    {
+     "front": "Prosthetic group of peroxidase and catalase",
+     "back": "haem"
+    },
+    {
+     "front": "Zinc is a cofactor for",
+     "back": "carboxypeptidase"
+    },
+    {
+     "front": "Apoenzyme + cofactor",
+     "back": "holoenzyme"
+    },
+    {
+     "front": "Km",
+     "back": "substrate concentration at half the maximum velocity"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "bm-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Lipids are found in the acid-insoluble fraction of a tissue extract because",
+   "options": [
+    {
+     "id": "A",
+     "text": "membranes break up into vesicles that are not water-soluble"
+    },
+    {
+     "id": "B",
+     "text": "they are large polymers",
+     "whyWrong": "Lipids are not polymers; their molecular mass is under 800 Da.",
+     "misconception": "BIO.BM.M.LIPID_POLYMER"
+    },
+    {
+     "id": "C",
+     "text": "they have molecular masses above 10,000 Da",
+     "whyWrong": "Lipids are small molecules.",
+     "misconception": "BIO.BM.M.LIPID_POLYMER"
+    },
+    {
+     "id": "D",
+     "text": "they are bound covalently to proteins",
+     "whyWrong": "The reason is the vesicles formed by membranes.",
+     "misconception": "BIO.BM.M.LIPID_POLYMER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Where are lipids found in a cell?"
+   ],
+   "solution": "Lipids are small molecules, but cell membranes break into water-insoluble vesicles during grinding, so they appear with the macromolecules.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BM.MACRO"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these is a purine?",
+   "options": [
+    {
+     "id": "A",
+     "text": "guanine"
+    },
+    {
+     "id": "B",
+     "text": "cytosine",
+     "whyWrong": "Cytosine is a pyrimidine."
+    },
+    {
+     "id": "C",
+     "text": "thymine",
+     "whyWrong": "Thymine is a pyrimidine."
+    },
+    {
+     "id": "D",
+     "text": "uracil",
+     "whyWrong": "Uracil is a pyrimidine."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Two purines: A and G."
+   ],
+   "solution": "Adenine and guanine are purines; cytosine, thymine and uracil are pyrimidines.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BM.MACRO"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A nucleotide consists of",
+   "options": [
+    {
+     "id": "A",
+     "text": "a nitrogen base, a pentose sugar and a phosphate"
+    },
+    {
+     "id": "B",
+     "text": "a nitrogen base and a pentose sugar only",
+     "whyWrong": "That is a nucleoside."
+    },
+    {
+     "id": "C",
+     "text": "a nitrogen base and a phosphate only",
+     "whyWrong": "A sugar is always present."
+    },
+    {
+     "id": "D",
+     "text": "an amino acid and a sugar",
+     "whyWrong": "Amino acids are not part of nucleotides."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Nucleoside + phosphate."
+   ],
+   "solution": "Nucleotide = base + sugar + phosphate; nucleoside = base + sugar.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BM.MACRO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The simplest amino acid, in which the R group is a hydrogen atom, is",
+   "options": [
+    {
+     "id": "A",
+     "text": "glycine"
+    },
+    {
+     "id": "B",
+     "text": "alanine",
+     "whyWrong": "Alanine has R = CH₃."
+    },
+    {
+     "id": "C",
+     "text": "serine",
+     "whyWrong": "Serine has R = CH₂OH."
+    },
+    {
+     "id": "D",
+     "text": "lysine",
+     "whyWrong": "Lysine has a long basic R group."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The smallest one."
+   ],
+   "solution": "In glycine R is H.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BM.MACRO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Starch gives a blue colour with iodine but cellulose does not, because",
+   "options": [
+    {
+     "id": "A",
+     "text": "starch forms helical secondary structures that hold iodine; cellulose is unbranched and cannot"
+    },
+    {
+     "id": "B",
+     "text": "cellulose is made of amino acids",
+     "whyWrong": "Cellulose is a polymer of glucose."
+    },
+    {
+     "id": "C",
+     "text": "starch is a protein",
+     "whyWrong": "Starch is a polysaccharide."
+    },
+    {
+     "id": "D",
+     "text": "cellulose dissolves in iodine solution",
+     "whyWrong": "Cellulose is insoluble; it simply cannot hold iodine."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Think of the shape of the chains."
+   ],
+   "solution": "Starch forms helices that trap I₂; cellulose, a straight unbranched polymer, cannot.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BM.MACRO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The exoskeleton of arthropods contains the complex polysaccharide",
+   "options": [
+    {
+     "id": "A",
+     "text": "chitin"
+    },
+    {
+     "id": "B",
+     "text": "cellulose",
+     "whyWrong": "Cellulose forms plant cell walls."
+    },
+    {
+     "id": "C",
+     "text": "glycogen",
+     "whyWrong": "Glycogen is a storage polysaccharide in animals."
+    },
+    {
+     "id": "D",
+     "text": "inulin",
+     "whyWrong": "Inulin is a polymer of fructose."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Also found in fungal cell walls."
+   ],
+   "solution": "Chitin is a complex polysaccharide found in the exoskeletons of arthropods.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BM.MACRO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The most abundant protein in the whole biosphere is",
+   "options": [
+    {
+     "id": "A",
+     "text": "RuBisCO"
+    },
+    {
+     "id": "B",
+     "text": "collagen",
+     "whyWrong": "Collagen is the most abundant protein in animals."
+    },
+    {
+     "id": "C",
+     "text": "haemoglobin",
+     "whyWrong": "Haemoglobin is abundant only in blood."
+    },
+    {
+     "id": "D",
+     "text": "insulin",
+     "whyWrong": "Insulin is a small hormone made in small amounts."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It fixes carbon dioxide in plants."
+   ],
+   "solution": "RuBisCO, the CO₂-fixing enzyme, is the most abundant protein in the biosphere.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BM.PROTEIN"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Adult human haemoglobin is made of",
+   "options": [
+    {
+     "id": "A",
+     "text": "two α and two β subunits"
+    },
+    {
+     "id": "B",
+     "text": "four α subunits",
+     "whyWrong": "It has two kinds of chain."
+    },
+    {
+     "id": "C",
+     "text": "one α and one β subunit",
+     "whyWrong": "It has four subunits."
+    },
+    {
+     "id": "D",
+     "text": "two α and two γ subunits",
+     "whyWrong": "γ chains are in fetal haemoglobin."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Quaternary structure."
+   ],
+   "solution": "Adult haemoglobin has four subunits: 2 α and 2 β.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BM.PROTEIN"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The sequence of amino acids in a protein is called its",
+   "options": [
+    {
+     "id": "A",
+     "text": "primary structure"
+    },
+    {
+     "id": "B",
+     "text": "secondary structure",
+     "whyWrong": "Secondary structure is the folding into helices or sheets."
+    },
+    {
+     "id": "C",
+     "text": "tertiary structure",
+     "whyWrong": "Tertiary structure is the overall 3-D folding."
+    },
+    {
+     "id": "D",
+     "text": "quaternary structure",
+     "whyWrong": "Quaternary structure is the arrangement of subunits."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The first level."
+   ],
+   "solution": "The primary structure is the order of amino acids, starting at the N-terminal amino acid.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BM.PROTEIN"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Enzymes speed up reactions by",
+   "options": [
+    {
+     "id": "A",
+     "text": "lowering the activation energy"
+    },
+    {
+     "id": "B",
+     "text": "raising the activation energy",
+     "whyWrong": "Raising it would slow the reaction."
+    },
+    {
+     "id": "C",
+     "text": "shifting the equilibrium towards the products",
+     "whyWrong": "Enzymes do not change the equilibrium."
+    },
+    {
+     "id": "D",
+     "text": "supplying energy to the substrate",
+     "whyWrong": "They lower the barrier; they do not add energy."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Think of the energy hill."
+   ],
+   "solution": "Enzymes lower the activation energy, so the reaction reaches equilibrium faster.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BM.ENZYME"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Malonate inhibits succinic dehydrogenase because it",
+   "options": [
+    {
+     "id": "A",
+     "text": "closely resembles succinate and competes for the active site"
+    },
+    {
+     "id": "B",
+     "text": "destroys the enzyme permanently",
+     "whyWrong": "It binds reversibly.",
+     "misconception": "BIO.BM.M.INHIBITION"
+    },
+    {
+     "id": "C",
+     "text": "binds at a site away from the active site",
+     "whyWrong": "It competes at the active site itself.",
+     "misconception": "BIO.BM.M.INHIBITION"
+    },
+    {
+     "id": "D",
+     "text": "changes the pH of the cell",
+     "whyWrong": "The effect is on the enzyme's active site.",
+     "misconception": "BIO.BM.M.INHIBITION"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Compare the structures of malonate and succinate."
+   ],
+   "solution": "Malonate is a competitive inhibitor: it resembles succinate and occupies the active site.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.BM.ENZYME"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Enzymes that catalyse the hydrolysis of ester, ether, peptide and glycosidic bonds belong to the class",
+   "options": [
+    {
+     "id": "A",
+     "text": "hydrolases"
+    },
+    {
+     "id": "B",
+     "text": "transferases",
+     "whyWrong": "Transferases move a group from one substrate to another.",
+     "misconception": "BIO.BM.M.ENZYME_CLASS"
+    },
+    {
+     "id": "C",
+     "text": "lyases",
+     "whyWrong": "Lyases remove groups by means other than hydrolysis, leaving double bonds.",
+     "misconception": "BIO.BM.M.ENZYME_CLASS"
+    },
+    {
+     "id": "D",
+     "text": "ligases",
+     "whyWrong": "Ligases join two compounds.",
+     "misconception": "BIO.BM.M.ENZYME_CLASS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The name tells you the reaction."
+   ],
+   "solution": "Hydrolases break bonds by adding water.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.BM.ENZYME"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Enzymes that join two compounds together, for example by C–O, C–S or C–N bonds, are",
+   "options": [
+    {
+     "id": "A",
+     "text": "ligases"
+    },
+    {
+     "id": "B",
+     "text": "lyases",
+     "whyWrong": "Lyases remove groups to form double bonds.",
+     "misconception": "BIO.BM.M.ENZYME_CLASS"
+    },
+    {
+     "id": "C",
+     "text": "isomerases",
+     "whyWrong": "Isomerases interconvert isomers.",
+     "misconception": "BIO.BM.M.ENZYME_CLASS"
+    },
+    {
+     "id": "D",
+     "text": "oxidoreductases",
+     "whyWrong": "Oxidoreductases catalyse redox reactions.",
+     "misconception": "BIO.BM.M.ENZYME_CLASS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Ligare means to bind."
+   ],
+   "solution": "Ligases catalyse the linking together of two compounds.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.BM.ENZYME"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Haem is the prosthetic group of the enzymes",
+   "options": [
+    {
+     "id": "A",
+     "text": "peroxidase and catalase"
+    },
+    {
+     "id": "B",
+     "text": "carboxypeptidase",
+     "whyWrong": "Carboxypeptidase needs zinc as a cofactor."
+    },
+    {
+     "id": "C",
+     "text": "amylase",
+     "whyWrong": "Amylase has no haem."
+    },
+    {
+     "id": "D",
+     "text": "RuBisCO",
+     "whyWrong": "RuBisCO has no haem group."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Both break down hydrogen peroxide."
+   ],
+   "solution": "Haem is the prosthetic group of peroxidase and catalase.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BM.ENZYME"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An enzyme kept at a very low temperature",
+   "options": [
+    {
+     "id": "A",
+     "text": "becomes temporarily inactive but recovers when warmed"
+    },
+    {
+     "id": "B",
+     "text": "is permanently denatured",
+     "whyWrong": "High temperature denatures enzymes; low temperature only inactivates them."
+    },
+    {
+     "id": "C",
+     "text": "works faster than at the optimum",
+     "whyWrong": "Activity is lower below the optimum."
+    },
+    {
+     "id": "D",
+     "text": "changes into a different enzyme",
+     "whyWrong": "Its structure is preserved."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Compare low and high temperature."
+   ],
+   "solution": "Low temperature preserves the enzyme in an inactive state; high temperature destroys it.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BM.ENZYME"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-016",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The coenzymes NAD and NADP contain the vitamin",
+   "options": [
+    {
+     "id": "A",
+     "text": "niacin"
+    },
+    {
+     "id": "B",
+     "text": "riboflavin",
+     "whyWrong": "Riboflavin is part of FAD and FMN."
+    },
+    {
+     "id": "C",
+     "text": "thiamine",
+     "whyWrong": "Thiamine is part of thiamine pyrophosphate."
+    },
+    {
+     "id": "D",
+     "text": "vitamin C",
+     "whyWrong": "Vitamin C is not part of these coenzymes."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Nicotinamide adenine dinucleotide."
+   ],
+   "solution": "NAD and NADP contain niacin (nicotinic acid).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BM.ENZYME"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-017",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An enzyme without its cofactor is called",
+   "options": [
+    {
+     "id": "A",
+     "text": "an apoenzyme"
+    },
+    {
+     "id": "B",
+     "text": "a holoenzyme",
+     "whyWrong": "The holoenzyme is the complete enzyme with its cofactor."
+    },
+    {
+     "id": "C",
+     "text": "a coenzyme",
+     "whyWrong": "A coenzyme is a kind of cofactor."
+    },
+    {
+     "id": "D",
+     "text": "a ribozyme",
+     "whyWrong": "A ribozyme is an RNA that acts as an enzyme."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Apo means apart."
+   ],
+   "solution": "Apoenzyme (protein part) + cofactor = holoenzyme.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BM.ENZYME"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bm-018",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Km of an enzyme is the substrate concentration at which",
+   "options": [
+    {
+     "id": "A",
+     "text": "the reaction rate is half its maximum value"
+    },
+    {
+     "id": "B",
+     "text": "the reaction rate is at its maximum",
+     "whyWrong": "The maximum rate is Vmax."
+    },
+    {
+     "id": "C",
+     "text": "the enzyme is fully denatured",
+     "whyWrong": "Km has nothing to do with denaturation."
+    },
+    {
+     "id": "D",
+     "text": "no product forms",
+     "whyWrong": "Km is defined by the reaction rate."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Michaelis constant."
+   ],
+   "solution": "Km is the substrate concentration giving half of Vmax.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BM.ENZYME"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

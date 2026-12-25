@@ -1,0 +1,137 @@
+# Neural control and coordination (NCERT Class 11, chapter 21). Revision and a checked question bank.
+
+=== LEARN learn-bio-neural | BIO.C.NEURAL | Neural control and coordination: NCERT revision | BIOLOGY
+## start | Ions and parts | quick,standard,deep
+p: Two things carry most of the marks here: the ion story of a nerve impulse (who is where at rest, who rushes in when it fires) and the job of each part of the brain. Learn both as short tables.
+
+## impulse | Neurons and the impulse | quick,standard,deep
+list: A neuron: cell body (with Nissl's granules), dendrites (carry impulses towards the cell body) and an axon (away from it). ;; Neurons can be multipolar (cerebral cortex), bipolar (retina) or unipolar (embryonic stage). ;; Myelinated axons have Schwann cells with gaps called nodes of Ranvier; the impulse jumps from node to node (saltatory conduction). ;; Resting potential: the membrane is more permeable to K⁺; the Na⁺/K⁺ pump moves 3 Na⁺ out and 2 K⁺ in; the inside is negative (polarised). ;; Stimulus: the membrane becomes freely permeable to Na⁺, Na⁺ rushes in and the inside becomes positive (depolarisation: the action potential). ;; At a chemical synapse, neurotransmitters such as acetylcholine are released from synaptic vesicles and bind receptors on the post-synaptic membrane. Electrical synapses are rare and faster.
+mistake: Saying K⁺ rushes in to cause the action potential. :: Na⁺ rushes in during depolarisation; K⁺ moves out during repolarisation.
+
+## brain | The human brain | quick,standard,deep
+list: The brain is protected by three meninges: dura mater (outer), arachnoid (middle) and pia mater (inner). ;; Forebrain: cerebrum (two hemispheres joined by the corpus callosum; grey cerebral cortex), thalamus (relay of sensory and motor signals), hypothalamus (body temperature, hunger, thirst; neurosecretory cells release hormones). ;; The limbic system (with amygdala and hippocampus) and hypothalamus regulate emotions, sexual behaviour and motivation. ;; Midbrain: corpora quadrigemina (four lobes). ;; Hindbrain: pons, cerebellum (very convoluted; maintains balance and posture) and medulla (respiration, heart, gastric secretions). ;; The brain stem = midbrain + pons + medulla. ;; The eye: retina has rods (dim light, rhodopsin) and cones (colour, bright light); the fovea has only cones; the blind spot has no photoreceptors. ;; The ear: the organ of Corti in the cochlea has hair cells for hearing; the vestibular apparatus (crista ampullaris and macula) maintains balance.
+mistake: Giving balance to the cerebrum. :: The cerebellum keeps balance; the cerebrum handles thinking, memory and voluntary actions.
+
+card: Carries impulses towards the cell body :: dendrites
+card: Saltatory conduction :: impulse jumps between nodes of Ranvier
+card: Na⁺/K⁺ pump :: 3 Na⁺ out, 2 K⁺ in
+card: Depolarisation :: Na⁺ rushes in; inside becomes positive
+card: Joins the two cerebral hemispheres :: corpus callosum
+card: Controls temperature, hunger and thirst :: hypothalamus
+card: Balance and posture :: cerebellum
+card: Breathing and heart centres :: medulla oblongata
+card: Brain stem :: midbrain + pons + medulla
+card: Innermost meninx :: pia mater
+card: Photopigment of rods :: rhodopsin
+card: Organ of hearing :: organ of Corti
+card: Point of no photoreceptors :: blind spot
+
+=== BANK BIO.C.NEURAL | learn-bio-neural
+
+--- Q neu-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.NEU.IMPULSE | diag
+stem: The action potential of a neuron begins when
+*A: Na⁺ ions rush into the axon, making the inside positive
+B: K⁺ ions rush into the axon :: K⁺ moves out, during repolarisation. :: BIO.NEU.M.IONS
+C: Na⁺ ions are pumped out :: Pumping out restores the resting state. :: BIO.NEU.M.IONS
+D: Cl⁻ ions leave the axon :: The rising phase is driven by Na⁺ entry. :: BIO.NEU.M.IONS
+hint: Depolarisation.
+solution: A stimulus opens the membrane to Na⁺, which rushes in and reverses the polarity.
+
+--- Q neu-002 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.NEU.IMPULSE | diag
+stem: The sodium–potassium pump moves
+*A: 3 Na⁺ out and 2 K⁺ in for each ATP
+B: 2 Na⁺ out and 3 K⁺ in :: The numbers are swapped. :: BIO.NEU.M.IONS
+C: 3 K⁺ out and 2 Na⁺ in :: Na⁺ is pumped out, K⁺ in. :: BIO.NEU.M.IONS
+D: equal numbers of Na⁺ and K⁺ :: It is unequal, which helps make the inside negative. :: BIO.NEU.M.IONS
+hint: More positive charge leaves than enters.
+solution: The pump sends 3 Na⁺ out and brings 2 K⁺ in.
+
+--- Q neu-003 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.NEU.IMPULSE
+stem: In a myelinated nerve fibre, impulses jump from one
+*A: node of Ranvier to the next
+B: Schwann cell nucleus to the next :: The impulse jumps at gaps between myelin, the nodes.
+C: synapse to the next :: Synapses are between neurons.
+D: dendrite to the next :: Dendrites receive impulses.
+hint: Saltatory conduction.
+solution: Saltatory conduction: the impulse jumps between nodes of Ranvier.
+
+--- Q neu-004 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.NEU.IMPULSE
+stem: Bipolar neurons are found in the
+*A: retina of the eye
+B: cerebral cortex :: The cortex has multipolar neurons.
+C: spinal cord motor neurons :: Motor neurons are multipolar.
+D: embryo only :: Unipolar neurons are found in the embryonic stage.
+hint: One axon and one dendrite.
+solution: Bipolar neurons occur in the retina.
+
+--- Q neu-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.NEU.IMPULSE
+stem: At a chemical synapse, the impulse crosses the synaptic cleft by means of
+*A: neurotransmitters such as acetylcholine
+B: direct flow of current :: That happens at rare electrical synapses.
+C: movement of Na⁺ across the cleft :: Ions move across membranes, not across the cleft.
+D: hormones carried in blood :: Hormones work over long distances.
+hint: Released from vesicles.
+solution: Neurotransmitters are released, cross the cleft and bind receptors on the post-synaptic membrane.
+
+--- Q neu-006 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.NEU.BRAIN | diag
+stem: The two cerebral hemispheres are connected by the
+*A: corpus callosum
+B: pons :: The pons is part of the hindbrain. :: BIO.NEU.M.BRAIN_PART
+C: corpora quadrigemina :: They are four lobes of the midbrain. :: BIO.NEU.M.BRAIN_PART
+D: thalamus :: The thalamus is a relay centre. :: BIO.NEU.M.BRAIN_PART
+hint: A band of nerve fibres.
+solution: The corpus callosum connects the two hemispheres.
+
+--- Q neu-007 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.NEU.BRAIN | diag
+stem: Body temperature, hunger and thirst are controlled by the
+*A: hypothalamus
+B: cerebellum :: The cerebellum controls balance. :: BIO.NEU.M.BRAIN_PART
+C: medulla :: The medulla controls breathing and heart rate. :: BIO.NEU.M.BRAIN_PART
+D: corpus callosum :: It only joins the hemispheres. :: BIO.NEU.M.BRAIN_PART
+hint: Below the thalamus.
+solution: The hypothalamus regulates temperature, hunger and thirst, and releases hypothalamic hormones.
+
+--- Q neu-008 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.NEU.BRAIN | diag
+stem: The part of the brain that maintains balance and posture is the
+*A: cerebellum
+B: cerebrum :: The cerebrum handles thought and voluntary action. :: BIO.NEU.M.BRAIN_PART
+C: hypothalamus :: The hypothalamus controls temperature and hunger. :: BIO.NEU.M.BRAIN_PART
+D: medulla :: The medulla controls breathing and heart rate. :: BIO.NEU.M.BRAIN_PART
+hint: The "little brain" in the hindbrain.
+solution: The cerebellum integrates information for balance and posture.
+
+--- Q neu-009 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.NEU.BRAIN
+stem: The brain stem consists of the
+*A: midbrain, pons and medulla
+B: cerebrum, cerebellum and pons :: The cerebrum and cerebellum are not part of the stem. :: BIO.NEU.M.BRAIN_PART
+C: thalamus and hypothalamus :: They are in the forebrain. :: BIO.NEU.M.BRAIN_PART
+D: medulla and spinal cord :: The spinal cord is not part of the brain. :: BIO.NEU.M.BRAIN_PART
+hint: Three parts linking the brain and spinal cord.
+solution: The brain stem is the midbrain, pons and medulla oblongata.
+
+--- Q neu-010 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.NEU.BRAIN
+stem: The innermost of the three meninges covering the brain is the
+*A: pia mater
+B: dura mater :: The dura is the outermost layer.
+C: arachnoid :: The arachnoid is the middle layer.
+D: corpus callosum :: That is not a membrane.
+hint: In contact with brain tissue.
+solution: From outside in: dura mater, arachnoid, pia mater.
+
+--- Q neu-011 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.NEU.BRAIN
+stem: The fovea of the retina is the point of sharpest vision because it
+*A: has only densely packed cones
+B: has only rods :: Rods work in dim light and are absent at the fovea.
+C: has no photoreceptors :: That is the blind spot.
+D: is where the optic nerve leaves :: That is the blind spot too.
+hint: Colour and detail.
+solution: The fovea is a thinned area with only cones, giving the greatest visual acuity.
+
+--- Q neu-012 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.NEU.BRAIN
+stem: The organ of Corti, which contains hair cells for hearing, is found in the
+*A: cochlea
+B: semicircular canals :: These sense rotation, for balance.
+C: middle ear :: The middle ear has the ossicles.
+D: Eustachian tube :: It equalises pressure across the eardrum.
+hint: The coiled part of the inner ear.
+solution: The organ of Corti sits on the basilar membrane in the cochlea.

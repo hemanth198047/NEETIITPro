@@ -1,0 +1,127 @@
+# Excretory products and their elimination (NCERT Class 11, chapter 19). Revision and a checked question bank.
+
+=== LEARN learn-bio-excretion | BIO.C.EXCRETION | Excretion: NCERT revision | BIOLOGY
+## start | Filter everything, take back what you need | quick,standard,deep
+p: The kidney filters a huge volume of plasma (about 180 L a day) and then takes back almost all of it: about 1.5 L leaves as urine. Learn which part of the nephron takes back what, and which hormone adjusts it.
+
+## nephron | Kidney and nephron | quick,standard,deep
+list: Ammonotelic (most bony fish, aquatic amphibians), ureotelic (mammals, terrestrial amphibians, marine fish), uricotelic (reptiles, birds, insects, land snails). ;; Excretory structures: protonephridia/flame cells (flatworms), nephridia (earthworm), Malpighian tubules (insects), antennal or green glands (prawn). ;; Each kidney has about one million nephrons. ;; A nephron: glomerulus + Bowman's capsule (Malpighian body), proximal convoluted tubule, Henle's loop, distal convoluted tubule, collecting duct. ;; Cortical nephrons have short loops; juxtamedullary nephrons have long loops. ;; GFR is about 125 mL per minute (180 L a day). ;; PCT reabsorbs nearly all nutrients and 70–80% of electrolytes and water. ;; Descending limb of Henle's loop: permeable to water, almost impermeable to electrolytes. Ascending limb: impermeable to water, transports electrolytes. ;; DCT and collecting duct: conditional reabsorption of Na⁺ and water; secretion of H⁺, K⁺ and NH₃ keeps the pH and ion balance.
+mistake: Saying the ascending limb reabsorbs water. :: It is impermeable to water; the descending limb takes back water.
+
+## regulation | Counter-current and hormones | quick,standard,deep
+list: The counter-current mechanism (Henle's loop and vasa recta) builds an osmotic gradient from 300 mOsmol/L in the cortex to about 1200 mOsmol/L in the inner medulla, using NaCl and urea. ;; ADH (vasopressin) from the posterior pituitary makes the DCT and collecting duct reabsorb more water; too little causes diabetes insipidus. ;; Fall in GFR activates JG cells to release renin: angiotensinogen → angiotensin I → angiotensin II, which raises blood pressure and stimulates aldosterone from the adrenal cortex (Na⁺ and water reabsorption). This is the RAAS. ;; ANF (atrial natriuretic factor) from the heart dilates vessels and lowers blood pressure, opposing RAAS. ;; Micturition is a reflex; an adult excretes 1–1.5 L of urine a day, with about 25–30 g of urea. ;; Other organs: lungs (CO₂), liver (bilirubin, cholesterol), skin (sweat, sebum). ;; Disorders: uraemia (urea builds up; treated by haemodialysis), renal calculi (kidney stones), glomerulonephritis.
+mistake: Thinking ADH removes more water. :: ADH saves water: it makes the tubules reabsorb more, so urine is concentrated.
+
+card: Ureotelic animals :: mammals, terrestrial amphibians, marine fish
+card: Uricotelic animals :: reptiles, birds, insects, land snails
+card: Excretory organs of insects :: Malpighian tubules
+card: GFR :: about 125 mL/min (180 L a day)
+card: Reabsorbs most of the filtrate :: PCT
+card: Descending limb of Henle's loop :: permeable to water only
+card: Ascending limb :: impermeable to water; reabsorbs electrolytes
+card: Medullary osmolarity :: up to about 1200 mOsmol/L
+card: ADH deficiency :: diabetes insipidus
+card: Renin is released by :: juxtaglomerular (JG) cells
+card: Heart hormone opposing RAAS :: ANF
+card: Treatment for uraemia :: haemodialysis
+
+=== BANK BIO.C.EXCRETION | learn-bio-excretion
+
+--- Q ex-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.EX.NEPHRON | diag
+stem: Birds and reptiles excrete nitrogen mainly as
+*A: uric acid
+B: urea :: Urea is excreted by mammals.
+C: ammonia :: Ammonia is excreted by most bony fish.
+D: creatinine :: Creatinine is a minor excretory product.
+hint: They save water.
+solution: Reptiles, birds, insects and land snails are uricotelic.
+
+--- Q ex-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.EX.NEPHRON
+stem: Malpighian tubules are the excretory organs of
+*A: insects such as cockroaches
+B: earthworms :: Earthworms have nephridia.
+C: flatworms :: Flatworms have flame cells.
+D: prawns :: Prawns have antennal (green) glands.
+hint: A Malpighian body is different; this is a tubule.
+solution: Most insects, including cockroaches, have Malpighian tubules.
+
+--- Q ex-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.EX.NEPHRON | diag
+stem: The part of the nephron that reabsorbs nearly all nutrients and 70–80% of electrolytes and water is the
+*A: proximal convoluted tubule
+B: ascending limb of Henle's loop :: It is impermeable to water. :: BIO.EX.M.SEGMENT
+C: distal convoluted tubule :: The DCT does conditional reabsorption. :: BIO.EX.M.SEGMENT
+D: collecting duct :: The collecting duct adjusts water under ADH. :: BIO.EX.M.SEGMENT
+hint: The first tubule after Bowman's capsule.
+solution: The PCT, with its brush-border epithelium, does most reabsorption.
+
+--- Q ex-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.EX.NEPHRON | diag
+stem: The descending limb of Henle's loop is
+*A: permeable to water but almost impermeable to electrolytes
+B: impermeable to water but permeable to electrolytes :: That describes the ascending limb. :: BIO.EX.M.SEGMENT
+C: impermeable to both :: Water leaves the descending limb. :: BIO.EX.M.SEGMENT
+D: the main site of glucose reabsorption :: Glucose is reabsorbed in the PCT. :: BIO.EX.M.SEGMENT
+hint: The filtrate becomes concentrated as it descends.
+solution: The descending limb lets water out; the ascending limb moves electrolytes but not water.
+
+--- Q ex-005 | SINGLE | d2 | 40s | APPLY | skills: BIO.EX.NEPHRON
+stem: The glomerular filtration rate of a healthy person is about
+*A: 125 mL per minute
+B: 1.5 L per minute :: 1.5 L is the daily urine output.
+C: 180 mL per minute :: 180 L is the daily filtrate.
+D: 12.5 mL per minute :: The figure is ten times larger.
+hint: About 180 litres a day.
+solution: GFR ≈ 125 mL/min, which is about 180 L per day.
+
+--- Q ex-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.EX.REGULATION | diag
+stem: A fall in glomerular blood flow activates the juxtaglomerular cells to release
+*A: renin
+B: ADH :: ADH comes from the posterior pituitary. :: BIO.EX.M.HORMONE
+C: ANF :: ANF comes from the atria of the heart. :: BIO.EX.M.HORMONE
+D: aldosterone :: Aldosterone comes from the adrenal cortex, later in the pathway. :: BIO.EX.M.HORMONE
+hint: The first step of RAAS.
+solution: JG cells release renin, which leads to angiotensin II and aldosterone.
+
+--- Q ex-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.EX.REGULATION | diag
+stem: ADH (vasopressin) acts on the kidney by
+*A: increasing water reabsorption from the DCT and collecting duct
+B: decreasing water reabsorption :: ADH saves water, making urine concentrated. :: BIO.EX.M.HORMONE
+C: increasing Na⁺ secretion :: Aldosterone governs Na⁺ reabsorption. :: BIO.EX.M.HORMONE
+D: raising the GFR directly :: Angiotensin II raises GFR; ADH acts on the tubules. :: BIO.EX.M.HORMONE
+hint: Antidiuretic means against urine flow.
+solution: ADH increases water reabsorption, preventing diuresis.
+
+--- Q ex-008 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.EX.REGULATION
+stem: A deficiency of ADH causes
+*A: diabetes insipidus
+B: diabetes mellitus :: That is due to a lack of insulin. :: BIO.EX.M.HORMONE
+C: uraemia :: Uraemia is the accumulation of urea in blood.
+D: glomerulonephritis :: That is inflammation of the glomeruli.
+hint: Large volumes of dilute urine.
+solution: Without ADH the kidney cannot concentrate urine: diabetes insipidus.
+
+--- Q ex-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.EX.REGULATION
+stem: The osmolarity of the interstitial fluid increases from the cortex to the inner medulla, from 300 to about
+*A: 1200 mOsmol/L
+B: 600 mOsmol/L :: The gradient goes higher.
+C: 300 mOsmol/L :: That is the cortical value.
+D: 3000 mOsmol/L :: The NCERT figure is 1200.
+hint: Four times the cortical value.
+solution: The counter-current mechanism builds a gradient from 300 to about 1200 mOsmol/L.
+
+--- Q ex-010 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.EX.REGULATION
+stem: Atrial natriuretic factor (ANF)
+*A: causes vasodilation and lowers blood pressure, opposing the renin–angiotensin mechanism
+B: raises blood pressure like angiotensin II :: ANF opposes RAAS. :: BIO.EX.M.HORMONE
+C: is secreted by the kidney :: ANF is secreted by the atrial walls of the heart. :: BIO.EX.M.HORMONE
+D: increases aldosterone secretion :: It acts as a check on RAAS. :: BIO.EX.M.HORMONE
+hint: It comes from the heart.
+solution: ANF from the atria dilates blood vessels and reduces blood pressure.
+
+--- Q ex-011 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.EX.REGULATION
+stem: In kidney failure, urea is removed from the blood by
+*A: haemodialysis
+B: lithotripsy :: Lithotripsy breaks up kidney stones.
+C: angioplasty :: Angioplasty opens blocked arteries.
+D: transfusion :: Transfusion replaces blood; it does not remove urea.
+hint: An artificial kidney.
+solution: Haemodialysis removes urea and other wastes from blood.

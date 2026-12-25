@@ -1,0 +1,92 @@
+# Ecosystem (NCERT Class 12, chapter 12). Revision and a checked question bank.
+
+=== LEARN learn-bio-ecosystem | BIO.C.ECOSYSTEM | Ecosystem: NCERT revision | BIOLOGY
+## energy | Productivity, decomposition and energy flow | quick,standard,deep
+list: Ecosystems have vertical layers: stratification (trees, shrubs, herbs and grasses). ;; Primary production: gross primary productivity (GPP) minus respiration losses (R) gives net primary productivity (NPP = GPP − R). The annual NPP of the whole biosphere is about 170 billion tons (dry weight) of organic matter; oceans give only about 55 billion tons despite covering about 70% of the surface. ;; Decomposition: fragmentation (by detritivores such as earthworms), leaching, catabolism, humification and mineralisation. Humus is dark, amorphous and resistant to decay. Decomposition is faster in warm, moist conditions; slower when detritus is rich in lignin and chitin. ;; Energy flow is one-way. Plants capture only 2–10% of photosynthetically active radiation (PAR, which is under 50% of incident solar radiation). ;; Food chains: grazing food chain (GFC) and detritus food chain (DFC); in terrestrial ecosystems more energy flows through the detritus food chain. ;; Ten per cent law (Lindeman): only about 10% of the energy passes from one trophic level to the next. ;; Pyramids: the pyramid of energy is always upright. The pyramid of biomass in the sea is inverted (small phytoplankton support larger fish). The pyramid of numbers for a tree with insects is inverted. ;; Standing crop is the mass of living material at a time. ;; Ecological succession: pioneer species on bare rock are lichens; in water, phytoplankton. The final stable community is the climax community. Hydrarch succession moves from water towards mesic conditions; xerarch from dry areas towards mesic conditions.
+mistake: Saying the pyramid of energy can be inverted. :: Energy is lost at every level, so the energy pyramid is always upright.
+
+card: NPP :: GPP − respiration
+card: Annual NPP of the biosphere :: about 170 billion tons (dry weight)
+card: Ocean share of NPP :: about 55 billion tons
+card: PAR captured by plants :: 2–10%
+card: Ten per cent law :: Lindeman
+card: Always upright pyramid :: energy
+card: Inverted biomass pyramid :: ocean (phytoplankton and fish)
+card: Pioneer species on bare rock :: lichens
+card: Final stable community :: climax community
+card: Fragmentation of detritus :: detritivores such as earthworms
+
+=== BANK BIO.C.ECOSYSTEM | learn-bio-ecosystem
+
+--- Q eco-001 | SINGLE | d1 | 30s | UNDERSTAND | skills: BIO.ECO.FLOW | diag
+stem: Which ecological pyramid is always upright?
+*A: pyramid of energy
+B: pyramid of biomass :: The biomass pyramid of the sea is inverted. :: BIO.ECO.M.PYRAMID
+C: pyramid of numbers :: A tree with many insects gives an inverted number pyramid. :: BIO.ECO.M.PYRAMID
+D: all three :: Only the energy pyramid is always upright. :: BIO.ECO.M.PYRAMID
+hint: Energy is lost at each level.
+solution: Energy decreases at each trophic level, so the energy pyramid can never be inverted.
+
+--- Q eco-002 | SINGLE | d2 | 40s | APPLY | skills: BIO.ECO.FLOW | diag
+stem: If producers in a food chain fix 10,000 J of energy, the energy available to the secondary consumers is about
+*A: 100 J
+B: 1000 J :: That is the primary consumers. :: BIO.ECO.M.PYRAMID
+C: 10 J :: That is the tertiary consumers. :: BIO.ECO.M.PYRAMID
+D: 5000 J :: Only about 10% passes on at each step. :: BIO.ECO.M.PYRAMID
+hint: 10% at each step.
+solution: 10,000 → 1000 (primary) → 100 J (secondary).
+calc: 10000*0.1*0.1 = 100
+
+--- Q eco-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.ECO.FLOW
+stem: Net primary productivity is
+*A: gross primary productivity minus respiration losses
+B: gross primary productivity plus respiration :: Respiration is a loss.
+C: the total solar energy falling on an area :: Only a small part is fixed.
+D: the energy at the top trophic level :: NPP is at the producer level.
+hint: What is left for consumers.
+solution: NPP = GPP − R.
+
+--- Q eco-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.ECO.FLOW
+stem: The pyramid of biomass in the sea is generally inverted because
+*A: the biomass of fish is greater than that of the phytoplankton at any one time
+B: phytoplankton store more energy than fish :: Energy is not the measure here. :: BIO.ECO.M.PYRAMID
+C: fish are producers :: Phytoplankton are the producers.
+D: the ten per cent law does not apply in the sea :: It does apply to energy. :: BIO.ECO.M.PYRAMID
+hint: Phytoplankton are small but multiply fast.
+solution: The standing crop of fish exceeds that of the fast-turning-over phytoplankton.
+
+--- Q eco-005 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.ECO.FLOW
+stem: The pioneer species in primary succession on bare rock are usually
+*A: lichens
+B: mosses :: Mosses come after lichens.
+C: grasses :: Grasses come later.
+D: trees :: Trees appear near the climax.
+hint: They secrete acids that break down rock.
+solution: Lichens are the pioneers on rock.
+
+--- Q eco-006 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.ECO.FLOW
+stem: Plants capture, as PAR, about what fraction of the light reaching them?
+*A: 2–10%
+B: about 50% :: PAR itself is under 50% of incident radiation; plants capture only 2–10% of PAR.
+C: about 90% :: Most light is not captured.
+D: 100% :: Much is reflected or not absorbed.
+hint: A small fraction supports all life.
+solution: Plants capture only 2–10% of PAR.
+
+--- Q eco-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.ECO.FLOW
+stem: Decomposition is slowest when the detritus is rich in
+*A: lignin and chitin
+B: nitrogen and water-soluble sugars :: These decompose quickly.
+C: warm, moist conditions :: Warmth and moisture speed decomposition.
+D: oxygen :: Oxygen speeds decomposition.
+hint: Tough materials.
+solution: Lignin- and chitin-rich detritus decomposes slowly.
+
+--- Q eco-008 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.ECO.FLOW
+stem: The annual net primary productivity of the whole biosphere is about
+*A: 170 billion tons of organic matter (dry weight)
+B: 55 billion tons :: That is the ocean's share.
+C: 17 billion tons :: The figure is ten times larger.
+D: 1700 billion tons :: The NCERT figure is 170 billion tons.
+hint: Oceans give about a third of it.
+solution: About 170 billion tons, of which oceans contribute about 55 billion.

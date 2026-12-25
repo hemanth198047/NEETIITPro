@@ -1,0 +1,140 @@
+# Evolution (NCERT Class 12, chapter 6). Revision and a checked question bank.
+
+=== LEARN learn-bio-evolution | BIO.C.EVOLUTION | Evolution: NCERT revision | BIOLOGY
+## start | Evidence, mechanism, our story | quick,standard,deep
+p: Learn evolution in three parts: the evidence (fossils, homologous and analogous organs, examples of natural selection), the mechanism (Darwin, mutation, Hardy–Weinberg and the factors that disturb it), and the human story in order.
+
+## evidence | Origin of life and evidence | quick,standard,deep
+list: The universe is about 20 billion years old; Earth about 4.5 billion years. ;; Oparin and Haldane proposed chemical evolution; Miller (1953) made amino acids from CH₄, H₂, NH₃ and water vapour at 800 °C with electric discharge. ;; Fossils in rock layers show life forms changing over time. ;; Homologous organs: same basic structure, different functions; divergent evolution (forelimbs of whale, bat, cheetah and human; thorn of Bougainvillea and tendril of Cucurbita). ;; Analogous organs: different structure, same function; convergent evolution (wings of butterfly and bird; eyes of octopus and mammals; flippers of penguin and dolphin; sweet potato root and potato stem). ;; Industrial melanism: in England after industrialisation, dark moths became more common because lichens died and tree trunks darkened; selection by predators. ;; Resistance of insects to pesticides and of microbes to antibiotics is evolution in our own time.
+mistake: Calling the wings of a bird and a butterfly homologous. :: They do the same job with different structures: analogous, convergent evolution.
+
+## mechanism | Mechanism | quick,standard,deep
+list: Darwin (voyage of HMS Beagle) and Wallace: natural selection acting on variation; fitness means reproductive fitness. ;; Lamarck proposed use and disuse of organs (the giraffe's neck), which is not accepted. ;; Hugo de Vries (evening primrose) proposed mutations as large, sudden variations (saltation). ;; Darwin's finches of the Galapagos and Australian marsupials show adaptive radiation; placental mammals and Australian marsupials together show convergent evolution. ;; Hardy–Weinberg: allele frequencies stay constant (p + q = 1, p² + 2pq + q² = 1) unless disturbed by gene migration (gene flow), genetic drift (founder effect), mutation, genetic recombination or natural selection. ;; Natural selection can be stabilising, directional or disruptive.
+example: Hardy–Weinberg :: In a population, 16% of people show a recessive trait. What fraction are heterozygous? :: q² = 0.16, so q = 0.4 and p = 0.6. || 2pq = 2 × 0.6 × 0.4. :: 0.48
+mistake: Taking 0.16 itself as q. :: 0.16 is q², the recessive phenotype; q is its square root, 0.4.
+
+## human | Human evolution | standard,deep
+list: About 15 million years ago: Dryopithecus and Ramapithecus (Ramapithecus more man-like). ;; About 2 million years ago: Australopithecines in East African grasslands, with stone weapons. ;; Homo habilis: first human-like being, brain 650–800 cc, did not eat meat. ;; Homo erectus (about 1.5 million years ago): brain about 900 cc, probably ate meat. ;; Neanderthal man (100,000–40,000 years ago): brain 1400 cc, buried the dead. ;; Homo sapiens arose in Africa; prehistoric cave art about 18,000 years ago; agriculture about 10,000 years ago.
+
+card: Homologous organs show :: divergent evolution
+card: Analogous organs show :: convergent evolution
+card: Thorn of Bougainvillea and tendril of Cucurbita :: homologous
+card: Eye of octopus and of mammals :: analogous
+card: Miller's experiment gas mixture :: CH₄, H₂, NH₃ and water vapour
+card: Mutation theory (evening primrose) :: Hugo de Vries
+card: Darwin's finches show :: adaptive radiation
+card: Hardy–Weinberg :: p² + 2pq + q² = 1
+card: Founder effect is a kind of :: genetic drift
+card: First human-like being :: Homo habilis (650–800 cc)
+card: Neanderthal brain size :: 1400 cc
+
+=== BANK BIO.C.EVOLUTION | learn-bio-evolution
+
+--- Q evo-001 | SINGLE | d1 | 30s | UNDERSTAND | skills: BIO.EVO.EVIDENCE | diag
+stem: The wings of a butterfly and of a bird are
+*A: analogous organs, showing convergent evolution
+B: homologous organs, showing divergent evolution :: Their structures differ; only their function is similar. :: BIO.EVO.M.HOMOLOGY
+C: vestigial organs :: Both wings are fully functional. :: BIO.EVO.M.HOMOLOGY
+D: homologous organs, showing convergent evolution :: Homology goes with divergent evolution. :: BIO.EVO.M.HOMOLOGY
+hint: Same job, different build.
+solution: Different structures doing the same job are analogous; they result from convergent evolution.
+
+--- Q evo-002 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.EVO.EVIDENCE | diag
+stem: The thorn of Bougainvillea and the tendril of Cucurbita are
+*A: homologous organs
+B: analogous organs :: Both are modified from the same structure (axillary branches). :: BIO.EVO.M.HOMOLOGY
+C: vestigial organs :: Both have clear functions. :: BIO.EVO.M.HOMOLOGY
+D: unrelated structures :: They share an origin. :: BIO.EVO.M.HOMOLOGY
+hint: Same origin, different uses.
+solution: They have the same origin but different functions: homologous.
+
+--- Q evo-003 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.EVO.EVIDENCE
+stem: In Miller's experiment, the gases sealed in the flask were
+*A: CH₄, H₂, NH₃ and water vapour
+B: O₂, N₂ and CO₂ :: The early atmosphere in the experiment had no free oxygen.
+C: CO₂ and water vapour only :: Methane, hydrogen and ammonia were used.
+D: O₂ and NH₃ :: Free oxygen was absent.
+hint: A reducing atmosphere.
+solution: Miller used methane, hydrogen, ammonia and water vapour with electric discharge and obtained amino acids.
+
+--- Q evo-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.EVO.EVIDENCE
+stem: After industrialisation in England, dark-winged moths became more common because
+*A: on darkened, lichen-free tree trunks they were less easily seen by predators
+B: smoke changed the moths' genes directly :: Selection acted on existing variation.
+C: white moths migrated away :: The change was due to predation.
+D: dark moths laid more eggs in polluted air :: Their advantage was camouflage.
+hint: Natural selection by birds.
+solution: Dark moths were camouflaged on soot-covered trunks; predators took more white moths.
+
+--- Q evo-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.EVO.MECHANISM | diag
+stem: Darwin's finches of the Galapagos Islands are an example of
+*A: adaptive radiation
+B: convergent evolution :: The finches diverged from one ancestor.
+C: industrial melanism :: That is the moth example.
+D: use and disuse of organs :: That was Lamarck's idea.
+hint: Many forms from one ancestor in one area.
+solution: One ancestral finch radiated into many forms with different beaks and diets.
+
+--- Q evo-006 | SINGLE | d2 | 40s | APPLY | skills: BIO.EVO.MECHANISM | diag
+stem: In a population in Hardy–Weinberg equilibrium, 16% show a recessive trait. The frequency of heterozygotes is
+*A: 0.48
+B: 0.16 :: 0.16 is q², the recessive homozygotes. :: BIO.EVO.M.HW
+C: 0.24 :: That is pq; heterozygotes are 2pq. :: BIO.EVO.M.HW
+D: 0.36 :: 0.36 is p², the dominant homozygotes. :: BIO.EVO.M.HW
+hint: q = √0.16.
+solution: q = 0.4, p = 0.6, 2pq = 0.48.
+calc: 2*0.6*0.4 = 0.48
+
+--- Q evo-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.EVO.MECHANISM
+stem: Which of these does NOT disturb Hardy–Weinberg equilibrium?
+*A: random mating in a large population
+B: gene migration :: Gene flow changes allele frequencies. :: BIO.EVO.M.HW
+C: genetic drift :: Drift changes frequencies by chance. :: BIO.EVO.M.HW
+D: natural selection :: Selection changes frequencies. :: BIO.EVO.M.HW
+hint: The equilibrium assumes it.
+solution: Random mating in a large population is an assumption of the equilibrium; the others disturb it.
+
+--- Q evo-008 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.EVO.MECHANISM
+stem: Hugo de Vries proposed the mutation theory from his work on
+*A: evening primrose
+B: garden pea :: Mendel worked on pea.
+C: Drosophila :: Morgan worked on Drosophila.
+D: finches :: Darwin studied finches.
+hint: Oenothera lamarckiana.
+solution: De Vries worked on evening primrose and proposed mutations (saltation) as the cause of evolution.
+
+--- Q evo-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.EVO.MECHANISM
+stem: When a small group separates from a population and its allele frequencies differ by chance, the effect is called
+*A: the founder effect, a form of genetic drift
+B: gene flow :: Gene flow is migration between populations.
+C: natural selection :: The change is by chance, not fitness.
+D: adaptive radiation :: That is diversification into many forms.
+hint: The founders are a chance sample.
+solution: The new population's allele frequencies differ by chance: the founder effect.
+
+--- Q evo-010 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.EVO.HUMAN | diag
+stem: The first human-like being, with a brain of 650–800 cc, was
+*A: Homo habilis
+B: Homo erectus :: Homo erectus had a brain of about 900 cc.
+C: Neanderthal man :: Neanderthals had about 1400 cc.
+D: Ramapithecus :: Ramapithecus was a primate about 15 million years ago.
+hint: Probably did not eat meat.
+solution: Homo habilis is called the first human-like being.
+
+--- Q evo-011 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.EVO.HUMAN
+stem: The Neanderthal man, who buried the dead, had a brain size of about
+*A: 1400 cc
+B: 900 cc :: That is Homo erectus.
+C: 650 cc :: That is Homo habilis.
+D: 2000 cc :: That is larger than modern humans.
+hint: Close to modern humans.
+solution: Neanderthals (100,000–40,000 years ago) had a brain of about 1400 cc.
+
+--- Q evo-012 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.EVO.MECHANISM
+stem: Australian marsupials and placental mammals that look alike (such as the marsupial mole and the placental mole) show
+*A: convergent evolution
+B: divergent evolution only :: Their similarity arose separately in two groups.
+C: industrial melanism :: That is about moth colour.
+D: Lamarckism :: That is an older idea about use and disuse.
+hint: Similar forms from different ancestors.
+solution: Similar habitats selected similar forms in unrelated groups: convergent evolution.

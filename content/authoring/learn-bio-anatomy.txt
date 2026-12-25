@@ -1,0 +1,101 @@
+# Anatomy of flowering plants (NCERT Class 11, chapter 6). Revision and a checked question bank.
+
+=== LEARN learn-bio-anatomy | BIO.C.ANATOMY | Anatomy of flowering plants: NCERT revision | BIOLOGY
+## tissues | Tissues and internal structure | quick,standard,deep
+list: Meristems: apical (root and shoot tips), intercalary (at the base of leaves and internodes in grasses), lateral (vascular cambium and cork cambium). ;; Simple permanent tissues: parenchyma (thin walls), collenchyma (thickened at corners with cellulose, hemicellulose and pectin; in dicot hypodermis, not in monocots), sclerenchyma (lignified; fibres and sclereids, as in the pulp of guava and pear). ;; Xylem: tracheids, vessels (absent in gymnosperms), xylem fibres and xylem parenchyma; protoxylem (first formed) and metaxylem. Stems are endarch (protoxylem towards the centre); roots are exarch. ;; Phloem: sieve tubes, companion cells, phloem parenchyma, fibres (bast). Gymnosperms have albuminous cells and sieve cells instead. ;; Vascular bundles: radial (roots), conjoint (stems and leaves); open (with cambium, dicot stems) or closed (monocots). ;; Dicot root: 2–4 xylem bundles; monocot root: more than 6 (polyarch), large pith. The pericycle gives lateral roots and cambium. Endodermis has Casparian strips of suberin. ;; Dicot stem: vascular bundles in a ring; monocot stem: scattered bundles with a sclerenchymatous sheath and water cavities. ;; Dicot (dorsiventral) leaf: palisade and spongy mesophyll; monocot (isobilateral) leaf: undifferentiated mesophyll and bulliform cells that roll the leaf in water stress. ;; Stomata: kidney-shaped guard cells in dicots, dumb-bell-shaped in grasses. ;; Secondary growth: vascular cambium makes secondary xylem (inwards) and phloem (outwards); spring wood (early wood, light, wide vessels) and autumn wood (late wood, dark, narrow) form annual rings. Heartwood is dark and dead; sapwood is light and conducts water. Cork cambium (phellogen) makes cork (phellem) outside and phelloderm inside; together they are the periderm. Bark is all tissue outside the vascular cambium. Lenticels allow gas exchange.
+mistake: Calling monocot stem bundles open. :: Monocot stem bundles have no cambium: they are closed and scattered.
+
+card: Intercalary meristem :: base of internodes in grasses
+card: Collenchyma thickening :: cellulose, hemicellulose and pectin at the corners
+card: Vessels are absent in :: gymnosperms
+card: Stems are :: endarch (protoxylem towards the pith)
+card: Roots are :: exarch
+card: Casparian strips :: suberin in the endodermis
+card: Monocot root xylem bundles :: more than six (polyarch)
+card: Bulliform cells :: roll grass leaves during water stress
+card: Dumb-bell-shaped guard cells :: grasses
+card: Heartwood :: dark, dead, non-conducting
+card: Periderm :: phellem + phellogen + phelloderm
+
+=== BANK BIO.C.ANATOMY | learn-bio-anatomy
+
+--- Q ana-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.ANA.TISSUES | diag
+stem: In a monocot stem, the vascular bundles are
+*A: scattered and closed, each with a sclerenchymatous sheath
+B: arranged in a ring and open :: That describes a dicot stem. :: BIO.ANA.M.DICOT_MONOCOT
+C: radial :: Radial bundles occur in roots. :: BIO.ANA.M.DICOT_MONOCOT
+D: scattered and open :: Monocot bundles have no cambium, so they are closed. :: BIO.ANA.M.DICOT_MONOCOT
+hint: No secondary growth in most monocots.
+solution: Monocot stem bundles are scattered, conjoint, closed and sheathed in sclerenchyma.
+
+--- Q ana-002 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.ANA.TISSUES | diag
+stem: A root section shows more than six xylem bundles and a large pith. It is most likely a
+*A: monocot root
+B: dicot root :: Dicot roots usually have 2–4 xylem bundles and little pith. :: BIO.ANA.M.DICOT_MONOCOT
+C: dicot stem :: Stems have conjoint bundles, not radial ones. :: BIO.ANA.M.DICOT_MONOCOT
+D: monocot stem :: Stems have scattered conjoint bundles. :: BIO.ANA.M.DICOT_MONOCOT
+hint: Polyarch.
+solution: Monocot roots are polyarch with a large, well-developed pith.
+
+--- Q ana-003 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.ANA.TISSUES
+stem: Vessels are absent in the xylem of
+*A: gymnosperms
+B: angiosperms :: Vessels are characteristic of angiosperms.
+C: dicot stems :: Dicot stems have vessels.
+D: monocot roots :: Monocot roots have vessels.
+hint: Pinus, Cycas.
+solution: Gymnosperms lack vessels; they conduct through tracheids.
+
+--- Q ana-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.ANA.TISSUES
+stem: Casparian strips in the endodermis are made of
+*A: suberin
+B: lignin :: Lignin thickens xylem walls.
+C: cutin :: Cutin forms the cuticle.
+D: pectin :: Pectin is found in the middle lamella and collenchyma.
+hint: A waxy, water-impermeable substance.
+solution: The radial and inner tangential walls of endodermal cells have suberin: Casparian strips.
+
+--- Q ana-005 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.ANA.TISSUES
+stem: Bulliform cells, which make grass leaves roll inwards during water stress, are found in
+*A: the upper epidermis of monocot leaves
+B: dicot stems :: They are in grass leaves.
+C: the endodermis of roots :: The endodermis has Casparian strips.
+D: the lower epidermis of dicot leaves :: They are a monocot leaf feature.
+hint: Large, empty, colourless cells.
+solution: Bulliform cells in the adaxial epidermis of grass leaves lose turgor and roll the leaf.
+
+--- Q ana-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.ANA.TISSUES
+stem: In stems the protoxylem lies towards the centre (pith). This arrangement is called
+*A: endarch
+B: exarch :: Exarch is the root arrangement.
+C: mesarch :: Mesarch has protoxylem in the middle of the bundle.
+D: polyarch :: Polyarch refers to many xylem bundles.
+hint: "Endo" = inside.
+solution: Stems are endarch; roots are exarch.
+
+--- Q ana-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.ANA.TISSUES
+stem: Spring wood (early wood), compared with autumn wood, has
+*A: lighter colour, lower density and vessels with wider cavities
+B: darker colour and higher density :: That describes autumn wood.
+C: no vessels :: Spring wood has many vessels.
+D: only phloem cells :: Wood is secondary xylem.
+hint: The cambium is very active in spring.
+solution: Spring wood is light, less dense, with wide vessels; autumn wood is dark and dense.
+
+--- Q ana-008 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.ANA.TISSUES
+stem: The periderm consists of
+*A: phellem, phellogen and phelloderm
+B: xylem, phloem and cambium :: These are vascular tissues.
+C: epidermis, cortex and pith :: These are primary tissues.
+D: sapwood and heartwood :: These are parts of wood.
+hint: Cork, cork cambium and secondary cortex.
+solution: Phellem (cork), phellogen (cork cambium) and phelloderm (secondary cortex) together make the periderm.
+
+--- Q ana-009 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.ANA.TISSUES
+stem: The pulp of guava and pear owes its gritty texture to
+*A: sclereids
+B: collenchyma :: Collenchyma gives flexible support.
+C: parenchyma :: Parenchyma is soft.
+D: tracheids :: Tracheids are xylem elements.
+hint: A type of sclerenchyma.
+solution: Sclereids (stone cells) occur in the pulp of guava and pear.

@@ -1,0 +1,128 @@
+# Locomotion and movement (NCERT Class 11, chapter 20). Revision and a checked question bank.
+
+=== LEARN learn-bio-locomotion | BIO.C.LOCOMOTION | Locomotion and movement: NCERT revision | BIOLOGY
+## start | Filaments slide, bones count | quick,standard,deep
+p: Two topics carry the marks: the sliding filament theory (what shortens and what stays the same) and the skeleton (bone counts and joints). Learn the sarcomere as a picture and the skeleton as numbers.
+
+## muscle | Muscle | quick,standard,deep
+list: Movement types: amoeboid (macrophages, leucocytes), ciliary (trachea, oviduct), muscular. ;; Skeletal muscle is striated and voluntary; visceral is smooth and involuntary; cardiac is striated, branched and involuntary. ;; A muscle fibre is a syncytium; its plasma membrane is the sarcolemma, its ER the sarcoplasmic reticulum (stores Ca²⁺). ;; The sarcomere is the unit between two Z lines. Light I band has only actin; dark A band has myosin; the H zone is the central part of the A band without overlap; the M line is at the centre. ;; Actin (thin) filament: F-actin with tropomyosin and troponin; myosin (thick) filament: meromyosin with a head (heavy meromyosin, an ATPase) and tail. ;; Contraction: a nerve signal releases acetylcholine; Ca²⁺ from the sarcoplasmic reticulum binds troponin, uncovering actin's sites; myosin heads bind, pull and release using ATP. ;; During contraction the I band and H zone shorten while the A band stays the same. ;; Red fibres have much myoglobin and many mitochondria (aerobic); white fibres have little myoglobin (anaerobic, lactic acid).
+mistake: Saying the A band shortens in contraction. :: The A band, the length of the myosin filaments, stays the same; the I band shortens.
+
+## skeleton | Skeleton and joints | quick,standard,deep
+list: The human skeleton has 206 bones: axial 80 and appendicular 126. ;; Skull 22 bones: cranial 8 and facial 14; plus the hyoid and 3 ear ossicles on each side (malleus, incus, stapes). ;; Vertebral column: 26 bones in the adult (from 33 vertebrae): cervical 7, thoracic 12, lumbar 5, sacral (1 fused), coccygeal (1 fused). ;; Ribs: 12 pairs; the first 7 pairs are true ribs (attached to the sternum), 8th–10th are false (vertebrochondral), 11th and 12th are floating. ;; Each limb has 30 bones. ;; Pectoral girdle: clavicle and scapula (glenoid cavity); pelvic girdle: two coxal bones (ilium, ischium, pubis) with the acetabulum. ;; Joints: fibrous (skull sutures, immovable), cartilaginous (between vertebrae, limited movement), synovial (freely movable: ball and socket in shoulder and hip, hinge in knee, pivot between atlas and axis, gliding between carpals, saddle between carpal and metacarpal of thumb). ;; Disorders: myasthenia gravis (autoimmune, neuromuscular junction), muscular dystrophy (genetic), tetany (low Ca²⁺), arthritis, osteoporosis (less bone mass, low oestrogen), gout (uric acid crystals in joints).
+
+card: Unit of contraction :: sarcomere (Z line to Z line)
+card: I band contains :: actin only
+card: Band that stays the same length in contraction :: A band
+card: Calcium for contraction is stored in :: sarcoplasmic reticulum
+card: Ca²⁺ binds :: troponin
+card: Total bones in adult humans :: 206 (axial 80, appendicular 126)
+card: Skull bones :: 22 (8 cranial, 14 facial)
+card: Cervical vertebrae :: 7
+card: Floating ribs :: 11th and 12th pairs
+card: Pivot joint :: between atlas and axis
+card: Saddle joint :: carpal–metacarpal of the thumb
+card: Myasthenia gravis :: autoimmune disorder of the neuromuscular junction
+card: Gout :: uric acid crystals in joints
+
+=== BANK BIO.C.LOCOMOTION | learn-bio-locomotion
+
+--- Q loc-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.LOC.MUSCLE | diag
+stem: During the contraction of a skeletal muscle,
+*A: the I band shortens but the A band stays the same
+B: the A band shortens but the I band stays the same :: The A band is the length of myosin; it does not change. :: BIO.LOC.M.BANDS
+C: both A and I bands lengthen :: The sarcomere shortens. :: BIO.LOC.M.BANDS
+D: the actin filaments themselves shorten :: Filaments slide; they do not shorten. :: BIO.LOC.M.BANDS
+hint: Sliding filaments.
+solution: Actin slides over myosin; the I band and H zone shorten, the A band does not change.
+
+--- Q loc-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.LOC.MUSCLE | diag
+stem: The light (I) band of a sarcomere contains
+*A: actin only
+B: myosin only :: Myosin is in the A band. :: BIO.LOC.M.BANDS
+C: both actin and myosin throughout :: The I band has no myosin. :: BIO.LOC.M.BANDS
+D: neither actin nor myosin :: The I band is made of thin filaments. :: BIO.LOC.M.BANDS
+hint: Isotropic band.
+solution: The I band has only thin (actin) filaments.
+
+--- Q loc-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.LOC.MUSCLE | diag
+stem: In muscle contraction, calcium ions released from the sarcoplasmic reticulum bind to
+*A: troponin, exposing the binding sites on actin
+B: myosin heads, making them break down ATP :: Ca²⁺ binds troponin on the thin filament.
+C: tropomyosin, which then binds myosin :: Tropomyosin moves when troponin binds Ca²⁺.
+D: acetylcholine :: Acetylcholine acts at the neuromuscular junction.
+hint: A regulatory protein on the thin filament.
+solution: Ca²⁺ binds troponin, the masking tropomyosin shifts, and myosin heads can bind actin.
+
+--- Q loc-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.LOC.MUSCLE
+stem: Red muscle fibres differ from white fibres in having
+*A: more myoglobin and more mitochondria
+B: less myoglobin :: Myoglobin gives the red colour.
+C: no mitochondria :: Red fibres are aerobic and full of mitochondria.
+D: only anaerobic respiration :: White fibres depend more on anaerobic respiration.
+hint: The red pigment stores oxygen.
+solution: Red fibres have high myoglobin and many mitochondria for aerobic work.
+
+--- Q loc-005 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.LOC.MUSCLE
+stem: The head of the myosin molecule
+*A: has ATPase activity and binds actin
+B: binds calcium ions :: Troponin binds Ca²⁺.
+C: is made of F-actin :: Actin forms the thin filament.
+D: forms the Z line :: Z lines anchor thin filaments.
+hint: Heavy meromyosin.
+solution: The myosin head (heavy meromyosin) is an ATPase with an actin-binding site.
+
+--- Q loc-006 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.LOC.SKELETON | diag
+stem: The adult human skull has
+*A: 22 bones: 8 cranial and 14 facial
+B: 22 bones: 14 cranial and 8 facial :: The numbers are swapped. :: BIO.LOC.M.BONE_COUNT
+C: 8 bones in all :: 8 is the cranial count only. :: BIO.LOC.M.BONE_COUNT
+D: 29 bones in all :: 29 includes the hyoid and ear ossicles. :: BIO.LOC.M.BONE_COUNT
+hint: More bones in the face than the cranium.
+solution: The skull has 22 bones: 8 cranial and 14 facial.
+
+--- Q loc-007 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.LOC.SKELETON | diag
+stem: The number of cervical vertebrae in humans is
+*A: 7
+B: 12 :: 12 are thoracic vertebrae. :: BIO.LOC.M.BONE_COUNT
+C: 5 :: 5 are lumbar vertebrae. :: BIO.LOC.M.BONE_COUNT
+D: 33 :: 33 is the total number of vertebrae formed. :: BIO.LOC.M.BONE_COUNT
+hint: Almost all mammals have the same number.
+solution: There are 7 cervical vertebrae.
+
+--- Q loc-008 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.LOC.SKELETON
+stem: Floating ribs are the
+*A: 11th and 12th pairs, not joined ventrally
+B: first 7 pairs :: Those are true ribs, attached to the sternum. :: BIO.LOC.M.BONE_COUNT
+C: 8th, 9th and 10th pairs :: Those are false (vertebrochondral) ribs. :: BIO.LOC.M.BONE_COUNT
+D: all 12 pairs :: Only the last two pairs float. :: BIO.LOC.M.BONE_COUNT
+hint: Free at the front.
+solution: The 11th and 12th pairs are not connected ventrally: floating ribs.
+
+--- Q loc-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.LOC.SKELETON
+stem: The joint between the atlas and the axis is a
+*A: pivot joint
+B: ball and socket joint :: Ball and socket joints are at the shoulder and hip.
+C: hinge joint :: The knee is a hinge joint.
+D: saddle joint :: The thumb's carpal–metacarpal joint is a saddle joint.
+hint: It lets the head turn.
+solution: The atlanto-axial joint is a pivot joint.
+
+--- Q loc-010 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.LOC.SKELETON
+stem: Myasthenia gravis is
+*A: an autoimmune disorder affecting the neuromuscular junction
+B: inflammation of the joints :: That is arthritis.
+C: a deposit of uric acid crystals in joints :: That is gout.
+D: a genetic degeneration of skeletal muscle :: That is muscular dystrophy.
+hint: Fatigue, weakness and paralysis of skeletal muscle.
+solution: In myasthenia gravis the immune system attacks the neuromuscular junction.
+
+--- Q loc-011 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.LOC.SKELETON
+stem: The appendicular skeleton of humans has
+*A: 126 bones
+B: 80 bones :: 80 is the axial skeleton. :: BIO.LOC.M.BONE_COUNT
+C: 206 bones :: 206 is the whole skeleton. :: BIO.LOC.M.BONE_COUNT
+D: 120 bones :: 120 is the four limbs alone; add the 4 pectoral and 2 pelvic girdle bones. :: BIO.LOC.M.BONE_COUNT
+hint: Limbs plus girdles.
+solution: Four limbs × 30 = 120 bones, plus 4 pectoral-girdle and 2 pelvic-girdle bones: 126.
+calc: 4*30 + 4 + 2 = 126

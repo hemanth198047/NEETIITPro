@@ -1,5 +1,527 @@
 [
  {
+  "code": "BIO.LW.M.HIERARCHY",
+  "concept": "BIO.C.LIVING_WORLD",
+  "skill": "BIO.LW.TAXONOMY",
+  "title": "Gets the taxonomic hierarchy order or naming rule wrong",
+  "fix": "Kingdom → phylum/division → class → order → family → genus → species. The genus starts with a capital letter, the species with a small letter.",
+  "lesson": "learn-bio-living-world",
+  "section": "taxonomy"
+ },
+ {
+  "code": "BIO.BC.M.GROUP",
+  "concept": "BIO.C.BIO_CLASSIFICATION",
+  "skill": "BIO.BC.KINGDOMS",
+  "title": "Puts an organism in the wrong kingdom or group",
+  "fix": "Bacteria and cyanobacteria: Monera. Diatoms, dinoflagellates, euglenoids, slime moulds, protozoa: Protista. Yeast, Rhizopus, Penicillium, Agaricus: Fungi. Viruses fit no kingdom.",
+  "lesson": "learn-bio-classification",
+  "section": "kingdoms"
+ },
+ {
+  "code": "BIO.PK.M.DOMINANT",
+  "concept": "BIO.C.PLANT_KINGDOM",
+  "skill": "BIO.PK.GROUPS",
+  "title": "Gets the dominant phase of a plant group wrong",
+  "fix": "Bryophytes: gametophyte dominant. Pteridophytes, gymnosperms and angiosperms: sporophyte dominant.",
+  "lesson": "learn-bio-plant-kingdom",
+  "section": "groups"
+ },
+ {
+  "code": "BIO.AK.M.FEATURE",
+  "concept": "BIO.C.ANIMAL_KINGDOM",
+  "skill": "BIO.AK.PHYLA",
+  "title": "Assigns a feature to the wrong phylum",
+  "fix": "Coelenterates: cnidoblasts, diploblastic. Platyhelminthes: flame cells, acoelomate. Aschelminthes: pseudocoelom. Annelida: metameric segments, nephridia. Arthropoda: jointed legs, largest phylum. Echinodermata: water vascular system.",
+  "lesson": "learn-bio-animal-kingdom",
+  "section": "phyla"
+ },
+ {
+  "code": "BIO.MOR.M.MODIFICATION",
+  "concept": "BIO.C.MORPHOLOGY",
+  "skill": "BIO.MOR.PARTS",
+  "title": "Mistakes which organ a modification comes from",
+  "fix": "Potato tuber, ginger, onion bulb and Opuntia phylloclade are stems; sweet potato and carrot are roots; pea tendrils and cactus spines are leaves.",
+  "lesson": "learn-bio-morphology",
+  "section": "parts"
+ },
+ {
+  "code": "BIO.ANA.M.DICOT_MONOCOT",
+  "concept": "BIO.C.ANATOMY",
+  "skill": "BIO.ANA.TISSUES",
+  "title": "Mixes up dicot and monocot anatomy",
+  "fix": "Dicot stem: vascular bundles in a ring, open (with cambium). Monocot stem: scattered, closed bundles with a sclerenchymatous sheath. Dicot root: 2–4 xylem bundles; monocot root: more than 6 (polyarch).",
+  "lesson": "learn-bio-anatomy",
+  "section": "tissues"
+ },
+ {
+  "code": "BIO.AO.M.EPITHELIUM",
+  "concept": "BIO.C.ANIMAL_ORG",
+  "skill": "BIO.AO.TISSUES",
+  "title": "Puts an epithelium or connective tissue in the wrong place",
+  "fix": "Squamous: blood vessel walls, air sacs. Cuboidal: ducts, PCT. Columnar: stomach and intestine lining. Ciliated: bronchioles, fallopian tubes. Cartilage, bone, blood are specialised connective tissues.",
+  "lesson": "learn-bio-animal-org",
+  "section": "tissues"
+ },
+ {
+  "code": "BIO.PG.M.PGR",
+  "concept": "BIO.C.PLANT_GROWTH",
+  "skill": "BIO.PG.HORMONES",
+  "title": "Assigns an effect to the wrong plant hormone",
+  "fix": "Auxin: apical dominance, rooting. Gibberellin: stem elongation, bolting, malting. Cytokinin: cell division, delays senescence. Ethylene: fruit ripening, a gas. ABA: stress hormone, stomatal closure, dormancy.",
+  "lesson": "learn-bio-plant-growth",
+  "section": "regulators"
+ },
+ {
+  "code": "BIO.RP.M.PLOIDY",
+  "concept": "BIO.C.REPRO_PLANTS",
+  "skill": "BIO.RP.POLLINATION",
+  "title": "Gets the ploidy of a seed or embryo-sac part wrong",
+  "fix": "Embryo 2n; endosperm 3n (triple fusion); nucellus and integuments 2n (maternal); embryo sac 7-celled, 8-nucleate.",
+  "lesson": "learn-bio-repro-plants",
+  "section": "flower"
+ },
+ {
+  "code": "BIO.RH.M.METHOD",
+  "concept": "BIO.C.REPRO_HEALTH",
+  "skill": "BIO.RH.CONTRACEPTION",
+  "title": "Puts a contraceptive or ART method in the wrong category",
+  "fix": "Barrier: condoms, diaphragms. IUDs: Lippes loop (non-medicated), CuT (copper), LNG-20 (hormone). Surgical: vasectomy, tubectomy. ART: IVF-ET, ZIFT (up to 8 cells into tube), IUT (more than 8 cells), GIFT, ICSI, AI.",
+  "lesson": "learn-bio-repro-health",
+  "section": "methods"
+ },
+ {
+  "code": "BIO.MIC.M.SOURCE",
+  "concept": "BIO.C.MICROBES",
+  "skill": "BIO.MIC.USES",
+  "title": "Links a product to the wrong microbe",
+  "fix": "Lactobacillus: curd. Saccharomyces: bread, alcohol. Penicillium notatum: penicillin. Trichoderma: cyclosporin A. Monascus: statins. Aspergillus niger: citric acid. Streptococcus: streptokinase. Methanogens: biogas.",
+  "lesson": "learn-bio-microbes",
+  "section": "uses"
+ },
+ {
+  "code": "BIO.ORG.M.INTERACTION",
+  "concept": "BIO.C.ORGANISMS_POPULATIONS",
+  "skill": "BIO.ORG.POPULATION",
+  "title": "Names the wrong population interaction",
+  "fix": "Mutualism (+/+): lichens, mycorrhiza, fig and wasp. Commensalism (+/0): orchid on mango, barnacles on whale. Amensalism (−/0). Parasitism and predation (+/−). Competition (−/−).",
+  "lesson": "learn-bio-populations",
+  "section": "populations"
+ },
+ {
+  "code": "BIO.ECO.M.PYRAMID",
+  "concept": "BIO.C.ECOSYSTEM",
+  "skill": "BIO.ECO.FLOW",
+  "title": "Gets the shape or the 10% rule wrong",
+  "fix": "Energy pyramids are always upright; only about 10% passes to the next level. The biomass pyramid in the sea is inverted; the number pyramid of a tree is inverted.",
+  "lesson": "learn-bio-ecosystem",
+  "section": "energy"
+ },
+ {
+  "code": "BIO.BD.M.INSITU",
+  "concept": "BIO.C.BIODIVERSITY",
+  "skill": "BIO.BD.CONSERVE",
+  "title": "Confuses in situ and ex situ conservation",
+  "fix": "In situ: hotspots, national parks, sanctuaries, biosphere reserves, sacred groves. Ex situ: zoos, botanical gardens, seed banks, cryopreservation.",
+  "lesson": "learn-bio-biodiversity",
+  "section": "conservation"
+ },
+ {
+  "code": "BIO.CELL.M.RIBOSOME_TYPE",
+  "concept": "BIO.C.CELL",
+  "skill": "BIO.CELL.ORGANELLES",
+  "title": "Mixes up 70S and 80S ribosomes",
+  "fix": "Prokaryotes have 70S ribosomes (50S + 30S); eukaryotic cytoplasm has 80S (60S + 40S). Mitochondria and chloroplasts have their own 70S ribosomes.",
+  "lesson": "learn-bio-cell",
+  "section": "organelles"
+ },
+ {
+  "code": "BIO.CELL.M.MEMBRANE_BOUND",
+  "concept": "BIO.C.CELL",
+  "skill": "BIO.CELL.THEORY",
+  "title": "Thinks prokaryotes have membrane-bound organelles",
+  "fix": "Prokaryotes have no nucleus and no membrane-bound organelles; ribosomes are not membrane-bound, and mesosomes are infoldings of the plasma membrane.",
+  "lesson": "learn-bio-cell",
+  "section": "prokaryotes"
+ },
+ {
+  "code": "BIO.CELL.M.ORGANELLE_ROLE",
+  "concept": "BIO.C.CELL",
+  "skill": "BIO.CELL.ORGANELLES",
+  "title": "Assigns a function to the wrong organelle",
+  "fix": "RER makes proteins; SER makes lipids and steroids; Golgi packages and makes glycoproteins and glycolipids; lysosomes digest; mitochondria make ATP.",
+  "lesson": "learn-bio-cell",
+  "section": "organelles"
+ },
+ {
+  "code": "BIO.CELL.M.CENTROMERE_POSITION",
+  "concept": "BIO.C.CELL",
+  "skill": "BIO.CELL.NUCLEUS",
+  "title": "Mixes up the chromosome types by centromere position",
+  "fix": "Metacentric: middle. Sub-metacentric: slightly off-centre. Acrocentric: very near one end. Telocentric: at the tip.",
+  "lesson": "learn-bio-cell",
+  "section": "nucleus"
+ },
+ {
+  "code": "BIO.BM.M.LIPID_POLYMER",
+  "concept": "BIO.C.BIOMOLECULES",
+  "skill": "BIO.BM.MACRO",
+  "title": "Calls lipids polymers or thinks they appear in the acid-soluble fraction for the wrong reason",
+  "fix": "Lipids are not polymers (molecular mass below 800 Da); they appear in the acid-insoluble fraction only because membranes break into vesicles.",
+  "lesson": "learn-bio-biomolecules",
+  "section": "molecules"
+ },
+ {
+  "code": "BIO.BM.M.INHIBITION",
+  "concept": "BIO.C.BIOMOLECULES",
+  "skill": "BIO.BM.ENZYME",
+  "title": "Confuses competitive inhibition with other kinds",
+  "fix": "A competitive inhibitor resembles the substrate and competes for the active site (malonate inhibits succinic dehydrogenase).",
+  "lesson": "learn-bio-biomolecules",
+  "section": "enzymes"
+ },
+ {
+  "code": "BIO.BM.M.ENZYME_CLASS",
+  "concept": "BIO.C.BIOMOLECULES",
+  "skill": "BIO.BM.ENZYME",
+  "title": "Puts an enzyme in the wrong class",
+  "fix": "Oxidoreductases, transferases, hydrolases, lyases, isomerases, ligases: name by the reaction, not by the substrate.",
+  "lesson": "learn-bio-biomolecules",
+  "section": "enzymes"
+ },
+ {
+  "code": "BIO.CC.M.DNA_VS_CHROMOSOME",
+  "concept": "BIO.C.CELL_CYCLE",
+  "skill": "BIO.CC.PHASES",
+  "title": "Thinks chromosome number doubles in S phase",
+  "fix": "S phase doubles the DNA (2C to 4C) but the chromosome number stays 2n; each chromosome now has two chromatids.",
+  "lesson": "learn-bio-cell-cycle",
+  "section": "cycle"
+ },
+ {
+  "code": "BIO.CC.M.PROPHASE_ORDER",
+  "concept": "BIO.C.CELL_CYCLE",
+  "skill": "BIO.CC.MEIOSIS",
+  "title": "Gets the order or events of prophase I wrong",
+  "fix": "Leptotene, zygotene (synapsis), pachytene (crossing over), diplotene (chiasmata), diakinesis (terminalisation).",
+  "lesson": "learn-bio-cell-cycle",
+  "section": "meiosis"
+ },
+ {
+  "code": "BIO.CC.M.REDUCTION_WHEN",
+  "concept": "BIO.C.CELL_CYCLE",
+  "skill": "BIO.CC.MEIOSIS",
+  "title": "Thinks the chromosome number halves in meiosis II",
+  "fix": "The number halves in meiosis I (homologues separate); meiosis II separates sister chromatids, like mitosis.",
+  "lesson": "learn-bio-cell-cycle",
+  "section": "meiosis"
+ },
+ {
+  "code": "BIO.HR.M.PLOIDY",
+  "concept": "BIO.C.HUMAN_REPRO",
+  "skill": "BIO.HR.GAMETO",
+  "title": "Gets the ploidy of a gametogenic cell wrong",
+  "fix": "Spermatogonia and primary spermatocytes/oocytes are 2n; secondary spermatocytes/oocytes, spermatids, sperms and ova are n.",
+  "lesson": "learn-bio-human-repro",
+  "section": "gametogenesis"
+ },
+ {
+  "code": "BIO.HR.M.HORMONE_ROLE",
+  "concept": "BIO.C.HUMAN_REPRO",
+  "skill": "BIO.HR.CYCLE",
+  "title": "Assigns a reproductive hormone the wrong source or role",
+  "fix": "LH surge causes ovulation; the corpus luteum secretes progesterone; Leydig cells make androgens under LH; Sertoli cells respond to FSH; hCG, hPL and relaxin come from the placenta (relaxin also from the ovary).",
+  "lesson": "learn-bio-human-repro",
+  "section": "cycle"
+ },
+ {
+  "code": "BIO.HR.M.SITE",
+  "concept": "BIO.C.HUMAN_REPRO",
+  "skill": "BIO.HR.PREGNANCY",
+  "title": "Puts fertilisation or implantation in the wrong place",
+  "fix": "Fertilisation happens in the ampullary region of the fallopian tube; the blastocyst implants in the endometrium of the uterus.",
+  "lesson": "learn-bio-human-repro",
+  "section": "pregnancy"
+ },
+ {
+  "code": "BIO.INH.M.RATIO",
+  "concept": "BIO.C.INHERITANCE",
+  "skill": "BIO.INH.MENDEL",
+  "title": "Mixes up phenotypic and genotypic ratios",
+  "fix": "Monohybrid F₂: phenotype 3 : 1, genotype 1 : 2 : 1. Dihybrid F₂: phenotype 9 : 3 : 3 : 1. Test cross of a heterozygote: 1 : 1.",
+  "lesson": "learn-bio-inheritance",
+  "section": "mendel"
+ },
+ {
+  "code": "BIO.INH.M.CODOM_INCOMPLETE",
+  "concept": "BIO.C.INHERITANCE",
+  "skill": "BIO.INH.DEVIATIONS",
+  "title": "Confuses co-dominance with incomplete dominance",
+  "fix": "Incomplete dominance blends (pink snapdragon, F₂ 1 : 2 : 1 for both ratios); co-dominance shows both (AB blood group).",
+  "lesson": "learn-bio-inheritance",
+  "section": "beyond"
+ },
+ {
+  "code": "BIO.INH.M.SEX_LINKED",
+  "concept": "BIO.C.INHERITANCE",
+  "skill": "BIO.INH.DISORDERS",
+  "title": "Gets the pattern of X-linked recessive inheritance wrong",
+  "fix": "X-linked recessive traits (haemophilia, colour blindness) appear more in males and pass from carrier mothers to sons; a father never passes them to his son.",
+  "lesson": "learn-bio-inheritance",
+  "section": "disorders"
+ },
+ {
+  "code": "BIO.INH.M.SEX_SYSTEM",
+  "concept": "BIO.C.INHERITANCE",
+  "skill": "BIO.INH.LINKAGE",
+  "title": "Mixes up the sex-determination systems",
+  "fix": "XO: grasshopper (male XO). XY: humans, Drosophila. ZW: birds (female ZW, heterogametic). Haplodiploid: honeybee (males haploid).",
+  "lesson": "learn-bio-inheritance",
+  "section": "chromosomes"
+ },
+ {
+  "code": "BIO.MOL.M.CHARGAFF",
+  "concept": "BIO.C.MOLECULAR_BASIS",
+  "skill": "BIO.MOL.DNA",
+  "title": "Misapplies Chargaff's rule",
+  "fix": "In double-stranded DNA A = T and G = C, so A + G = T + C; if A is 20%, T is 20% and G = C = 30% each.",
+  "lesson": "learn-bio-molecular",
+  "section": "dna"
+ },
+ {
+  "code": "BIO.MOL.M.SEMICONS",
+  "concept": "BIO.C.MOLECULAR_BASIS",
+  "skill": "BIO.MOL.REPLICATION",
+  "title": "Gets the Meselson–Stahl result wrong",
+  "fix": "Replication is semi-conservative: after one generation in ¹⁴N all DNA is hybrid; after two, half hybrid and half light.",
+  "lesson": "learn-bio-molecular",
+  "section": "replication"
+ },
+ {
+  "code": "BIO.MOL.M.POLYMERASE",
+  "concept": "BIO.C.MOLECULAR_BASIS",
+  "skill": "BIO.MOL.EXPRESSION",
+  "title": "Assigns the wrong RNA polymerase or direction",
+  "fix": "Eukaryotes: RNA pol I makes rRNAs (28S, 18S, 5.8S), II makes hnRNA (mRNA precursor), III makes tRNA, 5S rRNA and snRNA. Polymerases build only 5′ → 3′.",
+  "lesson": "learn-bio-molecular",
+  "section": "expression"
+ },
+ {
+  "code": "BIO.MOL.M.OPERON",
+  "concept": "BIO.C.MOLECULAR_BASIS",
+  "skill": "BIO.MOL.REGULATION",
+  "title": "Mixes up the parts of the lac operon",
+  "fix": "The i gene makes the repressor; lactose (allolactose) is the inducer that inactivates it; z, y, a code for β-galactosidase, permease and transacetylase.",
+  "lesson": "learn-bio-molecular",
+  "section": "regulation"
+ },
+ {
+  "code": "BIO.PS.M.PATHWAY",
+  "concept": "BIO.C.PHOTOSYNTHESIS",
+  "skill": "BIO.PS.DARK",
+  "title": "Mixes up the C3 and C4 pathways",
+  "fix": "C3: first product 3-PGA, RuBisCO in mesophyll. C4: first product OAA (4C) formed by PEP carboxylase in mesophyll; Calvin cycle in bundle sheath (Kranz anatomy); no photorespiration.",
+  "lesson": "learn-bio-photosynthesis",
+  "section": "calvin"
+ },
+ {
+  "code": "BIO.PS.M.SPLITTING",
+  "concept": "BIO.C.PHOTOSYNTHESIS",
+  "skill": "BIO.PS.LIGHT",
+  "title": "Puts water splitting or ATP/NADPH formation in the wrong place",
+  "fix": "Water splits at PS II (on the lumen side), releasing O₂; NADPH forms after PS I on the stroma side; ATP forms as protons flow out of the lumen through ATP synthase.",
+  "lesson": "learn-bio-photosynthesis",
+  "section": "light"
+ },
+ {
+  "code": "BIO.RS.M.LOCATION",
+  "concept": "BIO.C.RESPIRATION",
+  "skill": "BIO.RS.AEROBIC",
+  "title": "Puts a stage of respiration in the wrong part of the cell",
+  "fix": "Glycolysis: cytoplasm. Link reaction and Krebs cycle: mitochondrial matrix. ETS: inner mitochondrial membrane.",
+  "lesson": "learn-bio-respiration",
+  "section": "aerobic"
+ },
+ {
+  "code": "BIO.RS.M.RQ",
+  "concept": "BIO.C.RESPIRATION",
+  "skill": "BIO.RS.AEROBIC",
+  "title": "Gets respiratory quotients wrong",
+  "fix": "RQ = CO₂ evolved / O₂ used: carbohydrates 1, fats less than 1 (tripalmitin about 0.7), proteins about 0.9, anaerobic respiration infinite.",
+  "lesson": "learn-bio-respiration",
+  "section": "aerobic"
+ },
+ {
+  "code": "BIO.BR.M.VOLUMES",
+  "concept": "BIO.C.BREATHING",
+  "skill": "BIO.BR.MECHANISM",
+  "title": "Adds the wrong lung volumes for a capacity",
+  "fix": "Vital capacity = ERV + TV + IRV; total lung capacity = VC + RV; functional residual capacity = ERV + RV; inspiratory capacity = TV + IRV.",
+  "lesson": "learn-bio-breathing",
+  "section": "mechanism"
+ },
+ {
+  "code": "BIO.BR.M.CO2_TRANSPORT",
+  "concept": "BIO.C.BREATHING",
+  "skill": "BIO.BR.TRANSPORT",
+  "title": "Gets the share of each form of CO₂ transport wrong",
+  "fix": "About 70% as bicarbonate, 20–25% as carbamino-haemoglobin, about 7% dissolved in plasma.",
+  "lesson": "learn-bio-breathing",
+  "section": "transport"
+ },
+ {
+  "code": "BIO.CIRC.M.ECG",
+  "concept": "BIO.C.CIRCULATION",
+  "skill": "BIO.CIRC.HEART",
+  "title": "Mixes up the ECG waves",
+  "fix": "P wave: atrial depolarisation. QRS: ventricular depolarisation. T wave: ventricular repolarisation.",
+  "lesson": "learn-bio-circulation",
+  "section": "heart"
+ },
+ {
+  "code": "BIO.CIRC.M.DONOR",
+  "concept": "BIO.C.CIRCULATION",
+  "skill": "BIO.CIRC.BLOOD",
+  "title": "Gets universal donor and recipient the wrong way round",
+  "fix": "O has no antigens on its cells: universal donor. AB has no anti-A or anti-B antibodies: universal recipient.",
+  "lesson": "learn-bio-circulation",
+  "section": "blood"
+ },
+ {
+  "code": "BIO.EX.M.SEGMENT",
+  "concept": "BIO.C.EXCRETION",
+  "skill": "BIO.EX.NEPHRON",
+  "title": "Assigns a function to the wrong part of the nephron",
+  "fix": "PCT reabsorbs most (70–80%) of the filtrate; the descending limb is permeable to water only; the ascending limb to electrolytes only; DCT and collecting duct adjust water and ions.",
+  "lesson": "learn-bio-excretion",
+  "section": "nephron"
+ },
+ {
+  "code": "BIO.EX.M.HORMONE",
+  "concept": "BIO.C.EXCRETION",
+  "skill": "BIO.EX.REGULATION",
+  "title": "Mixes up ADH, aldosterone, renin and ANF",
+  "fix": "ADH saves water; renin (from JGA) leads to angiotensin II and aldosterone, which saves Na⁺ and water; ANF from the heart opposes this.",
+  "lesson": "learn-bio-excretion",
+  "section": "regulation"
+ },
+ {
+  "code": "BIO.NEU.M.IONS",
+  "concept": "BIO.C.NEURAL",
+  "skill": "BIO.NEU.IMPULSE",
+  "title": "Gets the ions of the resting and action potential wrong",
+  "fix": "At rest the inside is negative: high K⁺ inside, high Na⁺ outside (Na⁺/K⁺ pump moves 3 Na⁺ out, 2 K⁺ in). Depolarisation: Na⁺ rushes in.",
+  "lesson": "learn-bio-neural",
+  "section": "impulse"
+ },
+ {
+  "code": "BIO.NEU.M.BRAIN_PART",
+  "concept": "BIO.C.NEURAL",
+  "skill": "BIO.NEU.BRAIN",
+  "title": "Assigns a function to the wrong part of the brain",
+  "fix": "Hypothalamus: temperature, hunger, thirst, hormones. Cerebellum: balance and coordination. Medulla: breathing, heart rate, swallowing. Corpus callosum joins the two hemispheres.",
+  "lesson": "learn-bio-neural",
+  "section": "brain"
+ },
+ {
+  "code": "BIO.HOR.M.SOURCE",
+  "concept": "BIO.C.CHEMICAL_COORD",
+  "skill": "BIO.HOR.GLANDS",
+  "title": "Assigns a hormone to the wrong gland",
+  "fix": "Posterior pituitary stores oxytocin and ADH made by the hypothalamus; anterior pituitary makes GH, PRL, TSH, ACTH, LH, FSH; adrenal medulla makes adrenaline; adrenal cortex makes cortisol and aldosterone; α cells glucagon, β cells insulin.",
+  "lesson": "learn-bio-hormones",
+  "section": "glands"
+ },
+ {
+  "code": "BIO.HOR.M.DISORDER",
+  "concept": "BIO.C.CHEMICAL_COORD",
+  "skill": "BIO.HOR.ACTION",
+  "title": "Links a disorder to the wrong hormone",
+  "fix": "Too little GH in childhood: dwarfism; too much: gigantism (acromegaly in adults). Hypothyroidism in pregnancy: cretinism. Hyperthyroidism: exophthalmic goitre (Graves'). Low adrenal cortex: Addison's disease.",
+  "lesson": "learn-bio-hormones",
+  "section": "action"
+ },
+ {
+  "code": "BIO.LOC.M.BANDS",
+  "concept": "BIO.C.LOCOMOTION",
+  "skill": "BIO.LOC.MUSCLE",
+  "title": "Mixes up the bands of a sarcomere and what shortens",
+  "fix": "I band (actin only) shortens; A band (myosin length) stays the same; H zone shrinks. The sarcomere runs from Z line to Z line.",
+  "lesson": "learn-bio-locomotion",
+  "section": "muscle"
+ },
+ {
+  "code": "BIO.LOC.M.BONE_COUNT",
+  "concept": "BIO.C.LOCOMOTION",
+  "skill": "BIO.LOC.SKELETON",
+  "title": "Gets a bone count wrong",
+  "fix": "206 bones: skull 22 (cranial 8, facial 14), 33 vertebrae, 12 pairs of ribs (7 true, 3 false, 2 floating), each limb 30 bones.",
+  "lesson": "learn-bio-locomotion",
+  "section": "skeleton"
+ },
+ {
+  "code": "BIO.EVO.M.HOMOLOGY",
+  "concept": "BIO.C.EVOLUTION",
+  "skill": "BIO.EVO.EVIDENCE",
+  "title": "Mixes up homologous and analogous organs",
+  "fix": "Homologous: same structure, different function, divergent evolution (forelimbs of whale, bat, human). Analogous: different structure, same function, convergent evolution (wings of bird and butterfly, eye of octopus and mammal).",
+  "lesson": "learn-bio-evolution",
+  "section": "evidence"
+ },
+ {
+  "code": "BIO.EVO.M.HW",
+  "concept": "BIO.C.EVOLUTION",
+  "skill": "BIO.EVO.MECHANISM",
+  "title": "Misuses the Hardy–Weinberg equation",
+  "fix": "p + q = 1 and p² + 2pq + q² = 1; q² is the frequency of the recessive phenotype, 2pq of heterozygotes.",
+  "lesson": "learn-bio-evolution",
+  "section": "mechanism"
+ },
+ {
+  "code": "BIO.HD.M.PATHOGEN",
+  "concept": "BIO.C.HEALTH_DISEASE",
+  "skill": "BIO.HD.DISEASES",
+  "title": "Links a disease to the wrong pathogen or vector",
+  "fix": "Typhoid: Salmonella typhi (Widal test). Pneumonia: Streptococcus, Haemophilus. Malaria: Plasmodium (female Anopheles). Amoebiasis: Entamoeba histolytica. Filariasis: Wuchereria (Culex). Ringworm: fungi.",
+  "lesson": "learn-bio-health",
+  "section": "diseases"
+ },
+ {
+  "code": "BIO.HD.M.IMMUNITY_TYPE",
+  "concept": "BIO.C.HEALTH_DISEASE",
+  "skill": "BIO.HD.IMMUNITY",
+  "title": "Confuses active and passive immunity or the antibody types",
+  "fix": "Active: your own antibodies (infection, vaccine). Passive: ready-made antibodies (colostrum IgA, placental IgG, antitoxin). IgE: allergy.",
+  "lesson": "learn-bio-health",
+  "section": "immunity"
+ },
+ {
+  "code": "BIO.BT.M.VECTOR",
+  "concept": "BIO.C.BIOTECH_PRINCIPLES",
+  "skill": "BIO.BT.TOOLS",
+  "title": "Gets the features of pBR322 or insertional inactivation wrong",
+  "fix": "pBR322 has ori, rop, ampR and tetR; inserting DNA into the β-galactosidase gene makes colonies colourless (recombinant) instead of blue.",
+  "lesson": "learn-bio-biotech-principles",
+  "section": "tools"
+ },
+ {
+  "code": "BIO.BT.M.PCR",
+  "concept": "BIO.C.BIOTECH_PRINCIPLES",
+  "skill": "BIO.BT.PROCESS",
+  "title": "Gets the PCR steps or enzyme wrong",
+  "fix": "Denaturation (about 94 °C), annealing of primers, extension by Taq polymerase from Thermus aquaticus (heat-stable).",
+  "lesson": "learn-bio-biotech-principles",
+  "section": "process"
+ },
+ {
+  "code": "BIO.BTA.M.BT",
+  "concept": "BIO.C.BIOTECH_APPLICATIONS",
+  "skill": "BIO.BTA.AGRI",
+  "title": "Gets the Bt toxin genes or targets wrong",
+  "fix": "cryIAc and cryIIAb control cotton bollworms; cryIAb controls corn borer. The protoxin becomes active in the alkaline insect gut.",
+  "lesson": "learn-bio-biotech-applications",
+  "section": "agriculture"
+ },
+ {
   "code": "PHY.MFP.M.POWER10",
   "concept": "PHY.U.MFP",
   "skill": "PHY.MFP.ALGEBRA",

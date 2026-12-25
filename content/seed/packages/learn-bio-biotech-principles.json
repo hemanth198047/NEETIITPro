@@ -1,0 +1,670 @@
+{
+ "lesson": {
+  "id": "learn-bio-biotech-principles",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.BIOTECH_PRINCIPLES",
+  "title": "Biotechnology principles: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Cut, paste, copy, grow",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Genetic engineering is four steps: cut DNA (restriction enzymes), paste it into a carrier (ligase and a vector), get it into a host and pick the right cells (selectable markers), then copy and grow it (PCR, bioreactors). Learn each tool with its example."
+      }
+     ]
+    },
+    {
+     "id": "tools",
+     "title": "Tools",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "The first recombinant DNA was made by Stanley Cohen and Herbert Boyer (1972), linking an antibiotic-resistance gene to a native plasmid of Salmonella typhimurium.",
+        "Restriction endonucleases cut DNA at specific palindromic sites; the first, Hind II, cut at a specific six-base-pair sequence.",
+        "Naming: EcoRI = Escherichia (E), coli (co), strain RY13 (R), first enzyme isolated (I). EcoRI cuts between G and A in GAATTC, leaving sticky ends.",
+        "Exonucleases remove nucleotides from the ends; endonucleases cut within.",
+        "DNA ligase joins the cut ends.",
+        "Cloning vector features: origin of replication (ori), selectable marker (often antibiotic resistance), and cloning sites.",
+        "pBR322 has ori, rop, and genes for ampicillin and tetracycline resistance (ampR, tetR), with sites such as BamHI in tetR and PstI in ampR.",
+        "Insertional inactivation: inserting DNA into the gene for β-galactosidase makes recombinant colonies colourless; non-recombinant colonies are blue with a chromogenic substrate.",
+        "Ti plasmid of Agrobacterium tumefaciens and retroviruses are disarmed and used as vectors.",
+        "Making cells competent: divalent cations such as calcium, then heat shock (42 °C). Other methods: microinjection, biolistics (gene gun), disarmed pathogens."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting recombinant colonies to be blue.",
+       "fix": "Insertion inactivates β-galactosidase, so recombinant colonies are colourless (white)."
+      }
+     ]
+    },
+    {
+     "id": "process",
+     "title": "Processes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "DNA is isolated by breaking cells with enzymes (lysozyme for bacteria, cellulase for plants, chitinase for fungi), removing RNA with ribonuclease and proteins with protease, then precipitating DNA with chilled ethanol.",
+        "Gel electrophoresis: DNA is negative and moves towards the anode through agarose (from seaweed); smaller fragments move farther; stained with ethidium bromide, seen under UV light as orange bands; bands are cut out (elution).",
+        "PCR (polymerase chain reaction): denaturation, annealing of primers, extension by a thermostable DNA polymerase from Thermus aquaticus (Taq polymerase). After n cycles there are about 2ⁿ copies.",
+        "Bioreactors (100–1000 L) provide optimal conditions; the stirred-tank bioreactor has an agitator, oxygen delivery, foam control, temperature and pH control, and sampling ports.",
+        "Downstream processing: separation and purification, then formulation with preservatives, and clinical trials for drugs."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "PCR copies",
+       "problem": "How many copies of a DNA segment are made after 10 PCR cycles, starting from one copy?",
+       "steps": [
+        "Each cycle doubles the number.",
+        "2¹⁰."
+       ],
+       "answer": "1024"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking larger DNA fragments run farthest on a gel.",
+       "fix": "Smaller fragments move faster and farther through the agarose sieve."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "First recombinant DNA",
+     "back": "Cohen and Boyer, 1972"
+    },
+    {
+     "front": "EcoRI recognition site",
+     "back": "GAATTC"
+    },
+    {
+     "front": "Joins DNA fragments",
+     "back": "DNA ligase"
+    },
+    {
+     "front": "Features of pBR322",
+     "back": "ori, rop, ampR, tetR"
+    },
+    {
+     "front": "Recombinant colonies with β-galactosidase insertion",
+     "back": "colourless (white)"
+    },
+    {
+     "front": "Plant vector from a natural genetic engineer",
+     "back": "Ti plasmid of Agrobacterium tumefaciens"
+    },
+    {
+     "front": "Competent cells are made with",
+     "back": "calcium ions and heat shock at 42 °C"
+    },
+    {
+     "front": "Gel electrophoresis matrix",
+     "back": "agarose (from seaweed)"
+    },
+    {
+     "front": "Stain for DNA bands",
+     "back": "ethidium bromide (UV light)"
+    },
+    {
+     "front": "Heat-stable PCR enzyme",
+     "back": "Taq polymerase from Thermus aquaticus"
+    },
+    {
+     "front": "Copies after n PCR cycles",
+     "back": "2ⁿ"
+    },
+    {
+     "front": "DNA is precipitated with",
+     "back": "chilled ethanol"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "bt-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The palindromic sequence recognised by EcoRI is",
+   "options": [
+    {
+     "id": "A",
+     "text": "5′-GAATTC-3′"
+    },
+    {
+     "id": "B",
+     "text": "5′-GGATCC-3′",
+     "whyWrong": "GGATCC is the BamHI site."
+    },
+    {
+     "id": "C",
+     "text": "5′-AAGCTT-3′",
+     "whyWrong": "AAGCTT is the HindIII site."
+    },
+    {
+     "id": "D",
+     "text": "5′-CTGCAG-3′",
+     "whyWrong": "CTGCAG is the PstI site."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It reads the same on both strands, 5′ to 3′."
+   ],
+   "solution": "EcoRI recognises GAATTC and cuts between G and A, leaving sticky ends.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BT.TOOLS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bt-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the name EcoRI, the letter \"R\" stands for",
+   "options": [
+    {
+     "id": "A",
+     "text": "the strain of the bacterium (RY13)"
+    },
+    {
+     "id": "B",
+     "text": "restriction",
+     "whyWrong": "The R is the strain, not the word \"restriction\"."
+    },
+    {
+     "id": "C",
+     "text": "the Roman numeral of the enzyme",
+     "whyWrong": "The Roman numeral I is the order of isolation."
+    },
+    {
+     "id": "D",
+     "text": "the recognition site",
+     "whyWrong": "The name does not describe the site."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "E = genus, co = species."
+   ],
+   "solution": "E from Escherichia, co from coli, R from strain RY13, I as the first enzyme isolated from it.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BT.TOOLS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bt-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "When foreign DNA is inserted into the β-galactosidase gene of a vector, recombinant colonies on a chromogenic substrate are",
+   "options": [
+    {
+     "id": "A",
+     "text": "colourless"
+    },
+    {
+     "id": "B",
+     "text": "blue",
+     "whyWrong": "Blue colonies still have an active β-galactosidase gene: non-recombinant.",
+     "misconception": "BIO.BT.M.VECTOR"
+    },
+    {
+     "id": "C",
+     "text": "red",
+     "whyWrong": "The test gives blue or colourless colonies.",
+     "misconception": "BIO.BT.M.VECTOR"
+    },
+    {
+     "id": "D",
+     "text": "unable to grow",
+     "whyWrong": "They grow; only the colour differs.",
+     "misconception": "BIO.BT.M.VECTOR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Insertional inactivation."
+   ],
+   "solution": "Inserted DNA inactivates the enzyme, so recombinants cannot make the blue colour.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BT.TOOLS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bt-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The vector pBR322 carries resistance genes for",
+   "options": [
+    {
+     "id": "A",
+     "text": "ampicillin and tetracycline"
+    },
+    {
+     "id": "B",
+     "text": "kanamycin and chloramphenicol",
+     "whyWrong": "pBR322 has ampR and tetR.",
+     "misconception": "BIO.BT.M.VECTOR"
+    },
+    {
+     "id": "C",
+     "text": "ampicillin only",
+     "whyWrong": "It also has tetR.",
+     "misconception": "BIO.BT.M.VECTOR"
+    },
+    {
+     "id": "D",
+     "text": "streptomycin and tetracycline",
+     "whyWrong": "The second marker is ampicillin.",
+     "misconception": "BIO.BT.M.VECTOR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ampR and tetR."
+   ],
+   "solution": "pBR322 has ori, rop, ampR and tetR.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BT.TOOLS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bt-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "To make bacterial cells competent to take up plasmid DNA, they are treated with",
+   "options": [
+    {
+     "id": "A",
+     "text": "calcium ions and then given a heat shock"
+    },
+    {
+     "id": "B",
+     "text": "chilled ethanol",
+     "whyWrong": "Ethanol precipitates DNA."
+    },
+    {
+     "id": "C",
+     "text": "lysozyme",
+     "whyWrong": "Lysozyme breaks bacterial cell walls."
+    },
+    {
+     "id": "D",
+     "text": "ethidium bromide",
+     "whyWrong": "Ethidium bromide stains DNA."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Divalent cations, then 42 °C."
+   ],
+   "solution": "Ca²⁺ treatment followed by incubation on ice, a brief heat shock at 42 °C, and ice again.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BT.TOOLS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bt-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The plasmid used to transfer genes into plants comes from",
+   "options": [
+    {
+     "id": "A",
+     "text": "Agrobacterium tumefaciens"
+    },
+    {
+     "id": "B",
+     "text": "Thermus aquaticus",
+     "whyWrong": "Thermus aquaticus gives Taq polymerase."
+    },
+    {
+     "id": "C",
+     "text": "Bacillus thuringiensis",
+     "whyWrong": "Bacillus thuringiensis gives Bt toxin genes."
+    },
+    {
+     "id": "D",
+     "text": "Escherichia coli",
+     "whyWrong": "E. coli is a common host, not the source of the Ti plasmid."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The Ti plasmid."
+   ],
+   "solution": "The tumour-inducing (Ti) plasmid of Agrobacterium tumefaciens is disarmed and used as a vector.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BT.TOOLS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bt-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In agarose gel electrophoresis, DNA fragments move towards the",
+   "options": [
+    {
+     "id": "A",
+     "text": "anode, with smaller fragments moving farther"
+    },
+    {
+     "id": "B",
+     "text": "cathode, with larger fragments moving farther",
+     "whyWrong": "DNA is negative and moves to the anode; small pieces travel farther."
+    },
+    {
+     "id": "C",
+     "text": "anode, with larger fragments moving farther",
+     "whyWrong": "Smaller fragments move faster through the gel."
+    },
+    {
+     "id": "D",
+     "text": "cathode, with smaller fragments moving farther",
+     "whyWrong": "DNA moves to the positive electrode."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "DNA is negatively charged."
+   ],
+   "solution": "Negative DNA moves to the anode; the gel sieves it, so smaller fragments move farther.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BT.PROCESS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bt-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The heat-stable DNA polymerase used in PCR is obtained from",
+   "options": [
+    {
+     "id": "A",
+     "text": "Thermus aquaticus"
+    },
+    {
+     "id": "B",
+     "text": "Escherichia coli",
+     "whyWrong": "E. coli polymerase is not heat-stable.",
+     "misconception": "BIO.BT.M.PCR"
+    },
+    {
+     "id": "C",
+     "text": "Agrobacterium tumefaciens",
+     "whyWrong": "It gives the Ti plasmid.",
+     "misconception": "BIO.BT.M.PCR"
+    },
+    {
+     "id": "D",
+     "text": "Bacillus thuringiensis",
+     "whyWrong": "It gives the Bt toxin.",
+     "misconception": "BIO.BT.M.PCR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Taq."
+   ],
+   "solution": "Taq polymerase from Thermus aquaticus stays active at high temperature.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BT.PROCESS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bt-009",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "Starting from a single DNA molecule, how many copies are obtained after 10 cycles of PCR?",
+   "answerKey": {
+    "value": "1024",
+    "absTol": "0.5"
+   },
+   "hints": [
+    "Each cycle doubles the number."
+   ],
+   "solution": "2¹⁰ = 1024.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.BT.PROCESS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bt-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The correct order of steps in each PCR cycle is",
+   "options": [
+    {
+     "id": "A",
+     "text": "denaturation, annealing, extension"
+    },
+    {
+     "id": "B",
+     "text": "annealing, denaturation, extension",
+     "whyWrong": "Strands must separate before primers can bind.",
+     "misconception": "BIO.BT.M.PCR"
+    },
+    {
+     "id": "C",
+     "text": "extension, annealing, denaturation",
+     "whyWrong": "Extension comes last.",
+     "misconception": "BIO.BT.M.PCR"
+    },
+    {
+     "id": "D",
+     "text": "denaturation, extension, annealing",
+     "whyWrong": "Primers must anneal before extension.",
+     "misconception": "BIO.BT.M.PCR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Separate, prime, build."
+   ],
+   "solution": "Denature the DNA, anneal primers, then extend with Taq polymerase.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BT.PROCESS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bt-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "During isolation of DNA, the enzyme used to break open fungal cells is",
+   "options": [
+    {
+     "id": "A",
+     "text": "chitinase"
+    },
+    {
+     "id": "B",
+     "text": "lysozyme",
+     "whyWrong": "Lysozyme is used for bacteria."
+    },
+    {
+     "id": "C",
+     "text": "cellulase",
+     "whyWrong": "Cellulase is used for plant cells."
+    },
+    {
+     "id": "D",
+     "text": "ribonuclease",
+     "whyWrong": "Ribonuclease removes RNA after the cells are opened."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Fungal walls contain chitin."
+   ],
+   "solution": "Chitinase digests the chitin of fungal cell walls.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BT.PROCESS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bt-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The separated DNA bands on an agarose gel are seen by staining with",
+   "options": [
+    {
+     "id": "A",
+     "text": "ethidium bromide under UV light"
+    },
+    {
+     "id": "B",
+     "text": "iodine under white light",
+     "whyWrong": "Iodine stains starch."
+    },
+    {
+     "id": "C",
+     "text": "haematoxylin",
+     "whyWrong": "Haematoxylin is a tissue stain."
+    },
+    {
+     "id": "D",
+     "text": "chilled ethanol",
+     "whyWrong": "Ethanol precipitates DNA; it does not stain it."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Bright orange bands."
+   ],
+   "solution": "Ethidium bromide makes DNA glow orange under UV light.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BT.PROCESS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

@@ -1,0 +1,660 @@
+{
+ "lesson": {
+  "id": "learn-bio-breathing",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.BREATHING",
+  "title": "Breathing and exchange of gases: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Pressure differences do everything",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Air and gases always move from higher to lower pressure. Breathing changes the volume of the chest to create those differences; gas exchange follows partial-pressure gradients; and haemoglobin carries oxygen where its partial pressure is high and releases it where it is low."
+      }
+     ]
+    },
+    {
+     "id": "mechanism",
+     "title": "Organs, mechanism and volumes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Respiratory organs: body surface (sponges, earthworms use skin), tracheal tubes (insects), gills (most aquatic arthropods, fish), lungs (reptiles, birds, mammals); frogs use skin and lungs.",
+        "Path: nostrils → nasal chamber → pharynx → larynx (sound box) → trachea → bronchi → bronchioles → alveoli. The epiglottis stops food entering the larynx.",
+        "Trachea and bronchi have incomplete C-shaped cartilage rings.",
+        "Inspiration: diaphragm and external intercostal muscles contract, increasing chest volume and lowering lung pressure below the atmosphere. Expiration is mostly passive.",
+        "A healthy adult breathes 12–16 times a minute.",
+        "Volumes: TV 500 mL, IRV 2500–3000 mL, ERV 1000–1100 mL, RV 1100–1200 mL.",
+        "Vital capacity = ERV + TV + IRV; total lung capacity = VC + RV; FRC = ERV + RV; IC = TV + IRV.",
+        "A spirometer measures the volumes (not RV)."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Vital capacity",
+       "problem": "With TV 500 mL, IRV 3000 mL and ERV 1000 mL, find the vital capacity.",
+       "steps": [
+        "VC = ERV + TV + IRV = 1000 + 500 + 3000."
+       ],
+       "answer": "4500 mL"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Adding RV into the vital capacity.",
+       "fix": "RV cannot be breathed out; VC is ERV + TV + IRV."
+      }
+     ]
+    },
+    {
+     "id": "transport",
+     "title": "Exchange and transport",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Partial pressures (mm Hg): alveoli pO₂ 104, pCO₂ 40; deoxygenated blood pO₂ 40, pCO₂ 45; oxygenated blood pO₂ 95, pCO₂ 40; tissues pO₂ 40, pCO₂ 45.",
+        "CO₂ is 20–25 times more soluble than O₂, so it diffuses faster per unit pressure difference.",
+        "About 97% of O₂ travels bound to haemoglobin as oxyhaemoglobin; 3% dissolved in plasma. Each haemoglobin carries up to 4 O₂.",
+        "The oxygen dissociation curve is sigmoid; low pO₂, high pCO₂, high H⁺ and high temperature favour release.",
+        "Every 100 mL of oxygenated blood delivers about 5 mL of O₂ to the tissues.",
+        "CO₂: about 20–25% as carbamino-haemoglobin, about 70% as bicarbonate (carbonic anhydrase in RBCs), about 7% dissolved. Every 100 mL of deoxygenated blood delivers about 4 mL of CO₂ to the alveoli.",
+        "The respiratory rhythm centre is in the medulla; the pneumotaxic centre in the pons moderates it; a chemosensitive area responds to CO₂ and H⁺.",
+        "Disorders: asthma (bronchiole inflammation), emphysema (alveolar walls damaged, often from smoking), occupational lung disorders (fibrosis from dust, e.g. silica or asbestos)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking oxygen concentration controls breathing rate most.",
+       "fix": "The chemosensitive area responds mainly to CO₂ and H⁺; O₂ has little role."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Vital capacity",
+     "back": "ERV + TV + IRV"
+    },
+    {
+     "front": "Total lung capacity",
+     "back": "VC + RV"
+    },
+    {
+     "front": "Functional residual capacity",
+     "back": "ERV + RV"
+    },
+    {
+     "front": "Tidal volume",
+     "back": "about 500 mL"
+    },
+    {
+     "front": "Alveolar pO₂ / pCO₂",
+     "back": "104 / 40 mm Hg"
+    },
+    {
+     "front": "O₂ carried as oxyhaemoglobin",
+     "back": "about 97%"
+    },
+    {
+     "front": "CO₂ carried as bicarbonate",
+     "back": "about 70%"
+    },
+    {
+     "front": "O₂ delivered per 100 mL blood",
+     "back": "about 5 mL"
+    },
+    {
+     "front": "Respiratory rhythm centre",
+     "back": "medulla"
+    },
+    {
+     "front": "Pneumotaxic centre",
+     "back": "pons"
+    },
+    {
+     "front": "Emphysema",
+     "back": "damaged alveolar walls, less surface area"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "br-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Vital capacity is the sum of",
+   "options": [
+    {
+     "id": "A",
+     "text": "ERV, TV and IRV"
+    },
+    {
+     "id": "B",
+     "text": "ERV, TV, IRV and RV",
+     "whyWrong": "Adding RV gives total lung capacity.",
+     "misconception": "BIO.BR.M.VOLUMES"
+    },
+    {
+     "id": "C",
+     "text": "TV and IRV",
+     "whyWrong": "That is the inspiratory capacity.",
+     "misconception": "BIO.BR.M.VOLUMES"
+    },
+    {
+     "id": "D",
+     "text": "ERV and RV",
+     "whyWrong": "That is the functional residual capacity.",
+     "misconception": "BIO.BR.M.VOLUMES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The most air you can breathe out after the deepest breath in."
+   ],
+   "solution": "VC = ERV + TV + IRV.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.BR.MECHANISM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "br-002",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A person has TV = 500 mL, IRV = 3000 mL, ERV = 1100 mL and RV = 1200 mL. Find the total lung capacity in mL.",
+   "answerKey": {
+    "value": "5800",
+    "absTol": "1"
+   },
+   "hints": [
+    "TLC = VC + RV."
+   ],
+   "solution": "VC = 1100 + 500 + 3000 = 4600 mL; TLC = 4600 + 1200 = 5800 mL.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.BR.MECHANISM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "br-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "During inspiration,",
+   "options": [
+    {
+     "id": "A",
+     "text": "the diaphragm and external intercostal muscles contract, and lung pressure falls below the atmospheric pressure"
+    },
+    {
+     "id": "B",
+     "text": "the diaphragm relaxes and becomes dome-shaped",
+     "whyWrong": "That happens in expiration."
+    },
+    {
+     "id": "C",
+     "text": "the lung pressure rises above the atmospheric pressure",
+     "whyWrong": "That pushes air out, as in expiration."
+    },
+    {
+     "id": "D",
+     "text": "the internal intercostal muscles contract to enlarge the chest",
+     "whyWrong": "Internal intercostals help forced expiration."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Air moves from high to low pressure."
+   ],
+   "solution": "Contraction of the diaphragm and external intercostals enlarges the thorax, lowering lung pressure, so air flows in.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BR.MECHANISM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "br-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The structure that prevents food from entering the larynx is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "epiglottis"
+    },
+    {
+     "id": "B",
+     "text": "glottis",
+     "whyWrong": "The glottis is the opening that the epiglottis covers."
+    },
+    {
+     "id": "C",
+     "text": "uvula",
+     "whyWrong": "The uvula hangs from the soft palate."
+    },
+    {
+     "id": "D",
+     "text": "trachea",
+     "whyWrong": "The trachea is the windpipe."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A cartilaginous flap."
+   ],
+   "solution": "The epiglottis covers the glottis during swallowing.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BR.MECHANISM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "br-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Tracheal tubes are the respiratory organs of",
+   "options": [
+    {
+     "id": "A",
+     "text": "insects"
+    },
+    {
+     "id": "B",
+     "text": "fish",
+     "whyWrong": "Fish use gills."
+    },
+    {
+     "id": "C",
+     "text": "earthworms",
+     "whyWrong": "Earthworms breathe through moist skin."
+    },
+    {
+     "id": "D",
+     "text": "frogs",
+     "whyWrong": "Frogs use lungs and skin."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A network of air tubes."
+   ],
+   "solution": "Insects have a network of tracheal tubes.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BR.MECHANISM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "br-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The partial pressure of oxygen in the alveoli is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "104 mm Hg"
+    },
+    {
+     "id": "B",
+     "text": "40 mm Hg",
+     "whyWrong": "40 mm Hg is the pO₂ of tissues and deoxygenated blood."
+    },
+    {
+     "id": "C",
+     "text": "159 mm Hg",
+     "whyWrong": "159 mm Hg is atmospheric air."
+    },
+    {
+     "id": "D",
+     "text": "95 mm Hg",
+     "whyWrong": "95 mm Hg is oxygenated blood."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Higher than in blood, lower than in the atmosphere."
+   ],
+   "solution": "Alveolar pO₂ is 104 mm Hg.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BR.TRANSPORT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "br-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Most carbon dioxide is carried in the blood as",
+   "options": [
+    {
+     "id": "A",
+     "text": "bicarbonate, about 70%"
+    },
+    {
+     "id": "B",
+     "text": "carbamino-haemoglobin, about 70%",
+     "whyWrong": "Carbamino-haemoglobin carries only 20–25%.",
+     "misconception": "BIO.BR.M.CO2_TRANSPORT"
+    },
+    {
+     "id": "C",
+     "text": "dissolved CO₂, about 70%",
+     "whyWrong": "Only about 7% is dissolved.",
+     "misconception": "BIO.BR.M.CO2_TRANSPORT"
+    },
+    {
+     "id": "D",
+     "text": "carboxyhaemoglobin",
+     "whyWrong": "Carboxyhaemoglobin forms with carbon monoxide.",
+     "misconception": "BIO.BR.M.CO2_TRANSPORT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Carbonic anhydrase in RBCs."
+   ],
+   "solution": "About 70% travels as bicarbonate, 20–25% as carbamino-haemoglobin, and 7% dissolved.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BR.TRANSPORT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "br-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which conditions in the tissues help oxyhaemoglobin release its oxygen?",
+   "options": [
+    {
+     "id": "A",
+     "text": "low pO₂, high pCO₂, high H⁺ and higher temperature"
+    },
+    {
+     "id": "B",
+     "text": "high pO₂ and low pCO₂",
+     "whyWrong": "Those conditions, in the alveoli, favour oxygen binding."
+    },
+    {
+     "id": "C",
+     "text": "low temperature and low H⁺",
+     "whyWrong": "Those favour binding."
+    },
+    {
+     "id": "D",
+     "text": "high pO₂ and high pH",
+     "whyWrong": "Those favour binding in the lungs."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Active tissues are warm and acidic."
+   ],
+   "solution": "Low pO₂, high pCO₂, high H⁺ and high temperature shift the curve to the right and favour release.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BR.TRANSPORT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "br-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Under normal conditions, every 100 mL of oxygenated blood delivers to the tissues about",
+   "options": [
+    {
+     "id": "A",
+     "text": "5 mL of O₂"
+    },
+    {
+     "id": "B",
+     "text": "20 mL of O₂",
+     "whyWrong": "About 20 mL is carried; about 5 mL is delivered."
+    },
+    {
+     "id": "C",
+     "text": "4 mL of O₂",
+     "whyWrong": "4 mL is the CO₂ delivered to the alveoli per 100 mL."
+    },
+    {
+     "id": "D",
+     "text": "50 mL of O₂",
+     "whyWrong": "That is far more than blood carries."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "An NCERT figure."
+   ],
+   "solution": "About 5 mL of O₂ per 100 mL; deoxygenated blood delivers about 4 mL of CO₂ to the alveoli.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BR.TRANSPORT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "br-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The respiratory rhythm centre is located in the",
+   "options": [
+    {
+     "id": "A",
+     "text": "medulla"
+    },
+    {
+     "id": "B",
+     "text": "pons",
+     "whyWrong": "The pons has the pneumotaxic centre, which moderates the rhythm."
+    },
+    {
+     "id": "C",
+     "text": "cerebellum",
+     "whyWrong": "The cerebellum controls balance."
+    },
+    {
+     "id": "D",
+     "text": "hypothalamus",
+     "whyWrong": "The hypothalamus controls temperature and hunger."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The hindbrain region joined to the spinal cord."
+   ],
+   "solution": "The rhythm centre is in the medulla; the pneumotaxic centre in the pons moderates it.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BR.TRANSPORT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "br-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Although the partial-pressure difference is smaller for CO₂ than for O₂, CO₂ diffuses well because",
+   "options": [
+    {
+     "id": "A",
+     "text": "its solubility is 20–25 times higher than that of O₂"
+    },
+    {
+     "id": "B",
+     "text": "it is lighter than O₂",
+     "whyWrong": "CO₂ (44) is heavier than O₂ (32)."
+    },
+    {
+     "id": "C",
+     "text": "alveolar walls are permeable only to CO₂",
+     "whyWrong": "Both gases cross the alveolar walls."
+    },
+    {
+     "id": "D",
+     "text": "haemoglobin pushes it out",
+     "whyWrong": "Diffusion depends on gradient and solubility."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Diffusion depends on solubility too."
+   ],
+   "solution": "CO₂ is 20–25 times more soluble, so more diffuses per unit pressure difference.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BR.TRANSPORT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "br-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Emphysema is a chronic disorder in which",
+   "options": [
+    {
+     "id": "A",
+     "text": "alveolar walls are damaged, reducing the respiratory surface"
+    },
+    {
+     "id": "B",
+     "text": "bronchioles become inflamed and narrow",
+     "whyWrong": "That describes asthma."
+    },
+    {
+     "id": "C",
+     "text": "the lungs fill with fluid due to infection",
+     "whyWrong": "That describes pneumonia."
+    },
+    {
+     "id": "D",
+     "text": "dust causes fibrosis of lung tissue",
+     "whyWrong": "That is an occupational lung disorder."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Cigarette smoking is a major cause."
+   ],
+   "solution": "In emphysema alveolar walls are damaged, so the surface for gas exchange falls.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BR.TRANSPORT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

@@ -1,0 +1,622 @@
+{
+ "lesson": {
+  "id": "learn-bio-respiration",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.RESPIRATION",
+  "title": "Respiration in plants: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Follow one glucose",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Follow one glucose molecule: it is split in the cytoplasm (glycolysis), the pieces enter the mitochondrion (link reaction and Krebs cycle), and the electrons they release drive ATP synthesis on the inner membrane (ETS). Know where each stage happens and what it makes."
+      }
+     ]
+    },
+    {
+     "id": "glycolysis",
+     "title": "Glycolysis and fermentation",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Glycolysis (the EMP pathway: Embden, Meyerhof and Parnas) happens in the cytoplasm of all living cells.",
+        "One glucose gives two pyruvic acid molecules, a net gain of 2 ATP and 2 NADH.",
+        "Without oxygen: yeast makes ethanol and CO₂ (alcoholic fermentation); muscles make lactic acid.",
+        "Yeasts die when alcohol reaches about 13%."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "aerobic",
+     "title": "Aerobic respiration",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Link reaction (in the matrix): pyruvate → acetyl CoA + CO₂ + NADH, by pyruvate dehydrogenase.",
+        "Krebs (TCA) cycle in the matrix: acetyl CoA + oxaloacetic acid → citric acid; per turn 3 NADH, 1 FADH₂, 1 GTP (ATP) and 2 CO₂.",
+        "The ETS is on the inner mitochondrial membrane: complex I (NADH dehydrogenase), II (succinate dehydrogenase, FADH₂), III (cytochrome bc₁), IV (cytochrome c oxidase, with cytochromes a and a₃ and copper); O₂ is the final acceptor, forming water.",
+        "ATP synthase is complex V (F₀ in the membrane as the proton channel, F₁ head as the catalytic site).",
+        "Each NADH gives 3 ATP and each FADH₂ gives 2 ATP in the NCERT count; net yield per glucose is 38 ATP.",
+        "Respiration is amphibolic: it both breaks down and supplies building blocks.",
+        "RQ = CO₂ released / O₂ used: carbohydrates 1, tripalmitin (fat) about 0.7, proteins about 0.9."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Putting the Krebs cycle on the inner membrane.",
+       "fix": "Krebs cycle is in the matrix; the ETS is on the inner membrane."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Glycolysis happens in",
+     "back": "the cytoplasm"
+    },
+    {
+     "front": "Net ATP from glycolysis",
+     "back": "2 ATP (plus 2 NADH)"
+    },
+    {
+     "front": "Link reaction product",
+     "back": "acetyl CoA"
+    },
+    {
+     "front": "First product of the Krebs cycle",
+     "back": "citric acid"
+    },
+    {
+     "front": "Final electron acceptor",
+     "back": "oxygen"
+    },
+    {
+     "front": "Complex IV",
+     "back": "cytochrome c oxidase"
+    },
+    {
+     "front": "Complex V",
+     "back": "ATP synthase (F₀ and F₁)"
+    },
+    {
+     "front": "Net ATP per glucose (NCERT)",
+     "back": "38"
+    },
+    {
+     "front": "RQ of carbohydrates",
+     "back": "1"
+    },
+    {
+     "front": "RQ of fats (tripalmitin)",
+     "back": "about 0.7"
+    },
+    {
+     "front": "Respiration is called",
+     "back": "amphibolic"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "rs-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Glycolysis takes place in the",
+   "options": [
+    {
+     "id": "A",
+     "text": "cytoplasm"
+    },
+    {
+     "id": "B",
+     "text": "mitochondrial matrix",
+     "whyWrong": "The Krebs cycle is in the matrix.",
+     "misconception": "BIO.RS.M.LOCATION"
+    },
+    {
+     "id": "C",
+     "text": "inner mitochondrial membrane",
+     "whyWrong": "The ETS is on the inner membrane.",
+     "misconception": "BIO.RS.M.LOCATION"
+    },
+    {
+     "id": "D",
+     "text": "chloroplast",
+     "whyWrong": "Chloroplasts carry out photosynthesis.",
+     "misconception": "BIO.RS.M.LOCATION"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It happens in all living cells, even without mitochondria."
+   ],
+   "solution": "Glycolysis happens in the cytoplasm.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.RS.GLYCOLYSIS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rs-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The net gain of ATP from glycolysis of one glucose molecule is",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 ATP"
+    },
+    {
+     "id": "B",
+     "text": "4 ATP",
+     "whyWrong": "Four are made, but two are used at the start."
+    },
+    {
+     "id": "C",
+     "text": "38 ATP",
+     "whyWrong": "38 is the total for aerobic respiration."
+    },
+    {
+     "id": "D",
+     "text": "36 ATP",
+     "whyWrong": "That is a total figure, not glycolysis alone."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Some ATP is invested first."
+   ],
+   "solution": "4 ATP are formed but 2 are used, giving a net of 2.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.RS.GLYCOLYSIS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rs-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In yeast, anaerobic respiration of pyruvic acid gives",
+   "options": [
+    {
+     "id": "A",
+     "text": "ethanol and CO₂"
+    },
+    {
+     "id": "B",
+     "text": "lactic acid",
+     "whyWrong": "Lactic acid forms in muscles."
+    },
+    {
+     "id": "C",
+     "text": "acetyl CoA",
+     "whyWrong": "Acetyl CoA forms aerobically in the mitochondrion."
+    },
+    {
+     "id": "D",
+     "text": "citric acid",
+     "whyWrong": "Citric acid is in the Krebs cycle."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "This is how bread rises."
+   ],
+   "solution": "Yeast carries out alcoholic fermentation: ethanol and CO₂.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.RS.GLYCOLYSIS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rs-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The Krebs cycle takes place in the",
+   "options": [
+    {
+     "id": "A",
+     "text": "mitochondrial matrix"
+    },
+    {
+     "id": "B",
+     "text": "cytoplasm",
+     "whyWrong": "Glycolysis is in the cytoplasm.",
+     "misconception": "BIO.RS.M.LOCATION"
+    },
+    {
+     "id": "C",
+     "text": "inner mitochondrial membrane",
+     "whyWrong": "The ETS is on the inner membrane.",
+     "misconception": "BIO.RS.M.LOCATION"
+    },
+    {
+     "id": "D",
+     "text": "outer mitochondrial membrane",
+     "whyWrong": "No respiratory stage is on the outer membrane.",
+     "misconception": "BIO.RS.M.LOCATION"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Inside the mitochondrion, not on a membrane."
+   ],
+   "solution": "The TCA cycle happens in the matrix.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.RS.AEROBIC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rs-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In one turn of the Krebs cycle, the numbers of NADH and FADH₂ formed are",
+   "options": [
+    {
+     "id": "A",
+     "text": "3 NADH and 1 FADH₂"
+    },
+    {
+     "id": "B",
+     "text": "2 NADH and 2 FADH₂",
+     "whyWrong": "Three NAD⁺ and one FAD are reduced."
+    },
+    {
+     "id": "C",
+     "text": "1 NADH and 3 FADH₂",
+     "whyWrong": "The numbers are swapped."
+    },
+    {
+     "id": "D",
+     "text": "4 NADH and no FADH₂",
+     "whyWrong": "Succinate dehydrogenase reduces one FAD."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Succinate → fumarate uses FAD."
+   ],
+   "solution": "Each turn gives 3 NADH, 1 FADH₂, 1 GTP and 2 CO₂.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.RS.AEROBIC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rs-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The final acceptor of electrons in the electron transport system is",
+   "options": [
+    {
+     "id": "A",
+     "text": "oxygen"
+    },
+    {
+     "id": "B",
+     "text": "NAD⁺",
+     "whyWrong": "NAD⁺ is reduced in earlier stages; it donates electrons to the ETS."
+    },
+    {
+     "id": "C",
+     "text": "cytochrome c",
+     "whyWrong": "Cytochrome c is a carrier, not the final acceptor."
+    },
+    {
+     "id": "D",
+     "text": "FAD",
+     "whyWrong": "FAD is a carrier."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It forms water."
+   ],
+   "solution": "O₂ accepts electrons and protons at complex IV, forming water.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.RS.AEROBIC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rs-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Cytochrome c oxidase of the ETS is complex",
+   "options": [
+    {
+     "id": "A",
+     "text": "IV"
+    },
+    {
+     "id": "B",
+     "text": "I",
+     "whyWrong": "Complex I is NADH dehydrogenase."
+    },
+    {
+     "id": "C",
+     "text": "II",
+     "whyWrong": "Complex II is succinate dehydrogenase."
+    },
+    {
+     "id": "D",
+     "text": "V",
+     "whyWrong": "Complex V is ATP synthase."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The last carrier complex."
+   ],
+   "solution": "Complex IV (cytochrome c oxidase, cytochromes a and a₃, two copper centres).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.RS.AEROBIC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rs-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The respiratory quotient (RQ) when fats are the respiratory substrate is",
+   "options": [
+    {
+     "id": "A",
+     "text": "less than 1"
+    },
+    {
+     "id": "B",
+     "text": "exactly 1",
+     "whyWrong": "An RQ of 1 is for carbohydrates.",
+     "misconception": "BIO.RS.M.RQ"
+    },
+    {
+     "id": "C",
+     "text": "more than 1",
+     "whyWrong": "Fats use more O₂ than the CO₂ they give.",
+     "misconception": "BIO.RS.M.RQ"
+    },
+    {
+     "id": "D",
+     "text": "infinite",
+     "whyWrong": "An infinite RQ is anaerobic respiration (no O₂ used).",
+     "misconception": "BIO.RS.M.RQ"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Fats are poor in oxygen."
+   ],
+   "solution": "Fats need more O₂ than the CO₂ they release; tripalmitin gives about 0.7.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.RS.AEROBIC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rs-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Respiration is called an amphibolic pathway because it",
+   "options": [
+    {
+     "id": "A",
+     "text": "is involved in both breaking down and building up molecules"
+    },
+    {
+     "id": "B",
+     "text": "occurs in both plants and animals",
+     "whyWrong": "The term refers to catabolism and anabolism."
+    },
+    {
+     "id": "C",
+     "text": "needs both oxygen and carbon dioxide",
+     "whyWrong": "It uses O₂ and releases CO₂; that is not the meaning."
+    },
+    {
+     "id": "D",
+     "text": "happens in both the cytoplasm and the mitochondria",
+     "whyWrong": "Location is not the meaning."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Catabolism and anabolism."
+   ],
+   "solution": "Intermediates of respiration are also used to build fats, proteins and other molecules.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.RS.AEROBIC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rs-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the NCERT accounting, the net gain of ATP from complete aerobic respiration of one glucose molecule is",
+   "options": [
+    {
+     "id": "A",
+     "text": "38"
+    },
+    {
+     "id": "B",
+     "text": "36",
+     "whyWrong": "NCERT's count gives 38."
+    },
+    {
+     "id": "C",
+     "text": "2",
+     "whyWrong": "That is glycolysis alone."
+    },
+    {
+     "id": "D",
+     "text": "24",
+     "whyWrong": "That ignores the NADH from glycolysis and the link reaction."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "NADH = 3 ATP, FADH₂ = 2 ATP."
+   ],
+   "solution": "NCERT gives a net gain of 38 ATP per glucose.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.RS.AEROBIC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rs-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The link reaction, which joins glycolysis to the Krebs cycle, converts pyruvic acid into",
+   "options": [
+    {
+     "id": "A",
+     "text": "acetyl CoA, releasing CO₂ and forming NADH"
+    },
+    {
+     "id": "B",
+     "text": "citric acid",
+     "whyWrong": "Citric acid forms when acetyl CoA joins OAA."
+    },
+    {
+     "id": "C",
+     "text": "lactic acid",
+     "whyWrong": "Lactic acid forms anaerobically in muscle."
+    },
+    {
+     "id": "D",
+     "text": "glucose",
+     "whyWrong": "That is the reverse of glycolysis."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Oxidative decarboxylation."
+   ],
+   "solution": "Pyruvate dehydrogenase converts pyruvate to acetyl CoA, releasing CO₂ and reducing NAD⁺.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.RS.AEROBIC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

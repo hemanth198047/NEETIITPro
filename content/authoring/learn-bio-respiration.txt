@@ -1,0 +1,125 @@
+# Respiration in plants (NCERT Class 11, chapter 14). Revision and a checked question bank.
+
+=== LEARN learn-bio-respiration | BIO.C.RESPIRATION | Respiration in plants: NCERT revision | BIOLOGY
+## start | Follow one glucose | quick,standard,deep
+p: Follow one glucose molecule: it is split in the cytoplasm (glycolysis), the pieces enter the mitochondrion (link reaction and Krebs cycle), and the electrons they release drive ATP synthesis on the inner membrane (ETS). Know where each stage happens and what it makes.
+
+## glycolysis | Glycolysis and fermentation | quick,standard,deep
+list: Glycolysis (the EMP pathway: Embden, Meyerhof and Parnas) happens in the cytoplasm of all living cells. ;; One glucose gives two pyruvic acid molecules, a net gain of 2 ATP and 2 NADH. ;; Without oxygen: yeast makes ethanol and CO₂ (alcoholic fermentation); muscles make lactic acid. ;; Yeasts die when alcohol reaches about 13%.
+
+## aerobic | Aerobic respiration | quick,standard,deep
+list: Link reaction (in the matrix): pyruvate → acetyl CoA + CO₂ + NADH, by pyruvate dehydrogenase. ;; Krebs (TCA) cycle in the matrix: acetyl CoA + oxaloacetic acid → citric acid; per turn 3 NADH, 1 FADH₂, 1 GTP (ATP) and 2 CO₂. ;; The ETS is on the inner mitochondrial membrane: complex I (NADH dehydrogenase), II (succinate dehydrogenase, FADH₂), III (cytochrome bc₁), IV (cytochrome c oxidase, with cytochromes a and a₃ and copper); O₂ is the final acceptor, forming water. ;; ATP synthase is complex V (F₀ in the membrane as the proton channel, F₁ head as the catalytic site). ;; Each NADH gives 3 ATP and each FADH₂ gives 2 ATP in the NCERT count; net yield per glucose is 38 ATP. ;; Respiration is amphibolic: it both breaks down and supplies building blocks. ;; RQ = CO₂ released / O₂ used: carbohydrates 1, tripalmitin (fat) about 0.7, proteins about 0.9.
+mistake: Putting the Krebs cycle on the inner membrane. :: Krebs cycle is in the matrix; the ETS is on the inner membrane.
+
+card: Glycolysis happens in :: the cytoplasm
+card: Net ATP from glycolysis :: 2 ATP (plus 2 NADH)
+card: Link reaction product :: acetyl CoA
+card: First product of the Krebs cycle :: citric acid
+card: Final electron acceptor :: oxygen
+card: Complex IV :: cytochrome c oxidase
+card: Complex V :: ATP synthase (F₀ and F₁)
+card: Net ATP per glucose (NCERT) :: 38
+card: RQ of carbohydrates :: 1
+card: RQ of fats (tripalmitin) :: about 0.7
+card: Respiration is called :: amphibolic
+
+=== BANK BIO.C.RESPIRATION | learn-bio-respiration
+
+--- Q rs-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.RS.GLYCOLYSIS | diag
+stem: Glycolysis takes place in the
+*A: cytoplasm
+B: mitochondrial matrix :: The Krebs cycle is in the matrix. :: BIO.RS.M.LOCATION
+C: inner mitochondrial membrane :: The ETS is on the inner membrane. :: BIO.RS.M.LOCATION
+D: chloroplast :: Chloroplasts carry out photosynthesis. :: BIO.RS.M.LOCATION
+hint: It happens in all living cells, even without mitochondria.
+solution: Glycolysis happens in the cytoplasm.
+
+--- Q rs-002 | SINGLE | d2 | 40s | APPLY | skills: BIO.RS.GLYCOLYSIS
+stem: The net gain of ATP from glycolysis of one glucose molecule is
+*A: 2 ATP
+B: 4 ATP :: Four are made, but two are used at the start.
+C: 38 ATP :: 38 is the total for aerobic respiration.
+D: 36 ATP :: That is a total figure, not glycolysis alone.
+hint: Some ATP is invested first.
+solution: 4 ATP are formed but 2 are used, giving a net of 2.
+
+--- Q rs-003 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.RS.GLYCOLYSIS
+stem: In yeast, anaerobic respiration of pyruvic acid gives
+*A: ethanol and CO₂
+B: lactic acid :: Lactic acid forms in muscles.
+C: acetyl CoA :: Acetyl CoA forms aerobically in the mitochondrion.
+D: citric acid :: Citric acid is in the Krebs cycle.
+hint: This is how bread rises.
+solution: Yeast carries out alcoholic fermentation: ethanol and CO₂.
+
+--- Q rs-004 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.RS.AEROBIC | diag
+stem: The Krebs cycle takes place in the
+*A: mitochondrial matrix
+B: cytoplasm :: Glycolysis is in the cytoplasm. :: BIO.RS.M.LOCATION
+C: inner mitochondrial membrane :: The ETS is on the inner membrane. :: BIO.RS.M.LOCATION
+D: outer mitochondrial membrane :: No respiratory stage is on the outer membrane. :: BIO.RS.M.LOCATION
+hint: Inside the mitochondrion, not on a membrane.
+solution: The TCA cycle happens in the matrix.
+
+--- Q rs-005 | SINGLE | d2 | 40s | APPLY | skills: BIO.RS.AEROBIC
+stem: In one turn of the Krebs cycle, the numbers of NADH and FADH₂ formed are
+*A: 3 NADH and 1 FADH₂
+B: 2 NADH and 2 FADH₂ :: Three NAD⁺ and one FAD are reduced.
+C: 1 NADH and 3 FADH₂ :: The numbers are swapped.
+D: 4 NADH and no FADH₂ :: Succinate dehydrogenase reduces one FAD.
+hint: Succinate → fumarate uses FAD.
+solution: Each turn gives 3 NADH, 1 FADH₂, 1 GTP and 2 CO₂.
+
+--- Q rs-006 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.RS.AEROBIC | diag
+stem: The final acceptor of electrons in the electron transport system is
+*A: oxygen
+B: NAD⁺ :: NAD⁺ is reduced in earlier stages; it donates electrons to the ETS.
+C: cytochrome c :: Cytochrome c is a carrier, not the final acceptor.
+D: FAD :: FAD is a carrier.
+hint: It forms water.
+solution: O₂ accepts electrons and protons at complex IV, forming water.
+
+--- Q rs-007 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.RS.AEROBIC
+stem: Cytochrome c oxidase of the ETS is complex
+*A: IV
+B: I :: Complex I is NADH dehydrogenase.
+C: II :: Complex II is succinate dehydrogenase.
+D: V :: Complex V is ATP synthase.
+hint: The last carrier complex.
+solution: Complex IV (cytochrome c oxidase, cytochromes a and a₃, two copper centres).
+
+--- Q rs-008 | SINGLE | d2 | 40s | APPLY | skills: BIO.RS.AEROBIC | diag
+stem: The respiratory quotient (RQ) when fats are the respiratory substrate is
+*A: less than 1
+B: exactly 1 :: An RQ of 1 is for carbohydrates. :: BIO.RS.M.RQ
+C: more than 1 :: Fats use more O₂ than the CO₂ they give. :: BIO.RS.M.RQ
+D: infinite :: An infinite RQ is anaerobic respiration (no O₂ used). :: BIO.RS.M.RQ
+hint: Fats are poor in oxygen.
+solution: Fats need more O₂ than the CO₂ they release; tripalmitin gives about 0.7.
+
+--- Q rs-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.RS.AEROBIC
+stem: Respiration is called an amphibolic pathway because it
+*A: is involved in both breaking down and building up molecules
+B: occurs in both plants and animals :: The term refers to catabolism and anabolism.
+C: needs both oxygen and carbon dioxide :: It uses O₂ and releases CO₂; that is not the meaning.
+D: happens in both the cytoplasm and the mitochondria :: Location is not the meaning.
+hint: Catabolism and anabolism.
+solution: Intermediates of respiration are also used to build fats, proteins and other molecules.
+
+--- Q rs-010 | SINGLE | d2 | 40s | APPLY | skills: BIO.RS.AEROBIC
+stem: In the NCERT accounting, the net gain of ATP from complete aerobic respiration of one glucose molecule is
+*A: 38
+B: 36 :: NCERT's count gives 38.
+C: 2 :: That is glycolysis alone.
+D: 24 :: That ignores the NADH from glycolysis and the link reaction.
+hint: NADH = 3 ATP, FADH₂ = 2 ATP.
+solution: NCERT gives a net gain of 38 ATP per glucose.
+
+--- Q rs-011 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.RS.AEROBIC
+stem: The link reaction, which joins glycolysis to the Krebs cycle, converts pyruvic acid into
+*A: acetyl CoA, releasing CO₂ and forming NADH
+B: citric acid :: Citric acid forms when acetyl CoA joins OAA.
+C: lactic acid :: Lactic acid forms anaerobically in muscle.
+D: glucose :: That is the reverse of glycolysis.
+hint: Oxidative decarboxylation.
+solution: Pyruvate dehydrogenase converts pyruvate to acetyl CoA, releasing CO₂ and reducing NAD⁺.

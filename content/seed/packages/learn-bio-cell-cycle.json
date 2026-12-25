@@ -1,0 +1,846 @@
+{
+ "lesson": {
+  "id": "learn-bio-cell-cycle",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.CELL_CYCLE",
+  "title": "Cell cycle and cell division: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Track two numbers",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The secret of this chapter is to track two numbers at every stage: the chromosome number (n or 2n) and the DNA content (C). DNA doubles in S phase but the chromosome number does not. The chromosome number halves only in meiosis I. If you can fill a table of n and C for every stage, you can answer every question here."
+      }
+     ]
+    },
+    {
+     "id": "cycle",
+     "title": "The cell cycle",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "A typical human cell divides about once in 24 hours; yeast about every 90 minutes.",
+        "Interphase lasts over 95% of the cycle: G₁ (growth), S (DNA synthesis), G₂ (proteins made for mitosis).",
+        "In S phase the DNA doubles from 2C to 4C, but the chromosome number stays 2n. In animal cells the centriole also duplicates in S phase.",
+        "Cells that stop dividing leave G₁ for the quiescent stage G₀ (for example heart cells)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying a 2n cell becomes 4n after S phase.",
+       "fix": "It is still 2n; each chromosome now has two sister chromatids (4C DNA)."
+      }
+     ]
+    },
+    {
+     "id": "mitosis",
+     "title": "Mitosis",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Prophase: chromatin condenses; the Golgi, ER, nucleolus and nuclear envelope disappear.",
+        "Metaphase: chromosomes line up at the metaphase plate; each is made of two sister chromatids joined at the centromere, with kinetochores. Metaphase is the best stage to study chromosome shape.",
+        "Anaphase: centromeres split and chromatids move to opposite poles.",
+        "Telophase: nuclear envelope and nucleolus re-form.",
+        "Cytokinesis: a furrow in animal cells; a cell plate (middle lamella) growing from the centre outwards in plant cells.",
+        "Karyokinesis without cytokinesis gives a multinucleate syncytium (the free-nuclear endosperm of coconut).",
+        "Mitosis is equational: it keeps the chromosome number, repairs and grows tissues, and restores the nucleo-cytoplasmic ratio."
+       ]
+      },
+      {
+       "type": "check",
+       "prompt": "Which stage is best for counting and studying chromosomes?",
+       "answer": "Metaphase."
+      }
+     ]
+    },
+    {
+     "id": "meiosis",
+     "title": "Meiosis",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Meiosis happens in diploid meiocytes and gives four haploid cells.",
+        "Prophase I: leptotene (chromosomes visible), zygotene (synapsis forms bivalents with the synaptonemal complex), pachytene (crossing over by recombinase; recombination nodules), diplotene (synaptonemal complex dissolves; X-shaped chiasmata; diplotene can last months or years in oocytes), diakinesis (terminalisation of chiasmata).",
+        "Anaphase I: homologous chromosomes separate, while sister chromatids stay together: this is where the number halves.",
+        "Interkinesis has no DNA replication.",
+        "Meiosis II resembles mitosis: sister chromatids separate.",
+        "Significance: keeps the chromosome number constant across generations and creates variation."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking crossing over happens in zygotene.",
+       "fix": "Synapsis is zygotene; crossing over is pachytene."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Longest phase of the cell cycle",
+     "back": "interphase (over 95%)"
+    },
+    {
+     "front": "DNA doubles in",
+     "back": "S phase (2C → 4C, still 2n)"
+    },
+    {
+     "front": "Quiescent stage",
+     "back": "G₀"
+    },
+    {
+     "front": "Best stage to study chromosome shape",
+     "back": "metaphase"
+    },
+    {
+     "front": "Chromatids separate in",
+     "back": "anaphase (mitosis and meiosis II)"
+    },
+    {
+     "front": "Homologous chromosomes separate in",
+     "back": "anaphase I"
+    },
+    {
+     "front": "Synapsis",
+     "back": "zygotene"
+    },
+    {
+     "front": "Crossing over",
+     "back": "pachytene (enzyme: recombinase)"
+    },
+    {
+     "front": "Chiasmata appear",
+     "back": "diplotene"
+    },
+    {
+     "front": "Terminalisation of chiasmata",
+     "back": "diakinesis"
+    },
+    {
+     "front": "Plant cytokinesis",
+     "back": "cell plate, from the centre outwards"
+    },
+    {
+     "front": "Free-nuclear endosperm of coconut",
+     "back": "karyokinesis without cytokinesis"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "cc-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A cell with 2n = 14 chromosomes and DNA content 2C passes through S phase. Afterwards it has",
+   "options": [
+    {
+     "id": "A",
+     "text": "14 chromosomes and 4C DNA"
+    },
+    {
+     "id": "B",
+     "text": "28 chromosomes and 4C DNA",
+     "whyWrong": "The chromosome number does not double; each chromosome gains a sister chromatid.",
+     "misconception": "BIO.CC.M.DNA_VS_CHROMOSOME"
+    },
+    {
+     "id": "C",
+     "text": "14 chromosomes and 2C DNA",
+     "whyWrong": "DNA content doubles in S phase.",
+     "misconception": "BIO.CC.M.DNA_VS_CHROMOSOME"
+    },
+    {
+     "id": "D",
+     "text": "7 chromosomes and 2C DNA",
+     "whyWrong": "Halving happens only in meiosis I.",
+     "misconception": "BIO.CC.M.REDUCTION_WHEN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Track n and C separately."
+   ],
+   "solution": "S phase doubles DNA (2C → 4C) but the chromosome number stays 2n = 14.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CC.PHASES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cc-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Cells that do not divide further, such as heart muscle cells, exit G₁ and enter",
+   "options": [
+    {
+     "id": "A",
+     "text": "G₀, the quiescent stage"
+    },
+    {
+     "id": "B",
+     "text": "G₂",
+     "whyWrong": "G₂ prepares a cell for mitosis."
+    },
+    {
+     "id": "C",
+     "text": "S phase",
+     "whyWrong": "S phase is DNA synthesis."
+    },
+    {
+     "id": "D",
+     "text": "M phase",
+     "whyWrong": "M phase is division itself."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A resting state outside the cycle."
+   ],
+   "solution": "Non-dividing cells enter the quiescent stage, G₀.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CC.PHASES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cc-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In animal cells, the centriole duplicates during",
+   "options": [
+    {
+     "id": "A",
+     "text": "S phase"
+    },
+    {
+     "id": "B",
+     "text": "G₁ phase",
+     "whyWrong": "In G₁ the cell grows but does not replicate DNA or centrioles."
+    },
+    {
+     "id": "C",
+     "text": "prophase",
+     "whyWrong": "In prophase the duplicated centrioles move apart."
+    },
+    {
+     "id": "D",
+     "text": "telophase",
+     "whyWrong": "Telophase re-forms the nuclei."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It happens alongside DNA replication."
+   ],
+   "solution": "In animal cells the centriole duplicates in the cytoplasm during S phase.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CC.PHASES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cc-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The best stage of mitosis for studying the shape of chromosomes is",
+   "options": [
+    {
+     "id": "A",
+     "text": "metaphase"
+    },
+    {
+     "id": "B",
+     "text": "prophase",
+     "whyWrong": "Chromosomes are still condensing in prophase."
+    },
+    {
+     "id": "C",
+     "text": "anaphase",
+     "whyWrong": "Chromatids are moving apart in anaphase."
+    },
+    {
+     "id": "D",
+     "text": "telophase",
+     "whyWrong": "Chromosomes decondense in telophase."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "They are most condensed and lined up."
+   ],
+   "solution": "In metaphase chromosomes are fully condensed and aligned on the metaphase plate.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CC.MITOSIS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cc-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In anaphase of mitosis,",
+   "options": [
+    {
+     "id": "A",
+     "text": "centromeres split and sister chromatids move to opposite poles"
+    },
+    {
+     "id": "B",
+     "text": "homologous chromosomes separate",
+     "whyWrong": "That is anaphase I of meiosis.",
+     "misconception": "BIO.CC.M.REDUCTION_WHEN"
+    },
+    {
+     "id": "C",
+     "text": "the nuclear envelope re-forms",
+     "whyWrong": "That is telophase."
+    },
+    {
+     "id": "D",
+     "text": "chromosomes line up at the equator",
+     "whyWrong": "That is metaphase."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What is pulled apart?"
+   ],
+   "solution": "Centromeres split and the chromatids (now daughter chromosomes) move to opposite poles.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CC.MITOSIS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cc-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In plant cells, cytokinesis takes place by",
+   "options": [
+    {
+     "id": "A",
+     "text": "a cell plate that forms in the centre and grows outwards"
+    },
+    {
+     "id": "B",
+     "text": "a furrow in the plasma membrane that deepens inwards",
+     "whyWrong": "That is how animal cells divide."
+    },
+    {
+     "id": "C",
+     "text": "budding",
+     "whyWrong": "Budding is a kind of asexual reproduction."
+    },
+    {
+     "id": "D",
+     "text": "no cytokinesis at all",
+     "whyWrong": "Plant cells do divide their cytoplasm."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A rigid wall cannot be pinched in."
+   ],
+   "solution": "A cell plate (the future middle lamella) forms at the centre and grows outwards to the walls.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CC.MITOSIS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cc-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The free-nuclear endosperm of coconut forms because",
+   "options": [
+    {
+     "id": "A",
+     "text": "karyokinesis is not followed by cytokinesis"
+    },
+    {
+     "id": "B",
+     "text": "meiosis takes place repeatedly",
+     "whyWrong": "Endosperm nuclei form by mitosis."
+    },
+    {
+     "id": "C",
+     "text": "cytokinesis happens without karyokinesis",
+     "whyWrong": "It is the other way round."
+    },
+    {
+     "id": "D",
+     "text": "the cells fuse after division",
+     "whyWrong": "The nuclei simply divide without cell walls forming between them."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Many nuclei, one cell."
+   ],
+   "solution": "Repeated nuclear division without cytokinesis gives a multinucleate syncytium.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.CC.MITOSIS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cc-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Crossing over takes place during",
+   "options": [
+    {
+     "id": "A",
+     "text": "pachytene"
+    },
+    {
+     "id": "B",
+     "text": "zygotene",
+     "whyWrong": "Zygotene is synapsis; crossing over follows in pachytene.",
+     "misconception": "BIO.CC.M.PROPHASE_ORDER"
+    },
+    {
+     "id": "C",
+     "text": "diplotene",
+     "whyWrong": "Chiasmata become visible in diplotene, after crossing over.",
+     "misconception": "BIO.CC.M.PROPHASE_ORDER"
+    },
+    {
+     "id": "D",
+     "text": "diakinesis",
+     "whyWrong": "Diakinesis shows terminalisation.",
+     "misconception": "BIO.CC.M.PROPHASE_ORDER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The third sub-stage of prophase I."
+   ],
+   "solution": "Crossing over between non-sister chromatids happens in pachytene, catalysed by recombinase.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CC.MEIOSIS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cc-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Synapsis of homologous chromosomes, forming bivalents, takes place in",
+   "options": [
+    {
+     "id": "A",
+     "text": "zygotene"
+    },
+    {
+     "id": "B",
+     "text": "leptotene",
+     "whyWrong": "In leptotene chromosomes just become visible.",
+     "misconception": "BIO.CC.M.PROPHASE_ORDER"
+    },
+    {
+     "id": "C",
+     "text": "pachytene",
+     "whyWrong": "Pachytene is crossing over.",
+     "misconception": "BIO.CC.M.PROPHASE_ORDER"
+    },
+    {
+     "id": "D",
+     "text": "diakinesis",
+     "whyWrong": "Diakinesis is terminalisation.",
+     "misconception": "BIO.CC.M.PROPHASE_ORDER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Zygon means a yoke."
+   ],
+   "solution": "In zygotene homologues pair up, aided by the synaptonemal complex.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CC.MEIOSIS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cc-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The stage of prophase I that can last for months or years in the oocytes of some vertebrates is",
+   "options": [
+    {
+     "id": "A",
+     "text": "diplotene"
+    },
+    {
+     "id": "B",
+     "text": "leptotene",
+     "whyWrong": "Leptotene is short.",
+     "misconception": "BIO.CC.M.PROPHASE_ORDER"
+    },
+    {
+     "id": "C",
+     "text": "zygotene",
+     "whyWrong": "Zygotene is not the long-lasting stage.",
+     "misconception": "BIO.CC.M.PROPHASE_ORDER"
+    },
+    {
+     "id": "D",
+     "text": "diakinesis",
+     "whyWrong": "Diakinesis is the last, transitional stage.",
+     "misconception": "BIO.CC.M.PROPHASE_ORDER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The stage with X-shaped chiasmata."
+   ],
+   "solution": "Diplotene can last months or years in oocytes.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CC.MEIOSIS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cc-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The chromosome number is halved during",
+   "options": [
+    {
+     "id": "A",
+     "text": "anaphase I, when homologous chromosomes separate"
+    },
+    {
+     "id": "B",
+     "text": "anaphase II, when sister chromatids separate",
+     "whyWrong": "Meiosis II is equational, like mitosis.",
+     "misconception": "BIO.CC.M.REDUCTION_WHEN"
+    },
+    {
+     "id": "C",
+     "text": "S phase",
+     "whyWrong": "S phase doubles DNA.",
+     "misconception": "BIO.CC.M.DNA_VS_CHROMOSOME"
+    },
+    {
+     "id": "D",
+     "text": "interkinesis",
+     "whyWrong": "Nothing separates in interkinesis.",
+     "misconception": "BIO.CC.M.REDUCTION_WHEN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Which division is reductional?"
+   ],
+   "solution": "Homologues separate in anaphase I, halving the chromosome number.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CC.MEIOSIS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cc-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Interkinesis, between meiosis I and meiosis II, differs from interphase because",
+   "options": [
+    {
+     "id": "A",
+     "text": "there is no DNA replication"
+    },
+    {
+     "id": "B",
+     "text": "the cell doubles its chromosome number",
+     "whyWrong": "No replication happens at all.",
+     "misconception": "BIO.CC.M.DNA_VS_CHROMOSOME"
+    },
+    {
+     "id": "C",
+     "text": "crossing over takes place",
+     "whyWrong": "Crossing over is in prophase I."
+    },
+    {
+     "id": "D",
+     "text": "it lasts longer than interphase",
+     "whyWrong": "It is usually short."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What does S phase do that interkinesis does not?"
+   ],
+   "solution": "Interkinesis is short and has no DNA replication.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CC.MEIOSIS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cc-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A meiocyte has 2n = 8. After meiosis I, each daughter cell has",
+   "options": [
+    {
+     "id": "A",
+     "text": "4 chromosomes, each with two chromatids"
+    },
+    {
+     "id": "B",
+     "text": "8 chromosomes, each with one chromatid",
+     "whyWrong": "Homologues have separated, so the number is now 4.",
+     "misconception": "BIO.CC.M.REDUCTION_WHEN"
+    },
+    {
+     "id": "C",
+     "text": "4 chromosomes, each with one chromatid",
+     "whyWrong": "Sister chromatids separate only in meiosis II.",
+     "misconception": "BIO.CC.M.REDUCTION_WHEN"
+    },
+    {
+     "id": "D",
+     "text": "2 chromosomes",
+     "whyWrong": "The number halves once, to 4.",
+     "misconception": "BIO.CC.M.REDUCTION_WHEN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Meiosis I separates homologues, not chromatids."
+   ],
+   "solution": "After meiosis I: n = 4 chromosomes, each still with two sister chromatids.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.CC.MEIOSIS",
+    "BIO.CC.PHASES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cc-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Meiosis is important because it",
+   "options": [
+    {
+     "id": "A",
+     "text": "keeps the chromosome number constant across generations and creates variation"
+    },
+    {
+     "id": "B",
+     "text": "repairs damaged tissues",
+     "whyWrong": "Repair is done by mitosis."
+    },
+    {
+     "id": "C",
+     "text": "produces identical daughter cells",
+     "whyWrong": "Meiosis produces genetically different cells."
+    },
+    {
+     "id": "D",
+     "text": "doubles the chromosome number",
+     "whyWrong": "It halves the chromosome number."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Think of gametes."
+   ],
+   "solution": "Meiosis halves the number so fertilisation restores it, and crossing over and independent assortment create variation.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CC.MEIOSIS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cc-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a typical eukaryotic cell cycle, interphase takes up",
+   "options": [
+    {
+     "id": "A",
+     "text": "more than 95% of the cycle"
+    },
+    {
+     "id": "B",
+     "text": "about half of the cycle",
+     "whyWrong": "Interphase is far longer than the M phase."
+    },
+    {
+     "id": "C",
+     "text": "less than 5% of the cycle",
+     "whyWrong": "That is the M phase."
+    },
+    {
+     "id": "D",
+     "text": "none of the cycle in fast-dividing cells",
+     "whyWrong": "Interphase is always needed to replicate DNA."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A human cell takes about 24 hours, of which mitosis takes about one."
+   ],
+   "solution": "The M phase lasts about an hour; interphase is over 95% of the cycle.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CC.PHASES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

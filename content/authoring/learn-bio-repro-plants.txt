@@ -1,0 +1,102 @@
+# Sexual reproduction in flowering plants (NCERT Class 12, chapter 1). Revision and a checked question bank.
+
+=== LEARN learn-bio-repro-plants | BIO.C.REPRO_PLANTS | Sexual reproduction in flowering plants: NCERT revision | BIOLOGY
+## flower | Flower to seed | quick,standard,deep
+list: A typical anther is bilobed and dithecous with four microsporangia. The wall: epidermis, endothecium, middle layers, tapetum (nourishes pollen). ;; Microspore mother cells divide by meiosis into microspore tetrads. Pollen wall: exine of sporopollenin (most resistant organic material) with germ pores; intine of cellulose and pectin. ;; A mature pollen grain has a vegetative cell (large) and a generative cell (which forms two male gametes). In over 60% of angiosperms pollen is shed at the 2-celled stage. ;; Ovule: funicle, hilum, integuments, micropyle, chalaza, nucellus. Megaspore mother cell → meiosis → four megaspores; one functions (monosporic development). ;; The embryo sac is 7-celled and 8-nucleate: egg apparatus (2 synergids with filiform apparatus + 1 egg) at the micropylar end, 3 antipodals at the chalazal end, and a central cell with 2 polar nuclei. ;; Pollination: autogamy, geitonogamy (genetically like autogamy), xenogamy. Cleistogamous flowers (Viola, Oxalis, Commelina) never open. Water pollination: Vallisneria, Hydrilla, Zostera; most aquatic plants such as water hyacinth and water lily are insect- or wind-pollinated. Wind pollination: one ovule per ovary, many pollen grains (grasses, maize tassels). ;; Outbreeding devices: pollen release and stigma receptivity not synchronised, anther and stigma at different positions, self-incompatibility, unisexual flowers (castor, maize monoecious; papaya dioecious). ;; Double fertilisation: one male gamete + egg → zygote (2n); the other + two polar nuclei → primary endosperm nucleus (3n): triple fusion. ;; Endosperm develops before the embryo. Coconut water is free-nuclear endosperm; the white kernel is cellular endosperm. ;; Albuminous seeds keep endosperm (wheat, maize, castor, coconut); ex-albuminous seeds use it up (pea, groundnut). Persistent nucellus is perisperm (black pepper, beet). ;; Apomixis: seeds without fertilisation (some Asteraceae and grasses); polyembryony in Citrus and mango. Parthenocarpy: fruits without fertilisation (banana).
+mistake: Calling the endosperm diploid. :: It forms by triple fusion of a male gamete with two polar nuclei: 3n.
+
+card: Most resistant organic material :: sporopollenin (pollen exine)
+card: Nutritive layer of the anther wall :: tapetum
+card: Embryo sac :: 7-celled, 8-nucleate
+card: Filiform apparatus :: in synergids; guides the pollen tube
+card: Triple fusion product :: primary endosperm nucleus (3n)
+card: Geitonogamy :: pollination between flowers of the same plant
+card: Cleistogamous flowers :: Viola, Oxalis, Commelina
+card: Water-pollinated plants :: Vallisneria, Hydrilla, Zostera
+card: Persistent nucellus :: perisperm (black pepper, beet)
+card: Ex-albuminous seeds :: pea, groundnut
+card: Polyembryony :: Citrus and mango
+card: Parthenocarpic fruit :: banana
+
+=== BANK BIO.C.REPRO_PLANTS | learn-bio-repro-plants
+
+--- Q rp-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.RP.POLLINATION | diag
+stem: A typical angiosperm embryo sac at maturity is
+*A: 7-celled and 8-nucleate
+B: 8-celled and 8-nucleate :: The central cell holds two polar nuclei. :: BIO.RP.M.PLOIDY
+C: 7-celled and 7-nucleate :: There are 8 nuclei. :: BIO.RP.M.PLOIDY
+D: 4-celled and 4-nucleate :: Three mitotic divisions give 8 nuclei. :: BIO.RP.M.PLOIDY
+hint: 3 antipodals + 2 synergids + 1 egg + 1 central cell.
+solution: Seven cells (with the central cell holding two polar nuclei) and eight nuclei.
+
+--- Q rp-002 | SINGLE | d1 | 30s | UNDERSTAND | skills: BIO.RP.POLLINATION | diag
+stem: The ploidy of the endosperm in angiosperms is
+*A: triploid (3n)
+B: diploid (2n) :: The embryo is 2n; the endosperm comes from triple fusion. :: BIO.RP.M.PLOIDY
+C: haploid (n) :: Gymnosperm endosperm is haploid; angiosperm endosperm is 3n. :: BIO.RP.M.PLOIDY
+D: tetraploid (4n) :: Only three haploid nuclei fuse. :: BIO.RP.M.PLOIDY
+hint: One male gamete + two polar nuclei.
+solution: Triple fusion gives the 3n primary endosperm nucleus.
+
+--- Q rp-003 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.RP.POLLINATION
+stem: The exine of the pollen grain is made of
+*A: sporopollenin
+B: cellulose and pectin :: These form the intine.
+C: lignin :: Lignin is found in wood.
+D: chitin :: Chitin is found in fungi and insects.
+hint: The most resistant organic material known.
+solution: Sporopollenin makes pollen walls resist high temperature, acids and alkalis.
+
+--- Q rp-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.RP.POLLINATION | diag
+stem: Geitonogamy is functionally cross-pollination but genetically similar to autogamy because
+*A: the pollen comes from another flower of the same plant
+B: the pollen comes from a different plant :: That is xenogamy.
+C: the flower never opens :: That is cleistogamy.
+D: pollination happens by water :: The mode of transfer does not decide this.
+hint: Same plant, different flower.
+solution: Pollen from the same plant carries the same genes, so it is genetically like self-pollination.
+
+--- Q rp-005 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.RP.POLLINATION
+stem: Water pollination is found in
+*A: Vallisneria and Hydrilla
+B: water hyacinth and water lily :: These emerge above water and are pollinated by insects or wind.
+C: maize :: Maize is wind-pollinated.
+D: Salvia :: Salvia is insect-pollinated.
+hint: Submerged plants.
+solution: Vallisneria, Hydrilla and Zostera are water-pollinated.
+
+--- Q rp-006 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.RP.POLLINATION
+stem: The filiform apparatus, which guides the pollen tube, is found in the
+*A: synergids
+B: antipodal cells :: Antipodals are at the chalazal end.
+C: egg cell :: The egg lies between the synergids.
+D: central cell :: The central cell holds the polar nuclei.
+hint: Cells of the egg apparatus.
+solution: Synergids have the filiform apparatus at their micropylar tips.
+
+--- Q rp-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.RP.POLLINATION
+stem: Seeds of pea and groundnut have no endosperm at maturity because
+*A: the endosperm is completely used up by the developing embryo
+B: endosperm never forms in them :: It forms but is consumed. :: BIO.RP.M.PLOIDY
+C: double fertilisation does not occur :: Double fertilisation occurs in all angiosperms.
+D: the nucellus replaces it :: A persistent nucellus is perisperm, as in black pepper.
+hint: Ex-albuminous seeds.
+solution: In ex-albuminous seeds the endosperm is fully consumed before the seed matures.
+
+--- Q rp-008 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.RP.POLLINATION
+stem: Polyembryony is commonly seen in
+*A: Citrus and mango
+B: banana :: Banana is parthenocarpic.
+C: wheat :: Wheat does not commonly show it.
+D: pea :: Pea does not commonly show it.
+hint: Nucellar cells form extra embryos.
+solution: Citrus and mango often show polyembryony.
+
+--- Q rp-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.RP.POLLINATION
+stem: Papaya cannot self-pollinate because it is
+*A: dioecious, with male and female flowers on different plants
+B: monoecious :: Castor and maize are monoecious.
+C: cleistogamous :: Cleistogamous flowers self-pollinate.
+D: apomictic :: Apomixis is seed formation without fertilisation.
+hint: Separate male and female plants.
+solution: Dioecy prevents both autogamy and geitonogamy.

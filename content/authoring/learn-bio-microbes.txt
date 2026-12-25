@@ -1,0 +1,103 @@
+# Microbes in human welfare (NCERT Class 12, chapter 8). Revision and a checked question bank.
+
+=== LEARN learn-bio-microbes | BIO.C.MICROBES | Microbes in human welfare: NCERT revision | BIOLOGY
+## uses | Microbes and their uses | quick,standard,deep
+list: Household: Lactobacillus (lactic acid bacteria, LAB) turns milk into curd and adds vitamin B₁₂; dough for dosa and idli is fermented by bacteria; bread dough by baker's yeast, Saccharomyces cerevisiae; Swiss cheese gets its large holes from CO₂ made by Propionibacterium sharmanii; Roquefort cheese is ripened by fungi. ;; Beverages: Saccharomyces cerevisiae (brewer's yeast) ferments malted cereals and fruit juices; wine and beer are not distilled; whisky, brandy and rum are distilled. ;; Antibiotics: penicillin, discovered by Alexander Fleming from Penicillium notatum; its full potential was shown by Ernst Chain and Howard Florey. ;; Chemicals and enzymes: Aspergillus niger (citric acid), Acetobacter aceti (acetic acid), Clostridium butylicum (butyric acid), Lactobacillus (lactic acid), Saccharomyces (ethanol). Lipases in detergents; pectinases and proteases clear fruit juices; streptokinase from Streptococcus dissolves blood clots. ;; Bioactive molecules: cyclosporin A from Trichoderma polysporum (immunosuppressant for transplants); statins from Monascus purpureus (lower blood cholesterol by competitively inhibiting the enzyme for cholesterol synthesis). ;; Sewage treatment: primary treatment removes particles by filtration and sedimentation; secondary (biological) treatment uses aerobic flocs that reduce BOD; activated sludge goes to anaerobic sludge digesters, where bacteria make biogas (methane, H₂S, CO₂). ;; Biogas: methanogens such as Methanobacterium in cattle dung; the technology was developed in India mainly by IARI and KVIC. ;; Biocontrol: ladybird and dragonflies eat aphids and mosquitoes; Bacillus thuringiensis against butterfly caterpillars; Trichoderma against plant pathogens; baculoviruses (Nucleopolyhedrovirus) are species-specific insecticides, good for IPM. ;; Biofertilisers: Rhizobium (root nodules of legumes), Azospirillum and Azotobacter (free-living N₂ fixers), Glomus (mycorrhiza, absorbs phosphorus), cyanobacteria (Anabaena, Nostoc, Oscillatoria) in paddy fields.
+mistake: Thinking higher BOD means cleaner water. :: BOD measures oxygen needed to break down organic matter: the higher the BOD, the more polluted the water.
+
+card: Curd :: Lactobacillus (also adds vitamin B₁₂)
+card: Holes in Swiss cheese :: CO₂ from Propionibacterium sharmanii
+card: Baker's and brewer's yeast :: Saccharomyces cerevisiae
+card: Penicillin discovered by :: Alexander Fleming (Penicillium notatum)
+card: Citric acid :: Aspergillus niger
+card: Acetic acid :: Acetobacter aceti
+card: Clot buster :: streptokinase from Streptococcus
+card: Cyclosporin A :: Trichoderma polysporum (immunosuppressant)
+card: Statins :: Monascus purpureus
+card: High BOD means :: more organic pollution
+card: Biogas bacteria :: methanogens (Methanobacterium)
+card: Species-specific viral insecticide :: baculoviruses (Nucleopolyhedrovirus)
+card: Mycorrhizal fungus for phosphorus :: Glomus
+
+=== BANK BIO.C.MICROBES | learn-bio-microbes
+
+--- Q mic-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.MIC.USES | diag
+stem: The large holes in Swiss cheese are due to CO₂ produced by
+*A: Propionibacterium sharmanii
+B: Lactobacillus :: Lactobacillus turns milk into curd. :: BIO.MIC.M.SOURCE
+C: Saccharomyces cerevisiae :: Yeast leavens bread and ferments drinks. :: BIO.MIC.M.SOURCE
+D: Aspergillus niger :: Aspergillus niger makes citric acid. :: BIO.MIC.M.SOURCE
+hint: A bacterium named after propionic acid.
+solution: Propionibacterium sharmanii produces CO₂ that forms the holes.
+
+--- Q mic-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.MIC.USES | diag
+stem: Statins, which lower blood cholesterol, are obtained from the yeast
+*A: Monascus purpureus
+B: Trichoderma polysporum :: Trichoderma gives cyclosporin A. :: BIO.MIC.M.SOURCE
+C: Penicillium notatum :: Penicillium gives penicillin. :: BIO.MIC.M.SOURCE
+D: Streptococcus :: Streptococcus gives streptokinase. :: BIO.MIC.M.SOURCE
+hint: A red yeast.
+solution: Monascus purpureus produces statins, which competitively inhibit an enzyme of cholesterol synthesis.
+
+--- Q mic-003 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.MIC.USES | diag
+stem: Cyclosporin A, used as an immunosuppressant in organ transplants, is produced by
+*A: Trichoderma polysporum
+B: Monascus purpureus :: Monascus gives statins. :: BIO.MIC.M.SOURCE
+C: Aspergillus niger :: It makes citric acid. :: BIO.MIC.M.SOURCE
+D: Acetobacter aceti :: It makes acetic acid. :: BIO.MIC.M.SOURCE
+hint: A fungus also used for biocontrol.
+solution: Trichoderma polysporum produces cyclosporin A.
+
+--- Q mic-004 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.MIC.USES
+stem: Citric acid is produced commercially using
+*A: Aspergillus niger
+B: Acetobacter aceti :: Acetobacter makes acetic acid. :: BIO.MIC.M.SOURCE
+C: Clostridium butylicum :: Clostridium makes butyric acid. :: BIO.MIC.M.SOURCE
+D: Lactobacillus :: Lactobacillus makes lactic acid. :: BIO.MIC.M.SOURCE
+hint: A black mould.
+solution: Aspergillus niger is used to make citric acid.
+
+--- Q mic-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.MIC.USES | diag
+stem: A sample of waste water has a high BOD. This means it
+*A: contains a lot of organic matter and is heavily polluted
+B: is clean and rich in oxygen :: High BOD means much organic matter to break down.
+C: has no microbes :: BOD depends on microbes breaking down organic matter.
+D: is ready to be released into rivers :: High-BOD water must be treated first.
+hint: Biochemical oxygen demand.
+solution: BOD is the oxygen microbes need to oxidise the organic matter; high BOD means more pollution.
+
+--- Q mic-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.MIC.USES
+stem: Biogas produced in sludge digesters and gobar gas plants is made by
+*A: anaerobic methanogens such as Methanobacterium
+B: aerobic bacteria in flocs :: Flocs work in aerobic secondary treatment.
+C: Rhizobium :: Rhizobium fixes nitrogen in root nodules. :: BIO.MIC.M.SOURCE
+D: yeast :: Yeast produces ethanol and CO₂. :: BIO.MIC.M.SOURCE
+hint: Mostly methane.
+solution: Methanogens growing anaerobically on cellulose-rich material produce methane-rich biogas.
+
+--- Q mic-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.MIC.USES
+stem: Baculoviruses are well suited for integrated pest management because they
+*A: are species-specific and do not harm non-target insects
+B: kill all insects in the field :: Their value is that they are narrow-spectrum.
+C: fix nitrogen :: They are insect pathogens, not nitrogen fixers.
+D: are chemical pesticides :: They are biological agents.
+hint: Nucleopolyhedrovirus.
+solution: Baculoviruses attack specific insects only, sparing beneficial insects.
+
+--- Q mic-008 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.MIC.USES
+stem: The mycorrhizal fungus Glomus mainly helps plants absorb
+*A: phosphorus from the soil
+B: nitrogen from the air :: Nitrogen is fixed by bacteria such as Rhizobium.
+C: carbon dioxide :: Plants take CO₂ through leaves.
+D: oxygen :: Mycorrhiza helps with phosphorus.
+hint: A fungal partner in roots.
+solution: Glomus absorbs phosphorus from the soil and passes it to the plant.
+
+--- Q mic-009 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.MIC.USES
+stem: Streptokinase, used to clear clots in blood vessels, is produced by
+*A: Streptococcus
+B: Streptomyces :: Streptomyces gives many antibiotics. :: BIO.MIC.M.SOURCE
+C: Penicillium :: Penicillium gives penicillin. :: BIO.MIC.M.SOURCE
+D: Trichoderma :: Trichoderma gives cyclosporin A. :: BIO.MIC.M.SOURCE
+hint: The name of the enzyme comes from the microbe.
+solution: Streptokinase from Streptococcus (modified by genetic engineering) acts as a clot buster.

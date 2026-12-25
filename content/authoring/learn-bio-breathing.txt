@@ -1,0 +1,134 @@
+# Breathing and exchange of gases (NCERT Class 11, chapter 17). Revision and a checked question bank.
+
+=== LEARN learn-bio-breathing | BIO.C.BREATHING | Breathing and exchange of gases: NCERT revision | BIOLOGY
+## start | Pressure differences do everything | quick,standard,deep
+p: Air and gases always move from higher to lower pressure. Breathing changes the volume of the chest to create those differences; gas exchange follows partial-pressure gradients; and haemoglobin carries oxygen where its partial pressure is high and releases it where it is low.
+
+## mechanism | Organs, mechanism and volumes | quick,standard,deep
+list: Respiratory organs: body surface (sponges, earthworms use skin), tracheal tubes (insects), gills (most aquatic arthropods, fish), lungs (reptiles, birds, mammals); frogs use skin and lungs. ;; Path: nostrils → nasal chamber → pharynx → larynx (sound box) → trachea → bronchi → bronchioles → alveoli. The epiglottis stops food entering the larynx. ;; Trachea and bronchi have incomplete C-shaped cartilage rings. ;; Inspiration: diaphragm and external intercostal muscles contract, increasing chest volume and lowering lung pressure below the atmosphere. Expiration is mostly passive. ;; A healthy adult breathes 12–16 times a minute. ;; Volumes: TV 500 mL, IRV 2500–3000 mL, ERV 1000–1100 mL, RV 1100–1200 mL. ;; Vital capacity = ERV + TV + IRV; total lung capacity = VC + RV; FRC = ERV + RV; IC = TV + IRV. ;; A spirometer measures the volumes (not RV).
+example: Vital capacity :: With TV 500 mL, IRV 3000 mL and ERV 1000 mL, find the vital capacity. :: VC = ERV + TV + IRV = 1000 + 500 + 3000. :: 4500 mL
+mistake: Adding RV into the vital capacity. :: RV cannot be breathed out; VC is ERV + TV + IRV.
+
+## transport | Exchange and transport | quick,standard,deep
+list: Partial pressures (mm Hg): alveoli pO₂ 104, pCO₂ 40; deoxygenated blood pO₂ 40, pCO₂ 45; oxygenated blood pO₂ 95, pCO₂ 40; tissues pO₂ 40, pCO₂ 45. ;; CO₂ is 20–25 times more soluble than O₂, so it diffuses faster per unit pressure difference. ;; About 97% of O₂ travels bound to haemoglobin as oxyhaemoglobin; 3% dissolved in plasma. Each haemoglobin carries up to 4 O₂. ;; The oxygen dissociation curve is sigmoid; low pO₂, high pCO₂, high H⁺ and high temperature favour release. ;; Every 100 mL of oxygenated blood delivers about 5 mL of O₂ to the tissues. ;; CO₂: about 20–25% as carbamino-haemoglobin, about 70% as bicarbonate (carbonic anhydrase in RBCs), about 7% dissolved. Every 100 mL of deoxygenated blood delivers about 4 mL of CO₂ to the alveoli. ;; The respiratory rhythm centre is in the medulla; the pneumotaxic centre in the pons moderates it; a chemosensitive area responds to CO₂ and H⁺. ;; Disorders: asthma (bronchiole inflammation), emphysema (alveolar walls damaged, often from smoking), occupational lung disorders (fibrosis from dust, e.g. silica or asbestos).
+mistake: Thinking oxygen concentration controls breathing rate most. :: The chemosensitive area responds mainly to CO₂ and H⁺; O₂ has little role.
+
+card: Vital capacity :: ERV + TV + IRV
+card: Total lung capacity :: VC + RV
+card: Functional residual capacity :: ERV + RV
+card: Tidal volume :: about 500 mL
+card: Alveolar pO₂ / pCO₂ :: 104 / 40 mm Hg
+card: O₂ carried as oxyhaemoglobin :: about 97%
+card: CO₂ carried as bicarbonate :: about 70%
+card: O₂ delivered per 100 mL blood :: about 5 mL
+card: Respiratory rhythm centre :: medulla
+card: Pneumotaxic centre :: pons
+card: Emphysema :: damaged alveolar walls, less surface area
+
+=== BANK BIO.C.BREATHING | learn-bio-breathing
+
+--- Q br-001 | SINGLE | d2 | 40s | APPLY | skills: BIO.BR.MECHANISM | diag
+stem: Vital capacity is the sum of
+*A: ERV, TV and IRV
+B: ERV, TV, IRV and RV :: Adding RV gives total lung capacity. :: BIO.BR.M.VOLUMES
+C: TV and IRV :: That is the inspiratory capacity. :: BIO.BR.M.VOLUMES
+D: ERV and RV :: That is the functional residual capacity. :: BIO.BR.M.VOLUMES
+hint: The most air you can breathe out after the deepest breath in.
+solution: VC = ERV + TV + IRV.
+
+--- Q br-002 | NUMERIC | d2 | 40s | APPLY | skills: BIO.BR.MECHANISM
+stem: A person has TV = 500 mL, IRV = 3000 mL, ERV = 1100 mL and RV = 1200 mL. Find the total lung capacity in mL.
+answer: 5800 ± 1
+hint: TLC = VC + RV.
+solution: VC = 1100 + 500 + 3000 = 4600 mL; TLC = 4600 + 1200 = 5800 mL.
+calc: 1100 + 500 + 3000 + 1200 = 5800
+
+--- Q br-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BR.MECHANISM | diag
+stem: During inspiration,
+*A: the diaphragm and external intercostal muscles contract, and lung pressure falls below the atmospheric pressure
+B: the diaphragm relaxes and becomes dome-shaped :: That happens in expiration.
+C: the lung pressure rises above the atmospheric pressure :: That pushes air out, as in expiration.
+D: the internal intercostal muscles contract to enlarge the chest :: Internal intercostals help forced expiration.
+hint: Air moves from high to low pressure.
+solution: Contraction of the diaphragm and external intercostals enlarges the thorax, lowering lung pressure, so air flows in.
+
+--- Q br-004 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BR.MECHANISM
+stem: The structure that prevents food from entering the larynx is the
+*A: epiglottis
+B: glottis :: The glottis is the opening that the epiglottis covers.
+C: uvula :: The uvula hangs from the soft palate.
+D: trachea :: The trachea is the windpipe.
+hint: A cartilaginous flap.
+solution: The epiglottis covers the glottis during swallowing.
+
+--- Q br-005 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BR.MECHANISM
+stem: Tracheal tubes are the respiratory organs of
+*A: insects
+B: fish :: Fish use gills.
+C: earthworms :: Earthworms breathe through moist skin.
+D: frogs :: Frogs use lungs and skin.
+hint: A network of air tubes.
+solution: Insects have a network of tracheal tubes.
+
+--- Q br-006 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.BR.TRANSPORT | diag
+stem: The partial pressure of oxygen in the alveoli is about
+*A: 104 mm Hg
+B: 40 mm Hg :: 40 mm Hg is the pO₂ of tissues and deoxygenated blood.
+C: 159 mm Hg :: 159 mm Hg is atmospheric air.
+D: 95 mm Hg :: 95 mm Hg is oxygenated blood.
+hint: Higher than in blood, lower than in the atmosphere.
+solution: Alveolar pO₂ is 104 mm Hg.
+
+--- Q br-007 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.BR.TRANSPORT | diag
+stem: Most carbon dioxide is carried in the blood as
+*A: bicarbonate, about 70%
+B: carbamino-haemoglobin, about 70% :: Carbamino-haemoglobin carries only 20–25%. :: BIO.BR.M.CO2_TRANSPORT
+C: dissolved CO₂, about 70% :: Only about 7% is dissolved. :: BIO.BR.M.CO2_TRANSPORT
+D: carboxyhaemoglobin :: Carboxyhaemoglobin forms with carbon monoxide. :: BIO.BR.M.CO2_TRANSPORT
+hint: Carbonic anhydrase in RBCs.
+solution: About 70% travels as bicarbonate, 20–25% as carbamino-haemoglobin, and 7% dissolved.
+
+--- Q br-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BR.TRANSPORT
+stem: Which conditions in the tissues help oxyhaemoglobin release its oxygen?
+*A: low pO₂, high pCO₂, high H⁺ and higher temperature
+B: high pO₂ and low pCO₂ :: Those conditions, in the alveoli, favour oxygen binding.
+C: low temperature and low H⁺ :: Those favour binding.
+D: high pO₂ and high pH :: Those favour binding in the lungs.
+hint: Active tissues are warm and acidic.
+solution: Low pO₂, high pCO₂, high H⁺ and high temperature shift the curve to the right and favour release.
+
+--- Q br-009 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.BR.TRANSPORT
+stem: Under normal conditions, every 100 mL of oxygenated blood delivers to the tissues about
+*A: 5 mL of O₂
+B: 20 mL of O₂ :: About 20 mL is carried; about 5 mL is delivered.
+C: 4 mL of O₂ :: 4 mL is the CO₂ delivered to the alveoli per 100 mL.
+D: 50 mL of O₂ :: That is far more than blood carries.
+hint: An NCERT figure.
+solution: About 5 mL of O₂ per 100 mL; deoxygenated blood delivers about 4 mL of CO₂ to the alveoli.
+
+--- Q br-010 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.BR.TRANSPORT
+stem: The respiratory rhythm centre is located in the
+*A: medulla
+B: pons :: The pons has the pneumotaxic centre, which moderates the rhythm.
+C: cerebellum :: The cerebellum controls balance.
+D: hypothalamus :: The hypothalamus controls temperature and hunger.
+hint: The hindbrain region joined to the spinal cord.
+solution: The rhythm centre is in the medulla; the pneumotaxic centre in the pons moderates it.
+
+--- Q br-011 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BR.TRANSPORT
+stem: Although the partial-pressure difference is smaller for CO₂ than for O₂, CO₂ diffuses well because
+*A: its solubility is 20–25 times higher than that of O₂
+B: it is lighter than O₂ :: CO₂ (44) is heavier than O₂ (32).
+C: alveolar walls are permeable only to CO₂ :: Both gases cross the alveolar walls.
+D: haemoglobin pushes it out :: Diffusion depends on gradient and solubility.
+hint: Diffusion depends on solubility too.
+solution: CO₂ is 20–25 times more soluble, so more diffuses per unit pressure difference.
+
+--- Q br-012 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BR.TRANSPORT
+stem: Emphysema is a chronic disorder in which
+*A: alveolar walls are damaged, reducing the respiratory surface
+B: bronchioles become inflamed and narrow :: That describes asthma.
+C: the lungs fill with fluid due to infection :: That describes pneumonia.
+D: dust causes fibrosis of lung tissue :: That is an occupational lung disorder.
+hint: Cigarette smoking is a major cause.
+solution: In emphysema alveolar walls are damaged, so the surface for gas exchange falls.

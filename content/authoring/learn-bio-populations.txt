@@ -1,0 +1,91 @@
+# Organisms and populations (NCERT Class 12, chapter 11). Revision and a checked question bank.
+
+=== LEARN learn-bio-populations | BIO.C.ORGANISMS_POPULATIONS | Organisms and populations: NCERT revision | BIOLOGY
+## populations | Adaptation, populations, interactions | quick,standard,deep
+list: Organisms either regulate (homeostasis, mammals and birds), conform (most animals and nearly all plants), migrate, or suspend activity (hibernation of bears, aestivation of snails and fish, diapause of zooplankton). ;; Adaptations: kangaroo rat meets its water needs by oxidising internal fat and concentrates urine; desert plants have a thick cuticle, sunken stomata and CAM; Allen's rule: mammals of colder climates have shorter ears and limbs; seals have blubber; at high altitude the body makes more RBCs and breathes faster. ;; Population attributes: birth rate (natality), death rate (mortality), sex ratio, age pyramids (expanding, stable, declining). ;; Population density changes by natality and immigration (increase) and mortality and emigration (decrease). ;; Exponential growth: dN/dt = rN (J-shaped curve); Nₜ = N₀eʳᵗ. Logistic growth: dN/dt = rN(K − N)/K (sigmoid, S-shaped) with carrying capacity K. r for the Norway rat is 0.015 and for the flour beetle 0.12; in India in 1981, r was 0.0205. ;; Life history: some organisms breed once (Pacific salmon, bamboo), others many times (most birds and mammals). ;; Interactions: mutualism (+/+): lichens, mycorrhiza, fig and wasp, orchid Ophrys and bee (sexual deceit); competition (−/−): Gause's competitive exclusion principle, resource partitioning in MacArthur's warblers; predation (+/−): prickly pear cactus controlled in Australia by a moth; parasitism (+/−): cuckoo (brood parasitism), Cuscuta; commensalism (+/0): orchid on a mango branch, barnacles on whales, cattle egret and cattle, clownfish and sea anemone; amensalism (−/0).
+mistake: Calling the orchid growing on a mango branch a parasite. :: It is an epiphyte that takes nothing from the tree: commensalism.
+
+card: Kangaroo rat gets water by :: oxidising internal fat
+card: Allen's rule :: shorter ears and limbs in colder climates
+card: Exponential growth :: dN/dt = rN (J-shaped)
+card: Logistic growth :: dN/dt = rN(K − N)/K (S-shaped)
+card: K stands for :: carrying capacity
+card: Competitive exclusion principle :: Gause
+card: Sexual deceit :: orchid Ophrys and bee
+card: Brood parasitism :: cuckoo laying eggs in a crow's nest
+card: Commensalism examples :: orchid on mango, barnacles on whale, egret and cattle
+card: Mutualism examples :: lichens, mycorrhiza, fig and wasp
+
+=== BANK BIO.C.ORGANISMS_POPULATIONS | learn-bio-populations
+
+--- Q pop-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.ORG.POPULATION | diag
+stem: An orchid growing as an epiphyte on a mango branch is an example of
+*A: commensalism
+B: parasitism :: The orchid takes nothing from the mango tree. :: BIO.ORG.M.INTERACTION
+C: mutualism :: The mango tree gets no benefit. :: BIO.ORG.M.INTERACTION
+D: amensalism :: Neither species is harmed. :: BIO.ORG.M.INTERACTION
+hint: One benefits, the other is unaffected.
+solution: The orchid benefits and the tree is neither helped nor harmed.
+
+--- Q pop-002 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.ORG.POPULATION | diag
+stem: The relationship between a fig tree and its pollinator wasp is
+*A: mutualism
+B: commensalism :: Both partners benefit. :: BIO.ORG.M.INTERACTION
+C: parasitism :: Neither is harmed overall. :: BIO.ORG.M.INTERACTION
+D: competition :: They do not compete. :: BIO.ORG.M.INTERACTION
+hint: The wasp lays eggs inside the fruit and pollinates the flowers.
+solution: The wasp pollinates the fig; the fig gives the wasp a site for its eggs and food: mutualism.
+
+--- Q pop-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.ORG.POPULATION | diag
+stem: The cuckoo lays its eggs in the nest of a crow. This is
+*A: brood parasitism
+B: commensalism :: The crow is harmed by raising another bird's young. :: BIO.ORG.M.INTERACTION
+C: mutualism :: The crow gains nothing. :: BIO.ORG.M.INTERACTION
+D: predation :: The cuckoo does not eat the crow. :: BIO.ORG.M.INTERACTION
+hint: The host incubates the parasite's eggs.
+solution: Brood parasitism: the host bird raises the cuckoo's young.
+
+--- Q pop-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.ORG.POPULATION
+stem: In the logistic growth equation dN/dt = rN(K − N)/K, the symbol K stands for
+*A: the carrying capacity
+B: the intrinsic rate of natural increase :: That is r.
+C: the population density :: That is N.
+D: the birth rate :: The birth rate is part of r.
+hint: The plateau of the S-shaped curve.
+solution: K is the carrying capacity, the maximum population the environment can support.
+
+--- Q pop-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.ORG.POPULATION
+stem: Unlimited resources give a population growth curve that is
+*A: J-shaped (exponential)
+B: S-shaped (sigmoid) :: Sigmoid growth happens when resources are limited.
+C: a straight horizontal line :: The population grows.
+D: bell-shaped :: That is not a growth curve of numbers.
+hint: dN/dt = rN.
+solution: Exponential growth with unlimited resources gives a J-shaped curve.
+
+--- Q pop-006 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.ORG.POPULATION
+stem: The kangaroo rat of North American deserts meets its water needs mainly by
+*A: oxidising its internal fat and concentrating its urine
+B: drinking water from desert pools :: It can live without drinking water.
+C: storing water in its tail :: It has no such store.
+D: eating cactus stems :: Its key adaptation is metabolic water.
+hint: Metabolic water.
+solution: It makes water by oxidising fat and excretes very concentrated urine.
+
+--- Q pop-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.ORG.POPULATION
+stem: Gause's competitive exclusion principle states that
+*A: two closely related species competing for the same resource cannot coexist indefinitely
+B: all species in a habitat coexist peacefully :: Competition can exclude the weaker species.
+C: predators always eliminate their prey :: That is not the principle.
+D: populations grow exponentially :: That is a growth model.
+hint: The inferior competitor is eliminated.
+solution: Two species using the same limiting resource cannot coexist for ever; the weaker one is excluded.
+
+--- Q pop-008 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.ORG.POPULATION
+stem: Mammals from colder climates have shorter ears and limbs to reduce heat loss. This is
+*A: Allen's rule
+B: Gause's principle :: That is about competition.
+C: Blackman's law :: That is about limiting factors in photosynthesis.
+D: the Hardy–Weinberg principle :: That is about allele frequencies.
+hint: Body extremities.
+solution: Allen's rule.

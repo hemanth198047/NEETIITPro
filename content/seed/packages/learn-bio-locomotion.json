@@ -1,0 +1,644 @@
+{
+ "lesson": {
+  "id": "learn-bio-locomotion",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.LOCOMOTION",
+  "title": "Locomotion and movement: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Filaments slide, bones count",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Two topics carry the marks: the sliding filament theory (what shortens and what stays the same) and the skeleton (bone counts and joints). Learn the sarcomere as a picture and the skeleton as numbers."
+      }
+     ]
+    },
+    {
+     "id": "muscle",
+     "title": "Muscle",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Movement types: amoeboid (macrophages, leucocytes), ciliary (trachea, oviduct), muscular.",
+        "Skeletal muscle is striated and voluntary; visceral is smooth and involuntary; cardiac is striated, branched and involuntary.",
+        "A muscle fibre is a syncytium; its plasma membrane is the sarcolemma, its ER the sarcoplasmic reticulum (stores Ca²⁺).",
+        "The sarcomere is the unit between two Z lines. Light I band has only actin; dark A band has myosin; the H zone is the central part of the A band without overlap; the M line is at the centre.",
+        "Actin (thin) filament: F-actin with tropomyosin and troponin; myosin (thick) filament: meromyosin with a head (heavy meromyosin, an ATPase) and tail.",
+        "Contraction: a nerve signal releases acetylcholine; Ca²⁺ from the sarcoplasmic reticulum binds troponin, uncovering actin's sites; myosin heads bind, pull and release using ATP.",
+        "During contraction the I band and H zone shorten while the A band stays the same.",
+        "Red fibres have much myoglobin and many mitochondria (aerobic); white fibres have little myoglobin (anaerobic, lactic acid)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying the A band shortens in contraction.",
+       "fix": "The A band, the length of the myosin filaments, stays the same; the I band shortens."
+      }
+     ]
+    },
+    {
+     "id": "skeleton",
+     "title": "Skeleton and joints",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "The human skeleton has 206 bones: axial 80 and appendicular 126.",
+        "Skull 22 bones: cranial 8 and facial 14; plus the hyoid and 3 ear ossicles on each side (malleus, incus, stapes).",
+        "Vertebral column: 26 bones in the adult (from 33 vertebrae): cervical 7, thoracic 12, lumbar 5, sacral (1 fused), coccygeal (1 fused).",
+        "Ribs: 12 pairs; the first 7 pairs are true ribs (attached to the sternum), 8th–10th are false (vertebrochondral), 11th and 12th are floating.",
+        "Each limb has 30 bones.",
+        "Pectoral girdle: clavicle and scapula (glenoid cavity); pelvic girdle: two coxal bones (ilium, ischium, pubis) with the acetabulum.",
+        "Joints: fibrous (skull sutures, immovable), cartilaginous (between vertebrae, limited movement), synovial (freely movable: ball and socket in shoulder and hip, hinge in knee, pivot between atlas and axis, gliding between carpals, saddle between carpal and metacarpal of thumb).",
+        "Disorders: myasthenia gravis (autoimmune, neuromuscular junction), muscular dystrophy (genetic), tetany (low Ca²⁺), arthritis, osteoporosis (less bone mass, low oestrogen), gout (uric acid crystals in joints)."
+       ]
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Unit of contraction",
+     "back": "sarcomere (Z line to Z line)"
+    },
+    {
+     "front": "I band contains",
+     "back": "actin only"
+    },
+    {
+     "front": "Band that stays the same length in contraction",
+     "back": "A band"
+    },
+    {
+     "front": "Calcium for contraction is stored in",
+     "back": "sarcoplasmic reticulum"
+    },
+    {
+     "front": "Ca²⁺ binds",
+     "back": "troponin"
+    },
+    {
+     "front": "Total bones in adult humans",
+     "back": "206 (axial 80, appendicular 126)"
+    },
+    {
+     "front": "Skull bones",
+     "back": "22 (8 cranial, 14 facial)"
+    },
+    {
+     "front": "Cervical vertebrae",
+     "back": "7"
+    },
+    {
+     "front": "Floating ribs",
+     "back": "11th and 12th pairs"
+    },
+    {
+     "front": "Pivot joint",
+     "back": "between atlas and axis"
+    },
+    {
+     "front": "Saddle joint",
+     "back": "carpal–metacarpal of the thumb"
+    },
+    {
+     "front": "Myasthenia gravis",
+     "back": "autoimmune disorder of the neuromuscular junction"
+    },
+    {
+     "front": "Gout",
+     "back": "uric acid crystals in joints"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "loc-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "During the contraction of a skeletal muscle,",
+   "options": [
+    {
+     "id": "A",
+     "text": "the I band shortens but the A band stays the same"
+    },
+    {
+     "id": "B",
+     "text": "the A band shortens but the I band stays the same",
+     "whyWrong": "The A band is the length of myosin; it does not change.",
+     "misconception": "BIO.LOC.M.BANDS"
+    },
+    {
+     "id": "C",
+     "text": "both A and I bands lengthen",
+     "whyWrong": "The sarcomere shortens.",
+     "misconception": "BIO.LOC.M.BANDS"
+    },
+    {
+     "id": "D",
+     "text": "the actin filaments themselves shorten",
+     "whyWrong": "Filaments slide; they do not shorten.",
+     "misconception": "BIO.LOC.M.BANDS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Sliding filaments."
+   ],
+   "solution": "Actin slides over myosin; the I band and H zone shorten, the A band does not change.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.LOC.MUSCLE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "loc-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The light (I) band of a sarcomere contains",
+   "options": [
+    {
+     "id": "A",
+     "text": "actin only"
+    },
+    {
+     "id": "B",
+     "text": "myosin only",
+     "whyWrong": "Myosin is in the A band.",
+     "misconception": "BIO.LOC.M.BANDS"
+    },
+    {
+     "id": "C",
+     "text": "both actin and myosin throughout",
+     "whyWrong": "The I band has no myosin.",
+     "misconception": "BIO.LOC.M.BANDS"
+    },
+    {
+     "id": "D",
+     "text": "neither actin nor myosin",
+     "whyWrong": "The I band is made of thin filaments.",
+     "misconception": "BIO.LOC.M.BANDS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Isotropic band."
+   ],
+   "solution": "The I band has only thin (actin) filaments.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.LOC.MUSCLE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "loc-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In muscle contraction, calcium ions released from the sarcoplasmic reticulum bind to",
+   "options": [
+    {
+     "id": "A",
+     "text": "troponin, exposing the binding sites on actin"
+    },
+    {
+     "id": "B",
+     "text": "myosin heads, making them break down ATP",
+     "whyWrong": "Ca²⁺ binds troponin on the thin filament."
+    },
+    {
+     "id": "C",
+     "text": "tropomyosin, which then binds myosin",
+     "whyWrong": "Tropomyosin moves when troponin binds Ca²⁺."
+    },
+    {
+     "id": "D",
+     "text": "acetylcholine",
+     "whyWrong": "Acetylcholine acts at the neuromuscular junction."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A regulatory protein on the thin filament."
+   ],
+   "solution": "Ca²⁺ binds troponin, the masking tropomyosin shifts, and myosin heads can bind actin.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.LOC.MUSCLE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "loc-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Red muscle fibres differ from white fibres in having",
+   "options": [
+    {
+     "id": "A",
+     "text": "more myoglobin and more mitochondria"
+    },
+    {
+     "id": "B",
+     "text": "less myoglobin",
+     "whyWrong": "Myoglobin gives the red colour."
+    },
+    {
+     "id": "C",
+     "text": "no mitochondria",
+     "whyWrong": "Red fibres are aerobic and full of mitochondria."
+    },
+    {
+     "id": "D",
+     "text": "only anaerobic respiration",
+     "whyWrong": "White fibres depend more on anaerobic respiration."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The red pigment stores oxygen."
+   ],
+   "solution": "Red fibres have high myoglobin and many mitochondria for aerobic work.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.LOC.MUSCLE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "loc-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The head of the myosin molecule",
+   "options": [
+    {
+     "id": "A",
+     "text": "has ATPase activity and binds actin"
+    },
+    {
+     "id": "B",
+     "text": "binds calcium ions",
+     "whyWrong": "Troponin binds Ca²⁺."
+    },
+    {
+     "id": "C",
+     "text": "is made of F-actin",
+     "whyWrong": "Actin forms the thin filament."
+    },
+    {
+     "id": "D",
+     "text": "forms the Z line",
+     "whyWrong": "Z lines anchor thin filaments."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Heavy meromyosin."
+   ],
+   "solution": "The myosin head (heavy meromyosin) is an ATPase with an actin-binding site.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.LOC.MUSCLE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "loc-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The adult human skull has",
+   "options": [
+    {
+     "id": "A",
+     "text": "22 bones: 8 cranial and 14 facial"
+    },
+    {
+     "id": "B",
+     "text": "22 bones: 14 cranial and 8 facial",
+     "whyWrong": "The numbers are swapped.",
+     "misconception": "BIO.LOC.M.BONE_COUNT"
+    },
+    {
+     "id": "C",
+     "text": "8 bones in all",
+     "whyWrong": "8 is the cranial count only.",
+     "misconception": "BIO.LOC.M.BONE_COUNT"
+    },
+    {
+     "id": "D",
+     "text": "29 bones in all",
+     "whyWrong": "29 includes the hyoid and ear ossicles.",
+     "misconception": "BIO.LOC.M.BONE_COUNT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "More bones in the face than the cranium."
+   ],
+   "solution": "The skull has 22 bones: 8 cranial and 14 facial.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.LOC.SKELETON"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "loc-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The number of cervical vertebrae in humans is",
+   "options": [
+    {
+     "id": "A",
+     "text": "7"
+    },
+    {
+     "id": "B",
+     "text": "12",
+     "whyWrong": "12 are thoracic vertebrae.",
+     "misconception": "BIO.LOC.M.BONE_COUNT"
+    },
+    {
+     "id": "C",
+     "text": "5",
+     "whyWrong": "5 are lumbar vertebrae.",
+     "misconception": "BIO.LOC.M.BONE_COUNT"
+    },
+    {
+     "id": "D",
+     "text": "33",
+     "whyWrong": "33 is the total number of vertebrae formed.",
+     "misconception": "BIO.LOC.M.BONE_COUNT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Almost all mammals have the same number."
+   ],
+   "solution": "There are 7 cervical vertebrae.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.LOC.SKELETON"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "loc-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Floating ribs are the",
+   "options": [
+    {
+     "id": "A",
+     "text": "11th and 12th pairs, not joined ventrally"
+    },
+    {
+     "id": "B",
+     "text": "first 7 pairs",
+     "whyWrong": "Those are true ribs, attached to the sternum.",
+     "misconception": "BIO.LOC.M.BONE_COUNT"
+    },
+    {
+     "id": "C",
+     "text": "8th, 9th and 10th pairs",
+     "whyWrong": "Those are false (vertebrochondral) ribs.",
+     "misconception": "BIO.LOC.M.BONE_COUNT"
+    },
+    {
+     "id": "D",
+     "text": "all 12 pairs",
+     "whyWrong": "Only the last two pairs float.",
+     "misconception": "BIO.LOC.M.BONE_COUNT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Free at the front."
+   ],
+   "solution": "The 11th and 12th pairs are not connected ventrally: floating ribs.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.LOC.SKELETON"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "loc-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The joint between the atlas and the axis is a",
+   "options": [
+    {
+     "id": "A",
+     "text": "pivot joint"
+    },
+    {
+     "id": "B",
+     "text": "ball and socket joint",
+     "whyWrong": "Ball and socket joints are at the shoulder and hip."
+    },
+    {
+     "id": "C",
+     "text": "hinge joint",
+     "whyWrong": "The knee is a hinge joint."
+    },
+    {
+     "id": "D",
+     "text": "saddle joint",
+     "whyWrong": "The thumb's carpal–metacarpal joint is a saddle joint."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It lets the head turn."
+   ],
+   "solution": "The atlanto-axial joint is a pivot joint.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.LOC.SKELETON"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "loc-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Myasthenia gravis is",
+   "options": [
+    {
+     "id": "A",
+     "text": "an autoimmune disorder affecting the neuromuscular junction"
+    },
+    {
+     "id": "B",
+     "text": "inflammation of the joints",
+     "whyWrong": "That is arthritis."
+    },
+    {
+     "id": "C",
+     "text": "a deposit of uric acid crystals in joints",
+     "whyWrong": "That is gout."
+    },
+    {
+     "id": "D",
+     "text": "a genetic degeneration of skeletal muscle",
+     "whyWrong": "That is muscular dystrophy."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Fatigue, weakness and paralysis of skeletal muscle."
+   ],
+   "solution": "In myasthenia gravis the immune system attacks the neuromuscular junction.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.LOC.SKELETON"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "loc-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The appendicular skeleton of humans has",
+   "options": [
+    {
+     "id": "A",
+     "text": "126 bones"
+    },
+    {
+     "id": "B",
+     "text": "80 bones",
+     "whyWrong": "80 is the axial skeleton.",
+     "misconception": "BIO.LOC.M.BONE_COUNT"
+    },
+    {
+     "id": "C",
+     "text": "206 bones",
+     "whyWrong": "206 is the whole skeleton.",
+     "misconception": "BIO.LOC.M.BONE_COUNT"
+    },
+    {
+     "id": "D",
+     "text": "120 bones",
+     "whyWrong": "120 is the four limbs alone; add the 4 pectoral and 2 pelvic girdle bones.",
+     "misconception": "BIO.LOC.M.BONE_COUNT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Limbs plus girdles."
+   ],
+   "solution": "Four limbs × 30 = 120 bones, plus 4 pectoral-girdle and 2 pelvic-girdle bones: 126.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.LOC.SKELETON"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

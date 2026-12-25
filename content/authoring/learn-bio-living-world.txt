@@ -1,0 +1,90 @@
+# The living world (NCERT Class 11, chapter 1). Revision and a checked question bank.
+
+=== LEARN learn-bio-living-world | BIO.C.LIVING_WORLD | The living world: NCERT revision | BIOLOGY
+## taxonomy | Life, taxonomy and naming | quick,standard,deep
+list: Growth and reproduction are not defining features of life (mules, worker bees and crystals are exceptions); metabolism, cellular organisation and consciousness (the ability to sense the environment) are. ;; Binomial nomenclature was given by Carolus Linnaeus. Rules: names in Latin, italicised when printed (underlined when handwritten), genus first with a capital letter, then the species epithet with a small letter; the author's name is written after in abbreviated form (Mangifera indica Linn.). ;; Taxonomic hierarchy: kingdom → phylum (division for plants) → class → order → family → genus → species. ;; Species is the lowest category; as we go up, the number of shared characters falls. ;; Examples: human: Primata (order), Hominidae (family); housefly: Diptera, Muscidae; mango: Sapindales, Anacardiaceae; wheat: Poales, Poaceae. ;; Taxonomic aids: herbarium (dried, pressed specimens on sheets), botanical gardens, museums, zoological parks and keys (pairs of contrasting characters called couplets).
+mistake: Writing Mangifera Indica. :: The species epithet starts with a small letter: Mangifera indica.
+
+card: Binomial nomenclature :: Carolus Linnaeus
+card: Defining features of life :: metabolism, cellular organisation, consciousness
+card: Lowest taxonomic category :: species
+card: Order and family of man :: Primata, Hominidae
+card: Order and family of housefly :: Diptera, Muscidae
+card: Family of mango :: Anacardiaceae
+card: Family of wheat :: Poaceae
+card: Pair of contrasting characters in a key :: couplet
+card: Dried, pressed plant specimens on sheets :: herbarium
+
+=== BANK BIO.C.LIVING_WORLD | learn-bio-living-world
+
+--- Q lw-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.LW.TAXONOMY | diag
+stem: Which of these is the correct way to write the scientific name of mango?
+*A: Mangifera indica
+B: Mangifera Indica :: The species epithet starts with a small letter. :: BIO.LW.M.HIERARCHY
+C: mangifera indica :: The genus starts with a capital letter. :: BIO.LW.M.HIERARCHY
+D: Indica mangifera :: The genus comes first. :: BIO.LW.M.HIERARCHY
+hint: Genus capitalised, species in lower case.
+solution: Mangifera indica: genus with a capital letter, species epithet in lower case, both italicised.
+
+--- Q lw-002 | SINGLE | d1 | 30s | UNDERSTAND | skills: BIO.LW.TAXONOMY | diag
+stem: The defining property of living organisms, with no exceptions, is
+*A: metabolism
+B: growth :: Crystals and mountains also "grow" by accumulation.
+C: reproduction :: Mules and worker bees do not reproduce.
+D: movement :: Many organisms do not move.
+hint: Chemical reactions inside the body.
+solution: All living organisms carry out metabolism; non-living things do not.
+
+--- Q lw-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.LW.TAXONOMY | diag
+stem: The correct order of taxonomic categories, from highest to lowest, is
+*A: kingdom, phylum, class, order, family, genus, species
+B: kingdom, class, phylum, family, order, genus, species :: Phylum is above class, and order above family. :: BIO.LW.M.HIERARCHY
+C: kingdom, phylum, order, class, family, genus, species :: Class is above order. :: BIO.LW.M.HIERARCHY
+D: species, genus, family, order, class, phylum, kingdom :: That is lowest to highest. :: BIO.LW.M.HIERARCHY
+hint: King Philip Came Over For Good Soup.
+solution: Kingdom → phylum → class → order → family → genus → species.
+
+--- Q lw-004 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.LW.TAXONOMY
+stem: The family of the housefly is
+*A: Muscidae
+B: Hominidae :: Hominidae is the family of humans.
+C: Anacardiaceae :: That is the mango family.
+D: Poaceae :: That is the wheat family.
+hint: Musca domestica.
+solution: Housefly: order Diptera, family Muscidae.
+
+--- Q lw-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.LW.TAXONOMY
+stem: As we move up the taxonomic hierarchy from species to kingdom, the number of common characteristics
+*A: decreases
+B: increases :: Higher categories group more varied organisms, so they share fewer characters. :: BIO.LW.M.HIERARCHY
+C: stays the same :: It changes at each level. :: BIO.LW.M.HIERARCHY
+D: first increases, then decreases :: It falls steadily. :: BIO.LW.M.HIERARCHY
+hint: A kingdom holds very different organisms.
+solution: The higher the category, the fewer the shared characters.
+
+--- Q lw-006 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.LW.TAXONOMY
+stem: A taxonomic key is based on
+*A: pairs of contrasting characters called couplets
+B: dried plant specimens :: That describes a herbarium.
+C: live animals kept for study :: That describes a zoo.
+D: only the colour of flowers :: Keys use many characters in contrasting pairs.
+hint: Each step offers two choices.
+solution: Keys use couplets: one character is accepted, the other rejected, step by step.
+
+--- Q lw-007 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.LW.TAXONOMY
+stem: Binomial nomenclature was proposed by
+*A: Carolus Linnaeus
+B: Charles Darwin :: Darwin proposed natural selection.
+C: R. H. Whittaker :: Whittaker proposed the five-kingdom classification.
+D: Ernst Mayr :: Mayr defined the biological species concept.
+hint: Swedish botanist.
+solution: Carolus Linnaeus gave the binomial system of naming.
+
+--- Q lw-008 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.LW.TAXONOMY
+stem: Wheat belongs to the order and family
+*A: Poales and Poaceae
+B: Sapindales and Anacardiaceae :: That is mango.
+C: Primata and Hominidae :: That is man.
+D: Diptera and Muscidae :: That is the housefly.
+hint: Grasses.
+solution: Wheat (Triticum aestivum): order Poales, family Poaceae.

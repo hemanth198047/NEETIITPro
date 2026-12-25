@@ -1,0 +1,491 @@
+{
+ "lesson": {
+  "id": "learn-bio-plant-kingdom",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.PLANT_KINGDOM",
+  "title": "Plant kingdom: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "groups",
+     "title": "The plant groups",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Algae: Chlorophyceae (green; chlorophyll a and b; starch; Chlamydomonas, Volvox, Ulothrix, Spirogyra, Chara), Phaeophyceae (brown; fucoxanthin; laminarin and mannitol; Ectocarpus, Laminaria, Sargassum, Fucus), Rhodophyceae (red; r-phycoerythrin; floridean starch; Polysiphonia, Porphyra, Gracilaria, Gelidium). Agar comes from Gelidium and Gracilaria; Chlorella is a protein-rich food supplement.",
+        "Bryophytes: \"amphibians of the plant kingdom\"; the main plant body is the haploid gametophyte; the sporophyte depends on it. Liverworts (Marchantia: gemmae for asexual reproduction), mosses (Funaria, Polytrichum, Sphagnum; protonema stage). Sphagnum gives peat.",
+        "Pteridophytes: first terrestrial plants with xylem and phloem; the sporophyte is dominant; the gametophyte is a small prothallus. Selaginella and Salvinia are heterosporous, a step towards seeds. Examples: Psilotum, Selaginella, Equisetum, Dryopteris, Pteris, Adiantum.",
+        "Gymnosperms: naked ovules; Cycas (coralloid roots with cyanobacteria), Pinus (mycorrhiza), Ginkgo; giant redwood Sequoia is among the tallest trees.",
+        "Angiosperms: seeds inside fruits; double fertilisation; endosperm 3n.",
+        "Life cycles: haplontic (most algae, e.g. Volvox, Spirogyra), diplontic (seed plants, Fucus), haplo-diplontic (bryophytes, pteridophytes, Ectocarpus, Polysiphonia, kelps)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying the sporophyte is dominant in mosses.",
+       "fix": "In bryophytes the gametophyte is dominant."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Green algae store",
+     "back": "starch"
+    },
+    {
+     "front": "Brown algae pigment",
+     "back": "fucoxanthin"
+    },
+    {
+     "front": "Red algae pigment",
+     "back": "r-phycoerythrin"
+    },
+    {
+     "front": "Agar is obtained from",
+     "back": "Gelidium and Gracilaria"
+    },
+    {
+     "front": "Amphibians of the plant kingdom",
+     "back": "bryophytes"
+    },
+    {
+     "front": "Dominant phase in bryophytes",
+     "back": "gametophyte (haploid)"
+    },
+    {
+     "front": "First vascular land plants",
+     "back": "pteridophytes"
+    },
+    {
+     "front": "Heterosporous pteridophytes",
+     "back": "Selaginella and Salvinia"
+    },
+    {
+     "front": "Coralloid roots",
+     "back": "Cycas (with cyanobacteria)"
+    },
+    {
+     "front": "Peat comes from",
+     "back": "Sphagnum"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "pk-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In bryophytes, the main plant body is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "haploid gametophyte"
+    },
+    {
+     "id": "B",
+     "text": "diploid sporophyte",
+     "whyWrong": "The sporophyte depends on the gametophyte in bryophytes.",
+     "misconception": "BIO.PK.M.DOMINANT"
+    },
+    {
+     "id": "C",
+     "text": "prothallus",
+     "whyWrong": "The prothallus is the gametophyte of pteridophytes.",
+     "misconception": "BIO.PK.M.DOMINANT"
+    },
+    {
+     "id": "D",
+     "text": "protonema only",
+     "whyWrong": "The protonema is the first stage of the moss gametophyte.",
+     "misconception": "BIO.PK.M.DOMINANT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What you see when you look at a moss."
+   ],
+   "solution": "The dominant, independent phase of bryophytes is the haploid gametophyte.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PK.GROUPS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pk-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In pteridophytes, the dominant phase of the life cycle is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "sporophyte, which is differentiated into root, stem and leaves"
+    },
+    {
+     "id": "B",
+     "text": "gametophyte",
+     "whyWrong": "The gametophyte (prothallus) is small.",
+     "misconception": "BIO.PK.M.DOMINANT"
+    },
+    {
+     "id": "C",
+     "text": "protonema",
+     "whyWrong": "The protonema is found in mosses.",
+     "misconception": "BIO.PK.M.DOMINANT"
+    },
+    {
+     "id": "D",
+     "text": "zygote",
+     "whyWrong": "The zygote is a single cell.",
+     "misconception": "BIO.PK.M.DOMINANT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The fern plant you see."
+   ],
+   "solution": "The fern plant is the sporophyte, with true roots, stems, leaves and vascular tissue.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.PK.GROUPS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pk-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Agar is commercially obtained from",
+   "options": [
+    {
+     "id": "A",
+     "text": "Gelidium and Gracilaria"
+    },
+    {
+     "id": "B",
+     "text": "Laminaria and Fucus",
+     "whyWrong": "These are brown algae."
+    },
+    {
+     "id": "C",
+     "text": "Chlamydomonas and Volvox",
+     "whyWrong": "These are green algae."
+    },
+    {
+     "id": "D",
+     "text": "Spirogyra",
+     "whyWrong": "Spirogyra is a green alga."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Red algae."
+   ],
+   "solution": "Agar comes from the red algae Gelidium and Gracilaria.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PK.GROUPS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pk-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The stored food in brown algae is",
+   "options": [
+    {
+     "id": "A",
+     "text": "laminarin and mannitol"
+    },
+    {
+     "id": "B",
+     "text": "starch",
+     "whyWrong": "Starch is stored by green algae."
+    },
+    {
+     "id": "C",
+     "text": "floridean starch",
+     "whyWrong": "That is stored by red algae."
+    },
+    {
+     "id": "D",
+     "text": "glycogen",
+     "whyWrong": "Glycogen is stored by animals and fungi."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Phaeophyceae."
+   ],
+   "solution": "Brown algae store laminarin or mannitol.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PK.GROUPS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pk-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Selaginella and Salvinia are important in evolution because they are",
+   "options": [
+    {
+     "id": "A",
+     "text": "heterosporous, a step towards the seed habit"
+    },
+    {
+     "id": "B",
+     "text": "the first plants with flowers",
+     "whyWrong": "They are pteridophytes, without flowers."
+    },
+    {
+     "id": "C",
+     "text": "bryophytes with vascular tissue",
+     "whyWrong": "They are pteridophytes."
+    },
+    {
+     "id": "D",
+     "text": "gymnosperms with naked seeds",
+     "whyWrong": "They do not form seeds."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Two kinds of spores."
+   ],
+   "solution": "Heterospory (micro- and megaspores) in these pteridophytes is a precursor to seeds.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.PK.GROUPS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pk-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The coralloid roots of Cycas are associated with",
+   "options": [
+    {
+     "id": "A",
+     "text": "nitrogen-fixing cyanobacteria"
+    },
+    {
+     "id": "B",
+     "text": "mycorrhizal fungi",
+     "whyWrong": "Mycorrhiza is found in Pinus."
+    },
+    {
+     "id": "C",
+     "text": "Rhizobium in nodules",
+     "whyWrong": "Root nodules with Rhizobium are in legumes."
+    },
+    {
+     "id": "D",
+     "text": "lichens",
+     "whyWrong": "Lichens are not root associations."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Blue-green algae."
+   ],
+   "solution": "Cycas has coralloid roots with N₂-fixing cyanobacteria.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PK.GROUPS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pk-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A haplontic life cycle, in which the zygote is the only diploid stage, is found in",
+   "options": [
+    {
+     "id": "A",
+     "text": "Volvox and Spirogyra"
+    },
+    {
+     "id": "B",
+     "text": "angiosperms",
+     "whyWrong": "Seed plants are diplontic."
+    },
+    {
+     "id": "C",
+     "text": "bryophytes",
+     "whyWrong": "Bryophytes are haplo-diplontic."
+    },
+    {
+     "id": "D",
+     "text": "Fucus",
+     "whyWrong": "Fucus is diplontic."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Many green algae."
+   ],
+   "solution": "In haplontic algae such as Volvox and Spirogyra, only the zygote is diploid.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.PK.GROUPS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pk-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Marchantia reproduces asexually by",
+   "options": [
+    {
+     "id": "A",
+     "text": "gemmae"
+    },
+    {
+     "id": "B",
+     "text": "protonema",
+     "whyWrong": "The protonema is a moss stage."
+    },
+    {
+     "id": "C",
+     "text": "prothallus",
+     "whyWrong": "The prothallus is the fern gametophyte."
+    },
+    {
+     "id": "D",
+     "text": "seeds",
+     "whyWrong": "Bryophytes have no seeds."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Small cups on the thallus."
+   ],
+   "solution": "Liverworts such as Marchantia form gemmae in gemma cups.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PK.GROUPS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pk-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The pigment that gives red algae their colour is",
+   "options": [
+    {
+     "id": "A",
+     "text": "r-phycoerythrin"
+    },
+    {
+     "id": "B",
+     "text": "fucoxanthin",
+     "whyWrong": "Fucoxanthin is the brown algal pigment."
+    },
+    {
+     "id": "C",
+     "text": "chlorophyll b",
+     "whyWrong": "Chlorophyll b is in green algae."
+    },
+    {
+     "id": "D",
+     "text": "xanthophyll only",
+     "whyWrong": "Red algae owe their colour to phycoerythrin."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A phycobilin."
+   ],
+   "solution": "Rhodophyceae contain r-phycoerythrin.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PK.GROUPS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+# Biotechnology: principles and processes (NCERT Class 12, chapter 9). Revision and a checked question bank.
+
+=== LEARN learn-bio-biotech-principles | BIO.C.BIOTECH_PRINCIPLES | Biotechnology principles: NCERT revision | BIOLOGY
+## start | Cut, paste, copy, grow | quick,standard,deep
+p: Genetic engineering is four steps: cut DNA (restriction enzymes), paste it into a carrier (ligase and a vector), get it into a host and pick the right cells (selectable markers), then copy and grow it (PCR, bioreactors). Learn each tool with its example.
+
+## tools | Tools | quick,standard,deep
+list: The first recombinant DNA was made by Stanley Cohen and Herbert Boyer (1972), linking an antibiotic-resistance gene to a native plasmid of Salmonella typhimurium. ;; Restriction endonucleases cut DNA at specific palindromic sites; the first, Hind II, cut at a specific six-base-pair sequence. ;; Naming: EcoRI = Escherichia (E), coli (co), strain RY13 (R), first enzyme isolated (I). EcoRI cuts between G and A in GAATTC, leaving sticky ends. ;; Exonucleases remove nucleotides from the ends; endonucleases cut within. ;; DNA ligase joins the cut ends. ;; Cloning vector features: origin of replication (ori), selectable marker (often antibiotic resistance), and cloning sites. ;; pBR322 has ori, rop, and genes for ampicillin and tetracycline resistance (ampR, tetR), with sites such as BamHI in tetR and PstI in ampR. ;; Insertional inactivation: inserting DNA into the gene for β-galactosidase makes recombinant colonies colourless; non-recombinant colonies are blue with a chromogenic substrate. ;; Ti plasmid of Agrobacterium tumefaciens and retroviruses are disarmed and used as vectors. ;; Making cells competent: divalent cations such as calcium, then heat shock (42 °C). Other methods: microinjection, biolistics (gene gun), disarmed pathogens.
+mistake: Expecting recombinant colonies to be blue. :: Insertion inactivates β-galactosidase, so recombinant colonies are colourless (white).
+
+## process | Processes | quick,standard,deep
+list: DNA is isolated by breaking cells with enzymes (lysozyme for bacteria, cellulase for plants, chitinase for fungi), removing RNA with ribonuclease and proteins with protease, then precipitating DNA with chilled ethanol. ;; Gel electrophoresis: DNA is negative and moves towards the anode through agarose (from seaweed); smaller fragments move farther; stained with ethidium bromide, seen under UV light as orange bands; bands are cut out (elution). ;; PCR (polymerase chain reaction): denaturation, annealing of primers, extension by a thermostable DNA polymerase from Thermus aquaticus (Taq polymerase). After n cycles there are about 2ⁿ copies. ;; Bioreactors (100–1000 L) provide optimal conditions; the stirred-tank bioreactor has an agitator, oxygen delivery, foam control, temperature and pH control, and sampling ports. ;; Downstream processing: separation and purification, then formulation with preservatives, and clinical trials for drugs.
+example: PCR copies :: How many copies of a DNA segment are made after 10 PCR cycles, starting from one copy? :: Each cycle doubles the number. || 2¹⁰. :: 1024
+mistake: Thinking larger DNA fragments run farthest on a gel. :: Smaller fragments move faster and farther through the agarose sieve.
+
+card: First recombinant DNA :: Cohen and Boyer, 1972
+card: EcoRI recognition site :: GAATTC
+card: Joins DNA fragments :: DNA ligase
+card: Features of pBR322 :: ori, rop, ampR, tetR
+card: Recombinant colonies with β-galactosidase insertion :: colourless (white)
+card: Plant vector from a natural genetic engineer :: Ti plasmid of Agrobacterium tumefaciens
+card: Competent cells are made with :: calcium ions and heat shock at 42 °C
+card: Gel electrophoresis matrix :: agarose (from seaweed)
+card: Stain for DNA bands :: ethidium bromide (UV light)
+card: Heat-stable PCR enzyme :: Taq polymerase from Thermus aquaticus
+card: Copies after n PCR cycles :: 2ⁿ
+card: DNA is precipitated with :: chilled ethanol
+
+=== BANK BIO.C.BIOTECH_PRINCIPLES | learn-bio-biotech-principles
+
+--- Q bt-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BT.TOOLS | diag
+stem: The palindromic sequence recognised by EcoRI is
+*A: 5′-GAATTC-3′
+B: 5′-GGATCC-3′ :: GGATCC is the BamHI site.
+C: 5′-AAGCTT-3′ :: AAGCTT is the HindIII site.
+D: 5′-CTGCAG-3′ :: CTGCAG is the PstI site.
+hint: It reads the same on both strands, 5′ to 3′.
+solution: EcoRI recognises GAATTC and cuts between G and A, leaving sticky ends.
+
+--- Q bt-002 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BT.TOOLS
+stem: In the name EcoRI, the letter "R" stands for
+*A: the strain of the bacterium (RY13)
+B: restriction :: The R is the strain, not the word "restriction".
+C: the Roman numeral of the enzyme :: The Roman numeral I is the order of isolation.
+D: the recognition site :: The name does not describe the site.
+hint: E = genus, co = species.
+solution: E from Escherichia, co from coli, R from strain RY13, I as the first enzyme isolated from it.
+
+--- Q bt-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BT.TOOLS | diag
+stem: When foreign DNA is inserted into the β-galactosidase gene of a vector, recombinant colonies on a chromogenic substrate are
+*A: colourless
+B: blue :: Blue colonies still have an active β-galactosidase gene: non-recombinant. :: BIO.BT.M.VECTOR
+C: red :: The test gives blue or colourless colonies. :: BIO.BT.M.VECTOR
+D: unable to grow :: They grow; only the colour differs. :: BIO.BT.M.VECTOR
+hint: Insertional inactivation.
+solution: Inserted DNA inactivates the enzyme, so recombinants cannot make the blue colour.
+
+--- Q bt-004 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.BT.TOOLS | diag
+stem: The vector pBR322 carries resistance genes for
+*A: ampicillin and tetracycline
+B: kanamycin and chloramphenicol :: pBR322 has ampR and tetR. :: BIO.BT.M.VECTOR
+C: ampicillin only :: It also has tetR. :: BIO.BT.M.VECTOR
+D: streptomycin and tetracycline :: The second marker is ampicillin. :: BIO.BT.M.VECTOR
+hint: ampR and tetR.
+solution: pBR322 has ori, rop, ampR and tetR.
+
+--- Q bt-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BT.TOOLS
+stem: To make bacterial cells competent to take up plasmid DNA, they are treated with
+*A: calcium ions and then given a heat shock
+B: chilled ethanol :: Ethanol precipitates DNA.
+C: lysozyme :: Lysozyme breaks bacterial cell walls.
+D: ethidium bromide :: Ethidium bromide stains DNA.
+hint: Divalent cations, then 42 °C.
+solution: Ca²⁺ treatment followed by incubation on ice, a brief heat shock at 42 °C, and ice again.
+
+--- Q bt-006 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BT.TOOLS
+stem: The plasmid used to transfer genes into plants comes from
+*A: Agrobacterium tumefaciens
+B: Thermus aquaticus :: Thermus aquaticus gives Taq polymerase.
+C: Bacillus thuringiensis :: Bacillus thuringiensis gives Bt toxin genes.
+D: Escherichia coli :: E. coli is a common host, not the source of the Ti plasmid.
+hint: The Ti plasmid.
+solution: The tumour-inducing (Ti) plasmid of Agrobacterium tumefaciens is disarmed and used as a vector.
+
+--- Q bt-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BT.PROCESS | diag
+stem: In agarose gel electrophoresis, DNA fragments move towards the
+*A: anode, with smaller fragments moving farther
+B: cathode, with larger fragments moving farther :: DNA is negative and moves to the anode; small pieces travel farther.
+C: anode, with larger fragments moving farther :: Smaller fragments move faster through the gel.
+D: cathode, with smaller fragments moving farther :: DNA moves to the positive electrode.
+hint: DNA is negatively charged.
+solution: Negative DNA moves to the anode; the gel sieves it, so smaller fragments move farther.
+
+--- Q bt-008 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BT.PROCESS | diag
+stem: The heat-stable DNA polymerase used in PCR is obtained from
+*A: Thermus aquaticus
+B: Escherichia coli :: E. coli polymerase is not heat-stable. :: BIO.BT.M.PCR
+C: Agrobacterium tumefaciens :: It gives the Ti plasmid. :: BIO.BT.M.PCR
+D: Bacillus thuringiensis :: It gives the Bt toxin. :: BIO.BT.M.PCR
+hint: Taq.
+solution: Taq polymerase from Thermus aquaticus stays active at high temperature.
+
+--- Q bt-009 | NUMERIC | d2 | 40s | APPLY | skills: BIO.BT.PROCESS
+stem: Starting from a single DNA molecule, how many copies are obtained after 10 cycles of PCR?
+answer: 1024 ± 0.5
+hint: Each cycle doubles the number.
+solution: 2¹⁰ = 1024.
+calc: 2**10 = 1024
+
+--- Q bt-010 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BT.PROCESS
+stem: The correct order of steps in each PCR cycle is
+*A: denaturation, annealing, extension
+B: annealing, denaturation, extension :: Strands must separate before primers can bind. :: BIO.BT.M.PCR
+C: extension, annealing, denaturation :: Extension comes last. :: BIO.BT.M.PCR
+D: denaturation, extension, annealing :: Primers must anneal before extension. :: BIO.BT.M.PCR
+hint: Separate, prime, build.
+solution: Denature the DNA, anneal primers, then extend with Taq polymerase.
+
+--- Q bt-011 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BT.PROCESS
+stem: During isolation of DNA, the enzyme used to break open fungal cells is
+*A: chitinase
+B: lysozyme :: Lysozyme is used for bacteria.
+C: cellulase :: Cellulase is used for plant cells.
+D: ribonuclease :: Ribonuclease removes RNA after the cells are opened.
+hint: Fungal walls contain chitin.
+solution: Chitinase digests the chitin of fungal cell walls.
+
+--- Q bt-012 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BT.PROCESS
+stem: The separated DNA bands on an agarose gel are seen by staining with
+*A: ethidium bromide under UV light
+B: iodine under white light :: Iodine stains starch.
+C: haematoxylin :: Haematoxylin is a tissue stain.
+D: chilled ethanol :: Ethanol precipitates DNA; it does not stain it.
+hint: Bright orange bands.
+solution: Ethidium bromide makes DNA glow orange under UV light.

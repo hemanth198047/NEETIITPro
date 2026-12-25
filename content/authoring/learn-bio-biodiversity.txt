@@ -1,0 +1,92 @@
+# Biodiversity and conservation (NCERT Class 12, chapter 13). Revision and a checked question bank.
+
+=== LEARN learn-bio-biodiversity | BIO.C.BIODIVERSITY | Biodiversity and conservation: NCERT revision | BIOLOGY
+## conservation | Patterns, loss and conservation | quick,standard,deep
+list: Levels of biodiversity: genetic (Rauwolfia vomitoria varies in reserpine; India has over 50,000 rice and 1000 mango varieties), species (Western Ghats have more amphibian species than the Eastern Ghats), ecological. ;; About 1.5 million species have been described; Robert May's estimate of global species is about 7 million. Insects are over 70% of recorded animal species. India has only 2.4% of the world's land but 8.1% of its species diversity; it is one of 12 mega-diversity countries. ;; Patterns: diversity falls from the equator to the poles; the tropics have more species (stable, less seasonal, more solar energy). The Amazon rain forest has the greatest biodiversity on Earth. ;; Species–area relationship (Alexander von Humboldt): log S = log C + Z log A; Z is 0.1–0.2 for most areas, and 0.6–1.2 for very large areas such as whole continents. ;; Rivet popper hypothesis (Paul Ehrlich): each species is like a rivet in an aeroplane. ;; Loss: "the evil quartet": habitat loss and fragmentation (the most important cause), over-exploitation (Steller's sea cow, passenger pigeon), alien species invasions (Nile perch in Lake Victoria, Parthenium, Lantana, water hyacinth, African catfish Clarias gariepinus), and co-extinctions. Recent extinctions: dodo (Mauritius), quagga (Africa), thylacine (Australia), Steller's sea cow (Russia). ;; In situ conservation: biodiversity hotspots (34 in the world; India has three: Western Ghats and Sri Lanka, Indo-Burma, Himalaya), biosphere reserves (14), national parks (90), wildlife sanctuaries (448), sacred groves (Khasi and Jaintia Hills, Aravalli, Western Ghats, Sarguja, Chanda, Bastar). ;; Ex situ conservation: zoos, botanical gardens, wildlife safari parks, seed banks, cryopreservation of gametes. ;; Earth Summit, Rio de Janeiro (1992); World Summit on Sustainable Development, Johannesburg (2002).
+mistake: Calling a national park ex situ conservation. :: National parks protect species in their natural habitat: in situ.
+
+card: India's share of land / species diversity :: 2.4% / 8.1%
+card: Robert May's global species estimate :: about 7 million
+card: Species–area relationship :: Alexander von Humboldt, log S = log C + Z log A
+card: Usual value of Z :: 0.1–0.2
+card: Rivet popper hypothesis :: Paul Ehrlich
+card: Most important cause of biodiversity loss :: habitat loss and fragmentation
+card: Alien fish that wiped out cichlids in Lake Victoria :: Nile perch
+card: India's three biodiversity hotspots :: Western Ghats–Sri Lanka, Indo-Burma, Himalaya
+card: In situ conservation :: hotspots, national parks, sanctuaries, biosphere reserves, sacred groves
+card: Ex situ conservation :: zoos, botanical gardens, seed banks, cryopreservation
+card: Earth Summit :: Rio de Janeiro, 1992
+
+=== BANK BIO.C.BIODIVERSITY | learn-bio-biodiversity
+
+--- Q bd-001 | SINGLE | d1 | 30s | UNDERSTAND | skills: BIO.BD.CONSERVE | diag
+stem: Which of these is ex situ conservation?
+*A: a seed bank
+B: a national park :: National parks protect species in their habitat: in situ. :: BIO.BD.M.INSITU
+C: a sacred grove :: Sacred groves are in situ. :: BIO.BD.M.INSITU
+D: a biosphere reserve :: Biosphere reserves are in situ. :: BIO.BD.M.INSITU
+hint: Off-site protection.
+solution: Seed banks keep material away from the natural habitat: ex situ.
+
+--- Q bd-002 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.BD.CONSERVE | diag
+stem: The most important cause of the loss of biodiversity is
+*A: habitat loss and fragmentation
+B: co-extinction :: Co-extinction is one of the four causes, but not the most important.
+C: alien species invasion :: It is serious but not the main cause.
+D: over-exploitation :: It is serious but not the main cause.
+hint: Tropical rain forests are being cleared.
+solution: Habitat loss and fragmentation is the most important cause.
+
+--- Q bd-003 | SINGLE | d2 | 40s | APPLY | skills: BIO.BD.CONSERVE
+stem: In the species–area relationship log S = log C + Z log A, the value of Z for most areas is
+*A: 0.1 to 0.2
+B: 0.6 to 1.2 :: That range is for very large areas, such as whole continents.
+C: exactly 1 :: Z varies, but is usually 0.1–0.2.
+D: 10 to 20 :: Z is a small number.
+hint: The slope of the line.
+solution: Z (the regression coefficient) is 0.1–0.2 regardless of taxonomic group or region.
+
+--- Q bd-004 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BD.CONSERVE
+stem: India has about 2.4% of the world's land area. Its share of global species diversity is about
+*A: 8.1%
+B: 2.4% :: India's share of species is far higher than its land share.
+C: 24% :: The figure is 8.1%.
+D: 50% :: The figure is 8.1%.
+hint: India is a mega-diversity country.
+solution: India holds about 8.1% of global species diversity.
+
+--- Q bd-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BD.CONSERVE
+stem: The Nile perch introduced into Lake Victoria led to the extinction of more than 200 species of cichlid fish. This is an example of
+*A: alien species invasion
+B: co-extinction :: Co-extinction is when a dependent species dies with its host.
+C: habitat fragmentation :: The habitat was not broken up.
+D: over-exploitation by humans :: The perch, not human harvesting, caused it.
+hint: An introduced predator.
+solution: The introduced Nile perch is an invasive alien species.
+
+--- Q bd-006 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BD.CONSERVE
+stem: The "rivet popper" hypothesis was proposed by
+*A: Paul Ehrlich
+B: Alexander von Humboldt :: Humboldt described the species–area relationship.
+C: David Tilman :: Tilman studied productivity and diversity in experimental plots.
+D: Robert May :: May estimated the global number of species.
+hint: An aeroplane analogy.
+solution: Paul Ehrlich compared species to rivets in an aeroplane.
+
+--- Q bd-007 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.BD.CONSERVE
+stem: Which of these is NOT one of India's biodiversity hotspots?
+*A: the Eastern Ghats
+B: the Western Ghats and Sri Lanka :: This is a hotspot.
+C: Indo-Burma :: This is a hotspot.
+D: the Himalaya :: This is a hotspot.
+hint: Three hotspots cover India.
+solution: India's hotspots are the Western Ghats–Sri Lanka, Indo-Burma and the Himalaya.
+
+--- Q bd-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BD.CONSERVE
+stem: Species diversity generally decreases from the equator towards the poles. One reason given in NCERT is that the tropics
+*A: have been less disturbed for millions of years and have more constant, predictable environments
+B: receive less solar energy :: The tropics receive more solar energy.
+C: have more seasonal climates :: Tropical climates are less seasonal.
+D: have younger ecosystems :: Tropical ecosystems have been undisturbed for longer.
+hint: Long evolutionary time and stability.
+solution: The tropics remained undisturbed for long, are less seasonal, and receive more solar energy.

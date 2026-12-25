@@ -1,0 +1,724 @@
+{
+ "lesson": {
+  "id": "learn-bio-photosynthesis",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.PHOTOSYNTHESIS",
+  "title": "Photosynthesis: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Two halves",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Photosynthesis has two halves. The light reaction, on the thylakoid membranes, splits water, releases oxygen and makes ATP and NADPH. The Calvin cycle, in the stroma, uses that ATP and NADPH to fix CO₂ into sugar. C4 plants add a CO₂-concentrating step to avoid photorespiration."
+      }
+     ]
+    },
+    {
+     "id": "light",
+     "title": "Light reaction",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Early experiments: Priestley (air restored by a mint plant), Ingenhousz (sunlight needed, green parts only), Sachs (glucose and starch), Engelmann (red and blue light most effective, with a prism and aerobic bacteria), van Niel (O₂ comes from water), and the equation 6CO₂ + 12H₂O → C₆H₁₂O₆ + 6H₂O + 6O₂.",
+        "Pigments: chlorophyll a (the chief pigment, blue-green), chlorophyll b (yellow-green), xanthophylls (yellow), carotenoids (yellow to orange); accessory pigments widen the range and protect chlorophyll a.",
+        "Reaction centres: PS I is P700, PS II is P680.",
+        "Non-cyclic photophosphorylation uses PS II and PS I in a Z scheme and makes ATP and NADPH; cyclic uses only PS I, happens in the stroma lamellae, and makes ATP only.",
+        "Water splits at PS II on the lumen side: 2H₂O → 4H⁺ + O₂ + 4e⁻.",
+        "Chemiosmosis: protons build up in the lumen; ATP synthase (CF₀ in the membrane, CF₁ facing the stroma) makes ATP as they flow out."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking oxygen comes from CO₂.",
+       "fix": "Van Niel and tracer work showed the O₂ comes from water."
+      }
+     ]
+    },
+    {
+     "id": "calvin",
+     "title": "Calvin cycle, C4 and photorespiration",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Calvin, using ¹⁴C, found the first stable product, 3-phosphoglyceric acid (3-PGA): the C3 pathway.",
+        "Three stages: carboxylation (RuBP + CO₂ by RuBisCO), reduction, and regeneration of RuBP.",
+        "To make one glucose the cycle turns 6 times and uses 18 ATP and 12 NADPH.",
+        "C4 plants (maize, sugarcane, sorghum) have Kranz anatomy: large bundle-sheath cells with many chloroplasts and no intercellular spaces.",
+        "In C4 plants PEP carboxylase in mesophyll fixes CO₂ into oxaloacetic acid (OAA, 4C); malate carries it to the bundle sheath, where RuBisCO and the Calvin cycle work.",
+        "Photorespiration: RuBisCO binds O₂, making phosphoglycolate; no sugar or ATP results. It does not happen in C4 plants.",
+        "Blackman's law of limiting factors: the factor in shortest supply limits the rate."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying C4 plants lack the Calvin cycle.",
+       "fix": "They have it, in the bundle-sheath cells."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Oxygen in photosynthesis comes from",
+     "back": "water (van Niel)"
+    },
+    {
+     "front": "Red and blue light are most effective",
+     "back": "Engelmann's experiment"
+    },
+    {
+     "front": "PS I / PS II reaction centre",
+     "back": "P700 / P680"
+    },
+    {
+     "front": "Cyclic photophosphorylation makes",
+     "back": "ATP only, using PS I"
+    },
+    {
+     "front": "Water splitting complex is linked to",
+     "back": "PS II, on the lumen side"
+    },
+    {
+     "front": "First stable product of the Calvin cycle",
+     "back": "3-PGA"
+    },
+    {
+     "front": "Primary CO₂ acceptor in C3 plants",
+     "back": "RuBP"
+    },
+    {
+     "front": "Primary CO₂ acceptor in C4 plants",
+     "back": "PEP (in mesophyll cells)"
+    },
+    {
+     "front": "First product in C4 plants",
+     "back": "oxaloacetic acid (OAA)"
+    },
+    {
+     "front": "ATP and NADPH for one glucose",
+     "back": "18 ATP and 12 NADPH"
+    },
+    {
+     "front": "Kranz anatomy",
+     "back": "large bundle-sheath cells in C4 plants"
+    },
+    {
+     "front": "Photorespiration does not occur in",
+     "back": "C4 plants"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "ps-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The oxygen released in photosynthesis comes from",
+   "options": [
+    {
+     "id": "A",
+     "text": "water"
+    },
+    {
+     "id": "B",
+     "text": "carbon dioxide",
+     "whyWrong": "Tracer studies and van Niel's work showed it comes from water.",
+     "misconception": "BIO.PS.M.SPLITTING"
+    },
+    {
+     "id": "C",
+     "text": "glucose",
+     "whyWrong": "Glucose is a product, not a source of O₂.",
+     "misconception": "BIO.PS.M.SPLITTING"
+    },
+    {
+     "id": "D",
+     "text": "chlorophyll",
+     "whyWrong": "Chlorophyll is not consumed.",
+     "misconception": "BIO.PS.M.SPLITTING"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Van Niel compared plants with sulphur bacteria."
+   ],
+   "solution": "Water is split (photolysis) at PS II, releasing O₂.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PS.LIGHT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ps-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The reaction centre of photosystem II is",
+   "options": [
+    {
+     "id": "A",
+     "text": "P680"
+    },
+    {
+     "id": "B",
+     "text": "P700",
+     "whyWrong": "P700 is the reaction centre of PS I."
+    },
+    {
+     "id": "C",
+     "text": "P870",
+     "whyWrong": "That is found in some bacteria, not in PS II of plants."
+    },
+    {
+     "id": "D",
+     "text": "P430",
+     "whyWrong": "That is not a reaction-centre chlorophyll."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The lower number."
+   ],
+   "solution": "PS II: P680; PS I: P700.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PS.LIGHT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ps-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Cyclic photophosphorylation",
+   "options": [
+    {
+     "id": "A",
+     "text": "uses only PS I and makes ATP but no NADPH"
+    },
+    {
+     "id": "B",
+     "text": "uses PS II and PS I and makes ATP and NADPH",
+     "whyWrong": "That is non-cyclic photophosphorylation."
+    },
+    {
+     "id": "C",
+     "text": "releases oxygen",
+     "whyWrong": "Water is not split in the cyclic route.",
+     "misconception": "BIO.PS.M.SPLITTING"
+    },
+    {
+     "id": "D",
+     "text": "happens in the grana only",
+     "whyWrong": "It happens in the stroma lamellae, which lack PS II."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Electrons return to the same photosystem."
+   ],
+   "solution": "In cyclic flow only PS I works and only ATP is made; it happens in the stroma lamellae.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.PS.LIGHT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ps-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In chemiosmosis in chloroplasts, protons accumulate in the",
+   "options": [
+    {
+     "id": "A",
+     "text": "lumen of the thylakoid"
+    },
+    {
+     "id": "B",
+     "text": "stroma",
+     "whyWrong": "Protons are pumped from the stroma into the lumen.",
+     "misconception": "BIO.PS.M.SPLITTING"
+    },
+    {
+     "id": "C",
+     "text": "intermembrane space of the mitochondrion",
+     "whyWrong": "That is in respiration, not photosynthesis."
+    },
+    {
+     "id": "D",
+     "text": "cytoplasm",
+     "whyWrong": "The gradient is across the thylakoid membrane."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Water splitting also releases H⁺ there."
+   ],
+   "solution": "H⁺ builds up in the lumen; it flows back through ATP synthase into the stroma, making ATP.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.PS.LIGHT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ps-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The chief photosynthetic pigment is",
+   "options": [
+    {
+     "id": "A",
+     "text": "chlorophyll a"
+    },
+    {
+     "id": "B",
+     "text": "chlorophyll b",
+     "whyWrong": "Chlorophyll b is an accessory pigment."
+    },
+    {
+     "id": "C",
+     "text": "carotenoids",
+     "whyWrong": "Carotenoids are accessory pigments."
+    },
+    {
+     "id": "D",
+     "text": "xanthophyll",
+     "whyWrong": "Xanthophyll is an accessory pigment."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It is at the reaction centre."
+   ],
+   "solution": "Chlorophyll a is the chief pigment; the others are accessory pigments.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PS.LIGHT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ps-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Engelmann used a prism and aerobic bacteria to show that photosynthesis is fastest in",
+   "options": [
+    {
+     "id": "A",
+     "text": "blue and red light"
+    },
+    {
+     "id": "B",
+     "text": "green light",
+     "whyWrong": "Green light is mostly reflected."
+    },
+    {
+     "id": "C",
+     "text": "yellow light",
+     "whyWrong": "Yellow is not where the bacteria gathered."
+    },
+    {
+     "id": "D",
+     "text": "ultraviolet light",
+     "whyWrong": "UV is not part of the action spectrum shown."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Where did the bacteria gather?"
+   ],
+   "solution": "The bacteria gathered in the blue and red regions, giving the first action spectrum.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PS.LIGHT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ps-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The first stable product of CO₂ fixation in C3 plants is",
+   "options": [
+    {
+     "id": "A",
+     "text": "3-phosphoglyceric acid"
+    },
+    {
+     "id": "B",
+     "text": "oxaloacetic acid",
+     "whyWrong": "OAA is the first product in C4 plants.",
+     "misconception": "BIO.PS.M.PATHWAY"
+    },
+    {
+     "id": "C",
+     "text": "ribulose bisphosphate",
+     "whyWrong": "RuBP is the CO₂ acceptor, not the product.",
+     "misconception": "BIO.PS.M.PATHWAY"
+    },
+    {
+     "id": "D",
+     "text": "malic acid",
+     "whyWrong": "Malate carries CO₂ in C4 plants.",
+     "misconception": "BIO.PS.M.PATHWAY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A three-carbon compound."
+   ],
+   "solution": "RuBisCO combines CO₂ with RuBP to form two molecules of 3-PGA.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PS.DARK"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ps-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "To make one molecule of glucose, the Calvin cycle needs",
+   "options": [
+    {
+     "id": "A",
+     "text": "18 ATP and 12 NADPH"
+    },
+    {
+     "id": "B",
+     "text": "12 ATP and 18 NADPH",
+     "whyWrong": "The numbers are swapped."
+    },
+    {
+     "id": "C",
+     "text": "3 ATP and 2 NADPH",
+     "whyWrong": "Those are for one CO₂."
+    },
+    {
+     "id": "D",
+     "text": "6 ATP and 6 NADPH",
+     "whyWrong": "Six turns need 6 × 3 ATP and 6 × 2 NADPH."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Each CO₂ needs 3 ATP and 2 NADPH."
+   ],
+   "solution": "Six CO₂ × (3 ATP + 2 NADPH) = 18 ATP and 12 NADPH.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.PS.DARK"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ps-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In C4 plants, the primary CO₂ acceptor in mesophyll cells is",
+   "options": [
+    {
+     "id": "A",
+     "text": "phosphoenolpyruvate (PEP)"
+    },
+    {
+     "id": "B",
+     "text": "RuBP",
+     "whyWrong": "RuBP is the acceptor in the bundle-sheath Calvin cycle.",
+     "misconception": "BIO.PS.M.PATHWAY"
+    },
+    {
+     "id": "C",
+     "text": "oxaloacetic acid",
+     "whyWrong": "OAA is the product of the first fixation.",
+     "misconception": "BIO.PS.M.PATHWAY"
+    },
+    {
+     "id": "D",
+     "text": "3-PGA",
+     "whyWrong": "3-PGA is the C3 product.",
+     "misconception": "BIO.PS.M.PATHWAY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The enzyme is PEP carboxylase."
+   ],
+   "solution": "PEP carboxylase fixes CO₂ onto PEP, giving OAA.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.PS.DARK"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ps-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Kranz anatomy, with large bundle-sheath cells rich in chloroplasts, is found in",
+   "options": [
+    {
+     "id": "A",
+     "text": "maize and sugarcane"
+    },
+    {
+     "id": "B",
+     "text": "wheat and rice",
+     "whyWrong": "These are C3 plants."
+    },
+    {
+     "id": "C",
+     "text": "pea and bean",
+     "whyWrong": "These are C3 plants."
+    },
+    {
+     "id": "D",
+     "text": "cacti only",
+     "whyWrong": "Cacti are CAM plants; NCERT's Kranz examples are C4 grasses."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "C4 grasses."
+   ],
+   "solution": "C4 plants such as maize, sugarcane and sorghum have Kranz anatomy.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.PS.DARK"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ps-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Photorespiration does not take place in C4 plants because",
+   "options": [
+    {
+     "id": "A",
+     "text": "they concentrate CO₂ at the RuBisCO site in the bundle sheath"
+    },
+    {
+     "id": "B",
+     "text": "they have no RuBisCO",
+     "whyWrong": "They do have RuBisCO, in bundle-sheath cells.",
+     "misconception": "BIO.PS.M.PATHWAY"
+    },
+    {
+     "id": "C",
+     "text": "they do not take in oxygen",
+     "whyWrong": "All plant cells take in O₂."
+    },
+    {
+     "id": "D",
+     "text": "their stomata are always closed",
+     "whyWrong": "Stomata open for gas exchange."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What does RuBisCO prefer when CO₂ is high?"
+   ],
+   "solution": "High CO₂ at the bundle sheath makes RuBisCO act as a carboxylase, not an oxygenase.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.PS.DARK"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ps-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "When several factors affect a chemical process, the rate is set by the factor nearest its minimum value. This is",
+   "options": [
+    {
+     "id": "A",
+     "text": "Blackman's law of limiting factors"
+    },
+    {
+     "id": "B",
+     "text": "Engelmann's action spectrum",
+     "whyWrong": "That shows which wavelengths work best."
+    },
+    {
+     "id": "C",
+     "text": "the Z scheme",
+     "whyWrong": "The Z scheme describes electron flow."
+    },
+    {
+     "id": "D",
+     "text": "Calvin's cycle",
+     "whyWrong": "That is the carbon-fixing pathway."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Proposed in 1905."
+   ],
+   "solution": "Blackman's law of limiting factors.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.PS.DARK"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ps-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the chloroplast, the CF₁ part of ATP synthase faces the",
+   "options": [
+    {
+     "id": "A",
+     "text": "stroma"
+    },
+    {
+     "id": "B",
+     "text": "lumen",
+     "whyWrong": "CF₀ spans the membrane; CF₁ protrudes into the stroma."
+    },
+    {
+     "id": "C",
+     "text": "cytoplasm",
+     "whyWrong": "It is inside the chloroplast."
+    },
+    {
+     "id": "D",
+     "text": "outer envelope",
+     "whyWrong": "ATP synthase is on the thylakoid membrane."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ATP is made where the Calvin cycle needs it."
+   ],
+   "solution": "CF₁ faces the stroma, where ATP is used in the Calvin cycle.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PS.LIGHT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+# Biological classification (NCERT Class 11, chapter 2). Revision and a checked question bank.
+
+=== LEARN learn-bio-classification | BIO.C.BIO_CLASSIFICATION | Biological classification: NCERT revision | BIOLOGY
+## kingdoms | The five kingdoms | quick,standard,deep
+list: R. H. Whittaker (1969) proposed five kingdoms: Monera, Protista, Fungi, Plantae and Animalia, based on cell structure, body organisation, nutrition, reproduction and relationships. ;; Monera: prokaryotes. Archaebacteria live in extreme conditions: halophiles (salty), thermoacidophiles (hot springs), methanogens (guts of ruminants; make methane in biogas). Cyanobacteria (blue-green algae) such as Nostoc and Anabaena have heterocysts that fix nitrogen. Mycoplasma has no cell wall. ;; Protista: single-celled eukaryotes. Chrysophytes (diatoms, desmids; walls of silica form diatomaceous earth), dinoflagellates (red tides, Gonyaulax), euglenoids (pellicle; photosynthetic in light), slime moulds (spores with true walls), protozoans (amoeboid, flagellated such as Trypanosoma, ciliated such as Paramoecium, sporozoans such as Plasmodium). ;; Fungi: chitin walls; heterotrophic. Phycomycetes (Mucor, Rhizopus, Albugo; aseptate, coenocytic), Ascomycetes (sac fungi: Penicillium, Aspergillus, Claviceps, Neurospora; yeast is unicellular), Basidiomycetes (mushrooms, Agaricus, rusts Puccinia, smuts Ustilago), Deuteromycetes (imperfect fungi: Alternaria, Colletotrichum, Trichoderma). ;; Viruses: inert outside cells; protein coat (capsid) with RNA or DNA; TMV has RNA. Viroids (T. O. Diener, 1971) are free RNA (potato spindle tuber disease). Prions are infectious proteins (mad cow disease, BSE). ;; Lichens: algae (phycobiont) + fungi (mycobiont); they do not grow in polluted areas.
+mistake: Putting yeast in Protista. :: Yeast is a unicellular fungus (Ascomycetes).
+
+card: Five-kingdom classification :: R. H. Whittaker, 1969
+card: Methane-producing archaebacteria :: methanogens
+card: Nitrogen-fixing cells of Nostoc :: heterocysts
+card: Diatomaceous earth :: silica walls of diatoms
+card: Red tides :: dinoflagellates (Gonyaulax)
+card: Sac fungi :: Ascomycetes
+card: Imperfect fungi :: Deuteromycetes
+card: Viroids discovered by :: T. O. Diener, 1971
+card: Prion disease in cattle :: BSE (mad cow disease)
+card: Lichen partners :: alga (phycobiont) + fungus (mycobiont)
+
+=== BANK BIO.C.BIO_CLASSIFICATION | learn-bio-classification
+
+--- Q bc-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BC.KINGDOMS | diag
+stem: The five-kingdom classification was proposed by
+*A: R. H. Whittaker
+B: Carolus Linnaeus :: Linnaeus used two kingdoms, Plantae and Animalia.
+C: Ernst Haeckel :: Haeckel is not the author of the five-kingdom system.
+D: Charles Darwin :: Darwin proposed natural selection.
+hint: 1969.
+solution: R. H. Whittaker proposed the five kingdoms in 1969.
+
+--- Q bc-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BC.KINGDOMS | diag
+stem: Methanogens, which produce methane in the guts of ruminants, belong to
+*A: archaebacteria in kingdom Monera
+B: kingdom Fungi :: Methanogens are prokaryotes. :: BIO.BC.M.GROUP
+C: kingdom Protista :: Protists are eukaryotes. :: BIO.BC.M.GROUP
+D: cyanobacteria :: Cyanobacteria are photosynthetic. :: BIO.BC.M.GROUP
+hint: They live in extreme conditions.
+solution: Methanogens are archaebacteria (Monera).
+
+--- Q bc-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BC.KINGDOMS | diag
+stem: Yeast belongs to the
+*A: Ascomycetes, kingdom Fungi
+B: Protista, as it is unicellular :: Being unicellular does not make it a protist. :: BIO.BC.M.GROUP
+C: Monera :: Yeast is eukaryotic. :: BIO.BC.M.GROUP
+D: Basidiomycetes :: Basidiomycetes include mushrooms. :: BIO.BC.M.GROUP
+hint: Sac fungi.
+solution: Yeast is a unicellular sac fungus (Ascomycetes).
+
+--- Q bc-004 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.BC.KINGDOMS
+stem: Diatomaceous earth is formed from the
+*A: silica-containing cell walls of diatoms
+B: chitin walls of fungi :: It comes from diatoms. :: BIO.BC.M.GROUP
+C: calcium carbonate shells of protozoa :: It is made of silica. :: BIO.BC.M.GROUP
+D: dead cyanobacteria :: It is made of diatom walls. :: BIO.BC.M.GROUP
+hint: Indestructible walls.
+solution: Diatom walls, made of silica, pile up as diatomaceous earth, used in polishing and filtration.
+
+--- Q bc-005 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.BC.KINGDOMS
+stem: Red tides in the sea are caused by the rapid multiplication of
+*A: dinoflagellates such as Gonyaulax
+B: diatoms :: Diatoms do not cause red tides. :: BIO.BC.M.GROUP
+C: euglenoids :: Euglenoids are mostly freshwater. :: BIO.BC.M.GROUP
+D: red algae :: The tides are caused by dinoflagellates. :: BIO.BC.M.GROUP
+hint: They can release toxins that kill fish.
+solution: Red dinoflagellates such as Gonyaulax multiply rapidly and make the sea appear red.
+
+--- Q bc-006 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BC.KINGDOMS
+stem: Viroids differ from viruses because they
+*A: are free RNA without a protein coat
+B: have DNA inside a protein coat :: Many viruses have that.
+C: are proteins without nucleic acid :: That describes prions.
+D: are prokaryotic cells :: Viroids are not cells.
+hint: Potato spindle tuber disease.
+solution: Viroids (Diener, 1971) are free RNA lacking the protein coat that viruses have.
+
+--- Q bc-007 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.BC.KINGDOMS
+stem: In Nostoc and Anabaena, nitrogen is fixed in specialised cells called
+*A: heterocysts
+B: akinetes :: Akinetes are resting spores.
+C: mesosomes :: Mesosomes are membrane infoldings in bacteria.
+D: pellicles :: The pellicle is the covering of euglenoids.
+hint: Thick-walled cells in the filament.
+solution: Heterocysts fix nitrogen in these cyanobacteria.
+
+--- Q bc-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BC.KINGDOMS
+stem: Lichens are good indicators of air pollution because
+*A: they do not grow in polluted areas
+B: they grow fastest in polluted areas :: They are sensitive to pollution.
+C: they absorb all pollutants and clean the air :: Their absence shows pollution.
+D: they change colour with pollution :: They fail to grow in polluted air.
+hint: Sensitive organisms.
+solution: Lichens are very sensitive and do not grow where the air is polluted.
+
+--- Q bc-009 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.BC.KINGDOMS
+stem: Mucor, Rhizopus and Albugo belong to the class
+*A: Phycomycetes
+B: Ascomycetes :: Ascomycetes include Penicillium and Aspergillus. :: BIO.BC.M.GROUP
+C: Basidiomycetes :: Basidiomycetes include mushrooms and rusts. :: BIO.BC.M.GROUP
+D: Deuteromycetes :: Deuteromycetes include Alternaria and Trichoderma. :: BIO.BC.M.GROUP
+hint: Aseptate, coenocytic hyphae.
+solution: These fungi with coenocytic hyphae are Phycomycetes.

@@ -1,0 +1,678 @@
+{
+ "lesson": {
+  "id": "learn-bio-circulation",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.CIRCULATION",
+  "title": "Body fluids and circulation: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Blood, pump, rhythm",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn this chapter in three parts: what blood is made of (and how it clots and is grouped), how the heart pumps (the cardiac cycle and its sounds), and what keeps the rhythm (the SA node and the ECG)."
+      }
+     ]
+    },
+    {
+     "id": "blood",
+     "title": "Blood",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Plasma is about 55% of blood; 90–92% of plasma is water; plasma proteins are 6–8% (fibrinogen for clotting, globulins for defence, albumins for osmotic balance).",
+        "RBCs: 5–5.5 million per mm³; made in red bone marrow in adults; live about 120 days; destroyed in the spleen (the graveyard of RBCs). Each 100 mL of blood has 12–16 g of haemoglobin.",
+        "WBCs: 6000–8000 per mm³. Neutrophils are the most abundant (60–65%), basophils the fewest (0.5–1%); eosinophils (2–3%) fight infections and allergies; lymphocytes (20–25%) are B and T cells; monocytes (6–8%) are phagocytic.",
+        "Platelets: 1.5–3.5 lakh per mm³, from megakaryocytes.",
+        "ABO: group A has antigen A and anti-B; B has antigen B and anti-A; AB has both antigens, no antibodies (universal recipient); O has no antigens, both antibodies (universal donor).",
+        "Rh: an Rh-negative mother with an Rh-positive fetus can develop antibodies; in a later pregnancy this causes erythroblastosis fetalis.",
+        "Clotting: thrombokinase converts prothrombin to thrombin; thrombin converts fibrinogen to fibrin; calcium ions are essential.",
+        "Lymph has no RBCs; it carries fats absorbed through the lacteals."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling AB the universal donor.",
+       "fix": "AB is the universal recipient; O is the universal donor."
+      }
+     ]
+    },
+    {
+     "id": "heart",
+     "title": "Heart and its rhythm",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "The human heart has four chambers and is protected by a double-walled pericardium.",
+        "Valves: tricuspid between right atrium and ventricle, bicuspid (mitral) on the left, semilunar valves at the pulmonary artery and aorta.",
+        "The SA node in the right atrium is the pacemaker (70–75 beats a minute); the impulse passes to the AV node, the bundle of His and the Purkinje fibres.",
+        "Cardiac cycle: 0.8 s at 72 beats a minute. Stroke volume about 70 mL; cardiac output = stroke volume × heart rate, about 5 L a minute.",
+        "Heart sounds: lub (closure of tricuspid and bicuspid valves) and dub (closure of semilunar valves).",
+        "ECG: P wave = atrial depolarisation; QRS complex = ventricular depolarisation (start of ventricular systole); T wave = ventricular repolarisation. Counting QRS complexes gives the heart rate.",
+        "Double circulation: pulmonary (right ventricle → lungs → left atrium) and systemic (left ventricle → body → right atrium). The hepatic portal vein carries blood from the intestine to the liver.",
+        "Sympathetic nerves raise the heart rate; parasympathetic nerves lower it.",
+        "Disorders: hypertension (above 140/90), coronary artery disease (atherosclerosis), angina, heart failure."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying the dub sound comes from the AV valves.",
+       "fix": "Lub: AV valves close. Dub: semilunar valves close."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Most abundant WBC",
+     "back": "neutrophils (60–65%)"
+    },
+    {
+     "front": "Least abundant WBC",
+     "back": "basophils (0.5–1%)"
+    },
+    {
+     "front": "RBC lifespan",
+     "back": "about 120 days"
+    },
+    {
+     "front": "Graveyard of RBCs",
+     "back": "spleen"
+    },
+    {
+     "front": "Universal donor / recipient",
+     "back": "O / AB"
+    },
+    {
+     "front": "Thrombin converts",
+     "back": "fibrinogen to fibrin"
+    },
+    {
+     "front": "Pacemaker",
+     "back": "SA node"
+    },
+    {
+     "front": "Duration of one cardiac cycle",
+     "back": "0.8 s"
+    },
+    {
+     "front": "Cardiac output",
+     "back": "stroke volume × heart rate (about 5 L/min)"
+    },
+    {
+     "front": "Lub / dub",
+     "back": "AV valves close / semilunar valves close"
+    },
+    {
+     "front": "P / QRS / T waves",
+     "back": "atrial depolarisation / ventricular depolarisation / ventricular repolarisation"
+    },
+    {
+     "front": "Erythroblastosis fetalis",
+     "back": "Rh-negative mother, Rh-positive fetus (second pregnancy)"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "circ-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The most abundant white blood cells are",
+   "options": [
+    {
+     "id": "A",
+     "text": "neutrophils"
+    },
+    {
+     "id": "B",
+     "text": "lymphocytes",
+     "whyWrong": "Lymphocytes are 20–25%, second after neutrophils."
+    },
+    {
+     "id": "C",
+     "text": "basophils",
+     "whyWrong": "Basophils are the fewest."
+    },
+    {
+     "id": "D",
+     "text": "monocytes",
+     "whyWrong": "Monocytes are 6–8%."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "60–65% of WBCs."
+   ],
+   "solution": "Neutrophils form 60–65% of WBCs.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CIRC.BLOOD"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "circ-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A person with blood group O is called a universal donor because their red cells have",
+   "options": [
+    {
+     "id": "A",
+     "text": "no A or B antigens"
+    },
+    {
+     "id": "B",
+     "text": "both A and B antigens",
+     "whyWrong": "That is group AB.",
+     "misconception": "BIO.CIRC.M.DONOR"
+    },
+    {
+     "id": "C",
+     "text": "no antibodies in the plasma",
+     "whyWrong": "Group O plasma has both antibodies; the point is the cells.",
+     "misconception": "BIO.CIRC.M.DONOR"
+    },
+    {
+     "id": "D",
+     "text": "the Rh antigen only",
+     "whyWrong": "Rh is a separate system.",
+     "misconception": "BIO.CIRC.M.DONOR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What on the donated cells could react?"
+   ],
+   "solution": "O red cells carry no A or B antigen, so the recipient's antibodies do not attack them.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CIRC.BLOOD"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "circ-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Erythroblastosis fetalis can occur when",
+   "options": [
+    {
+     "id": "A",
+     "text": "an Rh-negative mother carries an Rh-positive fetus in a later pregnancy"
+    },
+    {
+     "id": "B",
+     "text": "an Rh-positive mother carries an Rh-negative fetus",
+     "whyWrong": "The mother must be Rh-negative to make anti-Rh antibodies."
+    },
+    {
+     "id": "C",
+     "text": "both parents are Rh-negative",
+     "whyWrong": "Then the fetus is Rh-negative too."
+    },
+    {
+     "id": "D",
+     "text": "the mother has blood group AB",
+     "whyWrong": "The disease is about the Rh factor."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The mother's antibodies attack fetal red cells."
+   ],
+   "solution": "An Rh-negative mother sensitised in the first pregnancy makes anti-Rh antibodies that destroy the RBCs of a later Rh-positive fetus.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CIRC.BLOOD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "circ-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In blood clotting, thrombin",
+   "options": [
+    {
+     "id": "A",
+     "text": "converts fibrinogen into fibrin"
+    },
+    {
+     "id": "B",
+     "text": "converts prothrombin into thrombokinase",
+     "whyWrong": "Thrombokinase converts prothrombin to thrombin."
+    },
+    {
+     "id": "C",
+     "text": "dissolves the clot",
+     "whyWrong": "Thrombin forms the clot."
+    },
+    {
+     "id": "D",
+     "text": "is made by RBCs",
+     "whyWrong": "Prothrombin is a plasma protein made by the liver."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The last step makes the fibre network."
+   ],
+   "solution": "Thrombin converts soluble fibrinogen into insoluble fibrin threads.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CIRC.BLOOD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "circ-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The average life span of human RBCs is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "120 days"
+    },
+    {
+     "id": "B",
+     "text": "12 days",
+     "whyWrong": "RBCs live far longer."
+    },
+    {
+     "id": "C",
+     "text": "1 year",
+     "whyWrong": "They are destroyed in the spleen after about four months."
+    },
+    {
+     "id": "D",
+     "text": "30 days",
+     "whyWrong": "The NCERT figure is 120 days."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "About four months."
+   ],
+   "solution": "RBCs live about 120 days and are destroyed in the spleen.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CIRC.BLOOD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "circ-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The pacemaker of the human heart is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "SA node"
+    },
+    {
+     "id": "B",
+     "text": "AV node",
+     "whyWrong": "The AV node relays the impulse after a delay."
+    },
+    {
+     "id": "C",
+     "text": "bundle of His",
+     "whyWrong": "The bundle of His conducts the impulse to the ventricles."
+    },
+    {
+     "id": "D",
+     "text": "Purkinje fibres",
+     "whyWrong": "These spread the impulse through the ventricles."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It starts each beat."
+   ],
+   "solution": "The sino-atrial node in the right atrium generates the most action potentials per minute.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CIRC.HEART"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "circ-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In an ECG, the QRS complex represents",
+   "options": [
+    {
+     "id": "A",
+     "text": "depolarisation of the ventricles"
+    },
+    {
+     "id": "B",
+     "text": "depolarisation of the atria",
+     "whyWrong": "That is the P wave.",
+     "misconception": "BIO.CIRC.M.ECG"
+    },
+    {
+     "id": "C",
+     "text": "repolarisation of the ventricles",
+     "whyWrong": "That is the T wave.",
+     "misconception": "BIO.CIRC.M.ECG"
+    },
+    {
+     "id": "D",
+     "text": "closure of the semilunar valves",
+     "whyWrong": "That is the second heart sound, not an ECG wave.",
+     "misconception": "BIO.CIRC.M.ECG"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It starts ventricular systole."
+   ],
+   "solution": "QRS = ventricular depolarisation.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CIRC.HEART"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "circ-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The second heart sound, dub, is caused by",
+   "options": [
+    {
+     "id": "A",
+     "text": "closure of the semilunar valves"
+    },
+    {
+     "id": "B",
+     "text": "closure of the tricuspid and bicuspid valves",
+     "whyWrong": "That is the first sound, lub."
+    },
+    {
+     "id": "C",
+     "text": "contraction of the atria",
+     "whyWrong": "Atrial contraction is not a heart sound in NCERT."
+    },
+    {
+     "id": "D",
+     "text": "opening of the AV valves",
+     "whyWrong": "Valve closure, not opening, makes the sounds."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The valves at the aorta and pulmonary artery."
+   ],
+   "solution": "Lub: AV valves close. Dub: semilunar valves close.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CIRC.HEART"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "circ-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "With a stroke volume of 70 mL and a heart rate of 72 beats per minute, the cardiac output is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "5 L per minute"
+    },
+    {
+     "id": "B",
+     "text": "70 mL per minute",
+     "whyWrong": "That is the volume of one beat."
+    },
+    {
+     "id": "C",
+     "text": "1 L per minute",
+     "whyWrong": "70 × 72 = 5040 mL."
+    },
+    {
+     "id": "D",
+     "text": "72 L per minute",
+     "whyWrong": "Multiply 70 mL by 72, then convert to litres."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Cardiac output = stroke volume × heart rate."
+   ],
+   "solution": "70 × 72 = 5040 mL ≈ 5 L per minute.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.CIRC.HEART"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "circ-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "At 72 beats per minute, one cardiac cycle lasts",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.8 s"
+    },
+    {
+     "id": "B",
+     "text": "1.2 s",
+     "whyWrong": "60/72 is under one second."
+    },
+    {
+     "id": "C",
+     "text": "0.08 s",
+     "whyWrong": "Check the division: 60/72 ≈ 0.83."
+    },
+    {
+     "id": "D",
+     "text": "72 s",
+     "whyWrong": "That confuses beats with seconds."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "60 s divided by 72."
+   ],
+   "solution": "60/72 ≈ 0.8 s.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.CIRC.HEART"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "circ-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The valve between the left atrium and the left ventricle is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "bicuspid (mitral) valve"
+    },
+    {
+     "id": "B",
+     "text": "tricuspid valve",
+     "whyWrong": "The tricuspid is on the right side."
+    },
+    {
+     "id": "C",
+     "text": "pulmonary semilunar valve",
+     "whyWrong": "That is at the opening of the pulmonary artery."
+    },
+    {
+     "id": "D",
+     "text": "aortic semilunar valve",
+     "whyWrong": "That is at the opening of the aorta."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Two flaps."
+   ],
+   "solution": "The bicuspid or mitral valve guards the left atrioventricular opening.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CIRC.HEART"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "circ-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The hepatic portal system carries blood from the",
+   "options": [
+    {
+     "id": "A",
+     "text": "intestine to the liver before it reaches the heart"
+    },
+    {
+     "id": "B",
+     "text": "liver to the intestine",
+     "whyWrong": "The direction is intestine to liver."
+    },
+    {
+     "id": "C",
+     "text": "heart to the liver",
+     "whyWrong": "The hepatic artery does that."
+    },
+    {
+     "id": "D",
+     "text": "lungs to the liver",
+     "whyWrong": "Pulmonary veins carry blood to the heart."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Nutrient-rich blood is processed first."
+   ],
+   "solution": "The hepatic portal vein brings blood from the intestine to the liver.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CIRC.HEART"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

@@ -1,0 +1,505 @@
+{
+ "lesson": {
+  "id": "learn-bio-repro-plants",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.REPRO_PLANTS",
+  "title": "Sexual reproduction in flowering plants: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "flower",
+     "title": "Flower to seed",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "A typical anther is bilobed and dithecous with four microsporangia. The wall: epidermis, endothecium, middle layers, tapetum (nourishes pollen).",
+        "Microspore mother cells divide by meiosis into microspore tetrads. Pollen wall: exine of sporopollenin (most resistant organic material) with germ pores; intine of cellulose and pectin.",
+        "A mature pollen grain has a vegetative cell (large) and a generative cell (which forms two male gametes). In over 60% of angiosperms pollen is shed at the 2-celled stage.",
+        "Ovule: funicle, hilum, integuments, micropyle, chalaza, nucellus. Megaspore mother cell → meiosis → four megaspores; one functions (monosporic development).",
+        "The embryo sac is 7-celled and 8-nucleate: egg apparatus (2 synergids with filiform apparatus + 1 egg) at the micropylar end, 3 antipodals at the chalazal end, and a central cell with 2 polar nuclei.",
+        "Pollination: autogamy, geitonogamy (genetically like autogamy), xenogamy. Cleistogamous flowers (Viola, Oxalis, Commelina) never open. Water pollination: Vallisneria, Hydrilla, Zostera; most aquatic plants such as water hyacinth and water lily are insect- or wind-pollinated. Wind pollination: one ovule per ovary, many pollen grains (grasses, maize tassels).",
+        "Outbreeding devices: pollen release and stigma receptivity not synchronised, anther and stigma at different positions, self-incompatibility, unisexual flowers (castor, maize monoecious; papaya dioecious).",
+        "Double fertilisation: one male gamete + egg → zygote (2n); the other + two polar nuclei → primary endosperm nucleus (3n): triple fusion.",
+        "Endosperm develops before the embryo. Coconut water is free-nuclear endosperm; the white kernel is cellular endosperm.",
+        "Albuminous seeds keep endosperm (wheat, maize, castor, coconut); ex-albuminous seeds use it up (pea, groundnut). Persistent nucellus is perisperm (black pepper, beet).",
+        "Apomixis: seeds without fertilisation (some Asteraceae and grasses); polyembryony in Citrus and mango. Parthenocarpy: fruits without fertilisation (banana)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling the endosperm diploid.",
+       "fix": "It forms by triple fusion of a male gamete with two polar nuclei: 3n."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Most resistant organic material",
+     "back": "sporopollenin (pollen exine)"
+    },
+    {
+     "front": "Nutritive layer of the anther wall",
+     "back": "tapetum"
+    },
+    {
+     "front": "Embryo sac",
+     "back": "7-celled, 8-nucleate"
+    },
+    {
+     "front": "Filiform apparatus",
+     "back": "in synergids; guides the pollen tube"
+    },
+    {
+     "front": "Triple fusion product",
+     "back": "primary endosperm nucleus (3n)"
+    },
+    {
+     "front": "Geitonogamy",
+     "back": "pollination between flowers of the same plant"
+    },
+    {
+     "front": "Cleistogamous flowers",
+     "back": "Viola, Oxalis, Commelina"
+    },
+    {
+     "front": "Water-pollinated plants",
+     "back": "Vallisneria, Hydrilla, Zostera"
+    },
+    {
+     "front": "Persistent nucellus",
+     "back": "perisperm (black pepper, beet)"
+    },
+    {
+     "front": "Ex-albuminous seeds",
+     "back": "pea, groundnut"
+    },
+    {
+     "front": "Polyembryony",
+     "back": "Citrus and mango"
+    },
+    {
+     "front": "Parthenocarpic fruit",
+     "back": "banana"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "rp-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A typical angiosperm embryo sac at maturity is",
+   "options": [
+    {
+     "id": "A",
+     "text": "7-celled and 8-nucleate"
+    },
+    {
+     "id": "B",
+     "text": "8-celled and 8-nucleate",
+     "whyWrong": "The central cell holds two polar nuclei.",
+     "misconception": "BIO.RP.M.PLOIDY"
+    },
+    {
+     "id": "C",
+     "text": "7-celled and 7-nucleate",
+     "whyWrong": "There are 8 nuclei.",
+     "misconception": "BIO.RP.M.PLOIDY"
+    },
+    {
+     "id": "D",
+     "text": "4-celled and 4-nucleate",
+     "whyWrong": "Three mitotic divisions give 8 nuclei.",
+     "misconception": "BIO.RP.M.PLOIDY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "3 antipodals + 2 synergids + 1 egg + 1 central cell."
+   ],
+   "solution": "Seven cells (with the central cell holding two polar nuclei) and eight nuclei.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.RP.POLLINATION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rp-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The ploidy of the endosperm in angiosperms is",
+   "options": [
+    {
+     "id": "A",
+     "text": "triploid (3n)"
+    },
+    {
+     "id": "B",
+     "text": "diploid (2n)",
+     "whyWrong": "The embryo is 2n; the endosperm comes from triple fusion.",
+     "misconception": "BIO.RP.M.PLOIDY"
+    },
+    {
+     "id": "C",
+     "text": "haploid (n)",
+     "whyWrong": "Gymnosperm endosperm is haploid; angiosperm endosperm is 3n.",
+     "misconception": "BIO.RP.M.PLOIDY"
+    },
+    {
+     "id": "D",
+     "text": "tetraploid (4n)",
+     "whyWrong": "Only three haploid nuclei fuse.",
+     "misconception": "BIO.RP.M.PLOIDY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "One male gamete + two polar nuclei."
+   ],
+   "solution": "Triple fusion gives the 3n primary endosperm nucleus.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.RP.POLLINATION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rp-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The exine of the pollen grain is made of",
+   "options": [
+    {
+     "id": "A",
+     "text": "sporopollenin"
+    },
+    {
+     "id": "B",
+     "text": "cellulose and pectin",
+     "whyWrong": "These form the intine."
+    },
+    {
+     "id": "C",
+     "text": "lignin",
+     "whyWrong": "Lignin is found in wood."
+    },
+    {
+     "id": "D",
+     "text": "chitin",
+     "whyWrong": "Chitin is found in fungi and insects."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The most resistant organic material known."
+   ],
+   "solution": "Sporopollenin makes pollen walls resist high temperature, acids and alkalis.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.RP.POLLINATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rp-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Geitonogamy is functionally cross-pollination but genetically similar to autogamy because",
+   "options": [
+    {
+     "id": "A",
+     "text": "the pollen comes from another flower of the same plant"
+    },
+    {
+     "id": "B",
+     "text": "the pollen comes from a different plant",
+     "whyWrong": "That is xenogamy."
+    },
+    {
+     "id": "C",
+     "text": "the flower never opens",
+     "whyWrong": "That is cleistogamy."
+    },
+    {
+     "id": "D",
+     "text": "pollination happens by water",
+     "whyWrong": "The mode of transfer does not decide this."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Same plant, different flower."
+   ],
+   "solution": "Pollen from the same plant carries the same genes, so it is genetically like self-pollination.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.RP.POLLINATION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rp-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Water pollination is found in",
+   "options": [
+    {
+     "id": "A",
+     "text": "Vallisneria and Hydrilla"
+    },
+    {
+     "id": "B",
+     "text": "water hyacinth and water lily",
+     "whyWrong": "These emerge above water and are pollinated by insects or wind."
+    },
+    {
+     "id": "C",
+     "text": "maize",
+     "whyWrong": "Maize is wind-pollinated."
+    },
+    {
+     "id": "D",
+     "text": "Salvia",
+     "whyWrong": "Salvia is insect-pollinated."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Submerged plants."
+   ],
+   "solution": "Vallisneria, Hydrilla and Zostera are water-pollinated.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.RP.POLLINATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rp-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The filiform apparatus, which guides the pollen tube, is found in the",
+   "options": [
+    {
+     "id": "A",
+     "text": "synergids"
+    },
+    {
+     "id": "B",
+     "text": "antipodal cells",
+     "whyWrong": "Antipodals are at the chalazal end."
+    },
+    {
+     "id": "C",
+     "text": "egg cell",
+     "whyWrong": "The egg lies between the synergids."
+    },
+    {
+     "id": "D",
+     "text": "central cell",
+     "whyWrong": "The central cell holds the polar nuclei."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Cells of the egg apparatus."
+   ],
+   "solution": "Synergids have the filiform apparatus at their micropylar tips.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.RP.POLLINATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rp-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Seeds of pea and groundnut have no endosperm at maturity because",
+   "options": [
+    {
+     "id": "A",
+     "text": "the endosperm is completely used up by the developing embryo"
+    },
+    {
+     "id": "B",
+     "text": "endosperm never forms in them",
+     "whyWrong": "It forms but is consumed.",
+     "misconception": "BIO.RP.M.PLOIDY"
+    },
+    {
+     "id": "C",
+     "text": "double fertilisation does not occur",
+     "whyWrong": "Double fertilisation occurs in all angiosperms."
+    },
+    {
+     "id": "D",
+     "text": "the nucellus replaces it",
+     "whyWrong": "A persistent nucellus is perisperm, as in black pepper."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Ex-albuminous seeds."
+   ],
+   "solution": "In ex-albuminous seeds the endosperm is fully consumed before the seed matures.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.RP.POLLINATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rp-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Polyembryony is commonly seen in",
+   "options": [
+    {
+     "id": "A",
+     "text": "Citrus and mango"
+    },
+    {
+     "id": "B",
+     "text": "banana",
+     "whyWrong": "Banana is parthenocarpic."
+    },
+    {
+     "id": "C",
+     "text": "wheat",
+     "whyWrong": "Wheat does not commonly show it."
+    },
+    {
+     "id": "D",
+     "text": "pea",
+     "whyWrong": "Pea does not commonly show it."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Nucellar cells form extra embryos."
+   ],
+   "solution": "Citrus and mango often show polyembryony.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.RP.POLLINATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rp-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Papaya cannot self-pollinate because it is",
+   "options": [
+    {
+     "id": "A",
+     "text": "dioecious, with male and female flowers on different plants"
+    },
+    {
+     "id": "B",
+     "text": "monoecious",
+     "whyWrong": "Castor and maize are monoecious."
+    },
+    {
+     "id": "C",
+     "text": "cleistogamous",
+     "whyWrong": "Cleistogamous flowers self-pollinate."
+    },
+    {
+     "id": "D",
+     "text": "apomictic",
+     "whyWrong": "Apomixis is seed formation without fertilisation."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Separate male and female plants."
+   ],
+   "solution": "Dioecy prevents both autogamy and geitonogamy.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.RP.POLLINATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

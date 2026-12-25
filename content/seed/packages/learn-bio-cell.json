@@ -1,0 +1,1116 @@
+{
+ "lesson": {
+  "id": "learn-bio-cell",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.CELL",
+  "title": "Cell: NCERT revision with every line that gets asked",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "How to revise this chapter",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Biology questions in NEET are built from NCERT lines. For this chapter, learn each organelle as a set of four facts: its membrane (single, double or none), what it contains, what it makes or does, and where it is found. Most wrong answers come from swapping one fact between two organelles."
+      }
+     ]
+    },
+    {
+     "id": "prokaryotes",
+     "title": "Cell theory and prokaryotic cells",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Schleiden (plants, 1838) and Schwann (animals, 1839) proposed cell theory; Rudolf Virchow (1855) added omnis cellula-e cellula: cells arise from pre-existing cells.",
+        "The largest isolated single cell is the ostrich egg; the smallest cells are mycoplasmas (about 0.3 µm).",
+        "Prokaryotes (bacteria, blue-green algae, mycoplasma, PPLO) have no nuclear membrane and no membrane-bound organelles.",
+        "Bacterial envelope: glycocalyx (slime layer or capsule), cell wall, plasma membrane.",
+        "Mesosomes are infoldings of the plasma membrane that help in wall formation, DNA replication and respiration.",
+        "Plasmids are small circular DNA outside the genome; they can carry antibiotic resistance.",
+        "Prokaryotic ribosomes are 70S (50S + 30S); several on one mRNA form a polysome.",
+        "Gram-positive bacteria keep the Gram stain; Gram-negative do not."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling ribosomes or mesosomes membrane-bound organelles of prokaryotes.",
+       "fix": "Ribosomes have no membrane; mesosomes are folds of the plasma membrane itself."
+      }
+     ]
+    },
+    {
+     "id": "membrane",
+     "title": "Membrane and wall",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Fluid mosaic model: Singer and Nicolson (1972).",
+        "Human RBC membrane: about 52% protein and 40% lipid.",
+        "Proteins are peripheral (on the surface) or integral (buried); the quasi-fluid lipid lets proteins move sideways.",
+        "Passive transport needs no energy (diffusion, osmosis); active transport uses ATP (the Na⁺/K⁺ pump).",
+        "Plant cell wall: cellulose, hemicellulose, pectins and proteins; algal walls have cellulose, galactans, mannans and calcium carbonate.",
+        "The middle lamella is mainly calcium pectate and glues neighbouring cells; plasmodesmata connect their cytoplasm."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "organelles",
+     "title": "Organelles",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Endomembrane system: ER, Golgi, lysosomes and vacuoles (not mitochondria, chloroplasts or peroxisomes).",
+        "RER carries ribosomes and makes proteins for secretion; SER makes lipids, and steroid hormones in animal cells.",
+        "Golgi (Camillo Golgi, 1898): cis (forming) face receives from ER; trans (maturing) face releases. It forms glycoproteins and glycolipids.",
+        "Lysosomes come from the Golgi and contain acid hydrolases (lipases, proteases, carbohydrases), active at acidic pH.",
+        "Vacuole membrane: tonoplast. In plants the vacuole can take up 90% of the cell.",
+        "Mitochondria: double membrane, cristae on the inner membrane, matrix with circular DNA, 70S ribosomes and RNA; they divide by fission.",
+        "Plastids: chloroplasts (thylakoids stacked as grana, stroma lamellae, stroma with 70S ribosomes and DNA), chromoplasts (carotenoids), leucoplasts (amyloplasts: starch; elaioplasts: oils; aleuroplasts: proteins).",
+        "Ribosomes were seen by George Palade (1953); they are made of RNA and protein, with no membrane. Eukaryotic ribosomes are 80S (60S + 40S)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling mitochondria part of the endomembrane system.",
+       "fix": "Their functions are not coordinated with the ER, Golgi, lysosomes and vacuoles."
+      }
+     ]
+    },
+    {
+     "id": "nucleus",
+     "title": "Cytoskeleton, cilia, centrosome, nucleus",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Cytoskeleton (microtubules, microfilaments, intermediate filaments): support, movement, shape.",
+        "Cilia and flagella have a 9 + 2 arrangement of microtubules in the axoneme; the basal body has 9 triplets.",
+        "Centrioles: 9 peripheral triplets of tubulin in a cartwheel arrangement; they form the spindle and basal bodies.",
+        "Nucleus (Robert Brown, 1831): double nuclear envelope with a perinuclear space and pores; nucleolus is the site of rRNA synthesis.",
+        "Mature mammalian RBCs and plant sieve tube cells have no nucleus.",
+        "Centromere position: metacentric (middle), sub-metacentric, acrocentric, telocentric (at the end).",
+        "A satellite is a small piece of chromosome beyond a secondary constriction.",
+        "Microbodies (peroxisomes, glyoxysomes) are single-membrane vesicles with enzymes."
+       ]
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Cells arise from pre-existing cells",
+     "back": "Rudolf Virchow (omnis cellula-e cellula)"
+    },
+    {
+     "front": "Smallest cells",
+     "back": "Mycoplasmas, about 0.3 µm"
+    },
+    {
+     "front": "Fluid mosaic model",
+     "back": "Singer and Nicolson, 1972"
+    },
+    {
+     "front": "Prokaryotic ribosome",
+     "back": "70S = 50S + 30S"
+    },
+    {
+     "front": "Eukaryotic cytoplasmic ribosome",
+     "back": "80S = 60S + 40S"
+    },
+    {
+     "front": "Mesosome",
+     "back": "infolding of the plasma membrane in bacteria (wall formation, DNA replication, respiration)"
+    },
+    {
+     "front": "Endomembrane system",
+     "back": "ER, Golgi, lysosomes, vacuoles"
+    },
+    {
+     "front": "Tonoplast",
+     "back": "the membrane of the vacuole"
+    },
+    {
+     "front": "Site of rRNA synthesis",
+     "back": "nucleolus"
+    },
+    {
+     "front": "Axoneme of cilia",
+     "back": "9 + 2 microtubules"
+    },
+    {
+     "front": "Centriole and basal body",
+     "back": "9 peripheral triplets"
+    },
+    {
+     "front": "Middle lamella",
+     "back": "mainly calcium pectate"
+    },
+    {
+     "front": "Amyloplast / elaioplast / aleuroplast",
+     "back": "starch / oils and fats / proteins"
+    },
+    {
+     "front": "Glycoproteins and glycolipids are formed in",
+     "back": "the Golgi apparatus"
+    },
+    {
+     "front": "Steroid hormones are made in",
+     "back": "smooth ER"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "cell-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Who explained that new cells arise from pre-existing cells (omnis cellula-e cellula)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rudolf Virchow"
+    },
+    {
+     "id": "B",
+     "text": "Matthias Schleiden",
+     "whyWrong": "Schleiden worked on plant cells; he did not explain how new cells form."
+    },
+    {
+     "id": "C",
+     "text": "Theodore Schwann",
+     "whyWrong": "Schwann studied animal cells and proposed the cell theory with Schleiden."
+    },
+    {
+     "id": "D",
+     "text": "Robert Brown",
+     "whyWrong": "Robert Brown discovered the nucleus."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "He modified the cell theory in 1855."
+   ],
+   "solution": "Rudolf Virchow (1855) gave cell theory its final form: cells divide and new cells come from pre-existing cells.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.THEORY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these is found in a prokaryotic cell?",
+   "options": [
+    {
+     "id": "A",
+     "text": "70S ribosomes"
+    },
+    {
+     "id": "B",
+     "text": "a nuclear membrane",
+     "whyWrong": "Prokaryotes have no nuclear membrane.",
+     "misconception": "BIO.CELL.M.MEMBRANE_BOUND"
+    },
+    {
+     "id": "C",
+     "text": "mitochondria",
+     "whyWrong": "Prokaryotes have no membrane-bound organelles.",
+     "misconception": "BIO.CELL.M.MEMBRANE_BOUND"
+    },
+    {
+     "id": "D",
+     "text": "Golgi apparatus",
+     "whyWrong": "The Golgi is a eukaryotic, membrane-bound organelle.",
+     "misconception": "BIO.CELL.M.MEMBRANE_BOUND"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The one structure here that has no membrane."
+   ],
+   "solution": "Prokaryotes have 70S ribosomes but no nucleus or membrane-bound organelles.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.THEORY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Mesosomes in bacteria are",
+   "options": [
+    {
+     "id": "A",
+     "text": "infoldings of the plasma membrane"
+    },
+    {
+     "id": "B",
+     "text": "membrane-bound respiratory organelles",
+     "whyWrong": "They are not separate organelles but folds of the plasma membrane.",
+     "misconception": "BIO.CELL.M.MEMBRANE_BOUND"
+    },
+    {
+     "id": "C",
+     "text": "extra-chromosomal circular DNA",
+     "whyWrong": "That describes plasmids.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "D",
+     "text": "clusters of ribosomes on mRNA",
+     "whyWrong": "That describes polysomes.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Think of where they come from."
+   ],
+   "solution": "Mesosomes are extensions of the plasma membrane into the cell; they help in wall formation, DNA replication and respiration.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.THEORY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The smallest known living cells are",
+   "options": [
+    {
+     "id": "A",
+     "text": "mycoplasmas"
+    },
+    {
+     "id": "B",
+     "text": "bacteria such as E. coli",
+     "whyWrong": "Typical bacteria (1–2 µm) are larger than mycoplasmas."
+    },
+    {
+     "id": "C",
+     "text": "viruses",
+     "whyWrong": "Viruses are not cells."
+    },
+    {
+     "id": "D",
+     "text": "red blood cells",
+     "whyWrong": "RBCs (about 7 µm) are far larger."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "About 0.3 µm, with no cell wall."
+   ],
+   "solution": "Mycoplasmas are the smallest cells, about 0.3 µm.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.THEORY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Plasmids in bacteria are important because they",
+   "options": [
+    {
+     "id": "A",
+     "text": "can carry genes such as antibiotic resistance"
+    },
+    {
+     "id": "B",
+     "text": "are the main genetic material of the cell",
+     "whyWrong": "The main genome is the large circular chromosome; plasmids are extra.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "C",
+     "text": "synthesise proteins",
+     "whyWrong": "Ribosomes synthesise proteins.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "D",
+     "text": "form the cell wall",
+     "whyWrong": "Mesosomes help in wall formation, not plasmids.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Why are they used to transform bacteria?"
+   ],
+   "solution": "Plasmids give unique traits such as antibiotic resistance and are used as vectors in genetic engineering.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CELL.THEORY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The fluid mosaic model of the plasma membrane was proposed by",
+   "options": [
+    {
+     "id": "A",
+     "text": "Singer and Nicolson"
+    },
+    {
+     "id": "B",
+     "text": "Schleiden and Schwann",
+     "whyWrong": "They proposed the cell theory."
+    },
+    {
+     "id": "C",
+     "text": "Watson and Crick",
+     "whyWrong": "They proposed the double helix of DNA."
+    },
+    {
+     "id": "D",
+     "text": "Robert Hooke",
+     "whyWrong": "Hooke first saw cells in cork."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "1972."
+   ],
+   "solution": "Singer and Nicolson (1972) proposed the widely accepted fluid mosaic model.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.MEMBRANE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the human red blood cell membrane, proteins and lipids make up about",
+   "options": [
+    {
+     "id": "A",
+     "text": "52% protein and 40% lipid"
+    },
+    {
+     "id": "B",
+     "text": "40% protein and 52% lipid",
+     "whyWrong": "The values are swapped: protein is the larger share."
+    },
+    {
+     "id": "C",
+     "text": "90% lipid and 10% protein",
+     "whyWrong": "Proteins form over half of the membrane."
+    },
+    {
+     "id": "D",
+     "text": "equal amounts of protein and lipid",
+     "whyWrong": "NCERT gives 52% and 40%."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A direct NCERT figure."
+   ],
+   "solution": "The RBC membrane has about 52% protein and 40% lipid.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.MEMBRANE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The middle lamella that holds neighbouring plant cells together is mainly made of",
+   "options": [
+    {
+     "id": "A",
+     "text": "calcium pectate"
+    },
+    {
+     "id": "B",
+     "text": "cellulose",
+     "whyWrong": "Cellulose forms the primary wall, not the middle lamella."
+    },
+    {
+     "id": "C",
+     "text": "lignin",
+     "whyWrong": "Lignin strengthens secondary walls."
+    },
+    {
+     "id": "D",
+     "text": "chitin",
+     "whyWrong": "Chitin is found in fungal walls."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A calcium salt."
+   ],
+   "solution": "The middle lamella is mainly calcium pectate.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.MEMBRANE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The sodium–potassium pump in the plasma membrane is an example of",
+   "options": [
+    {
+     "id": "A",
+     "text": "active transport using ATP"
+    },
+    {
+     "id": "B",
+     "text": "simple diffusion",
+     "whyWrong": "Diffusion moves substances down a gradient without energy; the pump works against it."
+    },
+    {
+     "id": "C",
+     "text": "osmosis",
+     "whyWrong": "Osmosis is the diffusion of water."
+    },
+    {
+     "id": "D",
+     "text": "facilitated diffusion",
+     "whyWrong": "Facilitated diffusion needs no energy."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It moves ions against their concentration gradient."
+   ],
+   "solution": "The Na⁺/K⁺ pump uses ATP to move ions against their gradients: active transport.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CELL.MEMBRANE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these is NOT part of the endomembrane system?",
+   "options": [
+    {
+     "id": "A",
+     "text": "mitochondria"
+    },
+    {
+     "id": "B",
+     "text": "Golgi complex",
+     "whyWrong": "The Golgi is part of it.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "C",
+     "text": "lysosomes",
+     "whyWrong": "Lysosomes are part of it.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "D",
+     "text": "endoplasmic reticulum",
+     "whyWrong": "The ER is part of it.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Its functions are not coordinated with the ER."
+   ],
+   "solution": "The endomembrane system is ER, Golgi, lysosomes and vacuoles; mitochondria, chloroplasts and peroxisomes are not included.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CELL.ORGANELLES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Steroidal hormones in animal cells are synthesised in the",
+   "options": [
+    {
+     "id": "A",
+     "text": "smooth endoplasmic reticulum"
+    },
+    {
+     "id": "B",
+     "text": "rough endoplasmic reticulum",
+     "whyWrong": "RER makes proteins.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "C",
+     "text": "Golgi apparatus",
+     "whyWrong": "The Golgi packages and modifies; it forms glycoproteins.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "D",
+     "text": "lysosomes",
+     "whyWrong": "Lysosomes digest materials.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Steroids are lipids."
+   ],
+   "solution": "SER is the main site of lipid synthesis, including steroid hormones.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.ORGANELLES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Glycoproteins and glycolipids are formed in the",
+   "options": [
+    {
+     "id": "A",
+     "text": "Golgi apparatus"
+    },
+    {
+     "id": "B",
+     "text": "rough ER",
+     "whyWrong": "RER makes the proteins, but they are glycosylated in the Golgi.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "C",
+     "text": "mitochondria",
+     "whyWrong": "Mitochondria make ATP.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "D",
+     "text": "nucleolus",
+     "whyWrong": "The nucleolus makes rRNA.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The packaging organelle."
+   ],
+   "solution": "The Golgi apparatus is the site of formation of glycoproteins and glycolipids.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.ORGANELLES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The ribosomes inside mitochondria and chloroplasts are",
+   "options": [
+    {
+     "id": "A",
+     "text": "70S"
+    },
+    {
+     "id": "B",
+     "text": "80S",
+     "whyWrong": "80S ribosomes are in the eukaryotic cytoplasm.",
+     "misconception": "BIO.CELL.M.RIBOSOME_TYPE"
+    },
+    {
+     "id": "C",
+     "text": "60S",
+     "whyWrong": "60S is a subunit of 80S ribosomes.",
+     "misconception": "BIO.CELL.M.RIBOSOME_TYPE"
+    },
+    {
+     "id": "D",
+     "text": "40S",
+     "whyWrong": "40S is the small subunit of 80S ribosomes.",
+     "misconception": "BIO.CELL.M.RIBOSOME_TYPE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "These organelles resemble bacteria."
+   ],
+   "solution": "Mitochondria and chloroplasts have their own DNA and 70S ribosomes.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.ORGANELLES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Lysosomal enzymes are most active at",
+   "options": [
+    {
+     "id": "A",
+     "text": "acidic pH"
+    },
+    {
+     "id": "B",
+     "text": "alkaline pH",
+     "whyWrong": "Lysosomal hydrolases work best in an acidic environment.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "C",
+     "text": "neutral pH",
+     "whyWrong": "They are acid hydrolases.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "D",
+     "text": "any pH equally",
+     "whyWrong": "They are optimally active at acidic pH.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "They are called acid hydrolases."
+   ],
+   "solution": "Lysosomes contain hydrolytic enzymes optimally active at acidic pH.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.ORGANELLES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Leucoplasts that store oils and fats are called",
+   "options": [
+    {
+     "id": "A",
+     "text": "elaioplasts"
+    },
+    {
+     "id": "B",
+     "text": "amyloplasts",
+     "whyWrong": "Amyloplasts store starch.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "C",
+     "text": "aleuroplasts",
+     "whyWrong": "Aleuroplasts store proteins.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "D",
+     "text": "chromoplasts",
+     "whyWrong": "Chromoplasts contain carotenoid pigments.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Elaion means oil."
+   ],
+   "solution": "Elaioplasts store oils and fats.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.ORGANELLES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-016",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a chloroplast, the flat membranous sacs stacked like coins are called",
+   "options": [
+    {
+     "id": "A",
+     "text": "grana, made of thylakoids"
+    },
+    {
+     "id": "B",
+     "text": "cristae",
+     "whyWrong": "Cristae are infoldings of the inner mitochondrial membrane.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "C",
+     "text": "cisternae",
+     "whyWrong": "Cisternae are the flattened sacs of the Golgi and ER.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "D",
+     "text": "stroma lamellae",
+     "whyWrong": "Stroma lamellae connect the thylakoids of different grana.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Each stack is a granum."
+   ],
+   "solution": "Thylakoids are arranged in stacks called grana.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CELL.ORGANELLES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-017",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The arrangement of microtubules in the axoneme of a cilium is",
+   "options": [
+    {
+     "id": "A",
+     "text": "9 + 2"
+    },
+    {
+     "id": "B",
+     "text": "9 + 0",
+     "whyWrong": "9 + 0 is not the axoneme pattern of a motile cilium."
+    },
+    {
+     "id": "C",
+     "text": "9 triplets",
+     "whyWrong": "9 peripheral triplets are found in centrioles and basal bodies."
+    },
+    {
+     "id": "D",
+     "text": "8 + 2",
+     "whyWrong": "There are nine peripheral doublets."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Nine doublets around a central pair."
+   ],
+   "solution": "Nine peripheral doublets and two central singlet microtubules: 9 + 2.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.NUCLEUS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-018",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The nucleolus is the site of active synthesis of",
+   "options": [
+    {
+     "id": "A",
+     "text": "ribosomal RNA"
+    },
+    {
+     "id": "B",
+     "text": "messenger RNA only",
+     "whyWrong": "mRNA is made in the nucleoplasm; the nucleolus makes rRNA.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "C",
+     "text": "DNA",
+     "whyWrong": "DNA replicates on chromatin.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    },
+    {
+     "id": "D",
+     "text": "lipids",
+     "whyWrong": "Lipids are made in SER.",
+     "misconception": "BIO.CELL.M.ORGANELLE_ROLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It is associated with ribosome formation."
+   ],
+   "solution": "The nucleolus is the site of rRNA synthesis.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.NUCLEUS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-019",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A chromosome with its centromere very close to one end, giving one extremely short arm and one very long arm, is",
+   "options": [
+    {
+     "id": "A",
+     "text": "acrocentric"
+    },
+    {
+     "id": "B",
+     "text": "metacentric",
+     "whyWrong": "Metacentric has the centromere in the middle.",
+     "misconception": "BIO.CELL.M.CENTROMERE_POSITION"
+    },
+    {
+     "id": "C",
+     "text": "sub-metacentric",
+     "whyWrong": "Sub-metacentric has it slightly away from the middle.",
+     "misconception": "BIO.CELL.M.CENTROMERE_POSITION"
+    },
+    {
+     "id": "D",
+     "text": "telocentric",
+     "whyWrong": "Telocentric has it exactly at the tip.",
+     "misconception": "BIO.CELL.M.CENTROMERE_POSITION"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Close to the end, but not at the tip."
+   ],
+   "solution": "Acrocentric: centromere near one end, one very short and one very long arm.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.CELL.NUCLEUS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cell-020",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these cells lack a nucleus when mature?",
+   "options": [
+    {
+     "id": "A",
+     "text": "mammalian red blood cells and sieve tube cells"
+    },
+    {
+     "id": "B",
+     "text": "white blood cells and companion cells",
+     "whyWrong": "Both have nuclei."
+    },
+    {
+     "id": "C",
+     "text": "neurons and guard cells",
+     "whyWrong": "Both have nuclei."
+    },
+    {
+     "id": "D",
+     "text": "muscle fibres and root hairs",
+     "whyWrong": "Muscle fibres are multinucleate; root hairs have a nucleus."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "One animal and one plant example from NCERT."
+   ],
+   "solution": "Mature mammalian erythrocytes and the sieve tube cells of vascular plants have no nucleus.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.CELL.NUCLEUS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

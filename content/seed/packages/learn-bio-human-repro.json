@@ -1,0 +1,1006 @@
+{
+ "lesson": {
+  "id": "learn-bio-human-repro",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.HUMAN_REPRO",
+  "title": "Human reproduction: NCERT revision with every line that gets asked",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "How to revise this chapter",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "This chapter rewards a clear sequence: structure, then gametes, then the cycle, then pregnancy. For each cell in gametogenesis know whether it is 2n or n; for each hormone know where it comes from and what it does. Those two tables cover most of the questions."
+      }
+     ]
+    },
+    {
+     "id": "systems",
+     "title": "Reproductive systems",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Testes lie in the scrotum, which keeps them 2–2.5 °C below body temperature.",
+        "Each testis has about 250 lobules, each with 1–3 seminiferous tubules lined by spermatogonia and Sertoli cells.",
+        "Leydig (interstitial) cells outside the tubules secrete androgens.",
+        "Sperm path: seminiferous tubules → rete testis → vasa efferentia → epididymis → vas deferens → ejaculatory duct → urethra.",
+        "Accessory glands: seminal vesicles, prostate and bulbourethral glands.",
+        "Ovary: about 2–4 cm; the oviduct has the infundibulum (with fimbriae), ampulla and isthmus.",
+        "Uterine wall: perimetrium, myometrium (contracts at delivery) and endometrium (changes in the cycle).",
+        "Mammary lobes have alveoli → mammary tubules → ducts → ampulla → lactiferous duct."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gametogenesis",
+     "title": "Gametogenesis",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Spermatogonia (2n) → primary spermatocytes (2n) → meiosis I → secondary spermatocytes (n) → meiosis II → spermatids (n) → spermiogenesis → sperms (n).",
+        "Spermiation is the release of sperms from the seminiferous tubules.",
+        "GnRH from the hypothalamus → LH acts on Leydig cells (androgens) and FSH on Sertoli cells (spermiogenesis).",
+        "Sperm: head with acrosome (enzymes) and nucleus, neck, middle piece with mitochondria, tail. A man ejaculates 200–300 million sperms; at least 60% must be normal and 40% motile for fertility.",
+        "Oogenesis starts in the fetus: oogonia form before birth and no more are formed after birth.",
+        "Primary oocytes stay in prophase I until puberty; a secondary oocyte and the first polar body form inside the Graafian follicle.",
+        "The secondary oocyte completes meiosis II only after a sperm enters, giving the ovum and a second polar body."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling the primary spermatocyte haploid.",
+       "fix": "It is diploid; the secondary spermatocyte, formed after meiosis I, is the first haploid cell."
+      }
+     ]
+    },
+    {
+     "id": "cycle",
+     "title": "Menstrual cycle",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "The first menstruation (menarche) occurs at puberty; the cycle averages 28–29 days.",
+        "Menstrual phase (days 1–5): the endometrium breaks down when the ovum is not fertilised.",
+        "Follicular phase: FSH and LH rise; follicles grow and secrete oestrogen; the endometrium regenerates.",
+        "Ovulation around day 14, triggered by the LH surge.",
+        "Luteal phase: the corpus luteum secretes progesterone, keeping the endometrium ready for implantation.",
+        "Without fertilisation the corpus luteum degenerates, progesterone falls and menstruation follows.",
+        "Cycles stop at menopause, around 50 years."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying the corpus luteum makes mostly oestrogen.",
+       "fix": "It secretes large amounts of progesterone."
+      }
+     ]
+    },
+    {
+     "id": "pregnancy",
+     "title": "Fertilisation to lactation",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Fertilisation takes place in the ampullary region of the oviduct.",
+        "The zona pellucida blocks the entry of extra sperms.",
+        "Zygote → cleavage → morula (8–16 cells) → blastocyst (trophoblast outside, inner cell mass inside).",
+        "The blastocyst implants in the endometrium; the inner cell mass becomes the embryo.",
+        "The placenta joins mother and embryo through chorionic villi; it makes hCG, hPL, oestrogens and progestogens; relaxin is made late in pregnancy.",
+        "Ectoderm, mesoderm and endoderm form from the inner cell mass; stem cells in it can form all tissues.",
+        "Heart forms after one month; limbs and digits by the end of the second month; major organs by the end of the first trimester (12 weeks); first movements and hair on the head in the fifth month; by 24 weeks fine body hair, separated eyelids and eyelashes.",
+        "Pregnancy lasts about 9 months. Parturition starts with the fetal ejection reflex, which releases oxytocin.",
+        "Colostrum, the first milk, carries IgA antibodies."
+       ]
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Leydig cells secrete",
+     "back": "androgens (testosterone)"
+    },
+    {
+     "front": "Sertoli cells",
+     "back": "nourish germ cells; respond to FSH"
+    },
+    {
+     "front": "First haploid cell in spermatogenesis",
+     "back": "secondary spermatocyte"
+    },
+    {
+     "front": "Release of sperms from seminiferous tubules",
+     "back": "spermiation"
+    },
+    {
+     "front": "Ovulation is triggered by",
+     "back": "the LH surge"
+    },
+    {
+     "front": "Corpus luteum secretes",
+     "back": "progesterone"
+    },
+    {
+     "front": "Site of fertilisation",
+     "back": "ampullary region of the fallopian tube"
+    },
+    {
+     "front": "Block to extra sperms",
+     "back": "zona pellucida"
+    },
+    {
+     "front": "Morula",
+     "back": "8–16 cell stage"
+    },
+    {
+     "front": "Hormones only of pregnancy",
+     "back": "hCG, hPL, relaxin"
+    },
+    {
+     "front": "Parturition starts with",
+     "back": "the fetal ejection reflex and oxytocin release"
+    },
+    {
+     "front": "Colostrum gives the baby",
+     "back": "IgA antibodies"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "hr-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Androgens in the testis are secreted by",
+   "options": [
+    {
+     "id": "A",
+     "text": "Leydig cells"
+    },
+    {
+     "id": "B",
+     "text": "Sertoli cells",
+     "whyWrong": "Sertoli cells nourish developing sperms.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    },
+    {
+     "id": "C",
+     "text": "spermatogonia",
+     "whyWrong": "Spermatogonia are germ cells that divide to form sperms.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    },
+    {
+     "id": "D",
+     "text": "the epididymis",
+     "whyWrong": "The epididymis stores and matures sperms.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The interstitial cells."
+   ],
+   "solution": "Leydig (interstitial) cells, outside the seminiferous tubules, secrete androgens.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HR.SYSTEMS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The scrotum keeps the testes at a temperature",
+   "options": [
+    {
+     "id": "A",
+     "text": "about 2–2.5 °C below normal body temperature"
+    },
+    {
+     "id": "B",
+     "text": "equal to body temperature",
+     "whyWrong": "Spermatogenesis needs a lower temperature."
+    },
+    {
+     "id": "C",
+     "text": "about 5 °C above body temperature",
+     "whyWrong": "It is lower, not higher."
+    },
+    {
+     "id": "D",
+     "text": "at room temperature",
+     "whyWrong": "It is only slightly lower than body temperature."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A small difference."
+   ],
+   "solution": "The scrotum keeps the testes 2–2.5 °C below body temperature, needed for spermatogenesis.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HR.SYSTEMS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The correct path of sperms is",
+   "options": [
+    {
+     "id": "A",
+     "text": "seminiferous tubules → rete testis → vasa efferentia → epididymis → vas deferens"
+    },
+    {
+     "id": "B",
+     "text": "rete testis → seminiferous tubules → epididymis → vasa efferentia → vas deferens",
+     "whyWrong": "Sperms start in the seminiferous tubules."
+    },
+    {
+     "id": "C",
+     "text": "seminiferous tubules → epididymis → rete testis → vas deferens",
+     "whyWrong": "The rete testis and vasa efferentia come before the epididymis."
+    },
+    {
+     "id": "D",
+     "text": "seminiferous tubules → vas deferens → epididymis → urethra",
+     "whyWrong": "The epididymis comes before the vas deferens."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Rete, then efferentia, then epididymis."
+   ],
+   "solution": "Seminiferous tubules → rete testis → vasa efferentia → epididymis → vas deferens → ejaculatory duct → urethra.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HR.SYSTEMS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these cells is haploid?",
+   "options": [
+    {
+     "id": "A",
+     "text": "secondary spermatocyte"
+    },
+    {
+     "id": "B",
+     "text": "primary spermatocyte",
+     "whyWrong": "It is 2n; it has not yet done meiosis I.",
+     "misconception": "BIO.HR.M.PLOIDY"
+    },
+    {
+     "id": "C",
+     "text": "spermatogonium",
+     "whyWrong": "Spermatogonia are diploid.",
+     "misconception": "BIO.HR.M.PLOIDY"
+    },
+    {
+     "id": "D",
+     "text": "Sertoli cell",
+     "whyWrong": "Sertoli cells are diploid somatic cells.",
+     "misconception": "BIO.HR.M.PLOIDY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Which cell comes right after meiosis I?"
+   ],
+   "solution": "Meiosis I turns the 2n primary spermatocyte into two n secondary spermatocytes.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HR.GAMETO"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "How many sperms are formed from one primary spermatocyte, and how many ova from one primary oocyte?",
+   "options": [
+    {
+     "id": "A",
+     "text": "four sperms and one ovum"
+    },
+    {
+     "id": "B",
+     "text": "four sperms and four ova",
+     "whyWrong": "Oogenesis forms one ovum and polar bodies.",
+     "misconception": "BIO.HR.M.PLOIDY"
+    },
+    {
+     "id": "C",
+     "text": "two sperms and one ovum",
+     "whyWrong": "One primary spermatocyte gives four spermatids.",
+     "misconception": "BIO.HR.M.PLOIDY"
+    },
+    {
+     "id": "D",
+     "text": "one sperm and one ovum",
+     "whyWrong": "Meiosis gives four products in males.",
+     "misconception": "BIO.HR.M.PLOIDY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Unequal division in females."
+   ],
+   "solution": "Meiosis gives four sperms; in females the unequal divisions give one ovum and polar bodies.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.HR.GAMETO"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The transformation of spermatids into sperms is called",
+   "options": [
+    {
+     "id": "A",
+     "text": "spermiogenesis"
+    },
+    {
+     "id": "B",
+     "text": "spermiation",
+     "whyWrong": "Spermiation is the release of sperms from the tubules."
+    },
+    {
+     "id": "C",
+     "text": "spermatogenesis",
+     "whyWrong": "Spermatogenesis is the whole process from spermatogonia."
+    },
+    {
+     "id": "D",
+     "text": "capacitation",
+     "whyWrong": "Capacitation happens in the female tract."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Not the release; the change of shape."
+   ],
+   "solution": "Spermiogenesis turns spermatids into sperms; spermiation then releases them.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HR.GAMETO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a human female, the secondary oocyte completes meiosis II",
+   "options": [
+    {
+     "id": "A",
+     "text": "only after a sperm enters it"
+    },
+    {
+     "id": "B",
+     "text": "before birth",
+     "whyWrong": "Before birth oogonia form primary oocytes, which stop in prophase I."
+    },
+    {
+     "id": "C",
+     "text": "at puberty",
+     "whyWrong": "Puberty restarts meiosis I in some oocytes."
+    },
+    {
+     "id": "D",
+     "text": "just before ovulation",
+     "whyWrong": "Meiosis II is completed only after sperm entry."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It waits for the sperm."
+   ],
+   "solution": "Sperm entry induces the secondary oocyte to complete meiosis II, forming the ovum and the second polar body.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HR.GAMETO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The part of a sperm that contains enzymes to help it enter the ovum is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "acrosome"
+    },
+    {
+     "id": "B",
+     "text": "middle piece",
+     "whyWrong": "The middle piece holds mitochondria for energy."
+    },
+    {
+     "id": "C",
+     "text": "tail",
+     "whyWrong": "The tail moves the sperm."
+    },
+    {
+     "id": "D",
+     "text": "neck",
+     "whyWrong": "The neck links the head and middle piece."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A cap on the head."
+   ],
+   "solution": "The acrosome caps the head and is filled with enzymes for fertilisation.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HR.GAMETO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Ovulation is triggered by",
+   "options": [
+    {
+     "id": "A",
+     "text": "a surge of LH"
+    },
+    {
+     "id": "B",
+     "text": "a fall in FSH",
+     "whyWrong": "FSH does not fall to trigger ovulation.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    },
+    {
+     "id": "C",
+     "text": "a rise in progesterone",
+     "whyWrong": "Progesterone rises after ovulation, from the corpus luteum.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    },
+    {
+     "id": "D",
+     "text": "a surge of oxytocin",
+     "whyWrong": "Oxytocin acts in childbirth and milk ejection.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Mid-cycle, around day 14."
+   ],
+   "solution": "The mid-cycle LH surge induces the Graafian follicle to rupture and release the ovum.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HR.CYCLE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The corpus luteum mainly secretes",
+   "options": [
+    {
+     "id": "A",
+     "text": "progesterone"
+    },
+    {
+     "id": "B",
+     "text": "FSH",
+     "whyWrong": "FSH comes from the anterior pituitary.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    },
+    {
+     "id": "C",
+     "text": "LH",
+     "whyWrong": "LH comes from the anterior pituitary.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    },
+    {
+     "id": "D",
+     "text": "hCG",
+     "whyWrong": "hCG comes from the placenta.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It maintains the endometrium."
+   ],
+   "solution": "The corpus luteum secretes large amounts of progesterone.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HR.CYCLE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Menstruation occurs when",
+   "options": [
+    {
+     "id": "A",
+     "text": "the ovum is not fertilised, the corpus luteum degenerates and progesterone falls"
+    },
+    {
+     "id": "B",
+     "text": "progesterone rises sharply",
+     "whyWrong": "Progesterone keeps the endometrium; its fall causes menstruation.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    },
+    {
+     "id": "C",
+     "text": "the LH surge occurs",
+     "whyWrong": "The LH surge causes ovulation.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    },
+    {
+     "id": "D",
+     "text": "oestrogen is secreted by the growing follicles",
+     "whyWrong": "That builds the endometrium in the follicular phase.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What keeps the endometrium in place?"
+   ],
+   "solution": "Without fertilisation the corpus luteum degenerates, progesterone drops and the endometrium breaks down.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HR.CYCLE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Fertilisation in humans normally takes place in the",
+   "options": [
+    {
+     "id": "A",
+     "text": "ampullary region of the fallopian tube"
+    },
+    {
+     "id": "B",
+     "text": "uterus",
+     "whyWrong": "The embryo implants in the uterus; fertilisation is in the oviduct.",
+     "misconception": "BIO.HR.M.SITE"
+    },
+    {
+     "id": "C",
+     "text": "isthmus of the fallopian tube",
+     "whyWrong": "The isthmus is the narrow part near the uterus.",
+     "misconception": "BIO.HR.M.SITE"
+    },
+    {
+     "id": "D",
+     "text": "ovary",
+     "whyWrong": "The ovum is released from the ovary before fertilisation.",
+     "misconception": "BIO.HR.M.SITE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The widest part of the oviduct."
+   ],
+   "solution": "Fertilisation happens in the ampullary region.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HR.PREGNANCY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The morula is the stage of the embryo with",
+   "options": [
+    {
+     "id": "A",
+     "text": "8–16 cells"
+    },
+    {
+     "id": "B",
+     "text": "2 cells",
+     "whyWrong": "Two cells is the first cleavage."
+    },
+    {
+     "id": "C",
+     "text": "about 100 cells and a cavity",
+     "whyWrong": "That describes the blastocyst."
+    },
+    {
+     "id": "D",
+     "text": "three germ layers",
+     "whyWrong": "Germ layers form later, in gastrulation."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It looks like a mulberry."
+   ],
+   "solution": "The 8–16 celled embryo is the morula.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HR.PREGNANCY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which hormones are produced in women only during pregnancy?",
+   "options": [
+    {
+     "id": "A",
+     "text": "hCG, hPL and relaxin"
+    },
+    {
+     "id": "B",
+     "text": "FSH, LH and oestrogen",
+     "whyWrong": "These are produced in every cycle.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    },
+    {
+     "id": "C",
+     "text": "oxytocin and prolactin only",
+     "whyWrong": "These are made at other times too.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    },
+    {
+     "id": "D",
+     "text": "progesterone and oestrogen only",
+     "whyWrong": "These are part of every menstrual cycle.",
+     "misconception": "BIO.HR.M.HORMONE_ROLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Mostly from the placenta."
+   ],
+   "solution": "hCG, hPL and relaxin are produced only during pregnancy.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HR.PREGNANCY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the blastocyst, the cells that later form the embryo are the",
+   "options": [
+    {
+     "id": "A",
+     "text": "inner cell mass"
+    },
+    {
+     "id": "B",
+     "text": "trophoblast",
+     "whyWrong": "The trophoblast attaches to the endometrium and forms the placenta's part."
+    },
+    {
+     "id": "C",
+     "text": "zona pellucida",
+     "whyWrong": "The zona pellucida is the outer layer of the ovum."
+    },
+    {
+     "id": "D",
+     "text": "corona radiata",
+     "whyWrong": "The corona radiata is a layer of follicle cells."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Cells on the inside."
+   ],
+   "solution": "The inner cell mass differentiates into the embryo.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HR.PREGNANCY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-016",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Parturition is induced by",
+   "options": [
+    {
+     "id": "A",
+     "text": "a neuroendocrine fetal ejection reflex that releases oxytocin"
+    },
+    {
+     "id": "B",
+     "text": "a sudden fall in oxytocin",
+     "whyWrong": "Oxytocin rises, causing uterine contractions."
+    },
+    {
+     "id": "C",
+     "text": "hCG from the placenta",
+     "whyWrong": "hCG maintains early pregnancy."
+    },
+    {
+     "id": "D",
+     "text": "prolactin",
+     "whyWrong": "Prolactin acts on milk production."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Signals from the fully developed fetus and placenta."
+   ],
+   "solution": "The fetal ejection reflex triggers oxytocin release from the mother's pituitary, causing strong uterine contractions.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HR.PREGNANCY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-017",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Colostrum is important for the newborn because it contains",
+   "options": [
+    {
+     "id": "A",
+     "text": "IgA antibodies"
+    },
+    {
+     "id": "B",
+     "text": "IgE antibodies",
+     "whyWrong": "IgE is involved in allergies."
+    },
+    {
+     "id": "C",
+     "text": "large amounts of iron",
+     "whyWrong": "Its key value is the antibodies."
+    },
+    {
+     "id": "D",
+     "text": "digestive enzymes for the baby",
+     "whyWrong": "It provides passive immunity."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Passive immunity."
+   ],
+   "solution": "Colostrum provides IgA antibodies, giving passive immunity.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HR.PREGNANCY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hr-018",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In human pregnancy, the heart of the fetus forms",
+   "options": [
+    {
+     "id": "A",
+     "text": "after one month"
+    },
+    {
+     "id": "B",
+     "text": "in the fifth month",
+     "whyWrong": "Hair and the first movements appear in the fifth month."
+    },
+    {
+     "id": "C",
+     "text": "at the end of the second month",
+     "whyWrong": "Limbs and digits form by then."
+    },
+    {
+     "id": "D",
+     "text": "at the end of the first trimester",
+     "whyWrong": "By then most major organs have formed; the heart forms earlier."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The first organ timeline in NCERT."
+   ],
+   "solution": "After one month of pregnancy the embryo's heart is formed.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HR.PREGNANCY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

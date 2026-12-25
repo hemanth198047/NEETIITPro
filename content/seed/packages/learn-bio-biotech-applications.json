@@ -1,0 +1,574 @@
+{
+ "lesson": {
+  "id": "learn-bio-biotech-applications",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.BIOTECH_APPLICATIONS",
+  "title": "Biotechnology applications: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Each product, its gene, its use",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn each application as a triple: the product, the gene or method, and the problem it solves. Bt cotton (cry genes, bollworms), RNAi tobacco (nematodes), human insulin (A and B chains), ADA gene therapy, and the first transgenic cow Rosie."
+      }
+     ]
+    },
+    {
+     "id": "agriculture",
+     "title": "Agriculture",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "GM crops: tolerance to stresses, less pesticide use, less post-harvest loss, better nutrition (Golden rice, rich in vitamin A).",
+        "Bt toxin comes from Bacillus thuringiensis. It is made as an inactive protoxin; the alkaline pH of the insect gut activates it, and it binds the gut epithelium, making pores that kill the insect.",
+        "cryIAc and cryIIAb control cotton bollworms; cryIAb controls corn borer.",
+        "RNA interference (RNAi): Meloidogyne incognita, a nematode, attacks tobacco roots. Nematode-specific genes introduced with Agrobacterium make both sense and antisense RNA, forming dsRNA that silences the nematode's mRNA."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking Bt toxin kills the bacterium that makes it.",
+       "fix": "It is stored as an inactive protoxin and becomes active only in the alkaline insect gut."
+      }
+     ]
+    },
+    {
+     "id": "medicine",
+     "title": "Medicine, transgenics, ethics",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Human insulin: two polypeptide chains A and B joined by disulphide bridges; made as pro-insulin with a C peptide that is removed. In 1983 Eli Lilly made chains A and B separately in E. coli and joined them.",
+        "Gene therapy: the first case (1990) was a 4-year-old girl with adenosine deaminase (ADA) deficiency; lymphocytes were given a functional ADA cDNA by a retroviral vector. A permanent cure needs the gene in early embryonic cells.",
+        "Molecular diagnosis: recombinant DNA technology, PCR and ELISA detect infections early.",
+        "Transgenic animals are used to study disease, test vaccine and chemical safety, and make biological products. Rosie (1997), the first transgenic cow, gave milk with human alpha-lactalbumin (2.4 g per litre).",
+        "The Genetic Engineering Appraisal Committee (GEAC) decides on GM research and the release of GM organisms in India.",
+        "Biopiracy: use of bio-resources without authorisation or compensation (for example basmati rice, turmeric, neem)."
+       ]
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Bt toxin source",
+     "back": "Bacillus thuringiensis"
+    },
+    {
+     "front": "Bt toxin is activated by",
+     "back": "the alkaline pH of the insect gut"
+    },
+    {
+     "front": "Genes against cotton bollworm",
+     "back": "cryIAc and cryIIAb"
+    },
+    {
+     "front": "Gene against corn borer",
+     "back": "cryIAb"
+    },
+    {
+     "front": "Nematode controlled by RNAi in tobacco",
+     "back": "Meloidogyne incognita"
+    },
+    {
+     "front": "Insulin chains",
+     "back": "A and B, joined by disulphide bonds"
+    },
+    {
+     "front": "First genetically engineered human insulin",
+     "back": "Eli Lilly, 1983"
+    },
+    {
+     "front": "First gene therapy (1990)",
+     "back": "ADA deficiency"
+    },
+    {
+     "front": "First transgenic cow",
+     "back": "Rosie (1997), human alpha-lactalbumin"
+    },
+    {
+     "front": "Body deciding GM release in India",
+     "back": "GEAC"
+    },
+    {
+     "front": "Golden rice is rich in",
+     "back": "vitamin A"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "bta-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Bt toxin does not kill the Bacillus that produces it because",
+   "options": [
+    {
+     "id": "A",
+     "text": "it is stored as an inactive protoxin, activated only in the alkaline insect gut"
+    },
+    {
+     "id": "B",
+     "text": "the bacterium has a tough wall that blocks it",
+     "whyWrong": "The toxin is inactive inside the bacterium.",
+     "misconception": "BIO.BTA.M.BT"
+    },
+    {
+     "id": "C",
+     "text": "it is made only after the bacterium dies",
+     "whyWrong": "It is made and stored as crystals.",
+     "misconception": "BIO.BTA.M.BT"
+    },
+    {
+     "id": "D",
+     "text": "it is activated by acidic conditions in the bacterium",
+     "whyWrong": "Activation needs alkaline pH.",
+     "misconception": "BIO.BTA.M.BT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Where does the toxin become active?"
+   ],
+   "solution": "The protoxin becomes active only at the alkaline pH of the insect gut.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BTA.AGRI"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bta-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The cry genes that control cotton bollworms are",
+   "options": [
+    {
+     "id": "A",
+     "text": "cryIAc and cryIIAb"
+    },
+    {
+     "id": "B",
+     "text": "cryIAb only",
+     "whyWrong": "cryIAb controls corn borer.",
+     "misconception": "BIO.BTA.M.BT"
+    },
+    {
+     "id": "C",
+     "text": "cryIIIA",
+     "whyWrong": "That is not the NCERT pair for cotton.",
+     "misconception": "BIO.BTA.M.BT"
+    },
+    {
+     "id": "D",
+     "text": "cryIAb and cryIIIA",
+     "whyWrong": "The cotton genes are cryIAc and cryIIAb.",
+     "misconception": "BIO.BTA.M.BT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "One \"I\" and one \"II\"."
+   ],
+   "solution": "cryIAc and cryIIAb control cotton bollworms; cryIAb controls corn borer.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BTA.AGRI"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bta-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "RNA interference protects tobacco plants from the nematode Meloidogyne incognita by",
+   "options": [
+    {
+     "id": "A",
+     "text": "producing double-stranded RNA that silences a specific nematode mRNA"
+    },
+    {
+     "id": "B",
+     "text": "making the plant produce Bt toxin",
+     "whyWrong": "Bt toxin is used against insects."
+    },
+    {
+     "id": "C",
+     "text": "killing the nematode with an antibiotic",
+     "whyWrong": "No antibiotic is involved."
+    },
+    {
+     "id": "D",
+     "text": "making the roots too hard to enter",
+     "whyWrong": "The method silences nematode genes."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Sense and antisense RNA."
+   ],
+   "solution": "The introduced genes make sense and antisense RNA; the dsRNA silences the parasite's mRNA, so it cannot survive.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BTA.AGRI"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bta-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Golden rice is a genetically modified variety rich in",
+   "options": [
+    {
+     "id": "A",
+     "text": "vitamin A"
+    },
+    {
+     "id": "B",
+     "text": "vitamin C",
+     "whyWrong": "Golden rice carries provitamin A."
+    },
+    {
+     "id": "C",
+     "text": "iron only",
+     "whyWrong": "It was made to tackle vitamin A deficiency."
+    },
+    {
+     "id": "D",
+     "text": "protein",
+     "whyWrong": "It is known for vitamin A."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Its golden colour comes from β-carotene."
+   ],
+   "solution": "Golden rice is enriched in vitamin A (β-carotene).",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BTA.AGRI"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bta-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In human insulin, chains A and B are held together by",
+   "options": [
+    {
+     "id": "A",
+     "text": "disulphide bridges"
+    },
+    {
+     "id": "B",
+     "text": "peptide bonds between the chains",
+     "whyWrong": "The chains are linked by disulphide bridges."
+    },
+    {
+     "id": "C",
+     "text": "hydrogen bonds only",
+     "whyWrong": "Covalent disulphide bonds link them."
+    },
+    {
+     "id": "D",
+     "text": "the C peptide",
+     "whyWrong": "The C peptide is removed in mature insulin."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Sulphur–sulphur bonds."
+   ],
+   "solution": "Mature insulin has chains A and B joined by disulphide bridges; the C peptide is removed.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BTA.MEDICINE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bta-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The first clinical gene therapy, in 1990, was given for",
+   "options": [
+    {
+     "id": "A",
+     "text": "adenosine deaminase (ADA) deficiency"
+    },
+    {
+     "id": "B",
+     "text": "haemophilia",
+     "whyWrong": "Haemophilia was not the first case."
+    },
+    {
+     "id": "C",
+     "text": "diabetes",
+     "whyWrong": "Diabetes is treated with insulin."
+    },
+    {
+     "id": "D",
+     "text": "sickle-cell anaemia",
+     "whyWrong": "That was not the first case."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A 4-year-old girl with an immune disorder."
+   ],
+   "solution": "The first gene therapy treated ADA deficiency using lymphocytes given a working ADA cDNA.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BTA.MEDICINE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bta-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Rosie, the first transgenic cow, produced milk containing",
+   "options": [
+    {
+     "id": "A",
+     "text": "human alpha-lactalbumin"
+    },
+    {
+     "id": "B",
+     "text": "human insulin",
+     "whyWrong": "Insulin is made in bacteria."
+    },
+    {
+     "id": "C",
+     "text": "human growth hormone",
+     "whyWrong": "Rosie's milk had alpha-lactalbumin."
+    },
+    {
+     "id": "D",
+     "text": "Bt toxin",
+     "whyWrong": "Bt toxin is in crops."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A protein that made the milk better for babies."
+   ],
+   "solution": "Rosie (1997) gave milk with human alpha-lactalbumin (2.4 g per litre).",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BTA.MEDICINE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bta-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In India, the body that decides on GM research and the release of GM organisms for public use is",
+   "options": [
+    {
+     "id": "A",
+     "text": "GEAC"
+    },
+    {
+     "id": "B",
+     "text": "ICMR",
+     "whyWrong": "ICMR is a medical research council."
+    },
+    {
+     "id": "C",
+     "text": "WHO",
+     "whyWrong": "WHO is an international health body."
+    },
+    {
+     "id": "D",
+     "text": "CSIR",
+     "whyWrong": "CSIR runs research laboratories."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Genetic Engineering Appraisal Committee."
+   ],
+   "solution": "The Genetic Engineering Appraisal Committee (GEAC).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BTA.MEDICINE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bta-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Biopiracy means",
+   "options": [
+    {
+     "id": "A",
+     "text": "using bio-resources without proper authorisation or compensation to the people concerned"
+    },
+    {
+     "id": "B",
+     "text": "transferring genes between species",
+     "whyWrong": "That is genetic engineering."
+    },
+    {
+     "id": "C",
+     "text": "conserving rare plants in seed banks",
+     "whyWrong": "That is ex situ conservation."
+    },
+    {
+     "id": "D",
+     "text": "making vaccines from microbes",
+     "whyWrong": "That is biotechnology."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Basmati, turmeric and neem cases."
+   ],
+   "solution": "Biopiracy is the use of bio-resources by multinational companies without authorisation or fair payment.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BTA.MEDICINE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bta-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A permanent cure for ADA deficiency by gene therapy would need the gene to be introduced into",
+   "options": [
+    {
+     "id": "A",
+     "text": "cells at an early embryonic stage"
+    },
+    {
+     "id": "B",
+     "text": "mature lymphocytes, once",
+     "whyWrong": "Lymphocytes are not immortal, so treatment must be repeated."
+    },
+    {
+     "id": "C",
+     "text": "red blood cells",
+     "whyWrong": "RBCs have no nucleus."
+    },
+    {
+     "id": "D",
+     "text": "liver cells of the adult",
+     "whyWrong": "NCERT names cells at an early embryonic stage for a permanent cure."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Lymphocytes do not live forever."
+   ],
+   "solution": "Introducing the gene into early embryonic cells could give a permanent cure.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BTA.MEDICINE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

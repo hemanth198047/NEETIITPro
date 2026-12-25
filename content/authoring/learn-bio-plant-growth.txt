@@ -1,0 +1,102 @@
+# Plant growth and development (NCERT Class 11, chapter 15). Revision and a checked question bank.
+
+=== LEARN learn-bio-plant-growth | BIO.C.PLANT_GROWTH | Plant growth regulators: NCERT revision | BIOLOGY
+## regulators | Growth and regulators | quick,standard,deep
+list: Plant growth is indeterminate (meristems keep dividing). Phases: meristematic, elongation, maturation. ;; Arithmetic growth: one daughter cell keeps dividing (root elongating at a constant rate), Lt = L₀ + rt. Geometric growth: both daughters divide; sigmoid curve with lag, log (exponential) and stationary phases, W₁ = W₀eʳᵗ. ;; Plasticity: different leaf shapes in different conditions (heterophylly in cotton, coriander, larkspur, buttercup). ;; Auxins (first isolated from human urine; Darwin's canary grass; F. W. Went from Avena tips): IAA, IBA; NAA and 2,4-D are synthetic. Roles: rooting of cuttings, apical dominance, parthenocarpy (tomato), prevents fruit and leaf drop early, 2,4-D kills dicot weeds. ;; Gibberellins (Gibberella fujikuroi, "bakanae" foolish seedling disease of rice): more than 100 kinds (GA₃ the first). Roles: stem elongation (grapes, sugarcane yield), bolting in cabbage and beet, early seed production in conifers, speeds malting. ;; Cytokinins (kinetin from autoclaved herring sperm DNA; zeatin from corn kernels and coconut milk): cell division, new leaves and chloroplasts, lateral shoot growth, delay senescence. ;; Ethylene (a gas): fruit ripening (respiratory climacteric), senescence, abscission, root growth and root hairs, flowering in pineapple, breaks dormancy; ethephon releases it. ;; Abscisic acid (ABA): the stress hormone; closes stomata, causes seed and bud dormancy, inhibits growth; antagonist of GAs. ;; Photoperiodism: long-day, short-day and day-neutral plants; the leaf senses the photoperiod. Vernalisation: low temperature promotes flowering (wheat, rye, biennials).
+mistake: Giving fruit ripening to gibberellins. :: Ethylene ripens fruit; gibberellins elongate stems and cause bolting.
+
+card: Auxin examples :: IAA and IBA (natural); NAA and 2,4-D (synthetic)
+card: Apical dominance :: auxin
+card: Bakanae disease of rice :: Gibberellin from Gibberella fujikuroi
+card: Bolting in cabbage :: gibberellin
+card: Kinetin was found in :: autoclaved herring sperm DNA
+card: Delays leaf senescence :: cytokinin
+card: Gaseous hormone :: ethylene
+card: Fruit ripening :: ethylene
+card: Stress hormone :: abscisic acid
+card: Stomatal closure and dormancy :: abscisic acid
+card: Weedicide for dicot weeds :: 2,4-D
+card: Cold treatment promotes flowering :: vernalisation
+
+=== BANK BIO.C.PLANT_GROWTH | learn-bio-plant-growth
+
+--- Q pg-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.PG.HORMONES | diag
+stem: The plant hormone that is a gas and promotes fruit ripening is
+*A: ethylene
+B: gibberellin :: Gibberellins elongate stems. :: BIO.PG.M.PGR
+C: cytokinin :: Cytokinins promote cell division. :: BIO.PG.M.PGR
+D: abscisic acid :: ABA causes dormancy and stomatal closure. :: BIO.PG.M.PGR
+hint: Climacteric fruits.
+solution: Ethylene, a gaseous hormone, hastens fruit ripening.
+
+--- Q pg-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.PG.HORMONES | diag
+stem: The "stress hormone" of plants, which closes stomata, is
+*A: abscisic acid
+B: auxin :: Auxin promotes rooting and apical dominance. :: BIO.PG.M.PGR
+C: ethylene :: Ethylene ripens fruit. :: BIO.PG.M.PGR
+D: kinetin :: Kinetin is a cytokinin. :: BIO.PG.M.PGR
+hint: It also induces dormancy.
+solution: ABA is called the stress hormone.
+
+--- Q pg-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.PG.HORMONES | diag
+stem: Removing the shoot tip makes lateral buds grow. This shows that apical dominance is caused by
+*A: auxin from the shoot tip
+B: cytokinin from the shoot tip :: Cytokinins promote lateral growth; auxin suppresses it. :: BIO.PG.M.PGR
+C: gibberellin from the roots :: Apical dominance is due to auxin. :: BIO.PG.M.PGR
+D: ethylene from the leaves :: Ethylene is not the cause here. :: BIO.PG.M.PGR
+hint: Tea plantations and hedges use this.
+solution: Auxin from the apical bud inhibits lateral buds; decapitation removes it.
+
+--- Q pg-004 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.PG.HORMONES
+stem: Bolting (rapid internode elongation before flowering) in cabbage and beet is caused by
+*A: gibberellins
+B: auxins :: Auxins are not the bolting hormone. :: BIO.PG.M.PGR
+C: abscisic acid :: ABA inhibits growth. :: BIO.PG.M.PGR
+D: ethylene :: Ethylene does not cause bolting. :: BIO.PG.M.PGR
+hint: The same hormone increases sugarcane length.
+solution: Gibberellins cause bolting in rosette plants.
+
+--- Q pg-005 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.PG.HORMONES
+stem: Kinetin was first isolated from
+*A: autoclaved herring sperm DNA
+B: human urine :: Auxin was first isolated from human urine.
+C: the fungus Gibberella fujikuroi :: That gave gibberellins.
+D: ripe fruits :: Ripe fruits release ethylene.
+hint: A cytokinin.
+solution: Skoog and Miller isolated kinetin from autoclaved herring sperm DNA.
+
+--- Q pg-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.PG.HORMONES
+stem: The hormone that delays leaf senescence by promoting nutrient mobilisation is
+*A: cytokinin
+B: abscisic acid :: ABA promotes senescence and dormancy. :: BIO.PG.M.PGR
+C: ethylene :: Ethylene promotes senescence. :: BIO.PG.M.PGR
+D: auxin :: Auxin is not the main anti-senescence hormone. :: BIO.PG.M.PGR
+hint: It also promotes cell division.
+solution: Cytokinins delay leaf senescence.
+
+--- Q pg-007 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.PG.HORMONES
+stem: 2,4-D is widely used as a
+*A: weedicide that kills dicot weeds
+B: fruit-ripening agent :: Ethephon is used for ripening.
+C: hormone that causes dormancy :: That is ABA.
+D: malting agent :: Gibberellins speed malting.
+hint: It spares monocot crops like wheat.
+solution: 2,4-D, a synthetic auxin, kills broad-leaved (dicot) weeds.
+
+--- Q pg-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.PG.HORMONES
+stem: Promoting flowering by a period of low temperature is called
+*A: vernalisation
+B: photoperiodism :: Photoperiodism is the response to day length.
+C: senescence :: Senescence is ageing.
+D: abscission :: Abscission is the shedding of organs.
+hint: Winter wheat.
+solution: Vernalisation is the low-temperature promotion of flowering.
+
+--- Q pg-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.PG.HORMONES
+stem: In geometric growth plotted against time, the phase of fastest growth is the
+*A: log (exponential) phase
+B: lag phase :: Growth is slow in the lag phase.
+C: stationary phase :: Growth slows and stops in the stationary phase.
+D: senescence phase :: That is ageing.
+hint: The steep part of the sigmoid curve.
+solution: The log phase shows exponential growth.

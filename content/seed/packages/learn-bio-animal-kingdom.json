@@ -1,0 +1,560 @@
+{
+ "lesson": {
+  "id": "learn-bio-animal-kingdom",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.ANIMAL_KINGDOM",
+  "title": "Animal kingdom: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "phyla",
+     "title": "Basis of classification and phyla",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Levels: cellular (sponges), tissue (coelenterates, ctenophores), organ (Platyhelminthes), organ system (others).",
+        "Symmetry: asymmetrical (most sponges), radial (coelenterates, ctenophores, adult echinoderms), bilateral (annelids, arthropods and others).",
+        "Diploblastic: coelenterates and ctenophores; triploblastic: Platyhelminthes to chordates.",
+        "Coelom: acoelomate (Platyhelminthes), pseudocoelomate (Aschelminthes), coelomate (annelids onwards). Metamerism: annelids, arthropods, chordates.",
+        "Porifera: canal system, ostia, spongocoel, choanocytes; sexes not separate. Examples: Sycon, Spongilla, Euspongia.",
+        "Coelenterata (Cnidaria): cnidoblasts; polyp and medusa (metagenesis in Obelia); Physalia, Adamsia, Pennatula, Gorgonia, Meandrina.",
+        "Ctenophora: comb plates; bioluminescence (Pleurobrachia, Ctenoplana).",
+        "Platyhelminthes: flame cells; Taenia, Fasciola; Planaria regenerates.",
+        "Aschelminthes: pseudocoelom; Ascaris, Wuchereria, Ancylostoma; separate sexes.",
+        "Annelida: nephridia; Nereis, Pheretima (earthworm), Hirudinaria (leech).",
+        "Arthropoda: largest phylum; jointed appendages, chitin exoskeleton; Malpighian tubules; Apis, Bombyx, Laccifer, Anopheles, Limulus (living fossil).",
+        "Mollusca: second largest; mantle, radula; Pila, Pinctada, Sepia, Loligo, Octopus.",
+        "Echinodermata: water vascular system, spiny skin; adults radial, larvae bilateral; Asterias, Echinus, Antedon, Cucumaria, Ophiura.",
+        "Hemichordata: Balanoglossus, Saccoglossus.",
+        "Chordata: notochord, dorsal hollow nerve cord, pharyngeal gill slits; Cyclostomata (Petromyzon), Chondrichthyes (cartilage; Scoliodon, Pristis, Trygon, Torpedo with electric organs), Osteichthyes (bone; air bladder; Labeo, Catla, Hippocampus), Amphibia (Rana, Bufo, Ichthyophis), Reptilia (Chelone, Testudo, Naja), Aves (feathers, pneumatic bones; Corvus, Columba), Mammalia (mammary glands, hair; Ornithorhynchus lays eggs, Macropus)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling Planaria a nematode.",
+       "fix": "Planaria is a flatworm (Platyhelminthes), known for regeneration."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Collar cells of sponges",
+     "back": "choanocytes"
+    },
+    {
+     "front": "Stinging cells",
+     "back": "cnidoblasts (Coelenterata)"
+    },
+    {
+     "front": "Comb plates",
+     "back": "Ctenophora"
+    },
+    {
+     "front": "Flame cells",
+     "back": "Platyhelminthes"
+    },
+    {
+     "front": "Pseudocoelom",
+     "back": "Aschelminthes"
+    },
+    {
+     "front": "Nephridia",
+     "back": "Annelida"
+    },
+    {
+     "front": "Largest animal phylum",
+     "back": "Arthropoda"
+    },
+    {
+     "front": "Living fossil arthropod",
+     "back": "Limulus (king crab)"
+    },
+    {
+     "front": "Water vascular system",
+     "back": "Echinodermata"
+    },
+    {
+     "front": "Electric organ",
+     "back": "Torpedo (electric ray)"
+    },
+    {
+     "front": "Egg-laying mammal",
+     "back": "Ornithorhynchus (platypus)"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "ak-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Flame cells, which help in excretion and osmoregulation, are found in",
+   "options": [
+    {
+     "id": "A",
+     "text": "Platyhelminthes"
+    },
+    {
+     "id": "B",
+     "text": "Annelida",
+     "whyWrong": "Annelids have nephridia.",
+     "misconception": "BIO.AK.M.FEATURE"
+    },
+    {
+     "id": "C",
+     "text": "Arthropoda",
+     "whyWrong": "Arthropods have Malpighian tubules or green glands.",
+     "misconception": "BIO.AK.M.FEATURE"
+    },
+    {
+     "id": "D",
+     "text": "Coelenterata",
+     "whyWrong": "Coelenterates have no flame cells.",
+     "misconception": "BIO.AK.M.FEATURE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Flatworms."
+   ],
+   "solution": "Flame cells occur in flatworms such as Planaria.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.AK.PHYLA"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ak-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The water vascular system is the characteristic feature of",
+   "options": [
+    {
+     "id": "A",
+     "text": "Echinodermata"
+    },
+    {
+     "id": "B",
+     "text": "Porifera",
+     "whyWrong": "Sponges have a canal system, not a water vascular system.",
+     "misconception": "BIO.AK.M.FEATURE"
+    },
+    {
+     "id": "C",
+     "text": "Mollusca",
+     "whyWrong": "Molluscs have a mantle and radula.",
+     "misconception": "BIO.AK.M.FEATURE"
+    },
+    {
+     "id": "D",
+     "text": "Annelida",
+     "whyWrong": "Annelids have a closed blood circulation.",
+     "misconception": "BIO.AK.M.FEATURE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Starfish use tube feet."
+   ],
+   "solution": "Echinoderms have a water vascular system for locomotion, feeding and respiration.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.AK.PHYLA"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ak-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Animals with a body cavity not lined completely by mesoderm (a pseudocoelom) are",
+   "options": [
+    {
+     "id": "A",
+     "text": "roundworms such as Ascaris"
+    },
+    {
+     "id": "B",
+     "text": "flatworms such as Fasciola",
+     "whyWrong": "Flatworms are acoelomate.",
+     "misconception": "BIO.AK.M.FEATURE"
+    },
+    {
+     "id": "C",
+     "text": "earthworms",
+     "whyWrong": "Earthworms are true coelomates.",
+     "misconception": "BIO.AK.M.FEATURE"
+    },
+    {
+     "id": "D",
+     "text": "jellyfish",
+     "whyWrong": "Coelenterates are diploblastic and lack a coelom.",
+     "misconception": "BIO.AK.M.FEATURE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Aschelminthes."
+   ],
+   "solution": "Aschelminthes (roundworms) are pseudocoelomates.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.AK.PHYLA"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ak-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The largest phylum of the animal kingdom is",
+   "options": [
+    {
+     "id": "A",
+     "text": "Arthropoda"
+    },
+    {
+     "id": "B",
+     "text": "Mollusca",
+     "whyWrong": "Mollusca is the second largest.",
+     "misconception": "BIO.AK.M.FEATURE"
+    },
+    {
+     "id": "C",
+     "text": "Chordata",
+     "whyWrong": "Chordata is much smaller.",
+     "misconception": "BIO.AK.M.FEATURE"
+    },
+    {
+     "id": "D",
+     "text": "Annelida",
+     "whyWrong": "Annelida is smaller.",
+     "misconception": "BIO.AK.M.FEATURE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "About two-thirds of named species."
+   ],
+   "solution": "Arthropoda includes over two-thirds of all named species.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.AK.PHYLA"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ak-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Cnidoblasts, used for anchorage, defence and capturing prey, are characteristic of",
+   "options": [
+    {
+     "id": "A",
+     "text": "Coelenterata"
+    },
+    {
+     "id": "B",
+     "text": "Ctenophora",
+     "whyWrong": "Ctenophores have comb plates, not cnidoblasts.",
+     "misconception": "BIO.AK.M.FEATURE"
+    },
+    {
+     "id": "C",
+     "text": "Porifera",
+     "whyWrong": "Sponges have choanocytes.",
+     "misconception": "BIO.AK.M.FEATURE"
+    },
+    {
+     "id": "D",
+     "text": "Platyhelminthes",
+     "whyWrong": "Flatworms have flame cells.",
+     "misconception": "BIO.AK.M.FEATURE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Hydra and jellyfish."
+   ],
+   "solution": "Cnidarians (coelenterates) are named after their cnidoblasts.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.AK.PHYLA"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ak-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these is an egg-laying mammal?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ornithorhynchus"
+    },
+    {
+     "id": "B",
+     "text": "Macropus",
+     "whyWrong": "Macropus (kangaroo) is a pouched mammal."
+    },
+    {
+     "id": "C",
+     "text": "Pteropus",
+     "whyWrong": "Pteropus (flying fox) is a placental bat."
+    },
+    {
+     "id": "D",
+     "text": "Balaenoptera",
+     "whyWrong": "Balaenoptera (blue whale) gives birth to young."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The platypus."
+   ],
+   "solution": "Ornithorhynchus (platypus) is oviparous.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.AK.PHYLA"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ak-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Bioluminescence is well marked in",
+   "options": [
+    {
+     "id": "A",
+     "text": "ctenophores"
+    },
+    {
+     "id": "B",
+     "text": "sponges",
+     "whyWrong": "Sponges are not noted for it.",
+     "misconception": "BIO.AK.M.FEATURE"
+    },
+    {
+     "id": "C",
+     "text": "flatworms",
+     "whyWrong": "Flatworms are not noted for it.",
+     "misconception": "BIO.AK.M.FEATURE"
+    },
+    {
+     "id": "D",
+     "text": "echinoderms",
+     "whyWrong": "Echinoderms are not the NCERT example.",
+     "misconception": "BIO.AK.M.FEATURE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Sea walnuts or comb jellies."
+   ],
+   "solution": "Ctenophores (Pleurobrachia, Ctenoplana) show bioluminescence.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.AK.PHYLA"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ak-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Torpedo, the electric ray, belongs to",
+   "options": [
+    {
+     "id": "A",
+     "text": "Chondrichthyes"
+    },
+    {
+     "id": "B",
+     "text": "Osteichthyes",
+     "whyWrong": "Torpedo has a cartilaginous skeleton."
+    },
+    {
+     "id": "C",
+     "text": "Cyclostomata",
+     "whyWrong": "Cyclostomes are jawless."
+    },
+    {
+     "id": "D",
+     "text": "Amphibia",
+     "whyWrong": "Torpedo is a fish."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Cartilaginous fish."
+   ],
+   "solution": "Torpedo is a cartilaginous fish (Chondrichthyes) with electric organs.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.AK.PHYLA"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ak-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Metagenesis, the alternation between polyp and medusa, is seen in",
+   "options": [
+    {
+     "id": "A",
+     "text": "Obelia"
+    },
+    {
+     "id": "B",
+     "text": "Hydra",
+     "whyWrong": "Hydra exists only as a polyp."
+    },
+    {
+     "id": "C",
+     "text": "Planaria",
+     "whyWrong": "Planaria is a flatworm."
+    },
+    {
+     "id": "D",
+     "text": "Spongilla",
+     "whyWrong": "Spongilla is a sponge."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A colonial coelenterate."
+   ],
+   "solution": "Obelia alternates between polyps (asexual) and medusae (sexual).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.AK.PHYLA"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ak-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Limulus, often called a living fossil, belongs to",
+   "options": [
+    {
+     "id": "A",
+     "text": "Arthropoda"
+    },
+    {
+     "id": "B",
+     "text": "Mollusca",
+     "whyWrong": "Limulus has jointed legs."
+    },
+    {
+     "id": "C",
+     "text": "Echinodermata",
+     "whyWrong": "Limulus has no water vascular system."
+    },
+    {
+     "id": "D",
+     "text": "Annelida",
+     "whyWrong": "Limulus is not segmented like annelids."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The king crab."
+   ],
+   "solution": "Limulus, the king crab, is an arthropod.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.AK.PHYLA"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

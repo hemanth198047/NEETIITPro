@@ -1,0 +1,137 @@
+# Body fluids and circulation (NCERT Class 11, chapter 18). Revision and a checked question bank.
+
+=== LEARN learn-bio-circulation | BIO.C.CIRCULATION | Body fluids and circulation: NCERT revision | BIOLOGY
+## start | Blood, pump, rhythm | quick,standard,deep
+p: Learn this chapter in three parts: what blood is made of (and how it clots and is grouped), how the heart pumps (the cardiac cycle and its sounds), and what keeps the rhythm (the SA node and the ECG).
+
+## blood | Blood | quick,standard,deep
+list: Plasma is about 55% of blood; 90–92% of plasma is water; plasma proteins are 6–8% (fibrinogen for clotting, globulins for defence, albumins for osmotic balance). ;; RBCs: 5–5.5 million per mm³; made in red bone marrow in adults; live about 120 days; destroyed in the spleen (the graveyard of RBCs). Each 100 mL of blood has 12–16 g of haemoglobin. ;; WBCs: 6000–8000 per mm³. Neutrophils are the most abundant (60–65%), basophils the fewest (0.5–1%); eosinophils (2–3%) fight infections and allergies; lymphocytes (20–25%) are B and T cells; monocytes (6–8%) are phagocytic. ;; Platelets: 1.5–3.5 lakh per mm³, from megakaryocytes. ;; ABO: group A has antigen A and anti-B; B has antigen B and anti-A; AB has both antigens, no antibodies (universal recipient); O has no antigens, both antibodies (universal donor). ;; Rh: an Rh-negative mother with an Rh-positive fetus can develop antibodies; in a later pregnancy this causes erythroblastosis fetalis. ;; Clotting: thrombokinase converts prothrombin to thrombin; thrombin converts fibrinogen to fibrin; calcium ions are essential. ;; Lymph has no RBCs; it carries fats absorbed through the lacteals.
+mistake: Calling AB the universal donor. :: AB is the universal recipient; O is the universal donor.
+
+## heart | Heart and its rhythm | quick,standard,deep
+list: The human heart has four chambers and is protected by a double-walled pericardium. ;; Valves: tricuspid between right atrium and ventricle, bicuspid (mitral) on the left, semilunar valves at the pulmonary artery and aorta. ;; The SA node in the right atrium is the pacemaker (70–75 beats a minute); the impulse passes to the AV node, the bundle of His and the Purkinje fibres. ;; Cardiac cycle: 0.8 s at 72 beats a minute. Stroke volume about 70 mL; cardiac output = stroke volume × heart rate, about 5 L a minute. ;; Heart sounds: lub (closure of tricuspid and bicuspid valves) and dub (closure of semilunar valves). ;; ECG: P wave = atrial depolarisation; QRS complex = ventricular depolarisation (start of ventricular systole); T wave = ventricular repolarisation. Counting QRS complexes gives the heart rate. ;; Double circulation: pulmonary (right ventricle → lungs → left atrium) and systemic (left ventricle → body → right atrium). The hepatic portal vein carries blood from the intestine to the liver. ;; Sympathetic nerves raise the heart rate; parasympathetic nerves lower it. ;; Disorders: hypertension (above 140/90), coronary artery disease (atherosclerosis), angina, heart failure.
+mistake: Saying the dub sound comes from the AV valves. :: Lub: AV valves close. Dub: semilunar valves close.
+
+card: Most abundant WBC :: neutrophils (60–65%)
+card: Least abundant WBC :: basophils (0.5–1%)
+card: RBC lifespan :: about 120 days
+card: Graveyard of RBCs :: spleen
+card: Universal donor / recipient :: O / AB
+card: Thrombin converts :: fibrinogen to fibrin
+card: Pacemaker :: SA node
+card: Duration of one cardiac cycle :: 0.8 s
+card: Cardiac output :: stroke volume × heart rate (about 5 L/min)
+card: Lub / dub :: AV valves close / semilunar valves close
+card: P / QRS / T waves :: atrial depolarisation / ventricular depolarisation / ventricular repolarisation
+card: Erythroblastosis fetalis :: Rh-negative mother, Rh-positive fetus (second pregnancy)
+
+=== BANK BIO.C.CIRCULATION | learn-bio-circulation
+
+--- Q circ-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CIRC.BLOOD | diag
+stem: The most abundant white blood cells are
+*A: neutrophils
+B: lymphocytes :: Lymphocytes are 20–25%, second after neutrophils.
+C: basophils :: Basophils are the fewest.
+D: monocytes :: Monocytes are 6–8%.
+hint: 60–65% of WBCs.
+solution: Neutrophils form 60–65% of WBCs.
+
+--- Q circ-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CIRC.BLOOD | diag
+stem: A person with blood group O is called a universal donor because their red cells have
+*A: no A or B antigens
+B: both A and B antigens :: That is group AB. :: BIO.CIRC.M.DONOR
+C: no antibodies in the plasma :: Group O plasma has both antibodies; the point is the cells. :: BIO.CIRC.M.DONOR
+D: the Rh antigen only :: Rh is a separate system. :: BIO.CIRC.M.DONOR
+hint: What on the donated cells could react?
+solution: O red cells carry no A or B antigen, so the recipient's antibodies do not attack them.
+
+--- Q circ-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.CIRC.BLOOD
+stem: Erythroblastosis fetalis can occur when
+*A: an Rh-negative mother carries an Rh-positive fetus in a later pregnancy
+B: an Rh-positive mother carries an Rh-negative fetus :: The mother must be Rh-negative to make anti-Rh antibodies.
+C: both parents are Rh-negative :: Then the fetus is Rh-negative too.
+D: the mother has blood group AB :: The disease is about the Rh factor.
+hint: The mother's antibodies attack fetal red cells.
+solution: An Rh-negative mother sensitised in the first pregnancy makes anti-Rh antibodies that destroy the RBCs of a later Rh-positive fetus.
+
+--- Q circ-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.CIRC.BLOOD
+stem: In blood clotting, thrombin
+*A: converts fibrinogen into fibrin
+B: converts prothrombin into thrombokinase :: Thrombokinase converts prothrombin to thrombin.
+C: dissolves the clot :: Thrombin forms the clot.
+D: is made by RBCs :: Prothrombin is a plasma protein made by the liver.
+hint: The last step makes the fibre network.
+solution: Thrombin converts soluble fibrinogen into insoluble fibrin threads.
+
+--- Q circ-005 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CIRC.BLOOD
+stem: The average life span of human RBCs is about
+*A: 120 days
+B: 12 days :: RBCs live far longer.
+C: 1 year :: They are destroyed in the spleen after about four months.
+D: 30 days :: The NCERT figure is 120 days.
+hint: About four months.
+solution: RBCs live about 120 days and are destroyed in the spleen.
+
+--- Q circ-006 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CIRC.HEART | diag
+stem: The pacemaker of the human heart is the
+*A: SA node
+B: AV node :: The AV node relays the impulse after a delay.
+C: bundle of His :: The bundle of His conducts the impulse to the ventricles.
+D: Purkinje fibres :: These spread the impulse through the ventricles.
+hint: It starts each beat.
+solution: The sino-atrial node in the right atrium generates the most action potentials per minute.
+
+--- Q circ-007 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.CIRC.HEART | diag
+stem: In an ECG, the QRS complex represents
+*A: depolarisation of the ventricles
+B: depolarisation of the atria :: That is the P wave. :: BIO.CIRC.M.ECG
+C: repolarisation of the ventricles :: That is the T wave. :: BIO.CIRC.M.ECG
+D: closure of the semilunar valves :: That is the second heart sound, not an ECG wave. :: BIO.CIRC.M.ECG
+hint: It starts ventricular systole.
+solution: QRS = ventricular depolarisation.
+
+--- Q circ-008 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.CIRC.HEART
+stem: The second heart sound, dub, is caused by
+*A: closure of the semilunar valves
+B: closure of the tricuspid and bicuspid valves :: That is the first sound, lub.
+C: contraction of the atria :: Atrial contraction is not a heart sound in NCERT.
+D: opening of the AV valves :: Valve closure, not opening, makes the sounds.
+hint: The valves at the aorta and pulmonary artery.
+solution: Lub: AV valves close. Dub: semilunar valves close.
+
+--- Q circ-009 | SINGLE | d2 | 40s | APPLY | skills: BIO.CIRC.HEART | diag
+stem: With a stroke volume of 70 mL and a heart rate of 72 beats per minute, the cardiac output is about
+*A: 5 L per minute
+B: 70 mL per minute :: That is the volume of one beat.
+C: 1 L per minute :: 70 × 72 = 5040 mL.
+D: 72 L per minute :: Multiply 70 mL by 72, then convert to litres.
+hint: Cardiac output = stroke volume × heart rate.
+solution: 70 × 72 = 5040 mL ≈ 5 L per minute.
+calc: 70*72/1000 = 5.04
+
+--- Q circ-010 | SINGLE | d2 | 40s | APPLY | skills: BIO.CIRC.HEART
+stem: At 72 beats per minute, one cardiac cycle lasts
+*A: 0.8 s
+B: 1.2 s :: 60/72 is under one second.
+C: 0.08 s :: Check the division: 60/72 ≈ 0.83.
+D: 72 s :: That confuses beats with seconds.
+hint: 60 s divided by 72.
+solution: 60/72 ≈ 0.8 s.
+
+--- Q circ-011 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.CIRC.HEART
+stem: The valve between the left atrium and the left ventricle is the
+*A: bicuspid (mitral) valve
+B: tricuspid valve :: The tricuspid is on the right side.
+C: pulmonary semilunar valve :: That is at the opening of the pulmonary artery.
+D: aortic semilunar valve :: That is at the opening of the aorta.
+hint: Two flaps.
+solution: The bicuspid or mitral valve guards the left atrioventricular opening.
+
+--- Q circ-012 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.CIRC.HEART
+stem: The hepatic portal system carries blood from the
+*A: intestine to the liver before it reaches the heart
+B: liver to the intestine :: The direction is intestine to liver.
+C: heart to the liver :: The hepatic artery does that.
+D: lungs to the liver :: Pulmonary veins carry blood to the heart.
+hint: Nutrient-rich blood is processed first.
+solution: The hepatic portal vein brings blood from the intestine to the liver.

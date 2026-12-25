@@ -1,0 +1,196 @@
+# Human reproduction (NCERT Class 12, chapter 2). NCERT-line revision and a checked question bank.
+
+=== LEARN learn-bio-human-repro | BIO.C.HUMAN_REPRO | Human reproduction: NCERT revision with every line that gets asked | BIOLOGY
+## start | How to revise this chapter | quick,standard,deep
+p: This chapter rewards a clear sequence: structure, then gametes, then the cycle, then pregnancy. For each cell in gametogenesis know whether it is 2n or n; for each hormone know where it comes from and what it does. Those two tables cover most of the questions.
+
+## systems | Reproductive systems | quick,standard,deep
+list: Testes lie in the scrotum, which keeps them 2–2.5 °C below body temperature. ;; Each testis has about 250 lobules, each with 1–3 seminiferous tubules lined by spermatogonia and Sertoli cells. ;; Leydig (interstitial) cells outside the tubules secrete androgens. ;; Sperm path: seminiferous tubules → rete testis → vasa efferentia → epididymis → vas deferens → ejaculatory duct → urethra. ;; Accessory glands: seminal vesicles, prostate and bulbourethral glands. ;; Ovary: about 2–4 cm; the oviduct has the infundibulum (with fimbriae), ampulla and isthmus. ;; Uterine wall: perimetrium, myometrium (contracts at delivery) and endometrium (changes in the cycle). ;; Mammary lobes have alveoli → mammary tubules → ducts → ampulla → lactiferous duct.
+
+## gametogenesis | Gametogenesis | quick,standard,deep
+list: Spermatogonia (2n) → primary spermatocytes (2n) → meiosis I → secondary spermatocytes (n) → meiosis II → spermatids (n) → spermiogenesis → sperms (n). ;; Spermiation is the release of sperms from the seminiferous tubules. ;; GnRH from the hypothalamus → LH acts on Leydig cells (androgens) and FSH on Sertoli cells (spermiogenesis). ;; Sperm: head with acrosome (enzymes) and nucleus, neck, middle piece with mitochondria, tail. A man ejaculates 200–300 million sperms; at least 60% must be normal and 40% motile for fertility. ;; Oogenesis starts in the fetus: oogonia form before birth and no more are formed after birth. ;; Primary oocytes stay in prophase I until puberty; a secondary oocyte and the first polar body form inside the Graafian follicle. ;; The secondary oocyte completes meiosis II only after a sperm enters, giving the ovum and a second polar body.
+mistake: Calling the primary spermatocyte haploid. :: It is diploid; the secondary spermatocyte, formed after meiosis I, is the first haploid cell.
+
+## cycle | Menstrual cycle | quick,standard,deep
+list: The first menstruation (menarche) occurs at puberty; the cycle averages 28–29 days. ;; Menstrual phase (days 1–5): the endometrium breaks down when the ovum is not fertilised. ;; Follicular phase: FSH and LH rise; follicles grow and secrete oestrogen; the endometrium regenerates. ;; Ovulation around day 14, triggered by the LH surge. ;; Luteal phase: the corpus luteum secretes progesterone, keeping the endometrium ready for implantation. ;; Without fertilisation the corpus luteum degenerates, progesterone falls and menstruation follows. ;; Cycles stop at menopause, around 50 years.
+mistake: Saying the corpus luteum makes mostly oestrogen. :: It secretes large amounts of progesterone.
+
+## pregnancy | Fertilisation to lactation | quick,standard,deep
+list: Fertilisation takes place in the ampullary region of the oviduct. ;; The zona pellucida blocks the entry of extra sperms. ;; Zygote → cleavage → morula (8–16 cells) → blastocyst (trophoblast outside, inner cell mass inside). ;; The blastocyst implants in the endometrium; the inner cell mass becomes the embryo. ;; The placenta joins mother and embryo through chorionic villi; it makes hCG, hPL, oestrogens and progestogens; relaxin is made late in pregnancy. ;; Ectoderm, mesoderm and endoderm form from the inner cell mass; stem cells in it can form all tissues. ;; Heart forms after one month; limbs and digits by the end of the second month; major organs by the end of the first trimester (12 weeks); first movements and hair on the head in the fifth month; by 24 weeks fine body hair, separated eyelids and eyelashes. ;; Pregnancy lasts about 9 months. Parturition starts with the fetal ejection reflex, which releases oxytocin. ;; Colostrum, the first milk, carries IgA antibodies.
+
+card: Leydig cells secrete :: androgens (testosterone)
+card: Sertoli cells :: nourish germ cells; respond to FSH
+card: First haploid cell in spermatogenesis :: secondary spermatocyte
+card: Release of sperms from seminiferous tubules :: spermiation
+card: Ovulation is triggered by :: the LH surge
+card: Corpus luteum secretes :: progesterone
+card: Site of fertilisation :: ampullary region of the fallopian tube
+card: Block to extra sperms :: zona pellucida
+card: Morula :: 8–16 cell stage
+card: Hormones only of pregnancy :: hCG, hPL, relaxin
+card: Parturition starts with :: the fetal ejection reflex and oxytocin release
+card: Colostrum gives the baby :: IgA antibodies
+
+=== BANK BIO.C.HUMAN_REPRO | learn-bio-human-repro
+
+--- Q hr-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HR.SYSTEMS | diag
+stem: Androgens in the testis are secreted by
+*A: Leydig cells
+B: Sertoli cells :: Sertoli cells nourish developing sperms. :: BIO.HR.M.HORMONE_ROLE
+C: spermatogonia :: Spermatogonia are germ cells that divide to form sperms. :: BIO.HR.M.HORMONE_ROLE
+D: the epididymis :: The epididymis stores and matures sperms. :: BIO.HR.M.HORMONE_ROLE
+hint: The interstitial cells.
+solution: Leydig (interstitial) cells, outside the seminiferous tubules, secrete androgens.
+
+--- Q hr-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HR.SYSTEMS
+stem: The scrotum keeps the testes at a temperature
+*A: about 2–2.5 °C below normal body temperature
+B: equal to body temperature :: Spermatogenesis needs a lower temperature.
+C: about 5 °C above body temperature :: It is lower, not higher.
+D: at room temperature :: It is only slightly lower than body temperature.
+hint: A small difference.
+solution: The scrotum keeps the testes 2–2.5 °C below body temperature, needed for spermatogenesis.
+
+--- Q hr-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HR.SYSTEMS
+stem: The correct path of sperms is
+*A: seminiferous tubules → rete testis → vasa efferentia → epididymis → vas deferens
+B: rete testis → seminiferous tubules → epididymis → vasa efferentia → vas deferens :: Sperms start in the seminiferous tubules.
+C: seminiferous tubules → epididymis → rete testis → vas deferens :: The rete testis and vasa efferentia come before the epididymis.
+D: seminiferous tubules → vas deferens → epididymis → urethra :: The epididymis comes before the vas deferens.
+hint: Rete, then efferentia, then epididymis.
+solution: Seminiferous tubules → rete testis → vasa efferentia → epididymis → vas deferens → ejaculatory duct → urethra.
+
+--- Q hr-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HR.GAMETO | diag
+stem: Which of these cells is haploid?
+*A: secondary spermatocyte
+B: primary spermatocyte :: It is 2n; it has not yet done meiosis I. :: BIO.HR.M.PLOIDY
+C: spermatogonium :: Spermatogonia are diploid. :: BIO.HR.M.PLOIDY
+D: Sertoli cell :: Sertoli cells are diploid somatic cells. :: BIO.HR.M.PLOIDY
+hint: Which cell comes right after meiosis I?
+solution: Meiosis I turns the 2n primary spermatocyte into two n secondary spermatocytes.
+
+--- Q hr-005 | SINGLE | d2 | 40s | APPLY | skills: BIO.HR.GAMETO | diag
+stem: How many sperms are formed from one primary spermatocyte, and how many ova from one primary oocyte?
+*A: four sperms and one ovum
+B: four sperms and four ova :: Oogenesis forms one ovum and polar bodies. :: BIO.HR.M.PLOIDY
+C: two sperms and one ovum :: One primary spermatocyte gives four spermatids. :: BIO.HR.M.PLOIDY
+D: one sperm and one ovum :: Meiosis gives four products in males. :: BIO.HR.M.PLOIDY
+hint: Unequal division in females.
+solution: Meiosis gives four sperms; in females the unequal divisions give one ovum and polar bodies.
+
+--- Q hr-006 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HR.GAMETO
+stem: The transformation of spermatids into sperms is called
+*A: spermiogenesis
+B: spermiation :: Spermiation is the release of sperms from the tubules.
+C: spermatogenesis :: Spermatogenesis is the whole process from spermatogonia.
+D: capacitation :: Capacitation happens in the female tract.
+hint: Not the release; the change of shape.
+solution: Spermiogenesis turns spermatids into sperms; spermiation then releases them.
+
+--- Q hr-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HR.GAMETO
+stem: In a human female, the secondary oocyte completes meiosis II
+*A: only after a sperm enters it
+B: before birth :: Before birth oogonia form primary oocytes, which stop in prophase I.
+C: at puberty :: Puberty restarts meiosis I in some oocytes.
+D: just before ovulation :: Meiosis II is completed only after sperm entry.
+hint: It waits for the sperm.
+solution: Sperm entry induces the secondary oocyte to complete meiosis II, forming the ovum and the second polar body.
+
+--- Q hr-008 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.HR.GAMETO
+stem: The part of a sperm that contains enzymes to help it enter the ovum is the
+*A: acrosome
+B: middle piece :: The middle piece holds mitochondria for energy.
+C: tail :: The tail moves the sperm.
+D: neck :: The neck links the head and middle piece.
+hint: A cap on the head.
+solution: The acrosome caps the head and is filled with enzymes for fertilisation.
+
+--- Q hr-009 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HR.CYCLE | diag
+stem: Ovulation is triggered by
+*A: a surge of LH
+B: a fall in FSH :: FSH does not fall to trigger ovulation. :: BIO.HR.M.HORMONE_ROLE
+C: a rise in progesterone :: Progesterone rises after ovulation, from the corpus luteum. :: BIO.HR.M.HORMONE_ROLE
+D: a surge of oxytocin :: Oxytocin acts in childbirth and milk ejection. :: BIO.HR.M.HORMONE_ROLE
+hint: Mid-cycle, around day 14.
+solution: The mid-cycle LH surge induces the Graafian follicle to rupture and release the ovum.
+
+--- Q hr-010 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HR.CYCLE | diag
+stem: The corpus luteum mainly secretes
+*A: progesterone
+B: FSH :: FSH comes from the anterior pituitary. :: BIO.HR.M.HORMONE_ROLE
+C: LH :: LH comes from the anterior pituitary. :: BIO.HR.M.HORMONE_ROLE
+D: hCG :: hCG comes from the placenta. :: BIO.HR.M.HORMONE_ROLE
+hint: It maintains the endometrium.
+solution: The corpus luteum secretes large amounts of progesterone.
+
+--- Q hr-011 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HR.CYCLE
+stem: Menstruation occurs when
+*A: the ovum is not fertilised, the corpus luteum degenerates and progesterone falls
+B: progesterone rises sharply :: Progesterone keeps the endometrium; its fall causes menstruation. :: BIO.HR.M.HORMONE_ROLE
+C: the LH surge occurs :: The LH surge causes ovulation. :: BIO.HR.M.HORMONE_ROLE
+D: oestrogen is secreted by the growing follicles :: That builds the endometrium in the follicular phase. :: BIO.HR.M.HORMONE_ROLE
+hint: What keeps the endometrium in place?
+solution: Without fertilisation the corpus luteum degenerates, progesterone drops and the endometrium breaks down.
+
+--- Q hr-012 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HR.PREGNANCY | diag
+stem: Fertilisation in humans normally takes place in the
+*A: ampullary region of the fallopian tube
+B: uterus :: The embryo implants in the uterus; fertilisation is in the oviduct. :: BIO.HR.M.SITE
+C: isthmus of the fallopian tube :: The isthmus is the narrow part near the uterus. :: BIO.HR.M.SITE
+D: ovary :: The ovum is released from the ovary before fertilisation. :: BIO.HR.M.SITE
+hint: The widest part of the oviduct.
+solution: Fertilisation happens in the ampullary region.
+
+--- Q hr-013 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.HR.PREGNANCY
+stem: The morula is the stage of the embryo with
+*A: 8–16 cells
+B: 2 cells :: Two cells is the first cleavage.
+C: about 100 cells and a cavity :: That describes the blastocyst.
+D: three germ layers :: Germ layers form later, in gastrulation.
+hint: It looks like a mulberry.
+solution: The 8–16 celled embryo is the morula.
+
+--- Q hr-014 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HR.PREGNANCY | diag
+stem: Which hormones are produced in women only during pregnancy?
+*A: hCG, hPL and relaxin
+B: FSH, LH and oestrogen :: These are produced in every cycle. :: BIO.HR.M.HORMONE_ROLE
+C: oxytocin and prolactin only :: These are made at other times too. :: BIO.HR.M.HORMONE_ROLE
+D: progesterone and oestrogen only :: These are part of every menstrual cycle. :: BIO.HR.M.HORMONE_ROLE
+hint: Mostly from the placenta.
+solution: hCG, hPL and relaxin are produced only during pregnancy.
+
+--- Q hr-015 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HR.PREGNANCY
+stem: In the blastocyst, the cells that later form the embryo are the
+*A: inner cell mass
+B: trophoblast :: The trophoblast attaches to the endometrium and forms the placenta's part.
+C: zona pellucida :: The zona pellucida is the outer layer of the ovum.
+D: corona radiata :: The corona radiata is a layer of follicle cells.
+hint: Cells on the inside.
+solution: The inner cell mass differentiates into the embryo.
+
+--- Q hr-016 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.HR.PREGNANCY
+stem: Parturition is induced by
+*A: a neuroendocrine fetal ejection reflex that releases oxytocin
+B: a sudden fall in oxytocin :: Oxytocin rises, causing uterine contractions.
+C: hCG from the placenta :: hCG maintains early pregnancy.
+D: prolactin :: Prolactin acts on milk production.
+hint: Signals from the fully developed fetus and placenta.
+solution: The fetal ejection reflex triggers oxytocin release from the mother's pituitary, causing strong uterine contractions.
+
+--- Q hr-017 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HR.PREGNANCY
+stem: Colostrum is important for the newborn because it contains
+*A: IgA antibodies
+B: IgE antibodies :: IgE is involved in allergies.
+C: large amounts of iron :: Its key value is the antibodies.
+D: digestive enzymes for the baby :: It provides passive immunity.
+hint: Passive immunity.
+solution: Colostrum provides IgA antibodies, giving passive immunity.
+
+--- Q hr-018 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.HR.PREGNANCY
+stem: In human pregnancy, the heart of the fetus forms
+*A: after one month
+B: in the fifth month :: Hair and the first movements appear in the fifth month.
+C: at the end of the second month :: Limbs and digits form by then.
+D: at the end of the first trimester :: By then most major organs have formed; the heart forms earlier.
+hint: The first organ timeline in NCERT.
+solution: After one month of pregnancy the embryo's heart is formed.

@@ -1,0 +1,707 @@
+{
+ "lesson": {
+  "id": "learn-bio-evolution",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.EVOLUTION",
+  "title": "Evolution: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Evidence, mechanism, our story",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Learn evolution in three parts: the evidence (fossils, homologous and analogous organs, examples of natural selection), the mechanism (Darwin, mutation, Hardy–Weinberg and the factors that disturb it), and the human story in order."
+      }
+     ]
+    },
+    {
+     "id": "evidence",
+     "title": "Origin of life and evidence",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "The universe is about 20 billion years old; Earth about 4.5 billion years.",
+        "Oparin and Haldane proposed chemical evolution; Miller (1953) made amino acids from CH₄, H₂, NH₃ and water vapour at 800 °C with electric discharge.",
+        "Fossils in rock layers show life forms changing over time.",
+        "Homologous organs: same basic structure, different functions; divergent evolution (forelimbs of whale, bat, cheetah and human; thorn of Bougainvillea and tendril of Cucurbita).",
+        "Analogous organs: different structure, same function; convergent evolution (wings of butterfly and bird; eyes of octopus and mammals; flippers of penguin and dolphin; sweet potato root and potato stem).",
+        "Industrial melanism: in England after industrialisation, dark moths became more common because lichens died and tree trunks darkened; selection by predators.",
+        "Resistance of insects to pesticides and of microbes to antibiotics is evolution in our own time."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling the wings of a bird and a butterfly homologous.",
+       "fix": "They do the same job with different structures: analogous, convergent evolution."
+      }
+     ]
+    },
+    {
+     "id": "mechanism",
+     "title": "Mechanism",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Darwin (voyage of HMS Beagle) and Wallace: natural selection acting on variation; fitness means reproductive fitness.",
+        "Lamarck proposed use and disuse of organs (the giraffe's neck), which is not accepted.",
+        "Hugo de Vries (evening primrose) proposed mutations as large, sudden variations (saltation).",
+        "Darwin's finches of the Galapagos and Australian marsupials show adaptive radiation; placental mammals and Australian marsupials together show convergent evolution.",
+        "Hardy–Weinberg: allele frequencies stay constant (p + q = 1, p² + 2pq + q² = 1) unless disturbed by gene migration (gene flow), genetic drift (founder effect), mutation, genetic recombination or natural selection.",
+        "Natural selection can be stabilising, directional or disruptive."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Hardy–Weinberg",
+       "problem": "In a population, 16% of people show a recessive trait. What fraction are heterozygous?",
+       "steps": [
+        "q² = 0.16, so q = 0.4 and p = 0.6.",
+        "2pq = 2 × 0.6 × 0.4."
+       ],
+       "answer": "0.48"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Taking 0.16 itself as q.",
+       "fix": "0.16 is q², the recessive phenotype; q is its square root, 0.4."
+      }
+     ]
+    },
+    {
+     "id": "human",
+     "title": "Human evolution",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "About 15 million years ago: Dryopithecus and Ramapithecus (Ramapithecus more man-like).",
+        "About 2 million years ago: Australopithecines in East African grasslands, with stone weapons.",
+        "Homo habilis: first human-like being, brain 650–800 cc, did not eat meat.",
+        "Homo erectus (about 1.5 million years ago): brain about 900 cc, probably ate meat.",
+        "Neanderthal man (100,000–40,000 years ago): brain 1400 cc, buried the dead.",
+        "Homo sapiens arose in Africa; prehistoric cave art about 18,000 years ago; agriculture about 10,000 years ago."
+       ]
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Homologous organs show",
+     "back": "divergent evolution"
+    },
+    {
+     "front": "Analogous organs show",
+     "back": "convergent evolution"
+    },
+    {
+     "front": "Thorn of Bougainvillea and tendril of Cucurbita",
+     "back": "homologous"
+    },
+    {
+     "front": "Eye of octopus and of mammals",
+     "back": "analogous"
+    },
+    {
+     "front": "Miller's experiment gas mixture",
+     "back": "CH₄, H₂, NH₃ and water vapour"
+    },
+    {
+     "front": "Mutation theory (evening primrose)",
+     "back": "Hugo de Vries"
+    },
+    {
+     "front": "Darwin's finches show",
+     "back": "adaptive radiation"
+    },
+    {
+     "front": "Hardy–Weinberg",
+     "back": "p² + 2pq + q² = 1"
+    },
+    {
+     "front": "Founder effect is a kind of",
+     "back": "genetic drift"
+    },
+    {
+     "front": "First human-like being",
+     "back": "Homo habilis (650–800 cc)"
+    },
+    {
+     "front": "Neanderthal brain size",
+     "back": "1400 cc"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "evo-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The wings of a butterfly and of a bird are",
+   "options": [
+    {
+     "id": "A",
+     "text": "analogous organs, showing convergent evolution"
+    },
+    {
+     "id": "B",
+     "text": "homologous organs, showing divergent evolution",
+     "whyWrong": "Their structures differ; only their function is similar.",
+     "misconception": "BIO.EVO.M.HOMOLOGY"
+    },
+    {
+     "id": "C",
+     "text": "vestigial organs",
+     "whyWrong": "Both wings are fully functional.",
+     "misconception": "BIO.EVO.M.HOMOLOGY"
+    },
+    {
+     "id": "D",
+     "text": "homologous organs, showing convergent evolution",
+     "whyWrong": "Homology goes with divergent evolution.",
+     "misconception": "BIO.EVO.M.HOMOLOGY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Same job, different build."
+   ],
+   "solution": "Different structures doing the same job are analogous; they result from convergent evolution.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.EVO.EVIDENCE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "evo-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The thorn of Bougainvillea and the tendril of Cucurbita are",
+   "options": [
+    {
+     "id": "A",
+     "text": "homologous organs"
+    },
+    {
+     "id": "B",
+     "text": "analogous organs",
+     "whyWrong": "Both are modified from the same structure (axillary branches).",
+     "misconception": "BIO.EVO.M.HOMOLOGY"
+    },
+    {
+     "id": "C",
+     "text": "vestigial organs",
+     "whyWrong": "Both have clear functions.",
+     "misconception": "BIO.EVO.M.HOMOLOGY"
+    },
+    {
+     "id": "D",
+     "text": "unrelated structures",
+     "whyWrong": "They share an origin.",
+     "misconception": "BIO.EVO.M.HOMOLOGY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Same origin, different uses."
+   ],
+   "solution": "They have the same origin but different functions: homologous.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.EVO.EVIDENCE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "evo-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In Miller's experiment, the gases sealed in the flask were",
+   "options": [
+    {
+     "id": "A",
+     "text": "CH₄, H₂, NH₃ and water vapour"
+    },
+    {
+     "id": "B",
+     "text": "O₂, N₂ and CO₂",
+     "whyWrong": "The early atmosphere in the experiment had no free oxygen."
+    },
+    {
+     "id": "C",
+     "text": "CO₂ and water vapour only",
+     "whyWrong": "Methane, hydrogen and ammonia were used."
+    },
+    {
+     "id": "D",
+     "text": "O₂ and NH₃",
+     "whyWrong": "Free oxygen was absent."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A reducing atmosphere."
+   ],
+   "solution": "Miller used methane, hydrogen, ammonia and water vapour with electric discharge and obtained amino acids.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.EVO.EVIDENCE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "evo-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "After industrialisation in England, dark-winged moths became more common because",
+   "options": [
+    {
+     "id": "A",
+     "text": "on darkened, lichen-free tree trunks they were less easily seen by predators"
+    },
+    {
+     "id": "B",
+     "text": "smoke changed the moths' genes directly",
+     "whyWrong": "Selection acted on existing variation."
+    },
+    {
+     "id": "C",
+     "text": "white moths migrated away",
+     "whyWrong": "The change was due to predation."
+    },
+    {
+     "id": "D",
+     "text": "dark moths laid more eggs in polluted air",
+     "whyWrong": "Their advantage was camouflage."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Natural selection by birds."
+   ],
+   "solution": "Dark moths were camouflaged on soot-covered trunks; predators took more white moths.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.EVO.EVIDENCE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "evo-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Darwin's finches of the Galapagos Islands are an example of",
+   "options": [
+    {
+     "id": "A",
+     "text": "adaptive radiation"
+    },
+    {
+     "id": "B",
+     "text": "convergent evolution",
+     "whyWrong": "The finches diverged from one ancestor."
+    },
+    {
+     "id": "C",
+     "text": "industrial melanism",
+     "whyWrong": "That is the moth example."
+    },
+    {
+     "id": "D",
+     "text": "use and disuse of organs",
+     "whyWrong": "That was Lamarck's idea."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Many forms from one ancestor in one area."
+   ],
+   "solution": "One ancestral finch radiated into many forms with different beaks and diets.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.EVO.MECHANISM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "evo-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a population in Hardy–Weinberg equilibrium, 16% show a recessive trait. The frequency of heterozygotes is",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.48"
+    },
+    {
+     "id": "B",
+     "text": "0.16",
+     "whyWrong": "0.16 is q², the recessive homozygotes.",
+     "misconception": "BIO.EVO.M.HW"
+    },
+    {
+     "id": "C",
+     "text": "0.24",
+     "whyWrong": "That is pq; heterozygotes are 2pq.",
+     "misconception": "BIO.EVO.M.HW"
+    },
+    {
+     "id": "D",
+     "text": "0.36",
+     "whyWrong": "0.36 is p², the dominant homozygotes.",
+     "misconception": "BIO.EVO.M.HW"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "q = √0.16."
+   ],
+   "solution": "q = 0.4, p = 0.6, 2pq = 0.48.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.EVO.MECHANISM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "evo-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these does NOT disturb Hardy–Weinberg equilibrium?",
+   "options": [
+    {
+     "id": "A",
+     "text": "random mating in a large population"
+    },
+    {
+     "id": "B",
+     "text": "gene migration",
+     "whyWrong": "Gene flow changes allele frequencies.",
+     "misconception": "BIO.EVO.M.HW"
+    },
+    {
+     "id": "C",
+     "text": "genetic drift",
+     "whyWrong": "Drift changes frequencies by chance.",
+     "misconception": "BIO.EVO.M.HW"
+    },
+    {
+     "id": "D",
+     "text": "natural selection",
+     "whyWrong": "Selection changes frequencies.",
+     "misconception": "BIO.EVO.M.HW"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The equilibrium assumes it."
+   ],
+   "solution": "Random mating in a large population is an assumption of the equilibrium; the others disturb it.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.EVO.MECHANISM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "evo-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Hugo de Vries proposed the mutation theory from his work on",
+   "options": [
+    {
+     "id": "A",
+     "text": "evening primrose"
+    },
+    {
+     "id": "B",
+     "text": "garden pea",
+     "whyWrong": "Mendel worked on pea."
+    },
+    {
+     "id": "C",
+     "text": "Drosophila",
+     "whyWrong": "Morgan worked on Drosophila."
+    },
+    {
+     "id": "D",
+     "text": "finches",
+     "whyWrong": "Darwin studied finches."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Oenothera lamarckiana."
+   ],
+   "solution": "De Vries worked on evening primrose and proposed mutations (saltation) as the cause of evolution.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.EVO.MECHANISM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "evo-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "When a small group separates from a population and its allele frequencies differ by chance, the effect is called",
+   "options": [
+    {
+     "id": "A",
+     "text": "the founder effect, a form of genetic drift"
+    },
+    {
+     "id": "B",
+     "text": "gene flow",
+     "whyWrong": "Gene flow is migration between populations."
+    },
+    {
+     "id": "C",
+     "text": "natural selection",
+     "whyWrong": "The change is by chance, not fitness."
+    },
+    {
+     "id": "D",
+     "text": "adaptive radiation",
+     "whyWrong": "That is diversification into many forms."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The founders are a chance sample."
+   ],
+   "solution": "The new population's allele frequencies differ by chance: the founder effect.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.EVO.MECHANISM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "evo-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The first human-like being, with a brain of 650–800 cc, was",
+   "options": [
+    {
+     "id": "A",
+     "text": "Homo habilis"
+    },
+    {
+     "id": "B",
+     "text": "Homo erectus",
+     "whyWrong": "Homo erectus had a brain of about 900 cc."
+    },
+    {
+     "id": "C",
+     "text": "Neanderthal man",
+     "whyWrong": "Neanderthals had about 1400 cc."
+    },
+    {
+     "id": "D",
+     "text": "Ramapithecus",
+     "whyWrong": "Ramapithecus was a primate about 15 million years ago."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Probably did not eat meat."
+   ],
+   "solution": "Homo habilis is called the first human-like being.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.EVO.HUMAN"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "evo-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The Neanderthal man, who buried the dead, had a brain size of about",
+   "options": [
+    {
+     "id": "A",
+     "text": "1400 cc"
+    },
+    {
+     "id": "B",
+     "text": "900 cc",
+     "whyWrong": "That is Homo erectus."
+    },
+    {
+     "id": "C",
+     "text": "650 cc",
+     "whyWrong": "That is Homo habilis."
+    },
+    {
+     "id": "D",
+     "text": "2000 cc",
+     "whyWrong": "That is larger than modern humans."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Close to modern humans."
+   ],
+   "solution": "Neanderthals (100,000–40,000 years ago) had a brain of about 1400 cc.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.EVO.HUMAN"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "evo-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Australian marsupials and placental mammals that look alike (such as the marsupial mole and the placental mole) show",
+   "options": [
+    {
+     "id": "A",
+     "text": "convergent evolution"
+    },
+    {
+     "id": "B",
+     "text": "divergent evolution only",
+     "whyWrong": "Their similarity arose separately in two groups."
+    },
+    {
+     "id": "C",
+     "text": "industrial melanism",
+     "whyWrong": "That is about moth colour."
+    },
+    {
+     "id": "D",
+     "text": "Lamarckism",
+     "whyWrong": "That is an older idea about use and disuse."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Similar forms from different ancestors."
+   ],
+   "solution": "Similar habitats selected similar forms in unrelated groups: convergent evolution.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.EVO.MECHANISM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

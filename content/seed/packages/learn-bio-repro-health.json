@@ -1,0 +1,455 @@
+{
+ "lesson": {
+  "id": "learn-bio-repro-health",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.REPRO_HEALTH",
+  "title": "Reproductive health: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "methods",
+     "title": "Contraception, MTP, STIs, ART",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "India was among the first countries to start a nationwide reproductive health programme (\"family planning\", 1951); RCH programmes followed. Amniocentesis for sex determination is banned.",
+        "Natural methods: periodic abstinence (days 10–17), withdrawal, lactational amenorrhoea (up to six months after birth).",
+        "Barriers: condoms (also protect against STIs), diaphragms, cervical caps, vaults; spermicidal creams.",
+        "IUDs: non-medicated (Lippes loop), copper-releasing (CuT, Cu7, Multiload 375: Cu ions suppress sperm motility), hormone-releasing (Progestasert, LNG-20: make the uterus unsuitable and the cervix hostile to sperms). IUDs are ideal for women who want to delay or space children.",
+        "Oral pills: progestogens or progestogen–oestrogen combinations; Saheli (a non-steroidal once-a-week pill, from CDRI Lucknow). Pills inhibit ovulation and implantation and change cervical mucus.",
+        "Emergency contraception within 72 hours.",
+        "Surgical (terminal) methods: vasectomy in males, tubectomy in females.",
+        "MTP was legalised in India in 1971 (amended 2017); safest in the first trimester.",
+        "STIs: gonorrhoea, syphilis, genital herpes, chlamydiasis, genital warts, trichomoniasis, hepatitis B, HIV. Hepatitis B, genital herpes and HIV are not completely curable.",
+        "Infertility and ART: IVF followed by embryo transfer (ET); ZIFT transfers a zygote or early embryo (up to 8 blastomeres) into the fallopian tube; IUT transfers embryos with more than 8 blastomeres into the uterus; GIFT transfers an ovum into the fallopian tube; ICSI injects a sperm directly into an ovum; artificial insemination (AI, IUI) for low sperm counts."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling ZIFT a transfer into the uterus.",
+       "fix": "ZIFT puts the zygote or early embryo (up to 8 cells) into the fallopian tube; IUT uses the uterus for embryos with more than 8 cells."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Non-medicated IUD",
+     "back": "Lippes loop"
+    },
+    {
+     "front": "Copper-releasing IUDs",
+     "back": "CuT, Cu7, Multiload 375"
+    },
+    {
+     "front": "Hormone-releasing IUDs",
+     "back": "Progestasert, LNG-20"
+    },
+    {
+     "front": "Once-a-week non-steroidal pill",
+     "back": "Saheli"
+    },
+    {
+     "front": "Emergency contraception",
+     "back": "within 72 hours"
+    },
+    {
+     "front": "Male / female sterilisation",
+     "back": "vasectomy / tubectomy"
+    },
+    {
+     "front": "MTP legalised in India",
+     "back": "1971"
+    },
+    {
+     "front": "Incurable STIs",
+     "back": "hepatitis B, genital herpes, HIV"
+    },
+    {
+     "front": "ZIFT",
+     "back": "zygote or embryo up to 8 cells into the fallopian tube"
+    },
+    {
+     "front": "IUT",
+     "back": "embryo with more than 8 cells into the uterus"
+    },
+    {
+     "front": "ICSI",
+     "back": "sperm injected directly into the ovum"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "rh-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these is a hormone-releasing IUD?",
+   "options": [
+    {
+     "id": "A",
+     "text": "LNG-20"
+    },
+    {
+     "id": "B",
+     "text": "CuT",
+     "whyWrong": "CuT releases copper.",
+     "misconception": "BIO.RH.M.METHOD"
+    },
+    {
+     "id": "C",
+     "text": "Lippes loop",
+     "whyWrong": "Lippes loop is non-medicated.",
+     "misconception": "BIO.RH.M.METHOD"
+    },
+    {
+     "id": "D",
+     "text": "Multiload 375",
+     "whyWrong": "Multiload 375 releases copper.",
+     "misconception": "BIO.RH.M.METHOD"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Levonorgestrel."
+   ],
+   "solution": "LNG-20 and Progestasert release hormones.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.RH.CONTRACEPTION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rh-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In ZIFT, the zygote or early embryo (up to 8 blastomeres) is transferred into the",
+   "options": [
+    {
+     "id": "A",
+     "text": "fallopian tube"
+    },
+    {
+     "id": "B",
+     "text": "uterus",
+     "whyWrong": "Embryos with more than 8 blastomeres go into the uterus (IUT).",
+     "misconception": "BIO.RH.M.METHOD"
+    },
+    {
+     "id": "C",
+     "text": "ovary",
+     "whyWrong": "Embryos are never transferred into the ovary.",
+     "misconception": "BIO.RH.M.METHOD"
+    },
+    {
+     "id": "D",
+     "text": "cervix",
+     "whyWrong": "The cervix is not the site of transfer.",
+     "misconception": "BIO.RH.M.METHOD"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Zygote intra-fallopian transfer."
+   ],
+   "solution": "ZIFT places the zygote or early embryo in the fallopian tube.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.RH.CONTRACEPTION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rh-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Saheli, the once-a-week oral contraceptive pill, is",
+   "options": [
+    {
+     "id": "A",
+     "text": "non-steroidal"
+    },
+    {
+     "id": "B",
+     "text": "a combination of progestogen and oestrogen",
+     "whyWrong": "Saheli is non-steroidal."
+    },
+    {
+     "id": "C",
+     "text": "a copper-releasing device",
+     "whyWrong": "It is a pill."
+    },
+    {
+     "id": "D",
+     "text": "a barrier method",
+     "whyWrong": "It is a pill."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Developed at CDRI, Lucknow."
+   ],
+   "solution": "Saheli is a non-steroidal preparation taken once a week.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.RH.CONTRACEPTION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rh-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Copper ions released by CuT prevent pregnancy mainly by",
+   "options": [
+    {
+     "id": "A",
+     "text": "suppressing sperm motility and their fertilising capacity"
+    },
+    {
+     "id": "B",
+     "text": "stopping ovulation",
+     "whyWrong": "Pills stop ovulation."
+    },
+    {
+     "id": "C",
+     "text": "blocking the vas deferens",
+     "whyWrong": "That is vasectomy."
+    },
+    {
+     "id": "D",
+     "text": "killing the embryo after implantation",
+     "whyWrong": "They act before fertilisation."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "They act on sperms."
+   ],
+   "solution": "Cu ions suppress sperm motility and fertilising ability.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.RH.CONTRACEPTION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rh-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these sexually transmitted infections is NOT completely curable?",
+   "options": [
+    {
+     "id": "A",
+     "text": "genital herpes"
+    },
+    {
+     "id": "B",
+     "text": "gonorrhoea",
+     "whyWrong": "Gonorrhoea is curable if detected early."
+    },
+    {
+     "id": "C",
+     "text": "syphilis",
+     "whyWrong": "Syphilis is curable if treated early."
+    },
+    {
+     "id": "D",
+     "text": "chlamydiasis",
+     "whyWrong": "Chlamydiasis is curable if treated early."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Hepatitis B, HIV and one more."
+   ],
+   "solution": "Hepatitis B, genital herpes and HIV infections are not completely curable.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.RH.CONTRACEPTION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rh-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In ICSI,",
+   "options": [
+    {
+     "id": "A",
+     "text": "a sperm is injected directly into the ovum"
+    },
+    {
+     "id": "B",
+     "text": "semen is placed into the uterus",
+     "whyWrong": "That is intra-uterine insemination."
+    },
+    {
+     "id": "C",
+     "text": "an ovum is transferred into the fallopian tube",
+     "whyWrong": "That is GIFT."
+    },
+    {
+     "id": "D",
+     "text": "an embryo with more than 8 cells is placed into the uterus",
+     "whyWrong": "That is IUT."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Intra-cytoplasmic."
+   ],
+   "solution": "Intra-cytoplasmic sperm injection places one sperm into the ovum to form an embryo in the laboratory.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.RH.CONTRACEPTION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rh-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Medical termination of pregnancy (MTP) is considered relatively safe during",
+   "options": [
+    {
+     "id": "A",
+     "text": "the first trimester (up to 12 weeks)"
+    },
+    {
+     "id": "B",
+     "text": "the second trimester",
+     "whyWrong": "Second-trimester abortions are much riskier."
+    },
+    {
+     "id": "C",
+     "text": "the third trimester",
+     "whyWrong": "That is very risky."
+    },
+    {
+     "id": "D",
+     "text": "any stage equally",
+     "whyWrong": "Risk rises with the stage of pregnancy."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Early pregnancy."
+   ],
+   "solution": "MTP is relatively safe in the first trimester.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.RH.CONTRACEPTION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "rh-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Lactational amenorrhoea works as a natural contraceptive",
+   "options": [
+    {
+     "id": "A",
+     "text": "only for up to about six months after childbirth, while breastfeeding fully"
+    },
+    {
+     "id": "B",
+     "text": "for as long as the mother wishes",
+     "whyWrong": "It is effective only up to about six months."
+    },
+    {
+     "id": "C",
+     "text": "only if pills are also taken",
+     "whyWrong": "It is a natural method."
+    },
+    {
+     "id": "D",
+     "text": "by blocking the fallopian tubes",
+     "whyWrong": "It works because ovulation does not happen while breastfeeding intensely."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Absence of menstruation."
+   ],
+   "solution": "Ovulation, and so the cycle, does not occur during intense lactation, up to about six months.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.RH.CONTRACEPTION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

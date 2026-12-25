@@ -1,0 +1,100 @@
+# Plant kingdom (NCERT Class 11, chapter 3). Revision and a checked question bank.
+
+=== LEARN learn-bio-plant-kingdom | BIO.C.PLANT_KINGDOM | Plant kingdom: NCERT revision | BIOLOGY
+## groups | The plant groups | quick,standard,deep
+list: Algae: Chlorophyceae (green; chlorophyll a and b; starch; Chlamydomonas, Volvox, Ulothrix, Spirogyra, Chara), Phaeophyceae (brown; fucoxanthin; laminarin and mannitol; Ectocarpus, Laminaria, Sargassum, Fucus), Rhodophyceae (red; r-phycoerythrin; floridean starch; Polysiphonia, Porphyra, Gracilaria, Gelidium). Agar comes from Gelidium and Gracilaria; Chlorella is a protein-rich food supplement. ;; Bryophytes: "amphibians of the plant kingdom"; the main plant body is the haploid gametophyte; the sporophyte depends on it. Liverworts (Marchantia: gemmae for asexual reproduction), mosses (Funaria, Polytrichum, Sphagnum; protonema stage). Sphagnum gives peat. ;; Pteridophytes: first terrestrial plants with xylem and phloem; the sporophyte is dominant; the gametophyte is a small prothallus. Selaginella and Salvinia are heterosporous, a step towards seeds. Examples: Psilotum, Selaginella, Equisetum, Dryopteris, Pteris, Adiantum. ;; Gymnosperms: naked ovules; Cycas (coralloid roots with cyanobacteria), Pinus (mycorrhiza), Ginkgo; giant redwood Sequoia is among the tallest trees. ;; Angiosperms: seeds inside fruits; double fertilisation; endosperm 3n. ;; Life cycles: haplontic (most algae, e.g. Volvox, Spirogyra), diplontic (seed plants, Fucus), haplo-diplontic (bryophytes, pteridophytes, Ectocarpus, Polysiphonia, kelps).
+mistake: Saying the sporophyte is dominant in mosses. :: In bryophytes the gametophyte is dominant.
+
+card: Green algae store :: starch
+card: Brown algae pigment :: fucoxanthin
+card: Red algae pigment :: r-phycoerythrin
+card: Agar is obtained from :: Gelidium and Gracilaria
+card: Amphibians of the plant kingdom :: bryophytes
+card: Dominant phase in bryophytes :: gametophyte (haploid)
+card: First vascular land plants :: pteridophytes
+card: Heterosporous pteridophytes :: Selaginella and Salvinia
+card: Coralloid roots :: Cycas (with cyanobacteria)
+card: Peat comes from :: Sphagnum
+
+=== BANK BIO.C.PLANT_KINGDOM | learn-bio-plant-kingdom
+
+--- Q pk-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.PK.GROUPS | diag
+stem: In bryophytes, the main plant body is the
+*A: haploid gametophyte
+B: diploid sporophyte :: The sporophyte depends on the gametophyte in bryophytes. :: BIO.PK.M.DOMINANT
+C: prothallus :: The prothallus is the gametophyte of pteridophytes. :: BIO.PK.M.DOMINANT
+D: protonema only :: The protonema is the first stage of the moss gametophyte. :: BIO.PK.M.DOMINANT
+hint: What you see when you look at a moss.
+solution: The dominant, independent phase of bryophytes is the haploid gametophyte.
+
+--- Q pk-002 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.PK.GROUPS | diag
+stem: In pteridophytes, the dominant phase of the life cycle is the
+*A: sporophyte, which is differentiated into root, stem and leaves
+B: gametophyte :: The gametophyte (prothallus) is small. :: BIO.PK.M.DOMINANT
+C: protonema :: The protonema is found in mosses. :: BIO.PK.M.DOMINANT
+D: zygote :: The zygote is a single cell. :: BIO.PK.M.DOMINANT
+hint: The fern plant you see.
+solution: The fern plant is the sporophyte, with true roots, stems, leaves and vascular tissue.
+
+--- Q pk-003 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.PK.GROUPS
+stem: Agar is commercially obtained from
+*A: Gelidium and Gracilaria
+B: Laminaria and Fucus :: These are brown algae.
+C: Chlamydomonas and Volvox :: These are green algae.
+D: Spirogyra :: Spirogyra is a green alga.
+hint: Red algae.
+solution: Agar comes from the red algae Gelidium and Gracilaria.
+
+--- Q pk-004 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.PK.GROUPS
+stem: The stored food in brown algae is
+*A: laminarin and mannitol
+B: starch :: Starch is stored by green algae.
+C: floridean starch :: That is stored by red algae.
+D: glycogen :: Glycogen is stored by animals and fungi.
+hint: Phaeophyceae.
+solution: Brown algae store laminarin or mannitol.
+
+--- Q pk-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.PK.GROUPS
+stem: Selaginella and Salvinia are important in evolution because they are
+*A: heterosporous, a step towards the seed habit
+B: the first plants with flowers :: They are pteridophytes, without flowers.
+C: bryophytes with vascular tissue :: They are pteridophytes.
+D: gymnosperms with naked seeds :: They do not form seeds.
+hint: Two kinds of spores.
+solution: Heterospory (micro- and megaspores) in these pteridophytes is a precursor to seeds.
+
+--- Q pk-006 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.PK.GROUPS
+stem: The coralloid roots of Cycas are associated with
+*A: nitrogen-fixing cyanobacteria
+B: mycorrhizal fungi :: Mycorrhiza is found in Pinus.
+C: Rhizobium in nodules :: Root nodules with Rhizobium are in legumes.
+D: lichens :: Lichens are not root associations.
+hint: Blue-green algae.
+solution: Cycas has coralloid roots with N₂-fixing cyanobacteria.
+
+--- Q pk-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.PK.GROUPS
+stem: A haplontic life cycle, in which the zygote is the only diploid stage, is found in
+*A: Volvox and Spirogyra
+B: angiosperms :: Seed plants are diplontic.
+C: bryophytes :: Bryophytes are haplo-diplontic.
+D: Fucus :: Fucus is diplontic.
+hint: Many green algae.
+solution: In haplontic algae such as Volvox and Spirogyra, only the zygote is diploid.
+
+--- Q pk-008 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.PK.GROUPS
+stem: Marchantia reproduces asexually by
+*A: gemmae
+B: protonema :: The protonema is a moss stage.
+C: prothallus :: The prothallus is the fern gametophyte.
+D: seeds :: Bryophytes have no seeds.
+hint: Small cups on the thallus.
+solution: Liverworts such as Marchantia form gemmae in gemma cups.
+
+--- Q pk-009 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.PK.GROUPS
+stem: The pigment that gives red algae their colour is
+*A: r-phycoerythrin
+B: fucoxanthin :: Fucoxanthin is the brown algal pigment.
+C: chlorophyll b :: Chlorophyll b is in green algae.
+D: xanthophyll only :: Red algae owe their colour to phycoerythrin.
+hint: A phycobilin.
+solution: Rhodophyceae contain r-phycoerythrin.

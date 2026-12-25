@@ -1,0 +1,193 @@
+# Molecular basis of inheritance (NCERT Class 12, chapter 5). Revision and a checked question bank.
+
+=== LEARN learn-bio-molecular | BIO.C.MOLECULAR_BASIS | Molecular basis of inheritance: NCERT revision | BIOLOGY
+## start | DNA → RNA → protein | quick,standard,deep
+p: This is the highest-scoring chapter in NEET biology. Hold one picture: DNA stores the message, RNA copies it, ribosomes read it three letters at a time to build proteins, and the cell switches genes on and off as needed (the lac operon). Learn the experiments by what each one proved.
+
+## dna | DNA | quick,standard,deep
+list: A nucleotide has a nitrogen base, a pentose sugar and a phosphate; nucleotides join by 3′–5′ phosphodiester bonds. ;; Chargaff: in double-stranded DNA A = T and G = C. ;; Watson and Crick (1953) proposed the double helix using Wilkins and Franklin's X-ray data: antiparallel strands, A=T by two hydrogen bonds, G≡C by three; pitch 3.4 nm with about 10 base pairs per turn (0.34 nm apart). ;; Human DNA has about 6.6 × 10⁹ bp (diploid) and is about 2.2 m long. ;; Packaging: DNA wraps a histone octamer to form a nucleosome (about 200 bp); histones are rich in lysine and arginine (positive). Euchromatin is loosely packed and active; heterochromatin is dense and inactive. ;; Griffith: transformation of R by heat-killed S Streptococcus pneumoniae. Avery, MacLeod and McCarty: the transforming principle is DNA. Hershey and Chase: radioactive ³²P (DNA) entered bacteria, ³⁵S (protein) did not, so DNA is the genetic material. ;; RNA was the first genetic material; DNA is more stable because of 2′-deoxyribose and thymine.
+example: Chargaff's rule :: A DNA sample has 20% adenine. What are the percentages of the other bases? :: A = T = 20%. || G + C = 60%, and G = C. :: T 20%, G 30%, C 30%
+mistake: Taking A = G or A = C. :: Base pairing gives A = T and G = C only.
+
+## replication | Replication | quick,standard,deep
+list: Meselson and Stahl (1958) grew E. coli in ¹⁵N, then moved it to ¹⁴N: after one generation all DNA was hybrid (¹⁵N¹⁴N); after two, half hybrid and half light. This proved semi-conservative replication. ;; Taylor used radioactive thymidine in Vicia faba to show it in chromosomes. ;; DNA-dependent DNA polymerase builds only 5′ → 3′, so one strand is continuous (leading) and the other is discontinuous (lagging, Okazaki fragments joined by DNA ligase). ;; Replication starts at the origin and happens in S phase.
+mistake: Expecting some fully heavy DNA after the first generation in ¹⁴N. :: Each new molecule keeps one heavy and one light strand, so all are hybrid.
+
+## expression | Transcription and translation | quick,standard,deep
+list: A transcription unit has a promoter (upstream), the structural gene and a terminator (downstream). The template strand runs 3′ → 5′; the coding strand has the same sequence as the mRNA (with T in place of U). ;; Bacteria have one RNA polymerase; σ factor helps start, ρ factor helps stop. ;; Eukaryotes: RNA polymerase I makes rRNAs (28S, 18S, 5.8S), II makes hnRNA (the mRNA precursor), III makes tRNA, 5S rRNA and snRNAs. ;; Processing in eukaryotes: splicing removes introns, a methyl guanosine cap is added at the 5′ end, and a poly-A tail at the 3′ end. ;; Genetic code: triplet, 61 codons for 20 amino acids, 3 stop codons (UAA, UAG, UGA); AUG is the start codon (methionine); the code is degenerate, unambiguous and nearly universal. ;; tRNA is the adapter, with an anticodon loop and an amino-acid acceptor end. ;; Translation: aminoacylation (charging tRNA), then initiation at AUG, elongation, and termination at a stop codon by a release factor. The ribosome's 23S rRNA acts as the peptidyl transferase ribozyme. ;; mRNA also has untranslated regions (UTRs) at both ends.
+mistake: Writing the mRNA from the template strand without complementing it. :: The mRNA matches the coding strand (U for T) and is complementary to the template.
+
+## regulation | Regulation, genome and fingerprinting | standard,deep
+list: Lac operon (Jacob and Monod): regulator gene i makes the repressor; structural genes z (β-galactosidase), y (permease) and a (transacetylase). ;; Without lactose the repressor binds the operator and blocks transcription. Lactose (as allolactose) is the inducer: it binds the repressor, which then cannot bind the operator. This is negative regulation. ;; Human Genome Project (1990–2003): about 3164.7 million bp; about 30,000 genes (the NCERT estimate); less than 2% of the genome codes for proteins; repeated sequences make up a large part; chromosome 1 has the most genes (2968), Y the fewest (231); SNPs are found at about 1.4 million places. ;; DNA fingerprinting (Alec Jeffreys) uses VNTRs (satellite DNA) as probes, with Southern blotting. ;; In India, DNA fingerprinting is used in forensics and paternity tests.
+check: What is the inducer of the lac operon? :: Lactose (allolactose), which inactivates the repressor.
+
+card: Base pairing hydrogen bonds :: A=T two, G≡C three
+card: Distance between base pairs :: 0.34 nm (10 bp per turn, pitch 3.4 nm)
+card: Proved DNA is the genetic material (³²P, ³⁵S) :: Hershey and Chase
+card: Transforming principle is DNA :: Avery, MacLeod and McCarty
+card: Semi-conservative replication :: Meselson and Stahl (¹⁵N/¹⁴N)
+card: Okazaki fragments are joined by :: DNA ligase
+card: Eukaryotic RNA pol II makes :: hnRNA (mRNA precursor)
+card: Stop codons :: UAA, UAG, UGA
+card: Start codon :: AUG (methionine)
+card: Peptidyl transferase ribozyme :: 23S rRNA
+card: Lac operon inducer :: lactose (allolactose)
+card: Lac z / y / a :: β-galactosidase / permease / transacetylase
+card: Human genome size :: about 3164.7 million bp, about 30,000 genes (NCERT)
+card: DNA fingerprinting probes :: VNTRs (Alec Jeffreys)
+
+=== BANK BIO.C.MOLECULAR_BASIS | learn-bio-molecular
+
+--- Q mol-001 | SINGLE | d2 | 40s | APPLY | skills: BIO.MOL.DNA | diag
+stem: A double-stranded DNA sample contains 20% adenine. Its guanine content is
+*A: 30%
+B: 20% :: 20% is thymine (A = T). :: BIO.MOL.M.CHARGAFF
+C: 60% :: 60% is G + C together. :: BIO.MOL.M.CHARGAFF
+D: 80% :: The four bases total 100%; G and C share 60%. :: BIO.MOL.M.CHARGAFF
+hint: A = T, G = C.
+solution: A + T = 40%, so G + C = 60% and G = 30%.
+calc: (100 - 2*20)/2 = 30
+
+--- Q mol-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.MOL.DNA | diag
+stem: The distance between two consecutive base pairs in the DNA double helix is
+*A: 0.34 nm
+B: 3.4 nm :: 3.4 nm is the pitch (one full turn).
+C: 34 nm :: That is far too large.
+D: 2 nm :: 2 nm is about the width of the helix.
+hint: Ten base pairs make one 3.4 nm turn.
+solution: Base pairs are 0.34 nm apart; the pitch of 3.4 nm holds about 10 bp.
+
+--- Q mol-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.MOL.DNA | diag
+stem: Hershey and Chase showed that DNA is the genetic material because
+*A: radioactive phosphorus (³²P) entered the bacteria but radioactive sulphur (³⁵S) did not
+B: radioactive sulphur entered the bacteria :: ³⁵S labelled the protein coat, which stayed outside.
+C: heat-killed S cells transformed R cells :: That was Griffith's experiment.
+D: DNase destroyed the transforming principle :: That was Avery, MacLeod and McCarty's work.
+hint: Phosphorus labels DNA; sulphur labels protein.
+solution: Only ³²P-labelled DNA entered the bacteria and produced new phages, so DNA carries the genetic information.
+
+--- Q mol-004 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.MOL.DNA
+stem: Histones are rich in the basic amino acids
+*A: lysine and arginine
+B: glutamic acid and aspartic acid :: These are acidic amino acids.
+C: glycine and alanine :: These are neutral amino acids.
+D: cysteine and methionine :: These contain sulphur; they are not what makes histones positive.
+hint: Positively charged side chains bind the negative DNA.
+solution: Histones carry positive charges because they are rich in lysine and arginine.
+
+--- Q mol-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.MOL.DNA
+stem: Euchromatin, compared with heterochromatin, is
+*A: loosely packed and transcriptionally active
+B: densely packed and inactive :: That describes heterochromatin.
+C: found only in prokaryotes :: Both types are eukaryotic.
+D: made of RNA :: Both are DNA with proteins.
+hint: Light-staining.
+solution: Euchromatin is loosely packed, stains light and is active; heterochromatin is dense, stains dark and is inactive.
+
+--- Q mol-006 | SINGLE | d2 | 40s | APPLY | skills: BIO.MOL.REPLICATION | diag
+stem: E. coli grown for many generations in ¹⁵N is moved to ¹⁴N. After two generations, the DNA is
+*A: half hybrid and half light
+B: all hybrid :: That is after one generation. :: BIO.MOL.M.SEMICONS
+C: half heavy and half light :: No fully heavy DNA remains after the first generation. :: BIO.MOL.M.SEMICONS
+D: all light :: The original heavy strands are still present in hybrid molecules. :: BIO.MOL.M.SEMICONS
+hint: Each new molecule keeps one old strand.
+solution: Generation 1: all ¹⁵N¹⁴N. Generation 2: half ¹⁵N¹⁴N, half ¹⁴N¹⁴N.
+
+--- Q mol-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.MOL.REPLICATION
+stem: Okazaki fragments are formed on the lagging strand because DNA polymerase
+*A: can add nucleotides only in the 5′ → 3′ direction
+B: can add nucleotides only in the 3′ → 5′ direction :: Polymerases build only 5′ → 3′. :: BIO.MOL.M.POLYMERASE
+C: works only on RNA templates :: DNA polymerase uses DNA templates.
+D: cannot unwind DNA :: Unwinding is done by helicase; the fragments come from the direction of synthesis.
+hint: The two template strands run in opposite directions.
+solution: Polymerisation is only 5′ → 3′, so one strand is made continuously and the other in short pieces joined by ligase.
+
+--- Q mol-008 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.MOL.EXPRESSION | diag
+stem: In eukaryotes, hnRNA (the precursor of mRNA) is transcribed by
+*A: RNA polymerase II
+B: RNA polymerase I :: Pol I makes rRNAs (28S, 18S, 5.8S). :: BIO.MOL.M.POLYMERASE
+C: RNA polymerase III :: Pol III makes tRNA, 5S rRNA and snRNA. :: BIO.MOL.M.POLYMERASE
+D: DNA polymerase :: DNA polymerase replicates DNA. :: BIO.MOL.M.POLYMERASE
+hint: The middle one.
+solution: RNA polymerase II transcribes hnRNA.
+
+--- Q mol-009 | SINGLE | d2 | 40s | APPLY | skills: BIO.MOL.EXPRESSION | diag
+stem: The coding strand of a gene reads 5′-ATGCAT-3′. The mRNA made from this gene reads
+*A: 5′-AUGCAU-3′
+B: 5′-UACGUA-3′ :: That is complementary to the coding strand; mRNA matches it.
+C: 3′-AUGCAU-5′ :: The mRNA runs 5′ → 3′ like the coding strand.
+D: 5′-ATGCAT-3′ :: RNA has uracil in place of thymine.
+hint: Same as the coding strand, with U for T.
+solution: mRNA has the coding-strand sequence with U in place of T: 5′-AUGCAU-3′.
+
+--- Q mol-010 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.MOL.EXPRESSION
+stem: Which of these is NOT a stop codon?
+*A: AUG
+B: UAA :: UAA is a stop codon.
+C: UAG :: UAG is a stop codon.
+D: UGA :: UGA is a stop codon.
+hint: One of them starts translation.
+solution: AUG is the start codon (methionine); UAA, UAG and UGA are stop codons.
+
+--- Q mol-011 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.MOL.EXPRESSION
+stem: The genetic code is called degenerate because
+*A: some amino acids are coded by more than one codon
+B: one codon codes for several amino acids :: The code is unambiguous: one codon, one amino acid.
+C: the code differs in every organism :: The code is nearly universal.
+D: codons overlap :: The code is read without overlaps.
+hint: 61 codons for 20 amino acids.
+solution: Several codons can code for the same amino acid.
+
+--- Q mol-012 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.MOL.EXPRESSION
+stem: In the ribosome, the enzyme that forms peptide bonds is
+*A: 23S rRNA, acting as a ribozyme
+B: a ribosomal protein :: The catalyst is rRNA, not protein.
+C: RNA polymerase :: RNA polymerase makes RNA.
+D: aminoacyl tRNA synthetase :: That enzyme charges tRNA.
+hint: An RNA enzyme.
+solution: In bacteria, 23S rRNA is the peptidyl transferase.
+
+--- Q mol-013 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.MOL.EXPRESSION
+stem: In eukaryotic mRNA processing, a methyl guanosine cap is added to the
+*A: 5′ end, and a poly-A tail to the 3′ end
+B: 3′ end, and a poly-A tail to the 5′ end :: The positions are swapped.
+C: middle of the intron :: Introns are removed by splicing.
+D: 5′ end only, with no tail :: A poly-A tail is added too.
+hint: Capping starts the molecule.
+solution: Capping is at the 5′ end; tailing (polyadenylation) at the 3′ end; introns are spliced out.
+
+--- Q mol-014 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.MOL.REGULATION | diag
+stem: In the lac operon, lactose acts as
+*A: the inducer, which inactivates the repressor
+B: the repressor :: The repressor is made by the i gene. :: BIO.MOL.M.OPERON
+C: the operator :: The operator is a DNA site. :: BIO.MOL.M.OPERON
+D: a structural gene :: Structural genes are z, y and a. :: BIO.MOL.M.OPERON
+hint: It switches the operon on.
+solution: Lactose (allolactose) binds the repressor so it cannot block the operator.
+
+--- Q mol-015 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.MOL.REGULATION
+stem: The z gene of the lac operon codes for
+*A: β-galactosidase
+B: permease :: Permease is coded by y. :: BIO.MOL.M.OPERON
+C: transacetylase :: Transacetylase is coded by a. :: BIO.MOL.M.OPERON
+D: the repressor :: The repressor is coded by i. :: BIO.MOL.M.OPERON
+hint: It splits lactose.
+solution: z → β-galactosidase (hydrolyses lactose into glucose and galactose).
+
+--- Q mol-016 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.MOL.REGULATION
+stem: According to the Human Genome Project, the chromosome with the most genes is
+*A: chromosome 1
+B: the Y chromosome :: Y has the fewest genes (231).
+C: the X chromosome :: Chromosome 1 has more (2968).
+D: chromosome 21 :: It is one of the smallest chromosomes.
+hint: The largest human chromosome.
+solution: Chromosome 1 has the most genes (2968); Y has the fewest (231).
+
+--- Q mol-017 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.MOL.REGULATION
+stem: DNA fingerprinting depends on differences in
+*A: repetitive DNA such as VNTRs
+B: the genetic code between people :: The code is the same in everyone.
+C: the number of chromosomes :: Normal people have the same number.
+D: protein-coding exons only :: It uses repetitive, non-coding sequences.
+hint: Satellite DNA.
+solution: VNTRs vary in copy number between people and are used as probes in DNA fingerprinting.

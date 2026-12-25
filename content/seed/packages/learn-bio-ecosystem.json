@@ -1,0 +1,452 @@
+{
+ "lesson": {
+  "id": "learn-bio-ecosystem",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.ECOSYSTEM",
+  "title": "Ecosystem: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "energy",
+     "title": "Productivity, decomposition and energy flow",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Ecosystems have vertical layers: stratification (trees, shrubs, herbs and grasses).",
+        "Primary production: gross primary productivity (GPP) minus respiration losses (R) gives net primary productivity (NPP = GPP − R). The annual NPP of the whole biosphere is about 170 billion tons (dry weight) of organic matter; oceans give only about 55 billion tons despite covering about 70% of the surface.",
+        "Decomposition: fragmentation (by detritivores such as earthworms), leaching, catabolism, humification and mineralisation. Humus is dark, amorphous and resistant to decay. Decomposition is faster in warm, moist conditions; slower when detritus is rich in lignin and chitin.",
+        "Energy flow is one-way. Plants capture only 2–10% of photosynthetically active radiation (PAR, which is under 50% of incident solar radiation).",
+        "Food chains: grazing food chain (GFC) and detritus food chain (DFC); in terrestrial ecosystems more energy flows through the detritus food chain.",
+        "Ten per cent law (Lindeman): only about 10% of the energy passes from one trophic level to the next.",
+        "Pyramids: the pyramid of energy is always upright. The pyramid of biomass in the sea is inverted (small phytoplankton support larger fish). The pyramid of numbers for a tree with insects is inverted.",
+        "Standing crop is the mass of living material at a time.",
+        "Ecological succession: pioneer species on bare rock are lichens; in water, phytoplankton. The final stable community is the climax community. Hydrarch succession moves from water towards mesic conditions; xerarch from dry areas towards mesic conditions."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying the pyramid of energy can be inverted.",
+       "fix": "Energy is lost at every level, so the energy pyramid is always upright."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "NPP",
+     "back": "GPP − respiration"
+    },
+    {
+     "front": "Annual NPP of the biosphere",
+     "back": "about 170 billion tons (dry weight)"
+    },
+    {
+     "front": "Ocean share of NPP",
+     "back": "about 55 billion tons"
+    },
+    {
+     "front": "PAR captured by plants",
+     "back": "2–10%"
+    },
+    {
+     "front": "Ten per cent law",
+     "back": "Lindeman"
+    },
+    {
+     "front": "Always upright pyramid",
+     "back": "energy"
+    },
+    {
+     "front": "Inverted biomass pyramid",
+     "back": "ocean (phytoplankton and fish)"
+    },
+    {
+     "front": "Pioneer species on bare rock",
+     "back": "lichens"
+    },
+    {
+     "front": "Final stable community",
+     "back": "climax community"
+    },
+    {
+     "front": "Fragmentation of detritus",
+     "back": "detritivores such as earthworms"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "eco-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which ecological pyramid is always upright?",
+   "options": [
+    {
+     "id": "A",
+     "text": "pyramid of energy"
+    },
+    {
+     "id": "B",
+     "text": "pyramid of biomass",
+     "whyWrong": "The biomass pyramid of the sea is inverted.",
+     "misconception": "BIO.ECO.M.PYRAMID"
+    },
+    {
+     "id": "C",
+     "text": "pyramid of numbers",
+     "whyWrong": "A tree with many insects gives an inverted number pyramid.",
+     "misconception": "BIO.ECO.M.PYRAMID"
+    },
+    {
+     "id": "D",
+     "text": "all three",
+     "whyWrong": "Only the energy pyramid is always upright.",
+     "misconception": "BIO.ECO.M.PYRAMID"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Energy is lost at each level."
+   ],
+   "solution": "Energy decreases at each trophic level, so the energy pyramid can never be inverted.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ECO.FLOW"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eco-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "If producers in a food chain fix 10,000 J of energy, the energy available to the secondary consumers is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "100 J"
+    },
+    {
+     "id": "B",
+     "text": "1000 J",
+     "whyWrong": "That is the primary consumers.",
+     "misconception": "BIO.ECO.M.PYRAMID"
+    },
+    {
+     "id": "C",
+     "text": "10 J",
+     "whyWrong": "That is the tertiary consumers.",
+     "misconception": "BIO.ECO.M.PYRAMID"
+    },
+    {
+     "id": "D",
+     "text": "5000 J",
+     "whyWrong": "Only about 10% passes on at each step.",
+     "misconception": "BIO.ECO.M.PYRAMID"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "10% at each step."
+   ],
+   "solution": "10,000 → 1000 (primary) → 100 J (secondary).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.ECO.FLOW"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eco-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Net primary productivity is",
+   "options": [
+    {
+     "id": "A",
+     "text": "gross primary productivity minus respiration losses"
+    },
+    {
+     "id": "B",
+     "text": "gross primary productivity plus respiration",
+     "whyWrong": "Respiration is a loss."
+    },
+    {
+     "id": "C",
+     "text": "the total solar energy falling on an area",
+     "whyWrong": "Only a small part is fixed."
+    },
+    {
+     "id": "D",
+     "text": "the energy at the top trophic level",
+     "whyWrong": "NPP is at the producer level."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What is left for consumers."
+   ],
+   "solution": "NPP = GPP − R.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ECO.FLOW"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eco-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The pyramid of biomass in the sea is generally inverted because",
+   "options": [
+    {
+     "id": "A",
+     "text": "the biomass of fish is greater than that of the phytoplankton at any one time"
+    },
+    {
+     "id": "B",
+     "text": "phytoplankton store more energy than fish",
+     "whyWrong": "Energy is not the measure here.",
+     "misconception": "BIO.ECO.M.PYRAMID"
+    },
+    {
+     "id": "C",
+     "text": "fish are producers",
+     "whyWrong": "Phytoplankton are the producers."
+    },
+    {
+     "id": "D",
+     "text": "the ten per cent law does not apply in the sea",
+     "whyWrong": "It does apply to energy.",
+     "misconception": "BIO.ECO.M.PYRAMID"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Phytoplankton are small but multiply fast."
+   ],
+   "solution": "The standing crop of fish exceeds that of the fast-turning-over phytoplankton.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ECO.FLOW"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eco-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The pioneer species in primary succession on bare rock are usually",
+   "options": [
+    {
+     "id": "A",
+     "text": "lichens"
+    },
+    {
+     "id": "B",
+     "text": "mosses",
+     "whyWrong": "Mosses come after lichens."
+    },
+    {
+     "id": "C",
+     "text": "grasses",
+     "whyWrong": "Grasses come later."
+    },
+    {
+     "id": "D",
+     "text": "trees",
+     "whyWrong": "Trees appear near the climax."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "They secrete acids that break down rock."
+   ],
+   "solution": "Lichens are the pioneers on rock.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.ECO.FLOW"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eco-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Plants capture, as PAR, about what fraction of the light reaching them?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2–10%"
+    },
+    {
+     "id": "B",
+     "text": "about 50%",
+     "whyWrong": "PAR itself is under 50% of incident radiation; plants capture only 2–10% of PAR."
+    },
+    {
+     "id": "C",
+     "text": "about 90%",
+     "whyWrong": "Most light is not captured."
+    },
+    {
+     "id": "D",
+     "text": "100%",
+     "whyWrong": "Much is reflected or not absorbed."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A small fraction supports all life."
+   ],
+   "solution": "Plants capture only 2–10% of PAR.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.ECO.FLOW"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eco-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Decomposition is slowest when the detritus is rich in",
+   "options": [
+    {
+     "id": "A",
+     "text": "lignin and chitin"
+    },
+    {
+     "id": "B",
+     "text": "nitrogen and water-soluble sugars",
+     "whyWrong": "These decompose quickly."
+    },
+    {
+     "id": "C",
+     "text": "warm, moist conditions",
+     "whyWrong": "Warmth and moisture speed decomposition."
+    },
+    {
+     "id": "D",
+     "text": "oxygen",
+     "whyWrong": "Oxygen speeds decomposition."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Tough materials."
+   ],
+   "solution": "Lignin- and chitin-rich detritus decomposes slowly.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.ECO.FLOW"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eco-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The annual net primary productivity of the whole biosphere is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "170 billion tons of organic matter (dry weight)"
+    },
+    {
+     "id": "B",
+     "text": "55 billion tons",
+     "whyWrong": "That is the ocean's share."
+    },
+    {
+     "id": "C",
+     "text": "17 billion tons",
+     "whyWrong": "The figure is ten times larger."
+    },
+    {
+     "id": "D",
+     "text": "1700 billion tons",
+     "whyWrong": "The NCERT figure is 170 billion tons."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Oceans give about a third of it."
+   ],
+   "solution": "About 170 billion tons, of which oceans contribute about 55 billion.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.ECO.FLOW"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

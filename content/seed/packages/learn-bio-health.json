@@ -1,0 +1,787 @@
+{
+ "lesson": {
+  "id": "learn-bio-health",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.HEALTH_DISEASE",
+  "title": "Human health and disease: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Pathogen, vector, symptom, test",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For each disease learn four things: the pathogen, how it spreads (and the vector), the main symptom, and any test or treatment named in NCERT. For immunity, learn the two families (innate and acquired, active and passive) and the antibody types."
+      }
+     ]
+    },
+    {
+     "id": "diseases",
+     "title": "Common diseases",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Typhoid: Salmonella typhi; contaminated food and water; sustained high fever; confirmed by the Widal test.",
+        "Pneumonia: Streptococcus pneumoniae and Haemophilus influenzae; alveoli fill with fluid; lips and nails may turn grey to bluish.",
+        "Common cold: rhinoviruses; nose and respiratory passage, not the lungs.",
+        "Malaria: Plasmodium vivax, P. malariae, P. falciparum (most serious, malignant malaria); spread by the female Anopheles mosquito; haemozoin released when RBCs rupture causes the chill and fever. Sporozoites are the infective stage injected by the mosquito; sexual stages (gametocytes) develop in RBCs; fertilisation happens in the mosquito's gut.",
+        "Amoebiasis: Entamoeba histolytica; houseflies are mechanical carriers.",
+        "Ascariasis: Ascaris (roundworm); eggs in contaminated water and food.",
+        "Filariasis (elephantiasis): Wuchereria bancrofti and W. malayi; spread by the female Culex mosquito.",
+        "Ringworm: fungi (Microsporum, Trichophyton, Epidermophyton); dry scaly lesions."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Giving Anopheles as the vector of filariasis.",
+       "fix": "Filariasis is spread by Culex; malaria by Anopheles."
+      }
+     ]
+    },
+    {
+     "id": "immunity",
+     "title": "Immunity, AIDS, cancer, drugs",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Innate immunity: barriers (physical: skin, mucus; physiological: acid, saliva, tears; cellular: neutrophils, monocytes, NK cells, macrophages; cytokine: interferons from virus-infected cells).",
+        "Acquired immunity has memory: primary response is weak; secondary (anamnestic) response is strong.",
+        "B-lymphocytes make antibodies (humoral immunity); T-lymphocytes give cell-mediated immunity, which rejects grafts.",
+        "An antibody has two heavy and two light chains (H₂L₂); types IgA, IgM, IgE, IgG. IgE is linked to allergy, with histamine and serotonin released by mast cells.",
+        "Active immunity: the body makes antibodies (infection, vaccination). Passive immunity: ready-made antibodies (IgA in colostrum, IgG across the placenta, anti-tetanus serum).",
+        "Vaccines like the hepatitis B vaccine are made in yeast by recombinant DNA technology.",
+        "Autoimmunity: rheumatoid arthritis. Primary lymphoid organs: bone marrow and thymus; secondary: spleen, lymph nodes, tonsils, Peyer's patches, MALT (about 50% of lymphoid tissue).",
+        "AIDS: HIV, a retrovirus; infects helper T-cells (T_H) and macrophages (the HIV factory); diagnosed by ELISA; treated (not cured) with anti-retroviral drugs.",
+        "Cancer: loss of contact inhibition; benign vs malignant tumours; metastasis; detection by biopsy, CT, MRI; proto-oncogenes become oncogenes. α-interferon activates the immune system against tumours.",
+        "Drugs: opioids (heroin, smack, from morphine, a depressant), cannabinoids (marijuana, hashish, charas, ganja: affect the heart), coca alkaloids (cocaine, a stimulant). Alcohol and drug abuse damage the liver (cirrhosis) and nervous system."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling a vaccine passive immunity.",
+       "fix": "The body makes its own antibodies after a vaccine: active immunity."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Widal test",
+     "back": "typhoid"
+    },
+    {
+     "front": "Malignant malaria",
+     "back": "Plasmodium falciparum"
+    },
+    {
+     "front": "Malaria vector",
+     "back": "female Anopheles"
+    },
+    {
+     "front": "Filariasis vector",
+     "back": "female Culex"
+    },
+    {
+     "front": "Infective stage of Plasmodium for humans",
+     "back": "sporozoite"
+    },
+    {
+     "front": "Chill and fever in malaria",
+     "back": "haemozoin"
+    },
+    {
+     "front": "Antibody structure",
+     "back": "H₂L₂ (two heavy, two light chains)"
+    },
+    {
+     "front": "Antibody of allergy",
+     "back": "IgE"
+    },
+    {
+     "front": "Colostrum antibody",
+     "back": "IgA (passive immunity)"
+    },
+    {
+     "front": "Graft rejection is due to",
+     "back": "cell-mediated immunity (T-lymphocytes)"
+    },
+    {
+     "front": "HIV attacks",
+     "back": "helper T-lymphocytes"
+    },
+    {
+     "front": "Test for HIV",
+     "back": "ELISA"
+    },
+    {
+     "front": "About 50% of lymphoid tissue",
+     "back": "MALT"
+    },
+    {
+     "front": "Cocaine acts on",
+     "back": "dopamine transport (a stimulant)"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "hd-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Typhoid fever is caused by",
+   "options": [
+    {
+     "id": "A",
+     "text": "Salmonella typhi"
+    },
+    {
+     "id": "B",
+     "text": "Streptococcus pneumoniae",
+     "whyWrong": "That causes pneumonia.",
+     "misconception": "BIO.HD.M.PATHOGEN"
+    },
+    {
+     "id": "C",
+     "text": "Plasmodium vivax",
+     "whyWrong": "That causes malaria.",
+     "misconception": "BIO.HD.M.PATHOGEN"
+    },
+    {
+     "id": "D",
+     "text": "Entamoeba histolytica",
+     "whyWrong": "That causes amoebiasis.",
+     "misconception": "BIO.HD.M.PATHOGEN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Confirmed by the Widal test."
+   ],
+   "solution": "Salmonella typhi causes typhoid.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HD.DISEASES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hd-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Filariasis is spread by the",
+   "options": [
+    {
+     "id": "A",
+     "text": "female Culex mosquito"
+    },
+    {
+     "id": "B",
+     "text": "female Anopheles mosquito",
+     "whyWrong": "Anopheles spreads malaria.",
+     "misconception": "BIO.HD.M.PATHOGEN"
+    },
+    {
+     "id": "C",
+     "text": "housefly",
+     "whyWrong": "Houseflies carry amoebiasis cysts mechanically.",
+     "misconception": "BIO.HD.M.PATHOGEN"
+    },
+    {
+     "id": "D",
+     "text": "Aedes mosquito",
+     "whyWrong": "NCERT names Culex for filariasis.",
+     "misconception": "BIO.HD.M.PATHOGEN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The pathogen is Wuchereria."
+   ],
+   "solution": "Wuchereria is transmitted by the bite of the female Culex mosquito.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HD.DISEASES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hd-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The chill and high fever of malaria recur every few days because of the release of",
+   "options": [
+    {
+     "id": "A",
+     "text": "haemozoin when infected RBCs rupture"
+    },
+    {
+     "id": "B",
+     "text": "sporozoites into the blood",
+     "whyWrong": "Sporozoites start the infection in the liver."
+    },
+    {
+     "id": "C",
+     "text": "gametocytes into the mosquito",
+     "whyWrong": "That happens in the mosquito."
+    },
+    {
+     "id": "D",
+     "text": "histamine from mast cells",
+     "whyWrong": "Histamine is part of allergy."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A toxin from inside the red cells."
+   ],
+   "solution": "Rupture of RBCs releases haemozoin, which causes the chill and fever.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HD.DISEASES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hd-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The infective stage of Plasmodium that enters the human body with a mosquito bite is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "sporozoite"
+    },
+    {
+     "id": "B",
+     "text": "gametocyte",
+     "whyWrong": "Gametocytes form in human RBCs and infect the mosquito."
+    },
+    {
+     "id": "C",
+     "text": "merozoite",
+     "whyWrong": "Merozoites form inside human liver cells and RBCs."
+    },
+    {
+     "id": "D",
+     "text": "zygote",
+     "whyWrong": "Fertilisation happens in the mosquito's gut."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It comes from the mosquito's salivary glands."
+   ],
+   "solution": "Sporozoites are injected into human blood with the mosquito's bite.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HD.DISEASES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hd-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Ringworm in humans is caused by",
+   "options": [
+    {
+     "id": "A",
+     "text": "fungi"
+    },
+    {
+     "id": "B",
+     "text": "a roundworm",
+     "whyWrong": "Despite the name, no worm is involved.",
+     "misconception": "BIO.HD.M.PATHOGEN"
+    },
+    {
+     "id": "C",
+     "text": "bacteria",
+     "whyWrong": "It is a fungal infection.",
+     "misconception": "BIO.HD.M.PATHOGEN"
+    },
+    {
+     "id": "D",
+     "text": "viruses",
+     "whyWrong": "It is a fungal infection.",
+     "misconception": "BIO.HD.M.PATHOGEN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Microsporum, Trichophyton, Epidermophyton."
+   ],
+   "solution": "Ringworm is caused by fungi of these three genera.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HD.DISEASES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hd-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Antibodies passed from mother to baby through colostrum give the baby",
+   "options": [
+    {
+     "id": "A",
+     "text": "passive immunity"
+    },
+    {
+     "id": "B",
+     "text": "active immunity",
+     "whyWrong": "The baby does not make these antibodies itself.",
+     "misconception": "BIO.HD.M.IMMUNITY_TYPE"
+    },
+    {
+     "id": "C",
+     "text": "innate immunity",
+     "whyWrong": "Innate immunity is present from birth without antibodies.",
+     "misconception": "BIO.HD.M.IMMUNITY_TYPE"
+    },
+    {
+     "id": "D",
+     "text": "autoimmunity",
+     "whyWrong": "Autoimmunity is an attack on one's own cells.",
+     "misconception": "BIO.HD.M.IMMUNITY_TYPE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Ready-made antibodies."
+   ],
+   "solution": "IgA in colostrum is a ready-made antibody: passive immunity.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HD.IMMUNITY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hd-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The antibody involved in allergic reactions is",
+   "options": [
+    {
+     "id": "A",
+     "text": "IgE"
+    },
+    {
+     "id": "B",
+     "text": "IgA",
+     "whyWrong": "IgA is found in colostrum and secretions.",
+     "misconception": "BIO.HD.M.IMMUNITY_TYPE"
+    },
+    {
+     "id": "C",
+     "text": "IgG",
+     "whyWrong": "IgG crosses the placenta.",
+     "misconception": "BIO.HD.M.IMMUNITY_TYPE"
+    },
+    {
+     "id": "D",
+     "text": "IgM",
+     "whyWrong": "IgM is produced first in a primary response.",
+     "misconception": "BIO.HD.M.IMMUNITY_TYPE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Mast cells release histamine."
+   ],
+   "solution": "IgE triggers mast cells to release histamine and serotonin.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HD.IMMUNITY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hd-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Rejection of a transplanted organ is mainly due to",
+   "options": [
+    {
+     "id": "A",
+     "text": "cell-mediated immunity by T-lymphocytes"
+    },
+    {
+     "id": "B",
+     "text": "antibodies made by B-lymphocytes",
+     "whyWrong": "Graft rejection is mainly cell-mediated.",
+     "misconception": "BIO.HD.M.IMMUNITY_TYPE"
+    },
+    {
+     "id": "C",
+     "text": "passive immunity",
+     "whyWrong": "Passive immunity uses ready-made antibodies.",
+     "misconception": "BIO.HD.M.IMMUNITY_TYPE"
+    },
+    {
+     "id": "D",
+     "text": "physical barriers",
+     "whyWrong": "Barriers are innate immunity.",
+     "misconception": "BIO.HD.M.IMMUNITY_TYPE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Tissue matching and immunosuppressants."
+   ],
+   "solution": "T-lymphocytes mediate graft rejection.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HD.IMMUNITY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hd-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An antibody molecule is made of",
+   "options": [
+    {
+     "id": "A",
+     "text": "two heavy and two light polypeptide chains (H₂L₂)"
+    },
+    {
+     "id": "B",
+     "text": "one heavy and one light chain",
+     "whyWrong": "There are four chains."
+    },
+    {
+     "id": "C",
+     "text": "four heavy chains",
+     "whyWrong": "Two are heavy and two are light."
+    },
+    {
+     "id": "D",
+     "text": "a single long chain",
+     "whyWrong": "It has four chains."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A Y-shaped molecule."
+   ],
+   "solution": "Each antibody has two heavy and two light chains: H₂L₂.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HD.IMMUNITY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hd-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "HIV mainly infects",
+   "options": [
+    {
+     "id": "A",
+     "text": "helper T-lymphocytes"
+    },
+    {
+     "id": "B",
+     "text": "red blood cells",
+     "whyWrong": "HIV does not infect RBCs."
+    },
+    {
+     "id": "C",
+     "text": "B-lymphocytes only",
+     "whyWrong": "HIV attacks helper T-cells and macrophages."
+    },
+    {
+     "id": "D",
+     "text": "platelets",
+     "whyWrong": "HIV does not infect platelets."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Their numbers fall in AIDS."
+   ],
+   "solution": "HIV enters macrophages and then helper T-lymphocytes (T_H), whose numbers fall.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HD.IMMUNITY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hd-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A widely used test to diagnose AIDS is",
+   "options": [
+    {
+     "id": "A",
+     "text": "ELISA"
+    },
+    {
+     "id": "B",
+     "text": "the Widal test",
+     "whyWrong": "Widal is for typhoid."
+    },
+    {
+     "id": "C",
+     "text": "biopsy",
+     "whyWrong": "Biopsy is used for cancer."
+    },
+    {
+     "id": "D",
+     "text": "MRI",
+     "whyWrong": "MRI images soft tissues."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Enzyme-linked immunosorbent assay."
+   ],
+   "solution": "ELISA is the common test for HIV infection.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HD.IMMUNITY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hd-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Cancer cells differ from normal cells because they have lost",
+   "options": [
+    {
+     "id": "A",
+     "text": "contact inhibition"
+    },
+    {
+     "id": "B",
+     "text": "their nucleus",
+     "whyWrong": "Cancer cells have nuclei and divide rapidly."
+    },
+    {
+     "id": "C",
+     "text": "the ability to divide",
+     "whyWrong": "They divide uncontrollably."
+    },
+    {
+     "id": "D",
+     "text": "all their genes",
+     "whyWrong": "Changes in some genes (oncogenes) cause cancer."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Normal cells stop dividing when they touch neighbours."
+   ],
+   "solution": "Cancer cells lose contact inhibition and keep dividing, forming tumours.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.HD.IMMUNITY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hd-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The hepatitis B vaccine is produced using",
+   "options": [
+    {
+     "id": "A",
+     "text": "yeast, by recombinant DNA technology"
+    },
+    {
+     "id": "B",
+     "text": "heat-killed hepatitis viruses",
+     "whyWrong": "It is made from a recombinant protein produced in yeast."
+    },
+    {
+     "id": "C",
+     "text": "antibodies from horses",
+     "whyWrong": "That is an antitoxin, giving passive immunity."
+    },
+    {
+     "id": "D",
+     "text": "human blood plasma",
+     "whyWrong": "It is made in yeast."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Genetically engineered microbes."
+   ],
+   "solution": "Recombinant DNA technology lets yeast produce the antigen used in the hepatitis B vaccine.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HD.IMMUNITY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hd-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Mucosa-associated lymphoid tissue (MALT) forms about",
+   "options": [
+    {
+     "id": "A",
+     "text": "50% of the lymphoid tissue in the human body"
+    },
+    {
+     "id": "B",
+     "text": "5% of the lymphoid tissue",
+     "whyWrong": "The NCERT figure is about half."
+    },
+    {
+     "id": "C",
+     "text": "90% of the lymphoid tissue",
+     "whyWrong": "The figure is about half."
+    },
+    {
+     "id": "D",
+     "text": "all of the primary lymphoid tissue",
+     "whyWrong": "Primary organs are bone marrow and thymus."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Linings of the respiratory, digestive and urogenital tracts."
+   ],
+   "solution": "MALT makes up about 50% of the lymphoid tissue.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.HD.IMMUNITY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

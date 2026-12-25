@@ -1,0 +1,441 @@
+{
+ "lesson": {
+  "id": "learn-bio-animal-org",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.ANIMAL_ORG",
+  "title": "Animal tissues and the frog: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "tissues",
+     "title": "Tissues",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Four tissues: epithelial, connective, muscular, neural.",
+        "Simple squamous epithelium: walls of blood vessels and the air sacs of lungs. Cuboidal: ducts of glands and tubular parts of nephrons (with microvilli in the PCT). Columnar: lining of stomach and intestine (with microvilli in the intestine). Ciliated: bronchioles and fallopian tubes.",
+        "Compound epithelium: skin, buccal cavity, pharynx; gives protection.",
+        "Glands: exocrine (ducts: mucus, saliva, earwax, milk) and endocrine (no ducts: hormones).",
+        "Cell junctions: tight (stop leakage), adhering (cement cells), gap (let ions and small molecules pass).",
+        "Loose connective tissue: areolar (under skin), adipose (fat). Dense connective tissue: tendons (muscle to bone) and ligaments (bone to bone). Specialised: cartilage (chondrocytes; nose tip, outer ear, between vertebrae), bone (osteocytes in lacunae; bone marrow makes blood cells), blood.",
+        "Muscle: skeletal (striated), smooth (visceral, involuntary), cardiac (striated, intercalated discs).",
+        "Neural tissue: neurons and neuroglia (more than half of neural tissue volume).",
+        "Frog (Rana tigrina): cold-blooded (poikilotherm); camouflage; aestivation and hibernation. Skin and lungs for breathing; urea excretion (ureotelic); cloaca; three-chambered heart; no external ear; tympanum present. Fertilisation is external."
+       ]
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Lines blood vessels and air sacs",
+     "back": "simple squamous epithelium"
+    },
+    {
+     "front": "Lines ducts and PCT",
+     "back": "cuboidal epithelium"
+    },
+    {
+     "front": "Lines stomach and intestine",
+     "back": "columnar epithelium"
+    },
+    {
+     "front": "Ciliated epithelium",
+     "back": "bronchioles, fallopian tubes"
+    },
+    {
+     "front": "Tendon / ligament",
+     "back": "muscle to bone / bone to bone"
+    },
+    {
+     "front": "Gap junction",
+     "back": "lets ions and small molecules pass between cells"
+    },
+    {
+     "front": "Cardiac muscle cells are joined by",
+     "back": "intercalated discs"
+    },
+    {
+     "front": "Frog excretes",
+     "back": "urea (ureotelic)"
+    },
+    {
+     "front": "Frog's heart",
+     "back": "three chambers"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "ao-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The walls of blood vessels and the air sacs of the lungs are lined by",
+   "options": [
+    {
+     "id": "A",
+     "text": "simple squamous epithelium"
+    },
+    {
+     "id": "B",
+     "text": "columnar epithelium",
+     "whyWrong": "Columnar epithelium lines the stomach and intestine.",
+     "misconception": "BIO.AO.M.EPITHELIUM"
+    },
+    {
+     "id": "C",
+     "text": "cuboidal epithelium",
+     "whyWrong": "Cuboidal epithelium lines ducts.",
+     "misconception": "BIO.AO.M.EPITHELIUM"
+    },
+    {
+     "id": "D",
+     "text": "compound epithelium",
+     "whyWrong": "Compound epithelium covers the skin.",
+     "misconception": "BIO.AO.M.EPITHELIUM"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Thin, flat cells for diffusion."
+   ],
+   "solution": "Squamous epithelium forms thin diffusion surfaces.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.AO.TISSUES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ao-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Tendons connect",
+   "options": [
+    {
+     "id": "A",
+     "text": "muscles to bones"
+    },
+    {
+     "id": "B",
+     "text": "bones to bones",
+     "whyWrong": "Ligaments connect bones."
+    },
+    {
+     "id": "C",
+     "text": "nerves to muscles",
+     "whyWrong": "That is a neuromuscular junction."
+    },
+    {
+     "id": "D",
+     "text": "skin to muscle",
+     "whyWrong": "That is loose connective tissue."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Dense regular connective tissue."
+   ],
+   "solution": "Tendons attach skeletal muscles to bones; ligaments join bones.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.AO.TISSUES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ao-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Junctions that let ions, small molecules and sometimes large molecules pass quickly between neighbouring cells are",
+   "options": [
+    {
+     "id": "A",
+     "text": "gap junctions"
+    },
+    {
+     "id": "B",
+     "text": "tight junctions",
+     "whyWrong": "Tight junctions stop substances leaking across."
+    },
+    {
+     "id": "C",
+     "text": "adhering junctions",
+     "whyWrong": "Adhering junctions hold cells together."
+    },
+    {
+     "id": "D",
+     "text": "synapses",
+     "whyWrong": "Synapses are between neurons."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "They connect the cytoplasm."
+   ],
+   "solution": "Gap junctions connect the cytoplasm of adjoining cells.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.AO.TISSUES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ao-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Ciliated epithelium is found lining the",
+   "options": [
+    {
+     "id": "A",
+     "text": "bronchioles and fallopian tubes"
+    },
+    {
+     "id": "B",
+     "text": "skin",
+     "whyWrong": "Skin has compound epithelium.",
+     "misconception": "BIO.AO.M.EPITHELIUM"
+    },
+    {
+     "id": "C",
+     "text": "walls of blood vessels",
+     "whyWrong": "These have squamous epithelium.",
+     "misconception": "BIO.AO.M.EPITHELIUM"
+    },
+    {
+     "id": "D",
+     "text": "ducts of salivary glands",
+     "whyWrong": "These have cuboidal epithelium.",
+     "misconception": "BIO.AO.M.EPITHELIUM"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Cilia move particles or mucus."
+   ],
+   "solution": "Cilia move mucus in bronchioles and the egg along the fallopian tube.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.AO.TISSUES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ao-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The cells of cardiac muscle are joined end to end by",
+   "options": [
+    {
+     "id": "A",
+     "text": "intercalated discs"
+    },
+    {
+     "id": "B",
+     "text": "tendons",
+     "whyWrong": "Tendons join muscle to bone."
+    },
+    {
+     "id": "C",
+     "text": "tight junctions only",
+     "whyWrong": "Intercalated discs are the special feature."
+    },
+    {
+     "id": "D",
+     "text": "Z lines",
+     "whyWrong": "Z lines are inside a sarcomere."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "They let the heart contract as a unit."
+   ],
+   "solution": "Intercalated discs allow cardiac cells to contract together.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.AO.TISSUES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ao-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Frogs excrete their nitrogenous waste mainly as",
+   "options": [
+    {
+     "id": "A",
+     "text": "urea"
+    },
+    {
+     "id": "B",
+     "text": "uric acid",
+     "whyWrong": "Uric acid is excreted by birds and reptiles."
+    },
+    {
+     "id": "C",
+     "text": "ammonia",
+     "whyWrong": "Tadpoles excrete ammonia; adult frogs are ureotelic."
+    },
+    {
+     "id": "D",
+     "text": "guanine",
+     "whyWrong": "Guanine is excreted by spiders."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Ureotelic."
+   ],
+   "solution": "Adult frogs are ureotelic.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.AO.TISSUES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ao-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Cartilage, bone and blood are all",
+   "options": [
+    {
+     "id": "A",
+     "text": "specialised connective tissues"
+    },
+    {
+     "id": "B",
+     "text": "epithelial tissues",
+     "whyWrong": "They are connective tissues."
+    },
+    {
+     "id": "C",
+     "text": "muscle tissues",
+     "whyWrong": "They are not contractile."
+    },
+    {
+     "id": "D",
+     "text": "neural tissues",
+     "whyWrong": "They do not conduct impulses."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Cells in an intercellular matrix."
+   ],
+   "solution": "All three are specialised connective tissues.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.AO.TISSUES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ao-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The heart of a frog has",
+   "options": [
+    {
+     "id": "A",
+     "text": "three chambers: two atria and one ventricle"
+    },
+    {
+     "id": "B",
+     "text": "four chambers",
+     "whyWrong": "Birds and mammals have four."
+    },
+    {
+     "id": "C",
+     "text": "two chambers",
+     "whyWrong": "Fish have two."
+    },
+    {
+     "id": "D",
+     "text": "one chamber",
+     "whyWrong": "The frog heart has three chambers."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Amphibians."
+   ],
+   "solution": "The frog's heart has two atria and one ventricle.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.AO.TISSUES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

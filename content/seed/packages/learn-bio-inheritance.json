@@ -1,0 +1,973 @@
+{
+ "lesson": {
+  "id": "learn-bio-inheritance",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.INHERITANCE",
+  "title": "Inheritance: crosses, ratios and disorders from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Ratios are just counting",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Genetics questions look hard but are only careful counting. Write the gametes, draw the Punnett square, and count. The ratios to remember are few: 3 : 1 and 1 : 2 : 1 for one gene, 9 : 3 : 3 : 1 for two genes, 1 : 1 for a test cross of a heterozygote. Everything else in this chapter is a named exception to these numbers."
+      }
+     ]
+    },
+    {
+     "id": "mendel",
+     "title": "Mendel's laws",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Mendel worked on garden pea for 7 years (1856–1863) using 7 pairs of contrasting traits.",
+        "Law of dominance: in a heterozygote one allele (dominant) expresses itself.",
+        "Law of segregation: the two alleles separate during gamete formation, so each gamete carries one.",
+        "Law of independent assortment: in a dihybrid cross, genes for different traits sort independently (true for genes on different chromosomes).",
+        "Monohybrid F₂: phenotypic ratio 3 : 1, genotypic ratio 1 : 2 : 1.",
+        "Dihybrid F₂: phenotypic ratio 9 : 3 : 3 : 1.",
+        "Test cross: crossing with the homozygous recessive; a 1 : 1 result shows the parent was heterozygous."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Monohybrid cross",
+       "problem": "Tt × Tt: what fraction of the offspring is tall, and what fraction is homozygous?",
+       "steps": [
+        "Gametes T and t from each parent; offspring TT : Tt : tt = 1 : 2 : 1.",
+        "Tall = TT + Tt = 3/4; homozygous = TT + tt = 1/2."
+       ],
+       "answer": "3/4 tall; 1/2 homozygous"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Giving 3 : 1 as the genotypic ratio of a monohybrid F₂.",
+       "fix": "3 : 1 is the phenotypic ratio; the genotypes are 1 : 2 : 1."
+      }
+     ]
+    },
+    {
+     "id": "beyond",
+     "title": "Beyond Mendel",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Incomplete dominance: snapdragon (Antirrhinum) red × white gives pink; F₂ phenotype and genotype are both 1 : 2 : 1.",
+        "Co-dominance: both alleles show, as in the AB blood group.",
+        "ABO blood groups: gene I with three alleles (Iᴬ, Iᴮ, i), six genotypes and four phenotypes; an example of multiple alleles.",
+        "Pleiotropy: one gene affects several traits (phenylketonuria).",
+        "Polygenic inheritance: several genes add up to one trait, giving a range (human skin colour)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling the AB blood group incomplete dominance.",
+       "fix": "Both A and B antigens are fully expressed: that is co-dominance."
+      }
+     ]
+    },
+    {
+     "id": "chromosomes",
+     "title": "Chromosomes, linkage and sex",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Sutton and Boveri proposed the chromosomal theory of inheritance; Morgan worked on Drosophila and found linkage.",
+        "Genes close together on one chromosome are tightly linked and rarely separated; distant genes recombine more often.",
+        "Sex determination: XO in grasshopper (male XO), XY in humans and Drosophila (male heterogametic), ZW in birds (female heterogametic, ZW), haplodiploidy in honeybee (males haploid, from unfertilised eggs).",
+        "In humans the sex of the child is decided by the father's sperm, X or Y."
+       ]
+      },
+      {
+       "type": "check",
+       "prompt": "In birds, which sex is heterogametic?",
+       "answer": "The female (ZW)."
+      }
+     ]
+    },
+    {
+     "id": "disorders",
+     "title": "Pedigrees and disorders",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Haemophilia and colour blindness: X-linked recessive, much more common in males; a carrier mother passes the allele to half her sons.",
+        "Sickle-cell anaemia: autosomal recessive; GAG → GUG makes valine replace glutamic acid at the sixth position of the β-globin chain.",
+        "Phenylketonuria: autosomal recessive (missing enzyme converting phenylalanine to tyrosine).",
+        "Thalassaemia: autosomal recessive; α (chromosome 16) and β (chromosome 11) types.",
+        "Down's syndrome: trisomy 21 (47 chromosomes).",
+        "Klinefelter's syndrome: 47, XXY male.",
+        "Turner's syndrome: 45, XO female."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting a haemophilic father to pass haemophilia to his son.",
+       "fix": "A father gives his son a Y chromosome, so X-linked traits never pass from father to son."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Monohybrid F₂ phenotype / genotype",
+     "back": "3 : 1 / 1 : 2 : 1"
+    },
+    {
+     "front": "Dihybrid F₂ phenotype",
+     "back": "9 : 3 : 3 : 1"
+    },
+    {
+     "front": "Test cross of a heterozygote",
+     "back": "1 : 1"
+    },
+    {
+     "front": "Incomplete dominance example",
+     "back": "snapdragon (pink flowers)"
+    },
+    {
+     "front": "Co-dominance example",
+     "back": "AB blood group"
+    },
+    {
+     "front": "ABO genotypes / phenotypes",
+     "back": "6 / 4"
+    },
+    {
+     "front": "Pleiotropy example",
+     "back": "phenylketonuria"
+    },
+    {
+     "front": "Polygenic trait example",
+     "back": "human skin colour"
+    },
+    {
+     "front": "Linkage was found by",
+     "back": "T. H. Morgan in Drosophila"
+    },
+    {
+     "front": "Female heterogametic",
+     "back": "birds (ZW)"
+    },
+    {
+     "front": "Sickle-cell mutation",
+     "back": "glutamic acid → valine at position 6 of β-globin"
+    },
+    {
+     "front": "Down's / Klinefelter's / Turner's",
+     "back": "trisomy 21 / 47, XXY / 45, XO"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "inh-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a monohybrid cross, the genotypic ratio of the F₂ generation is",
+   "options": [
+    {
+     "id": "A",
+     "text": "1 : 2 : 1"
+    },
+    {
+     "id": "B",
+     "text": "3 : 1",
+     "whyWrong": "3 : 1 is the phenotypic ratio.",
+     "misconception": "BIO.INH.M.RATIO"
+    },
+    {
+     "id": "C",
+     "text": "9 : 3 : 3 : 1",
+     "whyWrong": "That is the dihybrid phenotypic ratio.",
+     "misconception": "BIO.INH.M.RATIO"
+    },
+    {
+     "id": "D",
+     "text": "1 : 1",
+     "whyWrong": "That is a test cross of a heterozygote.",
+     "misconception": "BIO.INH.M.RATIO"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "TT : Tt : tt."
+   ],
+   "solution": "TT : Tt : tt = 1 : 2 : 1.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.INH.MENDEL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A tall pea plant crossed with a dwarf (tt) plant gives tall and dwarf offspring in equal numbers. The tall parent was",
+   "options": [
+    {
+     "id": "A",
+     "text": "heterozygous (Tt)"
+    },
+    {
+     "id": "B",
+     "text": "homozygous (TT)",
+     "whyWrong": "TT × tt would give only tall offspring.",
+     "misconception": "BIO.INH.M.RATIO"
+    },
+    {
+     "id": "C",
+     "text": "homozygous recessive",
+     "whyWrong": "A homozygous recessive plant would be dwarf.",
+     "misconception": "BIO.INH.M.RATIO"
+    },
+    {
+     "id": "D",
+     "text": "impossible to tell",
+     "whyWrong": "The 1 : 1 test-cross ratio tells us.",
+     "misconception": "BIO.INH.M.RATIO"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "This is a test cross."
+   ],
+   "solution": "A 1 : 1 test-cross result shows the tall parent was Tt.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.INH.MENDEL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a dihybrid cross RrYy × RrYy, the fraction of offspring that show both recessive traits is",
+   "options": [
+    {
+     "id": "A",
+     "text": "1/16"
+    },
+    {
+     "id": "B",
+     "text": "3/16",
+     "whyWrong": "3/16 is each single-recessive class.",
+     "misconception": "BIO.INH.M.RATIO"
+    },
+    {
+     "id": "C",
+     "text": "9/16",
+     "whyWrong": "9/16 show both dominant traits.",
+     "misconception": "BIO.INH.M.RATIO"
+    },
+    {
+     "id": "D",
+     "text": "1/4",
+     "whyWrong": "Both recessive needs rr (1/4) and yy (1/4): 1/16.",
+     "misconception": "BIO.INH.M.RATIO"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Multiply the probabilities."
+   ],
+   "solution": "(1/4)(1/4) = 1/16.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.INH.MENDEL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The law of independent assortment holds for two genes that",
+   "options": [
+    {
+     "id": "A",
+     "text": "lie on different chromosomes"
+    },
+    {
+     "id": "B",
+     "text": "lie very close together on the same chromosome",
+     "whyWrong": "Closely linked genes are usually inherited together."
+    },
+    {
+     "id": "C",
+     "text": "are alleles of the same gene",
+     "whyWrong": "Alleles of one gene segregate; they do not assort independently of each other."
+    },
+    {
+     "id": "D",
+     "text": "show incomplete dominance",
+     "whyWrong": "Dominance does not decide assortment."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What did Morgan find about genes on one chromosome?"
+   ],
+   "solution": "Genes on different chromosomes assort independently; linked genes do not.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.INH.MENDEL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In snapdragon, red (RR) × white (rr) gives pink (Rr) F₁. The F₂ phenotypic ratio is",
+   "options": [
+    {
+     "id": "A",
+     "text": "1 red : 2 pink : 1 white"
+    },
+    {
+     "id": "B",
+     "text": "3 red : 1 white",
+     "whyWrong": "With incomplete dominance the heterozygote looks different.",
+     "misconception": "BIO.INH.M.CODOM_INCOMPLETE"
+    },
+    {
+     "id": "C",
+     "text": "9 : 3 : 3 : 1",
+     "whyWrong": "Only one gene is involved.",
+     "misconception": "BIO.INH.M.RATIO"
+    },
+    {
+     "id": "D",
+     "text": "all pink",
+     "whyWrong": "F₂ re-forms the red and white types.",
+     "misconception": "BIO.INH.M.CODOM_INCOMPLETE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Each genotype has its own phenotype."
+   ],
+   "solution": "With incomplete dominance, phenotype and genotype ratios are both 1 : 2 : 1.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.INH.DEVIATIONS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The AB blood group is an example of",
+   "options": [
+    {
+     "id": "A",
+     "text": "co-dominance"
+    },
+    {
+     "id": "B",
+     "text": "incomplete dominance",
+     "whyWrong": "A and B antigens are both fully expressed, not blended.",
+     "misconception": "BIO.INH.M.CODOM_INCOMPLETE"
+    },
+    {
+     "id": "C",
+     "text": "pleiotropy",
+     "whyWrong": "Pleiotropy is one gene with several effects."
+    },
+    {
+     "id": "D",
+     "text": "polygenic inheritance",
+     "whyWrong": "ABO is controlled by a single gene."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Both antigens appear on the red cells."
+   ],
+   "solution": "Iᴬ and Iᴮ are both expressed in Iᴬ Iᴮ: co-dominance.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.INH.DEVIATIONS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The ABO blood group system in humans has",
+   "options": [
+    {
+     "id": "A",
+     "text": "three alleles, six genotypes and four phenotypes"
+    },
+    {
+     "id": "B",
+     "text": "two alleles, three genotypes and four phenotypes",
+     "whyWrong": "There are three alleles: Iᴬ, Iᴮ and i."
+    },
+    {
+     "id": "C",
+     "text": "three alleles, four genotypes and six phenotypes",
+     "whyWrong": "The numbers are swapped."
+    },
+    {
+     "id": "D",
+     "text": "four alleles, six genotypes and four phenotypes",
+     "whyWrong": "There are three alleles."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Count the combinations of Iᴬ, Iᴮ and i."
+   ],
+   "solution": "Three alleles give six genotypes (IᴬIᴬ, Iᴬi, IᴮIᴮ, Iᴮi, IᴬIᴮ, ii) and four phenotypes (A, B, AB, O).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.INH.DEVIATIONS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Human skin colour is an example of",
+   "options": [
+    {
+     "id": "A",
+     "text": "polygenic inheritance"
+    },
+    {
+     "id": "B",
+     "text": "multiple allelism",
+     "whyWrong": "Skin colour is controlled by several genes, not by many alleles of one gene."
+    },
+    {
+     "id": "C",
+     "text": "co-dominance",
+     "whyWrong": "Skin colour shows a continuous range."
+    },
+    {
+     "id": "D",
+     "text": "pleiotropy",
+     "whyWrong": "Pleiotropy is one gene, many effects."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A continuous range of shades."
+   ],
+   "solution": "Several genes add their effects, giving a continuous range of skin colour.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.INH.DEVIATIONS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In birds, the female is",
+   "options": [
+    {
+     "id": "A",
+     "text": "heterogametic, ZW"
+    },
+    {
+     "id": "B",
+     "text": "homogametic, ZZ",
+     "whyWrong": "ZZ is the male.",
+     "misconception": "BIO.INH.M.SEX_SYSTEM"
+    },
+    {
+     "id": "C",
+     "text": "heterogametic, XY",
+     "whyWrong": "Birds use the ZW system.",
+     "misconception": "BIO.INH.M.SEX_SYSTEM"
+    },
+    {
+     "id": "D",
+     "text": "haploid",
+     "whyWrong": "Haploid males occur in honeybees.",
+     "misconception": "BIO.INH.M.SEX_SYSTEM"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The opposite of humans."
+   ],
+   "solution": "In birds females are ZW (heterogametic) and males ZZ.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.INH.LINKAGE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In grasshoppers, sex is determined by",
+   "options": [
+    {
+     "id": "A",
+     "text": "the XO mechanism, the male having only one X chromosome"
+    },
+    {
+     "id": "B",
+     "text": "the ZW mechanism",
+     "whyWrong": "ZW is the bird system.",
+     "misconception": "BIO.INH.M.SEX_SYSTEM"
+    },
+    {
+     "id": "C",
+     "text": "haplodiploidy",
+     "whyWrong": "Haplodiploidy is seen in honeybees.",
+     "misconception": "BIO.INH.M.SEX_SYSTEM"
+    },
+    {
+     "id": "D",
+     "text": "the XY mechanism with a heterogametic female",
+     "whyWrong": "In XY systems the male is heterogametic.",
+     "misconception": "BIO.INH.M.SEX_SYSTEM"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "One sex lacks a partner chromosome."
+   ],
+   "solution": "Grasshoppers have the XO type: males are XO, females XX.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.INH.LINKAGE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Two genes on the same chromosome are very close to each other. They will show",
+   "options": [
+    {
+     "id": "A",
+     "text": "very little recombination"
+    },
+    {
+     "id": "B",
+     "text": "a lot of recombination",
+     "whyWrong": "Distant genes recombine more often."
+    },
+    {
+     "id": "C",
+     "text": "independent assortment",
+     "whyWrong": "Linked genes do not assort independently."
+    },
+    {
+     "id": "D",
+     "text": "co-dominance",
+     "whyWrong": "Co-dominance concerns alleles of one gene."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Morgan's white-eye and yellow-body genes."
+   ],
+   "solution": "Tightly linked genes are rarely separated by crossing over.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.INH.LINKAGE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A haemophilic man marries a woman who is not a carrier. Their sons will be",
+   "options": [
+    {
+     "id": "A",
+     "text": "all normal"
+    },
+    {
+     "id": "B",
+     "text": "all haemophilic",
+     "whyWrong": "Sons get their X from the mother, who is normal.",
+     "misconception": "BIO.INH.M.SEX_LINKED"
+    },
+    {
+     "id": "C",
+     "text": "half haemophilic",
+     "whyWrong": "That would need a carrier mother.",
+     "misconception": "BIO.INH.M.SEX_LINKED"
+    },
+    {
+     "id": "D",
+     "text": "carriers",
+     "whyWrong": "Males cannot be carriers of an X-linked trait; they either have it or not.",
+     "misconception": "BIO.INH.M.SEX_LINKED"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Where does a son's X come from?"
+   ],
+   "solution": "Sons inherit the father's Y and the mother's (normal) X, so all sons are normal; all daughters are carriers.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "BIO.INH.DISORDERS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A carrier woman for colour blindness marries a man with normal vision. The probability that a son will be colour-blind is",
+   "options": [
+    {
+     "id": "A",
+     "text": "1/2"
+    },
+    {
+     "id": "B",
+     "text": "1/4",
+     "whyWrong": "1/4 is the chance for any child; for a son it is 1/2.",
+     "misconception": "BIO.INH.M.SEX_LINKED"
+    },
+    {
+     "id": "C",
+     "text": "0",
+     "whyWrong": "Sons can receive her affected X.",
+     "misconception": "BIO.INH.M.SEX_LINKED"
+    },
+    {
+     "id": "D",
+     "text": "1",
+     "whyWrong": "She has one normal X too.",
+     "misconception": "BIO.INH.M.SEX_LINKED"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The son gets one of her two X chromosomes."
+   ],
+   "solution": "Each son receives one of her X chromosomes; half carry the allele.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "BIO.INH.DISORDERS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In sickle-cell anaemia, the change in the β-globin chain is",
+   "options": [
+    {
+     "id": "A",
+     "text": "valine in place of glutamic acid at the sixth position"
+    },
+    {
+     "id": "B",
+     "text": "glutamic acid in place of valine at the sixth position",
+     "whyWrong": "The swap is the other way round."
+    },
+    {
+     "id": "C",
+     "text": "a missing chain of α-globin",
+     "whyWrong": "That relates to α-thalassaemia."
+    },
+    {
+     "id": "D",
+     "text": "an extra chromosome 11",
+     "whyWrong": "It is a point mutation, not a chromosomal change."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "GAG becomes GUG."
+   ],
+   "solution": "A single base change (GAG → GUG) puts valine in place of glutamic acid at position 6.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.INH.DISORDERS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Klinefelter's syndrome has the karyotype",
+   "options": [
+    {
+     "id": "A",
+     "text": "47, XXY"
+    },
+    {
+     "id": "B",
+     "text": "45, XO",
+     "whyWrong": "That is Turner's syndrome."
+    },
+    {
+     "id": "C",
+     "text": "47, trisomy 21",
+     "whyWrong": "That is Down's syndrome."
+    },
+    {
+     "id": "D",
+     "text": "46, XY",
+     "whyWrong": "That is a normal male."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "An extra X in a male."
+   ],
+   "solution": "Klinefelter's syndrome: 47, XXY.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.INH.DISORDERS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-016",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Phenylketonuria is an example of",
+   "options": [
+    {
+     "id": "A",
+     "text": "an autosomal recessive disorder that also shows pleiotropy"
+    },
+    {
+     "id": "B",
+     "text": "an X-linked dominant disorder",
+     "whyWrong": "It is autosomal recessive."
+    },
+    {
+     "id": "C",
+     "text": "a chromosomal disorder",
+     "whyWrong": "It is caused by a single gene."
+    },
+    {
+     "id": "D",
+     "text": "co-dominance",
+     "whyWrong": "It is a recessive disorder."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Missing enzyme for phenylalanine."
+   ],
+   "solution": "PKU is autosomal recessive; one mutant gene causes several effects (pleiotropy).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.INH.DISORDERS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "inh-017",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In humans, the sex of the child is decided by",
+   "options": [
+    {
+     "id": "A",
+     "text": "whether the sperm carries an X or a Y chromosome"
+    },
+    {
+     "id": "B",
+     "text": "the ovum, which carries X or Y",
+     "whyWrong": "Every ovum carries an X."
+    },
+    {
+     "id": "C",
+     "text": "the mother's age",
+     "whyWrong": "Sex depends on the sperm's sex chromosome."
+    },
+    {
+     "id": "D",
+     "text": "the number of autosomes",
+     "whyWrong": "Autosomes do not decide sex."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Which parent makes two kinds of gametes?"
+   ],
+   "solution": "Males produce X and Y sperms in equal numbers; the sperm decides the child's sex.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.INH.LINKAGE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

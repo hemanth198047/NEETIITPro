@@ -1,0 +1,194 @@
+# Biomolecules (NCERT Class 11, chapter 9). NCERT-line revision and a checked question bank.
+
+=== LEARN learn-bio-biomolecules | BIO.C.BIOMOLECULES | Biomolecules: NCERT revision with every line that gets asked | BIOLOGY
+## start | How to revise this chapter | quick,standard,deep
+p: Learn the building block and the bond for each class: sugars join by glycosidic bonds, amino acids by peptide bonds, nucleotides by phosphodiester bonds, and fatty acids attach to glycerol by ester bonds. Then learn enzymes as a story: how they lower activation energy, what changes their speed, and how they are classified.
+
+## molecules | Building blocks | quick,standard,deep
+list: Chemical analysis: tissue ground in trichloroacetic acid gives an acid-soluble fraction (small molecules) and an acid-insoluble fraction (macromolecules: proteins, nucleic acids, polysaccharides, and lipids). ;; Lipids are not polymers (molecular mass under 800 Da); they are in the acid-insoluble fraction because membranes break into water-insoluble vesicles. ;; Amino acids: an amino group, a carboxyl group, a hydrogen and an R group on the α-carbon; glycine has R = H, alanine R = CH₃. ;; Amino acids are zwitterions; their structure changes with pH. ;; Fatty acids can be saturated (no double bonds) or unsaturated; lecithin is a phospholipid. ;; Nitrogen bases: adenine and guanine are purines; cytosine, uracil and thymine are pyrimidines. ;; Nucleoside = base + sugar; nucleotide = nucleoside + phosphate. ;; Cellulose (unbranched) holds no iodine; starch forms helices that hold iodine (blue colour). Glycogen is animal starch. Chitin is a complex polysaccharide of the insect exoskeleton.
+mistake: Calling lipids polymers. :: They are small molecules that only appear in the macromolecular fraction because membranes form vesicles.
+
+## proteins | Proteins | quick,standard,deep
+list: Primary structure: the sequence of amino acids, from the N-terminal to the C-terminal end. ;; Secondary structure: the chain folds, for example into a right-handed α-helix. ;; Tertiary structure: the whole chain folds into a 3-D shape, needed for biological activity. ;; Quaternary structure: several subunits together; adult haemoglobin has 2 α and 2 β chains. ;; RuBisCO is the most abundant protein in the biosphere; collagen is the most abundant protein in animals.
+check: How many subunits does adult human haemoglobin have? :: Four: two α and two β.
+
+## enzymes | Enzymes | quick,standard,deep
+list: Almost all enzymes are proteins; some nucleic acids act as enzymes (ribozymes). ;; Enzymes lower the activation energy; they do not change the equilibrium. ;; The enzyme–substrate complex is short-lived. ;; Rate rises with temperature and pH up to an optimum; high temperature denatures enzymes; low temperature only inactivates them. ;; With rising substrate concentration the rate levels off at Vmax; Km is the substrate concentration at half Vmax. ;; Competitive inhibitor: resembles the substrate (malonate inhibits succinic dehydrogenase). ;; Six classes: oxidoreductases/dehydrogenases, transferases, hydrolases, lyases, isomerases, ligases. ;; Cofactors: prosthetic groups are tightly bound (haem in peroxidase and catalase); coenzymes are loosely bound (NAD, NADP, often from vitamins); metal ions such as zinc for carboxypeptidase. ;; Apoenzyme + cofactor = holoenzyme.
+mistake: Thinking enzymes shift the equilibrium. :: They only speed up reaching it, by lowering activation energy.
+
+card: Bond joining amino acids :: peptide bond
+card: Bond joining monosaccharides :: glycosidic bond
+card: Bond joining nucleotides :: phosphodiester bond
+card: Purines :: adenine and guanine
+card: Pyrimidines :: cytosine, thymine, uracil
+card: Most abundant protein in the biosphere :: RuBisCO
+card: Most abundant protein in animals :: collagen
+card: Competitive inhibition example :: malonate inhibits succinic dehydrogenase
+card: Prosthetic group of peroxidase and catalase :: haem
+card: Zinc is a cofactor for :: carboxypeptidase
+card: Apoenzyme + cofactor :: holoenzyme
+card: Km :: substrate concentration at half the maximum velocity
+
+=== BANK BIO.C.BIOMOLECULES | learn-bio-biomolecules
+
+--- Q bm-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BM.MACRO | diag
+stem: Lipids are found in the acid-insoluble fraction of a tissue extract because
+*A: membranes break up into vesicles that are not water-soluble
+B: they are large polymers :: Lipids are not polymers; their molecular mass is under 800 Da. :: BIO.BM.M.LIPID_POLYMER
+C: they have molecular masses above 10,000 Da :: Lipids are small molecules. :: BIO.BM.M.LIPID_POLYMER
+D: they are bound covalently to proteins :: The reason is the vesicles formed by membranes. :: BIO.BM.M.LIPID_POLYMER
+hint: Where are lipids found in a cell?
+solution: Lipids are small molecules, but cell membranes break into water-insoluble vesicles during grinding, so they appear with the macromolecules.
+
+--- Q bm-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BM.MACRO | diag
+stem: Which of these is a purine?
+*A: guanine
+B: cytosine :: Cytosine is a pyrimidine.
+C: thymine :: Thymine is a pyrimidine.
+D: uracil :: Uracil is a pyrimidine.
+hint: Two purines: A and G.
+solution: Adenine and guanine are purines; cytosine, thymine and uracil are pyrimidines.
+
+--- Q bm-003 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BM.MACRO
+stem: A nucleotide consists of
+*A: a nitrogen base, a pentose sugar and a phosphate
+B: a nitrogen base and a pentose sugar only :: That is a nucleoside.
+C: a nitrogen base and a phosphate only :: A sugar is always present.
+D: an amino acid and a sugar :: Amino acids are not part of nucleotides.
+hint: Nucleoside + phosphate.
+solution: Nucleotide = base + sugar + phosphate; nucleoside = base + sugar.
+
+--- Q bm-004 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BM.MACRO
+stem: The simplest amino acid, in which the R group is a hydrogen atom, is
+*A: glycine
+B: alanine :: Alanine has R = CH₃.
+C: serine :: Serine has R = CH₂OH.
+D: lysine :: Lysine has a long basic R group.
+hint: The smallest one.
+solution: In glycine R is H.
+
+--- Q bm-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BM.MACRO
+stem: Starch gives a blue colour with iodine but cellulose does not, because
+*A: starch forms helical secondary structures that hold iodine; cellulose is unbranched and cannot
+B: cellulose is made of amino acids :: Cellulose is a polymer of glucose.
+C: starch is a protein :: Starch is a polysaccharide.
+D: cellulose dissolves in iodine solution :: Cellulose is insoluble; it simply cannot hold iodine.
+hint: Think of the shape of the chains.
+solution: Starch forms helices that trap I₂; cellulose, a straight unbranched polymer, cannot.
+
+--- Q bm-006 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BM.MACRO
+stem: The exoskeleton of arthropods contains the complex polysaccharide
+*A: chitin
+B: cellulose :: Cellulose forms plant cell walls.
+C: glycogen :: Glycogen is a storage polysaccharide in animals.
+D: inulin :: Inulin is a polymer of fructose.
+hint: Also found in fungal cell walls.
+solution: Chitin is a complex polysaccharide found in the exoskeletons of arthropods.
+
+--- Q bm-007 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BM.PROTEIN | diag
+stem: The most abundant protein in the whole biosphere is
+*A: RuBisCO
+B: collagen :: Collagen is the most abundant protein in animals.
+C: haemoglobin :: Haemoglobin is abundant only in blood.
+D: insulin :: Insulin is a small hormone made in small amounts.
+hint: It fixes carbon dioxide in plants.
+solution: RuBisCO, the CO₂-fixing enzyme, is the most abundant protein in the biosphere.
+
+--- Q bm-008 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BM.PROTEIN | diag
+stem: Adult human haemoglobin is made of
+*A: two α and two β subunits
+B: four α subunits :: It has two kinds of chain.
+C: one α and one β subunit :: It has four subunits.
+D: two α and two γ subunits :: γ chains are in fetal haemoglobin.
+hint: Quaternary structure.
+solution: Adult haemoglobin has four subunits: 2 α and 2 β.
+
+--- Q bm-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BM.PROTEIN
+stem: The sequence of amino acids in a protein is called its
+*A: primary structure
+B: secondary structure :: Secondary structure is the folding into helices or sheets.
+C: tertiary structure :: Tertiary structure is the overall 3-D folding.
+D: quaternary structure :: Quaternary structure is the arrangement of subunits.
+hint: The first level.
+solution: The primary structure is the order of amino acids, starting at the N-terminal amino acid.
+
+--- Q bm-010 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BM.ENZYME | diag
+stem: Enzymes speed up reactions by
+*A: lowering the activation energy
+B: raising the activation energy :: Raising it would slow the reaction.
+C: shifting the equilibrium towards the products :: Enzymes do not change the equilibrium.
+D: supplying energy to the substrate :: They lower the barrier; they do not add energy.
+hint: Think of the energy hill.
+solution: Enzymes lower the activation energy, so the reaction reaches equilibrium faster.
+
+--- Q bm-011 | SINGLE | d2 | 40s | APPLY | skills: BIO.BM.ENZYME | diag
+stem: Malonate inhibits succinic dehydrogenase because it
+*A: closely resembles succinate and competes for the active site
+B: destroys the enzyme permanently :: It binds reversibly. :: BIO.BM.M.INHIBITION
+C: binds at a site away from the active site :: It competes at the active site itself. :: BIO.BM.M.INHIBITION
+D: changes the pH of the cell :: The effect is on the enzyme's active site. :: BIO.BM.M.INHIBITION
+hint: Compare the structures of malonate and succinate.
+solution: Malonate is a competitive inhibitor: it resembles succinate and occupies the active site.
+
+--- Q bm-012 | SINGLE | d2 | 40s | APPLY | skills: BIO.BM.ENZYME | diag
+stem: Enzymes that catalyse the hydrolysis of ester, ether, peptide and glycosidic bonds belong to the class
+*A: hydrolases
+B: transferases :: Transferases move a group from one substrate to another. :: BIO.BM.M.ENZYME_CLASS
+C: lyases :: Lyases remove groups by means other than hydrolysis, leaving double bonds. :: BIO.BM.M.ENZYME_CLASS
+D: ligases :: Ligases join two compounds. :: BIO.BM.M.ENZYME_CLASS
+hint: The name tells you the reaction.
+solution: Hydrolases break bonds by adding water.
+
+--- Q bm-013 | SINGLE | d2 | 40s | APPLY | skills: BIO.BM.ENZYME
+stem: Enzymes that join two compounds together, for example by C–O, C–S or C–N bonds, are
+*A: ligases
+B: lyases :: Lyases remove groups to form double bonds. :: BIO.BM.M.ENZYME_CLASS
+C: isomerases :: Isomerases interconvert isomers. :: BIO.BM.M.ENZYME_CLASS
+D: oxidoreductases :: Oxidoreductases catalyse redox reactions. :: BIO.BM.M.ENZYME_CLASS
+hint: Ligare means to bind.
+solution: Ligases catalyse the linking together of two compounds.
+
+--- Q bm-014 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BM.ENZYME
+stem: Haem is the prosthetic group of the enzymes
+*A: peroxidase and catalase
+B: carboxypeptidase :: Carboxypeptidase needs zinc as a cofactor.
+C: amylase :: Amylase has no haem.
+D: RuBisCO :: RuBisCO has no haem group.
+hint: Both break down hydrogen peroxide.
+solution: Haem is the prosthetic group of peroxidase and catalase.
+
+--- Q bm-015 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BM.ENZYME
+stem: An enzyme kept at a very low temperature
+*A: becomes temporarily inactive but recovers when warmed
+B: is permanently denatured :: High temperature denatures enzymes; low temperature only inactivates them.
+C: works faster than at the optimum :: Activity is lower below the optimum.
+D: changes into a different enzyme :: Its structure is preserved.
+hint: Compare low and high temperature.
+solution: Low temperature preserves the enzyme in an inactive state; high temperature destroys it.
+
+--- Q bm-016 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BM.ENZYME
+stem: The coenzymes NAD and NADP contain the vitamin
+*A: niacin
+B: riboflavin :: Riboflavin is part of FAD and FMN.
+C: thiamine :: Thiamine is part of thiamine pyrophosphate.
+D: vitamin C :: Vitamin C is not part of these coenzymes.
+hint: Nicotinamide adenine dinucleotide.
+solution: NAD and NADP contain niacin (nicotinic acid).
+
+--- Q bm-017 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.BM.ENZYME
+stem: An enzyme without its cofactor is called
+*A: an apoenzyme
+B: a holoenzyme :: The holoenzyme is the complete enzyme with its cofactor.
+C: a coenzyme :: A coenzyme is a kind of cofactor.
+D: a ribozyme :: A ribozyme is an RNA that acts as an enzyme.
+hint: Apo means apart.
+solution: Apoenzyme (protein part) + cofactor = holoenzyme.
+
+--- Q bm-018 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BM.ENZYME
+stem: Km of an enzyme is the substrate concentration at which
+*A: the reaction rate is half its maximum value
+B: the reaction rate is at its maximum :: The maximum rate is Vmax.
+C: the enzyme is fully denatured :: Km has nothing to do with denaturation.
+D: no product forms :: Km is defined by the reaction rate.
+hint: Michaelis constant.
+solution: Km is the substrate concentration giving half of Vmax.

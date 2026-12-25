@@ -43,8 +43,8 @@ class LearningEngineIT {
     assertEquals(404, call("GET", "/api/v1/gaps/check/NO.SUCH.CONCEPT", s, null).status());
     var chapters = call("GET", "/api/v1/gaps/chapters", s, null).body().get("chapters");
     assertEquals("PHY.U.MFP", chapters.get(0).get("concept").asText(), "foundations first: " + chapters);
-    boolean kin = false; for (JsonNode ch : chapters) kin |= ch.get("concept").asText().equals("PHY.U.KINEMATICS");
-    assertTrue(kin);
+    boolean kin = false, bio = false; for (JsonNode ch : chapters) { kin |= ch.get("concept").asText().equals("PHY.U.KINEMATICS"); bio |= ch.get("concept").asText().equals("BIO.C.CELL"); }
+    assertTrue(kin && bio, "physics and biology chapters both have checks: " + chapters);
     assertEquals(403, call("GET", "/api/v1/gaps/check/PHY.U.KINEMATICS", "parent@demo.neetiitpro.local", null).status());
   }
 

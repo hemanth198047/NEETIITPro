@@ -1,0 +1,643 @@
+{
+ "lesson": {
+  "id": "learn-bio-excretion",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.EXCRETION",
+  "title": "Excretion: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Filter everything, take back what you need",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The kidney filters a huge volume of plasma (about 180 L a day) and then takes back almost all of it: about 1.5 L leaves as urine. Learn which part of the nephron takes back what, and which hormone adjusts it."
+      }
+     ]
+    },
+    {
+     "id": "nephron",
+     "title": "Kidney and nephron",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Ammonotelic (most bony fish, aquatic amphibians), ureotelic (mammals, terrestrial amphibians, marine fish), uricotelic (reptiles, birds, insects, land snails).",
+        "Excretory structures: protonephridia/flame cells (flatworms), nephridia (earthworm), Malpighian tubules (insects), antennal or green glands (prawn).",
+        "Each kidney has about one million nephrons.",
+        "A nephron: glomerulus + Bowman's capsule (Malpighian body), proximal convoluted tubule, Henle's loop, distal convoluted tubule, collecting duct.",
+        "Cortical nephrons have short loops; juxtamedullary nephrons have long loops.",
+        "GFR is about 125 mL per minute (180 L a day).",
+        "PCT reabsorbs nearly all nutrients and 70–80% of electrolytes and water.",
+        "Descending limb of Henle's loop: permeable to water, almost impermeable to electrolytes. Ascending limb: impermeable to water, transports electrolytes.",
+        "DCT and collecting duct: conditional reabsorption of Na⁺ and water; secretion of H⁺, K⁺ and NH₃ keeps the pH and ion balance."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Saying the ascending limb reabsorbs water.",
+       "fix": "It is impermeable to water; the descending limb takes back water."
+      }
+     ]
+    },
+    {
+     "id": "regulation",
+     "title": "Counter-current and hormones",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "The counter-current mechanism (Henle's loop and vasa recta) builds an osmotic gradient from 300 mOsmol/L in the cortex to about 1200 mOsmol/L in the inner medulla, using NaCl and urea.",
+        "ADH (vasopressin) from the posterior pituitary makes the DCT and collecting duct reabsorb more water; too little causes diabetes insipidus.",
+        "Fall in GFR activates JG cells to release renin: angiotensinogen → angiotensin I → angiotensin II, which raises blood pressure and stimulates aldosterone from the adrenal cortex (Na⁺ and water reabsorption). This is the RAAS.",
+        "ANF (atrial natriuretic factor) from the heart dilates vessels and lowers blood pressure, opposing RAAS.",
+        "Micturition is a reflex; an adult excretes 1–1.5 L of urine a day, with about 25–30 g of urea.",
+        "Other organs: lungs (CO₂), liver (bilirubin, cholesterol), skin (sweat, sebum).",
+        "Disorders: uraemia (urea builds up; treated by haemodialysis), renal calculi (kidney stones), glomerulonephritis."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking ADH removes more water.",
+       "fix": "ADH saves water: it makes the tubules reabsorb more, so urine is concentrated."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Ureotelic animals",
+     "back": "mammals, terrestrial amphibians, marine fish"
+    },
+    {
+     "front": "Uricotelic animals",
+     "back": "reptiles, birds, insects, land snails"
+    },
+    {
+     "front": "Excretory organs of insects",
+     "back": "Malpighian tubules"
+    },
+    {
+     "front": "GFR",
+     "back": "about 125 mL/min (180 L a day)"
+    },
+    {
+     "front": "Reabsorbs most of the filtrate",
+     "back": "PCT"
+    },
+    {
+     "front": "Descending limb of Henle's loop",
+     "back": "permeable to water only"
+    },
+    {
+     "front": "Ascending limb",
+     "back": "impermeable to water; reabsorbs electrolytes"
+    },
+    {
+     "front": "Medullary osmolarity",
+     "back": "up to about 1200 mOsmol/L"
+    },
+    {
+     "front": "ADH deficiency",
+     "back": "diabetes insipidus"
+    },
+    {
+     "front": "Renin is released by",
+     "back": "juxtaglomerular (JG) cells"
+    },
+    {
+     "front": "Heart hormone opposing RAAS",
+     "back": "ANF"
+    },
+    {
+     "front": "Treatment for uraemia",
+     "back": "haemodialysis"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "ex-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Birds and reptiles excrete nitrogen mainly as",
+   "options": [
+    {
+     "id": "A",
+     "text": "uric acid"
+    },
+    {
+     "id": "B",
+     "text": "urea",
+     "whyWrong": "Urea is excreted by mammals."
+    },
+    {
+     "id": "C",
+     "text": "ammonia",
+     "whyWrong": "Ammonia is excreted by most bony fish."
+    },
+    {
+     "id": "D",
+     "text": "creatinine",
+     "whyWrong": "Creatinine is a minor excretory product."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "They save water."
+   ],
+   "solution": "Reptiles, birds, insects and land snails are uricotelic.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.EX.NEPHRON"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ex-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Malpighian tubules are the excretory organs of",
+   "options": [
+    {
+     "id": "A",
+     "text": "insects such as cockroaches"
+    },
+    {
+     "id": "B",
+     "text": "earthworms",
+     "whyWrong": "Earthworms have nephridia."
+    },
+    {
+     "id": "C",
+     "text": "flatworms",
+     "whyWrong": "Flatworms have flame cells."
+    },
+    {
+     "id": "D",
+     "text": "prawns",
+     "whyWrong": "Prawns have antennal (green) glands."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A Malpighian body is different; this is a tubule."
+   ],
+   "solution": "Most insects, including cockroaches, have Malpighian tubules.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.EX.NEPHRON"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ex-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The part of the nephron that reabsorbs nearly all nutrients and 70–80% of electrolytes and water is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "proximal convoluted tubule"
+    },
+    {
+     "id": "B",
+     "text": "ascending limb of Henle's loop",
+     "whyWrong": "It is impermeable to water.",
+     "misconception": "BIO.EX.M.SEGMENT"
+    },
+    {
+     "id": "C",
+     "text": "distal convoluted tubule",
+     "whyWrong": "The DCT does conditional reabsorption.",
+     "misconception": "BIO.EX.M.SEGMENT"
+    },
+    {
+     "id": "D",
+     "text": "collecting duct",
+     "whyWrong": "The collecting duct adjusts water under ADH.",
+     "misconception": "BIO.EX.M.SEGMENT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The first tubule after Bowman's capsule."
+   ],
+   "solution": "The PCT, with its brush-border epithelium, does most reabsorption.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.EX.NEPHRON"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ex-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The descending limb of Henle's loop is",
+   "options": [
+    {
+     "id": "A",
+     "text": "permeable to water but almost impermeable to electrolytes"
+    },
+    {
+     "id": "B",
+     "text": "impermeable to water but permeable to electrolytes",
+     "whyWrong": "That describes the ascending limb.",
+     "misconception": "BIO.EX.M.SEGMENT"
+    },
+    {
+     "id": "C",
+     "text": "impermeable to both",
+     "whyWrong": "Water leaves the descending limb.",
+     "misconception": "BIO.EX.M.SEGMENT"
+    },
+    {
+     "id": "D",
+     "text": "the main site of glucose reabsorption",
+     "whyWrong": "Glucose is reabsorbed in the PCT.",
+     "misconception": "BIO.EX.M.SEGMENT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The filtrate becomes concentrated as it descends."
+   ],
+   "solution": "The descending limb lets water out; the ascending limb moves electrolytes but not water.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.EX.NEPHRON"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ex-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The glomerular filtration rate of a healthy person is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "125 mL per minute"
+    },
+    {
+     "id": "B",
+     "text": "1.5 L per minute",
+     "whyWrong": "1.5 L is the daily urine output."
+    },
+    {
+     "id": "C",
+     "text": "180 mL per minute",
+     "whyWrong": "180 L is the daily filtrate."
+    },
+    {
+     "id": "D",
+     "text": "12.5 mL per minute",
+     "whyWrong": "The figure is ten times larger."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "About 180 litres a day."
+   ],
+   "solution": "GFR ≈ 125 mL/min, which is about 180 L per day.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.EX.NEPHRON"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ex-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A fall in glomerular blood flow activates the juxtaglomerular cells to release",
+   "options": [
+    {
+     "id": "A",
+     "text": "renin"
+    },
+    {
+     "id": "B",
+     "text": "ADH",
+     "whyWrong": "ADH comes from the posterior pituitary.",
+     "misconception": "BIO.EX.M.HORMONE"
+    },
+    {
+     "id": "C",
+     "text": "ANF",
+     "whyWrong": "ANF comes from the atria of the heart.",
+     "misconception": "BIO.EX.M.HORMONE"
+    },
+    {
+     "id": "D",
+     "text": "aldosterone",
+     "whyWrong": "Aldosterone comes from the adrenal cortex, later in the pathway.",
+     "misconception": "BIO.EX.M.HORMONE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The first step of RAAS."
+   ],
+   "solution": "JG cells release renin, which leads to angiotensin II and aldosterone.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.EX.REGULATION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ex-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "ADH (vasopressin) acts on the kidney by",
+   "options": [
+    {
+     "id": "A",
+     "text": "increasing water reabsorption from the DCT and collecting duct"
+    },
+    {
+     "id": "B",
+     "text": "decreasing water reabsorption",
+     "whyWrong": "ADH saves water, making urine concentrated.",
+     "misconception": "BIO.EX.M.HORMONE"
+    },
+    {
+     "id": "C",
+     "text": "increasing Na⁺ secretion",
+     "whyWrong": "Aldosterone governs Na⁺ reabsorption.",
+     "misconception": "BIO.EX.M.HORMONE"
+    },
+    {
+     "id": "D",
+     "text": "raising the GFR directly",
+     "whyWrong": "Angiotensin II raises GFR; ADH acts on the tubules.",
+     "misconception": "BIO.EX.M.HORMONE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Antidiuretic means against urine flow."
+   ],
+   "solution": "ADH increases water reabsorption, preventing diuresis.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.EX.REGULATION"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ex-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A deficiency of ADH causes",
+   "options": [
+    {
+     "id": "A",
+     "text": "diabetes insipidus"
+    },
+    {
+     "id": "B",
+     "text": "diabetes mellitus",
+     "whyWrong": "That is due to a lack of insulin.",
+     "misconception": "BIO.EX.M.HORMONE"
+    },
+    {
+     "id": "C",
+     "text": "uraemia",
+     "whyWrong": "Uraemia is the accumulation of urea in blood."
+    },
+    {
+     "id": "D",
+     "text": "glomerulonephritis",
+     "whyWrong": "That is inflammation of the glomeruli."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Large volumes of dilute urine."
+   ],
+   "solution": "Without ADH the kidney cannot concentrate urine: diabetes insipidus.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.EX.REGULATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ex-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The osmolarity of the interstitial fluid increases from the cortex to the inner medulla, from 300 to about",
+   "options": [
+    {
+     "id": "A",
+     "text": "1200 mOsmol/L"
+    },
+    {
+     "id": "B",
+     "text": "600 mOsmol/L",
+     "whyWrong": "The gradient goes higher."
+    },
+    {
+     "id": "C",
+     "text": "300 mOsmol/L",
+     "whyWrong": "That is the cortical value."
+    },
+    {
+     "id": "D",
+     "text": "3000 mOsmol/L",
+     "whyWrong": "The NCERT figure is 1200."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Four times the cortical value."
+   ],
+   "solution": "The counter-current mechanism builds a gradient from 300 to about 1200 mOsmol/L.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.EX.REGULATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ex-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Atrial natriuretic factor (ANF)",
+   "options": [
+    {
+     "id": "A",
+     "text": "causes vasodilation and lowers blood pressure, opposing the renin–angiotensin mechanism"
+    },
+    {
+     "id": "B",
+     "text": "raises blood pressure like angiotensin II",
+     "whyWrong": "ANF opposes RAAS.",
+     "misconception": "BIO.EX.M.HORMONE"
+    },
+    {
+     "id": "C",
+     "text": "is secreted by the kidney",
+     "whyWrong": "ANF is secreted by the atrial walls of the heart.",
+     "misconception": "BIO.EX.M.HORMONE"
+    },
+    {
+     "id": "D",
+     "text": "increases aldosterone secretion",
+     "whyWrong": "It acts as a check on RAAS.",
+     "misconception": "BIO.EX.M.HORMONE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It comes from the heart."
+   ],
+   "solution": "ANF from the atria dilates blood vessels and reduces blood pressure.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.EX.REGULATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ex-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In kidney failure, urea is removed from the blood by",
+   "options": [
+    {
+     "id": "A",
+     "text": "haemodialysis"
+    },
+    {
+     "id": "B",
+     "text": "lithotripsy",
+     "whyWrong": "Lithotripsy breaks up kidney stones."
+    },
+    {
+     "id": "C",
+     "text": "angioplasty",
+     "whyWrong": "Angioplasty opens blocked arteries."
+    },
+    {
+     "id": "D",
+     "text": "transfusion",
+     "whyWrong": "Transfusion replaces blood; it does not remove urea."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "An artificial kidney."
+   ],
+   "solution": "Haemodialysis removes urea and other wastes from blood.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.EX.REGULATION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

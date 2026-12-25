@@ -1,0 +1,217 @@
+# Cell: the unit of life (NCERT Class 11, chapter 8). NCERT-line revision and a checked question bank.
+
+=== LEARN learn-bio-cell | BIO.C.CELL | Cell: NCERT revision with every line that gets asked | BIOLOGY
+## start | How to revise this chapter | quick,standard,deep
+p: Biology questions in NEET are built from NCERT lines. For this chapter, learn each organelle as a set of four facts: its membrane (single, double or none), what it contains, what it makes or does, and where it is found. Most wrong answers come from swapping one fact between two organelles.
+
+## prokaryotes | Cell theory and prokaryotic cells | quick,standard,deep
+list: Schleiden (plants, 1838) and Schwann (animals, 1839) proposed cell theory; Rudolf Virchow (1855) added omnis cellula-e cellula: cells arise from pre-existing cells. ;; The largest isolated single cell is the ostrich egg; the smallest cells are mycoplasmas (about 0.3 µm). ;; Prokaryotes (bacteria, blue-green algae, mycoplasma, PPLO) have no nuclear membrane and no membrane-bound organelles. ;; Bacterial envelope: glycocalyx (slime layer or capsule), cell wall, plasma membrane. ;; Mesosomes are infoldings of the plasma membrane that help in wall formation, DNA replication and respiration. ;; Plasmids are small circular DNA outside the genome; they can carry antibiotic resistance. ;; Prokaryotic ribosomes are 70S (50S + 30S); several on one mRNA form a polysome. ;; Gram-positive bacteria keep the Gram stain; Gram-negative do not.
+mistake: Calling ribosomes or mesosomes membrane-bound organelles of prokaryotes. :: Ribosomes have no membrane; mesosomes are folds of the plasma membrane itself.
+
+## membrane | Membrane and wall | quick,standard,deep
+list: Fluid mosaic model: Singer and Nicolson (1972). ;; Human RBC membrane: about 52% protein and 40% lipid. ;; Proteins are peripheral (on the surface) or integral (buried); the quasi-fluid lipid lets proteins move sideways. ;; Passive transport needs no energy (diffusion, osmosis); active transport uses ATP (the Na⁺/K⁺ pump). ;; Plant cell wall: cellulose, hemicellulose, pectins and proteins; algal walls have cellulose, galactans, mannans and calcium carbonate. ;; The middle lamella is mainly calcium pectate and glues neighbouring cells; plasmodesmata connect their cytoplasm.
+
+## organelles | Organelles | quick,standard,deep
+list: Endomembrane system: ER, Golgi, lysosomes and vacuoles (not mitochondria, chloroplasts or peroxisomes). ;; RER carries ribosomes and makes proteins for secretion; SER makes lipids, and steroid hormones in animal cells. ;; Golgi (Camillo Golgi, 1898): cis (forming) face receives from ER; trans (maturing) face releases. It forms glycoproteins and glycolipids. ;; Lysosomes come from the Golgi and contain acid hydrolases (lipases, proteases, carbohydrases), active at acidic pH. ;; Vacuole membrane: tonoplast. In plants the vacuole can take up 90% of the cell. ;; Mitochondria: double membrane, cristae on the inner membrane, matrix with circular DNA, 70S ribosomes and RNA; they divide by fission. ;; Plastids: chloroplasts (thylakoids stacked as grana, stroma lamellae, stroma with 70S ribosomes and DNA), chromoplasts (carotenoids), leucoplasts (amyloplasts: starch; elaioplasts: oils; aleuroplasts: proteins). ;; Ribosomes were seen by George Palade (1953); they are made of RNA and protein, with no membrane. Eukaryotic ribosomes are 80S (60S + 40S).
+mistake: Calling mitochondria part of the endomembrane system. :: Their functions are not coordinated with the ER, Golgi, lysosomes and vacuoles.
+
+## nucleus | Cytoskeleton, cilia, centrosome, nucleus | standard,deep
+list: Cytoskeleton (microtubules, microfilaments, intermediate filaments): support, movement, shape. ;; Cilia and flagella have a 9 + 2 arrangement of microtubules in the axoneme; the basal body has 9 triplets. ;; Centrioles: 9 peripheral triplets of tubulin in a cartwheel arrangement; they form the spindle and basal bodies. ;; Nucleus (Robert Brown, 1831): double nuclear envelope with a perinuclear space and pores; nucleolus is the site of rRNA synthesis. ;; Mature mammalian RBCs and plant sieve tube cells have no nucleus. ;; Centromere position: metacentric (middle), sub-metacentric, acrocentric, telocentric (at the end). ;; A satellite is a small piece of chromosome beyond a secondary constriction. ;; Microbodies (peroxisomes, glyoxysomes) are single-membrane vesicles with enzymes.
+
+card: Cells arise from pre-existing cells :: Rudolf Virchow (omnis cellula-e cellula)
+card: Smallest cells :: Mycoplasmas, about 0.3 µm
+card: Fluid mosaic model :: Singer and Nicolson, 1972
+card: Prokaryotic ribosome :: 70S = 50S + 30S
+card: Eukaryotic cytoplasmic ribosome :: 80S = 60S + 40S
+card: Mesosome :: infolding of the plasma membrane in bacteria (wall formation, DNA replication, respiration)
+card: Endomembrane system :: ER, Golgi, lysosomes, vacuoles
+card: Tonoplast :: the membrane of the vacuole
+card: Site of rRNA synthesis :: nucleolus
+card: Axoneme of cilia :: 9 + 2 microtubules
+card: Centriole and basal body :: 9 peripheral triplets
+card: Middle lamella :: mainly calcium pectate
+card: Amyloplast / elaioplast / aleuroplast :: starch / oils and fats / proteins
+card: Glycoproteins and glycolipids are formed in :: the Golgi apparatus
+card: Steroid hormones are made in :: smooth ER
+
+=== BANK BIO.C.CELL | learn-bio-cell
+
+--- Q cell-001 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CELL.THEORY | diag
+stem: Who explained that new cells arise from pre-existing cells (omnis cellula-e cellula)?
+*A: Rudolf Virchow
+B: Matthias Schleiden :: Schleiden worked on plant cells; he did not explain how new cells form.
+C: Theodore Schwann :: Schwann studied animal cells and proposed the cell theory with Schleiden.
+D: Robert Brown :: Robert Brown discovered the nucleus.
+hint: He modified the cell theory in 1855.
+solution: Rudolf Virchow (1855) gave cell theory its final form: cells divide and new cells come from pre-existing cells.
+
+--- Q cell-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CELL.THEORY | diag
+stem: Which of these is found in a prokaryotic cell?
+*A: 70S ribosomes
+B: a nuclear membrane :: Prokaryotes have no nuclear membrane. :: BIO.CELL.M.MEMBRANE_BOUND
+C: mitochondria :: Prokaryotes have no membrane-bound organelles. :: BIO.CELL.M.MEMBRANE_BOUND
+D: Golgi apparatus :: The Golgi is a eukaryotic, membrane-bound organelle. :: BIO.CELL.M.MEMBRANE_BOUND
+hint: The one structure here that has no membrane.
+solution: Prokaryotes have 70S ribosomes but no nucleus or membrane-bound organelles.
+
+--- Q cell-003 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CELL.THEORY
+stem: Mesosomes in bacteria are
+*A: infoldings of the plasma membrane
+B: membrane-bound respiratory organelles :: They are not separate organelles but folds of the plasma membrane. :: BIO.CELL.M.MEMBRANE_BOUND
+C: extra-chromosomal circular DNA :: That describes plasmids. :: BIO.CELL.M.ORGANELLE_ROLE
+D: clusters of ribosomes on mRNA :: That describes polysomes. :: BIO.CELL.M.ORGANELLE_ROLE
+hint: Think of where they come from.
+solution: Mesosomes are extensions of the plasma membrane into the cell; they help in wall formation, DNA replication and respiration.
+
+--- Q cell-004 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CELL.THEORY
+stem: The smallest known living cells are
+*A: mycoplasmas
+B: bacteria such as E. coli :: Typical bacteria (1–2 µm) are larger than mycoplasmas.
+C: viruses :: Viruses are not cells.
+D: red blood cells :: RBCs (about 7 µm) are far larger.
+hint: About 0.3 µm, with no cell wall.
+solution: Mycoplasmas are the smallest cells, about 0.3 µm.
+
+--- Q cell-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.CELL.THEORY
+stem: Plasmids in bacteria are important because they
+*A: can carry genes such as antibiotic resistance
+B: are the main genetic material of the cell :: The main genome is the large circular chromosome; plasmids are extra. :: BIO.CELL.M.ORGANELLE_ROLE
+C: synthesise proteins :: Ribosomes synthesise proteins. :: BIO.CELL.M.ORGANELLE_ROLE
+D: form the cell wall :: Mesosomes help in wall formation, not plasmids. :: BIO.CELL.M.ORGANELLE_ROLE
+hint: Why are they used to transform bacteria?
+solution: Plasmids give unique traits such as antibiotic resistance and are used as vectors in genetic engineering.
+
+--- Q cell-006 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CELL.MEMBRANE | diag
+stem: The fluid mosaic model of the plasma membrane was proposed by
+*A: Singer and Nicolson
+B: Schleiden and Schwann :: They proposed the cell theory.
+C: Watson and Crick :: They proposed the double helix of DNA.
+D: Robert Hooke :: Hooke first saw cells in cork.
+hint: 1972.
+solution: Singer and Nicolson (1972) proposed the widely accepted fluid mosaic model.
+
+--- Q cell-007 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.CELL.MEMBRANE
+stem: In the human red blood cell membrane, proteins and lipids make up about
+*A: 52% protein and 40% lipid
+B: 40% protein and 52% lipid :: The values are swapped: protein is the larger share.
+C: 90% lipid and 10% protein :: Proteins form over half of the membrane.
+D: equal amounts of protein and lipid :: NCERT gives 52% and 40%.
+hint: A direct NCERT figure.
+solution: The RBC membrane has about 52% protein and 40% lipid.
+
+--- Q cell-008 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CELL.MEMBRANE
+stem: The middle lamella that holds neighbouring plant cells together is mainly made of
+*A: calcium pectate
+B: cellulose :: Cellulose forms the primary wall, not the middle lamella.
+C: lignin :: Lignin strengthens secondary walls.
+D: chitin :: Chitin is found in fungal walls.
+hint: A calcium salt.
+solution: The middle lamella is mainly calcium pectate.
+
+--- Q cell-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.CELL.MEMBRANE
+stem: The sodium–potassium pump in the plasma membrane is an example of
+*A: active transport using ATP
+B: simple diffusion :: Diffusion moves substances down a gradient without energy; the pump works against it.
+C: osmosis :: Osmosis is the diffusion of water.
+D: facilitated diffusion :: Facilitated diffusion needs no energy.
+hint: It moves ions against their concentration gradient.
+solution: The Na⁺/K⁺ pump uses ATP to move ions against their gradients: active transport.
+
+--- Q cell-010 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.CELL.ORGANELLES | diag
+stem: Which of these is NOT part of the endomembrane system?
+*A: mitochondria
+B: Golgi complex :: The Golgi is part of it. :: BIO.CELL.M.ORGANELLE_ROLE
+C: lysosomes :: Lysosomes are part of it. :: BIO.CELL.M.ORGANELLE_ROLE
+D: endoplasmic reticulum :: The ER is part of it. :: BIO.CELL.M.ORGANELLE_ROLE
+hint: Its functions are not coordinated with the ER.
+solution: The endomembrane system is ER, Golgi, lysosomes and vacuoles; mitochondria, chloroplasts and peroxisomes are not included.
+
+--- Q cell-011 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CELL.ORGANELLES | diag
+stem: Steroidal hormones in animal cells are synthesised in the
+*A: smooth endoplasmic reticulum
+B: rough endoplasmic reticulum :: RER makes proteins. :: BIO.CELL.M.ORGANELLE_ROLE
+C: Golgi apparatus :: The Golgi packages and modifies; it forms glycoproteins. :: BIO.CELL.M.ORGANELLE_ROLE
+D: lysosomes :: Lysosomes digest materials. :: BIO.CELL.M.ORGANELLE_ROLE
+hint: Steroids are lipids.
+solution: SER is the main site of lipid synthesis, including steroid hormones.
+
+--- Q cell-012 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CELL.ORGANELLES
+stem: Glycoproteins and glycolipids are formed in the
+*A: Golgi apparatus
+B: rough ER :: RER makes the proteins, but they are glycosylated in the Golgi. :: BIO.CELL.M.ORGANELLE_ROLE
+C: mitochondria :: Mitochondria make ATP. :: BIO.CELL.M.ORGANELLE_ROLE
+D: nucleolus :: The nucleolus makes rRNA. :: BIO.CELL.M.ORGANELLE_ROLE
+hint: The packaging organelle.
+solution: The Golgi apparatus is the site of formation of glycoproteins and glycolipids.
+
+--- Q cell-013 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.CELL.ORGANELLES | diag
+stem: The ribosomes inside mitochondria and chloroplasts are
+*A: 70S
+B: 80S :: 80S ribosomes are in the eukaryotic cytoplasm. :: BIO.CELL.M.RIBOSOME_TYPE
+C: 60S :: 60S is a subunit of 80S ribosomes. :: BIO.CELL.M.RIBOSOME_TYPE
+D: 40S :: 40S is the small subunit of 80S ribosomes. :: BIO.CELL.M.RIBOSOME_TYPE
+hint: These organelles resemble bacteria.
+solution: Mitochondria and chloroplasts have their own DNA and 70S ribosomes.
+
+--- Q cell-014 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.CELL.ORGANELLES
+stem: Lysosomal enzymes are most active at
+*A: acidic pH
+B: alkaline pH :: Lysosomal hydrolases work best in an acidic environment. :: BIO.CELL.M.ORGANELLE_ROLE
+C: neutral pH :: They are acid hydrolases. :: BIO.CELL.M.ORGANELLE_ROLE
+D: any pH equally :: They are optimally active at acidic pH. :: BIO.CELL.M.ORGANELLE_ROLE
+hint: They are called acid hydrolases.
+solution: Lysosomes contain hydrolytic enzymes optimally active at acidic pH.
+
+--- Q cell-015 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CELL.ORGANELLES
+stem: Leucoplasts that store oils and fats are called
+*A: elaioplasts
+B: amyloplasts :: Amyloplasts store starch. :: BIO.CELL.M.ORGANELLE_ROLE
+C: aleuroplasts :: Aleuroplasts store proteins. :: BIO.CELL.M.ORGANELLE_ROLE
+D: chromoplasts :: Chromoplasts contain carotenoid pigments. :: BIO.CELL.M.ORGANELLE_ROLE
+hint: Elaion means oil.
+solution: Elaioplasts store oils and fats.
+
+--- Q cell-016 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.CELL.ORGANELLES
+stem: In a chloroplast, the flat membranous sacs stacked like coins are called
+*A: grana, made of thylakoids
+B: cristae :: Cristae are infoldings of the inner mitochondrial membrane. :: BIO.CELL.M.ORGANELLE_ROLE
+C: cisternae :: Cisternae are the flattened sacs of the Golgi and ER. :: BIO.CELL.M.ORGANELLE_ROLE
+D: stroma lamellae :: Stroma lamellae connect the thylakoids of different grana. :: BIO.CELL.M.ORGANELLE_ROLE
+hint: Each stack is a granum.
+solution: Thylakoids are arranged in stacks called grana.
+
+--- Q cell-017 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CELL.NUCLEUS | diag
+stem: The arrangement of microtubules in the axoneme of a cilium is
+*A: 9 + 2
+B: 9 + 0 :: 9 + 0 is not the axoneme pattern of a motile cilium.
+C: 9 triplets :: 9 peripheral triplets are found in centrioles and basal bodies.
+D: 8 + 2 :: There are nine peripheral doublets.
+hint: Nine doublets around a central pair.
+solution: Nine peripheral doublets and two central singlet microtubules: 9 + 2.
+
+--- Q cell-018 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.CELL.NUCLEUS
+stem: The nucleolus is the site of active synthesis of
+*A: ribosomal RNA
+B: messenger RNA only :: mRNA is made in the nucleoplasm; the nucleolus makes rRNA. :: BIO.CELL.M.ORGANELLE_ROLE
+C: DNA :: DNA replicates on chromatin. :: BIO.CELL.M.ORGANELLE_ROLE
+D: lipids :: Lipids are made in SER. :: BIO.CELL.M.ORGANELLE_ROLE
+hint: It is associated with ribosome formation.
+solution: The nucleolus is the site of rRNA synthesis.
+
+--- Q cell-019 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.CELL.NUCLEUS | diag
+stem: A chromosome with its centromere very close to one end, giving one extremely short arm and one very long arm, is
+*A: acrocentric
+B: metacentric :: Metacentric has the centromere in the middle. :: BIO.CELL.M.CENTROMERE_POSITION
+C: sub-metacentric :: Sub-metacentric has it slightly away from the middle. :: BIO.CELL.M.CENTROMERE_POSITION
+D: telocentric :: Telocentric has it exactly at the tip. :: BIO.CELL.M.CENTROMERE_POSITION
+hint: Close to the end, but not at the tip.
+solution: Acrocentric: centromere near one end, one very short and one very long arm.
+
+--- Q cell-020 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.CELL.NUCLEUS
+stem: Which of these cells lack a nucleus when mature?
+*A: mammalian red blood cells and sieve tube cells
+B: white blood cells and companion cells :: Both have nuclei.
+C: neurons and guard cells :: Both have nuclei.
+D: muscle fibres and root hairs :: Muscle fibres are multinucleate; root hairs have a nucleus.
+hint: One animal and one plant example from NCERT.
+solution: Mature mammalian erythrocytes and the sieve tube cells of vascular plants have no nucleus.

@@ -1,0 +1,446 @@
+{
+ "lesson": {
+  "id": "learn-bio-living-world",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.LIVING_WORLD",
+  "title": "The living world: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "taxonomy",
+     "title": "Life, taxonomy and naming",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Growth and reproduction are not defining features of life (mules, worker bees and crystals are exceptions); metabolism, cellular organisation and consciousness (the ability to sense the environment) are.",
+        "Binomial nomenclature was given by Carolus Linnaeus. Rules: names in Latin, italicised when printed (underlined when handwritten), genus first with a capital letter, then the species epithet with a small letter; the author's name is written after in abbreviated form (Mangifera indica Linn.).",
+        "Taxonomic hierarchy: kingdom → phylum (division for plants) → class → order → family → genus → species.",
+        "Species is the lowest category; as we go up, the number of shared characters falls.",
+        "Examples: human: Primata (order), Hominidae (family); housefly: Diptera, Muscidae; mango: Sapindales, Anacardiaceae; wheat: Poales, Poaceae.",
+        "Taxonomic aids: herbarium (dried, pressed specimens on sheets), botanical gardens, museums, zoological parks and keys (pairs of contrasting characters called couplets)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing Mangifera Indica.",
+       "fix": "The species epithet starts with a small letter: Mangifera indica."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Binomial nomenclature",
+     "back": "Carolus Linnaeus"
+    },
+    {
+     "front": "Defining features of life",
+     "back": "metabolism, cellular organisation, consciousness"
+    },
+    {
+     "front": "Lowest taxonomic category",
+     "back": "species"
+    },
+    {
+     "front": "Order and family of man",
+     "back": "Primata, Hominidae"
+    },
+    {
+     "front": "Order and family of housefly",
+     "back": "Diptera, Muscidae"
+    },
+    {
+     "front": "Family of mango",
+     "back": "Anacardiaceae"
+    },
+    {
+     "front": "Family of wheat",
+     "back": "Poaceae"
+    },
+    {
+     "front": "Pair of contrasting characters in a key",
+     "back": "couplet"
+    },
+    {
+     "front": "Dried, pressed plant specimens on sheets",
+     "back": "herbarium"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "lw-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these is the correct way to write the scientific name of mango?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Mangifera indica"
+    },
+    {
+     "id": "B",
+     "text": "Mangifera Indica",
+     "whyWrong": "The species epithet starts with a small letter.",
+     "misconception": "BIO.LW.M.HIERARCHY"
+    },
+    {
+     "id": "C",
+     "text": "mangifera indica",
+     "whyWrong": "The genus starts with a capital letter.",
+     "misconception": "BIO.LW.M.HIERARCHY"
+    },
+    {
+     "id": "D",
+     "text": "Indica mangifera",
+     "whyWrong": "The genus comes first.",
+     "misconception": "BIO.LW.M.HIERARCHY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Genus capitalised, species in lower case."
+   ],
+   "solution": "Mangifera indica: genus with a capital letter, species epithet in lower case, both italicised.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.LW.TAXONOMY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lw-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The defining property of living organisms, with no exceptions, is",
+   "options": [
+    {
+     "id": "A",
+     "text": "metabolism"
+    },
+    {
+     "id": "B",
+     "text": "growth",
+     "whyWrong": "Crystals and mountains also \"grow\" by accumulation."
+    },
+    {
+     "id": "C",
+     "text": "reproduction",
+     "whyWrong": "Mules and worker bees do not reproduce."
+    },
+    {
+     "id": "D",
+     "text": "movement",
+     "whyWrong": "Many organisms do not move."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Chemical reactions inside the body."
+   ],
+   "solution": "All living organisms carry out metabolism; non-living things do not.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.LW.TAXONOMY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lw-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The correct order of taxonomic categories, from highest to lowest, is",
+   "options": [
+    {
+     "id": "A",
+     "text": "kingdom, phylum, class, order, family, genus, species"
+    },
+    {
+     "id": "B",
+     "text": "kingdom, class, phylum, family, order, genus, species",
+     "whyWrong": "Phylum is above class, and order above family.",
+     "misconception": "BIO.LW.M.HIERARCHY"
+    },
+    {
+     "id": "C",
+     "text": "kingdom, phylum, order, class, family, genus, species",
+     "whyWrong": "Class is above order.",
+     "misconception": "BIO.LW.M.HIERARCHY"
+    },
+    {
+     "id": "D",
+     "text": "species, genus, family, order, class, phylum, kingdom",
+     "whyWrong": "That is lowest to highest.",
+     "misconception": "BIO.LW.M.HIERARCHY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "King Philip Came Over For Good Soup."
+   ],
+   "solution": "Kingdom → phylum → class → order → family → genus → species.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.LW.TAXONOMY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lw-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The family of the housefly is",
+   "options": [
+    {
+     "id": "A",
+     "text": "Muscidae"
+    },
+    {
+     "id": "B",
+     "text": "Hominidae",
+     "whyWrong": "Hominidae is the family of humans."
+    },
+    {
+     "id": "C",
+     "text": "Anacardiaceae",
+     "whyWrong": "That is the mango family."
+    },
+    {
+     "id": "D",
+     "text": "Poaceae",
+     "whyWrong": "That is the wheat family."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Musca domestica."
+   ],
+   "solution": "Housefly: order Diptera, family Muscidae.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.LW.TAXONOMY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lw-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "As we move up the taxonomic hierarchy from species to kingdom, the number of common characteristics",
+   "options": [
+    {
+     "id": "A",
+     "text": "decreases"
+    },
+    {
+     "id": "B",
+     "text": "increases",
+     "whyWrong": "Higher categories group more varied organisms, so they share fewer characters.",
+     "misconception": "BIO.LW.M.HIERARCHY"
+    },
+    {
+     "id": "C",
+     "text": "stays the same",
+     "whyWrong": "It changes at each level.",
+     "misconception": "BIO.LW.M.HIERARCHY"
+    },
+    {
+     "id": "D",
+     "text": "first increases, then decreases",
+     "whyWrong": "It falls steadily.",
+     "misconception": "BIO.LW.M.HIERARCHY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A kingdom holds very different organisms."
+   ],
+   "solution": "The higher the category, the fewer the shared characters.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.LW.TAXONOMY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lw-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A taxonomic key is based on",
+   "options": [
+    {
+     "id": "A",
+     "text": "pairs of contrasting characters called couplets"
+    },
+    {
+     "id": "B",
+     "text": "dried plant specimens",
+     "whyWrong": "That describes a herbarium."
+    },
+    {
+     "id": "C",
+     "text": "live animals kept for study",
+     "whyWrong": "That describes a zoo."
+    },
+    {
+     "id": "D",
+     "text": "only the colour of flowers",
+     "whyWrong": "Keys use many characters in contrasting pairs."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Each step offers two choices."
+   ],
+   "solution": "Keys use couplets: one character is accepted, the other rejected, step by step.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.LW.TAXONOMY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lw-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Binomial nomenclature was proposed by",
+   "options": [
+    {
+     "id": "A",
+     "text": "Carolus Linnaeus"
+    },
+    {
+     "id": "B",
+     "text": "Charles Darwin",
+     "whyWrong": "Darwin proposed natural selection."
+    },
+    {
+     "id": "C",
+     "text": "R. H. Whittaker",
+     "whyWrong": "Whittaker proposed the five-kingdom classification."
+    },
+    {
+     "id": "D",
+     "text": "Ernst Mayr",
+     "whyWrong": "Mayr defined the biological species concept."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Swedish botanist."
+   ],
+   "solution": "Carolus Linnaeus gave the binomial system of naming.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.LW.TAXONOMY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "lw-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Wheat belongs to the order and family",
+   "options": [
+    {
+     "id": "A",
+     "text": "Poales and Poaceae"
+    },
+    {
+     "id": "B",
+     "text": "Sapindales and Anacardiaceae",
+     "whyWrong": "That is mango."
+    },
+    {
+     "id": "C",
+     "text": "Primata and Hominidae",
+     "whyWrong": "That is man."
+    },
+    {
+     "id": "D",
+     "text": "Diptera and Muscidae",
+     "whyWrong": "That is the housefly."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Grasses."
+   ],
+   "solution": "Wheat (Triticum aestivum): order Poales, family Poaceae.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.LW.TAXONOMY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

@@ -1,0 +1,500 @@
+{
+ "lesson": {
+  "id": "learn-bio-classification",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.BIO_CLASSIFICATION",
+  "title": "Biological classification: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "kingdoms",
+     "title": "The five kingdoms",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "R. H. Whittaker (1969) proposed five kingdoms: Monera, Protista, Fungi, Plantae and Animalia, based on cell structure, body organisation, nutrition, reproduction and relationships.",
+        "Monera: prokaryotes. Archaebacteria live in extreme conditions: halophiles (salty), thermoacidophiles (hot springs), methanogens (guts of ruminants; make methane in biogas). Cyanobacteria (blue-green algae) such as Nostoc and Anabaena have heterocysts that fix nitrogen. Mycoplasma has no cell wall.",
+        "Protista: single-celled eukaryotes. Chrysophytes (diatoms, desmids; walls of silica form diatomaceous earth), dinoflagellates (red tides, Gonyaulax), euglenoids (pellicle; photosynthetic in light), slime moulds (spores with true walls), protozoans (amoeboid, flagellated such as Trypanosoma, ciliated such as Paramoecium, sporozoans such as Plasmodium).",
+        "Fungi: chitin walls; heterotrophic. Phycomycetes (Mucor, Rhizopus, Albugo; aseptate, coenocytic), Ascomycetes (sac fungi: Penicillium, Aspergillus, Claviceps, Neurospora; yeast is unicellular), Basidiomycetes (mushrooms, Agaricus, rusts Puccinia, smuts Ustilago), Deuteromycetes (imperfect fungi: Alternaria, Colletotrichum, Trichoderma).",
+        "Viruses: inert outside cells; protein coat (capsid) with RNA or DNA; TMV has RNA. Viroids (T. O. Diener, 1971) are free RNA (potato spindle tuber disease). Prions are infectious proteins (mad cow disease, BSE).",
+        "Lichens: algae (phycobiont) + fungi (mycobiont); they do not grow in polluted areas."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Putting yeast in Protista.",
+       "fix": "Yeast is a unicellular fungus (Ascomycetes)."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Five-kingdom classification",
+     "back": "R. H. Whittaker, 1969"
+    },
+    {
+     "front": "Methane-producing archaebacteria",
+     "back": "methanogens"
+    },
+    {
+     "front": "Nitrogen-fixing cells of Nostoc",
+     "back": "heterocysts"
+    },
+    {
+     "front": "Diatomaceous earth",
+     "back": "silica walls of diatoms"
+    },
+    {
+     "front": "Red tides",
+     "back": "dinoflagellates (Gonyaulax)"
+    },
+    {
+     "front": "Sac fungi",
+     "back": "Ascomycetes"
+    },
+    {
+     "front": "Imperfect fungi",
+     "back": "Deuteromycetes"
+    },
+    {
+     "front": "Viroids discovered by",
+     "back": "T. O. Diener, 1971"
+    },
+    {
+     "front": "Prion disease in cattle",
+     "back": "BSE (mad cow disease)"
+    },
+    {
+     "front": "Lichen partners",
+     "back": "alga (phycobiont) + fungus (mycobiont)"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "bc-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The five-kingdom classification was proposed by",
+   "options": [
+    {
+     "id": "A",
+     "text": "R. H. Whittaker"
+    },
+    {
+     "id": "B",
+     "text": "Carolus Linnaeus",
+     "whyWrong": "Linnaeus used two kingdoms, Plantae and Animalia."
+    },
+    {
+     "id": "C",
+     "text": "Ernst Haeckel",
+     "whyWrong": "Haeckel is not the author of the five-kingdom system."
+    },
+    {
+     "id": "D",
+     "text": "Charles Darwin",
+     "whyWrong": "Darwin proposed natural selection."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "1969."
+   ],
+   "solution": "R. H. Whittaker proposed the five kingdoms in 1969.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BC.KINGDOMS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bc-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Methanogens, which produce methane in the guts of ruminants, belong to",
+   "options": [
+    {
+     "id": "A",
+     "text": "archaebacteria in kingdom Monera"
+    },
+    {
+     "id": "B",
+     "text": "kingdom Fungi",
+     "whyWrong": "Methanogens are prokaryotes.",
+     "misconception": "BIO.BC.M.GROUP"
+    },
+    {
+     "id": "C",
+     "text": "kingdom Protista",
+     "whyWrong": "Protists are eukaryotes.",
+     "misconception": "BIO.BC.M.GROUP"
+    },
+    {
+     "id": "D",
+     "text": "cyanobacteria",
+     "whyWrong": "Cyanobacteria are photosynthetic.",
+     "misconception": "BIO.BC.M.GROUP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "They live in extreme conditions."
+   ],
+   "solution": "Methanogens are archaebacteria (Monera).",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BC.KINGDOMS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bc-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Yeast belongs to the",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ascomycetes, kingdom Fungi"
+    },
+    {
+     "id": "B",
+     "text": "Protista, as it is unicellular",
+     "whyWrong": "Being unicellular does not make it a protist.",
+     "misconception": "BIO.BC.M.GROUP"
+    },
+    {
+     "id": "C",
+     "text": "Monera",
+     "whyWrong": "Yeast is eukaryotic.",
+     "misconception": "BIO.BC.M.GROUP"
+    },
+    {
+     "id": "D",
+     "text": "Basidiomycetes",
+     "whyWrong": "Basidiomycetes include mushrooms.",
+     "misconception": "BIO.BC.M.GROUP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Sac fungi."
+   ],
+   "solution": "Yeast is a unicellular sac fungus (Ascomycetes).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BC.KINGDOMS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bc-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Diatomaceous earth is formed from the",
+   "options": [
+    {
+     "id": "A",
+     "text": "silica-containing cell walls of diatoms"
+    },
+    {
+     "id": "B",
+     "text": "chitin walls of fungi",
+     "whyWrong": "It comes from diatoms.",
+     "misconception": "BIO.BC.M.GROUP"
+    },
+    {
+     "id": "C",
+     "text": "calcium carbonate shells of protozoa",
+     "whyWrong": "It is made of silica.",
+     "misconception": "BIO.BC.M.GROUP"
+    },
+    {
+     "id": "D",
+     "text": "dead cyanobacteria",
+     "whyWrong": "It is made of diatom walls.",
+     "misconception": "BIO.BC.M.GROUP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Indestructible walls."
+   ],
+   "solution": "Diatom walls, made of silica, pile up as diatomaceous earth, used in polishing and filtration.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BC.KINGDOMS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bc-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Red tides in the sea are caused by the rapid multiplication of",
+   "options": [
+    {
+     "id": "A",
+     "text": "dinoflagellates such as Gonyaulax"
+    },
+    {
+     "id": "B",
+     "text": "diatoms",
+     "whyWrong": "Diatoms do not cause red tides.",
+     "misconception": "BIO.BC.M.GROUP"
+    },
+    {
+     "id": "C",
+     "text": "euglenoids",
+     "whyWrong": "Euglenoids are mostly freshwater.",
+     "misconception": "BIO.BC.M.GROUP"
+    },
+    {
+     "id": "D",
+     "text": "red algae",
+     "whyWrong": "The tides are caused by dinoflagellates.",
+     "misconception": "BIO.BC.M.GROUP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "They can release toxins that kill fish."
+   ],
+   "solution": "Red dinoflagellates such as Gonyaulax multiply rapidly and make the sea appear red.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BC.KINGDOMS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bc-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Viroids differ from viruses because they",
+   "options": [
+    {
+     "id": "A",
+     "text": "are free RNA without a protein coat"
+    },
+    {
+     "id": "B",
+     "text": "have DNA inside a protein coat",
+     "whyWrong": "Many viruses have that."
+    },
+    {
+     "id": "C",
+     "text": "are proteins without nucleic acid",
+     "whyWrong": "That describes prions."
+    },
+    {
+     "id": "D",
+     "text": "are prokaryotic cells",
+     "whyWrong": "Viroids are not cells."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Potato spindle tuber disease."
+   ],
+   "solution": "Viroids (Diener, 1971) are free RNA lacking the protein coat that viruses have.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BC.KINGDOMS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bc-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In Nostoc and Anabaena, nitrogen is fixed in specialised cells called",
+   "options": [
+    {
+     "id": "A",
+     "text": "heterocysts"
+    },
+    {
+     "id": "B",
+     "text": "akinetes",
+     "whyWrong": "Akinetes are resting spores."
+    },
+    {
+     "id": "C",
+     "text": "mesosomes",
+     "whyWrong": "Mesosomes are membrane infoldings in bacteria."
+    },
+    {
+     "id": "D",
+     "text": "pellicles",
+     "whyWrong": "The pellicle is the covering of euglenoids."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Thick-walled cells in the filament."
+   ],
+   "solution": "Heterocysts fix nitrogen in these cyanobacteria.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BC.KINGDOMS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bc-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Lichens are good indicators of air pollution because",
+   "options": [
+    {
+     "id": "A",
+     "text": "they do not grow in polluted areas"
+    },
+    {
+     "id": "B",
+     "text": "they grow fastest in polluted areas",
+     "whyWrong": "They are sensitive to pollution."
+    },
+    {
+     "id": "C",
+     "text": "they absorb all pollutants and clean the air",
+     "whyWrong": "Their absence shows pollution."
+    },
+    {
+     "id": "D",
+     "text": "they change colour with pollution",
+     "whyWrong": "They fail to grow in polluted air."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Sensitive organisms."
+   ],
+   "solution": "Lichens are very sensitive and do not grow where the air is polluted.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BC.KINGDOMS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bc-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Mucor, Rhizopus and Albugo belong to the class",
+   "options": [
+    {
+     "id": "A",
+     "text": "Phycomycetes"
+    },
+    {
+     "id": "B",
+     "text": "Ascomycetes",
+     "whyWrong": "Ascomycetes include Penicillium and Aspergillus.",
+     "misconception": "BIO.BC.M.GROUP"
+    },
+    {
+     "id": "C",
+     "text": "Basidiomycetes",
+     "whyWrong": "Basidiomycetes include mushrooms and rusts.",
+     "misconception": "BIO.BC.M.GROUP"
+    },
+    {
+     "id": "D",
+     "text": "Deuteromycetes",
+     "whyWrong": "Deuteromycetes include Alternaria and Trichoderma.",
+     "misconception": "BIO.BC.M.GROUP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Aseptate, coenocytic hyphae."
+   ],
+   "solution": "These fungi with coenocytic hyphae are Phycomycetes.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BC.KINGDOMS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

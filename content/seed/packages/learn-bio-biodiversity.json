@@ -1,0 +1,451 @@
+{
+ "lesson": {
+  "id": "learn-bio-biodiversity",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.BIODIVERSITY",
+  "title": "Biodiversity and conservation: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "conservation",
+     "title": "Patterns, loss and conservation",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Levels of biodiversity: genetic (Rauwolfia vomitoria varies in reserpine; India has over 50,000 rice and 1000 mango varieties), species (Western Ghats have more amphibian species than the Eastern Ghats), ecological.",
+        "About 1.5 million species have been described; Robert May's estimate of global species is about 7 million. Insects are over 70% of recorded animal species. India has only 2.4% of the world's land but 8.1% of its species diversity; it is one of 12 mega-diversity countries.",
+        "Patterns: diversity falls from the equator to the poles; the tropics have more species (stable, less seasonal, more solar energy). The Amazon rain forest has the greatest biodiversity on Earth.",
+        "Species–area relationship (Alexander von Humboldt): log S = log C + Z log A; Z is 0.1–0.2 for most areas, and 0.6–1.2 for very large areas such as whole continents.",
+        "Rivet popper hypothesis (Paul Ehrlich): each species is like a rivet in an aeroplane.",
+        "Loss: \"the evil quartet\": habitat loss and fragmentation (the most important cause), over-exploitation (Steller's sea cow, passenger pigeon), alien species invasions (Nile perch in Lake Victoria, Parthenium, Lantana, water hyacinth, African catfish Clarias gariepinus), and co-extinctions. Recent extinctions: dodo (Mauritius), quagga (Africa), thylacine (Australia), Steller's sea cow (Russia).",
+        "In situ conservation: biodiversity hotspots (34 in the world; India has three: Western Ghats and Sri Lanka, Indo-Burma, Himalaya), biosphere reserves (14), national parks (90), wildlife sanctuaries (448), sacred groves (Khasi and Jaintia Hills, Aravalli, Western Ghats, Sarguja, Chanda, Bastar).",
+        "Ex situ conservation: zoos, botanical gardens, wildlife safari parks, seed banks, cryopreservation of gametes.",
+        "Earth Summit, Rio de Janeiro (1992); World Summit on Sustainable Development, Johannesburg (2002)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling a national park ex situ conservation.",
+       "fix": "National parks protect species in their natural habitat: in situ."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "India's share of land / species diversity",
+     "back": "2.4% / 8.1%"
+    },
+    {
+     "front": "Robert May's global species estimate",
+     "back": "about 7 million"
+    },
+    {
+     "front": "Species–area relationship",
+     "back": "Alexander von Humboldt, log S = log C + Z log A"
+    },
+    {
+     "front": "Usual value of Z",
+     "back": "0.1–0.2"
+    },
+    {
+     "front": "Rivet popper hypothesis",
+     "back": "Paul Ehrlich"
+    },
+    {
+     "front": "Most important cause of biodiversity loss",
+     "back": "habitat loss and fragmentation"
+    },
+    {
+     "front": "Alien fish that wiped out cichlids in Lake Victoria",
+     "back": "Nile perch"
+    },
+    {
+     "front": "India's three biodiversity hotspots",
+     "back": "Western Ghats–Sri Lanka, Indo-Burma, Himalaya"
+    },
+    {
+     "front": "In situ conservation",
+     "back": "hotspots, national parks, sanctuaries, biosphere reserves, sacred groves"
+    },
+    {
+     "front": "Ex situ conservation",
+     "back": "zoos, botanical gardens, seed banks, cryopreservation"
+    },
+    {
+     "front": "Earth Summit",
+     "back": "Rio de Janeiro, 1992"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "bd-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these is ex situ conservation?",
+   "options": [
+    {
+     "id": "A",
+     "text": "a seed bank"
+    },
+    {
+     "id": "B",
+     "text": "a national park",
+     "whyWrong": "National parks protect species in their habitat: in situ.",
+     "misconception": "BIO.BD.M.INSITU"
+    },
+    {
+     "id": "C",
+     "text": "a sacred grove",
+     "whyWrong": "Sacred groves are in situ.",
+     "misconception": "BIO.BD.M.INSITU"
+    },
+    {
+     "id": "D",
+     "text": "a biosphere reserve",
+     "whyWrong": "Biosphere reserves are in situ.",
+     "misconception": "BIO.BD.M.INSITU"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Off-site protection."
+   ],
+   "solution": "Seed banks keep material away from the natural habitat: ex situ.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BD.CONSERVE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bd-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The most important cause of the loss of biodiversity is",
+   "options": [
+    {
+     "id": "A",
+     "text": "habitat loss and fragmentation"
+    },
+    {
+     "id": "B",
+     "text": "co-extinction",
+     "whyWrong": "Co-extinction is one of the four causes, but not the most important."
+    },
+    {
+     "id": "C",
+     "text": "alien species invasion",
+     "whyWrong": "It is serious but not the main cause."
+    },
+    {
+     "id": "D",
+     "text": "over-exploitation",
+     "whyWrong": "It is serious but not the main cause."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Tropical rain forests are being cleared."
+   ],
+   "solution": "Habitat loss and fragmentation is the most important cause.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BD.CONSERVE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bd-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the species–area relationship log S = log C + Z log A, the value of Z for most areas is",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.1 to 0.2"
+    },
+    {
+     "id": "B",
+     "text": "0.6 to 1.2",
+     "whyWrong": "That range is for very large areas, such as whole continents."
+    },
+    {
+     "id": "C",
+     "text": "exactly 1",
+     "whyWrong": "Z varies, but is usually 0.1–0.2."
+    },
+    {
+     "id": "D",
+     "text": "10 to 20",
+     "whyWrong": "Z is a small number."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The slope of the line."
+   ],
+   "solution": "Z (the regression coefficient) is 0.1–0.2 regardless of taxonomic group or region.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "BIO.BD.CONSERVE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bd-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "India has about 2.4% of the world's land area. Its share of global species diversity is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "8.1%"
+    },
+    {
+     "id": "B",
+     "text": "2.4%",
+     "whyWrong": "India's share of species is far higher than its land share."
+    },
+    {
+     "id": "C",
+     "text": "24%",
+     "whyWrong": "The figure is 8.1%."
+    },
+    {
+     "id": "D",
+     "text": "50%",
+     "whyWrong": "The figure is 8.1%."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "India is a mega-diversity country."
+   ],
+   "solution": "India holds about 8.1% of global species diversity.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BD.CONSERVE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bd-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The Nile perch introduced into Lake Victoria led to the extinction of more than 200 species of cichlid fish. This is an example of",
+   "options": [
+    {
+     "id": "A",
+     "text": "alien species invasion"
+    },
+    {
+     "id": "B",
+     "text": "co-extinction",
+     "whyWrong": "Co-extinction is when a dependent species dies with its host."
+    },
+    {
+     "id": "C",
+     "text": "habitat fragmentation",
+     "whyWrong": "The habitat was not broken up."
+    },
+    {
+     "id": "D",
+     "text": "over-exploitation by humans",
+     "whyWrong": "The perch, not human harvesting, caused it."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "An introduced predator."
+   ],
+   "solution": "The introduced Nile perch is an invasive alien species.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BD.CONSERVE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bd-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The \"rivet popper\" hypothesis was proposed by",
+   "options": [
+    {
+     "id": "A",
+     "text": "Paul Ehrlich"
+    },
+    {
+     "id": "B",
+     "text": "Alexander von Humboldt",
+     "whyWrong": "Humboldt described the species–area relationship."
+    },
+    {
+     "id": "C",
+     "text": "David Tilman",
+     "whyWrong": "Tilman studied productivity and diversity in experimental plots."
+    },
+    {
+     "id": "D",
+     "text": "Robert May",
+     "whyWrong": "May estimated the global number of species."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "An aeroplane analogy."
+   ],
+   "solution": "Paul Ehrlich compared species to rivets in an aeroplane.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BD.CONSERVE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bd-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these is NOT one of India's biodiversity hotspots?",
+   "options": [
+    {
+     "id": "A",
+     "text": "the Eastern Ghats"
+    },
+    {
+     "id": "B",
+     "text": "the Western Ghats and Sri Lanka",
+     "whyWrong": "This is a hotspot."
+    },
+    {
+     "id": "C",
+     "text": "Indo-Burma",
+     "whyWrong": "This is a hotspot."
+    },
+    {
+     "id": "D",
+     "text": "the Himalaya",
+     "whyWrong": "This is a hotspot."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Three hotspots cover India."
+   ],
+   "solution": "India's hotspots are the Western Ghats–Sri Lanka, Indo-Burma and the Himalaya.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.BD.CONSERVE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bd-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Species diversity generally decreases from the equator towards the poles. One reason given in NCERT is that the tropics",
+   "options": [
+    {
+     "id": "A",
+     "text": "have been less disturbed for millions of years and have more constant, predictable environments"
+    },
+    {
+     "id": "B",
+     "text": "receive less solar energy",
+     "whyWrong": "The tropics receive more solar energy."
+    },
+    {
+     "id": "C",
+     "text": "have more seasonal climates",
+     "whyWrong": "Tropical climates are less seasonal."
+    },
+    {
+     "id": "D",
+     "text": "have younger ecosystems",
+     "whyWrong": "Tropical ecosystems have been undisturbed for longer."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Long evolutionary time and stability."
+   ],
+   "solution": "The tropics remained undisturbed for long, are less seasonal, and receive more solar energy.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.BD.CONSERVE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

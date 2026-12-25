@@ -1,0 +1,137 @@
+# Chemical coordination and integration (NCERT Class 11, chapter 22). Revision and a checked question bank.
+
+=== LEARN learn-bio-hormones | BIO.C.CHEMICAL_COORD | Hormones: NCERT revision with every gland | BIOLOGY
+## start | One table | quick,standard,deep
+p: Make one table with four columns: gland, hormone, action, and disorder (too little and too much). Almost every question in this chapter is a row of that table.
+
+## glands | Glands and hormones | quick,standard,deep
+list: Hypothalamus: releasing and inhibiting hormones (GnRH, somatostatin) reach the anterior pituitary through the portal system; neurosecretory axons carry oxytocin and vasopressin to the posterior pituitary. ;; Anterior pituitary (pars distalis): GH, prolactin, TSH, ACTH, LH, FSH; pars intermedia: MSH. ;; Posterior pituitary (pars nervosa): stores and releases oxytocin (uterine contraction, milk ejection) and vasopressin/ADH (water reabsorption). ;; Pineal: melatonin (24-hour rhythm, sleep–wake cycle). ;; Thyroid: thyroxine (T₄) and T₃ (basal metabolic rate, RBC formation), and thyrocalcitonin (lowers blood calcium). ;; Parathyroid: parathyroid hormone (PTH) raises blood calcium. ;; Thymus: thymosins (T-lymphocyte maturation); it shrinks in old age. ;; Adrenal medulla: adrenaline and noradrenaline (emergency, fight or flight). Adrenal cortex: glucocorticoids (cortisol), mineralocorticoids (aldosterone), some androgens. ;; Pancreas (islets of Langerhans): α cells make glucagon (raises blood glucose); β cells make insulin (lowers it). ;; Testis: androgens (testosterone) from Leydig cells. Ovary: oestrogen and progesterone. ;; Other: atrial natriuretic factor (heart), erythropoietin (kidney), gastrin, secretin, CCK and GIP (gut).
+mistake: Saying the posterior pituitary makes oxytocin. :: The hypothalamus makes it; the posterior pituitary stores and releases it.
+
+## action | Action and disorders | standard,deep
+list: Protein and peptide hormones and adrenaline bind receptors on the membrane and act through second messengers (cAMP, IP₃, Ca²⁺). ;; Steroid hormones, iodothyronines and others bind intracellular receptors and change gene expression. ;; Too little GH in childhood: pituitary dwarfism; too much: gigantism; too much in adults: acromegaly. ;; Iodine deficiency: goitre. Hypothyroidism during pregnancy: cretinism in the child. Hyperthyroidism: exophthalmic goitre (Graves' disease). ;; Too little adrenal cortex hormone: Addison's disease. ;; Lack of insulin: diabetes mellitus (glucose in urine, ketone bodies). Lack of ADH: diabetes insipidus.
+check: Which hormone raises blood calcium and which lowers it? :: PTH raises it; thyrocalcitonin lowers it.
+
+card: Oxytocin and ADH are made by :: the hypothalamus (released from the posterior pituitary)
+card: Melatonin :: pineal gland
+card: Thyrocalcitonin :: lowers blood calcium
+card: Parathyroid hormone :: raises blood calcium
+card: Thymosins :: T-lymphocyte maturation
+card: Adrenaline :: adrenal medulla (emergency hormone)
+card: Aldosterone :: adrenal cortex (Na⁺ and water reabsorption)
+card: Glucagon / insulin :: α cells / β cells
+card: Erythropoietin :: kidney
+card: Acromegaly :: excess GH in adults
+card: Cretinism :: hypothyroidism during pregnancy
+card: Addison's disease :: underproduction of adrenal cortex hormones
+card: cAMP is a :: second messenger for peptide hormones
+
+=== BANK BIO.C.CHEMICAL_COORD | learn-bio-hormones
+
+--- Q hor-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HOR.GLANDS | diag
+stem: Oxytocin and vasopressin are
+*A: made in the hypothalamus and released from the posterior pituitary
+B: made in the anterior pituitary :: The anterior pituitary makes GH, PRL, TSH, ACTH, LH and FSH. :: BIO.HOR.M.SOURCE
+C: made and stored in the adrenal medulla :: The adrenal medulla makes adrenaline. :: BIO.HOR.M.SOURCE
+D: made in the posterior pituitary itself :: The posterior pituitary only stores and releases them. :: BIO.HOR.M.SOURCE
+hint: Neurosecretory axons.
+solution: Hypothalamic neurons make them; their axons carry them to the pars nervosa for release.
+
+--- Q hor-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HOR.GLANDS | diag
+stem: The hormone that lowers blood calcium is
+*A: thyrocalcitonin
+B: parathyroid hormone :: PTH raises blood calcium. :: BIO.HOR.M.SOURCE
+C: thyroxine :: Thyroxine controls metabolic rate. :: BIO.HOR.M.SOURCE
+D: aldosterone :: Aldosterone controls Na⁺. :: BIO.HOR.M.SOURCE
+hint: Made by the thyroid, but not thyroxine.
+solution: Thyrocalcitonin (TCT) from the thyroid lowers blood calcium; PTH raises it.
+
+--- Q hor-003 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HOR.GLANDS | diag
+stem: The "emergency hormone" adrenaline is secreted by the
+*A: adrenal medulla
+B: adrenal cortex :: The cortex makes cortisol and aldosterone. :: BIO.HOR.M.SOURCE
+C: thyroid :: The thyroid makes thyroxine. :: BIO.HOR.M.SOURCE
+D: pituitary :: The pituitary does not make adrenaline. :: BIO.HOR.M.SOURCE
+hint: The inner part of the adrenal gland.
+solution: The adrenal medulla secretes adrenaline and noradrenaline (catecholamines).
+
+--- Q hor-004 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HOR.GLANDS
+stem: Glucagon is secreted by the
+*A: α cells of the islets of Langerhans
+B: β cells of the islets of Langerhans :: β cells make insulin. :: BIO.HOR.M.SOURCE
+C: adrenal cortex :: The adrenal cortex makes glucocorticoids. :: BIO.HOR.M.SOURCE
+D: liver :: The liver responds to glucagon. :: BIO.HOR.M.SOURCE
+hint: It raises blood glucose.
+solution: α cells secrete glucagon; β cells secrete insulin.
+
+--- Q hor-005 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HOR.GLANDS
+stem: Melatonin, which regulates the 24-hour (diurnal) rhythm, is secreted by the
+*A: pineal gland
+B: thymus :: The thymus secretes thymosins. :: BIO.HOR.M.SOURCE
+C: pituitary :: The pituitary does not make melatonin. :: BIO.HOR.M.SOURCE
+D: thyroid :: The thyroid makes thyroxine and TCT. :: BIO.HOR.M.SOURCE
+hint: On the dorsal side of the forebrain.
+solution: The pineal gland secretes melatonin.
+
+--- Q hor-006 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.HOR.GLANDS
+stem: Erythropoietin, which stimulates RBC formation, is produced by the
+*A: kidney
+B: liver :: The liver is not the NCERT source of erythropoietin.
+C: bone marrow :: Bone marrow responds to it by making RBCs.
+D: spleen :: The spleen destroys old RBCs.
+hint: A non-endocrine organ that also filters blood.
+solution: Juxtaglomerular cells of the kidney produce erythropoietin.
+
+--- Q hor-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HOR.ACTION | diag
+stem: Excess growth hormone in adults, especially in middle age, causes
+*A: acromegaly
+B: gigantism :: Gigantism results when excess GH acts in childhood. :: BIO.HOR.M.DISORDER
+C: dwarfism :: Dwarfism is due to too little GH. :: BIO.HOR.M.DISORDER
+D: cretinism :: Cretinism is due to hypothyroidism. :: BIO.HOR.M.DISORDER
+hint: Bones can no longer grow longer, only thicker.
+solution: Excess GH in adults causes acromegaly (disfigurement, especially of the face).
+
+--- Q hor-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HOR.ACTION | diag
+stem: Hypothyroidism during pregnancy can cause, in the growing baby,
+*A: cretinism
+B: exophthalmic goitre :: That is a form of hyperthyroidism. :: BIO.HOR.M.DISORDER
+C: Addison's disease :: That is due to low adrenal cortex hormones. :: BIO.HOR.M.DISORDER
+D: acromegaly :: That is due to excess GH in adults. :: BIO.HOR.M.DISORDER
+hint: Stunted growth and mental retardation.
+solution: Maternal hypothyroidism causes cretinism: stunted growth, mental retardation, deaf-mutism.
+
+--- Q hor-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HOR.ACTION
+stem: Underproduction of hormones by the adrenal cortex causes
+*A: Addison's disease
+B: diabetes insipidus :: That is due to lack of ADH. :: BIO.HOR.M.DISORDER
+C: Graves' disease :: That is hyperthyroidism. :: BIO.HOR.M.DISORDER
+D: goitre :: Goitre is enlargement of the thyroid. :: BIO.HOR.M.DISORDER
+hint: Weakness, low blood pressure, skin pigmentation.
+solution: Addison's disease results from low adrenal cortical hormones.
+
+--- Q hor-010 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HOR.ACTION
+stem: Hormones that act through intracellular receptors and change gene expression include
+*A: steroid hormones such as cortisol and oestrogen
+B: insulin and glucagon :: These bind membrane receptors.
+C: adrenaline :: Adrenaline binds membrane receptors and uses cAMP.
+D: FSH and LH :: These peptide hormones use membrane receptors.
+hint: Lipid-soluble hormones cross the membrane.
+solution: Steroids and iodothyronines enter the cell, bind intracellular receptors and regulate genes.
+
+--- Q hor-011 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.HOR.GLANDS
+stem: Thymosins help in the
+*A: differentiation of T-lymphocytes
+B: formation of RBCs :: That is erythropoietin.
+C: release of milk :: That is oxytocin.
+D: regulation of blood calcium :: That is PTH and TCT.
+hint: The thymus and immunity.
+solution: Thymosins play a major role in T-lymphocyte differentiation, giving cell-mediated immunity.
+
+--- Q hor-012 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.HOR.ACTION
+stem: Cyclic AMP acts in the action of peptide hormones as a
+*A: second messenger inside the cell
+B: hormone receptor on the membrane :: The receptor is a membrane protein; cAMP is made after binding.
+C: carrier in the blood :: cAMP works inside the target cell.
+D: hormone made by the hypothalamus :: cAMP is not a hormone.
+hint: The hormone itself is the first messenger.
+solution: Binding of the hormone to its membrane receptor produces cAMP, which carries the signal inside.

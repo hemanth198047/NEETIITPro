@@ -1,0 +1,511 @@
+{
+ "lesson": {
+  "id": "learn-bio-plant-growth",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.PLANT_GROWTH",
+  "title": "Plant growth regulators: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "regulators",
+     "title": "Growth and regulators",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Plant growth is indeterminate (meristems keep dividing). Phases: meristematic, elongation, maturation.",
+        "Arithmetic growth: one daughter cell keeps dividing (root elongating at a constant rate), Lt = L₀ + rt. Geometric growth: both daughters divide; sigmoid curve with lag, log (exponential) and stationary phases, W₁ = W₀eʳᵗ.",
+        "Plasticity: different leaf shapes in different conditions (heterophylly in cotton, coriander, larkspur, buttercup).",
+        "Auxins (first isolated from human urine; Darwin's canary grass; F. W. Went from Avena tips): IAA, IBA; NAA and 2,4-D are synthetic. Roles: rooting of cuttings, apical dominance, parthenocarpy (tomato), prevents fruit and leaf drop early, 2,4-D kills dicot weeds.",
+        "Gibberellins (Gibberella fujikuroi, \"bakanae\" foolish seedling disease of rice): more than 100 kinds (GA₃ the first). Roles: stem elongation (grapes, sugarcane yield), bolting in cabbage and beet, early seed production in conifers, speeds malting.",
+        "Cytokinins (kinetin from autoclaved herring sperm DNA; zeatin from corn kernels and coconut milk): cell division, new leaves and chloroplasts, lateral shoot growth, delay senescence.",
+        "Ethylene (a gas): fruit ripening (respiratory climacteric), senescence, abscission, root growth and root hairs, flowering in pineapple, breaks dormancy; ethephon releases it.",
+        "Abscisic acid (ABA): the stress hormone; closes stomata, causes seed and bud dormancy, inhibits growth; antagonist of GAs.",
+        "Photoperiodism: long-day, short-day and day-neutral plants; the leaf senses the photoperiod. Vernalisation: low temperature promotes flowering (wheat, rye, biennials)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Giving fruit ripening to gibberellins.",
+       "fix": "Ethylene ripens fruit; gibberellins elongate stems and cause bolting."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Auxin examples",
+     "back": "IAA and IBA (natural); NAA and 2,4-D (synthetic)"
+    },
+    {
+     "front": "Apical dominance",
+     "back": "auxin"
+    },
+    {
+     "front": "Bakanae disease of rice",
+     "back": "Gibberellin from Gibberella fujikuroi"
+    },
+    {
+     "front": "Bolting in cabbage",
+     "back": "gibberellin"
+    },
+    {
+     "front": "Kinetin was found in",
+     "back": "autoclaved herring sperm DNA"
+    },
+    {
+     "front": "Delays leaf senescence",
+     "back": "cytokinin"
+    },
+    {
+     "front": "Gaseous hormone",
+     "back": "ethylene"
+    },
+    {
+     "front": "Fruit ripening",
+     "back": "ethylene"
+    },
+    {
+     "front": "Stress hormone",
+     "back": "abscisic acid"
+    },
+    {
+     "front": "Stomatal closure and dormancy",
+     "back": "abscisic acid"
+    },
+    {
+     "front": "Weedicide for dicot weeds",
+     "back": "2,4-D"
+    },
+    {
+     "front": "Cold treatment promotes flowering",
+     "back": "vernalisation"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "pg-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The plant hormone that is a gas and promotes fruit ripening is",
+   "options": [
+    {
+     "id": "A",
+     "text": "ethylene"
+    },
+    {
+     "id": "B",
+     "text": "gibberellin",
+     "whyWrong": "Gibberellins elongate stems.",
+     "misconception": "BIO.PG.M.PGR"
+    },
+    {
+     "id": "C",
+     "text": "cytokinin",
+     "whyWrong": "Cytokinins promote cell division.",
+     "misconception": "BIO.PG.M.PGR"
+    },
+    {
+     "id": "D",
+     "text": "abscisic acid",
+     "whyWrong": "ABA causes dormancy and stomatal closure.",
+     "misconception": "BIO.PG.M.PGR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Climacteric fruits."
+   ],
+   "solution": "Ethylene, a gaseous hormone, hastens fruit ripening.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PG.HORMONES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pg-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The \"stress hormone\" of plants, which closes stomata, is",
+   "options": [
+    {
+     "id": "A",
+     "text": "abscisic acid"
+    },
+    {
+     "id": "B",
+     "text": "auxin",
+     "whyWrong": "Auxin promotes rooting and apical dominance.",
+     "misconception": "BIO.PG.M.PGR"
+    },
+    {
+     "id": "C",
+     "text": "ethylene",
+     "whyWrong": "Ethylene ripens fruit.",
+     "misconception": "BIO.PG.M.PGR"
+    },
+    {
+     "id": "D",
+     "text": "kinetin",
+     "whyWrong": "Kinetin is a cytokinin.",
+     "misconception": "BIO.PG.M.PGR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It also induces dormancy."
+   ],
+   "solution": "ABA is called the stress hormone.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PG.HORMONES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pg-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Removing the shoot tip makes lateral buds grow. This shows that apical dominance is caused by",
+   "options": [
+    {
+     "id": "A",
+     "text": "auxin from the shoot tip"
+    },
+    {
+     "id": "B",
+     "text": "cytokinin from the shoot tip",
+     "whyWrong": "Cytokinins promote lateral growth; auxin suppresses it.",
+     "misconception": "BIO.PG.M.PGR"
+    },
+    {
+     "id": "C",
+     "text": "gibberellin from the roots",
+     "whyWrong": "Apical dominance is due to auxin.",
+     "misconception": "BIO.PG.M.PGR"
+    },
+    {
+     "id": "D",
+     "text": "ethylene from the leaves",
+     "whyWrong": "Ethylene is not the cause here.",
+     "misconception": "BIO.PG.M.PGR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Tea plantations and hedges use this."
+   ],
+   "solution": "Auxin from the apical bud inhibits lateral buds; decapitation removes it.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.PG.HORMONES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pg-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Bolting (rapid internode elongation before flowering) in cabbage and beet is caused by",
+   "options": [
+    {
+     "id": "A",
+     "text": "gibberellins"
+    },
+    {
+     "id": "B",
+     "text": "auxins",
+     "whyWrong": "Auxins are not the bolting hormone.",
+     "misconception": "BIO.PG.M.PGR"
+    },
+    {
+     "id": "C",
+     "text": "abscisic acid",
+     "whyWrong": "ABA inhibits growth.",
+     "misconception": "BIO.PG.M.PGR"
+    },
+    {
+     "id": "D",
+     "text": "ethylene",
+     "whyWrong": "Ethylene does not cause bolting.",
+     "misconception": "BIO.PG.M.PGR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The same hormone increases sugarcane length."
+   ],
+   "solution": "Gibberellins cause bolting in rosette plants.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PG.HORMONES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pg-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Kinetin was first isolated from",
+   "options": [
+    {
+     "id": "A",
+     "text": "autoclaved herring sperm DNA"
+    },
+    {
+     "id": "B",
+     "text": "human urine",
+     "whyWrong": "Auxin was first isolated from human urine."
+    },
+    {
+     "id": "C",
+     "text": "the fungus Gibberella fujikuroi",
+     "whyWrong": "That gave gibberellins."
+    },
+    {
+     "id": "D",
+     "text": "ripe fruits",
+     "whyWrong": "Ripe fruits release ethylene."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A cytokinin."
+   ],
+   "solution": "Skoog and Miller isolated kinetin from autoclaved herring sperm DNA.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PG.HORMONES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pg-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The hormone that delays leaf senescence by promoting nutrient mobilisation is",
+   "options": [
+    {
+     "id": "A",
+     "text": "cytokinin"
+    },
+    {
+     "id": "B",
+     "text": "abscisic acid",
+     "whyWrong": "ABA promotes senescence and dormancy.",
+     "misconception": "BIO.PG.M.PGR"
+    },
+    {
+     "id": "C",
+     "text": "ethylene",
+     "whyWrong": "Ethylene promotes senescence.",
+     "misconception": "BIO.PG.M.PGR"
+    },
+    {
+     "id": "D",
+     "text": "auxin",
+     "whyWrong": "Auxin is not the main anti-senescence hormone.",
+     "misconception": "BIO.PG.M.PGR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It also promotes cell division."
+   ],
+   "solution": "Cytokinins delay leaf senescence.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.PG.HORMONES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pg-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "2,4-D is widely used as a",
+   "options": [
+    {
+     "id": "A",
+     "text": "weedicide that kills dicot weeds"
+    },
+    {
+     "id": "B",
+     "text": "fruit-ripening agent",
+     "whyWrong": "Ethephon is used for ripening."
+    },
+    {
+     "id": "C",
+     "text": "hormone that causes dormancy",
+     "whyWrong": "That is ABA."
+    },
+    {
+     "id": "D",
+     "text": "malting agent",
+     "whyWrong": "Gibberellins speed malting."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It spares monocot crops like wheat."
+   ],
+   "solution": "2,4-D, a synthetic auxin, kills broad-leaved (dicot) weeds.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.PG.HORMONES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pg-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Promoting flowering by a period of low temperature is called",
+   "options": [
+    {
+     "id": "A",
+     "text": "vernalisation"
+    },
+    {
+     "id": "B",
+     "text": "photoperiodism",
+     "whyWrong": "Photoperiodism is the response to day length."
+    },
+    {
+     "id": "C",
+     "text": "senescence",
+     "whyWrong": "Senescence is ageing."
+    },
+    {
+     "id": "D",
+     "text": "abscission",
+     "whyWrong": "Abscission is the shedding of organs."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Winter wheat."
+   ],
+   "solution": "Vernalisation is the low-temperature promotion of flowering.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.PG.HORMONES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pg-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In geometric growth plotted against time, the phase of fastest growth is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "log (exponential) phase"
+    },
+    {
+     "id": "B",
+     "text": "lag phase",
+     "whyWrong": "Growth is slow in the lag phase."
+    },
+    {
+     "id": "C",
+     "text": "stationary phase",
+     "whyWrong": "Growth slows and stops in the stationary phase."
+    },
+    {
+     "id": "D",
+     "text": "senescence phase",
+     "whyWrong": "That is ageing."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The steep part of the sigmoid curve."
+   ],
+   "solution": "The log phase shows exponential growth.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.PG.HORMONES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

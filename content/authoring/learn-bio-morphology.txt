@@ -1,0 +1,111 @@
+# Morphology of flowering plants (NCERT Class 11, chapter 5). Revision and a checked question bank.
+
+=== LEARN learn-bio-morphology | BIO.C.MORPHOLOGY | Morphology of flowering plants: NCERT revision | BIOLOGY
+## parts | Root, stem, leaf, flower, fruit, seed | quick,standard,deep
+list: Roots: tap root (dicots), fibrous (monocots such as wheat), adventitious (from other parts: grass, Monstera, banyan). Modifications: storage (carrot, turnip, sweet potato), prop roots (banyan), stilt roots (maize, sugarcane), pneumatophores for breathing (Rhizophora in swamps). ;; Stem modifications: underground storage (potato tuber, ginger rhizome, onion bulb, Colocasia corm), tendrils (cucumber, grapevine), thorns (Citrus, Bougainvillea), flattened green phylloclade (Opuntia), Euphorbia; runners, stolons, offsets (Pistia, Eichhornia), suckers (banana, pineapple, Chrysanthemum). ;; Leaves: parallel venation in monocots, reticulate in dicots. Compound leaves: pinnate (neem), palmate (silk cotton). Phyllotaxy: alternate (china rose, mustard, sunflower), opposite (Calotropis, guava), whorled (Alstonia). Leaf modifications: tendrils (peas), spines (cacti), fleshy storage leaves (onion, garlic), phyllode (Australian Acacia), pitcher plant and Venus flytrap. ;; Inflorescence: racemose (main axis keeps growing) and cymose (main axis ends in a flower). ;; Flower: actinomorphic (mustard, datura, chilli) or zygomorphic (pea, gulmohur, bean, Cassia). Hypogynous (superior ovary: mustard, china rose, brinjal), perigynous (plum, rose, peach), epigynous (inferior ovary: guava, cucumber, sunflower ray florets). ;; Aestivation: valvate (Calotropis), twisted (china rose, lady's finger, cotton), imbricate (Cassia, gulmohur), vexillary (pea and bean). ;; Placentation: marginal (pea), axile (china rose, tomato, lemon), parietal (mustard, Argemone), free central (Dianthus, Primrose), basal (sunflower, marigold). ;; Fruits: mango and coconut are drupes; the edible part of coconut is the endosperm. ;; Families: Fabaceae (pea; vexillary aestivation, diadelphous stamens, marginal placentation), Solanaceae (potato, tomato, brinjal; swollen placenta, axile), Liliaceae (onion, Aloe, Asparagus; monocots, trimerous, perianth).
+mistake: Calling the potato a root. :: Potato tubers have nodes (eyes) and buds: it is a stem. Sweet potato is a root.
+
+card: Pneumatophores :: breathing roots of Rhizophora
+card: Stilt roots :: maize and sugarcane
+card: Potato, ginger, onion, Colocasia :: underground stems
+card: Sweet potato and carrot :: roots
+card: Phylloclade :: Opuntia (flattened green stem)
+card: Pea tendrils :: modified leaflets
+card: Vexillary aestivation :: pea and bean
+card: Twisted aestivation :: china rose, cotton, lady's finger
+card: Marginal placentation :: pea
+card: Parietal placentation :: mustard, Argemone
+card: Free central placentation :: Dianthus, Primrose
+card: Edible part of coconut :: endosperm
+
+=== BANK BIO.C.MORPHOLOGY | learn-bio-morphology
+
+--- Q mor-001 | SINGLE | d1 | 30s | UNDERSTAND | skills: BIO.MOR.PARTS | diag
+stem: Which of these is a modified stem?
+*A: potato tuber
+B: sweet potato :: Sweet potato is a modified root. :: BIO.MOR.M.MODIFICATION
+C: carrot :: Carrot is a modified tap root. :: BIO.MOR.M.MODIFICATION
+D: turnip :: Turnip is a modified root. :: BIO.MOR.M.MODIFICATION
+hint: Look for nodes with buds ("eyes").
+solution: The potato tuber has nodes and buds, so it is a stem.
+
+--- Q mor-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.MOR.PARTS | diag
+stem: Pneumatophores, roots that grow upward to get oxygen, are found in
+*A: Rhizophora growing in swamps
+B: maize :: Maize has stilt roots. :: BIO.MOR.M.MODIFICATION
+C: banyan :: Banyan has prop roots. :: BIO.MOR.M.MODIFICATION
+D: carrot :: Carrot has a storage root. :: BIO.MOR.M.MODIFICATION
+hint: Mangroves.
+solution: In swampy areas Rhizophora has pneumatophores for respiration.
+
+--- Q mor-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.MOR.PARTS | diag
+stem: The tendrils of pea and the spines of cacti are modifications of
+*A: leaves
+B: stems :: Stem tendrils occur in cucumber and grapevine. :: BIO.MOR.M.MODIFICATION
+C: roots :: Roots do not form these. :: BIO.MOR.M.MODIFICATION
+D: flowers :: Flowers are not modified into tendrils here. :: BIO.MOR.M.MODIFICATION
+hint: Pea tendrils replace leaflets.
+solution: Both are leaf modifications.
+
+--- Q mor-004 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.MOR.PARTS
+stem: Vexillary aestivation is found in
+*A: pea and bean
+B: china rose :: China rose has twisted aestivation.
+C: Calotropis :: Calotropis has valvate aestivation.
+D: Cassia :: Cassia has imbricate aestivation.
+hint: A large standard petal over two wings and a keel.
+solution: Pea and bean flowers have vexillary (papilionaceous) aestivation.
+
+--- Q mor-005 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.MOR.PARTS
+stem: Marginal placentation, with ovules along the ridge of a single ovary, is found in
+*A: pea
+B: mustard :: Mustard has parietal placentation.
+C: china rose :: China rose has axile placentation.
+D: Dianthus :: Dianthus has free central placentation.
+hint: The pod of a legume.
+solution: In pea the placenta forms a ridge along the ventral suture: marginal placentation.
+
+--- Q mor-006 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.MOR.PARTS
+stem: The edible part of coconut is the
+*A: endosperm
+B: mesocarp :: The mesocarp of coconut is fibrous.
+C: cotyledon :: The coconut's edible white kernel is endosperm.
+D: pericarp :: The pericarp is the fruit wall.
+hint: Coconut water is part of it too.
+solution: Coconut "meat" and water are the endosperm.
+
+--- Q mor-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.MOR.PARTS
+stem: In a hypogynous flower, the ovary is
+*A: superior, with other parts below it
+B: inferior, with other parts above it :: That is an epigynous flower.
+C: at the same level as the other parts :: That is a perigynous flower (half-inferior).
+D: absent :: The ovary is present.
+hint: Mustard, china rose, brinjal.
+solution: In hypogynous flowers the gynoecium is highest and the ovary is superior.
+
+--- Q mor-008 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.MOR.PARTS
+stem: A flattened green stem that does the work of leaves, as in Opuntia, is a
+*A: phylloclade
+B: phyllode :: A phyllode is a flattened leaf stalk, as in Australian Acacia. :: BIO.MOR.M.MODIFICATION
+C: tendril :: A tendril is for climbing. :: BIO.MOR.M.MODIFICATION
+D: corm :: A corm is an underground stem. :: BIO.MOR.M.MODIFICATION
+hint: Cacti.
+solution: Opuntia has a phylloclade.
+
+--- Q mor-009 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.MOR.PARTS
+stem: Diadelphous stamens and vexillary aestivation are features of the family
+*A: Fabaceae
+B: Solanaceae :: Solanaceae has epipetalous stamens and twisted or valvate aestivation.
+C: Liliaceae :: Liliaceae has a perianth and six stamens.
+D: Brassicaceae :: Brassicaceae has tetradynamous stamens.
+hint: The pea family.
+solution: Fabaceae: vexillary aestivation, diadelphous (9 + 1) stamens, marginal placentation.
+
+--- Q mor-010 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.MOR.PARTS
+stem: Whorled phyllotaxy, with more than two leaves at a node, is found in
+*A: Alstonia
+B: china rose :: China rose has alternate phyllotaxy.
+C: guava :: Guava has opposite phyllotaxy.
+D: mustard :: Mustard has alternate phyllotaxy.
+hint: The devil tree.
+solution: Alstonia has whorled phyllotaxy.

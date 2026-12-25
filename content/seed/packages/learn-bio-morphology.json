@@ -1,0 +1,552 @@
+{
+ "lesson": {
+  "id": "learn-bio-morphology",
+  "version": 1,
+  "subject": "BIOLOGY",
+  "conceptCode": "BIO.C.MORPHOLOGY",
+  "title": "Morphology of flowering plants: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "parts",
+     "title": "Root, stem, leaf, flower, fruit, seed",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Roots: tap root (dicots), fibrous (monocots such as wheat), adventitious (from other parts: grass, Monstera, banyan). Modifications: storage (carrot, turnip, sweet potato), prop roots (banyan), stilt roots (maize, sugarcane), pneumatophores for breathing (Rhizophora in swamps).",
+        "Stem modifications: underground storage (potato tuber, ginger rhizome, onion bulb, Colocasia corm), tendrils (cucumber, grapevine), thorns (Citrus, Bougainvillea), flattened green phylloclade (Opuntia), Euphorbia; runners, stolons, offsets (Pistia, Eichhornia), suckers (banana, pineapple, Chrysanthemum).",
+        "Leaves: parallel venation in monocots, reticulate in dicots. Compound leaves: pinnate (neem), palmate (silk cotton). Phyllotaxy: alternate (china rose, mustard, sunflower), opposite (Calotropis, guava), whorled (Alstonia). Leaf modifications: tendrils (peas), spines (cacti), fleshy storage leaves (onion, garlic), phyllode (Australian Acacia), pitcher plant and Venus flytrap.",
+        "Inflorescence: racemose (main axis keeps growing) and cymose (main axis ends in a flower).",
+        "Flower: actinomorphic (mustard, datura, chilli) or zygomorphic (pea, gulmohur, bean, Cassia). Hypogynous (superior ovary: mustard, china rose, brinjal), perigynous (plum, rose, peach), epigynous (inferior ovary: guava, cucumber, sunflower ray florets).",
+        "Aestivation: valvate (Calotropis), twisted (china rose, lady's finger, cotton), imbricate (Cassia, gulmohur), vexillary (pea and bean).",
+        "Placentation: marginal (pea), axile (china rose, tomato, lemon), parietal (mustard, Argemone), free central (Dianthus, Primrose), basal (sunflower, marigold).",
+        "Fruits: mango and coconut are drupes; the edible part of coconut is the endosperm.",
+        "Families: Fabaceae (pea; vexillary aestivation, diadelphous stamens, marginal placentation), Solanaceae (potato, tomato, brinjal; swollen placenta, axile), Liliaceae (onion, Aloe, Asparagus; monocots, trimerous, perianth)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling the potato a root.",
+       "fix": "Potato tubers have nodes (eyes) and buds: it is a stem. Sweet potato is a root."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Pneumatophores",
+     "back": "breathing roots of Rhizophora"
+    },
+    {
+     "front": "Stilt roots",
+     "back": "maize and sugarcane"
+    },
+    {
+     "front": "Potato, ginger, onion, Colocasia",
+     "back": "underground stems"
+    },
+    {
+     "front": "Sweet potato and carrot",
+     "back": "roots"
+    },
+    {
+     "front": "Phylloclade",
+     "back": "Opuntia (flattened green stem)"
+    },
+    {
+     "front": "Pea tendrils",
+     "back": "modified leaflets"
+    },
+    {
+     "front": "Vexillary aestivation",
+     "back": "pea and bean"
+    },
+    {
+     "front": "Twisted aestivation",
+     "back": "china rose, cotton, lady's finger"
+    },
+    {
+     "front": "Marginal placentation",
+     "back": "pea"
+    },
+    {
+     "front": "Parietal placentation",
+     "back": "mustard, Argemone"
+    },
+    {
+     "front": "Free central placentation",
+     "back": "Dianthus, Primrose"
+    },
+    {
+     "front": "Edible part of coconut",
+     "back": "endosperm"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "mor-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these is a modified stem?",
+   "options": [
+    {
+     "id": "A",
+     "text": "potato tuber"
+    },
+    {
+     "id": "B",
+     "text": "sweet potato",
+     "whyWrong": "Sweet potato is a modified root.",
+     "misconception": "BIO.MOR.M.MODIFICATION"
+    },
+    {
+     "id": "C",
+     "text": "carrot",
+     "whyWrong": "Carrot is a modified tap root.",
+     "misconception": "BIO.MOR.M.MODIFICATION"
+    },
+    {
+     "id": "D",
+     "text": "turnip",
+     "whyWrong": "Turnip is a modified root.",
+     "misconception": "BIO.MOR.M.MODIFICATION"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Look for nodes with buds (\"eyes\")."
+   ],
+   "solution": "The potato tuber has nodes and buds, so it is a stem.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.MOR.PARTS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mor-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Pneumatophores, roots that grow upward to get oxygen, are found in",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rhizophora growing in swamps"
+    },
+    {
+     "id": "B",
+     "text": "maize",
+     "whyWrong": "Maize has stilt roots.",
+     "misconception": "BIO.MOR.M.MODIFICATION"
+    },
+    {
+     "id": "C",
+     "text": "banyan",
+     "whyWrong": "Banyan has prop roots.",
+     "misconception": "BIO.MOR.M.MODIFICATION"
+    },
+    {
+     "id": "D",
+     "text": "carrot",
+     "whyWrong": "Carrot has a storage root.",
+     "misconception": "BIO.MOR.M.MODIFICATION"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Mangroves."
+   ],
+   "solution": "In swampy areas Rhizophora has pneumatophores for respiration.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOR.PARTS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mor-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The tendrils of pea and the spines of cacti are modifications of",
+   "options": [
+    {
+     "id": "A",
+     "text": "leaves"
+    },
+    {
+     "id": "B",
+     "text": "stems",
+     "whyWrong": "Stem tendrils occur in cucumber and grapevine.",
+     "misconception": "BIO.MOR.M.MODIFICATION"
+    },
+    {
+     "id": "C",
+     "text": "roots",
+     "whyWrong": "Roots do not form these.",
+     "misconception": "BIO.MOR.M.MODIFICATION"
+    },
+    {
+     "id": "D",
+     "text": "flowers",
+     "whyWrong": "Flowers are not modified into tendrils here.",
+     "misconception": "BIO.MOR.M.MODIFICATION"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Pea tendrils replace leaflets."
+   ],
+   "solution": "Both are leaf modifications.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.MOR.PARTS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mor-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Vexillary aestivation is found in",
+   "options": [
+    {
+     "id": "A",
+     "text": "pea and bean"
+    },
+    {
+     "id": "B",
+     "text": "china rose",
+     "whyWrong": "China rose has twisted aestivation."
+    },
+    {
+     "id": "C",
+     "text": "Calotropis",
+     "whyWrong": "Calotropis has valvate aestivation."
+    },
+    {
+     "id": "D",
+     "text": "Cassia",
+     "whyWrong": "Cassia has imbricate aestivation."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A large standard petal over two wings and a keel."
+   ],
+   "solution": "Pea and bean flowers have vexillary (papilionaceous) aestivation.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOR.PARTS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mor-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Marginal placentation, with ovules along the ridge of a single ovary, is found in",
+   "options": [
+    {
+     "id": "A",
+     "text": "pea"
+    },
+    {
+     "id": "B",
+     "text": "mustard",
+     "whyWrong": "Mustard has parietal placentation."
+    },
+    {
+     "id": "C",
+     "text": "china rose",
+     "whyWrong": "China rose has axile placentation."
+    },
+    {
+     "id": "D",
+     "text": "Dianthus",
+     "whyWrong": "Dianthus has free central placentation."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The pod of a legume."
+   ],
+   "solution": "In pea the placenta forms a ridge along the ventral suture: marginal placentation.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOR.PARTS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mor-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The edible part of coconut is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "endosperm"
+    },
+    {
+     "id": "B",
+     "text": "mesocarp",
+     "whyWrong": "The mesocarp of coconut is fibrous."
+    },
+    {
+     "id": "C",
+     "text": "cotyledon",
+     "whyWrong": "The coconut's edible white kernel is endosperm."
+    },
+    {
+     "id": "D",
+     "text": "pericarp",
+     "whyWrong": "The pericarp is the fruit wall."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Coconut water is part of it too."
+   ],
+   "solution": "Coconut \"meat\" and water are the endosperm.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOR.PARTS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mor-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a hypogynous flower, the ovary is",
+   "options": [
+    {
+     "id": "A",
+     "text": "superior, with other parts below it"
+    },
+    {
+     "id": "B",
+     "text": "inferior, with other parts above it",
+     "whyWrong": "That is an epigynous flower."
+    },
+    {
+     "id": "C",
+     "text": "at the same level as the other parts",
+     "whyWrong": "That is a perigynous flower (half-inferior)."
+    },
+    {
+     "id": "D",
+     "text": "absent",
+     "whyWrong": "The ovary is present."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Mustard, china rose, brinjal."
+   ],
+   "solution": "In hypogynous flowers the gynoecium is highest and the ovary is superior.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "BIO.MOR.PARTS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mor-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A flattened green stem that does the work of leaves, as in Opuntia, is a",
+   "options": [
+    {
+     "id": "A",
+     "text": "phylloclade"
+    },
+    {
+     "id": "B",
+     "text": "phyllode",
+     "whyWrong": "A phyllode is a flattened leaf stalk, as in Australian Acacia.",
+     "misconception": "BIO.MOR.M.MODIFICATION"
+    },
+    {
+     "id": "C",
+     "text": "tendril",
+     "whyWrong": "A tendril is for climbing.",
+     "misconception": "BIO.MOR.M.MODIFICATION"
+    },
+    {
+     "id": "D",
+     "text": "corm",
+     "whyWrong": "A corm is an underground stem.",
+     "misconception": "BIO.MOR.M.MODIFICATION"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Cacti."
+   ],
+   "solution": "Opuntia has a phylloclade.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOR.PARTS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mor-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Diadelphous stamens and vexillary aestivation are features of the family",
+   "options": [
+    {
+     "id": "A",
+     "text": "Fabaceae"
+    },
+    {
+     "id": "B",
+     "text": "Solanaceae",
+     "whyWrong": "Solanaceae has epipetalous stamens and twisted or valvate aestivation."
+    },
+    {
+     "id": "C",
+     "text": "Liliaceae",
+     "whyWrong": "Liliaceae has a perianth and six stamens."
+    },
+    {
+     "id": "D",
+     "text": "Brassicaceae",
+     "whyWrong": "Brassicaceae has tetradynamous stamens."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The pea family."
+   ],
+   "solution": "Fabaceae: vexillary aestivation, diadelphous (9 + 1) stamens, marginal placentation.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOR.PARTS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mor-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Whorled phyllotaxy, with more than two leaves at a node, is found in",
+   "options": [
+    {
+     "id": "A",
+     "text": "Alstonia"
+    },
+    {
+     "id": "B",
+     "text": "china rose",
+     "whyWrong": "China rose has alternate phyllotaxy."
+    },
+    {
+     "id": "C",
+     "text": "guava",
+     "whyWrong": "Guava has opposite phyllotaxy."
+    },
+    {
+     "id": "D",
+     "text": "mustard",
+     "whyWrong": "Mustard has alternate phyllotaxy."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The devil tree."
+   ],
+   "solution": "Alstonia has whorled phyllotaxy.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "BIO.MOR.PARTS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

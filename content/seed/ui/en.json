@@ -2301,5 +2301,10 @@
   "growth.nextGaps": "What to fix next",
   "growth.nextJournal": "Mistake journal",
   "growth.parentTitle": "Growth over the last four weeks",
-  "growth.parentGaps": "What to fix first (from Find my gaps)"
+  "growth.parentGaps": "What to fix first (from Find my gaps)",
+  "study.allSubjects": "All subjects",
+  "study.biologyRevision": "Biology (NCERT)",
+  "study.physicsRevision": "Physics",
+  "study.chemistryRevision": "Chemistry",
+  "study.reviseWhich": "Which subject to revise"
 }

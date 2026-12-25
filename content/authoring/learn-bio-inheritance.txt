@@ -1,0 +1,192 @@
+# Principles of inheritance and variation (NCERT Class 12, chapter 4). Revision and a checked question bank.
+
+=== LEARN learn-bio-inheritance | BIO.C.INHERITANCE | Inheritance: crosses, ratios and disorders from scratch | BIOLOGY
+## start | Ratios are just counting | quick,standard,deep
+p: Genetics questions look hard but are only careful counting. Write the gametes, draw the Punnett square, and count. The ratios to remember are few: 3 : 1 and 1 : 2 : 1 for one gene, 9 : 3 : 3 : 1 for two genes, 1 : 1 for a test cross of a heterozygote. Everything else in this chapter is a named exception to these numbers.
+
+## mendel | Mendel's laws | quick,standard,deep
+list: Mendel worked on garden pea for 7 years (1856–1863) using 7 pairs of contrasting traits. ;; Law of dominance: in a heterozygote one allele (dominant) expresses itself. ;; Law of segregation: the two alleles separate during gamete formation, so each gamete carries one. ;; Law of independent assortment: in a dihybrid cross, genes for different traits sort independently (true for genes on different chromosomes). ;; Monohybrid F₂: phenotypic ratio 3 : 1, genotypic ratio 1 : 2 : 1. ;; Dihybrid F₂: phenotypic ratio 9 : 3 : 3 : 1. ;; Test cross: crossing with the homozygous recessive; a 1 : 1 result shows the parent was heterozygous.
+example: Monohybrid cross :: Tt × Tt: what fraction of the offspring is tall, and what fraction is homozygous? :: Gametes T and t from each parent; offspring TT : Tt : tt = 1 : 2 : 1. || Tall = TT + Tt = 3/4; homozygous = TT + tt = 1/2. :: 3/4 tall; 1/2 homozygous
+mistake: Giving 3 : 1 as the genotypic ratio of a monohybrid F₂. :: 3 : 1 is the phenotypic ratio; the genotypes are 1 : 2 : 1.
+
+## beyond | Beyond Mendel | quick,standard,deep
+list: Incomplete dominance: snapdragon (Antirrhinum) red × white gives pink; F₂ phenotype and genotype are both 1 : 2 : 1. ;; Co-dominance: both alleles show, as in the AB blood group. ;; ABO blood groups: gene I with three alleles (Iᴬ, Iᴮ, i), six genotypes and four phenotypes; an example of multiple alleles. ;; Pleiotropy: one gene affects several traits (phenylketonuria). ;; Polygenic inheritance: several genes add up to one trait, giving a range (human skin colour).
+mistake: Calling the AB blood group incomplete dominance. :: Both A and B antigens are fully expressed: that is co-dominance.
+
+## chromosomes | Chromosomes, linkage and sex | standard,deep
+list: Sutton and Boveri proposed the chromosomal theory of inheritance; Morgan worked on Drosophila and found linkage. ;; Genes close together on one chromosome are tightly linked and rarely separated; distant genes recombine more often. ;; Sex determination: XO in grasshopper (male XO), XY in humans and Drosophila (male heterogametic), ZW in birds (female heterogametic, ZW), haplodiploidy in honeybee (males haploid, from unfertilised eggs). ;; In humans the sex of the child is decided by the father's sperm, X or Y.
+check: In birds, which sex is heterogametic? :: The female (ZW).
+
+## disorders | Pedigrees and disorders | standard,deep
+list: Haemophilia and colour blindness: X-linked recessive, much more common in males; a carrier mother passes the allele to half her sons. ;; Sickle-cell anaemia: autosomal recessive; GAG → GUG makes valine replace glutamic acid at the sixth position of the β-globin chain. ;; Phenylketonuria: autosomal recessive (missing enzyme converting phenylalanine to tyrosine). ;; Thalassaemia: autosomal recessive; α (chromosome 16) and β (chromosome 11) types. ;; Down's syndrome: trisomy 21 (47 chromosomes). ;; Klinefelter's syndrome: 47, XXY male. ;; Turner's syndrome: 45, XO female.
+mistake: Expecting a haemophilic father to pass haemophilia to his son. :: A father gives his son a Y chromosome, so X-linked traits never pass from father to son.
+
+card: Monohybrid F₂ phenotype / genotype :: 3 : 1 / 1 : 2 : 1
+card: Dihybrid F₂ phenotype :: 9 : 3 : 3 : 1
+card: Test cross of a heterozygote :: 1 : 1
+card: Incomplete dominance example :: snapdragon (pink flowers)
+card: Co-dominance example :: AB blood group
+card: ABO genotypes / phenotypes :: 6 / 4
+card: Pleiotropy example :: phenylketonuria
+card: Polygenic trait example :: human skin colour
+card: Linkage was found by :: T. H. Morgan in Drosophila
+card: Female heterogametic :: birds (ZW)
+card: Sickle-cell mutation :: glutamic acid → valine at position 6 of β-globin
+card: Down's / Klinefelter's / Turner's :: trisomy 21 / 47, XXY / 45, XO
+
+=== BANK BIO.C.INHERITANCE | learn-bio-inheritance
+
+--- Q inh-001 | SINGLE | d1 | 30s | APPLY | skills: BIO.INH.MENDEL | diag
+stem: In a monohybrid cross, the genotypic ratio of the F₂ generation is
+*A: 1 : 2 : 1
+B: 3 : 1 :: 3 : 1 is the phenotypic ratio. :: BIO.INH.M.RATIO
+C: 9 : 3 : 3 : 1 :: That is the dihybrid phenotypic ratio. :: BIO.INH.M.RATIO
+D: 1 : 1 :: That is a test cross of a heterozygote. :: BIO.INH.M.RATIO
+hint: TT : Tt : tt.
+solution: TT : Tt : tt = 1 : 2 : 1.
+
+--- Q inh-002 | SINGLE | d2 | 40s | APPLY | skills: BIO.INH.MENDEL | diag
+stem: A tall pea plant crossed with a dwarf (tt) plant gives tall and dwarf offspring in equal numbers. The tall parent was
+*A: heterozygous (Tt)
+B: homozygous (TT) :: TT × tt would give only tall offspring. :: BIO.INH.M.RATIO
+C: homozygous recessive :: A homozygous recessive plant would be dwarf. :: BIO.INH.M.RATIO
+D: impossible to tell :: The 1 : 1 test-cross ratio tells us. :: BIO.INH.M.RATIO
+hint: This is a test cross.
+solution: A 1 : 1 test-cross result shows the tall parent was Tt.
+
+--- Q inh-003 | SINGLE | d2 | 40s | APPLY | skills: BIO.INH.MENDEL
+stem: In a dihybrid cross RrYy × RrYy, the fraction of offspring that show both recessive traits is
+*A: 1/16
+B: 3/16 :: 3/16 is each single-recessive class. :: BIO.INH.M.RATIO
+C: 9/16 :: 9/16 show both dominant traits. :: BIO.INH.M.RATIO
+D: 1/4 :: Both recessive needs rr (1/4) and yy (1/4): 1/16. :: BIO.INH.M.RATIO
+hint: Multiply the probabilities.
+solution: (1/4)(1/4) = 1/16.
+calc: (1/4)*(1/4) = 0.0625
+
+--- Q inh-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.INH.MENDEL
+stem: The law of independent assortment holds for two genes that
+*A: lie on different chromosomes
+B: lie very close together on the same chromosome :: Closely linked genes are usually inherited together.
+C: are alleles of the same gene :: Alleles of one gene segregate; they do not assort independently of each other.
+D: show incomplete dominance :: Dominance does not decide assortment.
+hint: What did Morgan find about genes on one chromosome?
+solution: Genes on different chromosomes assort independently; linked genes do not.
+
+--- Q inh-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.INH.DEVIATIONS | diag
+stem: In snapdragon, red (RR) × white (rr) gives pink (Rr) F₁. The F₂ phenotypic ratio is
+*A: 1 red : 2 pink : 1 white
+B: 3 red : 1 white :: With incomplete dominance the heterozygote looks different. :: BIO.INH.M.CODOM_INCOMPLETE
+C: 9 : 3 : 3 : 1 :: Only one gene is involved. :: BIO.INH.M.RATIO
+D: all pink :: F₂ re-forms the red and white types. :: BIO.INH.M.CODOM_INCOMPLETE
+hint: Each genotype has its own phenotype.
+solution: With incomplete dominance, phenotype and genotype ratios are both 1 : 2 : 1.
+
+--- Q inh-006 | SINGLE | d1 | 30s | UNDERSTAND | skills: BIO.INH.DEVIATIONS | diag
+stem: The AB blood group is an example of
+*A: co-dominance
+B: incomplete dominance :: A and B antigens are both fully expressed, not blended. :: BIO.INH.M.CODOM_INCOMPLETE
+C: pleiotropy :: Pleiotropy is one gene with several effects.
+D: polygenic inheritance :: ABO is controlled by a single gene.
+hint: Both antigens appear on the red cells.
+solution: Iᴬ and Iᴮ are both expressed in Iᴬ Iᴮ: co-dominance.
+
+--- Q inh-007 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.INH.DEVIATIONS
+stem: The ABO blood group system in humans has
+*A: three alleles, six genotypes and four phenotypes
+B: two alleles, three genotypes and four phenotypes :: There are three alleles: Iᴬ, Iᴮ and i.
+C: three alleles, four genotypes and six phenotypes :: The numbers are swapped.
+D: four alleles, six genotypes and four phenotypes :: There are three alleles.
+hint: Count the combinations of Iᴬ, Iᴮ and i.
+solution: Three alleles give six genotypes (IᴬIᴬ, Iᴬi, IᴮIᴮ, Iᴮi, IᴬIᴮ, ii) and four phenotypes (A, B, AB, O).
+
+--- Q inh-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.INH.DEVIATIONS
+stem: Human skin colour is an example of
+*A: polygenic inheritance
+B: multiple allelism :: Skin colour is controlled by several genes, not by many alleles of one gene.
+C: co-dominance :: Skin colour shows a continuous range.
+D: pleiotropy :: Pleiotropy is one gene, many effects.
+hint: A continuous range of shades.
+solution: Several genes add their effects, giving a continuous range of skin colour.
+
+--- Q inh-009 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.INH.LINKAGE | diag
+stem: In birds, the female is
+*A: heterogametic, ZW
+B: homogametic, ZZ :: ZZ is the male. :: BIO.INH.M.SEX_SYSTEM
+C: heterogametic, XY :: Birds use the ZW system. :: BIO.INH.M.SEX_SYSTEM
+D: haploid :: Haploid males occur in honeybees. :: BIO.INH.M.SEX_SYSTEM
+hint: The opposite of humans.
+solution: In birds females are ZW (heterogametic) and males ZZ.
+
+--- Q inh-010 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.INH.LINKAGE
+stem: In grasshoppers, sex is determined by
+*A: the XO mechanism, the male having only one X chromosome
+B: the ZW mechanism :: ZW is the bird system. :: BIO.INH.M.SEX_SYSTEM
+C: haplodiploidy :: Haplodiploidy is seen in honeybees. :: BIO.INH.M.SEX_SYSTEM
+D: the XY mechanism with a heterogametic female :: In XY systems the male is heterogametic. :: BIO.INH.M.SEX_SYSTEM
+hint: One sex lacks a partner chromosome.
+solution: Grasshoppers have the XO type: males are XO, females XX.
+
+--- Q inh-011 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.INH.LINKAGE
+stem: Two genes on the same chromosome are very close to each other. They will show
+*A: very little recombination
+B: a lot of recombination :: Distant genes recombine more often.
+C: independent assortment :: Linked genes do not assort independently.
+D: co-dominance :: Co-dominance concerns alleles of one gene.
+hint: Morgan's white-eye and yellow-body genes.
+solution: Tightly linked genes are rarely separated by crossing over.
+
+--- Q inh-012 | SINGLE | d2 | 40s | ANALYSE | skills: BIO.INH.DISORDERS | diag
+stem: A haemophilic man marries a woman who is not a carrier. Their sons will be
+*A: all normal
+B: all haemophilic :: Sons get their X from the mother, who is normal. :: BIO.INH.M.SEX_LINKED
+C: half haemophilic :: That would need a carrier mother. :: BIO.INH.M.SEX_LINKED
+D: carriers :: Males cannot be carriers of an X-linked trait; they either have it or not. :: BIO.INH.M.SEX_LINKED
+hint: Where does a son's X come from?
+solution: Sons inherit the father's Y and the mother's (normal) X, so all sons are normal; all daughters are carriers.
+
+--- Q inh-013 | SINGLE | d2 | 40s | ANALYSE | skills: BIO.INH.DISORDERS
+stem: A carrier woman for colour blindness marries a man with normal vision. The probability that a son will be colour-blind is
+*A: 1/2
+B: 1/4 :: 1/4 is the chance for any child; for a son it is 1/2. :: BIO.INH.M.SEX_LINKED
+C: 0 :: Sons can receive her affected X. :: BIO.INH.M.SEX_LINKED
+D: 1 :: She has one normal X too. :: BIO.INH.M.SEX_LINKED
+hint: The son gets one of her two X chromosomes.
+solution: Each son receives one of her X chromosomes; half carry the allele.
+calc: 1/2 = 0.5
+
+--- Q inh-014 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.INH.DISORDERS | diag
+stem: In sickle-cell anaemia, the change in the β-globin chain is
+*A: valine in place of glutamic acid at the sixth position
+B: glutamic acid in place of valine at the sixth position :: The swap is the other way round.
+C: a missing chain of α-globin :: That relates to α-thalassaemia.
+D: an extra chromosome 11 :: It is a point mutation, not a chromosomal change.
+hint: GAG becomes GUG.
+solution: A single base change (GAG → GUG) puts valine in place of glutamic acid at position 6.
+
+--- Q inh-015 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.INH.DISORDERS | diag
+stem: Klinefelter's syndrome has the karyotype
+*A: 47, XXY
+B: 45, XO :: That is Turner's syndrome.
+C: 47, trisomy 21 :: That is Down's syndrome.
+D: 46, XY :: That is a normal male.
+hint: An extra X in a male.
+solution: Klinefelter's syndrome: 47, XXY.
+
+--- Q inh-016 | SINGLE | d2 | 40s | REMEMBER | skills: BIO.INH.DISORDERS
+stem: Phenylketonuria is an example of
+*A: an autosomal recessive disorder that also shows pleiotropy
+B: an X-linked dominant disorder :: It is autosomal recessive.
+C: a chromosomal disorder :: It is caused by a single gene.
+D: co-dominance :: It is a recessive disorder.
+hint: Missing enzyme for phenylalanine.
+solution: PKU is autosomal recessive; one mutant gene causes several effects (pleiotropy).
+
+--- Q inh-017 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.INH.LINKAGE
+stem: In humans, the sex of the child is decided by
+*A: whether the sperm carries an X or a Y chromosome
+B: the ovum, which carries X or Y :: Every ovum carries an X.
+C: the mother's age :: Sex depends on the sperm's sex chromosome.
+D: the number of autosomes :: Autosomes do not decide sex.
+hint: Which parent makes two kinds of gametes?
+solution: Males produce X and Y sperms in equal numbers; the sperm decides the child's sex.

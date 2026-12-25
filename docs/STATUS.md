@@ -2,6 +2,18 @@
 
 **Tests on the final build of update 11 (fresh databases):** backend 267/267; browser 52/52; web typecheck; API contract 351/351; design tokens and generated content up to date. (Update 8 also ran: mobile equation parser 3/3, mobile typecheck, Android and iOS bundles; the phone app is not redesigned yet, so these were not re-run.) **Not run:** any phone, real AI, real email, ClamAV or OCR, screen readers. NEETIITPro is still **not ready to launch** for the reasons under "What only people, accounts or devices can do now".
 
+## Learning engine, parts 2 and 3 (27 Dec): all of NEET physics and biology
+- **Physics, complete:** every NEET physics unit (21 including Maths for Physics) has a from-scratch concept builder and a bank whose numbers are recomputed by the build: 391 questions.
+- **Biology, complete:** all 32 NCERT chapters have an NCERT-line revision lesson (with flashcards) and a question bank: 369 questions. Before this, each biology chapter had only one question.
+- **Total:** 760 checked questions in 53 builders; every question carries skills, and wrong options carry the misconception they show where one fits (a wrong tag would mislead the diagnosis, so many factual options carry none).
+- **Practice feedback** now names the misconception behind a wrong choice, states the right idea, and links to the exact section; "Re-learn" opens the skill's section; the concept builder is offered before the chapter notes.
+- **My growth** (`/growth`, and inside the parent's child view): strong skills and misconceptions now against four weeks ago, skills that became strong, misconceptions fixed, an 8-week trend, from her own answers only; practice minutes go to parents only if she shares study time.
+- **Parent view** also shows the read-only fix-first list (when progress is shared).
+- **Flashcards by subject** (Study tools): daily NCERT biology revision on its own, with reviews due per subject.
+- **Find my gaps** lists physics first (Maths for Physics leads), then chemistry, mathematics, biology.
+- All content is AI-drafted (labelled "teacher review pending"); a physics and a biology teacher should review it before it is relied on.
+- Tests (fresh databases): backend 275/275 (AI evaluation gates pass over all 760 questions), browser 55/55, web typecheck, contract 358/358. Not tested: phone app (its packages are not installed in the build sandbox), Windows, real AI.
+
 ## Learning engine, part 1 (26 Dec): find the gaps, fix them, learn from mistakes
 Built for one purpose: help a student who works hard but "doesn't get" physics find exactly what is missing and fix it.
 - **Maths for Physics** (new foundation chapter): rearranging formulas, trigonometry, vectors, components, dot and cross products, graphs, differentiation, integration, approximations. Taught from zero with analogies, worked examples and common mistakes; 36 questions.

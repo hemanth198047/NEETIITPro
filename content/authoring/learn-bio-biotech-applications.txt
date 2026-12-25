@@ -1,0 +1,116 @@
+# Biotechnology and its applications (NCERT Class 12, chapter 10). Revision and a checked question bank.
+
+=== LEARN learn-bio-biotech-applications | BIO.C.BIOTECH_APPLICATIONS | Biotechnology applications: NCERT revision | BIOLOGY
+## start | Each product, its gene, its use | quick,standard,deep
+p: Learn each application as a triple: the product, the gene or method, and the problem it solves. Bt cotton (cry genes, bollworms), RNAi tobacco (nematodes), human insulin (A and B chains), ADA gene therapy, and the first transgenic cow Rosie.
+
+## agriculture | Agriculture | quick,standard,deep
+list: GM crops: tolerance to stresses, less pesticide use, less post-harvest loss, better nutrition (Golden rice, rich in vitamin A). ;; Bt toxin comes from Bacillus thuringiensis. It is made as an inactive protoxin; the alkaline pH of the insect gut activates it, and it binds the gut epithelium, making pores that kill the insect. ;; cryIAc and cryIIAb control cotton bollworms; cryIAb controls corn borer. ;; RNA interference (RNAi): Meloidogyne incognita, a nematode, attacks tobacco roots. Nematode-specific genes introduced with Agrobacterium make both sense and antisense RNA, forming dsRNA that silences the nematode's mRNA.
+mistake: Thinking Bt toxin kills the bacterium that makes it. :: It is stored as an inactive protoxin and becomes active only in the alkaline insect gut.
+
+## medicine | Medicine, transgenics, ethics | quick,standard,deep
+list: Human insulin: two polypeptide chains A and B joined by disulphide bridges; made as pro-insulin with a C peptide that is removed. In 1983 Eli Lilly made chains A and B separately in E. coli and joined them. ;; Gene therapy: the first case (1990) was a 4-year-old girl with adenosine deaminase (ADA) deficiency; lymphocytes were given a functional ADA cDNA by a retroviral vector. A permanent cure needs the gene in early embryonic cells. ;; Molecular diagnosis: recombinant DNA technology, PCR and ELISA detect infections early. ;; Transgenic animals are used to study disease, test vaccine and chemical safety, and make biological products. Rosie (1997), the first transgenic cow, gave milk with human alpha-lactalbumin (2.4 g per litre). ;; The Genetic Engineering Appraisal Committee (GEAC) decides on GM research and the release of GM organisms in India. ;; Biopiracy: use of bio-resources without authorisation or compensation (for example basmati rice, turmeric, neem).
+
+card: Bt toxin source :: Bacillus thuringiensis
+card: Bt toxin is activated by :: the alkaline pH of the insect gut
+card: Genes against cotton bollworm :: cryIAc and cryIIAb
+card: Gene against corn borer :: cryIAb
+card: Nematode controlled by RNAi in tobacco :: Meloidogyne incognita
+card: Insulin chains :: A and B, joined by disulphide bonds
+card: First genetically engineered human insulin :: Eli Lilly, 1983
+card: First gene therapy (1990) :: ADA deficiency
+card: First transgenic cow :: Rosie (1997), human alpha-lactalbumin
+card: Body deciding GM release in India :: GEAC
+card: Golden rice is rich in :: vitamin A
+
+=== BANK BIO.C.BIOTECH_APPLICATIONS | learn-bio-biotech-applications
+
+--- Q bta-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BTA.AGRI | diag
+stem: Bt toxin does not kill the Bacillus that produces it because
+*A: it is stored as an inactive protoxin, activated only in the alkaline insect gut
+B: the bacterium has a tough wall that blocks it :: The toxin is inactive inside the bacterium. :: BIO.BTA.M.BT
+C: it is made only after the bacterium dies :: It is made and stored as crystals. :: BIO.BTA.M.BT
+D: it is activated by acidic conditions in the bacterium :: Activation needs alkaline pH. :: BIO.BTA.M.BT
+hint: Where does the toxin become active?
+solution: The protoxin becomes active only at the alkaline pH of the insect gut.
+
+--- Q bta-002 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BTA.AGRI | diag
+stem: The cry genes that control cotton bollworms are
+*A: cryIAc and cryIIAb
+B: cryIAb only :: cryIAb controls corn borer. :: BIO.BTA.M.BT
+C: cryIIIA :: That is not the NCERT pair for cotton. :: BIO.BTA.M.BT
+D: cryIAb and cryIIIA :: The cotton genes are cryIAc and cryIIAb. :: BIO.BTA.M.BT
+hint: One "I" and one "II".
+solution: cryIAc and cryIIAb control cotton bollworms; cryIAb controls corn borer.
+
+--- Q bta-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BTA.AGRI | diag
+stem: RNA interference protects tobacco plants from the nematode Meloidogyne incognita by
+*A: producing double-stranded RNA that silences a specific nematode mRNA
+B: making the plant produce Bt toxin :: Bt toxin is used against insects.
+C: killing the nematode with an antibiotic :: No antibiotic is involved.
+D: making the roots too hard to enter :: The method silences nematode genes.
+hint: Sense and antisense RNA.
+solution: The introduced genes make sense and antisense RNA; the dsRNA silences the parasite's mRNA, so it cannot survive.
+
+--- Q bta-004 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BTA.AGRI
+stem: Golden rice is a genetically modified variety rich in
+*A: vitamin A
+B: vitamin C :: Golden rice carries provitamin A.
+C: iron only :: It was made to tackle vitamin A deficiency.
+D: protein :: It is known for vitamin A.
+hint: Its golden colour comes from β-carotene.
+solution: Golden rice is enriched in vitamin A (β-carotene).
+
+--- Q bta-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BTA.MEDICINE | diag
+stem: In human insulin, chains A and B are held together by
+*A: disulphide bridges
+B: peptide bonds between the chains :: The chains are linked by disulphide bridges.
+C: hydrogen bonds only :: Covalent disulphide bonds link them.
+D: the C peptide :: The C peptide is removed in mature insulin.
+hint: Sulphur–sulphur bonds.
+solution: Mature insulin has chains A and B joined by disulphide bridges; the C peptide is removed.
+
+--- Q bta-006 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BTA.MEDICINE | diag
+stem: The first clinical gene therapy, in 1990, was given for
+*A: adenosine deaminase (ADA) deficiency
+B: haemophilia :: Haemophilia was not the first case.
+C: diabetes :: Diabetes is treated with insulin.
+D: sickle-cell anaemia :: That was not the first case.
+hint: A 4-year-old girl with an immune disorder.
+solution: The first gene therapy treated ADA deficiency using lymphocytes given a working ADA cDNA.
+
+--- Q bta-007 | SINGLE | d1 | 30s | REMEMBER | skills: BIO.BTA.MEDICINE
+stem: Rosie, the first transgenic cow, produced milk containing
+*A: human alpha-lactalbumin
+B: human insulin :: Insulin is made in bacteria.
+C: human growth hormone :: Rosie's milk had alpha-lactalbumin.
+D: Bt toxin :: Bt toxin is in crops.
+hint: A protein that made the milk better for babies.
+solution: Rosie (1997) gave milk with human alpha-lactalbumin (2.4 g per litre).
+
+--- Q bta-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BTA.MEDICINE
+stem: In India, the body that decides on GM research and the release of GM organisms for public use is
+*A: GEAC
+B: ICMR :: ICMR is a medical research council.
+C: WHO :: WHO is an international health body.
+D: CSIR :: CSIR runs research laboratories.
+hint: Genetic Engineering Appraisal Committee.
+solution: The Genetic Engineering Appraisal Committee (GEAC).
+
+--- Q bta-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BTA.MEDICINE
+stem: Biopiracy means
+*A: using bio-resources without proper authorisation or compensation to the people concerned
+B: transferring genes between species :: That is genetic engineering.
+C: conserving rare plants in seed banks :: That is ex situ conservation.
+D: making vaccines from microbes :: That is biotechnology.
+hint: Basmati, turmeric and neem cases.
+solution: Biopiracy is the use of bio-resources by multinational companies without authorisation or fair payment.
+
+--- Q bta-010 | SINGLE | d2 | 40s | UNDERSTAND | skills: BIO.BTA.MEDICINE
+stem: A permanent cure for ADA deficiency by gene therapy would need the gene to be introduced into
+*A: cells at an early embryonic stage
+B: mature lymphocytes, once :: Lymphocytes are not immortal, so treatment must be repeated.
+C: red blood cells :: RBCs have no nucleus.
+D: liver cells of the adult :: NCERT names cells at an early embryonic stage for a permanent cure.
+hint: Lymphocytes do not live forever.
+solution: Introducing the gene into early embryonic cells could give a permanent cure.
