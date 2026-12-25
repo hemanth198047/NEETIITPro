@@ -5,6 +5,8 @@ import { useAuth } from "../auth";
 import { DemoTag, ErrorNote, Loading, pct, useLoad } from "../components/ui";
 import { ItemTools, PrerequisitePanel, QuestionForm } from "../components/studioTools";
 import { tx } from "../i18n";
+import { ChildGrowth } from "./Growth";
+import { GapsReport, type Diagnosis } from "./Gaps";
 
 // ------------------------------------------------------------------ sign in
 // ------------------------------------------------------------------ family: parent and student views
@@ -66,8 +68,22 @@ function ChildSummary({ id }: { id: string }) {
       <h3>{tx("dash.tests")}</h3>
       {s.tests.length === 0 ? <p className="muted">{tx("dash.noTestsYet")}</p> : <ul>{s.tests.map((t: any, i: number) => <li key={i}>{t.title}: {t.score} / {t.maxScore} ({new Date(t.submittedAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })})</li>)}</ul>}
       <WeeklySummary id={id} />
+      <ChildGrowth id={id} />
+      <ChildGaps id={id} />
       <h3>{tx("dash.areasToSupport")}</h3>
       {s.focusAreas.length === 0 ? <p className="muted">{tx("dash.nothingFlaggedRightNow")}</p> : <ul>{s.focusAreas.map((f: any, i: number) => <li key={i}><strong>{f.concept}</strong>: {f.explanation}</li>)}</ul>}
+    </section>
+  );
+}
+
+/** The child's current gaps, read-only: what to fix first and how each skill stands (no practice buttons for a parent). */
+function ChildGaps({ id }: { id: string }) {
+  const [d, err] = useLoad(() => get<Diagnosis>(`/parent/children/${id}/diagnosis`), [id]);
+  return (
+    <section aria-labelledby="cgaps-h">
+      <h3 id="cgaps-h">{tx("growth.parentGaps")}</h3>
+      <ErrorNote error={err} />
+      {d ? <GapsReport d={d} student={false} /> : err ? null : <Loading />}
     </section>
   );
 }

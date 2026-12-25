@@ -1,0 +1,235 @@
+# Magnetic effects of current and magnetism, built from scratch.
+
+=== LEARN learn-phy-magnetism | PHY.U.MAGNETIC | Magnetism: moving charges and their fields from scratch | PHYSICS
+## start | The one idea behind the whole chapter | quick,standard,deep
+p: Moving charges make magnetic fields, and magnetic fields push on moving charges. A charge at rest feels no magnetic force at all. Everything in this chapter, from a cyclotron to a galvanometer, comes from these two sentences and a sideways rule: the magnetic force is always at right angles to the motion.
+analogy: A magnetic field is like a steering hand on a moving bicycle: it can turn you but cannot push you faster or slow you down, because it always pushes sideways.
+
+## force | Force on a moving charge | quick,standard,deep
+p: A charge q moving with velocity v in a field B feels F = qvB sin θ, where θ is the angle between v and B. The force is perpendicular to both v and B (direction by the right-hand rule for positive q; reverse for electrons). Because the force is always sideways, it does no work: the speed never changes.
+eq: F = qvB\sin\theta,\qquad r = \dfrac{mv}{qB},\qquad T = \dfrac{2\pi m}{qB} :: force, radius and period of circular motion
+list: v parallel to B: no force, the charge goes straight. ;; v perpendicular to B: a circle of radius r = mv/qB. ;; At another angle: a helix (circle across B, steady drift along B). ;; The period T = 2πm/qB does not depend on speed: this is why a cyclotron works.
+example: Proton in a field :: A proton (m = 1.67 × 10⁻²⁷ kg, q = 1.6 × 10⁻¹⁹ C) moves at 2 × 10⁶ m/s perpendicular to a 0.5 T field. Find the radius of its path. :: r = mv/qB = (1.67 × 10⁻²⁷ × 2 × 10⁶)/(1.6 × 10⁻¹⁹ × 0.5). || r = 3.34 × 10⁻²¹/8 × 10⁻²⁰ ≈ 0.042 m. :: about 4.2 cm
+mistake: Thinking the field can speed up the charge. :: The force is perpendicular to the velocity, so the work done is zero and the speed stays the same.
+check: An electron and a proton enter the same field with the same speed. Which moves in the smaller circle? :: The electron: r = mv/qB and its mass is far smaller (it also curves the opposite way).
+
+## wire | Force on a wire and between wires | quick,standard,deep
+p: A wire of length L carrying current I in a field B feels F = BIL sin θ. Two long parallel wires a distance d apart push on each other with a force per unit length F/L = μ₀I₁I₂/2πd. Same-direction currents attract; opposite currents repel.
+eq: F = BIL\sin\theta,\qquad \dfrac{F}{L} = \dfrac{\mu_0 I_1 I_2}{2\pi d} :: force on a wire; between parallel wires
+example: Force on a wire :: A 0.5 m wire carrying 4 A lies perpendicular to a 0.2 T field. Find the force. :: F = BIL = 0.2 × 4 × 0.5. :: 0.4 N
+mistake: Thinking parallel currents repel like like charges. :: For currents it is the other way: parallel currents attract.
+check: What is the force on a wire laid along the field lines? :: Zero, since sin 0° = 0.
+
+## field | Fields made by currents | quick,standard,deep
+p: The field of a long straight wire circles it: B = μ₀I/2πr, with μ₀ = 4π × 10⁻⁷ T m/A. Right-hand grip rule: thumb along the current, fingers curl the way the field goes. At the centre of a circular loop of radius R, B = μ₀I/2R (N turns: multiply by N). Inside a long solenoid with n turns per metre, B = μ₀nI, uniform and independent of the radius.
+eq: B_{\text{wire}} = \dfrac{\mu_0 I}{2\pi r},\qquad B_{\text{loop}} = \dfrac{\mu_0 N I}{2R},\qquad B_{\text{solenoid}} = \mu_0 n I :: the three fields to know
+example: Field near a wire :: Find the field 5 cm from a long wire carrying 10 A. :: B = μ₀I/2πr = (4π × 10⁻⁷ × 10)/(2π × 0.05). || = 2 × 10⁻⁷ × 10/0.05 = 4 × 10⁻⁵ T. :: 4 × 10⁻⁵ T
+mistake: Using μ₀I/2πr at the centre of a loop. :: The loop's centre field is μ₀I/2R, which has no π and is π times larger.
+check: If the current in a solenoid doubles and the number of turns per metre halves, what happens to the field inside? :: Nothing: B = μ₀nI stays the same.
+
+## dipole | Loops as magnets; the galvanometer | standard,deep
+p: A current loop acts like a small bar magnet with magnetic moment m = NIA, pointing along the normal given by the right-hand rule. In a uniform field it feels a torque τ = mB sin θ, which turns it to line up with B. This torque drives a moving-coil galvanometer. A small resistance (a shunt) in parallel turns it into an ammeter; a large resistance in series turns it into a voltmeter.
+eq: m = NIA,\qquad \tau = mB\sin\theta,\qquad S = \dfrac{I_g G}{I - I_g},\qquad R = \dfrac{V}{I_g} - G :: moment, torque, ammeter shunt, voltmeter series resistance
+example: Torque on a coil :: A coil of 50 turns and area 0.01 m² carries 2 A in a 0.4 T field, with its plane parallel to the field. Find the torque. :: Plane parallel to B means the normal is perpendicular to B: θ = 90°. || τ = NIAB = 50 × 2 × 0.01 × 0.4. :: 0.4 N m
+check: Is a uniform field able to move a current loop from place to place? :: No: the net force is zero; it only produces a torque.
+
+## matter | Magnetic materials | standard,deep
+p: Diamagnetic materials (copper, water, bismuth) are weakly pushed out of a field; susceptibility is small and negative. Paramagnetic materials (aluminium, oxygen) are weakly pulled in; susceptibility is small and positive and falls as temperature rises (Curie's law). Ferromagnetic materials (iron, nickel, cobalt) are strongly pulled in, with domains, hysteresis and a Curie temperature above which they become paramagnetic.
+list: Soft iron: narrow hysteresis loop, low retentivity and coercivity: good for electromagnet and transformer cores. ;; Steel: wide loop, high retentivity and coercivity: good for permanent magnets. ;; Superconductors are perfect diamagnets.
+check: Why is soft iron, not steel, used in a transformer core? :: Its narrow hysteresis loop means little energy is lost each cycle, and it magnetises and demagnetises easily.
+
+card: Magnetic force on a charge :: F = qvB sin θ, perpendicular to v and B
+card: Work done by a magnetic force :: zero; speed never changes
+card: Radius in a field :: r = mv/qB
+card: Cyclotron period :: T = 2πm/qB, independent of speed
+card: Parallel currents :: attract
+card: Long straight wire :: B = μ₀I/2πr
+card: Centre of a loop :: B = μ₀NI/2R
+card: Long solenoid :: B = μ₀nI
+card: Torque on a loop :: τ = NIAB sin θ
+card: Ammeter / voltmeter from galvanometer :: small shunt in parallel / large resistance in series
+
+=== BANK PHY.U.MAGNETIC | learn-phy-magnetism
+
+--- Q mag-001 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.MAG.FORCE | diag
+stem: A charged particle moves through a uniform magnetic field. The field cannot change the particle's
+*A: speed
+B: direction of motion :: Turning the particle is exactly what the field does. :: PHY.MAG.M.WORK_DONE
+C: velocity :: Velocity includes direction, and the direction changes. :: PHY.MAG.M.WORK_DONE
+D: momentum :: Momentum is a vector; its direction changes. :: PHY.MAG.M.WORK_DONE
+hint: Is the force ever along the motion?
+solution: The magnetic force is always perpendicular to velocity, so it does no work: the speed (and kinetic energy) stays constant.
+
+--- Q mag-002 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.MAG.FORCE | diag
+stem: An electron moves parallel to a uniform magnetic field. The magnetic force on it is
+*A: zero
+B: along the field :: The force is never along B; here sin 0° = 0 makes it zero. :: PHY.MAG.M.FORCE_ALONG_B
+C: maximum :: It is maximum when v is perpendicular to B. :: PHY.MAG.M.FORCE_ALONG_B
+D: opposite to the field :: The force is perpendicular to B or zero. :: PHY.MAG.M.FORCE_ALONG_B
+hint: F = qvB sin θ.
+solution: θ = 0°, so F = 0 and the electron moves straight on.
+
+--- Q mag-003 | SINGLE | d2 | 60s | APPLY | skills: PHY.MAG.FORCE, PHY.MFP.ALGEBRA | diag
+stem: A proton (m = 1.67 × 10⁻²⁷ kg, q = 1.6 × 10⁻¹⁹ C) moves at 2 × 10⁶ m/s perpendicular to a 0.5 T field. The radius of its path is about
+*A: 4.2 cm
+B: 24 m :: That is qB/mv upside down. :: PHY.MAG.M.RADIUS_INVERSE
+C: 0.42 cm :: Check the powers of ten: 3.34 × 10⁻²¹ / 8 × 10⁻²⁰ ≈ 0.042 m. :: PHY.MFP.M.POWER10
+D: 42 cm :: Check the powers of ten: 0.042 m is 4.2 cm. :: PHY.MFP.M.POWER10
+hint: r = mv/qB.
+solution: r = (1.67 × 10⁻²⁷ × 2 × 10⁶)/(1.6 × 10⁻¹⁹ × 0.5) ≈ 0.042 m = 4.2 cm.
+calc: 1.67e-27*2e6/(1.6e-19*0.5)*100 = 4.175
+
+--- Q mag-004 | SINGLE | d2 | 50s | ANALYSE | skills: PHY.MAG.FORCE
+stem: A proton and an alpha particle (twice the charge, four times the mass) enter the same field with the same speed, perpendicular to it. The ratio of their radii, r_p : r_α, is
+*A: 1 : 2
+B: 2 : 1 :: r = mv/qB: the alpha has m/q twice as big, so its radius is bigger. :: PHY.MAG.M.RADIUS_INVERSE
+C: 1 : 4 :: The charge doubles too, which halves the effect of the mass. :: PHY.MAG.M.RADIUS_INVERSE
+D: 1 : 1 :: Their m/q ratios differ. :: PHY.MAG.M.RADIUS_INVERSE
+hint: Compare m/q for each.
+solution: r ∝ m/q: proton 1/1, alpha 4/2 = 2. So r_p : r_α = 1 : 2.
+
+--- Q mag-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.MAG.FORCE
+stem: In a cyclotron, the time a particle takes for each half-turn
+*A: stays the same as the particle speeds up
+B: increases as the particle speeds up :: The radius grows with speed, but so does the distance; T = 2πm/qB has no v. :: PHY.MAG.M.RADIUS_INVERSE
+C: decreases as the particle speeds up :: T = 2πm/qB does not depend on speed (below relativistic speeds). :: PHY.MAG.M.RADIUS_INVERSE
+D: depends on the radius of the dees :: The period depends only on m, q and B. :: PHY.MAG.M.RADIUS_INVERSE
+hint: Write T = 2πr/v with r = mv/qB.
+solution: T = 2πm/qB: independent of speed, so a fixed-frequency voltage keeps in step.
+
+--- Q mag-006 | NUMERIC | d2 | 50s | APPLY | skills: PHY.MAG.FORCE
+stem: A particle of charge 2 × 10⁻⁶ C moves at 300 m/s at 30° to a field of 0.5 T. Find the magnetic force, in units of 10⁻⁴ N.
+answer: 1.5 ± 0.01
+hint: F = qvB sin θ.
+solution: F = 2 × 10⁻⁶ × 300 × 0.5 × 0.5 = 1.5 × 10⁻⁴ N.
+calc: 2e-6*300*0.5*0.5/1e-4 = 1.5
+
+--- Q mag-007 | SINGLE | d1 | 40s | APPLY | skills: PHY.MAG.WIRE | diag
+stem: A 0.5 m wire carrying 4 A lies perpendicular to a 0.2 T field. The force on it is
+*A: 0.4 N
+B: 1.6 N :: Multiply by L = 0.5 m too. :: PHY.MFP.M.REARRANGE
+C: 10 N :: F = BIL, not I/(BL). :: PHY.MFP.M.REARRANGE
+D: zero :: Zero would need the wire to lie along the field. :: PHY.MAG.M.FORCE_ALONG_B
+hint: F = BIL sin 90°.
+solution: F = 0.2 × 4 × 0.5 = 0.4 N.
+calc: 0.2*4*0.5 = 0.4
+
+--- Q mag-008 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.MAG.WIRE | diag
+stem: Two long parallel wires carry currents in the same direction. They
+*A: attract each other
+B: repel each other :: Currents in the same direction attract. :: PHY.MAG.M.PARALLEL_REPEL
+C: exert no force on each other :: Each wire sits in the other's field and feels a force. :: PHY.MAG.M.PARALLEL_REPEL
+D: twist to become perpendicular :: Parallel straight wires feel a straight attraction or repulsion, not a twist. :: PHY.MAG.M.PARALLEL_REPEL
+hint: Use the field of one wire and F = IL × B on the other.
+solution: The force works out towards the other wire: parallel currents attract.
+
+--- Q mag-009 | NUMERIC | d3 | 60s | APPLY | skills: PHY.MAG.WIRE
+stem: Two long parallel wires 0.1 m apart each carry 5 A. Find the force per metre between them, in units of 10⁻⁵ N/m.
+answer: 5 ± 0.01
+hint: F/L = μ₀I₁I₂/2πd = 2 × 10⁻⁷ I₁I₂/d.
+solution: F/L = 2 × 10⁻⁷ × 25/0.1 = 5 × 10⁻⁵ N/m.
+calc: 2e-7*5*5/0.1/1e-5 = 5
+
+--- Q mag-010 | SINGLE | d2 | 50s | APPLY | skills: PHY.MAG.FIELD | diag
+stem: The magnetic field 5 cm from a long straight wire carrying 10 A is
+*A: 4 × 10⁻⁵ T
+B: 4 × 10⁻³ T :: Check the powers of ten: 2 × 10⁻⁷ × 10/0.05. :: PHY.MFP.M.POWER10
+C: 1.26 × 10⁻⁴ T :: That misses the 2π in the denominator. :: PHY.MAG.M.LOOP_VS_WIRE
+D: 2 × 10⁻⁵ T :: Use r = 0.05 m, not 0.1 m. :: PHY.MFP.M.REARRANGE
+hint: B = μ₀I/2πr = 2 × 10⁻⁷ I/r.
+solution: B = 2 × 10⁻⁷ × 10/0.05 = 4 × 10⁻⁵ T.
+calc: 2e-7*10/0.05 = 4e-5
+
+--- Q mag-011 | SINGLE | d2 | 50s | APPLY | skills: PHY.MAG.FIELD | diag
+stem: A circular loop of radius 0.1 m carries 1 A. The field at its centre is about
+*A: 6.28 × 10⁻⁶ T
+B: 2 × 10⁻⁶ T :: That uses the straight-wire formula μ₀I/2πr. :: PHY.MAG.M.LOOP_VS_WIRE
+C: 1.26 × 10⁻⁵ T :: That is μ₀I/R; divide by 2. :: PHY.MAG.M.LOOP_VS_WIRE
+D: 3.14 × 10⁻⁶ T :: That is μ₀I/4R; the centre of a full loop is μ₀I/2R. :: PHY.MAG.M.LOOP_VS_WIRE
+hint: B = μ₀I/2R.
+solution: B = 4π × 10⁻⁷ × 1/(2 × 0.1) = 2π × 10⁻⁶ ≈ 6.28 × 10⁻⁶ T.
+calc: 4*pi*1e-7/(2*0.1) = 6.283e-6
+
+--- Q mag-012 | SINGLE | d2 | 40s | APPLY | skills: PHY.MAG.FIELD
+stem: The current in a long solenoid is doubled and its number of turns per metre is halved. The field inside
+*A: stays the same
+B: doubles :: n halves at the same time. :: PHY.MFP.M.REARRANGE
+C: becomes four times :: B = μ₀nI: one factor doubles, the other halves. :: PHY.MFP.M.REARRANGE
+D: halves :: I doubles at the same time. :: PHY.MFP.M.REARRANGE
+hint: B = μ₀nI.
+solution: B ∝ nI = (n/2)(2I) = nI: unchanged.
+
+--- Q mag-013 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.MAG.FIELD
+stem: Current flows upward in a vertical wire. Looking down from above, the magnetic field lines around it circle
+*A: anticlockwise
+B: clockwise :: Thumb up along the current: fingers curl anticlockwise seen from above. :: PHY.MAG.M.HAND_RULE
+C: radially outward :: Field lines around a wire are circles, not radial lines. :: PHY.MAG.M.HAND_RULE
+D: parallel to the wire :: The field circles the wire. :: PHY.MAG.M.HAND_RULE
+hint: Right-hand grip rule.
+solution: With the thumb pointing up (towards you, looking down), the fingers curl anticlockwise.
+
+--- Q mag-014 | SINGLE | d3 | 60s | APPLY | skills: PHY.MAG.DIPOLE | diag
+stem: A coil of 50 turns and area 0.01 m² carries 2 A in a 0.4 T field, with the plane of the coil parallel to the field. The torque on it is
+*A: 0.4 N m
+B: zero :: With its plane parallel to B, the normal is perpendicular to B, so the torque is largest. :: PHY.MAG.M.FORCE_ALONG_B
+C: 0.008 N m :: Multiply by the number of turns, 50. :: PHY.MFP.M.REARRANGE
+D: 4 N m :: Check the area: 0.01 m². :: PHY.MFP.M.POWER10
+hint: τ = NIAB sin θ, where θ is between the normal and B.
+solution: θ = 90°: τ = 50 × 2 × 0.01 × 0.4 = 0.4 N m.
+calc: 50*2*0.01*0.4 = 0.4
+
+--- Q mag-015 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.MAG.DIPOLE
+stem: A current loop is placed in a uniform magnetic field. The net force on it
+*A: is zero, though there may be a torque
+B: pulls it along the field :: In a uniform field the forces on opposite sides cancel. :: PHY.MAG.M.FORCE_ALONG_B
+C: is always largest when the plane is perpendicular to B :: In a uniform field the net force is zero in every orientation. :: PHY.MAG.M.FORCE_ALONG_B
+D: makes it accelerate sideways :: The forces on opposite sides cancel. :: PHY.MAG.M.FORCE_ALONG_B
+hint: Add the forces on opposite sides.
+solution: Opposite sides carry opposite currents, so their forces cancel: no net force, but they can form a couple (torque).
+
+--- Q mag-016 | SINGLE | d3 | 70s | APPLY | skills: PHY.MAG.DIPOLE, PHY.CUR.COMBINE | diag
+stem: A galvanometer of resistance 50 Ω gives full-scale deflection at 10 mA. To convert it into an ammeter reading up to 1 A, connect
+*A: about 0.505 Ω in parallel
+B: about 0.505 Ω in series :: A shunt goes in parallel so most current bypasses the coil. :: PHY.CUR.M.PARALLEL_ADD
+C: 4950 Ω in series :: That converts it into a voltmeter, not an ammeter. :: PHY.CUR.M.PARALLEL_ADD
+D: 50 Ω in parallel :: An equal shunt only doubles the range. :: PHY.MFP.M.REARRANGE
+hint: S = I_g G/(I − I_g).
+solution: S = 0.01 × 50/(1 − 0.01) = 0.5/0.99 ≈ 0.505 Ω, in parallel.
+calc: 0.01*50/(1 - 0.01) = 0.505
+
+--- Q mag-017 | SINGLE | d3 | 60s | APPLY | skills: PHY.MAG.DIPOLE, PHY.CUR.OHM
+stem: The same galvanometer (50 Ω, 10 mA full scale) is to read up to 10 V as a voltmeter. Connect
+*A: 950 Ω in series
+B: 1000 Ω in series :: The coil itself supplies 50 Ω of the 1000 Ω needed. :: PHY.MFP.M.REARRANGE
+C: 950 Ω in parallel :: A voltmeter needs a large series resistance. :: PHY.CUR.M.PARALLEL_ADD
+D: 0.5 Ω in parallel :: That makes an ammeter. :: PHY.CUR.M.PARALLEL_ADD
+hint: R = V/I_g − G.
+solution: R = 10/0.01 − 50 = 950 Ω, in series.
+calc: 10/0.01 - 50 = 950
+
+--- Q mag-018 | SINGLE | d1 | 30s | REMEMBER | skills: PHY.MAG.MATTER | diag
+stem: Which material is weakly repelled by a strong magnet?
+*A: copper
+B: iron :: Iron is ferromagnetic: strongly attracted. :: PHY.MAG.M.MATTER_TYPES
+C: aluminium :: Aluminium is paramagnetic: weakly attracted. :: PHY.MAG.M.MATTER_TYPES
+D: nickel :: Nickel is ferromagnetic. :: PHY.MAG.M.MATTER_TYPES
+hint: Diamagnetic materials are pushed out of a field.
+solution: Copper is diamagnetic (small negative susceptibility), so it is weakly repelled.
+
+--- Q mag-019 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.MAG.MATTER
+stem: Soft iron is preferred to steel for the core of a transformer because soft iron has
+*A: a narrow hysteresis loop, so little energy is lost each cycle
+B: high retentivity :: High retentivity suits a permanent magnet, not a core that reverses 50 times a second. :: PHY.MAG.M.MATTER_TYPES
+C: high coercivity :: High coercivity would make it hard to reverse its magnetisation each cycle. :: PHY.MAG.M.MATTER_TYPES
+D: a negative susceptibility :: Soft iron is ferromagnetic, with a large positive susceptibility. :: PHY.MAG.M.MATTER_TYPES
+hint: Energy lost per cycle equals the area of the hysteresis loop.
+solution: The area of the loop is the energy lost per cycle; soft iron's loop is narrow.
+
+--- Q mag-020 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.MAG.MATTER
+stem: Above its Curie temperature a ferromagnetic material becomes
+*A: paramagnetic
+B: diamagnetic :: It is still weakly attracted, not repelled. :: PHY.MAG.M.MATTER_TYPES
+C: more strongly ferromagnetic :: Heat breaks up the domains. :: PHY.MAG.M.MATTER_TYPES
+D: a superconductor :: Superconductivity is a separate, low-temperature effect. :: PHY.MAG.M.MATTER_TYPES
+hint: What does heat do to the domains?
+solution: Thermal agitation destroys the domain alignment, so it behaves as a paramagnet.

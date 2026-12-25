@@ -1,0 +1,925 @@
+{
+ "lesson": {
+  "id": "learn-phy-osc-waves",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.OSC_WAVES",
+  "title": "Oscillations and waves from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Back-and-forth, and passing it on",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "An oscillation is motion that repeats: a swing, a spring, a guitar string. When the restoring force is proportional to the displacement (F = −kx), the motion is simple harmonic and its period does not depend on how big the swing is. A wave is an oscillation passed from one particle to the next: energy travels, the particles stay roughly where they are."
+      },
+      {
+       "type": "analogy",
+       "text": "In a stadium \"Mexican wave\", each person only stands up and sits down, yet the wave runs right round the ground."
+      }
+     ]
+    },
+    {
+     "id": "shm",
+     "title": "Simple harmonic motion",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "x = A sin(ωt + φ). The velocity v = ω√(A² − x²) is largest (ωA) at the mean position and zero at the extremes. The acceleration a = −ω²x is zero at the mean and largest (ω²A) at the extremes. Total energy E = ½mω²A² stays constant, swapping between kinetic and potential."
+      },
+      {
+       "type": "equation",
+       "latex": "x = A\\sin(\\omega t + \\phi),\\qquad v = \\omega\\sqrt{A^2 - x^2},\\qquad a = -\\omega^2 x,\\qquad E = \\tfrac12 m\\omega^2 A^2",
+       "plain": "SHM toolkit"
+      },
+      {
+       "type": "example",
+       "title": "Speed at a point",
+       "problem": "A particle in SHM has amplitude 5 cm and ω = 4 rad/s. Find its speed when x = 3 cm.",
+       "steps": [
+        "v = ω√(A² − x²) = 4√(25 − 9) cm/s.",
+        "= 4 × 4."
+       ],
+       "answer": "16 cm/s"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Putting the largest acceleration at the centre.",
+       "fix": "The restoring force is largest where the displacement is largest: at the extremes."
+      },
+      {
+       "type": "check",
+       "prompt": "At what displacement are the kinetic and potential energies equal?",
+       "answer": "x = A/√2."
+      }
+     ]
+    },
+    {
+     "id": "systems",
+     "title": "Springs and pendulums",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A mass m on a spring of constant k: T = 2π√(m/k). A simple pendulum of length l: T = 2π√(l/g) for small swings, with no dependence on the bob's mass. Springs in parallel add (k = k₁ + k₂); in series, 1/k = 1/k₁ + 1/k₂. Cutting a spring in half doubles its k."
+      },
+      {
+       "type": "equation",
+       "latex": "T_{\\text{spring}} = 2\\pi\\sqrt{\\dfrac mk},\\qquad T_{\\text{pendulum}} = 2\\pi\\sqrt{\\dfrac lg}",
+       "plain": "the two periods"
+      },
+      {
+       "type": "example",
+       "title": "Longer pendulum",
+       "problem": "A pendulum's length is made four times longer. What happens to its period?",
+       "steps": [
+        "T ∝ √l."
+       ],
+       "answer": "it doubles"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking a heavier bob swings more slowly.",
+       "fix": "Mass cancels: only l and g matter."
+      },
+      {
+       "type": "check",
+       "prompt": "A pendulum clock is taken to the Moon (g is about g/6). Does it run fast or slow?",
+       "answer": "Slow: T = 2π√(l/g) grows as g falls."
+      }
+     ]
+    },
+    {
+     "id": "waves",
+     "title": "Waves",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "v = fλ for every wave. A wave y = A sin(kx − ωt) moves in +x with speed ω/k, where k = 2π/λ. Transverse waves on a string travel at v = √(T/μ) (tension over mass per unit length). Sound in a gas travels at v = √(γP/ρ); it rises with temperature (v ∝ √T) and does not depend on pressure at fixed temperature."
+      },
+      {
+       "type": "equation",
+       "latex": "v = f\\lambda,\\qquad v_{\\text{string}} = \\sqrt{\\dfrac T\\mu},\\qquad v_{\\text{sound}} = \\sqrt{\\dfrac{\\gamma P}{\\rho}}",
+       "plain": "wave speeds"
+      },
+      {
+       "type": "example",
+       "title": "Reading a wave equation",
+       "problem": "A wave is y = 0.02 sin(4πx − 400πt), in SI units. Find its speed.",
+       "steps": [
+        "v = ω/k = 400π/4π."
+       ],
+       "answer": "100 m/s"
+      },
+      {
+       "type": "check",
+       "prompt": "The tension in a string is made four times larger. What happens to the wave speed?",
+       "answer": "It doubles: v ∝ √T."
+      }
+     ]
+    },
+    {
+     "id": "standing",
+     "title": "Standing waves and beats",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Two identical waves travelling in opposite directions make a standing wave, with nodes (no motion) half a wavelength apart. A string fixed at both ends: f = nv/2L (all harmonics). A pipe open at both ends: f = nv/2L (all harmonics). A pipe closed at one end: f = nv/4L with only odd n (1, 3, 5…). Two sounds of slightly different frequencies produce beats at |f₁ − f₂| per second."
+      },
+      {
+       "type": "equation",
+       "latex": "f_n = \\dfrac{nv}{2L}\\ \\text{(string, open pipe)},\\qquad f_n = \\dfrac{nv}{4L},\\ n = 1, 3, 5\\ldots\\ \\text{(closed pipe)},\\qquad f_{\\text{beat}} = |f_1 - f_2|",
+       "plain": "harmonics and beats"
+      },
+      {
+       "type": "example",
+       "title": "Closed pipe",
+       "problem": "A pipe 0.5 m long is closed at one end. Sound travels at 340 m/s. Find its fundamental frequency and the next harmonic it can produce.",
+       "steps": [
+        "f₁ = v/4L = 340/2 = 170 Hz.",
+        "Only odd harmonics: next is 3f₁."
+       ],
+       "answer": "170 Hz; 510 Hz"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting 2f₁ from a closed pipe.",
+       "fix": "A closed pipe has only odd harmonics."
+      },
+      {
+       "type": "check",
+       "prompt": "Two tuning forks give 4 beats per second. One is 256 Hz. What could the other be?",
+       "answer": "252 Hz or 260 Hz."
+      }
+     ]
+    },
+    {
+     "id": "doppler",
+     "title": "The Doppler effect",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "When a source of sound and a listener move towards each other the pitch rises; moving apart it falls. With v the speed of sound: f' = f (v ± v_L)/(v ∓ v_S). Choose the signs that make the frequency go up when they approach."
+      },
+      {
+       "type": "equation",
+       "latex": "f' = f\\,\\dfrac{v + v_L}{v - v_S}\\ \\text{(both approaching)}",
+       "plain": "Doppler effect"
+      },
+      {
+       "type": "example",
+       "title": "Approaching train",
+       "problem": "A train sounding a 500 Hz horn approaches a stationary listener at 34 m/s. Sound travels at 340 m/s. What frequency is heard?",
+       "steps": [
+        "f' = 500 × 340/(340 − 34) = 500 × 340/306."
+       ],
+       "answer": "about 556 Hz"
+      },
+      {
+       "type": "check",
+       "prompt": "Does the pitch change if the source moves at right angles to the line joining it to the listener?",
+       "answer": "Not at that instant: only the component of velocity along the line matters."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "SHM speed",
+     "back": "ω√(A² − x²), largest at the mean"
+    },
+    {
+     "front": "SHM acceleration",
+     "back": "−ω²x, largest at the extremes"
+    },
+    {
+     "front": "Spring period",
+     "back": "2π√(m/k)"
+    },
+    {
+     "front": "Pendulum period",
+     "back": "2π√(l/g), no mass"
+    },
+    {
+     "front": "Springs in series",
+     "back": "1/k = 1/k₁ + 1/k₂"
+    },
+    {
+     "front": "Wave speed",
+     "back": "v = fλ = ω/k"
+    },
+    {
+     "front": "String wave",
+     "back": "v = √(T/μ)"
+    },
+    {
+     "front": "Closed pipe",
+     "back": "odd harmonics only, f₁ = v/4L"
+    },
+    {
+     "front": "Open pipe",
+     "back": "all harmonics, f₁ = v/2L"
+    },
+    {
+     "front": "Beats",
+     "back": "|f₁ − f₂| per second"
+    },
+    {
+     "front": "Doppler",
+     "back": "approaching raises pitch"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "osc-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In simple harmonic motion, the acceleration is largest",
+   "options": [
+    {
+     "id": "A",
+     "text": "at the extreme positions"
+    },
+    {
+     "id": "B",
+     "text": "at the mean position",
+     "whyWrong": "There the displacement, and so the force, is zero.",
+     "misconception": "PHY.OSC.M.MAX_AT_MEAN"
+    },
+    {
+     "id": "C",
+     "text": "halfway between the mean and the extreme",
+     "whyWrong": "a = −ω²x grows steadily to the extreme.",
+     "misconception": "PHY.OSC.M.MAX_AT_MEAN"
+    },
+    {
+     "id": "D",
+     "text": "the same everywhere",
+     "whyWrong": "It is proportional to displacement.",
+     "misconception": "PHY.OSC.M.MAX_AT_MEAN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "a = −ω²x."
+   ],
+   "solution": "|a| = ω²|x| is largest where |x| = A.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.OSC.SHM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "osc-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A particle in SHM has amplitude 5 cm and angular frequency 4 rad/s. Its speed when it is 3 cm from the mean position is",
+   "options": [
+    {
+     "id": "A",
+     "text": "16 cm/s"
+    },
+    {
+     "id": "B",
+     "text": "20 cm/s",
+     "whyWrong": "That is the largest speed ωA, reached at the mean.",
+     "misconception": "PHY.OSC.M.MAX_AT_MEAN"
+    },
+    {
+     "id": "C",
+     "text": "12 cm/s",
+     "whyWrong": "That is ωx; use ω√(A² − x²).",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "8 cm/s",
+     "whyWrong": "√(25 − 9) = 4, times ω = 4.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "v = ω√(A² − x²)."
+   ],
+   "solution": "v = 4√16 = 16 cm/s.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OSC.SHM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "osc-003",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A 1 kg mass oscillates in SHM with amplitude 0.1 m and angular frequency 30 rad/s. Find its total energy in joules.",
+   "answerKey": {
+    "value": "4.5",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "E = ½mω²A²."
+   ],
+   "solution": "E = ½ × 1 × 900 × 0.01 = 4.5 J.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OSC.SHM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "osc-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The bob of a simple pendulum is replaced by one twice as heavy, with the length unchanged. The period",
+   "options": [
+    {
+     "id": "A",
+     "text": "stays the same"
+    },
+    {
+     "id": "B",
+     "text": "doubles",
+     "whyWrong": "Mass does not appear in T = 2π√(l/g).",
+     "misconception": "PHY.OSC.M.PENDULUM_MASS"
+    },
+    {
+     "id": "C",
+     "text": "increases by √2",
+     "whyWrong": "Mass cancels out.",
+     "misconception": "PHY.OSC.M.PENDULUM_MASS"
+    },
+    {
+     "id": "D",
+     "text": "halves",
+     "whyWrong": "A heavier bob does not swing faster.",
+     "misconception": "PHY.OSC.M.PENDULUM_MASS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "T = 2π√(l/g)."
+   ],
+   "solution": "The period depends only on l and g.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.OSC.SYSTEMS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "osc-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The length of a simple pendulum is made four times longer. Its period becomes",
+   "options": [
+    {
+     "id": "A",
+     "text": "twice as long"
+    },
+    {
+     "id": "B",
+     "text": "four times as long",
+     "whyWrong": "T ∝ √l.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "half as long",
+     "whyWrong": "A longer pendulum swings more slowly.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "sixteen times as long",
+     "whyWrong": "T ∝ √l, not l².",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "T ∝ √l."
+   ],
+   "solution": "√4 = 2.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OSC.SYSTEMS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "osc-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Two springs of constant 200 N/m each are joined in series and a 2 kg mass hangs from them. Compared with one spring alone, the period of oscillation",
+   "options": [
+    {
+     "id": "A",
+     "text": "increases by √2"
+    },
+    {
+     "id": "B",
+     "text": "halves",
+     "whyWrong": "In series the combination is softer, so the period grows.",
+     "misconception": "PHY.OSC.M.SPRING_SERIES"
+    },
+    {
+     "id": "C",
+     "text": "doubles",
+     "whyWrong": "k halves, so T grows by √2, not 2.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "decreases by √2",
+     "whyWrong": "That would be the parallel arrangement.",
+     "misconception": "PHY.OSC.M.SPRING_SERIES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Series: 1/k = 1/k₁ + 1/k₂; T ∝ 1/√k."
+   ],
+   "solution": "k = 100 N/m (half), so T grows by √2.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OSC.SYSTEMS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "osc-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A pendulum clock that keeps correct time on Earth is taken to the Moon. It will",
+   "options": [
+    {
+     "id": "A",
+     "text": "run slow"
+    },
+    {
+     "id": "B",
+     "text": "run fast",
+     "whyWrong": "Smaller g makes the period longer: the clock ticks less often.",
+     "misconception": "PHY.OSC.M.PENDULUM_MASS"
+    },
+    {
+     "id": "C",
+     "text": "keep correct time",
+     "whyWrong": "T depends on g.",
+     "misconception": "PHY.OSC.M.PENDULUM_MASS"
+    },
+    {
+     "id": "D",
+     "text": "stop completely",
+     "whyWrong": "It still swings, just more slowly.",
+     "misconception": "PHY.OSC.M.PENDULUM_MASS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "T = 2π√(l/g)."
+   ],
+   "solution": "g on the Moon is about g/6, so T is about √6 times longer: the clock loses time.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OSC.SYSTEMS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "osc-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A wave is described by y = 0.02 sin(4πx − 400πt) in SI units. Its speed is",
+   "options": [
+    {
+     "id": "A",
+     "text": "100 m/s"
+    },
+    {
+     "id": "B",
+     "text": "0.01 m/s",
+     "whyWrong": "v = ω/k, not k/ω.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "400 m/s",
+     "whyWrong": "Divide ω = 400π by k = 4π.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "200 m/s",
+     "whyWrong": "v = 400π/4π.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "v = ω/k."
+   ],
+   "solution": "v = 400π/4π = 100 m/s, in the +x direction.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OSC.WAVE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "osc-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The tension in a stretched string is made four times larger. The speed of transverse waves on it",
+   "options": [
+    {
+     "id": "A",
+     "text": "doubles"
+    },
+    {
+     "id": "B",
+     "text": "becomes four times",
+     "whyWrong": "v = √(T/μ).",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "halves",
+     "whyWrong": "More tension means faster waves.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "stays the same",
+     "whyWrong": "v depends on T.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "v ∝ √T."
+   ],
+   "solution": "√4 = 2.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OSC.WAVE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "osc-010",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A sound wave of frequency 680 Hz travels at 340 m/s. Find its wavelength in cm.",
+   "answerKey": {
+    "value": "50",
+    "absTol": "0.1"
+   },
+   "hints": [
+    "λ = v/f."
+   ],
+   "solution": "λ = 340/680 = 0.5 m = 50 cm.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OSC.WAVE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "osc-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A pipe 0.5 m long is closed at one end. If sound travels at 340 m/s, its two lowest resonant frequencies are",
+   "options": [
+    {
+     "id": "A",
+     "text": "170 Hz and 510 Hz"
+    },
+    {
+     "id": "B",
+     "text": "170 Hz and 340 Hz",
+     "whyWrong": "A closed pipe has only odd harmonics.",
+     "misconception": "PHY.OSC.M.PIPE_HARMONICS"
+    },
+    {
+     "id": "C",
+     "text": "340 Hz and 680 Hz",
+     "whyWrong": "Those are for a pipe open at both ends.",
+     "misconception": "PHY.OSC.M.PIPE_HARMONICS"
+    },
+    {
+     "id": "D",
+     "text": "85 Hz and 255 Hz",
+     "whyWrong": "f₁ = v/4L = 340/2.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "f = nv/4L, n odd."
+   ],
+   "solution": "f₁ = 340/(4 × 0.5) = 170 Hz; next is 3f₁ = 510 Hz.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OSC.STANDING"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "osc-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A pipe open at both ends has fundamental frequency f. If one end is closed, the fundamental becomes",
+   "options": [
+    {
+     "id": "A",
+     "text": "f/2"
+    },
+    {
+     "id": "B",
+     "text": "2f",
+     "whyWrong": "Closing one end doubles the effective length per loop, lowering the pitch.",
+     "misconception": "PHY.OSC.M.PIPE_HARMONICS"
+    },
+    {
+     "id": "C",
+     "text": "f",
+     "whyWrong": "The boundary condition changes the fundamental.",
+     "misconception": "PHY.OSC.M.PIPE_HARMONICS"
+    },
+    {
+     "id": "D",
+     "text": "3f",
+     "whyWrong": "3f is a higher harmonic, not the new fundamental.",
+     "misconception": "PHY.OSC.M.PIPE_HARMONICS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Open: v/2L. Closed: v/4L."
+   ],
+   "solution": "v/4L is half of v/2L.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.OSC.STANDING"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "osc-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Two tuning forks of 256 Hz and 260 Hz are sounded together. The number of beats heard per second is",
+   "options": [
+    {
+     "id": "A",
+     "text": "4"
+    },
+    {
+     "id": "B",
+     "text": "516",
+     "whyWrong": "Beats are the difference, not the sum.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "258",
+     "whyWrong": "258 Hz is the average pitch heard, not the beat rate.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "2",
+     "whyWrong": "The beat frequency is the whole difference, 4.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "f_beat = |f₁ − f₂|."
+   ],
+   "solution": "260 − 256 = 4 beats per second.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OSC.STANDING"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "osc-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A train sounding a 500 Hz horn approaches a stationary listener at 34 m/s (speed of sound 340 m/s). The listener hears about",
+   "options": [
+    {
+     "id": "A",
+     "text": "556 Hz"
+    },
+    {
+     "id": "B",
+     "text": "450 Hz",
+     "whyWrong": "Approaching raises the pitch.",
+     "misconception": "PHY.OSC.M.DOPPLER_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "550 Hz",
+     "whyWrong": "That treats the listener as moving; here the source moves: f' = fv/(v − v_s).",
+     "misconception": "PHY.OSC.M.DOPPLER_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "455 Hz",
+     "whyWrong": "That is the frequency heard after it passes, moving away.",
+     "misconception": "PHY.OSC.M.DOPPLER_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "f' = f v/(v − v_s)."
+   ],
+   "solution": "f' = 500 × 340/306 ≈ 556 Hz.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OSC.DOPPLER"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "osc-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "At a fixed temperature, the speed of sound in air when the pressure is doubled",
+   "options": [
+    {
+     "id": "A",
+     "text": "stays the same"
+    },
+    {
+     "id": "B",
+     "text": "doubles",
+     "whyWrong": "Doubling P also doubles ρ, so γP/ρ is unchanged.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "rises by √2",
+     "whyWrong": "P and ρ change together.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "halves",
+     "whyWrong": "Speed does not fall with pressure.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "v = √(γP/ρ), and at fixed T, P ∝ ρ."
+   ],
+   "solution": "P/ρ = RT/M is fixed at fixed T, so v is unchanged; it depends on temperature.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.OSC.WAVE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

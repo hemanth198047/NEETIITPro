@@ -1,0 +1,1189 @@
+{
+ "lesson": {
+  "id": "learn-phy-emi-ac",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.EMI_AC",
+  "title": "EMI and AC: how changing fields make electricity",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "The one idea",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The last chapter said currents make magnetic fields. This one runs it backwards: a changing magnetic flux makes an emf. Every generator, transformer and induction cooktop uses this. The key word is changing. A huge steady flux does nothing; a small flux changing quickly makes a large emf."
+      },
+      {
+       "type": "analogy",
+       "text": "Flux is like the number of raindrops going through a window. Faraday's law cares about how fast that number is changing, not how many there are."
+      }
+     ]
+    },
+    {
+     "id": "faraday",
+     "title": "Flux and Faraday's law",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Magnetic flux through a coil is Φ = BA cos θ (θ between B and the coil's normal), measured in webers. Faraday's law: the induced emf equals the rate of change of flux linkage, ε = −N dΦ/dt. Flux can change because B changes, the area changes, or the angle changes."
+      },
+      {
+       "type": "equation",
+       "latex": "\\Phi = BA\\cos\\theta,\\qquad \\varepsilon = -N\\dfrac{d\\Phi}{dt}",
+       "plain": "flux and Faraday's law"
+      },
+      {
+       "type": "example",
+       "title": "A changing field",
+       "problem": "A coil of 100 turns and area 0.02 m² sits perpendicular to a field that rises steadily from 0 to 0.5 T in 0.1 s. Find the emf.",
+       "steps": [
+        "ΔΦ per turn = 0.5 × 0.02 = 0.01 Wb.",
+        "ε = N ΔΦ/Δt = 100 × 0.01/0.1."
+       ],
+       "answer": "10 V"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking a strong steady magnet inside a coil makes a current.",
+       "fix": "No change, no emf. Move the magnet and the current appears."
+      },
+      {
+       "type": "check",
+       "prompt": "The flux through a coil is largest at one instant. Is the emf largest then too?",
+       "answer": "Not necessarily: emf depends on how fast flux changes. For a rotating coil, emf is zero when flux is largest."
+      }
+     ]
+    },
+    {
+     "id": "lenz",
+     "title": "Lenz's law",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The induced current flows so as to oppose the change that produced it. This is energy conservation: if the induced current helped the change, you would get energy for nothing. Bring a north pole towards a coil, and the near face of the coil becomes a north pole, pushing back."
+      },
+      {
+       "type": "list",
+       "items": [
+        "Magnet approaching: the coil repels it.",
+        "Magnet moving away: the coil attracts it (opposes the decrease).",
+        "A falling magnet through a copper pipe falls slowly: eddy currents oppose its motion.",
+        "Eddy currents are used in magnetic brakes and induction furnaces, and are reduced in transformer cores by laminating them."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking the induced current always opposes the field.",
+       "fix": "It opposes the change in flux. If the flux is falling, the induced field adds to the original to resist the fall."
+      },
+      {
+       "type": "check",
+       "prompt": "A bar magnet is dropped through a horizontal copper ring. Is its acceleration more than, equal to, or less than g?",
+       "answer": "Less than g, both while approaching and while leaving, because the induced current always opposes the motion."
+      }
+     ]
+    },
+    {
+     "id": "motional",
+     "title": "Motional emf and rotating coils",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A rod of length l moving with speed v perpendicular to a field B has an emf ε = Blv across it. A coil of N turns and area A rotating at angular speed ω in B produces ε = NBAω sin ωt: an alternating emf with peak NBAω."
+      },
+      {
+       "type": "equation",
+       "latex": "\\varepsilon = Blv,\\qquad \\varepsilon = NBA\\omega\\sin\\omega t",
+       "plain": "moving rod and AC generator"
+      },
+      {
+       "type": "example",
+       "title": "Rod on rails",
+       "problem": "A 0.5 m rod slides at 4 m/s on rails, across a 0.2 T field. Find the emf.",
+       "steps": [
+        "ε = Blv = 0.2 × 0.5 × 4."
+       ],
+       "answer": "0.4 V"
+      },
+      {
+       "type": "check",
+       "prompt": "A metal aeroplane flies horizontally through the Earth's field. Is an emf induced between its wing tips?",
+       "answer": "Yes, from the vertical component of the Earth's field (ε = B_v l v), though no steady current flows."
+      }
+     ]
+    },
+    {
+     "id": "inductance",
+     "title": "Self and mutual inductance",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A coil opposes changes in its own current: ε = −L dI/dt, where L (henry) is its self-inductance. For a long solenoid L = μ₀n²Al. The energy stored is ½LI². Two coils near each other have mutual inductance M: a changing current in one induces an emf in the other, ε₂ = −M dI₁/dt."
+      },
+      {
+       "type": "equation",
+       "latex": "\\varepsilon = -L\\dfrac{dI}{dt},\\qquad U = \\tfrac12 LI^2,\\qquad \\varepsilon_2 = -M\\dfrac{dI_1}{dt}",
+       "plain": "self-inductance, energy, mutual inductance"
+      },
+      {
+       "type": "example",
+       "title": "Energy in an inductor",
+       "problem": "A 0.2 H coil carries 3 A. How much energy is stored?",
+       "steps": [
+        "U = ½LI² = ½ × 0.2 × 9."
+       ],
+       "answer": "0.9 J"
+      },
+      {
+       "type": "check",
+       "prompt": "Why does a spark appear at a switch when a circuit with a large coil is opened?",
+       "answer": "The current falls suddenly, so L dI/dt is huge and the induced emf jumps the gap."
+      }
+     ]
+    },
+    {
+     "id": "ac",
+     "title": "Alternating current",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "AC voltages vary as V = V₀ sin ωt. The rms value, V₀/√2, gives the same heating as that steady DC voltage; 220 V mains is the rms value. A resistor keeps V and I in phase. An inductor makes the current lag by 90° and has reactance X_L = ωL. A capacitor makes the current lead by 90° and has reactance X_C = 1/ωC. In a series LCR circuit Z = √(R² + (X_L − X_C)²), and resonance happens when X_L = X_C, at ω₀ = 1/√(LC), where Z = R and the current is largest. Average power P = V_rms I_rms cos φ, where cos φ = R/Z is the power factor."
+      },
+      {
+       "type": "equation",
+       "latex": "V_{\\text{rms}} = \\dfrac{V_0}{\\sqrt2},\\qquad X_L = \\omega L,\\qquad X_C = \\dfrac{1}{\\omega C},\\qquad Z = \\sqrt{R^2 + (X_L - X_C)^2},\\qquad \\omega_0 = \\dfrac{1}{\\sqrt{LC}}",
+       "plain": "the AC toolkit"
+      },
+      {
+       "type": "example",
+       "title": "Series LCR",
+       "problem": "A series circuit has R = 30 Ω, X_L = 80 Ω and X_C = 40 Ω, across 200 V rms. Find Z, the current and the power factor.",
+       "steps": [
+        "Z = √(30² + (80 − 40)²) = √(900 + 1600) = 50 Ω.",
+        "I = 200/50 = 4 A.",
+        "cos φ = R/Z = 30/50 = 0.6."
+       ],
+       "answer": "50 Ω; 4 A; 0.6"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Adding R and the reactances directly (30 + 40 = 70 Ω).",
+       "fix": "They are 90° apart in phase, so add them like perpendicular vectors."
+      },
+      {
+       "type": "check",
+       "prompt": "Which component lets DC through but resists high-frequency AC?",
+       "answer": "An inductor (X_L = ωL is zero at ω = 0 and grows with frequency)."
+      }
+     ]
+    },
+    {
+     "id": "transformer",
+     "title": "Transformers",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A transformer has two coils on one iron core. An alternating current in the primary makes a changing flux that induces an emf in the secondary: V_s/V_p = N_s/N_p. An ideal transformer keeps the power the same, so I_s/I_p = N_p/N_s. Transformers work only with AC. Power is sent over long distances at high voltage so that the current, and the I²R loss in the lines, is small."
+      },
+      {
+       "type": "equation",
+       "latex": "\\dfrac{V_s}{V_p} = \\dfrac{N_s}{N_p} = \\dfrac{I_p}{I_s}",
+       "plain": "ideal transformer"
+      },
+      {
+       "type": "example",
+       "title": "Step-down transformer",
+       "problem": "A transformer steps 220 V down to 11 V. The primary has 2000 turns. How many turns does the secondary have, and if the secondary current is 4 A, what is the primary current?",
+       "steps": [
+        "N_s = 2000 × 11/220 = 100.",
+        "I_p = I_s × V_s/V_p = 4 × 11/220 = 0.2 A."
+       ],
+       "answer": "100 turns; 0.2 A"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking a step-up transformer gives more power.",
+       "fix": "Voltage goes up, current goes down; power in equals power out (ideally)."
+      },
+      {
+       "type": "check",
+       "prompt": "Why are transformer cores laminated?",
+       "answer": "To cut eddy currents in the core, which waste energy as heat."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Faraday's law",
+     "back": "ε = −N dΦ/dt"
+    },
+    {
+     "front": "Lenz's law",
+     "back": "the induced current opposes the change of flux"
+    },
+    {
+     "front": "Rod moving in a field",
+     "back": "ε = Blv"
+    },
+    {
+     "front": "AC generator",
+     "back": "ε = NBAω sin ωt"
+    },
+    {
+     "front": "Energy in an inductor",
+     "back": "½LI²"
+    },
+    {
+     "front": "rms value",
+     "back": "peak/√2 (220 V mains peaks at about 311 V)"
+    },
+    {
+     "front": "Inductive reactance",
+     "back": "X_L = ωL (rises with frequency)"
+    },
+    {
+     "front": "Capacitive reactance",
+     "back": "X_C = 1/ωC (falls with frequency)"
+    },
+    {
+     "front": "Impedance",
+     "back": "Z = √(R² + (X_L − X_C)²)"
+    },
+    {
+     "front": "Resonance",
+     "back": "ω₀ = 1/√(LC), Z = R, current largest"
+    },
+    {
+     "front": "Transformer",
+     "back": "V_s/V_p = N_s/N_p = I_p/I_s"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "emi-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A strong bar magnet is held at rest inside a coil connected to a galvanometer. The galvanometer shows",
+   "options": [
+    {
+     "id": "A",
+     "text": "no deflection"
+    },
+    {
+     "id": "B",
+     "text": "a large steady deflection",
+     "whyWrong": "A steady flux induces no emf; only a change does.",
+     "misconception": "PHY.EMI.M.FLUX_NOT_CHANGE"
+    },
+    {
+     "id": "C",
+     "text": "a deflection that grows with time",
+     "whyWrong": "Nothing is changing, so there is no emf.",
+     "misconception": "PHY.EMI.M.FLUX_NOT_CHANGE"
+    },
+    {
+     "id": "D",
+     "text": "a deflection that depends on the magnet's strength",
+     "whyWrong": "Strength alone does not matter; the flux must change.",
+     "misconception": "PHY.EMI.M.FLUX_NOT_CHANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ε = −dΦ/dt."
+   ],
+   "solution": "The flux is constant, so dΦ/dt = 0 and no emf is induced.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.EMI.FLUX"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A coil of 100 turns and area 0.02 m² is perpendicular to a field that rises steadily from 0 to 0.5 T in 0.1 s. The induced emf is",
+   "options": [
+    {
+     "id": "A",
+     "text": "10 V"
+    },
+    {
+     "id": "B",
+     "text": "0.1 V",
+     "whyWrong": "Multiply by the number of turns, 100.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "1 V",
+     "whyWrong": "Divide by the time, 0.1 s.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "100 V",
+     "whyWrong": "ΔΦ per turn is 0.5 × 0.02 = 0.01 Wb.",
+     "misconception": "PHY.MFP.M.POWER10"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ε = N ΔΦ/Δt."
+   ],
+   "solution": "ε = 100 × (0.5 × 0.02)/0.1 = 10 V.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EMI.FLUX"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-003",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "The flux through a single loop changes from 0.06 Wb to 0.01 Wb in 0.02 s. Find the size of the induced emf in volts.",
+   "answerKey": {
+    "value": "2.5",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "ε = |ΔΦ|/Δt."
+   ],
+   "solution": "ε = 0.05/0.02 = 2.5 V.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EMI.FLUX"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The north pole of a magnet is pushed towards a coil. The face of the coil nearest the magnet becomes",
+   "options": [
+    {
+     "id": "A",
+     "text": "a north pole, so it repels the magnet"
+    },
+    {
+     "id": "B",
+     "text": "a south pole, so it attracts the magnet",
+     "whyWrong": "The induced current opposes the approach, so it must repel.",
+     "misconception": "PHY.EMI.M.LENZ_SAME"
+    },
+    {
+     "id": "C",
+     "text": "neither, because the coil is not a magnet",
+     "whyWrong": "A current in the coil makes it act as a magnet.",
+     "misconception": "PHY.EMI.M.FLUX_NOT_CHANGE"
+    },
+    {
+     "id": "D",
+     "text": "a north pole only if the coil has an iron core",
+     "whyWrong": "Lenz's law holds for any coil.",
+     "misconception": "PHY.EMI.M.LENZ_SAME"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The induced current opposes the change."
+   ],
+   "solution": "To oppose the approach of a north pole, the near face becomes a north pole and repels it.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.EMI.LENZ"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A bar magnet is dropped vertically through a horizontal copper ring. Its acceleration as it approaches and as it leaves the ring is",
+   "options": [
+    {
+     "id": "A",
+     "text": "less than g both times"
+    },
+    {
+     "id": "B",
+     "text": "more than g both times",
+     "whyWrong": "The induced current always opposes the motion, so it slows the fall.",
+     "misconception": "PHY.EMI.M.LENZ_SAME"
+    },
+    {
+     "id": "C",
+     "text": "less than g approaching, more than g leaving",
+     "whyWrong": "Leaving, the ring attracts it back: that also slows it.",
+     "misconception": "PHY.EMI.M.LENZ_SAME"
+    },
+    {
+     "id": "D",
+     "text": "exactly g",
+     "whyWrong": "A current is induced, and it opposes the motion.",
+     "misconception": "PHY.EMI.M.FLUX_NOT_CHANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Opposing the change means opposing the motion each time."
+   ],
+   "solution": "Approaching, the ring repels it; leaving, the ring attracts it. Both oppose the motion, so a < g both times.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.EMI.LENZ"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Lenz's law is a consequence of the conservation of",
+   "options": [
+    {
+     "id": "A",
+     "text": "energy"
+    },
+    {
+     "id": "B",
+     "text": "charge",
+     "whyWrong": "Charge conservation gives Kirchhoff's junction rule, not Lenz's law."
+    },
+    {
+     "id": "C",
+     "text": "momentum",
+     "whyWrong": "Momentum is not what forbids a self-accelerating magnet."
+    },
+    {
+     "id": "D",
+     "text": "mass",
+     "whyWrong": "Mass conservation plays no part here."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What if the induced current helped the motion?"
+   ],
+   "solution": "If the induced current aided the change, the magnet would speed up by itself, creating energy from nothing.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.EMI.LENZ"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 0.5 m rod moves at 4 m/s perpendicular to a 0.2 T field. The emf across it is",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.4 V"
+    },
+    {
+     "id": "B",
+     "text": "10 V",
+     "whyWrong": "ε = Blv; do not divide.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "0.1 V",
+     "whyWrong": "Multiply by all three: 0.2 × 0.5 × 4.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "4 V",
+     "whyWrong": "Multiply by B = 0.2 T too.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ε = Blv."
+   ],
+   "solution": "ε = 0.2 × 0.5 × 4 = 0.4 V.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EMI.MOTIONAL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-008",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A coil of 50 turns and area 0.1 m² rotates at 100 rad/s in a 0.2 T field. Find the peak emf in volts.",
+   "answerKey": {
+    "value": "100",
+    "absTol": "0.1"
+   },
+   "hints": [
+    "ε₀ = NBAω."
+   ],
+   "solution": "ε₀ = 50 × 0.2 × 0.1 × 100 = 100 V.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EMI.MOTIONAL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "For a coil rotating steadily in a uniform field, the induced emf is largest when the flux through the coil is",
+   "options": [
+    {
+     "id": "A",
+     "text": "zero"
+    },
+    {
+     "id": "B",
+     "text": "largest",
+     "whyWrong": "When flux is largest it is momentarily not changing, so the emf is zero.",
+     "misconception": "PHY.EMI.M.FLUX_NOT_CHANGE"
+    },
+    {
+     "id": "C",
+     "text": "half its largest value",
+     "whyWrong": "The emf peaks where flux changes fastest, at zero flux.",
+     "misconception": "PHY.EMI.M.FLUX_NOT_CHANGE"
+    },
+    {
+     "id": "D",
+     "text": "changing slowest",
+     "whyWrong": "The emf is largest where flux changes fastest.",
+     "misconception": "PHY.EMI.M.FLUX_NOT_CHANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Φ ∝ cos ωt, ε ∝ sin ωt."
+   ],
+   "solution": "ε = −dΦ/dt: Φ = Φ₀ cos ωt changes fastest as it passes through zero.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.EMI.MOTIONAL",
+    "PHY.EMI.FLUX"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 0.2 H inductor carries a steady 3 A. The energy stored in it is",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.9 J"
+    },
+    {
+     "id": "B",
+     "text": "0.6 J",
+     "whyWrong": "That is LI; the energy is ½LI².",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "1.8 J",
+     "whyWrong": "Remember the ½ in ½LI².",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "0.3 J",
+     "whyWrong": "Square the current: 3² = 9.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "U = ½LI²."
+   ],
+   "solution": "U = ½ × 0.2 × 9 = 0.9 J.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EMI.INDUCTANCE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-011",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "The current in a 0.5 H coil falls steadily from 4 A to 0 in 0.05 s. Find the size of the self-induced emf in volts.",
+   "answerKey": {
+    "value": "40",
+    "absTol": "0.1"
+   },
+   "hints": [
+    "|ε| = L ΔI/Δt."
+   ],
+   "solution": "|ε| = 0.5 × 4/0.05 = 40 V.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EMI.INDUCTANCE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Indian mains supply is 220 V. Its peak voltage is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "311 V"
+    },
+    {
+     "id": "B",
+     "text": "220 V",
+     "whyWrong": "220 V is the rms value.",
+     "misconception": "PHY.EMI.M.PEAK_RMS"
+    },
+    {
+     "id": "C",
+     "text": "156 V",
+     "whyWrong": "That divides by √2; the peak is rms × √2.",
+     "misconception": "PHY.EMI.M.PEAK_RMS"
+    },
+    {
+     "id": "D",
+     "text": "440 V",
+     "whyWrong": "The peak is √2 times rms, not 2 times.",
+     "misconception": "PHY.EMI.M.PEAK_RMS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "V₀ = √2 V_rms."
+   ],
+   "solution": "V₀ = 220 × 1.414 ≈ 311 V.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EMI.AC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "As the frequency of an AC supply increases, the reactance of a capacitor",
+   "options": [
+    {
+     "id": "A",
+     "text": "decreases"
+    },
+    {
+     "id": "B",
+     "text": "increases",
+     "whyWrong": "X_C = 1/ωC falls as ω rises; it is the inductor whose reactance rises.",
+     "misconception": "PHY.EMI.M.REACTANCE_FREQ"
+    },
+    {
+     "id": "C",
+     "text": "stays the same",
+     "whyWrong": "X_C depends on ω.",
+     "misconception": "PHY.EMI.M.REACTANCE_FREQ"
+    },
+    {
+     "id": "D",
+     "text": "first rises and then falls",
+     "whyWrong": "X_C falls steadily with frequency.",
+     "misconception": "PHY.EMI.M.REACTANCE_FREQ"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "X_C = 1/ωC."
+   ],
+   "solution": "X_C ∝ 1/ω, so it decreases.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.EMI.AC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A series circuit has R = 30 Ω, X_L = 80 Ω and X_C = 40 Ω. Its impedance is",
+   "options": [
+    {
+     "id": "A",
+     "text": "50 Ω"
+    },
+    {
+     "id": "B",
+     "text": "150 Ω",
+     "whyWrong": "Reactances subtract and combine with R at right angles, not by simple addition.",
+     "misconception": "PHY.EMI.M.IMPEDANCE_ADD"
+    },
+    {
+     "id": "C",
+     "text": "70 Ω",
+     "whyWrong": "R and (X_L − X_C) are 90° apart: use Pythagoras.",
+     "misconception": "PHY.EMI.M.IMPEDANCE_ADD"
+    },
+    {
+     "id": "D",
+     "text": "40 Ω",
+     "whyWrong": "That is only X_L − X_C; include R.",
+     "misconception": "PHY.EMI.M.IMPEDANCE_ADD"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Z = √(R² + (X_L − X_C)²)."
+   ],
+   "solution": "Z = √(900 + 1600) = 50 Ω.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EMI.AC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-015",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "For the circuit in the previous question (R = 30 Ω, Z = 50 Ω) across 200 V rms, find the average power in watts.",
+   "answerKey": {
+    "value": "480",
+    "absTol": "1"
+   },
+   "hints": [
+    "I = V/Z; P = I²R (or V I cos φ)."
+   ],
+   "solution": "I = 200/50 = 4 A; P = 16 × 30 = 480 W (cos φ = 0.6).",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EMI.AC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-016",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An LC circuit has L = 0.1 H and C = 10 μF. Its resonant angular frequency is",
+   "options": [
+    {
+     "id": "A",
+     "text": "1000 rad/s"
+    },
+    {
+     "id": "B",
+     "text": "10⁶ rad/s",
+     "whyWrong": "Take the square root: ω₀ = 1/√(LC).",
+     "misconception": "PHY.MFP.M.POWER10"
+    },
+    {
+     "id": "C",
+     "text": "100 rad/s",
+     "whyWrong": "LC = 10⁻⁶ s², so 1/√(LC) = 10³.",
+     "misconception": "PHY.MFP.M.POWER10"
+    },
+    {
+     "id": "D",
+     "text": "159 rad/s",
+     "whyWrong": "159 Hz is the frequency f = ω₀/2π, not ω₀.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ω₀ = 1/√(LC)."
+   ],
+   "solution": "LC = 0.1 × 10⁻⁵ = 10⁻⁶; ω₀ = 1/10⁻³ = 1000 rad/s.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EMI.AC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-017",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "At resonance in a series LCR circuit",
+   "options": [
+    {
+     "id": "A",
+     "text": "the impedance equals R and the current is largest"
+    },
+    {
+     "id": "B",
+     "text": "the impedance is largest and the current smallest",
+     "whyWrong": "At resonance X_L − X_C = 0, so Z is smallest.",
+     "misconception": "PHY.EMI.M.IMPEDANCE_ADD"
+    },
+    {
+     "id": "C",
+     "text": "the current and voltage are 90° out of phase",
+     "whyWrong": "At resonance they are in phase (cos φ = 1).",
+     "misconception": "PHY.EMI.M.REACTANCE_FREQ"
+    },
+    {
+     "id": "D",
+     "text": "the power factor is zero",
+     "whyWrong": "At resonance the power factor is 1.",
+     "misconception": "PHY.EMI.M.REACTANCE_FREQ"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What happens to X_L − X_C?"
+   ],
+   "solution": "X_L = X_C, so Z = R (its minimum), the current is largest and in phase with the voltage.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.EMI.AC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-018",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The average power used by an ideal inductor in an AC circuit is",
+   "options": [
+    {
+     "id": "A",
+     "text": "zero"
+    },
+    {
+     "id": "B",
+     "text": "V_rms I_rms",
+     "whyWrong": "The current lags by 90°, so cos φ = 0.",
+     "misconception": "PHY.EMI.M.IMPEDANCE_ADD"
+    },
+    {
+     "id": "C",
+     "text": "I²X_L",
+     "whyWrong": "Reactance stores and returns energy; it does not dissipate it.",
+     "misconception": "PHY.EMI.M.REACTANCE_FREQ"
+    },
+    {
+     "id": "D",
+     "text": "half of V₀I₀",
+     "whyWrong": "cos 90° = 0, so no net power.",
+     "misconception": "PHY.EMI.M.PEAK_RMS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "P = V_rms I_rms cos φ."
+   ],
+   "solution": "φ = 90°, so P = 0: energy is stored and returned each cycle (a \"wattless\" current).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.EMI.AC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-019",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A transformer steps 220 V down to 11 V. If the primary has 2000 turns, the secondary has",
+   "options": [
+    {
+     "id": "A",
+     "text": "100 turns"
+    },
+    {
+     "id": "B",
+     "text": "40000 turns",
+     "whyWrong": "A step-down transformer has fewer turns on the secondary.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "20 turns",
+     "whyWrong": "N_s = N_p × V_s/V_p = 2000 × 11/220.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "200 turns",
+     "whyWrong": "2000 × 0.05 = 100.",
+     "misconception": "PHY.MFP.M.POWER10"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "N_s/N_p = V_s/V_p."
+   ],
+   "solution": "N_s = 2000 × 11/220 = 100.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EMI.TRANSFORMER"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-020",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An ideal step-up transformer increases the voltage ten times. The output power is",
+   "options": [
+    {
+     "id": "A",
+     "text": "the same as the input power"
+    },
+    {
+     "id": "B",
+     "text": "ten times the input power",
+     "whyWrong": "Power is conserved: the current falls ten times.",
+     "misconception": "PHY.EMI.M.TRANSFORMER_POWER"
+    },
+    {
+     "id": "C",
+     "text": "one-tenth of the input power",
+     "whyWrong": "An ideal transformer loses no power.",
+     "misconception": "PHY.EMI.M.TRANSFORMER_POWER"
+    },
+    {
+     "id": "D",
+     "text": "a hundred times the input power",
+     "whyWrong": "Power in = power out for an ideal transformer.",
+     "misconception": "PHY.EMI.M.TRANSFORMER_POWER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "V_p I_p = V_s I_s."
+   ],
+   "solution": "Ideal: power out = power in. The voltage goes up ten times, the current goes down ten times.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.EMI.TRANSFORMER"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emi-021",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Electric power is transmitted over long distances at very high voltage because",
+   "options": [
+    {
+     "id": "A",
+     "text": "the current is smaller, so the I²R loss in the lines is much smaller"
+    },
+    {
+     "id": "B",
+     "text": "high voltage travels faster along the wires",
+     "whyWrong": "The signal speed is not the reason; line heating is.",
+     "misconception": "PHY.EMI.M.TRANSFORMER_POWER"
+    },
+    {
+     "id": "C",
+     "text": "transformers create extra power at high voltage",
+     "whyWrong": "Transformers do not create power.",
+     "misconception": "PHY.EMI.M.TRANSFORMER_POWER"
+    },
+    {
+     "id": "D",
+     "text": "high voltage makes the wires' resistance smaller",
+     "whyWrong": "Resistance depends on the wire, not the voltage."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "For the same power P = VI, what happens to I as V rises?"
+   ],
+   "solution": "P = VI fixed: high V means low I, and the line loss I²R falls with the square of the current.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.EMI.TRANSFORMER"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+# Dual nature of radiation and matter, built from scratch.
+
+=== LEARN learn-phy-dual | PHY.U.DUAL | Dual nature: light as particles, matter as waves | PHYSICS
+## start | The surprise | quick,standard,deep
+p: Light, which interferes and diffracts like a wave, also arrives in lumps called photons. And electrons, which we picture as tiny balls, also diffract like waves. This chapter is short and high-scoring because it rests on three formulas: E = hν for a photon, Einstein's photoelectric equation, and λ = h/p for any particle.
+analogy: Rain falling on a roof sounds like a smooth hiss from far away, but up close it is separate drops. Light is the same: smooth as a wave in big amounts, separate photons when it gives up its energy.
+
+## photon | Photons | quick,standard,deep
+p: A photon of frequency ν has energy E = hν = hc/λ and momentum p = h/λ, with h = 6.63 × 10⁻³⁴ J s. In electron-volts, a quick formula is E(eV) ≈ 1240/λ(nm). Brighter light of the same colour means more photons per second, not more energetic photons.
+eq: E = h\nu = \dfrac{hc}{\lambda},\qquad p = \dfrac h\lambda,\qquad E(\text{eV}) \approx \dfrac{1240}{\lambda(\text{nm})} :: photon energy and momentum
+example: Photon energy :: Find the energy of a photon of wavelength 620 nm, in eV. :: E = 1240/620. :: 2 eV
+mistake: Mixing joules and electron-volts in one equation. :: Convert with 1 eV = 1.6 × 10⁻¹⁹ J before combining.
+check: Which carries more energy per photon, red or blue light? :: Blue: shorter wavelength, higher frequency.
+
+## photoelectric | The photoelectric effect | quick,standard,deep
+p: Light falling on a metal can eject electrons, but only if its frequency is above a threshold ν₀ set by the work function φ = hν₀. Einstein's equation: K_max = hν − φ. The stopping potential V₀ satisfies eV₀ = K_max. Four facts the wave picture could not explain: there is a threshold frequency; K_max depends on frequency, not intensity; the current is proportional to intensity; emission is instant.
+eq: K_{\max} = h\nu - \phi,\qquad eV_0 = K_{\max},\qquad \phi = h\nu_0 :: Einstein's photoelectric equation
+example: Stopping potential :: Light of photon energy 5 eV falls on a metal of work function 2 eV. Find the maximum kinetic energy and the stopping potential. :: K_max = 5 − 2 = 3 eV. || eV₀ = 3 eV, so V₀ = 3 V. :: 3 eV; 3 V
+mistake: Thinking brighter light gives faster electrons. :: Intensity raises the number of electrons (the current), not their maximum energy.
+check: A graph of stopping potential against frequency is a straight line. What is its slope? :: h/e, the same for every metal.
+
+## debroglie | Matter waves | standard,deep
+p: Every moving particle has a de Broglie wavelength λ = h/p = h/mv = h/√(2mK). For an electron accelerated through V volts, λ ≈ 1.227/√V nm. This is why electron microscopes can see far smaller things than light microscopes.
+eq: \lambda = \dfrac hp = \dfrac{h}{\sqrt{2mK}},\qquad \lambda_e \approx \dfrac{1.227}{\sqrt V}\ \text{nm} :: de Broglie wavelength
+example: Electron wavelength :: An electron is accelerated through 100 V. Find its de Broglie wavelength. :: λ ≈ 1.227/√100 nm. :: about 0.123 nm
+check: A proton and an electron have the same kinetic energy. Which has the shorter de Broglie wavelength? :: The proton: λ = h/√(2mK) and its mass is larger.
+
+card: Photon energy :: E = hν = hc/λ
+card: Quick photon energy :: E(eV) ≈ 1240/λ(nm)
+card: Einstein's equation :: K_max = hν − φ
+card: Stopping potential :: eV₀ = K_max
+card: Intensity controls :: the photocurrent, not K_max
+card: Slope of V₀ against ν :: h/e
+card: de Broglie :: λ = h/p = h/√(2mK)
+card: Electron through V volts :: λ ≈ 1.227/√V nm
+
+=== BANK PHY.U.DUAL | learn-phy-dual
+
+--- Q dual-001 | SINGLE | d1 | 40s | APPLY | skills: PHY.DUAL.PHOTON | diag
+stem: The energy of a photon of wavelength 620 nm is about
+*A: 2 eV
+B: 0.5 eV :: Use E = 1240/λ, not λ/1240. :: PHY.MFP.M.REARRANGE
+C: 3.2 × 10⁻¹⁹ eV :: That number is the energy in joules, not eV. :: PHY.DUAL.M.EV_JOULE
+D: 20 eV :: 1240/620 = 2. :: PHY.MFP.M.POWER10
+hint: E(eV) ≈ 1240/λ(nm).
+solution: E = 1240/620 = 2 eV (= 3.2 × 10⁻¹⁹ J).
+calc: 1240/620 = 2
+
+--- Q dual-002 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.DUAL.PEE | diag
+stem: The intensity of light falling on a photo-sensitive metal is doubled, keeping the frequency fixed (above the threshold). The maximum kinetic energy of the photoelectrons
+*A: stays the same
+B: doubles :: Intensity changes the number of photons, not the energy of each. :: PHY.DUAL.M.INTENSITY_KE
+C: halves :: Energy per photon is unchanged. :: PHY.DUAL.M.INTENSITY_KE
+D: becomes four times :: K_max = hν − φ has no intensity in it. :: PHY.DUAL.M.INTENSITY_KE
+hint: K_max = hν − φ.
+solution: Only the photocurrent doubles; K_max depends on frequency alone.
+
+--- Q dual-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.DUAL.PEE | diag
+stem: Light below the threshold frequency falls on a metal. If its intensity is made very large,
+*A: no electrons are emitted
+B: electrons are emitted after a delay :: No single photon has enough energy, however long you wait. :: PHY.DUAL.M.BELOW_THRESHOLD
+C: a few slow electrons are emitted :: Below threshold no photon can free an electron. :: PHY.DUAL.M.BELOW_THRESHOLD
+D: electrons are emitted with large kinetic energy :: Intensity never raises K_max. :: PHY.DUAL.M.INTENSITY_KE
+hint: One photon, one electron.
+solution: Each electron must absorb one photon with hν ≥ φ; below ν₀ none can.
+
+--- Q dual-004 | SINGLE | d1 | 40s | APPLY | skills: PHY.DUAL.PEE | diag
+stem: Photons of energy 5 eV fall on a metal of work function 2 eV. The stopping potential is
+*A: 3 V
+B: 7 V :: Subtract the work function: K_max = hν − φ. :: PHY.MFP.M.REARRANGE
+C: 2.5 V :: K_max = 5 − 2, not 5/2. :: PHY.MFP.M.REARRANGE
+D: 5 V :: Some energy goes to freeing the electron. :: PHY.MFP.M.REARRANGE
+hint: eV₀ = hν − φ.
+solution: K_max = 3 eV, so V₀ = 3 V.
+calc: 5 - 2 = 3
+
+--- Q dual-005 | NUMERIC | d2 | 50s | APPLY | skills: PHY.DUAL.PEE, PHY.DUAL.PHOTON
+stem: A metal has a work function of 2.48 eV. Find its threshold wavelength in nm.
+answer: 500 ± 1
+hint: λ₀(nm) = 1240/φ(eV).
+solution: λ₀ = 1240/2.48 = 500 nm.
+calc: 1240/2.48 = 500
+
+--- Q dual-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.DUAL.PEE
+stem: A graph of stopping potential V₀ against frequency ν for a metal is a straight line. Its slope is
+*A: h/e, the same for all metals
+B: φ/e, different for each metal :: φ/e sets the intercept, not the slope. :: PHY.DUAL.M.INTENSITY_KE
+C: h, the same for all metals :: eV₀ = hν − φ, so V₀ = (h/e)ν − φ/e. :: PHY.MFP.M.REARRANGE
+D: e/h :: The slope is h/e. :: PHY.MFP.M.REARRANGE
+hint: Divide Einstein's equation by e.
+solution: V₀ = (h/e)ν − φ/e: slope h/e, independent of the metal.
+
+--- Q dual-007 | SINGLE | d2 | 50s | APPLY | skills: PHY.DUAL.DEBROGLIE | diag
+stem: An electron is accelerated from rest through 100 V. Its de Broglie wavelength is about
+*A: 0.123 nm
+B: 12.3 nm :: Take the square root of 100, not divide by 1. :: PHY.MFP.M.POWER10
+C: 0.0123 nm :: λ ≈ 1.227/√V with √100 = 10. :: PHY.MFP.M.POWER10
+D: 1.227 nm :: Divide by √V = 10. :: PHY.DUAL.M.LAMBDA_V
+hint: λ ≈ 1.227/√V nm.
+solution: λ = 1.227/10 ≈ 0.123 nm.
+calc: 1.227/100**0.5 = 0.1227
+
+--- Q dual-008 | SINGLE | d2 | 40s | ANALYSE | skills: PHY.DUAL.DEBROGLIE | diag
+stem: The accelerating voltage for an electron is made four times larger. Its de Broglie wavelength becomes
+*A: half
+B: one-quarter :: λ ∝ 1/√V, so four times V gives half λ. :: PHY.DUAL.M.LAMBDA_V
+C: twice :: More voltage means more momentum and a shorter wavelength. :: PHY.DUAL.M.LAMBDA_V
+D: unchanged :: λ depends on V. :: PHY.DUAL.M.LAMBDA_V
+hint: λ ∝ 1/√V.
+solution: √4 = 2, so λ halves.
+
+--- Q dual-009 | SINGLE | d2 | 40s | ANALYSE | skills: PHY.DUAL.DEBROGLIE
+stem: A proton and an electron have the same kinetic energy. Compared with the electron, the proton's de Broglie wavelength is
+*A: shorter
+B: longer :: λ = h/√(2mK): a larger mass gives a shorter wavelength. :: PHY.DUAL.M.LAMBDA_V
+C: the same :: Same K does not mean same momentum when masses differ. :: PHY.DUAL.M.LAMBDA_V
+D: zero :: Every moving particle has a non-zero wavelength. :: PHY.DUAL.M.LAMBDA_V
+hint: λ = h/√(2mK).
+solution: The proton is about 1836 times heavier, so its λ is about √1836 ≈ 43 times shorter.
+
+--- Q dual-010 | SINGLE | d1 | 30s | REMEMBER | skills: PHY.DUAL.PEE
+stem: Which observation of the photoelectric effect can the wave theory of light NOT explain?
+*A: the existence of a threshold frequency
+B: that light carries energy :: Waves carry energy too; that is not the puzzle. :: PHY.DUAL.M.BELOW_THRESHOLD
+C: that a metal can be heated by light :: Waves can heat a metal. :: PHY.DUAL.M.BELOW_THRESHOLD
+D: that more light gives more current :: Both pictures predict that. :: PHY.DUAL.M.INTENSITY_KE
+hint: Waves should eventually deliver enough energy at any frequency.
+solution: A wave would eject electrons at any frequency if bright enough or given time; the threshold shows energy comes in photons of hν.
+
+--- Q dual-011 | NUMERIC | d2 | 50s | APPLY | skills: PHY.DUAL.PHOTON
+stem: Find the momentum of a photon of wavelength 442 nm, in units of 10⁻²⁸ kg m/s (h = 6.63 × 10⁻³⁴ J s).
+answer: 15 ± 0.05
+hint: p = h/λ, with λ in metres.
+solution: p = 6.63 × 10⁻³⁴/4.42 × 10⁻⁷ = 1.5 × 10⁻²⁷ = 15 × 10⁻²⁸ kg m/s.
+calc: 6.63e-34/442e-9/1e-28 = 15

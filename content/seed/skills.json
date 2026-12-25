@@ -422,5 +422,397 @@
   "lesson": "learn-phy-current",
   "section": "bridge",
   "ordinal": 52
+ },
+ {
+  "code": "PHY.MAG.FORCE",
+  "concept": "PHY.U.MAGNETIC",
+  "title": "Force on a moving charge; circular motion in a field",
+  "lesson": "learn-phy-magnetism",
+  "section": "force",
+  "ordinal": 53
+ },
+ {
+  "code": "PHY.MAG.WIRE",
+  "concept": "PHY.U.MAGNETIC",
+  "title": "Force on a current-carrying wire and between wires",
+  "lesson": "learn-phy-magnetism",
+  "section": "wire",
+  "ordinal": 54
+ },
+ {
+  "code": "PHY.MAG.FIELD",
+  "concept": "PHY.U.MAGNETIC",
+  "title": "Fields of a straight wire, loop and solenoid",
+  "lesson": "learn-phy-magnetism",
+  "section": "field",
+  "ordinal": 55
+ },
+ {
+  "code": "PHY.MAG.DIPOLE",
+  "concept": "PHY.U.MAGNETIC",
+  "title": "Current loops as dipoles; torque; galvanometer",
+  "lesson": "learn-phy-magnetism",
+  "section": "dipole",
+  "ordinal": 56
+ },
+ {
+  "code": "PHY.MAG.MATTER",
+  "concept": "PHY.U.MAGNETIC",
+  "title": "Dia-, para- and ferromagnetism",
+  "lesson": "learn-phy-magnetism",
+  "section": "matter",
+  "ordinal": 57
+ },
+ {
+  "code": "PHY.EMI.FLUX",
+  "concept": "PHY.U.EMI_AC",
+  "title": "Flux and Faraday's law",
+  "lesson": "learn-phy-emi-ac",
+  "section": "faraday",
+  "ordinal": 58
+ },
+ {
+  "code": "PHY.EMI.LENZ",
+  "concept": "PHY.U.EMI_AC",
+  "title": "Lenz's law and the direction of induced current",
+  "lesson": "learn-phy-emi-ac",
+  "section": "lenz",
+  "ordinal": 59
+ },
+ {
+  "code": "PHY.EMI.MOTIONAL",
+  "concept": "PHY.U.EMI_AC",
+  "title": "Motional emf and rotating coils",
+  "lesson": "learn-phy-emi-ac",
+  "section": "motional",
+  "ordinal": 60
+ },
+ {
+  "code": "PHY.EMI.INDUCTANCE",
+  "concept": "PHY.U.EMI_AC",
+  "title": "Self and mutual inductance",
+  "lesson": "learn-phy-emi-ac",
+  "section": "inductance",
+  "ordinal": 61
+ },
+ {
+  "code": "PHY.EMI.AC",
+  "concept": "PHY.U.EMI_AC",
+  "title": "AC: rms values, reactance, impedance, resonance, power",
+  "lesson": "learn-phy-emi-ac",
+  "section": "ac",
+  "ordinal": 62
+ },
+ {
+  "code": "PHY.EMI.TRANSFORMER",
+  "concept": "PHY.U.EMI_AC",
+  "title": "Transformers",
+  "lesson": "learn-phy-emi-ac",
+  "section": "transformer",
+  "ordinal": 63
+ },
+ {
+  "code": "PHY.OPT.SIGN",
+  "concept": "PHY.U.OPTICS",
+  "title": "Sign convention and mirrors",
+  "lesson": "learn-phy-optics",
+  "section": "mirrors",
+  "ordinal": 64
+ },
+ {
+  "code": "PHY.OPT.REFRACT",
+  "concept": "PHY.U.OPTICS",
+  "title": "Refraction, refractive index and total internal reflection",
+  "lesson": "learn-phy-optics",
+  "section": "refraction",
+  "ordinal": 65
+ },
+ {
+  "code": "PHY.OPT.LENS",
+  "concept": "PHY.U.OPTICS",
+  "title": "Lenses, power and combinations",
+  "lesson": "learn-phy-optics",
+  "section": "lenses",
+  "ordinal": 66
+ },
+ {
+  "code": "PHY.OPT.PRISM",
+  "concept": "PHY.U.OPTICS",
+  "title": "Prisms and dispersion",
+  "lesson": "learn-phy-optics",
+  "section": "prism",
+  "ordinal": 67
+ },
+ {
+  "code": "PHY.OPT.INSTR",
+  "concept": "PHY.U.OPTICS",
+  "title": "Microscopes and telescopes",
+  "lesson": "learn-phy-optics",
+  "section": "instruments",
+  "ordinal": 68
+ },
+ {
+  "code": "PHY.OPT.WAVE",
+  "concept": "PHY.U.OPTICS",
+  "title": "Interference, diffraction and polarisation",
+  "lesson": "learn-phy-optics",
+  "section": "wave",
+  "ordinal": 69
+ },
+ {
+  "code": "PHY.DUAL.PHOTON",
+  "concept": "PHY.U.DUAL",
+  "title": "Photons: energy and momentum",
+  "lesson": "learn-phy-dual",
+  "section": "photon",
+  "ordinal": 70
+ },
+ {
+  "code": "PHY.DUAL.PEE",
+  "concept": "PHY.U.DUAL",
+  "title": "Photoelectric effect and Einstein's equation",
+  "lesson": "learn-phy-dual",
+  "section": "photoelectric",
+  "ordinal": 71
+ },
+ {
+  "code": "PHY.DUAL.DEBROGLIE",
+  "concept": "PHY.U.DUAL",
+  "title": "de Broglie wavelength",
+  "lesson": "learn-phy-dual",
+  "section": "debroglie",
+  "ordinal": 72
+ },
+ {
+  "code": "PHY.AN.BOHR",
+  "concept": "PHY.U.ATOMS_NUCLEI",
+  "title": "Bohr model and the hydrogen spectrum",
+  "lesson": "learn-phy-atoms-nuclei",
+  "section": "bohr",
+  "ordinal": 73
+ },
+ {
+  "code": "PHY.AN.NUCLEUS",
+  "concept": "PHY.U.ATOMS_NUCLEI",
+  "title": "Nuclear size, mass defect and binding energy",
+  "lesson": "learn-phy-atoms-nuclei",
+  "section": "binding",
+  "ordinal": 74
+ },
+ {
+  "code": "PHY.AN.DECAY",
+  "concept": "PHY.U.ATOMS_NUCLEI",
+  "title": "Radioactive decay and half-life",
+  "lesson": "learn-phy-atoms-nuclei",
+  "section": "decay",
+  "ordinal": 75
+ },
+ {
+  "code": "PHY.AN.FISSION",
+  "concept": "PHY.U.ATOMS_NUCLEI",
+  "title": "Fission and fusion",
+  "lesson": "learn-phy-atoms-nuclei",
+  "section": "binding",
+  "ordinal": 76
+ },
+ {
+  "code": "PHY.TD.FIRST",
+  "concept": "PHY.U.THERMODYNAMICS",
+  "title": "First law: heat, work and internal energy",
+  "lesson": "learn-phy-thermodynamics",
+  "section": "first",
+  "ordinal": 77
+ },
+ {
+  "code": "PHY.TD.PROCESS",
+  "concept": "PHY.U.THERMODYNAMICS",
+  "title": "Isothermal, adiabatic, isobaric and isochoric processes",
+  "lesson": "learn-phy-thermodynamics",
+  "section": "processes",
+  "ordinal": 78
+ },
+ {
+  "code": "PHY.TD.ENGINE",
+  "concept": "PHY.U.THERMODYNAMICS",
+  "title": "Second law, heat engines and refrigerators",
+  "lesson": "learn-phy-thermodynamics",
+  "section": "engines",
+  "ordinal": 79
+ },
+ {
+  "code": "PHY.KTG.GASLAW",
+  "concept": "PHY.U.KTG",
+  "title": "Ideal gas equation",
+  "lesson": "learn-phy-ktg",
+  "section": "gaslaw",
+  "ordinal": 80
+ },
+ {
+  "code": "PHY.KTG.SPEED",
+  "concept": "PHY.U.KTG",
+  "title": "Pressure, rms speed and kinetic energy",
+  "lesson": "learn-phy-ktg",
+  "section": "speeds",
+  "ordinal": 81
+ },
+ {
+  "code": "PHY.KTG.DOF",
+  "concept": "PHY.U.KTG",
+  "title": "Degrees of freedom, equipartition and specific heats",
+  "lesson": "learn-phy-ktg",
+  "section": "dof",
+  "ordinal": 82
+ },
+ {
+  "code": "PHY.OSC.SHM",
+  "concept": "PHY.U.OSC_WAVES",
+  "title": "Simple harmonic motion: displacement, velocity, acceleration, energy",
+  "lesson": "learn-phy-osc-waves",
+  "section": "shm",
+  "ordinal": 83
+ },
+ {
+  "code": "PHY.OSC.SYSTEMS",
+  "concept": "PHY.U.OSC_WAVES",
+  "title": "Springs and pendulums",
+  "lesson": "learn-phy-osc-waves",
+  "section": "systems",
+  "ordinal": 84
+ },
+ {
+  "code": "PHY.OSC.WAVE",
+  "concept": "PHY.U.OSC_WAVES",
+  "title": "Wave speed, wave equation and string waves",
+  "lesson": "learn-phy-osc-waves",
+  "section": "waves",
+  "ordinal": 85
+ },
+ {
+  "code": "PHY.OSC.STANDING",
+  "concept": "PHY.U.OSC_WAVES",
+  "title": "Standing waves in strings and pipes; beats",
+  "lesson": "learn-phy-osc-waves",
+  "section": "standing",
+  "ordinal": 86
+ },
+ {
+  "code": "PHY.OSC.DOPPLER",
+  "concept": "PHY.U.OSC_WAVES",
+  "title": "Doppler effect for sound",
+  "lesson": "learn-phy-osc-waves",
+  "section": "doppler",
+  "ordinal": 87
+ },
+ {
+  "code": "PHY.SL.ELASTIC",
+  "concept": "PHY.U.SOLIDS_LIQUIDS",
+  "title": "Stress, strain and Young's modulus",
+  "lesson": "learn-phy-solids-liquids",
+  "section": "elastic",
+  "ordinal": 88
+ },
+ {
+  "code": "PHY.SL.FLUIDS",
+  "concept": "PHY.U.SOLIDS_LIQUIDS",
+  "title": "Pressure, buoyancy, continuity and Bernoulli",
+  "lesson": "learn-phy-solids-liquids",
+  "section": "fluids",
+  "ordinal": 89
+ },
+ {
+  "code": "PHY.SL.VISCOSITY",
+  "concept": "PHY.U.SOLIDS_LIQUIDS",
+  "title": "Viscosity, terminal velocity and surface tension",
+  "lesson": "learn-phy-solids-liquids",
+  "section": "viscosity",
+  "ordinal": 90
+ },
+ {
+  "code": "PHY.SL.THERMAL",
+  "concept": "PHY.U.SOLIDS_LIQUIDS",
+  "title": "Expansion, calorimetry, latent heat and heat transfer",
+  "lesson": "learn-phy-solids-liquids",
+  "section": "thermal",
+  "ordinal": 91
+ },
+ {
+  "code": "PHY.MEAS.DIM",
+  "concept": "PHY.U.MEASURE",
+  "title": "Dimensions and dimensional analysis",
+  "lesson": "learn-phy-measurement",
+  "section": "dimensions",
+  "ordinal": 92
+ },
+ {
+  "code": "PHY.MEAS.ERR",
+  "concept": "PHY.U.MEASURE",
+  "title": "Errors and their propagation",
+  "lesson": "learn-phy-measurement",
+  "section": "errors",
+  "ordinal": 93
+ },
+ {
+  "code": "PHY.MEAS.SIGFIG",
+  "concept": "PHY.U.MEASURE",
+  "title": "Significant figures",
+  "lesson": "learn-phy-measurement",
+  "section": "sigfig",
+  "ordinal": 94
+ },
+ {
+  "code": "PHY.EMW.PROPS",
+  "concept": "PHY.U.EM_WAVES",
+  "title": "Properties of EM waves and displacement current",
+  "lesson": "learn-phy-em-waves",
+  "section": "props",
+  "ordinal": 95
+ },
+ {
+  "code": "PHY.EMW.SPECTRUM",
+  "concept": "PHY.U.EM_WAVES",
+  "title": "The electromagnetic spectrum and uses",
+  "lesson": "learn-phy-em-waves",
+  "section": "spectrum",
+  "ordinal": 96
+ },
+ {
+  "code": "PHY.SC.BANDS",
+  "concept": "PHY.U.ELECTRONICS",
+  "title": "Intrinsic and extrinsic semiconductors",
+  "lesson": "learn-phy-electronics",
+  "section": "bands",
+  "ordinal": 97
+ },
+ {
+  "code": "PHY.SC.DIODE",
+  "concept": "PHY.U.ELECTRONICS",
+  "title": "p–n junction, diodes and rectifiers",
+  "lesson": "learn-phy-electronics",
+  "section": "diode",
+  "ordinal": 98
+ },
+ {
+  "code": "PHY.SC.GATES",
+  "concept": "PHY.U.ELECTRONICS",
+  "title": "Logic gates",
+  "lesson": "learn-phy-electronics",
+  "section": "gates",
+  "ordinal": 99
+ },
+ {
+  "code": "PHY.EXP.INSTR",
+  "concept": "PHY.U.EXPERIMENTS",
+  "title": "Vernier callipers and screw gauge",
+  "lesson": "learn-phy-experiments",
+  "section": "instruments",
+  "ordinal": 100
+ },
+ {
+  "code": "PHY.EXP.PRACTICALS",
+  "concept": "PHY.U.EXPERIMENTS",
+  "title": "Standard NEET practicals",
+  "lesson": "learn-phy-experiments",
+  "section": "practicals",
+  "ordinal": 101
  }
 ]

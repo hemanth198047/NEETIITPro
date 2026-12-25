@@ -145,3 +145,146 @@
 @misc PHY.CUR.M.BRIGHTER_SERIES | PHY.U.CURRENT | PHY.CUR.OHM | Thinks the higher-wattage bulb is always brighter | In series the same current flows, so the bulb with the larger resistance (the lower rated wattage) dissipates more power, I²R, and glows brighter. | learn-phy-current#ohm
 @misc PHY.CUR.M.EMF_EQ_TERMINAL | PHY.U.CURRENT | PHY.CUR.CELL | Takes the terminal voltage as equal to the emf while current flows | V = E − Ir: some voltage is lost inside the cell whenever it supplies current. | learn-phy-current#cells
 @misc PHY.CUR.M.DRIFT_SIGNAL | PHY.U.CURRENT | PHY.CUR.DRIFT | Thinks electrons travel round the circuit fast when a switch is closed | Drift speed is only about a millimetre per second; the electric field that sets all electrons moving spreads almost at the speed of light. | learn-phy-current#basics
+
+# ---------- Magnetic effects of current and magnetism
+@skill PHY.MAG.FORCE | PHY.U.MAGNETIC | Force on a moving charge; circular motion in a field | learn-phy-magnetism#force
+@skill PHY.MAG.WIRE | PHY.U.MAGNETIC | Force on a current-carrying wire and between wires | learn-phy-magnetism#wire
+@skill PHY.MAG.FIELD | PHY.U.MAGNETIC | Fields of a straight wire, loop and solenoid | learn-phy-magnetism#field
+@skill PHY.MAG.DIPOLE | PHY.U.MAGNETIC | Current loops as dipoles; torque; galvanometer | learn-phy-magnetism#dipole
+@skill PHY.MAG.MATTER | PHY.U.MAGNETIC | Dia-, para- and ferromagnetism | learn-phy-magnetism#matter
+
+@misc PHY.MAG.M.FORCE_ALONG_B | PHY.U.MAGNETIC | PHY.MAG.FORCE | Thinks the magnetic force acts along the field lines | The magnetic force F = qv × B is perpendicular to both v and B; it never points along B. | learn-phy-magnetism#force
+@misc PHY.MAG.M.WORK_DONE | PHY.U.MAGNETIC | PHY.MAG.FORCE | Thinks a magnetic field can speed up a charge | The force is always perpendicular to velocity, so it does no work: speed and kinetic energy stay constant; only direction changes. | learn-phy-magnetism#force
+@misc PHY.MAG.M.RADIUS_INVERSE | PHY.U.MAGNETIC | PHY.MAG.FORCE | Gets r = mv/qB upside down | A heavier or faster particle is harder to bend, so r grows with mv; a stronger field or bigger charge bends it more tightly. | learn-phy-magnetism#force
+@misc PHY.MAG.M.PARALLEL_REPEL | PHY.U.MAGNETIC | PHY.MAG.WIRE | Thinks parallel currents repel | Currents in the same direction attract; opposite currents repel (the reverse of charges). | learn-phy-magnetism#wire
+@misc PHY.MAG.M.HAND_RULE | PHY.U.MAGNETIC | PHY.MAG.FIELD | Applies the right-hand rule the wrong way round | Thumb along the current, fingers curl the way the field circles. For a negative charge, reverse the force from qv × B. | learn-phy-magnetism#field
+@misc PHY.MAG.M.LOOP_VS_WIRE | PHY.U.MAGNETIC | PHY.MAG.FIELD | Uses the straight-wire formula μ₀I/2πr for the centre of a loop | At the centre of a circular loop B = μ₀I/2R, with no π. | learn-phy-magnetism#field
+@misc PHY.MAG.M.MATTER_TYPES | PHY.U.MAGNETIC | PHY.MAG.MATTER | Mixes up dia-, para- and ferromagnetic behaviour | Dia: weakly repelled, χ small and negative (Cu, Bi, water). Para: weakly attracted, χ small and positive, falls with temperature (Al, O₂). Ferro: strongly attracted, domains and hysteresis (Fe, Ni, Co). | learn-phy-magnetism#matter
+
+# ---------- Electromagnetic induction and alternating current
+@skill PHY.EMI.FLUX | PHY.U.EMI_AC | Flux and Faraday's law | learn-phy-emi-ac#faraday
+@skill PHY.EMI.LENZ | PHY.U.EMI_AC | Lenz's law and the direction of induced current | learn-phy-emi-ac#lenz
+@skill PHY.EMI.MOTIONAL | PHY.U.EMI_AC | Motional emf and rotating coils | learn-phy-emi-ac#motional
+@skill PHY.EMI.INDUCTANCE | PHY.U.EMI_AC | Self and mutual inductance | learn-phy-emi-ac#inductance
+@skill PHY.EMI.AC | PHY.U.EMI_AC | AC: rms values, reactance, impedance, resonance, power | learn-phy-emi-ac#ac
+@skill PHY.EMI.TRANSFORMER | PHY.U.EMI_AC | Transformers | learn-phy-emi-ac#transformer
+
+@misc PHY.EMI.M.FLUX_NOT_CHANGE | PHY.U.EMI_AC | PHY.EMI.FLUX | Thinks a large flux (rather than a changing flux) induces an emf | Only a change of flux induces an emf: ε = −dΦ/dt. A steady large flux induces nothing. | learn-phy-emi-ac#faraday
+@misc PHY.EMI.M.LENZ_SAME | PHY.U.EMI_AC | PHY.EMI.LENZ | Thinks the induced current helps the change | The induced current always opposes the change of flux that causes it (energy conservation). | learn-phy-emi-ac#lenz
+@misc PHY.EMI.M.PEAK_RMS | PHY.U.EMI_AC | PHY.EMI.AC | Mixes up peak and rms values | Mains 220 V is the rms value; the peak is 220√2 ≈ 311 V. I_rms = I₀/√2. | learn-phy-emi-ac#ac
+@misc PHY.EMI.M.REACTANCE_FREQ | PHY.U.EMI_AC | PHY.EMI.AC | Gets the frequency dependence of reactance backwards | X_L = ωL rises with frequency; X_C = 1/ωC falls with frequency. A capacitor blocks DC; an inductor passes it. | learn-phy-emi-ac#ac
+@misc PHY.EMI.M.IMPEDANCE_ADD | PHY.U.EMI_AC | PHY.EMI.AC | Adds R and reactance directly | They are at right angles in phase: Z = √(R² + (X_L − X_C)²). | learn-phy-emi-ac#ac
+@misc PHY.EMI.M.TRANSFORMER_POWER | PHY.U.EMI_AC | PHY.EMI.TRANSFORMER | Thinks a step-up transformer increases power | An ideal transformer keeps power the same: if voltage goes up, current goes down by the same factor. | learn-phy-emi-ac#transformer
+
+# ---------- Optics
+@skill PHY.OPT.SIGN | PHY.U.OPTICS | Sign convention and mirrors | learn-phy-optics#mirrors
+@skill PHY.OPT.REFRACT | PHY.U.OPTICS | Refraction, refractive index and total internal reflection | learn-phy-optics#refraction
+@skill PHY.OPT.LENS | PHY.U.OPTICS | Lenses, power and combinations | learn-phy-optics#lenses
+@skill PHY.OPT.PRISM | PHY.U.OPTICS | Prisms and dispersion | learn-phy-optics#prism
+@skill PHY.OPT.INSTR | PHY.U.OPTICS | Microscopes and telescopes | learn-phy-optics#instruments
+@skill PHY.OPT.WAVE | PHY.U.OPTICS | Interference, diffraction and polarisation | learn-phy-optics#wave
+
+@misc PHY.OPT.M.SIGN_SLIP | PHY.U.OPTICS | PHY.OPT.SIGN | Drops or mixes up signs in the mirror or lens formula | Measure every distance from the pole or optical centre; distances against the incoming light are negative. A concave mirror's f is negative; a convex lens's f is positive. | learn-phy-optics#mirrors
+@misc PHY.OPT.M.TIR_WRONG_WAY | PHY.U.OPTICS | PHY.OPT.REFRACT | Thinks total internal reflection can happen going into a denser medium | TIR needs light going from denser to rarer, at an angle larger than the critical angle, sin C = 1/n. | learn-phy-optics#refraction
+@misc PHY.OPT.M.FREQ_CHANGES | PHY.U.OPTICS | PHY.OPT.REFRACT | Thinks the frequency changes on refraction | Frequency (and colour) stays the same; speed and wavelength both fall by the factor n. | learn-phy-optics#refraction
+@misc PHY.OPT.M.POWER_CM | PHY.U.OPTICS | PHY.OPT.LENS | Uses focal length in cm in P = 1/f | Power in dioptres needs f in metres: P = 1/f(m) = 100/f(cm). | learn-phy-optics#lenses
+@misc PHY.OPT.M.FRINGE_INVERSE | PHY.U.OPTICS | PHY.OPT.WAVE | Gets the fringe-width formula upside down | β = λD/d: wider fringes for longer wavelength, farther screen, and closer slits. | learn-phy-optics#wave
+@misc PHY.OPT.M.VIOLET_LEAST | PHY.U.OPTICS | PHY.OPT.PRISM | Thinks red bends most in a prism | n is largest for violet, so violet deviates most; red deviates least. | learn-phy-optics#prism
+
+# ---------- Dual nature of radiation and matter
+@skill PHY.DUAL.PHOTON | PHY.U.DUAL | Photons: energy and momentum | learn-phy-dual#photon
+@skill PHY.DUAL.PEE | PHY.U.DUAL | Photoelectric effect and Einstein's equation | learn-phy-dual#photoelectric
+@skill PHY.DUAL.DEBROGLIE | PHY.U.DUAL | de Broglie wavelength | learn-phy-dual#debroglie
+
+@misc PHY.DUAL.M.INTENSITY_KE | PHY.U.DUAL | PHY.DUAL.PEE | Thinks brighter light gives faster photoelectrons | Intensity sets the number of photons (the current), not their energy. Only frequency changes the maximum kinetic energy. | learn-phy-dual#photoelectric
+@misc PHY.DUAL.M.BELOW_THRESHOLD | PHY.U.DUAL | PHY.DUAL.PEE | Thinks very bright light below the threshold frequency will eventually eject electrons | Below the threshold, no single photon has enough energy; brightness or waiting does not help. | learn-phy-dual#photoelectric
+@misc PHY.DUAL.M.EV_JOULE | PHY.U.DUAL | PHY.DUAL.PHOTON | Mixes electron-volts and joules | 1 eV = 1.6 × 10⁻¹⁹ J. Handy shortcut: E(eV) = 1240/λ(nm). | learn-phy-dual#photon
+@misc PHY.DUAL.M.LAMBDA_V | PHY.U.DUAL | PHY.DUAL.DEBROGLIE | Gets the dependence of de Broglie wavelength on speed or voltage wrong | λ = h/mv = h/√(2mK): faster, heavier or more energetic particles have shorter wavelengths; for electrons through V volts, λ ∝ 1/√V. | learn-phy-dual#debroglie
+
+# ---------- Atoms and nuclei
+@skill PHY.AN.BOHR | PHY.U.ATOMS_NUCLEI | Bohr model and the hydrogen spectrum | learn-phy-atoms-nuclei#bohr
+@skill PHY.AN.NUCLEUS | PHY.U.ATOMS_NUCLEI | Nuclear size, mass defect and binding energy | learn-phy-atoms-nuclei#binding
+@skill PHY.AN.DECAY | PHY.U.ATOMS_NUCLEI | Radioactive decay and half-life | learn-phy-atoms-nuclei#decay
+@skill PHY.AN.FISSION | PHY.U.ATOMS_NUCLEI | Fission and fusion | learn-phy-atoms-nuclei#binding
+
+@misc PHY.AN.M.ENERGY_SIGN | PHY.U.ATOMS_NUCLEI | PHY.AN.BOHR | Forgets that bound-state energies are negative, or that levels crowd together upward | Eₙ = −13.6/n² eV: the ground state is lowest (−13.6 eV); levels get closer as n rises, reaching 0 at ionisation. | learn-phy-atoms-nuclei#bohr
+@misc PHY.AN.M.HALF_LIFE_LINEAR | PHY.U.ATOMS_NUCLEI | PHY.AN.DECAY | Thinks two half-lives remove everything | Each half-life halves what is left: after 2 half-lives 1/4 remains, after 3 it is 1/8. | learn-phy-atoms-nuclei#decay
+@misc PHY.AN.M.DECAY_CHANGES | PHY.U.ATOMS_NUCLEI | PHY.AN.DECAY | Mixes up how alpha and beta decay change A and Z | Alpha: A falls by 4, Z by 2. Beta-minus: A same, Z rises by 1. Gamma: no change in A or Z. | learn-phy-atoms-nuclei#decay
+@misc PHY.AN.M.BE_TOTAL | PHY.U.ATOMS_NUCLEI | PHY.AN.NUCLEUS | Judges nuclear stability by total binding energy rather than per nucleon | Stability goes with binding energy per nucleon, which peaks near iron (A ≈ 56). | learn-phy-atoms-nuclei#binding
+
+# ---------- Thermodynamics
+@skill PHY.TD.FIRST | PHY.U.THERMODYNAMICS | First law: heat, work and internal energy | learn-phy-thermodynamics#first
+@skill PHY.TD.PROCESS | PHY.U.THERMODYNAMICS | Isothermal, adiabatic, isobaric and isochoric processes | learn-phy-thermodynamics#processes
+@skill PHY.TD.ENGINE | PHY.U.THERMODYNAMICS | Second law, heat engines and refrigerators | learn-phy-thermodynamics#engines
+
+@misc PHY.TD.M.SIGN_WORK | PHY.U.THERMODYNAMICS | PHY.TD.FIRST | Mixes up the signs of Q and W in the first law | With ΔU = Q − W, Q is heat added to the gas and W is work done BY the gas. Expansion: W positive. | learn-phy-thermodynamics#first
+@misc PHY.TD.M.ISO_NO_HEAT | PHY.U.THERMODYNAMICS | PHY.TD.PROCESS | Thinks no heat flows in an isothermal process because the temperature is constant | In an isothermal process ΔU = 0, so all heat added becomes work: Q = W. It is the adiabatic process that has Q = 0. | learn-phy-thermodynamics#processes
+@misc PHY.TD.M.CELSIUS_EFF | PHY.U.THERMODYNAMICS | PHY.TD.ENGINE | Uses °C instead of kelvin in efficiency formulas | Carnot efficiency 1 − T₂/T₁ needs absolute temperatures in kelvin. | learn-phy-thermodynamics#engines
+@misc PHY.TD.M.FULL_EFF | PHY.U.THERMODYNAMICS | PHY.TD.ENGINE | Thinks a perfect engine can turn all heat into work | The second law forbids it: some heat must be rejected to a colder body, so efficiency is always below 1. | learn-phy-thermodynamics#engines
+
+# ---------- Kinetic theory of gases
+@skill PHY.KTG.GASLAW | PHY.U.KTG | Ideal gas equation | learn-phy-ktg#gaslaw
+@skill PHY.KTG.SPEED | PHY.U.KTG | Pressure, rms speed and kinetic energy | learn-phy-ktg#speeds
+@skill PHY.KTG.DOF | PHY.U.KTG | Degrees of freedom, equipartition and specific heats | learn-phy-ktg#dof
+
+@misc PHY.KTG.M.RMS_LINEAR | PHY.U.KTG | PHY.KTG.SPEED | Thinks rms speed is proportional to temperature | v_rms = √(3RT/M): it goes as the square root of absolute temperature. Four times T gives twice the speed. | learn-phy-ktg#speeds
+@misc PHY.KTG.M.KE_MASS | PHY.U.KTG | PHY.KTG.SPEED | Thinks heavier gas molecules have more average kinetic energy at the same temperature | Average translational KE is (3/2)kT for every gas at temperature T; heavier molecules simply move slower. | learn-phy-ktg#speeds
+@misc PHY.KTG.M.GAMMA | PHY.U.KTG | PHY.KTG.DOF | Uses the wrong degrees of freedom or γ for a gas | Monatomic: f = 3, γ = 5/3. Diatomic (room temperature): f = 5, γ = 7/5. γ = 1 + 2/f. | learn-phy-ktg#dof
+@misc PHY.KTG.M.CELSIUS | PHY.U.KTG | PHY.KTG.GASLAW | Uses °C in the gas laws | PV = nRT and every gas-law ratio need absolute temperature: add 273 to Celsius first. | learn-phy-ktg#gaslaw
+
+# ---------- Oscillations and waves
+@skill PHY.OSC.SHM | PHY.U.OSC_WAVES | Simple harmonic motion: displacement, velocity, acceleration, energy | learn-phy-osc-waves#shm
+@skill PHY.OSC.SYSTEMS | PHY.U.OSC_WAVES | Springs and pendulums | learn-phy-osc-waves#systems
+@skill PHY.OSC.WAVE | PHY.U.OSC_WAVES | Wave speed, wave equation and string waves | learn-phy-osc-waves#waves
+@skill PHY.OSC.STANDING | PHY.U.OSC_WAVES | Standing waves in strings and pipes; beats | learn-phy-osc-waves#standing
+@skill PHY.OSC.DOPPLER | PHY.U.OSC_WAVES | Doppler effect for sound | learn-phy-osc-waves#doppler
+
+@misc PHY.OSC.M.PENDULUM_MASS | PHY.U.OSC_WAVES | PHY.OSC.SYSTEMS | Thinks a heavier bob changes a pendulum's period | T = 2π√(l/g) has no mass in it. Only length and g matter (for small swings). | learn-phy-osc-waves#systems
+@misc PHY.OSC.M.MAX_AT_MEAN | PHY.U.OSC_WAVES | PHY.OSC.SHM | Puts maximum acceleration at the mean position | Acceleration −ω²x is largest at the extremes and zero at the mean; speed is the opposite. | learn-phy-osc-waves#shm
+@misc PHY.OSC.M.SPRING_SERIES | PHY.U.OSC_WAVES | PHY.OSC.SYSTEMS | Combines spring constants the wrong way | Springs in parallel: k = k₁ + k₂ (stiffer). In series: 1/k = 1/k₁ + 1/k₂ (softer) — the reverse of resistors. | learn-phy-osc-waves#systems
+@misc PHY.OSC.M.PIPE_HARMONICS | PHY.U.OSC_WAVES | PHY.OSC.STANDING | Uses the open-pipe harmonics for a closed pipe | A pipe closed at one end has only odd harmonics: f = nv/4L with n = 1, 3, 5…; open at both ends: f = nv/2L, all n. | learn-phy-osc-waves#standing
+@misc PHY.OSC.M.DOPPLER_SIGN | PHY.U.OSC_WAVES | PHY.OSC.DOPPLER | Gets the Doppler signs backwards | Approaching (source or listener) always raises the pitch: pick the signs that make the frequency go up. | learn-phy-osc-waves#doppler
+
+# ---------- Properties of solids and liquids (incl. thermal properties)
+@skill PHY.SL.ELASTIC | PHY.U.SOLIDS_LIQUIDS | Stress, strain and Young's modulus | learn-phy-solids-liquids#elastic
+@skill PHY.SL.FLUIDS | PHY.U.SOLIDS_LIQUIDS | Pressure, buoyancy, continuity and Bernoulli | learn-phy-solids-liquids#fluids
+@skill PHY.SL.VISCOSITY | PHY.U.SOLIDS_LIQUIDS | Viscosity, terminal velocity and surface tension | learn-phy-solids-liquids#viscosity
+@skill PHY.SL.THERMAL | PHY.U.SOLIDS_LIQUIDS | Expansion, calorimetry, latent heat and heat transfer | learn-phy-solids-liquids#thermal
+
+@misc PHY.SL.M.MODULUS_SIZE | PHY.U.SOLIDS_LIQUIDS | PHY.SL.ELASTIC | Thinks Young's modulus depends on the wire's length or thickness | Y is a property of the material. A thicker or shorter wire stretches less under the same load, but Y is unchanged. | learn-phy-solids-liquids#elastic
+@misc PHY.SL.M.BERNOULLI_FAST | PHY.U.SOLIDS_LIQUIDS | PHY.SL.FLUIDS | Thinks faster-moving fluid has higher pressure | Bernoulli: where the fluid speeds up (narrower pipe), its pressure falls. | learn-phy-solids-liquids#fluids
+@misc PHY.SL.M.TERMINAL_R | PHY.U.SOLIDS_LIQUIDS | PHY.SL.VISCOSITY | Gets the dependence of terminal velocity on radius wrong | v_t = 2r²(ρ − σ)g/9η: it goes as r², so doubling the radius gives four times the terminal speed. | learn-phy-solids-liquids#viscosity
+@misc PHY.SL.M.LATENT_TEMP | PHY.U.SOLIDS_LIQUIDS | PHY.SL.THERMAL | Thinks temperature rises while a substance melts or boils | During a change of state the heat goes into latent heat; the temperature stays constant until the change is complete. | learn-phy-solids-liquids#thermal
+@misc PHY.SL.M.EXPANSION_FACTOR | PHY.U.SOLIDS_LIQUIDS | PHY.SL.THERMAL | Mixes up linear, area and volume expansion coefficients | β (area) = 2α and γ (volume) = 3α for an isotropic solid. | learn-phy-solids-liquids#thermal
+
+# ---------- Units and measurement
+@skill PHY.MEAS.DIM | PHY.U.MEASURE | Dimensions and dimensional analysis | learn-phy-measurement#dimensions
+@skill PHY.MEAS.ERR | PHY.U.MEASURE | Errors and their propagation | learn-phy-measurement#errors
+@skill PHY.MEAS.SIGFIG | PHY.U.MEASURE | Significant figures | learn-phy-measurement#sigfig
+
+@misc PHY.MEAS.M.ERR_SUBTRACT | PHY.U.MEASURE | PHY.MEAS.ERR | Subtracts relative errors when quantities are divided | Relative errors always add, for products and quotients alike; powers multiply the error: x = aᵐ/bⁿ gives Δx/x = mΔa/a + nΔb/b. | learn-phy-measurement#errors
+@misc PHY.MEAS.M.DIM_WRONG | PHY.U.MEASURE | PHY.MEAS.DIM | Gets the dimensions of a common quantity wrong | Build them from a defining formula: force MLT⁻², energy ML²T⁻², pressure ML⁻¹T⁻², power ML²T⁻³. | learn-phy-measurement#dimensions
+@misc PHY.MEAS.M.SIGFIG_ZEROS | PHY.U.MEASURE | PHY.MEAS.SIGFIG | Miscounts zeros as significant figures | Leading zeros never count; zeros between digits always count; trailing zeros count only after a decimal point. | learn-phy-measurement#sigfig
+
+# ---------- Electromagnetic waves
+@skill PHY.EMW.PROPS | PHY.U.EM_WAVES | Properties of EM waves and displacement current | learn-phy-em-waves#props
+@skill PHY.EMW.SPECTRUM | PHY.U.EM_WAVES | The electromagnetic spectrum and uses | learn-phy-em-waves#spectrum
+
+@misc PHY.EMW.M.ORDER | PHY.U.EM_WAVES | PHY.EMW.SPECTRUM | Gets the order of the EM spectrum wrong | In order of increasing frequency: radio, microwave, infrared, visible, ultraviolet, X-rays, gamma rays. | learn-phy-em-waves#spectrum
+@misc PHY.EMW.M.MEDIUM | PHY.U.EM_WAVES | PHY.EMW.PROPS | Thinks EM waves need a medium or are longitudinal | EM waves are transverse oscillating E and B fields that travel through vacuum at c. | learn-phy-em-waves#props
+
+# ---------- Semiconductor electronics
+@skill PHY.SC.BANDS | PHY.U.ELECTRONICS | Intrinsic and extrinsic semiconductors | learn-phy-electronics#bands
+@skill PHY.SC.DIODE | PHY.U.ELECTRONICS | p–n junction, diodes and rectifiers | learn-phy-electronics#diode
+@skill PHY.SC.GATES | PHY.U.ELECTRONICS | Logic gates | learn-phy-electronics#gates
+
+@misc PHY.SC.M.DOPANT | PHY.U.ELECTRONICS | PHY.SC.BANDS | Mixes up which dopants make n-type and p-type | Pentavalent atoms (P, As) donate electrons: n-type. Trivalent atoms (B, Al, In) accept electrons, leaving holes: p-type. | learn-phy-electronics#bands
+@misc PHY.SC.M.BIAS | PHY.U.ELECTRONICS | PHY.SC.DIODE | Confuses forward and reverse bias | Forward bias: p side to the positive terminal; the barrier falls and current flows. Reverse bias narrows nothing: the depletion layer widens and only a tiny current flows. | learn-phy-electronics#diode
+@misc PHY.SC.M.GATE_TABLE | PHY.U.ELECTRONICS | PHY.SC.GATES | Mixes up the truth tables of NAND, NOR and XOR | NAND is 0 only when all inputs are 1; NOR is 1 only when all inputs are 0; XOR is 1 when the inputs differ. | learn-phy-electronics#gates
+
+# ---------- Experimental skills
+@skill PHY.EXP.INSTR | PHY.U.EXPERIMENTS | Vernier callipers and screw gauge | learn-phy-experiments#instruments
+@skill PHY.EXP.PRACTICALS | PHY.U.EXPERIMENTS | Standard NEET practicals | learn-phy-experiments#practicals
+
+@misc PHY.EXP.M.ZERO_ERROR | PHY.U.EXPERIMENTS | PHY.EXP.INSTR | Adds a zero error instead of subtracting it | Correct reading = observed reading − zero error (with its sign). A negative zero error is therefore added. | learn-phy-experiments#instruments
+@misc PHY.EXP.M.LEAST_COUNT | PHY.U.EXPERIMENTS | PHY.EXP.INSTR | Works out the least count wrongly | Vernier: 1 MSD − 1 VSD. Screw gauge: pitch ÷ number of circular-scale divisions. | learn-phy-experiments#instruments

@@ -1,0 +1,643 @@
+{
+ "lesson": {
+  "id": "learn-phy-electronics",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.ELECTRONICS",
+  "title": "Semiconductors, diodes and logic gates from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Between a conductor and an insulator",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "In a solid, electrons sit in energy bands. In a metal the conduction band is partly full, so electrons move freely. In an insulator a wide gap (over 3 eV) separates the full valence band from the empty conduction band. A semiconductor such as silicon has a small gap (about 1.1 eV), so a little heat or added impurity lets it conduct, and we can control it. That control is the whole of modern electronics."
+      }
+     ]
+    },
+    {
+     "id": "bands",
+     "title": "Intrinsic and extrinsic semiconductors",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "In pure (intrinsic) silicon, each electron that jumps to the conduction band leaves a hole, so n_e = n_h. Doping changes this. Adding a pentavalent atom (phosphorus, arsenic) donates an extra electron: an n-type semiconductor, with electrons as the majority carriers. Adding a trivalent atom (boron, aluminium, indium) leaves a hole: p-type, with holes as majority carriers. Either way, the crystal stays electrically neutral. As temperature rises, a semiconductor's resistance falls."
+      },
+      {
+       "type": "list",
+       "items": [
+        "n-type: donor (group 15) impurity, majority electrons.",
+        "p-type: acceptor (group 13) impurity, majority holes.",
+        "In equilibrium n_e n_h = n_i²."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking an n-type semiconductor is negatively charged.",
+       "fix": "Each donor atom that gives up an electron becomes a positive ion: overall it is neutral."
+      },
+      {
+       "type": "check",
+       "prompt": "Silicon is doped with boron. What type of semiconductor results?",
+       "answer": "p-type."
+      }
+     ]
+    },
+    {
+     "id": "diode",
+     "title": "The p–n junction and rectifiers",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Where p- and n-type meet, electrons and holes diffuse across and recombine, leaving a depletion layer with a barrier potential (about 0.7 V for silicon). Forward bias (p side to +) lowers the barrier and a large current flows. Reverse bias widens the depletion layer and only a tiny current flows, until breakdown. A Zener diode is designed to work in breakdown as a voltage regulator. A half-wave rectifier uses one diode; a full-wave rectifier uses two (centre-tap) or four (bridge), and its output ripple has twice the input frequency. LEDs emit light under forward bias; photodiodes and solar cells use light to make current."
+      },
+      {
+       "type": "equation",
+       "latex": "f_{\\text{ripple}} = f\\ \\text{(half-wave)},\\qquad f_{\\text{ripple}} = 2f\\ \\text{(full-wave)}",
+       "plain": "rectifier output frequency"
+      },
+      {
+       "type": "example",
+       "title": "Full-wave output",
+       "problem": "A full-wave rectifier is fed from the 50 Hz mains. What is the frequency of the ripple in its output?",
+       "steps": [
+        "Both halves of each cycle give a pulse."
+       ],
+       "answer": "100 Hz"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Connecting the p side to the negative terminal and expecting a large current.",
+       "fix": "That is reverse bias: almost no current flows."
+      },
+      {
+       "type": "check",
+       "prompt": "What is a Zener diode used for?",
+       "answer": "As a voltage regulator, working in reverse breakdown."
+      }
+     ]
+    },
+    {
+     "id": "gates",
+     "title": "Logic gates",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "OR: output 1 if any input is 1.",
+        "AND: output 1 only if all inputs are 1.",
+        "NOT: inverts its input.",
+        "NAND: AND followed by NOT; output 0 only if all inputs are 1.",
+        "NOR: OR followed by NOT; output 1 only if all inputs are 0.",
+        "XOR: output 1 when the inputs differ."
+       ]
+      },
+      {
+       "type": "p",
+       "text": "NAND and NOR are universal gates: any other gate can be built from either one alone. For example, a NAND gate with its inputs joined acts as a NOT gate."
+      },
+      {
+       "type": "check",
+       "prompt": "Inputs A = 1 and B = 0 go into a NOR gate. What is the output?",
+       "answer": "0 (the OR is 1, then inverted)."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "n-type",
+     "back": "pentavalent donor, majority electrons"
+    },
+    {
+     "front": "p-type",
+     "back": "trivalent acceptor, majority holes"
+    },
+    {
+     "front": "Forward bias",
+     "back": "p to +, barrier falls, current flows"
+    },
+    {
+     "front": "Reverse bias",
+     "back": "depletion layer widens, tiny current"
+    },
+    {
+     "front": "Zener diode",
+     "back": "voltage regulator in breakdown"
+    },
+    {
+     "front": "Full-wave ripple",
+     "back": "twice the input frequency"
+    },
+    {
+     "front": "NAND",
+     "back": "0 only when all inputs are 1"
+    },
+    {
+     "front": "NOR",
+     "back": "1 only when all inputs are 0"
+    },
+    {
+     "front": "Universal gates",
+     "back": "NAND and NOR"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "sc-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "To make an n-type semiconductor, pure silicon is doped with",
+   "options": [
+    {
+     "id": "A",
+     "text": "phosphorus"
+    },
+    {
+     "id": "B",
+     "text": "boron",
+     "whyWrong": "Boron is trivalent and makes p-type.",
+     "misconception": "PHY.SC.M.DOPANT"
+    },
+    {
+     "id": "C",
+     "text": "aluminium",
+     "whyWrong": "Aluminium is trivalent: p-type.",
+     "misconception": "PHY.SC.M.DOPANT"
+    },
+    {
+     "id": "D",
+     "text": "indium",
+     "whyWrong": "Indium is trivalent: p-type.",
+     "misconception": "PHY.SC.M.DOPANT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "n-type needs an extra electron per impurity atom."
+   ],
+   "solution": "Phosphorus (group 15) donates an electron.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "PHY.SC.BANDS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sc-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An n-type semiconductor is, overall,",
+   "options": [
+    {
+     "id": "A",
+     "text": "electrically neutral"
+    },
+    {
+     "id": "B",
+     "text": "negatively charged",
+     "whyWrong": "Each donor that gives up an electron becomes a positive ion; the charges balance.",
+     "misconception": "PHY.SC.M.DOPANT"
+    },
+    {
+     "id": "C",
+     "text": "positively charged",
+     "whyWrong": "The free electrons balance the donor ions.",
+     "misconception": "PHY.SC.M.DOPANT"
+    },
+    {
+     "id": "D",
+     "text": "charged depending on temperature",
+     "whyWrong": "It stays neutral at any temperature.",
+     "misconception": "PHY.SC.M.DOPANT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Doping adds neutral atoms."
+   ],
+   "solution": "Neutral atoms are added, so the crystal stays neutral.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.SC.BANDS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sc-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "As the temperature of a pure semiconductor rises, its resistance",
+   "options": [
+    {
+     "id": "A",
+     "text": "decreases"
+    },
+    {
+     "id": "B",
+     "text": "increases",
+     "whyWrong": "That is how metals behave."
+    },
+    {
+     "id": "C",
+     "text": "stays the same",
+     "whyWrong": "More carriers are freed as it warms."
+    },
+    {
+     "id": "D",
+     "text": "becomes zero",
+     "whyWrong": "It falls, but does not vanish."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Heat frees more electron–hole pairs."
+   ],
+   "solution": "More carriers mean lower resistance.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.SC.BANDS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sc-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A p–n junction diode is forward biased when",
+   "options": [
+    {
+     "id": "A",
+     "text": "its p side is connected to the positive terminal"
+    },
+    {
+     "id": "B",
+     "text": "its n side is connected to the positive terminal",
+     "whyWrong": "That is reverse bias.",
+     "misconception": "PHY.SC.M.BIAS"
+    },
+    {
+     "id": "C",
+     "text": "both sides are connected to the positive terminal",
+     "whyWrong": "A diode needs one terminal on each side.",
+     "misconception": "PHY.SC.M.BIAS"
+    },
+    {
+     "id": "D",
+     "text": "no battery is connected",
+     "whyWrong": "Bias needs an applied voltage.",
+     "misconception": "PHY.SC.M.BIAS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Forward bias pushes holes from p towards n."
+   ],
+   "solution": "p to +, n to −: the barrier is lowered.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.SC.DIODE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sc-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "When a p–n junction is reverse biased, its depletion layer",
+   "options": [
+    {
+     "id": "A",
+     "text": "widens and only a tiny current flows"
+    },
+    {
+     "id": "B",
+     "text": "narrows and a large current flows",
+     "whyWrong": "That is forward bias.",
+     "misconception": "PHY.SC.M.BIAS"
+    },
+    {
+     "id": "C",
+     "text": "disappears",
+     "whyWrong": "Reverse bias makes it wider.",
+     "misconception": "PHY.SC.M.BIAS"
+    },
+    {
+     "id": "D",
+     "text": "stays the same",
+     "whyWrong": "The applied voltage changes its width.",
+     "misconception": "PHY.SC.M.BIAS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The applied field adds to the barrier."
+   ],
+   "solution": "The barrier rises and the layer widens; only a small minority-carrier current flows.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.SC.DIODE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sc-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A full-wave rectifier works from the 50 Hz mains. The ripple frequency of its output is",
+   "options": [
+    {
+     "id": "A",
+     "text": "100 Hz"
+    },
+    {
+     "id": "B",
+     "text": "50 Hz",
+     "whyWrong": "That is a half-wave rectifier.",
+     "misconception": "PHY.SC.M.BIAS"
+    },
+    {
+     "id": "C",
+     "text": "25 Hz",
+     "whyWrong": "Rectifying cannot lower the frequency.",
+     "misconception": "PHY.SC.M.BIAS"
+    },
+    {
+     "id": "D",
+     "text": "0 Hz",
+     "whyWrong": "Without a filter the output still pulses.",
+     "misconception": "PHY.SC.M.BIAS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Both halves of each cycle give a pulse."
+   ],
+   "solution": "Two pulses per cycle: 2 × 50 = 100 Hz.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.SC.DIODE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sc-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A Zener diode is mainly used as a",
+   "options": [
+    {
+     "id": "A",
+     "text": "voltage regulator"
+    },
+    {
+     "id": "B",
+     "text": "rectifier",
+     "whyWrong": "Ordinary diodes rectify; a Zener works in breakdown.",
+     "misconception": "PHY.SC.M.BIAS"
+    },
+    {
+     "id": "C",
+     "text": "light source",
+     "whyWrong": "That is an LED.",
+     "misconception": "PHY.SC.M.BIAS"
+    },
+    {
+     "id": "D",
+     "text": "amplifier",
+     "whyWrong": "Amplifiers use transistors.",
+     "misconception": "PHY.SC.M.BIAS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It works in reverse breakdown."
+   ],
+   "solution": "In breakdown its voltage stays nearly constant over a wide range of current.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "PHY.SC.DIODE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sc-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Inputs A = 1 and B = 0 are given to a NOR gate. The output is",
+   "options": [
+    {
+     "id": "A",
+     "text": "0"
+    },
+    {
+     "id": "B",
+     "text": "1",
+     "whyWrong": "OR gives 1, and the NOT inverts it to 0.",
+     "misconception": "PHY.SC.M.GATE_TABLE"
+    },
+    {
+     "id": "C",
+     "text": "it depends on the previous output",
+     "whyWrong": "Gates have no memory.",
+     "misconception": "PHY.SC.M.GATE_TABLE"
+    },
+    {
+     "id": "D",
+     "text": "undefined",
+     "whyWrong": "Every input combination has a defined output.",
+     "misconception": "PHY.SC.M.GATE_TABLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "NOR = NOT(A OR B)."
+   ],
+   "solution": "A OR B = 1, so NOR = 0.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.SC.GATES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sc-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The output of a gate is 0 only when both its inputs are 1. The gate is",
+   "options": [
+    {
+     "id": "A",
+     "text": "NAND"
+    },
+    {
+     "id": "B",
+     "text": "NOR",
+     "whyWrong": "NOR is 1 only when both inputs are 0.",
+     "misconception": "PHY.SC.M.GATE_TABLE"
+    },
+    {
+     "id": "C",
+     "text": "AND",
+     "whyWrong": "AND is 1 only when both inputs are 1.",
+     "misconception": "PHY.SC.M.GATE_TABLE"
+    },
+    {
+     "id": "D",
+     "text": "XOR",
+     "whyWrong": "XOR is 0 for both 0,0 and 1,1.",
+     "misconception": "PHY.SC.M.GATE_TABLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Write each truth table."
+   ],
+   "solution": "NAND: 1, 1, 1, 0.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.SC.GATES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sc-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A NAND gate with its two inputs joined together behaves as",
+   "options": [
+    {
+     "id": "A",
+     "text": "a NOT gate"
+    },
+    {
+     "id": "B",
+     "text": "an AND gate",
+     "whyWrong": "With A = B, NAND gives NOT A.",
+     "misconception": "PHY.SC.M.GATE_TABLE"
+    },
+    {
+     "id": "C",
+     "text": "an OR gate",
+     "whyWrong": "NAND(A, A) = NOT A.",
+     "misconception": "PHY.SC.M.GATE_TABLE"
+    },
+    {
+     "id": "D",
+     "text": "a NOR gate",
+     "whyWrong": "It inverts a single input.",
+     "misconception": "PHY.SC.M.GATE_TABLE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Try A = 0 and A = 1."
+   ],
+   "solution": "NAND(0, 0) = 1 and NAND(1, 1) = 0: a NOT gate.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.SC.GATES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

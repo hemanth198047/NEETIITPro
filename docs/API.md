@@ -203,6 +203,7 @@ Conventions
 | POST | `/me/formulas` | Study tools | session |
 | POST | `/me/formulas/from-lesson` | Study tools | session |
 | DELETE | `/me/formulas/{fid}` | Study tools | session |
+| GET | `/me/growth` | Identity | session |
 | GET | `/me/guardian-status` | Privacy | session |
 | GET | `/me/highlights` | Study tools | session |
 | POST | `/me/highlights` | Study tools | session |
@@ -261,6 +262,7 @@ Conventions
 | POST | `/parent/children/{sid}/consent` | Privacy | session |
 | GET | `/parent/children/{sid}/weekly` | Family | session |
 | GET | `/parent/children/{studentId}/diagnosis` | Family | session |
+| GET | `/parent/children/{studentId}/growth` | Family | session |
 | GET | `/parent/children/{studentId}/summary` | Family | session |
 | GET | `/parent/links` | Family | session |
 | POST | `/parent/links` | Family | session |

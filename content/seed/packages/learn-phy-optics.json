@@ -1,0 +1,1260 @@
+{
+ "lesson": {
+  "id": "learn-phy-optics",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.OPTICS",
+  "title": "Optics: mirrors, lenses and light waves from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Why optics feels hard, and the fix",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Most optics marks are lost to signs, not to physics. Fix one rule and use it every time: measure every distance from the mirror's pole or the lens's centre. Distances measured in the direction the light travels are positive; distances against it are negative. Heights above the axis are positive. With this one convention, the same two formulas solve every mirror and every lens."
+      },
+      {
+       "type": "analogy",
+       "text": "Treat the incoming light like the direction of traffic on a one-way street: going with the traffic is positive, going against it is negative."
+      }
+     ]
+    },
+    {
+     "id": "mirrors",
+     "title": "Mirrors",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For a spherical mirror f = R/2. The mirror formula is 1/v + 1/u = 1/f and the magnification m = −v/u. With light coming from the left, the object distance u is negative. A concave mirror has negative f; a convex mirror has positive f."
+      },
+      {
+       "type": "equation",
+       "latex": "\\dfrac1v + \\dfrac1u = \\dfrac1f,\\qquad m = -\\dfrac vu,\\qquad f = \\dfrac R2",
+       "plain": "mirror formula and magnification"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Concave mirror, object beyond C: real, inverted, smaller image between F and C.",
+        "Concave mirror, object between F and the pole: virtual, upright, magnified (a shaving mirror).",
+        "Convex mirror: always virtual, upright, smaller (a rear-view mirror, wide field of view).",
+        "Negative m means inverted and real; positive m means upright and virtual."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Concave mirror",
+       "problem": "An object is 30 cm in front of a concave mirror of focal length 20 cm. Find the image.",
+       "steps": [
+        "u = −30 cm, f = −20 cm.",
+        "1/v = 1/f − 1/u = −1/20 + 1/30 = −1/60, so v = −60 cm.",
+        "m = −v/u = −(−60)/(−30) = −2."
+       ],
+       "answer": "60 cm in front of the mirror, real, inverted, twice as large"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Putting u = +30 because \"distance is positive\".",
+       "fix": "The object is against the direction of light, so u = −30 cm."
+      },
+      {
+       "type": "check",
+       "prompt": "Why are convex mirrors used as rear-view mirrors?",
+       "answer": "They always give an upright image and show a wider field of view."
+      }
+     ]
+    },
+    {
+     "id": "refraction",
+     "title": "Refraction and total internal reflection",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Light slows down in a medium: n = c/v. Snell's law: n₁ sin i = n₂ sin r. Going into a denser medium the ray bends towards the normal. The frequency stays the same; speed and wavelength both fall by the factor n. Going from denser to rarer, beyond the critical angle C (sin C = 1/n), all the light reflects: total internal reflection, used in optical fibres and diamonds' sparkle."
+      },
+      {
+       "type": "equation",
+       "latex": "n = \\dfrac cv,\\qquad n_1\\sin i = n_2\\sin r,\\qquad \\sin C = \\dfrac1n,\\qquad \\text{apparent depth} = \\dfrac{\\text{real depth}}{n}",
+       "plain": "refraction toolkit"
+      },
+      {
+       "type": "example",
+       "title": "Critical angle",
+       "problem": "Find the critical angle for glass of refractive index 1.5.",
+       "steps": [
+        "sin C = 1/1.5 = 0.667.",
+        "C = sin⁻¹(0.667)."
+       ],
+       "answer": "about 41.8°"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking the colour (frequency) of light changes in water.",
+       "fix": "Frequency is set by the source; only speed and wavelength change."
+      },
+      {
+       "type": "check",
+       "prompt": "A coin lies at the bottom of a 12 cm deep beaker of water (n = 4/3). How deep does it appear?",
+       "answer": "12/(4/3) = 9 cm."
+      }
+     ]
+    },
+    {
+     "id": "lenses",
+     "title": "Lenses",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Lens formula: 1/v − 1/u = 1/f, with m = v/u. A convex (converging) lens has positive f; a concave lens has negative f. Power P = 1/f with f in metres, in dioptres (D). Thin lenses in contact add their powers. The lensmaker's formula is 1/f = (n − 1)(1/R₁ − 1/R₂)."
+      },
+      {
+       "type": "equation",
+       "latex": "\\dfrac1v - \\dfrac1u = \\dfrac1f,\\qquad m = \\dfrac vu,\\qquad P = \\dfrac{1}{f\\,(\\text{m})},\\qquad P = P_1 + P_2",
+       "plain": "lens formula, magnification, power"
+      },
+      {
+       "type": "example",
+       "title": "Convex lens",
+       "problem": "An object is 15 cm from a convex lens of focal length 10 cm. Find the image.",
+       "steps": [
+        "u = −15, f = +10.",
+        "1/v = 1/f + 1/u = 1/10 − 1/15 = 1/30, so v = +30 cm.",
+        "m = v/u = 30/(−15) = −2."
+       ],
+       "answer": "30 cm on the other side, real, inverted, twice as large"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing P = 1/25 for a 25 cm lens.",
+       "fix": "Convert to metres: P = 1/0.25 = 4 D."
+      },
+      {
+       "type": "check",
+       "prompt": "Lenses of +4 D and −2 D are in contact. What is the focal length of the pair?",
+       "answer": "P = +2 D, so f = 0.5 m = 50 cm (converging)."
+      }
+     ]
+    },
+    {
+     "id": "prism",
+     "title": "Prisms and dispersion",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A prism of angle A deviates light. At minimum deviation δ_m the ray passes symmetrically and n = sin((A + δ_m)/2)/sin(A/2). For a thin prism δ = (n − 1)A. Because n is larger for violet than for red, violet deviates most: white light spreads into a spectrum (dispersion)."
+      },
+      {
+       "type": "equation",
+       "latex": "n = \\dfrac{\\sin\\frac{A + \\delta_m}{2}}{\\sin\\frac A2},\\qquad \\delta = (n - 1)A\\ \\text{(thin prism)}",
+       "plain": "prism formulas"
+      },
+      {
+       "type": "example",
+       "title": "Thin prism",
+       "problem": "A thin prism of angle 5° has n = 1.6. Find the deviation.",
+       "steps": [
+        "δ = (n − 1)A = 0.6 × 5°."
+       ],
+       "answer": "3°"
+      },
+      {
+       "type": "check",
+       "prompt": "Which colour deviates least through a glass prism?",
+       "answer": "Red."
+      }
+     ]
+    },
+    {
+     "id": "instruments",
+     "title": "Microscopes and telescopes",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A simple magnifier (convex lens) gives m = 1 + D/f with the image at the near point D = 25 cm. A compound microscope has a short-focus objective and an eyepiece; m ≈ (L/f_o)(D/f_e). An astronomical telescope in normal adjustment has m = f_o/f_e and tube length f_o + f_e; for a large magnification the objective has a long focal length and the eyepiece a short one."
+      },
+      {
+       "type": "equation",
+       "latex": "m_{\\text{telescope}} = \\dfrac{f_o}{f_e},\\qquad L = f_o + f_e",
+       "plain": "telescope in normal adjustment"
+      },
+      {
+       "type": "example",
+       "title": "Telescope",
+       "problem": "A telescope has an objective of focal length 100 cm and an eyepiece of 5 cm. Find the magnification and tube length in normal adjustment.",
+       "steps": [
+        "m = 100/5 = 20.",
+        "L = 100 + 5 = 105 cm."
+       ],
+       "answer": "20; 105 cm"
+      },
+      {
+       "type": "check",
+       "prompt": "For a telescope, should the objective have a large or small focal length?",
+       "answer": "Large (and a large aperture to gather light and resolve detail)."
+      }
+     ]
+    },
+    {
+     "id": "wave",
+     "title": "Interference, diffraction and polarisation",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Light is a wave. In Young's double-slit experiment two coherent sources give bright fringes where the path difference is nλ and dark fringes at (n + ½)λ. The fringe width is β = λD/d. In a single slit of width a, the first minimum is at sin θ = λ/a and the central maximum is twice as wide as the others. Polarisation shows light is a transverse wave; through a polariser the intensity follows Malus's law, I = I₀ cos² θ."
+      },
+      {
+       "type": "equation",
+       "latex": "\\beta = \\dfrac{\\lambda D}{d},\\qquad a\\sin\\theta = \\lambda\\ \\text{(first minimum)},\\qquad I = I_0\\cos^2\\theta",
+       "plain": "fringe width, single slit, Malus's law"
+      },
+      {
+       "type": "example",
+       "title": "Fringe width",
+       "problem": "In a double-slit experiment, λ = 600 nm, d = 0.2 mm and D = 1 m. Find the fringe width.",
+       "steps": [
+        "β = λD/d = 600 × 10⁻⁹ × 1/(0.2 × 10⁻³).",
+        "= 3 × 10⁻³ m."
+       ],
+       "answer": "3 mm"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking moving the slits closer makes the fringes narrower.",
+       "fix": "β = λD/d: smaller d gives wider fringes."
+      },
+      {
+       "type": "check",
+       "prompt": "What happens to the fringes if the whole apparatus is put under water?",
+       "answer": "λ falls by n, so the fringes get narrower by the factor n."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Sign convention",
+     "back": "from the pole/centre; with the light positive, against it negative"
+    },
+    {
+     "front": "Mirror formula",
+     "back": "1/v + 1/u = 1/f, m = −v/u"
+    },
+    {
+     "front": "Lens formula",
+     "back": "1/v − 1/u = 1/f, m = v/u"
+    },
+    {
+     "front": "Power of a lens",
+     "back": "P = 1/f(m), in dioptres"
+    },
+    {
+     "front": "Snell's law",
+     "back": "n₁ sin i = n₂ sin r"
+    },
+    {
+     "front": "Critical angle",
+     "back": "sin C = 1/n (denser to rarer only)"
+    },
+    {
+     "front": "What stays the same on refraction",
+     "back": "frequency"
+    },
+    {
+     "front": "Thin prism",
+     "back": "δ = (n − 1)A"
+    },
+    {
+     "front": "Telescope (normal adjustment)",
+     "back": "m = f_o/f_e, L = f_o + f_e"
+    },
+    {
+     "front": "Fringe width",
+     "back": "β = λD/d"
+    },
+    {
+     "front": "Malus's law",
+     "back": "I = I₀ cos² θ"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "opt-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An object is 30 cm in front of a concave mirror of focal length 20 cm. The image is formed",
+   "options": [
+    {
+     "id": "A",
+     "text": "60 cm in front of the mirror"
+    },
+    {
+     "id": "B",
+     "text": "12 cm behind the mirror",
+     "whyWrong": "That comes from taking f as positive for a concave mirror.",
+     "misconception": "PHY.OPT.M.SIGN_SLIP"
+    },
+    {
+     "id": "C",
+     "text": "60 cm behind the mirror",
+     "whyWrong": "A negative v means in front of the mirror (a real image).",
+     "misconception": "PHY.OPT.M.SIGN_SLIP"
+    },
+    {
+     "id": "D",
+     "text": "10 cm in front of the mirror",
+     "whyWrong": "1/v = 1/f − 1/u, not v = u − f.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "u = −30, f = −20 in 1/v + 1/u = 1/f."
+   ],
+   "solution": "1/v = −1/20 + 1/30 = −1/60, so v = −60 cm: 60 cm in front, real.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OPT.SIGN"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the previous question (u = −30 cm, v = −60 cm), the magnification is",
+   "options": [
+    {
+     "id": "A",
+     "text": "−2: real, inverted, twice the size"
+    },
+    {
+     "id": "B",
+     "text": "+2: virtual and upright",
+     "whyWrong": "m = −v/u = −(−60)/(−30) = −2.",
+     "misconception": "PHY.OPT.M.SIGN_SLIP"
+    },
+    {
+     "id": "C",
+     "text": "−0.5",
+     "whyWrong": "That is u/v; use m = −v/u.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "+0.5",
+     "whyWrong": "Both the sign and the ratio are flipped.",
+     "misconception": "PHY.OPT.M.SIGN_SLIP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "m = −v/u."
+   ],
+   "solution": "m = −(−60)/(−30) = −2.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OPT.SIGN"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The image formed by a convex mirror of a real object is always",
+   "options": [
+    {
+     "id": "A",
+     "text": "virtual, upright and smaller"
+    },
+    {
+     "id": "B",
+     "text": "real, inverted and smaller",
+     "whyWrong": "A convex mirror cannot form a real image of a real object.",
+     "misconception": "PHY.OPT.M.SIGN_SLIP"
+    },
+    {
+     "id": "C",
+     "text": "virtual, upright and larger",
+     "whyWrong": "That is a concave mirror with the object inside F.",
+     "misconception": "PHY.OPT.M.SIGN_SLIP"
+    },
+    {
+     "id": "D",
+     "text": "real or virtual depending on the distance",
+     "whyWrong": "For a convex mirror it is always virtual.",
+     "misconception": "PHY.OPT.M.SIGN_SLIP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Think of a car's rear-view mirror."
+   ],
+   "solution": "A convex mirror diverges light, so its image is always virtual, upright and diminished.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.OPT.SIGN"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The critical angle for glass of refractive index 1.5 is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "41.8°"
+    },
+    {
+     "id": "B",
+     "text": "48.6°",
+     "whyWrong": "That is the critical angle for water (n ≈ 4/3).",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    },
+    {
+     "id": "C",
+     "text": "33.7°",
+     "whyWrong": "That uses tan C = 1/n; it is sin C = 1/n.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    },
+    {
+     "id": "D",
+     "text": "60°",
+     "whyWrong": "sin 60° = 0.866, not 0.667.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "sin C = 1/n."
+   ],
+   "solution": "C = sin⁻¹(1/1.5) ≈ 41.8°.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OPT.REFRACT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "When light passes from air into glass, which of these stays the same?",
+   "options": [
+    {
+     "id": "A",
+     "text": "frequency"
+    },
+    {
+     "id": "B",
+     "text": "speed",
+     "whyWrong": "Light slows down in glass.",
+     "misconception": "PHY.OPT.M.FREQ_CHANGES"
+    },
+    {
+     "id": "C",
+     "text": "wavelength",
+     "whyWrong": "Wavelength shortens by the factor n.",
+     "misconception": "PHY.OPT.M.FREQ_CHANGES"
+    },
+    {
+     "id": "D",
+     "text": "direction, always",
+     "whyWrong": "It bends unless it enters along the normal.",
+     "misconception": "PHY.OPT.M.FREQ_CHANGES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What does the source decide?"
+   ],
+   "solution": "The frequency is fixed by the source; speed and wavelength fall by n.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.OPT.REFRACT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Total internal reflection can happen when light goes from",
+   "options": [
+    {
+     "id": "A",
+     "text": "glass into air, at an angle greater than the critical angle"
+    },
+    {
+     "id": "B",
+     "text": "air into glass, at a large angle",
+     "whyWrong": "Going into a denser medium, light always refracts in.",
+     "misconception": "PHY.OPT.M.TIR_WRONG_WAY"
+    },
+    {
+     "id": "C",
+     "text": "air into water",
+     "whyWrong": "TIR needs denser to rarer.",
+     "misconception": "PHY.OPT.M.TIR_WRONG_WAY"
+    },
+    {
+     "id": "D",
+     "text": "glass into air at any angle",
+     "whyWrong": "It needs an angle above the critical angle.",
+     "misconception": "PHY.OPT.M.TIR_WRONG_WAY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Which way must it go, and at what angle?"
+   ],
+   "solution": "Denser to rarer, with the angle of incidence greater than C.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.OPT.REFRACT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-007",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A coin lies at the bottom of a beaker filled with water (n = 4/3) to a depth of 12 cm. Seen from directly above, how deep (in cm) does it appear?",
+   "answerKey": {
+    "value": "9",
+    "absTol": "0.05"
+   },
+   "hints": [
+    "Apparent depth = real depth / n."
+   ],
+   "solution": "12/(4/3) = 9 cm.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OPT.REFRACT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An object is 15 cm from a convex lens of focal length 10 cm. The image is",
+   "options": [
+    {
+     "id": "A",
+     "text": "30 cm on the other side, real and inverted"
+    },
+    {
+     "id": "B",
+     "text": "6 cm on the same side, virtual",
+     "whyWrong": "That comes from 1/v = 1/f + 1/|u|; u is negative.",
+     "misconception": "PHY.OPT.M.SIGN_SLIP"
+    },
+    {
+     "id": "C",
+     "text": "30 cm on the same side, virtual",
+     "whyWrong": "v = +30 cm is on the far side: a real image.",
+     "misconception": "PHY.OPT.M.SIGN_SLIP"
+    },
+    {
+     "id": "D",
+     "text": "5 cm on the other side",
+     "whyWrong": "Use 1/v = 1/f + 1/u, not v = u − f.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "1/v − 1/u = 1/f with u = −15."
+   ],
+   "solution": "1/v = 1/10 − 1/15 = 1/30, v = +30 cm; m = −2 (real, inverted).",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OPT.LENS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The power of a convex lens of focal length 25 cm is",
+   "options": [
+    {
+     "id": "A",
+     "text": "+4 D"
+    },
+    {
+     "id": "B",
+     "text": "+0.04 D",
+     "whyWrong": "Convert f to metres: 0.25 m.",
+     "misconception": "PHY.OPT.M.POWER_CM"
+    },
+    {
+     "id": "C",
+     "text": "+25 D",
+     "whyWrong": "P = 1/f, not f.",
+     "misconception": "PHY.OPT.M.POWER_CM"
+    },
+    {
+     "id": "D",
+     "text": "−4 D",
+     "whyWrong": "A convex lens has positive power.",
+     "misconception": "PHY.OPT.M.SIGN_SLIP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "P = 1/f with f in metres."
+   ],
+   "solution": "P = 1/0.25 = +4 D.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OPT.LENS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Thin lenses of +4 D and −2 D are placed in contact. The combination behaves as",
+   "options": [
+    {
+     "id": "A",
+     "text": "a converging lens of focal length 50 cm"
+    },
+    {
+     "id": "B",
+     "text": "a diverging lens of focal length 50 cm",
+     "whyWrong": "The total power +2 D is positive: converging.",
+     "misconception": "PHY.OPT.M.SIGN_SLIP"
+    },
+    {
+     "id": "C",
+     "text": "a converging lens of focal length 2 cm",
+     "whyWrong": "f = 1/P in metres: 1/2 m = 50 cm.",
+     "misconception": "PHY.OPT.M.POWER_CM"
+    },
+    {
+     "id": "D",
+     "text": "a converging lens of focal length 6 cm",
+     "whyWrong": "Powers add with signs: 4 − 2 = 2 D.",
+     "misconception": "PHY.OPT.M.POWER_CM"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "P = P₁ + P₂."
+   ],
+   "solution": "P = +2 D, f = 0.5 m = 50 cm, converging.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OPT.LENS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A convex glass lens (n = 1.5) has focal length f in air. When it is put in water (n = 4/3), its focal length becomes about",
+   "options": [
+    {
+     "id": "A",
+     "text": "4f"
+    },
+    {
+     "id": "B",
+     "text": "f",
+     "whyWrong": "The focal length depends on the lens's index relative to the surroundings.",
+     "misconception": "PHY.OPT.M.FREQ_CHANGES"
+    },
+    {
+     "id": "C",
+     "text": "a quarter of f",
+     "whyWrong": "Weaker bending in water makes f longer, not shorter.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "−f",
+     "whyWrong": "Glass is still denser than water, so it still converges.",
+     "misconception": "PHY.OPT.M.SIGN_SLIP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "1/f ∝ (n_lens/n_medium − 1)."
+   ],
+   "solution": "In air (1.5 − 1) = 0.5; in water (1.5/1.333 − 1) = 0.125. f grows by 0.5/0.125 = 4.",
+   "difficulty": 3,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.OPT.LENS",
+    "PHY.OPT.REFRACT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A thin prism of angle 5° and refractive index 1.6 deviates a ray by",
+   "options": [
+    {
+     "id": "A",
+     "text": "3°"
+    },
+    {
+     "id": "B",
+     "text": "8°",
+     "whyWrong": "δ = (n − 1)A, not nA.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "5°",
+     "whyWrong": "The deviation depends on n.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "0.6°",
+     "whyWrong": "Multiply 0.6 by the angle, 5°.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "δ = (n − 1)A."
+   ],
+   "solution": "δ = 0.6 × 5° = 3°.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OPT.PRISM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "When white light passes through a glass prism, the colour deviated the most is",
+   "options": [
+    {
+     "id": "A",
+     "text": "violet"
+    },
+    {
+     "id": "B",
+     "text": "red",
+     "whyWrong": "Red has the smallest n, so it deviates least.",
+     "misconception": "PHY.OPT.M.VIOLET_LEAST"
+    },
+    {
+     "id": "C",
+     "text": "green",
+     "whyWrong": "Green is in the middle of the spectrum.",
+     "misconception": "PHY.OPT.M.VIOLET_LEAST"
+    },
+    {
+     "id": "D",
+     "text": "all colours equally",
+     "whyWrong": "Then there would be no spectrum.",
+     "misconception": "PHY.OPT.M.VIOLET_LEAST"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Which colour has the largest refractive index in glass?"
+   ],
+   "solution": "n is largest for violet, so violet deviates most.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.OPT.PRISM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A prism of angle 60° gives a minimum deviation of 30°. Its refractive index is",
+   "options": [
+    {
+     "id": "A",
+     "text": "√2 ≈ 1.41"
+    },
+    {
+     "id": "B",
+     "text": "1.5",
+     "whyWrong": "Use n = sin 45°/sin 30°.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    },
+    {
+     "id": "C",
+     "text": "1.73",
+     "whyWrong": "That is sin 60°/sin 30°; the top angle is (A + δ)/2 = 45°.",
+     "misconception": "PHY.MFP.M.TRIG_VALUES"
+    },
+    {
+     "id": "D",
+     "text": "0.71",
+     "whyWrong": "You divided the wrong way round.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "n = sin((A + δ_m)/2)/sin(A/2)."
+   ],
+   "solution": "n = sin 45°/sin 30° = 0.707/0.5 = √2.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OPT.PRISM",
+    "PHY.MFP.TRIG"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An astronomical telescope has an objective of focal length 100 cm and an eyepiece of 5 cm. In normal adjustment its magnifying power is",
+   "options": [
+    {
+     "id": "A",
+     "text": "20"
+    },
+    {
+     "id": "B",
+     "text": "0.05",
+     "whyWrong": "m = f_o/f_e, objective over eyepiece.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "105",
+     "whyWrong": "105 cm is the tube length, not the magnification.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "500",
+     "whyWrong": "Divide the focal lengths, do not multiply.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "m = f_o/f_e."
+   ],
+   "solution": "m = 100/5 = 20 (tube length 105 cm).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OPT.INSTR"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-016",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "For a compound microscope to give a large magnification,",
+   "options": [
+    {
+     "id": "A",
+     "text": "both the objective and the eyepiece should have short focal lengths"
+    },
+    {
+     "id": "B",
+     "text": "the objective should have a long focal length",
+     "whyWrong": "That is the rule for a telescope objective.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "the eyepiece should have a long focal length",
+     "whyWrong": "m ≈ (L/f_o)(D/f_e): a long f_e lowers m.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "the focal lengths should be equal and long",
+     "whyWrong": "Long focal lengths give low magnification.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "m ≈ (L/f_o)(D/f_e)."
+   ],
+   "solution": "Both focal lengths appear in the denominator, so both should be small.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.OPT.INSTR"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-017",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a double-slit experiment λ = 600 nm, the slit separation is 0.2 mm and the screen is 1 m away. The fringe width is",
+   "options": [
+    {
+     "id": "A",
+     "text": "3 mm"
+    },
+    {
+     "id": "B",
+     "text": "0.3 mm",
+     "whyWrong": "Check the powers of ten: 6 × 10⁻⁷/2 × 10⁻⁴ = 3 × 10⁻³ m.",
+     "misconception": "PHY.MFP.M.POWER10"
+    },
+    {
+     "id": "C",
+     "text": "0.33 mm",
+     "whyWrong": "β = λD/d, not d/(λD).",
+     "misconception": "PHY.OPT.M.FRINGE_INVERSE"
+    },
+    {
+     "id": "D",
+     "text": "30 mm",
+     "whyWrong": "Check the powers of ten.",
+     "misconception": "PHY.MFP.M.POWER10"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "β = λD/d."
+   ],
+   "solution": "β = 600 × 10⁻⁹ × 1/(0.2 × 10⁻³) = 3 × 10⁻³ m = 3 mm.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OPT.WAVE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-018",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In Young's experiment the two slits are moved closer together. The fringes",
+   "options": [
+    {
+     "id": "A",
+     "text": "become wider"
+    },
+    {
+     "id": "B",
+     "text": "become narrower",
+     "whyWrong": "β = λD/d: smaller d gives wider fringes.",
+     "misconception": "PHY.OPT.M.FRINGE_INVERSE"
+    },
+    {
+     "id": "C",
+     "text": "stay the same",
+     "whyWrong": "β depends on d.",
+     "misconception": "PHY.OPT.M.FRINGE_INVERSE"
+    },
+    {
+     "id": "D",
+     "text": "disappear",
+     "whyWrong": "They remain, just more spread out.",
+     "misconception": "PHY.OPT.M.FRINGE_INVERSE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "β = λD/d."
+   ],
+   "solution": "β ∝ 1/d, so the fringes get wider.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.OPT.WAVE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-019",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Young's double-slit apparatus is immersed in water (n = 4/3). The fringe width",
+   "options": [
+    {
+     "id": "A",
+     "text": "becomes 3/4 of its value in air"
+    },
+    {
+     "id": "B",
+     "text": "becomes 4/3 of its value in air",
+     "whyWrong": "The wavelength shortens in water, so fringes get narrower.",
+     "misconception": "PHY.OPT.M.FREQ_CHANGES"
+    },
+    {
+     "id": "C",
+     "text": "stays the same",
+     "whyWrong": "λ changes in water.",
+     "misconception": "PHY.OPT.M.FREQ_CHANGES"
+    },
+    {
+     "id": "D",
+     "text": "becomes zero",
+     "whyWrong": "The fringes remain, only narrower.",
+     "misconception": "PHY.OPT.M.FREQ_CHANGES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "λ_water = λ/n."
+   ],
+   "solution": "β ∝ λ, and λ falls by n = 4/3, so β becomes 3/4 of its value.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.OPT.WAVE",
+    "PHY.OPT.REFRACT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-020",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "Unpolarised light passes through two polarisers whose axes are at 60°. What fraction of the original intensity comes out? Give a decimal.",
+   "answerKey": {
+    "value": "0.125",
+    "absTol": "0.002"
+   },
+   "hints": [
+    "The first polariser passes half; then Malus's law I = I₁ cos² θ."
+   ],
+   "solution": "I = (I₀/2) cos² 60° = (I₀/2)(1/4) = I₀/8 = 0.125 I₀.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.OPT.WAVE",
+    "PHY.MFP.TRIG"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "opt-021",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Polarisation of light shows that light is",
+   "options": [
+    {
+     "id": "A",
+     "text": "a transverse wave"
+    },
+    {
+     "id": "B",
+     "text": "a longitudinal wave",
+     "whyWrong": "Longitudinal waves cannot be polarised."
+    },
+    {
+     "id": "C",
+     "text": "made of particles only",
+     "whyWrong": "Polarisation is a wave property."
+    },
+    {
+     "id": "D",
+     "text": "a sound-like pressure wave",
+     "whyWrong": "Sound is longitudinal and cannot be polarised."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Which kind of wave can be polarised?"
+   ],
+   "solution": "Only transverse waves have a vibration direction that a polariser can select.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.OPT.WAVE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

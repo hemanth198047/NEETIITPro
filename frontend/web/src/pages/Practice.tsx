@@ -14,6 +14,8 @@ type PQ = ClientQuestion & { previousYear?: string | null };
 interface Feedback {
   outcome: string; slow: boolean; solution: string; answerKey: { correct?: string[]; value?: string };
   optionFeedback: { id: string; text: string; isCorrect: boolean; explanation?: string }[]; relatedLesson?: { id: string; title: string };
+  misconceptions?: { code: string; title: string; fix: string; lessonId?: string; section?: string }[];
+  skill?: { code: string; title: string; lessonId?: string; section?: string };
 }
 const OUTCOME: Record<string, [string, Key]> = {
   CORRECT: ["ok", "practice.outCorrect"], GUESSED_CORRECT: ["ok", "practice.outGuessed"], PARTIAL: ["warn", "practice.outPartial"],
@@ -143,6 +145,17 @@ export function PracticePage() {
             <div aria-live="polite">
               <div className={"notice " + (OUTCOME[fb.outcome]?.[0] ?? "")}><p>{OUTCOME[fb.outcome] ? t(OUTCOME[fb.outcome][1]) : fb.outcome}{fb.slow ? " " + t("practice.slow") : ""}</p></div>
               {q.qtype === "NUMERIC" ? <p><strong>{t("practice.correctAnswer")}</strong> {fb.answerKey.value}</p> : null}
+              {fb.misconceptions?.length ? (
+                <div className="fix-list" aria-label={t("practice.whatWentWrong")}>
+                  {fb.misconceptions.map((m) => (
+                    <div className="fix-card" key={m.code}>
+                      <p style={{ marginTop: 0 }}><strong>{t("practice.likelyThinking")}</strong> {m.title}</p>
+                      <p><strong>{t("practice.theIdea")}</strong> {m.fix}</p>
+                      {m.lessonId ? <Link className="btn sm" to={`/lessons/${m.lessonId}#${m.section ?? ""}`}>{t("practice.relearnThis")}</Link> : null}
+                    </div>
+                  ))}
+                </div>
+              ) : null}
               {["WRONG", "CONFIDENTLY_WRONG"].includes(fb.outcome) ? <MistakeReason key={"m" + q.id} questionId={q.id} /> : null}
               <h3>{t("practice.solution")}</h3>
               <p className="stem">{fb.solution}</p>
@@ -150,7 +163,8 @@ export function PracticePage() {
               <ReportProblem itemType="QUESTION" itemId={q.id} />
               <div className="row">
                 <button className="btn" onClick={loadNext}>{only ? t("practice.continue") : t("practice.next")}</button>
-                {fb.relatedLesson ? <Link className="btn quiet" to={`/lessons/${fb.relatedLesson.id}`}>{t("practice.revisit", { title: fb.relatedLesson.title })}</Link> : null}
+                {fb.skill?.lessonId && fb.outcome !== "CORRECT" ? <Link className="btn quiet" to={`/lessons/${fb.skill.lessonId}#${fb.skill.section ?? ""}`}>{t("practice.relearnSkill", { title: fb.skill.title })}</Link>
+                  : fb.relatedLesson ? <Link className="btn quiet" to={`/lessons/${fb.relatedLesson.id}`}>{t("practice.revisit", { title: fb.relatedLesson.title })}</Link> : null}
               </div>
             </div>
           )}

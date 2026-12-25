@@ -1,0 +1,83 @@
+# Experimental skills, built from scratch.
+
+=== LEARN learn-phy-experiments | PHY.U.EXPERIMENTS | Experimental skills: instruments and standard practicals | PHYSICS
+## start | Marks from the lab | quick,standard,deep
+p: NEET includes the standard school practicals. The questions are about reading instruments correctly, handling zero error, and knowing what each experiment measures and which graph it uses. Learn the two instruments well and the rest follows.
+
+## instruments | Vernier callipers and screw gauge | quick,standard,deep
+p: Vernier callipers: least count = 1 main-scale division − 1 vernier-scale division (often 1 mm − 0.9 mm = 0.1 mm). Reading = main-scale reading + (vernier division that lines up × least count). Screw gauge: least count = pitch ÷ number of circular-scale divisions (often 0.5 mm/50 = 0.01 mm). Reading = main-scale reading + (circular division × least count). In both, correct reading = observed reading − zero error.
+eq: \text{LC}_{\text{vernier}} = 1\,\text{MSD} - 1\,\text{VSD},\qquad \text{LC}_{\text{screw}} = \dfrac{\text{pitch}}{N} :: least counts
+example: Screw gauge reading :: A screw gauge of pitch 0.5 mm has 50 circular divisions. The main scale shows 3.5 mm and the 22nd circular division lines up. There is a zero error of +0.06 mm. Find the diameter. :: LC = 0.5/50 = 0.01 mm. || Observed = 3.5 + 22 × 0.01 = 3.72 mm. || Correct = 3.72 − 0.06. :: 3.66 mm
+mistake: Adding a positive zero error. :: Always subtract the zero error with its sign; a negative zero error ends up being added.
+check: 10 vernier divisions equal 9 main-scale divisions of 1 mm. What is the least count? :: 1 − 0.9 = 0.1 mm.
+
+## practicals | Standard practicals | standard,deep
+list: Simple pendulum: plot T² against l; the slope is 4π²/g. ;; Spring constant: plot extension against load; the slope is 1/k. ;; Young's modulus (Searle's method): extension against load gives Y = FL/AΔL. ;; Ohm's law and resistivity: V–I graph slope gives R; ρ = RA/l. ;; Metre bridge: X = R(100 − l)/l. ;; Speed of sound with a resonance tube: successive resonances are λ/2 apart. ;; Focal length of a concave mirror or convex lens: u–v method, 1/f = 1/v ∓ 1/u. ;; Diode characteristics: forward current rises sharply after about 0.7 V (silicon).
+check: In the simple pendulum experiment, which graph is a straight line? :: T² against l.
+
+card: Vernier least count :: 1 MSD − 1 VSD
+card: Screw gauge least count :: pitch/number of divisions
+card: Correct reading :: observed − zero error
+card: Pendulum graph :: T² against l, slope 4π²/g
+card: Resonance tube :: successive resonances λ/2 apart
+
+=== BANK PHY.U.EXPERIMENTS | learn-phy-experiments
+
+--- Q exp-001 | SINGLE | d1 | 30s | APPLY | skills: PHY.EXP.INSTR | diag
+stem: In a vernier calliper, 10 vernier divisions equal 9 main-scale divisions of 1 mm each. The least count is
+*A: 0.1 mm
+B: 0.9 mm :: That is one vernier division; subtract it from 1 MSD. :: PHY.EXP.M.LEAST_COUNT
+C: 0.01 mm :: That is a typical screw gauge. :: PHY.EXP.M.LEAST_COUNT
+D: 1 mm :: That is one main-scale division. :: PHY.EXP.M.LEAST_COUNT
+hint: LC = 1 MSD − 1 VSD.
+solution: 1 VSD = 0.9 mm, so LC = 1 − 0.9 = 0.1 mm.
+calc: 1 - 9/10 = 0.1
+
+--- Q exp-002 | SINGLE | d2 | 40s | APPLY | skills: PHY.EXP.INSTR | diag
+stem: A screw gauge has a pitch of 0.5 mm and 50 circular-scale divisions. Its least count is
+*A: 0.01 mm
+B: 0.1 mm :: Divide the pitch by 50. :: PHY.EXP.M.LEAST_COUNT
+C: 25 mm :: Divide, do not multiply. :: PHY.EXP.M.LEAST_COUNT
+D: 0.5 mm :: That is the pitch. :: PHY.EXP.M.LEAST_COUNT
+hint: LC = pitch/N.
+solution: 0.5/50 = 0.01 mm.
+calc: 0.5/50 = 0.01
+
+--- Q exp-003 | SINGLE | d3 | 60s | APPLY | skills: PHY.EXP.INSTR | diag
+stem: With the screw gauge above (least count 0.01 mm), the main scale reads 3.5 mm and the 22nd circular division lines up. The zero error is +0.06 mm. The correct diameter is
+*A: 3.66 mm
+B: 3.78 mm :: Subtract a positive zero error, do not add it. :: PHY.EXP.M.ZERO_ERROR
+C: 3.72 mm :: That is the observed reading; correct for the zero error. :: PHY.EXP.M.ZERO_ERROR
+D: 5.7 mm :: Multiply 22 by the least count, 0.01 mm. :: PHY.EXP.M.LEAST_COUNT
+hint: Correct = observed − zero error.
+solution: Observed 3.5 + 0.22 = 3.72 mm; correct 3.72 − 0.06 = 3.66 mm.
+calc: 3.5 + 22*0.01 - 0.06 = 3.66
+
+--- Q exp-004 | SINGLE | d2 | 40s | APPLY | skills: PHY.EXP.INSTR
+stem: A vernier calliper has a zero error of −0.2 mm. A reading of 5.4 mm is observed. The correct reading is
+*A: 5.6 mm
+B: 5.2 mm :: Subtracting a negative zero error means adding 0.2 mm. :: PHY.EXP.M.ZERO_ERROR
+C: 5.4 mm :: The zero error must be corrected. :: PHY.EXP.M.ZERO_ERROR
+D: 3.4 mm :: The error is 0.2 mm, not 2 mm. :: PHY.MFP.M.POWER10
+hint: Correct = observed − (zero error).
+solution: 5.4 − (−0.2) = 5.6 mm.
+calc: 5.4 - (-0.2) = 5.6
+
+--- Q exp-005 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.EXP.PRACTICALS | diag
+stem: In the simple pendulum experiment, a straight-line graph through the origin is obtained by plotting
+*A: T² against l
+B: T against l :: T ∝ √l, which is a curve.
+C: T against the mass of the bob :: The period does not depend on mass.
+D: T against 1/l :: T grows with l, not 1/l.
+hint: T² = (4π²/g) l.
+solution: T² ∝ l, a straight line with slope 4π²/g.
+
+--- Q exp-006 | SINGLE | d2 | 40s | APPLY | skills: PHY.EXP.PRACTICALS
+stem: In a resonance-tube experiment, the first two resonances occur at air-column lengths of 16 cm and 50 cm. The wavelength of the sound is
+*A: 68 cm
+B: 34 cm :: Successive resonances are λ/2 apart: double the difference. :: PHY.OSC.M.PIPE_HARMONICS
+C: 64 cm :: That uses 4 × 16, which ignores the end correction. :: PHY.OSC.M.PIPE_HARMONICS
+D: 100 cm :: The difference is 34 cm, which is λ/2. :: PHY.OSC.M.PIPE_HARMONICS
+hint: l₂ − l₁ = λ/2.
+solution: λ = 2(50 − 16) = 68 cm.
+calc: 2*(50 - 16) = 68

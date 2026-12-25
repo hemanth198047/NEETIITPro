@@ -1,0 +1,405 @@
+{
+ "lesson": {
+  "id": "learn-phy-experiments",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.EXPERIMENTS",
+  "title": "Experimental skills: instruments and standard practicals",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Marks from the lab",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "NEET includes the standard school practicals. The questions are about reading instruments correctly, handling zero error, and knowing what each experiment measures and which graph it uses. Learn the two instruments well and the rest follows."
+      }
+     ]
+    },
+    {
+     "id": "instruments",
+     "title": "Vernier callipers and screw gauge",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Vernier callipers: least count = 1 main-scale division − 1 vernier-scale division (often 1 mm − 0.9 mm = 0.1 mm). Reading = main-scale reading + (vernier division that lines up × least count). Screw gauge: least count = pitch ÷ number of circular-scale divisions (often 0.5 mm/50 = 0.01 mm). Reading = main-scale reading + (circular division × least count). In both, correct reading = observed reading − zero error."
+      },
+      {
+       "type": "equation",
+       "latex": "\\text{LC}_{\\text{vernier}} = 1\\,\\text{MSD} - 1\\,\\text{VSD},\\qquad \\text{LC}_{\\text{screw}} = \\dfrac{\\text{pitch}}{N}",
+       "plain": "least counts"
+      },
+      {
+       "type": "example",
+       "title": "Screw gauge reading",
+       "problem": "A screw gauge of pitch 0.5 mm has 50 circular divisions. The main scale shows 3.5 mm and the 22nd circular division lines up. There is a zero error of +0.06 mm. Find the diameter.",
+       "steps": [
+        "LC = 0.5/50 = 0.01 mm.",
+        "Observed = 3.5 + 22 × 0.01 = 3.72 mm.",
+        "Correct = 3.72 − 0.06."
+       ],
+       "answer": "3.66 mm"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Adding a positive zero error.",
+       "fix": "Always subtract the zero error with its sign; a negative zero error ends up being added."
+      },
+      {
+       "type": "check",
+       "prompt": "10 vernier divisions equal 9 main-scale divisions of 1 mm. What is the least count?",
+       "answer": "1 − 0.9 = 0.1 mm."
+      }
+     ]
+    },
+    {
+     "id": "practicals",
+     "title": "Standard practicals",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Simple pendulum: plot T² against l; the slope is 4π²/g.",
+        "Spring constant: plot extension against load; the slope is 1/k.",
+        "Young's modulus (Searle's method): extension against load gives Y = FL/AΔL.",
+        "Ohm's law and resistivity: V–I graph slope gives R; ρ = RA/l.",
+        "Metre bridge: X = R(100 − l)/l.",
+        "Speed of sound with a resonance tube: successive resonances are λ/2 apart.",
+        "Focal length of a concave mirror or convex lens: u–v method, 1/f = 1/v ∓ 1/u.",
+        "Diode characteristics: forward current rises sharply after about 0.7 V (silicon)."
+       ]
+      },
+      {
+       "type": "check",
+       "prompt": "In the simple pendulum experiment, which graph is a straight line?",
+       "answer": "T² against l."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Vernier least count",
+     "back": "1 MSD − 1 VSD"
+    },
+    {
+     "front": "Screw gauge least count",
+     "back": "pitch/number of divisions"
+    },
+    {
+     "front": "Correct reading",
+     "back": "observed − zero error"
+    },
+    {
+     "front": "Pendulum graph",
+     "back": "T² against l, slope 4π²/g"
+    },
+    {
+     "front": "Resonance tube",
+     "back": "successive resonances λ/2 apart"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "exp-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a vernier calliper, 10 vernier divisions equal 9 main-scale divisions of 1 mm each. The least count is",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.1 mm"
+    },
+    {
+     "id": "B",
+     "text": "0.9 mm",
+     "whyWrong": "That is one vernier division; subtract it from 1 MSD.",
+     "misconception": "PHY.EXP.M.LEAST_COUNT"
+    },
+    {
+     "id": "C",
+     "text": "0.01 mm",
+     "whyWrong": "That is a typical screw gauge.",
+     "misconception": "PHY.EXP.M.LEAST_COUNT"
+    },
+    {
+     "id": "D",
+     "text": "1 mm",
+     "whyWrong": "That is one main-scale division.",
+     "misconception": "PHY.EXP.M.LEAST_COUNT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "LC = 1 MSD − 1 VSD."
+   ],
+   "solution": "1 VSD = 0.9 mm, so LC = 1 − 0.9 = 0.1 mm.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EXP.INSTR"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "exp-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A screw gauge has a pitch of 0.5 mm and 50 circular-scale divisions. Its least count is",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.01 mm"
+    },
+    {
+     "id": "B",
+     "text": "0.1 mm",
+     "whyWrong": "Divide the pitch by 50.",
+     "misconception": "PHY.EXP.M.LEAST_COUNT"
+    },
+    {
+     "id": "C",
+     "text": "25 mm",
+     "whyWrong": "Divide, do not multiply.",
+     "misconception": "PHY.EXP.M.LEAST_COUNT"
+    },
+    {
+     "id": "D",
+     "text": "0.5 mm",
+     "whyWrong": "That is the pitch.",
+     "misconception": "PHY.EXP.M.LEAST_COUNT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "LC = pitch/N."
+   ],
+   "solution": "0.5/50 = 0.01 mm.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EXP.INSTR"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "exp-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "With the screw gauge above (least count 0.01 mm), the main scale reads 3.5 mm and the 22nd circular division lines up. The zero error is +0.06 mm. The correct diameter is",
+   "options": [
+    {
+     "id": "A",
+     "text": "3.66 mm"
+    },
+    {
+     "id": "B",
+     "text": "3.78 mm",
+     "whyWrong": "Subtract a positive zero error, do not add it.",
+     "misconception": "PHY.EXP.M.ZERO_ERROR"
+    },
+    {
+     "id": "C",
+     "text": "3.72 mm",
+     "whyWrong": "That is the observed reading; correct for the zero error.",
+     "misconception": "PHY.EXP.M.ZERO_ERROR"
+    },
+    {
+     "id": "D",
+     "text": "5.7 mm",
+     "whyWrong": "Multiply 22 by the least count, 0.01 mm.",
+     "misconception": "PHY.EXP.M.LEAST_COUNT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Correct = observed − zero error."
+   ],
+   "solution": "Observed 3.5 + 0.22 = 3.72 mm; correct 3.72 − 0.06 = 3.66 mm.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EXP.INSTR"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "exp-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A vernier calliper has a zero error of −0.2 mm. A reading of 5.4 mm is observed. The correct reading is",
+   "options": [
+    {
+     "id": "A",
+     "text": "5.6 mm"
+    },
+    {
+     "id": "B",
+     "text": "5.2 mm",
+     "whyWrong": "Subtracting a negative zero error means adding 0.2 mm.",
+     "misconception": "PHY.EXP.M.ZERO_ERROR"
+    },
+    {
+     "id": "C",
+     "text": "5.4 mm",
+     "whyWrong": "The zero error must be corrected.",
+     "misconception": "PHY.EXP.M.ZERO_ERROR"
+    },
+    {
+     "id": "D",
+     "text": "3.4 mm",
+     "whyWrong": "The error is 0.2 mm, not 2 mm.",
+     "misconception": "PHY.MFP.M.POWER10"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Correct = observed − (zero error)."
+   ],
+   "solution": "5.4 − (−0.2) = 5.6 mm.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EXP.INSTR"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "exp-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the simple pendulum experiment, a straight-line graph through the origin is obtained by plotting",
+   "options": [
+    {
+     "id": "A",
+     "text": "T² against l"
+    },
+    {
+     "id": "B",
+     "text": "T against l",
+     "whyWrong": "T ∝ √l, which is a curve."
+    },
+    {
+     "id": "C",
+     "text": "T against the mass of the bob",
+     "whyWrong": "The period does not depend on mass."
+    },
+    {
+     "id": "D",
+     "text": "T against 1/l",
+     "whyWrong": "T grows with l, not 1/l."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "T² = (4π²/g) l."
+   ],
+   "solution": "T² ∝ l, a straight line with slope 4π²/g.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.EXP.PRACTICALS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "exp-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a resonance-tube experiment, the first two resonances occur at air-column lengths of 16 cm and 50 cm. The wavelength of the sound is",
+   "options": [
+    {
+     "id": "A",
+     "text": "68 cm"
+    },
+    {
+     "id": "B",
+     "text": "34 cm",
+     "whyWrong": "Successive resonances are λ/2 apart: double the difference.",
+     "misconception": "PHY.OSC.M.PIPE_HARMONICS"
+    },
+    {
+     "id": "C",
+     "text": "64 cm",
+     "whyWrong": "That uses 4 × 16, which ignores the end correction.",
+     "misconception": "PHY.OSC.M.PIPE_HARMONICS"
+    },
+    {
+     "id": "D",
+     "text": "100 cm",
+     "whyWrong": "The difference is 34 cm, which is λ/2.",
+     "misconception": "PHY.OSC.M.PIPE_HARMONICS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "l₂ − l₁ = λ/2."
+   ],
+   "solution": "λ = 2(50 − 16) = 68 cm.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EXP.PRACTICALS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

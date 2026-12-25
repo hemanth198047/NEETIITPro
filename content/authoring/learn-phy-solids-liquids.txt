@@ -1,0 +1,192 @@
+# Properties of solids and liquids, with thermal properties, built from scratch.
+
+=== LEARN learn-phy-solids-liquids | PHY.U.SOLIDS_LIQUIDS | Solids, fluids and heat from scratch | PHYSICS
+## start | How matter responds | quick,standard,deep
+p: This chapter is a collection of short, formula-driven ideas: how solids stretch, how fluids push and flow, why drops are round, and how heat changes size and state. Each idea has one or two formulas and a typical trap. Learn the trap with the formula and this chapter becomes some of the easiest marks in physics.
+
+## elastic | Elasticity | quick,standard,deep
+p: Stress is force per unit area (F/A); strain is the fractional change in length (ΔL/L). Within the elastic limit, stress ∝ strain (Hooke's law), and the ratio is Young's modulus Y = (F/A)/(ΔL/L), a property of the material alone. The elastic energy stored per unit volume is ½ × stress × strain.
+eq: Y = \dfrac{F/A}{\Delta L/L} = \dfrac{FL}{A\,\Delta L},\qquad \Delta L = \dfrac{FL}{AY} :: Young's modulus
+example: Stretching a wire :: A steel wire 2 m long with cross-section 10⁻⁶ m² carries a load of 100 N. Y = 2 × 10¹¹ Pa. Find the extension. :: ΔL = FL/AY = 100 × 2/(10⁻⁶ × 2 × 10¹¹). || = 200/(2 × 10⁵) = 10⁻³ m. :: 1 mm
+mistake: Thinking a thicker wire of the same metal has a larger Young's modulus. :: Y belongs to the material; a thicker wire just stretches less.
+check: Two wires of the same metal, one twice as long, carry the same load and have the same thickness. Compare their extensions. :: The longer one stretches twice as much (ΔL ∝ L).
+
+## fluids | Fluids at rest and in motion | quick,standard,deep
+p: Pressure at depth h in a liquid: P = P₀ + ρgh, the same in all directions and independent of the container's shape. Pascal's law lets a hydraulic lift multiply force: F₂/F₁ = A₂/A₁. Archimedes: the upthrust equals the weight of fluid displaced. For a flowing ideal fluid, A₁v₁ = A₂v₂ (continuity) and P + ½ρv² + ρgh is constant along a streamline (Bernoulli): where the fluid speeds up, its pressure falls.
+eq: P = P_0 + \rho g h,\qquad A_1v_1 = A_2v_2,\qquad P + \tfrac12\rho v^2 + \rho g h = \text{constant} :: fluid toolkit
+example: Pipe narrowing :: Water flows at 2 m/s in a pipe of cross-section 4 cm². The pipe narrows to 1 cm². Find the speed there. :: A₁v₁ = A₂v₂: 4 × 2 = 1 × v₂. :: 8 m/s (and the pressure there is lower)
+mistake: Expecting higher pressure where the fluid moves faster. :: Bernoulli: faster flow, lower pressure. That is why a roof can lift off in a storm.
+check: A block floats with 3/4 of its volume under water. What is its density? :: 0.75 of water's: 750 kg/m³.
+
+## viscosity | Viscosity and surface tension | standard,deep
+p: Viscosity is fluid friction. A small sphere falling through a viscous fluid feels Stokes drag 6πηrv and reaches a terminal velocity v_t = 2r²(ρ − σ)g/9η, proportional to r². Surface tension S is force per unit length on a liquid surface; it makes drops spherical. Excess pressure inside a drop is 2S/r and inside a soap bubble (two surfaces) 4S/r. Capillary rise: h = 2S cos θ/(rρg), higher in narrower tubes.
+eq: v_t = \dfrac{2r^2(\rho - \sigma)g}{9\eta},\qquad \Delta P_{\text{drop}} = \dfrac{2S}{r},\qquad h = \dfrac{2S\cos\theta}{r\rho g} :: terminal velocity, drop pressure, capillary rise
+example: Bigger raindrop :: A raindrop of radius r falls at terminal speed v. What is the terminal speed of a drop of radius 2r? :: v_t ∝ r². :: 4v
+check: Water rises 6 cm in a capillary tube. How high does it rise in a tube of half the radius? :: 12 cm (h ∝ 1/r).
+
+## thermal | Thermal properties | quick,standard,deep
+p: Solids expand when heated: ΔL = αLΔT, with area coefficient 2α and volume coefficient 3α. Heat to warm a body: Q = mcΔT. Heat to change state at constant temperature: Q = mL (latent heat). In calorimetry, heat lost by hot bodies equals heat gained by cold ones. Heat flows by conduction (rate kAΔT/L), convection and radiation; Stefan's law says a black body radiates P = σAT⁴, and Wien's law says its peak wavelength λ_m T is constant.
+eq: \Delta L = \alpha L\,\Delta T,\qquad Q = mc\,\Delta T,\qquad Q = mL,\qquad P = \sigma A T^4,\qquad \lambda_m T = b :: thermal toolkit
+example: Mixing water :: 200 g of water at 80 °C is mixed with 300 g at 20 °C. Find the final temperature (no losses). :: Heat lost = heat gained: 200(80 − T) = 300(T − 20). || 16000 − 200T = 300T − 6000, so 500T = 22000. :: 44 °C
+mistake: Thinking ice warms above 0 °C while it is still melting. :: The temperature stays at 0 °C until all the ice has melted.
+check: The absolute temperature of a black body doubles. By what factor does its radiated power change? :: 2⁴ = 16.
+
+card: Young's modulus :: Y = FL/(AΔL), a material property
+card: Pressure at depth :: P₀ + ρgh
+card: Continuity :: A₁v₁ = A₂v₂
+card: Bernoulli :: faster flow, lower pressure
+card: Terminal velocity :: ∝ r²
+card: Excess pressure :: drop 2S/r, bubble 4S/r
+card: Capillary rise :: h ∝ 1/r
+card: Expansion coefficients :: β = 2α, γ = 3α
+card: Change of state :: Q = mL at constant temperature
+card: Stefan's law :: P ∝ T⁴
+card: Wien's law :: λ_m T = constant
+
+=== BANK PHY.U.SOLIDS_LIQUIDS | learn-phy-solids-liquids
+
+--- Q sl-001 | SINGLE | d2 | 60s | APPLY | skills: PHY.SL.ELASTIC | diag
+stem: A steel wire 2 m long with cross-section 10⁻⁶ m² carries a load of 100 N (Y = 2 × 10¹¹ Pa). Its extension is
+*A: 1 mm
+B: 1 cm :: Check the powers of ten: 200/(2 × 10⁵) = 10⁻³ m. :: PHY.MFP.M.POWER10
+C: 0.1 mm :: ΔL = FL/AY: include L = 2 m. :: PHY.MFP.M.REARRANGE
+D: 4 mm :: Divide by Y, do not multiply by L twice. :: PHY.MFP.M.REARRANGE
+hint: ΔL = FL/AY.
+solution: ΔL = 100 × 2/(10⁻⁶ × 2 × 10¹¹) = 10⁻³ m = 1 mm.
+calc: 100*2/(1e-6*2e11)*1000 = 1
+
+--- Q sl-002 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.SL.ELASTIC | diag
+stem: A copper wire is replaced by a thicker copper wire of the same length. Its Young's modulus
+*A: stays the same
+B: increases :: Y is a property of copper, not of the wire's size. :: PHY.SL.M.MODULUS_SIZE
+C: decreases :: Y does not depend on dimensions. :: PHY.SL.M.MODULUS_SIZE
+D: doubles if the diameter doubles :: The extension changes, not Y. :: PHY.SL.M.MODULUS_SIZE
+hint: What does Y depend on?
+solution: Y is a material constant; the thicker wire just stretches less.
+
+--- Q sl-003 | SINGLE | d2 | 40s | ANALYSE | skills: PHY.SL.ELASTIC
+stem: Two wires of the same metal carry the same load. Wire P has twice the length and twice the diameter of wire Q. The ratio of extensions ΔL_P : ΔL_Q is
+*A: 1 : 2
+B: 2 : 1 :: Twice the diameter gives four times the area. :: PHY.MFP.M.REARRANGE
+C: 1 : 1 :: Area grows as d², length as L. :: PHY.MFP.M.REARRANGE
+D: 1 : 4 :: Length doubles too: 2/4 = 1/2. :: PHY.MFP.M.REARRANGE
+hint: ΔL ∝ L/d².
+solution: ΔL ∝ L/d² = 2/4 = 1/2.
+
+--- Q sl-004 | SINGLE | d1 | 40s | APPLY | skills: PHY.SL.FLUIDS | diag
+stem: Water flows at 2 m/s in a pipe of cross-section 4 cm². Where the pipe narrows to 1 cm², the water flows at
+*A: 8 m/s
+B: 0.5 m/s :: A narrower pipe makes the water speed up. :: PHY.MFP.M.REARRANGE
+C: 2 m/s :: A₁v₁ = A₂v₂: the speed must change. :: PHY.MFP.M.REARRANGE
+D: 4 m/s :: The area falls by 4, so the speed rises by 4. :: PHY.MFP.M.REARRANGE
+hint: A₁v₁ = A₂v₂.
+solution: v₂ = 4 × 2/1 = 8 m/s.
+calc: 4*2/1 = 8
+
+--- Q sl-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.SL.FLUIDS | diag
+stem: In the narrow part of a horizontal pipe carrying water, compared with the wide part, the pressure is
+*A: lower
+B: higher :: The water moves faster there, so by Bernoulli the pressure is lower. :: PHY.SL.M.BERNOULLI_FAST
+C: the same :: Speed and pressure trade off. :: PHY.SL.M.BERNOULLI_FAST
+D: zero :: It is lower, but not zero. :: PHY.SL.M.BERNOULLI_FAST
+hint: P + ½ρv² is constant.
+solution: Faster flow means lower pressure.
+
+--- Q sl-006 | SINGLE | d1 | 30s | APPLY | skills: PHY.SL.FLUIDS
+stem: A wooden block floats in water with three-quarters of its volume submerged. Its density is
+*A: 750 kg/m³
+B: 1333 kg/m³ :: A floating body is less dense than water. :: PHY.MFP.M.REARRANGE
+C: 250 kg/m³ :: That is the fraction above water times 1000. :: PHY.MFP.M.REARRANGE
+D: 1000 kg/m³ :: Then it would be fully submerged. :: PHY.MFP.M.REARRANGE
+hint: Fraction submerged = ρ_body/ρ_water.
+solution: ρ = 0.75 × 1000 = 750 kg/m³.
+calc: 0.75*1000 = 750
+
+--- Q sl-007 | NUMERIC | d2 | 50s | APPLY | skills: PHY.SL.FLUIDS
+stem: A hydraulic lift has pistons of area 0.01 m² and 0.5 m². What force on the small piston lifts a load of 15000 N? Give it in newtons.
+answer: 300 ± 0.5
+hint: F₁/A₁ = F₂/A₂.
+solution: F₁ = 15000 × 0.01/0.5 = 300 N.
+calc: 15000*0.01/0.5 = 300
+
+--- Q sl-008 | SINGLE | d2 | 40s | APPLY | skills: PHY.SL.VISCOSITY | diag
+stem: A drop of radius r falls through air at terminal speed v. A drop of the same liquid with radius 2r falls at terminal speed
+*A: 4v
+B: 2v :: v_t ∝ r². :: PHY.SL.M.TERMINAL_R
+C: v/2 :: Bigger drops fall faster. :: PHY.SL.M.TERMINAL_R
+D: 8v :: Weight ∝ r³ but drag ∝ r, giving r². :: PHY.SL.M.TERMINAL_R
+hint: v_t = 2r²(ρ − σ)g/9η.
+solution: (2r)² = 4r², so 4v.
+
+--- Q sl-009 | SINGLE | d2 | 40s | APPLY | skills: PHY.SL.VISCOSITY
+stem: Water rises 6 cm in a capillary tube. In a tube of half the radius it rises
+*A: 12 cm
+B: 3 cm :: h ∝ 1/r: a narrower tube gives a higher rise. :: PHY.MFP.M.REARRANGE
+C: 24 cm :: h ∝ 1/r, not 1/r². :: PHY.MFP.M.REARRANGE
+D: 6 cm :: The height depends on r. :: PHY.MFP.M.REARRANGE
+hint: h = 2S cos θ/(rρg).
+solution: Halving r doubles h: 12 cm.
+calc: 6*2 = 12
+
+--- Q sl-010 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.SL.VISCOSITY
+stem: The excess pressure inside a soap bubble of radius r and surface tension S is
+*A: 4S/r
+B: 2S/r :: A bubble has two surfaces, inside and outside. :: PHY.MFP.M.REARRANGE
+C: S/r :: Count both surfaces: 4S/r. :: PHY.MFP.M.REARRANGE
+D: 8S/r :: Each surface contributes 2S/r: 4S/r in total. :: PHY.MFP.M.REARRANGE
+hint: A liquid drop has 2S/r with one surface.
+solution: Two surfaces: 2 × 2S/r = 4S/r.
+
+--- Q sl-011 | SINGLE | d2 | 60s | APPLY | skills: PHY.SL.THERMAL | diag
+stem: 200 g of water at 80 °C is mixed with 300 g of water at 20 °C, with no heat lost. The final temperature is
+*A: 44 °C
+B: 50 °C :: That is the plain average; weight it by the masses. :: PHY.MFP.M.REARRANGE
+C: 56 °C :: The larger, colder mass pulls the result nearer 20 °C. :: PHY.MFP.M.REARRANGE
+D: 32 °C :: Solve 200(80 − T) = 300(T − 20). :: PHY.MFP.M.REARRANGE
+hint: Heat lost = heat gained.
+solution: T = (200 × 80 + 300 × 20)/500 = 44 °C.
+calc: (200*80 + 300*20)/500 = 44
+
+--- Q sl-012 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.SL.THERMAL | diag
+stem: Heat is supplied steadily to a mixture of ice and water at 0 °C. Until all the ice melts, the temperature
+*A: stays at 0 °C
+B: rises steadily :: The heat goes into melting (latent heat), not warming. :: PHY.SL.M.LATENT_TEMP
+C: falls slightly :: Heat added cannot cool the mixture. :: PHY.SL.M.LATENT_TEMP
+D: rises and then falls :: It stays fixed during melting. :: PHY.SL.M.LATENT_TEMP
+hint: What does latent heat do?
+solution: During a change of state the temperature is constant.
+
+--- Q sl-013 | NUMERIC | d2 | 60s | APPLY | skills: PHY.SL.THERMAL
+stem: How much heat (in kJ) turns 0.5 kg of ice at 0 °C into water at 20 °C? (Latent heat of ice 336 kJ/kg; specific heat of water 4.2 kJ/(kg K).)
+answer: 210 ± 0.5
+hint: Melt first (mL), then warm (mcΔT).
+solution: Q = 0.5 × 336 + 0.5 × 4.2 × 20 = 168 + 42 = 210 kJ.
+calc: 0.5*336 + 0.5*4.2*20 = 210
+
+--- Q sl-014 | SINGLE | d2 | 40s | APPLY | skills: PHY.SL.THERMAL
+stem: The coefficient of linear expansion of a metal is α. Its coefficient of volume expansion is
+*A: 3α
+B: 2α :: 2α is the area coefficient. :: PHY.SL.M.EXPANSION_FACTOR
+C: α³ :: Coefficients multiply by 3, not cube. :: PHY.SL.M.EXPANSION_FACTOR
+D: α :: Volume grows in three directions. :: PHY.SL.M.EXPANSION_FACTOR
+hint: Three dimensions, each growing by αΔT.
+solution: γ = 3α.
+
+--- Q sl-015 | SINGLE | d2 | 40s | APPLY | skills: PHY.SL.THERMAL | diag
+stem: The absolute temperature of a black body is doubled. The power it radiates becomes
+*A: 16 times as large
+B: twice as large :: Stefan's law: P ∝ T⁴. :: PHY.MFP.M.REARRANGE
+C: 4 times as large :: The power goes as T⁴, not T². :: PHY.MFP.M.REARRANGE
+D: 8 times as large :: 2⁴ = 16. :: PHY.MFP.M.REARRANGE
+hint: P = σAT⁴.
+solution: 2⁴ = 16.
+calc: 2**4 = 16
+
+--- Q sl-016 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.SL.THERMAL
+stem: As a black body gets hotter, the wavelength at which it radiates most strongly
+*A: becomes shorter
+B: becomes longer :: Wien's law: λ_m T is constant, so λ_m falls as T rises. :: PHY.MFP.M.REARRANGE
+C: stays the same :: λ_m depends on temperature. :: PHY.MFP.M.REARRANGE
+D: first shortens and then lengthens :: λ_m falls steadily as T rises. :: PHY.MFP.M.REARRANGE
+hint: Think of a heated iron going from red to white.
+solution: λ_m ∝ 1/T, so a hotter body peaks at shorter wavelengths.

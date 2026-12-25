@@ -7420,6 +7420,39 @@
     ]
    }
   },
+  "/me/growth": {
+   "get": {
+    "tags": [
+     "Identity"
+    ],
+    "operationId": "getMeGrowth",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    },
+    "security": [
+     {
+      "cookieAuth": []
+     },
+     {
+      "bearerAuth": []
+     }
+    ]
+   }
+  },
   "/me/guardian-status": {
    "get": {
     "tags": [
@@ -9744,6 +9777,49 @@
      "Family"
     ],
     "operationId": "getParentChildrenStudentidDiagnosis",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    },
+    "security": [
+     {
+      "cookieAuth": []
+     },
+     {
+      "bearerAuth": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "studentId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/parent/children/{studentId}/growth": {
+   "get": {
+    "tags": [
+     "Family"
+    ],
+    "operationId": "getParentChildrenStudentidGrowth",
     "responses": {
      "200": {
       "description": "OK"

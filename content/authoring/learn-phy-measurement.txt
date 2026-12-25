@@ -1,0 +1,115 @@
+# Units and measurement, built from scratch.
+
+=== LEARN learn-phy-measurement | PHY.U.MEASURE | Units, dimensions and errors from scratch | PHYSICS
+## start | Why this chapter matters | quick,standard,deep
+p: Every NEET paper has one or two questions from here, and they are quick marks. Dimensions also give you a free check on every formula you use in the rest of physics: if the two sides of an equation have different dimensions, the equation is wrong.
+
+## dimensions | Dimensions | quick,standard,deep
+p: Write each quantity in terms of mass [M], length [L] and time [T] (plus current [A] and temperature [K] when needed). Build them from a formula you know: velocity LT⁻¹, acceleration LT⁻², force (ma) MLT⁻², work (Fd) ML²T⁻², power (W/t) ML²T⁻³, pressure (F/A) ML⁻¹T⁻². Only quantities with the same dimensions can be added or equated, and the arguments of sin, log and exp must be dimensionless.
+list: Same dimensions as energy: work, torque, heat. ;; Same as momentum: impulse. ;; Dimensionless: strain, angle, refractive index, relative density. ;; Planck's constant h has the dimensions of angular momentum, ML²T⁻¹.
+example: Checking a formula :: Is v = √(gh) dimensionally correct for the speed of a falling body? :: g h has dimensions LT⁻² × L = L²T⁻². || √(L²T⁻²) = LT⁻¹, which is velocity. :: yes (a correct formula also needs the factor √2, which dimensions cannot show)
+mistake: Writing pressure as MLT⁻². :: That is force. Pressure is force per area: ML⁻¹T⁻².
+check: Which has the same dimensions as torque: force, work or power? :: Work (ML²T⁻²).
+
+## errors | Errors | quick,standard,deep
+p: For sums and differences, absolute errors add: Δ(a ± b) = Δa + Δb. For products and quotients, relative errors add: if x = aᵐbⁿ/cᵖ then Δx/x = mΔa/a + nΔb/b + pΔc/c. Errors never cancel, and powers multiply the relative error.
+eq: \dfrac{\Delta x}{x} = m\dfrac{\Delta a}{a} + n\dfrac{\Delta b}{b} + p\dfrac{\Delta c}{c} :: error in x = aᵐbⁿ/cᵖ
+example: Error in density :: Mass is measured with a 2% error and the side of a cube with a 1% error. Find the error in its density. :: ρ = m/l³, so Δρ/ρ = Δm/m + 3Δl/l. || = 2% + 3 × 1%. :: 5%
+mistake: Subtracting the errors because density divides by volume. :: Relative errors always add.
+check: The radius of a sphere has a 2% error. What is the error in its volume? :: 3 × 2% = 6%.
+
+## sigfig | Significant figures | standard,deep
+p: All non-zero digits are significant. Zeros between non-zero digits are significant. Leading zeros (0.00…) are not. Trailing zeros are significant only after a decimal point. In multiplication and division, keep as many significant figures as the least precise number; in addition and subtraction, keep as many decimal places as the least precise number.
+example: Counting :: How many significant figures are in 0.05080? :: Leading zeros do not count; the zero between 5 and 8 counts; the trailing zero after the decimal point counts. :: 4 (5, 0, 8, 0)
+check: How many significant figures are in 2.300 × 10⁴? :: 4.
+
+card: Force :: MLT⁻²
+card: Energy, work, torque :: ML²T⁻²
+card: Power :: ML²T⁻³
+card: Pressure, stress, Young's modulus :: ML⁻¹T⁻²
+card: Planck's constant, angular momentum :: ML²T⁻¹
+card: Error in a product or quotient :: relative errors add
+card: Error in aⁿ :: n times the relative error
+card: Leading zeros :: never significant
+
+=== BANK PHY.U.MEASURE | learn-phy-measurement
+
+--- Q meas-001 | SINGLE | d1 | 30s | REMEMBER | skills: PHY.MEAS.DIM | diag
+stem: The dimensions of pressure are
+*A: ML⁻¹T⁻²
+B: MLT⁻² :: That is force; pressure is force per area. :: PHY.MEAS.M.DIM_WRONG
+C: ML²T⁻² :: That is energy. :: PHY.MEAS.M.DIM_WRONG
+D: ML⁻²T⁻² :: Divide MLT⁻² by L², giving ML⁻¹T⁻². :: PHY.MEAS.M.DIM_WRONG
+hint: Pressure = force/area.
+solution: MLT⁻²/L² = ML⁻¹T⁻².
+
+--- Q meas-002 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.MEAS.DIM | diag
+stem: Which quantity has the same dimensions as torque?
+*A: work
+B: force :: Torque is force × distance. :: PHY.MEAS.M.DIM_WRONG
+C: power :: Power has an extra T⁻¹. :: PHY.MEAS.M.DIM_WRONG
+D: momentum :: Momentum is MLT⁻¹. :: PHY.MEAS.M.DIM_WRONG
+hint: Torque = r × F.
+solution: Both torque and work are ML²T⁻² (though torque is not energy).
+
+--- Q meas-003 | SINGLE | d2 | 40s | ANALYSE | skills: PHY.MEAS.DIM
+stem: Planck's constant has the same dimensions as
+*A: angular momentum
+B: energy :: E = hν, so h = E/ν = ML²T⁻²/T⁻¹ = ML²T⁻¹. :: PHY.MEAS.M.DIM_WRONG
+C: power :: Power is ML²T⁻³. :: PHY.MEAS.M.DIM_WRONG
+D: linear momentum :: That is MLT⁻¹. :: PHY.MEAS.M.DIM_WRONG
+hint: h = E/ν.
+solution: h is ML²T⁻¹, the same as angular momentum (mvr).
+
+--- Q meas-004 | SINGLE | d2 | 40s | ANALYSE | skills: PHY.MEAS.DIM
+stem: In the equation y = A sin(ωt − kx), the dimensions of ω/k are those of
+*A: velocity
+B: acceleration :: ω is T⁻¹ and k is L⁻¹, so ω/k is LT⁻¹. :: PHY.MEAS.M.DIM_WRONG
+C: frequency :: ω alone is a frequency; ω/k is a speed. :: PHY.MEAS.M.DIM_WRONG
+D: nothing: it is dimensionless :: ωt and kx are dimensionless, but ω/k is not. :: PHY.MEAS.M.DIM_WRONG
+hint: The argument of sin is dimensionless.
+solution: [ω] = T⁻¹, [k] = L⁻¹, so [ω/k] = LT⁻¹: the wave speed.
+
+--- Q meas-005 | SINGLE | d1 | 40s | APPLY | skills: PHY.MEAS.ERR | diag
+stem: The mass of a cube is measured with a 2% error and its side with a 1% error. The error in its density is
+*A: 5%
+B: 1% :: Errors never subtract: 2% + 3 × 1%. :: PHY.MEAS.M.ERR_SUBTRACT
+C: 3% :: The side is cubed, so its error is multiplied by 3. :: PHY.MEAS.M.ERR_SUBTRACT
+D: −1% :: Errors always add. :: PHY.MEAS.M.ERR_SUBTRACT
+hint: ρ = m/l³.
+solution: Δρ/ρ = 2% + 3(1%) = 5%.
+calc: 2 + 3*1 = 5
+
+--- Q meas-006 | NUMERIC | d2 | 40s | APPLY | skills: PHY.MEAS.ERR
+stem: The radius of a sphere is measured with a 2% error. Find the percentage error in its volume.
+answer: 6 ± 0.01
+hint: V ∝ r³.
+solution: 3 × 2% = 6%.
+calc: 3*2 = 6
+
+--- Q meas-007 | SINGLE | d2 | 50s | APPLY | skills: PHY.MEAS.ERR
+stem: Two lengths are (10.0 ± 0.1) cm and (5.0 ± 0.1) cm. Their difference is
+*A: (5.0 ± 0.2) cm
+B: (5.0 ± 0.0) cm :: Absolute errors add even when the quantities are subtracted. :: PHY.MEAS.M.ERR_SUBTRACT
+C: (5.0 ± 0.1) cm :: Each length brings its own 0.1 cm. :: PHY.MEAS.M.ERR_SUBTRACT
+D: (15.0 ± 0.2) cm :: That is the sum. :: PHY.MFP.M.REARRANGE
+hint: Δ(a − b) = Δa + Δb.
+solution: 5.0 cm with error 0.1 + 0.1 = 0.2 cm.
+
+--- Q meas-008 | SINGLE | d1 | 30s | APPLY | skills: PHY.MEAS.SIGFIG | diag
+stem: The number of significant figures in 0.05080 is
+*A: 4
+B: 6 :: Leading zeros do not count. :: PHY.MEAS.M.SIGFIG_ZEROS
+C: 3 :: The trailing zero after the decimal point counts. :: PHY.MEAS.M.SIGFIG_ZEROS
+D: 5 :: Only the zero before 5 after the point is a leading zero; it does not count. :: PHY.MEAS.M.SIGFIG_ZEROS
+hint: Leading zeros never count; trailing zeros after a decimal point do.
+solution: 5, 0, 8, 0: four significant figures.
+
+--- Q meas-009 | SINGLE | d2 | 40s | APPLY | skills: PHY.MEAS.SIGFIG
+stem: 4.237 × 2.1 should be reported as
+*A: 8.9
+B: 8.8977 :: Keep only as many figures as the least precise number, two. :: PHY.MEAS.M.SIGFIG_ZEROS
+C: 8.90 :: Two significant figures, not three. :: PHY.MEAS.M.SIGFIG_ZEROS
+D: 9 :: 2.1 has two significant figures, so keep two: 8.9. :: PHY.MEAS.M.SIGFIG_ZEROS
+hint: Multiplication: least number of significant figures.
+solution: 8.8977 rounded to two significant figures is 8.9.

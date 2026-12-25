@@ -1,0 +1,935 @@
+{
+ "lesson": {
+  "id": "learn-phy-solids-liquids",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.SOLIDS_LIQUIDS",
+  "title": "Solids, fluids and heat from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "How matter responds",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "This chapter is a collection of short, formula-driven ideas: how solids stretch, how fluids push and flow, why drops are round, and how heat changes size and state. Each idea has one or two formulas and a typical trap. Learn the trap with the formula and this chapter becomes some of the easiest marks in physics."
+      }
+     ]
+    },
+    {
+     "id": "elastic",
+     "title": "Elasticity",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Stress is force per unit area (F/A); strain is the fractional change in length (ΔL/L). Within the elastic limit, stress ∝ strain (Hooke's law), and the ratio is Young's modulus Y = (F/A)/(ΔL/L), a property of the material alone. The elastic energy stored per unit volume is ½ × stress × strain."
+      },
+      {
+       "type": "equation",
+       "latex": "Y = \\dfrac{F/A}{\\Delta L/L} = \\dfrac{FL}{A\\,\\Delta L},\\qquad \\Delta L = \\dfrac{FL}{AY}",
+       "plain": "Young's modulus"
+      },
+      {
+       "type": "example",
+       "title": "Stretching a wire",
+       "problem": "A steel wire 2 m long with cross-section 10⁻⁶ m² carries a load of 100 N. Y = 2 × 10¹¹ Pa. Find the extension.",
+       "steps": [
+        "ΔL = FL/AY = 100 × 2/(10⁻⁶ × 2 × 10¹¹).",
+        "= 200/(2 × 10⁵) = 10⁻³ m."
+       ],
+       "answer": "1 mm"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking a thicker wire of the same metal has a larger Young's modulus.",
+       "fix": "Y belongs to the material; a thicker wire just stretches less."
+      },
+      {
+       "type": "check",
+       "prompt": "Two wires of the same metal, one twice as long, carry the same load and have the same thickness. Compare their extensions.",
+       "answer": "The longer one stretches twice as much (ΔL ∝ L)."
+      }
+     ]
+    },
+    {
+     "id": "fluids",
+     "title": "Fluids at rest and in motion",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Pressure at depth h in a liquid: P = P₀ + ρgh, the same in all directions and independent of the container's shape. Pascal's law lets a hydraulic lift multiply force: F₂/F₁ = A₂/A₁. Archimedes: the upthrust equals the weight of fluid displaced. For a flowing ideal fluid, A₁v₁ = A₂v₂ (continuity) and P + ½ρv² + ρgh is constant along a streamline (Bernoulli): where the fluid speeds up, its pressure falls."
+      },
+      {
+       "type": "equation",
+       "latex": "P = P_0 + \\rho g h,\\qquad A_1v_1 = A_2v_2,\\qquad P + \\tfrac12\\rho v^2 + \\rho g h = \\text{constant}",
+       "plain": "fluid toolkit"
+      },
+      {
+       "type": "example",
+       "title": "Pipe narrowing",
+       "problem": "Water flows at 2 m/s in a pipe of cross-section 4 cm². The pipe narrows to 1 cm². Find the speed there.",
+       "steps": [
+        "A₁v₁ = A₂v₂: 4 × 2 = 1 × v₂."
+       ],
+       "answer": "8 m/s (and the pressure there is lower)"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting higher pressure where the fluid moves faster.",
+       "fix": "Bernoulli: faster flow, lower pressure. That is why a roof can lift off in a storm."
+      },
+      {
+       "type": "check",
+       "prompt": "A block floats with 3/4 of its volume under water. What is its density?",
+       "answer": "0.75 of water's: 750 kg/m³."
+      }
+     ]
+    },
+    {
+     "id": "viscosity",
+     "title": "Viscosity and surface tension",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Viscosity is fluid friction. A small sphere falling through a viscous fluid feels Stokes drag 6πηrv and reaches a terminal velocity v_t = 2r²(ρ − σ)g/9η, proportional to r². Surface tension S is force per unit length on a liquid surface; it makes drops spherical. Excess pressure inside a drop is 2S/r and inside a soap bubble (two surfaces) 4S/r. Capillary rise: h = 2S cos θ/(rρg), higher in narrower tubes."
+      },
+      {
+       "type": "equation",
+       "latex": "v_t = \\dfrac{2r^2(\\rho - \\sigma)g}{9\\eta},\\qquad \\Delta P_{\\text{drop}} = \\dfrac{2S}{r},\\qquad h = \\dfrac{2S\\cos\\theta}{r\\rho g}",
+       "plain": "terminal velocity, drop pressure, capillary rise"
+      },
+      {
+       "type": "example",
+       "title": "Bigger raindrop",
+       "problem": "A raindrop of radius r falls at terminal speed v. What is the terminal speed of a drop of radius 2r?",
+       "steps": [
+        "v_t ∝ r²."
+       ],
+       "answer": "4v"
+      },
+      {
+       "type": "check",
+       "prompt": "Water rises 6 cm in a capillary tube. How high does it rise in a tube of half the radius?",
+       "answer": "12 cm (h ∝ 1/r)."
+      }
+     ]
+    },
+    {
+     "id": "thermal",
+     "title": "Thermal properties",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Solids expand when heated: ΔL = αLΔT, with area coefficient 2α and volume coefficient 3α. Heat to warm a body: Q = mcΔT. Heat to change state at constant temperature: Q = mL (latent heat). In calorimetry, heat lost by hot bodies equals heat gained by cold ones. Heat flows by conduction (rate kAΔT/L), convection and radiation; Stefan's law says a black body radiates P = σAT⁴, and Wien's law says its peak wavelength λ_m T is constant."
+      },
+      {
+       "type": "equation",
+       "latex": "\\Delta L = \\alpha L\\,\\Delta T,\\qquad Q = mc\\,\\Delta T,\\qquad Q = mL,\\qquad P = \\sigma A T^4,\\qquad \\lambda_m T = b",
+       "plain": "thermal toolkit"
+      },
+      {
+       "type": "example",
+       "title": "Mixing water",
+       "problem": "200 g of water at 80 °C is mixed with 300 g at 20 °C. Find the final temperature (no losses).",
+       "steps": [
+        "Heat lost = heat gained: 200(80 − T) = 300(T − 20).",
+        "16000 − 200T = 300T − 6000, so 500T = 22000."
+       ],
+       "answer": "44 °C"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking ice warms above 0 °C while it is still melting.",
+       "fix": "The temperature stays at 0 °C until all the ice has melted."
+      },
+      {
+       "type": "check",
+       "prompt": "The absolute temperature of a black body doubles. By what factor does its radiated power change?",
+       "answer": "2⁴ = 16."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Young's modulus",
+     "back": "Y = FL/(AΔL), a material property"
+    },
+    {
+     "front": "Pressure at depth",
+     "back": "P₀ + ρgh"
+    },
+    {
+     "front": "Continuity",
+     "back": "A₁v₁ = A₂v₂"
+    },
+    {
+     "front": "Bernoulli",
+     "back": "faster flow, lower pressure"
+    },
+    {
+     "front": "Terminal velocity",
+     "back": "∝ r²"
+    },
+    {
+     "front": "Excess pressure",
+     "back": "drop 2S/r, bubble 4S/r"
+    },
+    {
+     "front": "Capillary rise",
+     "back": "h ∝ 1/r"
+    },
+    {
+     "front": "Expansion coefficients",
+     "back": "β = 2α, γ = 3α"
+    },
+    {
+     "front": "Change of state",
+     "back": "Q = mL at constant temperature"
+    },
+    {
+     "front": "Stefan's law",
+     "back": "P ∝ T⁴"
+    },
+    {
+     "front": "Wien's law",
+     "back": "λ_m T = constant"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "sl-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A steel wire 2 m long with cross-section 10⁻⁶ m² carries a load of 100 N (Y = 2 × 10¹¹ Pa). Its extension is",
+   "options": [
+    {
+     "id": "A",
+     "text": "1 mm"
+    },
+    {
+     "id": "B",
+     "text": "1 cm",
+     "whyWrong": "Check the powers of ten: 200/(2 × 10⁵) = 10⁻³ m.",
+     "misconception": "PHY.MFP.M.POWER10"
+    },
+    {
+     "id": "C",
+     "text": "0.1 mm",
+     "whyWrong": "ΔL = FL/AY: include L = 2 m.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "4 mm",
+     "whyWrong": "Divide by Y, do not multiply by L twice.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ΔL = FL/AY."
+   ],
+   "solution": "ΔL = 100 × 2/(10⁻⁶ × 2 × 10¹¹) = 10⁻³ m = 1 mm.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.SL.ELASTIC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A copper wire is replaced by a thicker copper wire of the same length. Its Young's modulus",
+   "options": [
+    {
+     "id": "A",
+     "text": "stays the same"
+    },
+    {
+     "id": "B",
+     "text": "increases",
+     "whyWrong": "Y is a property of copper, not of the wire's size.",
+     "misconception": "PHY.SL.M.MODULUS_SIZE"
+    },
+    {
+     "id": "C",
+     "text": "decreases",
+     "whyWrong": "Y does not depend on dimensions.",
+     "misconception": "PHY.SL.M.MODULUS_SIZE"
+    },
+    {
+     "id": "D",
+     "text": "doubles if the diameter doubles",
+     "whyWrong": "The extension changes, not Y.",
+     "misconception": "PHY.SL.M.MODULUS_SIZE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What does Y depend on?"
+   ],
+   "solution": "Y is a material constant; the thicker wire just stretches less.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.SL.ELASTIC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Two wires of the same metal carry the same load. Wire P has twice the length and twice the diameter of wire Q. The ratio of extensions ΔL_P : ΔL_Q is",
+   "options": [
+    {
+     "id": "A",
+     "text": "1 : 2"
+    },
+    {
+     "id": "B",
+     "text": "2 : 1",
+     "whyWrong": "Twice the diameter gives four times the area.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "1 : 1",
+     "whyWrong": "Area grows as d², length as L.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "1 : 4",
+     "whyWrong": "Length doubles too: 2/4 = 1/2.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ΔL ∝ L/d²."
+   ],
+   "solution": "ΔL ∝ L/d² = 2/4 = 1/2.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.SL.ELASTIC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Water flows at 2 m/s in a pipe of cross-section 4 cm². Where the pipe narrows to 1 cm², the water flows at",
+   "options": [
+    {
+     "id": "A",
+     "text": "8 m/s"
+    },
+    {
+     "id": "B",
+     "text": "0.5 m/s",
+     "whyWrong": "A narrower pipe makes the water speed up.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "2 m/s",
+     "whyWrong": "A₁v₁ = A₂v₂: the speed must change.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "4 m/s",
+     "whyWrong": "The area falls by 4, so the speed rises by 4.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A₁v₁ = A₂v₂."
+   ],
+   "solution": "v₂ = 4 × 2/1 = 8 m/s.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.SL.FLUIDS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the narrow part of a horizontal pipe carrying water, compared with the wide part, the pressure is",
+   "options": [
+    {
+     "id": "A",
+     "text": "lower"
+    },
+    {
+     "id": "B",
+     "text": "higher",
+     "whyWrong": "The water moves faster there, so by Bernoulli the pressure is lower.",
+     "misconception": "PHY.SL.M.BERNOULLI_FAST"
+    },
+    {
+     "id": "C",
+     "text": "the same",
+     "whyWrong": "Speed and pressure trade off.",
+     "misconception": "PHY.SL.M.BERNOULLI_FAST"
+    },
+    {
+     "id": "D",
+     "text": "zero",
+     "whyWrong": "It is lower, but not zero.",
+     "misconception": "PHY.SL.M.BERNOULLI_FAST"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "P + ½ρv² is constant."
+   ],
+   "solution": "Faster flow means lower pressure.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.SL.FLUIDS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A wooden block floats in water with three-quarters of its volume submerged. Its density is",
+   "options": [
+    {
+     "id": "A",
+     "text": "750 kg/m³"
+    },
+    {
+     "id": "B",
+     "text": "1333 kg/m³",
+     "whyWrong": "A floating body is less dense than water.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "250 kg/m³",
+     "whyWrong": "That is the fraction above water times 1000.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "1000 kg/m³",
+     "whyWrong": "Then it would be fully submerged.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Fraction submerged = ρ_body/ρ_water."
+   ],
+   "solution": "ρ = 0.75 × 1000 = 750 kg/m³.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.SL.FLUIDS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-007",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A hydraulic lift has pistons of area 0.01 m² and 0.5 m². What force on the small piston lifts a load of 15000 N? Give it in newtons.",
+   "answerKey": {
+    "value": "300",
+    "absTol": "0.5"
+   },
+   "hints": [
+    "F₁/A₁ = F₂/A₂."
+   ],
+   "solution": "F₁ = 15000 × 0.01/0.5 = 300 N.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.SL.FLUIDS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A drop of radius r falls through air at terminal speed v. A drop of the same liquid with radius 2r falls at terminal speed",
+   "options": [
+    {
+     "id": "A",
+     "text": "4v"
+    },
+    {
+     "id": "B",
+     "text": "2v",
+     "whyWrong": "v_t ∝ r².",
+     "misconception": "PHY.SL.M.TERMINAL_R"
+    },
+    {
+     "id": "C",
+     "text": "v/2",
+     "whyWrong": "Bigger drops fall faster.",
+     "misconception": "PHY.SL.M.TERMINAL_R"
+    },
+    {
+     "id": "D",
+     "text": "8v",
+     "whyWrong": "Weight ∝ r³ but drag ∝ r, giving r².",
+     "misconception": "PHY.SL.M.TERMINAL_R"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "v_t = 2r²(ρ − σ)g/9η."
+   ],
+   "solution": "(2r)² = 4r², so 4v.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.SL.VISCOSITY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Water rises 6 cm in a capillary tube. In a tube of half the radius it rises",
+   "options": [
+    {
+     "id": "A",
+     "text": "12 cm"
+    },
+    {
+     "id": "B",
+     "text": "3 cm",
+     "whyWrong": "h ∝ 1/r: a narrower tube gives a higher rise.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "24 cm",
+     "whyWrong": "h ∝ 1/r, not 1/r².",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "6 cm",
+     "whyWrong": "The height depends on r.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "h = 2S cos θ/(rρg)."
+   ],
+   "solution": "Halving r doubles h: 12 cm.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.SL.VISCOSITY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The excess pressure inside a soap bubble of radius r and surface tension S is",
+   "options": [
+    {
+     "id": "A",
+     "text": "4S/r"
+    },
+    {
+     "id": "B",
+     "text": "2S/r",
+     "whyWrong": "A bubble has two surfaces, inside and outside.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "S/r",
+     "whyWrong": "Count both surfaces: 4S/r.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "8S/r",
+     "whyWrong": "Each surface contributes 2S/r: 4S/r in total.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A liquid drop has 2S/r with one surface."
+   ],
+   "solution": "Two surfaces: 2 × 2S/r = 4S/r.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.SL.VISCOSITY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "200 g of water at 80 °C is mixed with 300 g of water at 20 °C, with no heat lost. The final temperature is",
+   "options": [
+    {
+     "id": "A",
+     "text": "44 °C"
+    },
+    {
+     "id": "B",
+     "text": "50 °C",
+     "whyWrong": "That is the plain average; weight it by the masses.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "56 °C",
+     "whyWrong": "The larger, colder mass pulls the result nearer 20 °C.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "32 °C",
+     "whyWrong": "Solve 200(80 − T) = 300(T − 20).",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Heat lost = heat gained."
+   ],
+   "solution": "T = (200 × 80 + 300 × 20)/500 = 44 °C.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.SL.THERMAL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Heat is supplied steadily to a mixture of ice and water at 0 °C. Until all the ice melts, the temperature",
+   "options": [
+    {
+     "id": "A",
+     "text": "stays at 0 °C"
+    },
+    {
+     "id": "B",
+     "text": "rises steadily",
+     "whyWrong": "The heat goes into melting (latent heat), not warming.",
+     "misconception": "PHY.SL.M.LATENT_TEMP"
+    },
+    {
+     "id": "C",
+     "text": "falls slightly",
+     "whyWrong": "Heat added cannot cool the mixture.",
+     "misconception": "PHY.SL.M.LATENT_TEMP"
+    },
+    {
+     "id": "D",
+     "text": "rises and then falls",
+     "whyWrong": "It stays fixed during melting.",
+     "misconception": "PHY.SL.M.LATENT_TEMP"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What does latent heat do?"
+   ],
+   "solution": "During a change of state the temperature is constant.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.SL.THERMAL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-013",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "How much heat (in kJ) turns 0.5 kg of ice at 0 °C into water at 20 °C? (Latent heat of ice 336 kJ/kg; specific heat of water 4.2 kJ/(kg K).)",
+   "answerKey": {
+    "value": "210",
+    "absTol": "0.5"
+   },
+   "hints": [
+    "Melt first (mL), then warm (mcΔT)."
+   ],
+   "solution": "Q = 0.5 × 336 + 0.5 × 4.2 × 20 = 168 + 42 = 210 kJ.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.SL.THERMAL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The coefficient of linear expansion of a metal is α. Its coefficient of volume expansion is",
+   "options": [
+    {
+     "id": "A",
+     "text": "3α"
+    },
+    {
+     "id": "B",
+     "text": "2α",
+     "whyWrong": "2α is the area coefficient.",
+     "misconception": "PHY.SL.M.EXPANSION_FACTOR"
+    },
+    {
+     "id": "C",
+     "text": "α³",
+     "whyWrong": "Coefficients multiply by 3, not cube.",
+     "misconception": "PHY.SL.M.EXPANSION_FACTOR"
+    },
+    {
+     "id": "D",
+     "text": "α",
+     "whyWrong": "Volume grows in three directions.",
+     "misconception": "PHY.SL.M.EXPANSION_FACTOR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Three dimensions, each growing by αΔT."
+   ],
+   "solution": "γ = 3α.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.SL.THERMAL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The absolute temperature of a black body is doubled. The power it radiates becomes",
+   "options": [
+    {
+     "id": "A",
+     "text": "16 times as large"
+    },
+    {
+     "id": "B",
+     "text": "twice as large",
+     "whyWrong": "Stefan's law: P ∝ T⁴.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "4 times as large",
+     "whyWrong": "The power goes as T⁴, not T².",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "8 times as large",
+     "whyWrong": "2⁴ = 16.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "P = σAT⁴."
+   ],
+   "solution": "2⁴ = 16.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.SL.THERMAL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "sl-016",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "As a black body gets hotter, the wavelength at which it radiates most strongly",
+   "options": [
+    {
+     "id": "A",
+     "text": "becomes shorter"
+    },
+    {
+     "id": "B",
+     "text": "becomes longer",
+     "whyWrong": "Wien's law: λ_m T is constant, so λ_m falls as T rises.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "stays the same",
+     "whyWrong": "λ_m depends on temperature.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "first shortens and then lengthens",
+     "whyWrong": "λ_m falls steadily as T rises.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Think of a heated iron going from red to white."
+   ],
+   "solution": "λ_m ∝ 1/T, so a hotter body peaks at shorter wavelengths.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.SL.THERMAL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

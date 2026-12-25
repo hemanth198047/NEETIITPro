@@ -1,0 +1,126 @@
+# Semiconductor electronics, built from scratch.
+
+=== LEARN learn-phy-electronics | PHY.U.ELECTRONICS | Semiconductors, diodes and logic gates from scratch | PHYSICS
+## start | Between a conductor and an insulator | quick,standard,deep
+p: In a solid, electrons sit in energy bands. In a metal the conduction band is partly full, so electrons move freely. In an insulator a wide gap (over 3 eV) separates the full valence band from the empty conduction band. A semiconductor such as silicon has a small gap (about 1.1 eV), so a little heat or added impurity lets it conduct, and we can control it. That control is the whole of modern electronics.
+
+## bands | Intrinsic and extrinsic semiconductors | quick,standard,deep
+p: In pure (intrinsic) silicon, each electron that jumps to the conduction band leaves a hole, so n_e = n_h. Doping changes this. Adding a pentavalent atom (phosphorus, arsenic) donates an extra electron: an n-type semiconductor, with electrons as the majority carriers. Adding a trivalent atom (boron, aluminium, indium) leaves a hole: p-type, with holes as majority carriers. Either way, the crystal stays electrically neutral. As temperature rises, a semiconductor's resistance falls.
+list: n-type: donor (group 15) impurity, majority electrons. ;; p-type: acceptor (group 13) impurity, majority holes. ;; In equilibrium n_e n_h = n_i².
+mistake: Thinking an n-type semiconductor is negatively charged. :: Each donor atom that gives up an electron becomes a positive ion: overall it is neutral.
+check: Silicon is doped with boron. What type of semiconductor results? :: p-type.
+
+## diode | The p–n junction and rectifiers | quick,standard,deep
+p: Where p- and n-type meet, electrons and holes diffuse across and recombine, leaving a depletion layer with a barrier potential (about 0.7 V for silicon). Forward bias (p side to +) lowers the barrier and a large current flows. Reverse bias widens the depletion layer and only a tiny current flows, until breakdown. A Zener diode is designed to work in breakdown as a voltage regulator. A half-wave rectifier uses one diode; a full-wave rectifier uses two (centre-tap) or four (bridge), and its output ripple has twice the input frequency. LEDs emit light under forward bias; photodiodes and solar cells use light to make current.
+eq: f_{\text{ripple}} = f\ \text{(half-wave)},\qquad f_{\text{ripple}} = 2f\ \text{(full-wave)} :: rectifier output frequency
+example: Full-wave output :: A full-wave rectifier is fed from the 50 Hz mains. What is the frequency of the ripple in its output? :: Both halves of each cycle give a pulse. :: 100 Hz
+mistake: Connecting the p side to the negative terminal and expecting a large current. :: That is reverse bias: almost no current flows.
+check: What is a Zener diode used for? :: As a voltage regulator, working in reverse breakdown.
+
+## gates | Logic gates | quick,standard,deep
+list: OR: output 1 if any input is 1. ;; AND: output 1 only if all inputs are 1. ;; NOT: inverts its input. ;; NAND: AND followed by NOT; output 0 only if all inputs are 1. ;; NOR: OR followed by NOT; output 1 only if all inputs are 0. ;; XOR: output 1 when the inputs differ.
+p: NAND and NOR are universal gates: any other gate can be built from either one alone. For example, a NAND gate with its inputs joined acts as a NOT gate.
+check: Inputs A = 1 and B = 0 go into a NOR gate. What is the output? :: 0 (the OR is 1, then inverted).
+
+card: n-type :: pentavalent donor, majority electrons
+card: p-type :: trivalent acceptor, majority holes
+card: Forward bias :: p to +, barrier falls, current flows
+card: Reverse bias :: depletion layer widens, tiny current
+card: Zener diode :: voltage regulator in breakdown
+card: Full-wave ripple :: twice the input frequency
+card: NAND :: 0 only when all inputs are 1
+card: NOR :: 1 only when all inputs are 0
+card: Universal gates :: NAND and NOR
+
+=== BANK PHY.U.ELECTRONICS | learn-phy-electronics
+
+--- Q sc-001 | SINGLE | d1 | 30s | REMEMBER | skills: PHY.SC.BANDS | diag
+stem: To make an n-type semiconductor, pure silicon is doped with
+*A: phosphorus
+B: boron :: Boron is trivalent and makes p-type. :: PHY.SC.M.DOPANT
+C: aluminium :: Aluminium is trivalent: p-type. :: PHY.SC.M.DOPANT
+D: indium :: Indium is trivalent: p-type. :: PHY.SC.M.DOPANT
+hint: n-type needs an extra electron per impurity atom.
+solution: Phosphorus (group 15) donates an electron.
+
+--- Q sc-002 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.SC.BANDS | diag
+stem: An n-type semiconductor is, overall,
+*A: electrically neutral
+B: negatively charged :: Each donor that gives up an electron becomes a positive ion; the charges balance. :: PHY.SC.M.DOPANT
+C: positively charged :: The free electrons balance the donor ions. :: PHY.SC.M.DOPANT
+D: charged depending on temperature :: It stays neutral at any temperature. :: PHY.SC.M.DOPANT
+hint: Doping adds neutral atoms.
+solution: Neutral atoms are added, so the crystal stays neutral.
+
+--- Q sc-003 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.SC.BANDS
+stem: As the temperature of a pure semiconductor rises, its resistance
+*A: decreases
+B: increases :: That is how metals behave.
+C: stays the same :: More carriers are freed as it warms.
+D: becomes zero :: It falls, but does not vanish.
+hint: Heat frees more electron–hole pairs.
+solution: More carriers mean lower resistance.
+
+--- Q sc-004 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.SC.DIODE | diag
+stem: A p–n junction diode is forward biased when
+*A: its p side is connected to the positive terminal
+B: its n side is connected to the positive terminal :: That is reverse bias. :: PHY.SC.M.BIAS
+C: both sides are connected to the positive terminal :: A diode needs one terminal on each side. :: PHY.SC.M.BIAS
+D: no battery is connected :: Bias needs an applied voltage. :: PHY.SC.M.BIAS
+hint: Forward bias pushes holes from p towards n.
+solution: p to +, n to −: the barrier is lowered.
+
+--- Q sc-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.SC.DIODE | diag
+stem: When a p–n junction is reverse biased, its depletion layer
+*A: widens and only a tiny current flows
+B: narrows and a large current flows :: That is forward bias. :: PHY.SC.M.BIAS
+C: disappears :: Reverse bias makes it wider. :: PHY.SC.M.BIAS
+D: stays the same :: The applied voltage changes its width. :: PHY.SC.M.BIAS
+hint: The applied field adds to the barrier.
+solution: The barrier rises and the layer widens; only a small minority-carrier current flows.
+
+--- Q sc-006 | SINGLE | d1 | 30s | APPLY | skills: PHY.SC.DIODE | diag
+stem: A full-wave rectifier works from the 50 Hz mains. The ripple frequency of its output is
+*A: 100 Hz
+B: 50 Hz :: That is a half-wave rectifier. :: PHY.SC.M.BIAS
+C: 25 Hz :: Rectifying cannot lower the frequency. :: PHY.SC.M.BIAS
+D: 0 Hz :: Without a filter the output still pulses. :: PHY.SC.M.BIAS
+hint: Both halves of each cycle give a pulse.
+solution: Two pulses per cycle: 2 × 50 = 100 Hz.
+calc: 2*50 = 100
+
+--- Q sc-007 | SINGLE | d1 | 30s | REMEMBER | skills: PHY.SC.DIODE
+stem: A Zener diode is mainly used as a
+*A: voltage regulator
+B: rectifier :: Ordinary diodes rectify; a Zener works in breakdown. :: PHY.SC.M.BIAS
+C: light source :: That is an LED. :: PHY.SC.M.BIAS
+D: amplifier :: Amplifiers use transistors. :: PHY.SC.M.BIAS
+hint: It works in reverse breakdown.
+solution: In breakdown its voltage stays nearly constant over a wide range of current.
+
+--- Q sc-008 | SINGLE | d1 | 30s | APPLY | skills: PHY.SC.GATES | diag
+stem: Inputs A = 1 and B = 0 are given to a NOR gate. The output is
+*A: 0
+B: 1 :: OR gives 1, and the NOT inverts it to 0. :: PHY.SC.M.GATE_TABLE
+C: it depends on the previous output :: Gates have no memory. :: PHY.SC.M.GATE_TABLE
+D: undefined :: Every input combination has a defined output. :: PHY.SC.M.GATE_TABLE
+hint: NOR = NOT(A OR B).
+solution: A OR B = 1, so NOR = 0.
+
+--- Q sc-009 | SINGLE | d2 | 40s | APPLY | skills: PHY.SC.GATES | diag
+stem: The output of a gate is 0 only when both its inputs are 1. The gate is
+*A: NAND
+B: NOR :: NOR is 1 only when both inputs are 0. :: PHY.SC.M.GATE_TABLE
+C: AND :: AND is 1 only when both inputs are 1. :: PHY.SC.M.GATE_TABLE
+D: XOR :: XOR is 0 for both 0,0 and 1,1. :: PHY.SC.M.GATE_TABLE
+hint: Write each truth table.
+solution: NAND: 1, 1, 1, 0.
+
+--- Q sc-010 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.SC.GATES
+stem: A NAND gate with its two inputs joined together behaves as
+*A: a NOT gate
+B: an AND gate :: With A = B, NAND gives NOT A. :: PHY.SC.M.GATE_TABLE
+C: an OR gate :: NAND(A, A) = NOT A. :: PHY.SC.M.GATE_TABLE
+D: a NOR gate :: It inverts a single input. :: PHY.SC.M.GATE_TABLE
+hint: Try A = 0 and A = 1.
+solution: NAND(0, 0) = 1 and NAND(1, 1) = 0: a NOT gate.

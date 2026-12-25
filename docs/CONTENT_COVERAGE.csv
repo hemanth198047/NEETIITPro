@@ -1,26 +1,26 @@
 profile,node_id,subject,level,title,syllabus_verification,language,lesson_ids,worked_examples,figures,questions,content_status,human_reviewed_items,other_languages
-JEE_ADVANCED-2026,JA26-PHY-U01-C01,PHYSICS,CHAPTER,"Units, dimensions and errors",EXTRACTED_PENDING_REVIEW,en,notes-phy-measure;learn-phy-mfp,11,0,36,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_ADVANCED-2026,JA26-PHY-U01-C02,PHYSICS,CHAPTER,Experiments,EXTRACTED_PENDING_REVIEW,en,notes-phy-experiments,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U01-C01,PHYSICS,CHAPTER,"Units, dimensions and errors",EXTRACTED_PENDING_REVIEW,en,learn-phy-measurement;notes-phy-measure;learn-phy-mfp,14,0,45,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U01-C02,PHYSICS,CHAPTER,Experiments,EXTRACTED_PENDING_REVIEW,en,learn-phy-experiments;notes-phy-experiments,1,0,6,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-PHY-U02-C01,PHYSICS,CHAPTER,Kinematics,EXTRACTED_PENDING_REVIEW,en,learn-phy-kinematics;notes-phy-kinematics;lesson-phy-projectile,13,2,50,AI_DRAFT_REVIEW_PENDING+DEMO_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-PHY-U02-C02,PHYSICS,CHAPTER,Laws of motion,EXTRACTED_PENDING_REVIEW,en,learn-phy-laws-motion;notes-phy-laws-motion,9,0,36,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-PHY-U02-C03,PHYSICS,CHAPTER,"Work, energy and collisions",EXTRACTED_PENDING_REVIEW,en,learn-phy-work-energy;notes-phy-work-energy,7,0,24,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-PHY-U02-C04,PHYSICS,CHAPTER,Rigid body dynamics,EXTRACTED_PENDING_REVIEW,en,learn-phy-rotation;notes-phy-rotation,6,0,22,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-PHY-U02-C05,PHYSICS,CHAPTER,Gravitation,EXTRACTED_PENDING_REVIEW,en,learn-phy-gravitation;notes-phy-gravitation,5,0,20,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_ADVANCED-2026,JA26-PHY-U02-C06,PHYSICS,CHAPTER,Oscillations,EXTRACTED_PENDING_REVIEW,en,notes-phy-osc-waves,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_ADVANCED-2026,JA26-PHY-U02-C07,PHYSICS,CHAPTER,Fluids and elasticity,EXTRACTED_PENDING_REVIEW,en,notes-phy-solids-liquids,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_ADVANCED-2026,JA26-PHY-U02-C08,PHYSICS,CHAPTER,Waves,EXTRACTED_PENDING_REVIEW,en,notes-phy-osc-waves,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_ADVANCED-2026,JA26-PHY-U03-C01,PHYSICS,CHAPTER,Heat and heat transfer,EXTRACTED_PENDING_REVIEW,en,notes-phy-solids-liquids,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_ADVANCED-2026,JA26-PHY-U03-C02,PHYSICS,CHAPTER,Kinetic theory of gases,EXTRACTED_PENDING_REVIEW,en,notes-phy-ktg,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_ADVANCED-2026,JA26-PHY-U03-C03,PHYSICS,CHAPTER,Thermodynamics,EXTRACTED_PENDING_REVIEW,en,notes-phy-thermodynamics,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U02-C06,PHYSICS,CHAPTER,Oscillations,EXTRACTED_PENDING_REVIEW,en,learn-phy-osc-waves;notes-phy-osc-waves,5,0,15,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U02-C07,PHYSICS,CHAPTER,Fluids and elasticity,EXTRACTED_PENDING_REVIEW,en,learn-phy-solids-liquids;notes-phy-solids-liquids,4,0,16,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U02-C08,PHYSICS,CHAPTER,Waves,EXTRACTED_PENDING_REVIEW,en,learn-phy-osc-waves;notes-phy-osc-waves,5,0,15,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U03-C01,PHYSICS,CHAPTER,Heat and heat transfer,EXTRACTED_PENDING_REVIEW,en,learn-phy-solids-liquids;notes-phy-solids-liquids,4,0,16,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U03-C02,PHYSICS,CHAPTER,Kinetic theory of gases,EXTRACTED_PENDING_REVIEW,en,learn-phy-ktg;notes-phy-ktg,2,0,8,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U03-C03,PHYSICS,CHAPTER,Thermodynamics,EXTRACTED_PENDING_REVIEW,en,learn-phy-thermodynamics;notes-phy-thermodynamics,3,0,11,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-PHY-U04-C01,PHYSICS,CHAPTER,Electrostatics,EXTRACTED_PENDING_REVIEW,en,learn-phy-electrostatics;notes-phy-electrostatics,5,0,24,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-PHY-U04-C02,PHYSICS,CHAPTER,Capacitance,EXTRACTED_PENDING_REVIEW,en,learn-phy-electrostatics;notes-phy-electrostatics,5,0,24,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-PHY-U04-C03,PHYSICS,CHAPTER,Current electricity,EXTRACTED_PENDING_REVIEW,en,learn-phy-current;notes-phy-current,6,0,21,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_ADVANCED-2026,JA26-PHY-U04-C04,PHYSICS,CHAPTER,Magnetic effects of current,EXTRACTED_PENDING_REVIEW,en,notes-phy-magnetic,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_ADVANCED-2026,JA26-PHY-U04-C05,PHYSICS,CHAPTER,Electromagnetic induction and circuits,EXTRACTED_PENDING_REVIEW,en,notes-phy-emi-ac,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_ADVANCED-2026,JA26-PHY-U05-C01,PHYSICS,CHAPTER,Electromagnetic waves,EXTRACTED_PENDING_REVIEW,en,notes-phy-em-waves,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_ADVANCED-2026,JA26-PHY-U06-C01,PHYSICS,CHAPTER,Ray and wave optics,EXTRACTED_PENDING_REVIEW,en,notes-phy-optics,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_ADVANCED-2026,JA26-PHY-U07-C01,PHYSICS,CHAPTER,Photoelectric effect and matter waves,EXTRACTED_PENDING_REVIEW,en,notes-phy-dual,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_ADVANCED-2026,JA26-PHY-U07-C02,PHYSICS,CHAPTER,"Atoms, X-rays and nuclei",EXTRACTED_PENDING_REVIEW,en,notes-phy-atoms-nuclei,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U04-C04,PHYSICS,CHAPTER,Magnetic effects of current,EXTRACTED_PENDING_REVIEW,en,learn-phy-magnetism;notes-phy-magnetic,4,0,20,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U04-C05,PHYSICS,CHAPTER,Electromagnetic induction and circuits,EXTRACTED_PENDING_REVIEW,en,learn-phy-emi-ac;notes-phy-emi-ac,5,0,21,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U05-C01,PHYSICS,CHAPTER,Electromagnetic waves,EXTRACTED_PENDING_REVIEW,en,learn-phy-em-waves;notes-phy-em-waves,1,0,6,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U06-C01,PHYSICS,CHAPTER,Ray and wave optics,EXTRACTED_PENDING_REVIEW,en,learn-phy-optics;notes-phy-optics,6,0,21,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U07-C01,PHYSICS,CHAPTER,Photoelectric effect and matter waves,EXTRACTED_PENDING_REVIEW,en,learn-phy-dual;notes-phy-dual,3,0,11,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_ADVANCED-2026,JA26-PHY-U07-C02,PHYSICS,CHAPTER,"Atoms, X-rays and nuclei",EXTRACTED_PENDING_REVIEW,en,learn-phy-atoms-nuclei;notes-phy-atoms-nuclei,3,0,14,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-CHE-U01-C01,CHEMISTRY,CHAPTER,General topics,EXTRACTED_PENDING_REVIEW,en,notes-che-basic;lesson-chem-mole,3,2,10,AI_DRAFT_REVIEW_PENDING+DEMO_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-CHE-U01-C02,CHEMISTRY,CHAPTER,States of Matter: Gases and Liquids,EXTRACTED_PENDING_REVIEW,en,notes-che-gases,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-CHE-U01-C03,CHEMISTRY,CHAPTER,Atomic structure,EXTRACTED_PENDING_REVIEW,en,notes-che-atomic,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
@@ -72,26 +72,26 @@ JEE_ADVANCED-2026,JA26-MAT-U07,MATHEMATICS,UNIT,Unit 7: Differential Calculus,EX
 JEE_ADVANCED-2026,JA26-MAT-U08-C01,MATHEMATICS,CHAPTER,Integration and its applications,EXTRACTED_PENDING_REVIEW,en,notes-mat-integrals,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-MAT-U08-C02,MATHEMATICS,CHAPTER,Differential equations,EXTRACTED_PENDING_REVIEW,en,notes-mat-diff-eq,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_ADVANCED-2026,JA26-MAT-U09,MATHEMATICS,UNIT,Unit 9: Vectors,EXTRACTED_PENDING_REVIEW,en,notes-mat-vectors,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U01,PHYSICS,UNIT,Unit 1: Units and Measurements,EXTRACTED_PENDING_REVIEW,en,notes-phy-measure;learn-phy-mfp,11,0,36,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U01,PHYSICS,UNIT,Unit 1: Units and Measurements,EXTRACTED_PENDING_REVIEW,en,learn-phy-measurement;notes-phy-measure;learn-phy-mfp,14,0,45,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-PHY-U02,PHYSICS,UNIT,Unit 2: Kinematics,EXTRACTED_PENDING_REVIEW,en,learn-phy-kinematics;notes-phy-kinematics;lesson-phy-projectile,13,2,50,AI_DRAFT_REVIEW_PENDING+DEMO_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-PHY-U03,PHYSICS,UNIT,Unit 3: Laws of Motion,EXTRACTED_PENDING_REVIEW,en,learn-phy-laws-motion;notes-phy-laws-motion,9,0,36,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-PHY-U04,PHYSICS,UNIT,"Unit 4: Work, Energy and Power",EXTRACTED_PENDING_REVIEW,en,learn-phy-work-energy;notes-phy-work-energy,7,0,24,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-PHY-U05,PHYSICS,UNIT,Unit 5: Rotational Motion,EXTRACTED_PENDING_REVIEW,en,learn-phy-rotation;notes-phy-rotation,6,0,22,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-PHY-U06,PHYSICS,UNIT,Unit 6: Gravitation,EXTRACTED_PENDING_REVIEW,en,learn-phy-gravitation;notes-phy-gravitation,5,0,20,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U07,PHYSICS,UNIT,Unit 7: Properties of Solids and Liquids,EXTRACTED_PENDING_REVIEW,en,notes-phy-solids-liquids,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U08,PHYSICS,UNIT,Unit 8: Thermodynamics,EXTRACTED_PENDING_REVIEW,en,notes-phy-thermodynamics,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U09,PHYSICS,UNIT,Unit 9: Kinetic Theory of Gases,EXTRACTED_PENDING_REVIEW,en,notes-phy-ktg,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U10,PHYSICS,UNIT,Unit 10: Oscillations and Waves,EXTRACTED_PENDING_REVIEW,en,notes-phy-osc-waves,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U07,PHYSICS,UNIT,Unit 7: Properties of Solids and Liquids,EXTRACTED_PENDING_REVIEW,en,learn-phy-solids-liquids;notes-phy-solids-liquids,4,0,16,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U08,PHYSICS,UNIT,Unit 8: Thermodynamics,EXTRACTED_PENDING_REVIEW,en,learn-phy-thermodynamics;notes-phy-thermodynamics,3,0,11,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U09,PHYSICS,UNIT,Unit 9: Kinetic Theory of Gases,EXTRACTED_PENDING_REVIEW,en,learn-phy-ktg;notes-phy-ktg,2,0,8,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U10,PHYSICS,UNIT,Unit 10: Oscillations and Waves,EXTRACTED_PENDING_REVIEW,en,learn-phy-osc-waves;notes-phy-osc-waves,5,0,15,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-PHY-U11,PHYSICS,UNIT,Unit 11: Electrostatics,EXTRACTED_PENDING_REVIEW,en,learn-phy-electrostatics;notes-phy-electrostatics,5,0,24,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-PHY-U12,PHYSICS,UNIT,Unit 12: Current Electricity,EXTRACTED_PENDING_REVIEW,en,learn-phy-current;notes-phy-current,6,0,21,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U13,PHYSICS,UNIT,Unit 13: Magnetic Effects of Current and Magnetism,EXTRACTED_PENDING_REVIEW,en,notes-phy-magnetic,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U14,PHYSICS,UNIT,Unit 14: Electromagnetic Induction and Alternating Currents,EXTRACTED_PENDING_REVIEW,en,notes-phy-emi-ac,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U15,PHYSICS,UNIT,Unit 15: Electromagnetic Waves,EXTRACTED_PENDING_REVIEW,en,notes-phy-em-waves,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U16,PHYSICS,UNIT,Unit 16: Optics,EXTRACTED_PENDING_REVIEW,en,notes-phy-optics,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U17,PHYSICS,UNIT,Unit 17: Dual Nature of Matter and Radiation,EXTRACTED_PENDING_REVIEW,en,notes-phy-dual,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U18,PHYSICS,UNIT,Unit 18: Atoms and Nuclei,EXTRACTED_PENDING_REVIEW,en,notes-phy-atoms-nuclei,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U19,PHYSICS,UNIT,Unit 19: Electronic Devices,EXTRACTED_PENDING_REVIEW,en,notes-phy-electronics,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-JEE_MAIN_P1-2026,JM26-PHY-U20,PHYSICS,UNIT,Unit 20: Experimental Skills,EXTRACTED_PENDING_REVIEW,en,notes-phy-experiments,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U13,PHYSICS,UNIT,Unit 13: Magnetic Effects of Current and Magnetism,EXTRACTED_PENDING_REVIEW,en,learn-phy-magnetism;notes-phy-magnetic,4,0,20,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U14,PHYSICS,UNIT,Unit 14: Electromagnetic Induction and Alternating Currents,EXTRACTED_PENDING_REVIEW,en,learn-phy-emi-ac;notes-phy-emi-ac,5,0,21,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U15,PHYSICS,UNIT,Unit 15: Electromagnetic Waves,EXTRACTED_PENDING_REVIEW,en,learn-phy-em-waves;notes-phy-em-waves,1,0,6,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U16,PHYSICS,UNIT,Unit 16: Optics,EXTRACTED_PENDING_REVIEW,en,learn-phy-optics;notes-phy-optics,6,0,21,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U17,PHYSICS,UNIT,Unit 17: Dual Nature of Matter and Radiation,EXTRACTED_PENDING_REVIEW,en,learn-phy-dual;notes-phy-dual,3,0,11,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U18,PHYSICS,UNIT,Unit 18: Atoms and Nuclei,EXTRACTED_PENDING_REVIEW,en,learn-phy-atoms-nuclei;notes-phy-atoms-nuclei,3,0,14,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U19,PHYSICS,UNIT,Unit 19: Electronic Devices,EXTRACTED_PENDING_REVIEW,en,learn-phy-electronics;notes-phy-electronics,1,0,10,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+JEE_MAIN_P1-2026,JM26-PHY-U20,PHYSICS,UNIT,Unit 20: Experimental Skills,EXTRACTED_PENDING_REVIEW,en,learn-phy-experiments;notes-phy-experiments,1,0,6,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-CHE-U01,CHEMISTRY,UNIT,Unit 1: Some Basic Concepts in Chemistry,EXTRACTED_PENDING_REVIEW,en,notes-che-basic;lesson-chem-mole,3,2,10,AI_DRAFT_REVIEW_PENDING+DEMO_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-CHE-U02,CHEMISTRY,UNIT,Unit 2: Atomic Structure,EXTRACTED_PENDING_REVIEW,en,notes-che-atomic,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-CHE-U03,CHEMISTRY,UNIT,Unit 3: Chemical Bonding and Molecular Structure,EXTRACTED_PENDING_REVIEW,en,notes-che-bonding,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
@@ -126,26 +126,26 @@ JEE_MAIN_P1-2026,JM26-MAT-U11,MATHEMATICS,UNIT,Unit 11: Three Dimensional Geomet
 JEE_MAIN_P1-2026,JM26-MAT-U12,MATHEMATICS,UNIT,Unit 12: Vector Algebra,EXTRACTED_PENDING_REVIEW,en,notes-mat-vectors,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-MAT-U13,MATHEMATICS,UNIT,Unit 13: Statistics and Probability,EXTRACTED_PENDING_REVIEW,en,notes-mat-stats-prob,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 JEE_MAIN_P1-2026,JM26-MAT-U14,MATHEMATICS,UNIT,Unit 14: Trigonometry,EXTRACTED_PENDING_REVIEW,en,notes-mat-trigonometry,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U01,PHYSICS,UNIT,Unit 1: Physics and Measurement,EXTRACTED_PENDING_REVIEW,en,notes-phy-measure;learn-phy-mfp,11,0,36,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U01,PHYSICS,UNIT,Unit 1: Physics and Measurement,EXTRACTED_PENDING_REVIEW,en,learn-phy-measurement;notes-phy-measure;learn-phy-mfp,14,0,45,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 NEET_UG-2026,NU26-PHY-U02,PHYSICS,UNIT,Unit 2: Kinematics,EXTRACTED_PENDING_REVIEW,en,learn-phy-kinematics;notes-phy-kinematics;lesson-phy-projectile,13,2,50,AI_DRAFT_REVIEW_PENDING+DEMO_REVIEW_PENDING,0,hi/te: not started
 NEET_UG-2026,NU26-PHY-U03,PHYSICS,UNIT,Unit 3: Laws of Motion,EXTRACTED_PENDING_REVIEW,en,learn-phy-laws-motion;notes-phy-laws-motion,9,0,36,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 NEET_UG-2026,NU26-PHY-U04,PHYSICS,UNIT,"Unit 4: Work, Energy and Power",EXTRACTED_PENDING_REVIEW,en,learn-phy-work-energy;notes-phy-work-energy,7,0,24,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 NEET_UG-2026,NU26-PHY-U05,PHYSICS,UNIT,Unit 5: Rotational Motion,EXTRACTED_PENDING_REVIEW,en,learn-phy-rotation;notes-phy-rotation,6,0,22,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 NEET_UG-2026,NU26-PHY-U06,PHYSICS,UNIT,Unit 6: Gravitation,EXTRACTED_PENDING_REVIEW,en,learn-phy-gravitation;notes-phy-gravitation,5,0,20,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U07,PHYSICS,UNIT,Unit 7: Properties of Solids and Liquids,EXTRACTED_PENDING_REVIEW,en,notes-phy-solids-liquids,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U08,PHYSICS,UNIT,Unit 8: Thermodynamics,EXTRACTED_PENDING_REVIEW,en,notes-phy-thermodynamics,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U09,PHYSICS,UNIT,Unit 9: Kinetic Theory of Gases,EXTRACTED_PENDING_REVIEW,en,notes-phy-ktg,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U10,PHYSICS,UNIT,Unit 10: Oscillations and Waves,EXTRACTED_PENDING_REVIEW,en,notes-phy-osc-waves,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U07,PHYSICS,UNIT,Unit 7: Properties of Solids and Liquids,EXTRACTED_PENDING_REVIEW,en,learn-phy-solids-liquids;notes-phy-solids-liquids,4,0,16,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U08,PHYSICS,UNIT,Unit 8: Thermodynamics,EXTRACTED_PENDING_REVIEW,en,learn-phy-thermodynamics;notes-phy-thermodynamics,3,0,11,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U09,PHYSICS,UNIT,Unit 9: Kinetic Theory of Gases,EXTRACTED_PENDING_REVIEW,en,learn-phy-ktg;notes-phy-ktg,2,0,8,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U10,PHYSICS,UNIT,Unit 10: Oscillations and Waves,EXTRACTED_PENDING_REVIEW,en,learn-phy-osc-waves;notes-phy-osc-waves,5,0,15,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 NEET_UG-2026,NU26-PHY-U11,PHYSICS,UNIT,Unit 11: Electrostatics,EXTRACTED_PENDING_REVIEW,en,learn-phy-electrostatics;notes-phy-electrostatics,5,0,24,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 NEET_UG-2026,NU26-PHY-U12,PHYSICS,UNIT,Unit 12: Current Electricity,EXTRACTED_PENDING_REVIEW,en,learn-phy-current;notes-phy-current,6,0,21,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U13,PHYSICS,UNIT,Unit 13: Magnetic Effects of Current and Magnetism,EXTRACTED_PENDING_REVIEW,en,notes-phy-magnetic,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U14,PHYSICS,UNIT,Unit 14: Electromagnetic Induction and Alternating Currents,EXTRACTED_PENDING_REVIEW,en,notes-phy-emi-ac,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U15,PHYSICS,UNIT,Unit 15: Electromagnetic Waves,EXTRACTED_PENDING_REVIEW,en,notes-phy-em-waves,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U16,PHYSICS,UNIT,Unit 16: Optics,EXTRACTED_PENDING_REVIEW,en,notes-phy-optics,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U17,PHYSICS,UNIT,Unit 17: Dual Nature of Matter and Radiation,EXTRACTED_PENDING_REVIEW,en,notes-phy-dual,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U18,PHYSICS,UNIT,Unit 18: Atoms and Nuclei,EXTRACTED_PENDING_REVIEW,en,notes-phy-atoms-nuclei,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U19,PHYSICS,UNIT,Unit 19: Electronic Devices,EXTRACTED_PENDING_REVIEW,en,notes-phy-electronics,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
-NEET_UG-2026,NU26-PHY-U20,PHYSICS,UNIT,Unit 20: Experimental Skills,EXTRACTED_PENDING_REVIEW,en,notes-phy-experiments,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U13,PHYSICS,UNIT,Unit 13: Magnetic Effects of Current and Magnetism,EXTRACTED_PENDING_REVIEW,en,learn-phy-magnetism;notes-phy-magnetic,4,0,20,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U14,PHYSICS,UNIT,Unit 14: Electromagnetic Induction and Alternating Currents,EXTRACTED_PENDING_REVIEW,en,learn-phy-emi-ac;notes-phy-emi-ac,5,0,21,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U15,PHYSICS,UNIT,Unit 15: Electromagnetic Waves,EXTRACTED_PENDING_REVIEW,en,learn-phy-em-waves;notes-phy-em-waves,1,0,6,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U16,PHYSICS,UNIT,Unit 16: Optics,EXTRACTED_PENDING_REVIEW,en,learn-phy-optics;notes-phy-optics,6,0,21,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U17,PHYSICS,UNIT,Unit 17: Dual Nature of Matter and Radiation,EXTRACTED_PENDING_REVIEW,en,learn-phy-dual;notes-phy-dual,3,0,11,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U18,PHYSICS,UNIT,Unit 18: Atoms and Nuclei,EXTRACTED_PENDING_REVIEW,en,learn-phy-atoms-nuclei;notes-phy-atoms-nuclei,3,0,14,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U19,PHYSICS,UNIT,Unit 19: Electronic Devices,EXTRACTED_PENDING_REVIEW,en,learn-phy-electronics;notes-phy-electronics,1,0,10,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
+NEET_UG-2026,NU26-PHY-U20,PHYSICS,UNIT,Unit 20: Experimental Skills,EXTRACTED_PENDING_REVIEW,en,learn-phy-experiments;notes-phy-experiments,1,0,6,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 NEET_UG-2026,NU26-CHE-U01,CHEMISTRY,UNIT,Unit 1: Some Basic Concepts in Chemistry,EXTRACTED_PENDING_REVIEW,en,notes-che-basic;lesson-chem-mole,3,2,10,AI_DRAFT_REVIEW_PENDING+DEMO_REVIEW_PENDING,0,hi/te: not started
 NEET_UG-2026,NU26-CHE-U02,CHEMISTRY,UNIT,Unit 2: Atomic Structure,EXTRACTED_PENDING_REVIEW,en,notes-che-atomic,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started
 NEET_UG-2026,NU26-CHE-U03,CHEMISTRY,UNIT,Unit 3: Chemical Bonding and Molecular Structure,EXTRACTED_PENDING_REVIEW,en,notes-che-bonding,0,0,0,AI_DRAFT_REVIEW_PENDING,0,hi/te: not started

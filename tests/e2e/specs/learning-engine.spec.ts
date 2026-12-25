@@ -61,6 +61,9 @@ test("a wrong practice answer gets a one-tap cause and shows up in the mistake j
   await page.getByRole("radio", { name: /100 km\/h/ }).check();
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page.getByText("Why did this go wrong?")).toBeVisible();
+  // the misconception behind that option is named, with the idea and a link to the exact section
+  await expect(page.getByText("You may be thinking:")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Re-learn this part" })).toHaveAttribute("href", /\/lessons\/learn-phy-kinematics#/);
   await page.getByLabel("Note for yourself (optional)").fill("added instead of subtracting");
   await page.getByRole("button", { name: "Believed something wrong" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Saved to your journal" })).toBeVisible();
@@ -71,4 +74,13 @@ test("a wrong practice answer gets a one-tap cause and shows up in the mistake j
   await page.getByRole("link", { name: /Redo my mistakes/ }).click();
   await expect(page.getByRole("heading", { name: "Redo my mistakes" })).toBeVisible();
   await expect(page.locator("#qstem")).toBeVisible();
+});
+
+test("growth shows then-and-now from her own answers", async ({ page }) => {
+  await signIn(page, newStudent("growthui"));
+  await page.getByRole("link", { name: "My growth" }).click();
+  await expect(page.getByRole("heading", { name: "My growth", level: 1 })).toBeVisible();
+  await expect(page.getByText(/Too few answers yet to show growth/)).toBeVisible();
+  await expect(page.getByRole("list", { name: "The last eight weeks" }).getByRole("listitem")).toHaveCount(8);
+  await axe(page);
 });

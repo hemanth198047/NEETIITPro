@@ -1,0 +1,653 @@
+{
+ "lesson": {
+  "id": "learn-phy-dual",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.DUAL",
+  "title": "Dual nature: light as particles, matter as waves",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "The surprise",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Light, which interferes and diffracts like a wave, also arrives in lumps called photons. And electrons, which we picture as tiny balls, also diffract like waves. This chapter is short and high-scoring because it rests on three formulas: E = hν for a photon, Einstein's photoelectric equation, and λ = h/p for any particle."
+      },
+      {
+       "type": "analogy",
+       "text": "Rain falling on a roof sounds like a smooth hiss from far away, but up close it is separate drops. Light is the same: smooth as a wave in big amounts, separate photons when it gives up its energy."
+      }
+     ]
+    },
+    {
+     "id": "photon",
+     "title": "Photons",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A photon of frequency ν has energy E = hν = hc/λ and momentum p = h/λ, with h = 6.63 × 10⁻³⁴ J s. In electron-volts, a quick formula is E(eV) ≈ 1240/λ(nm). Brighter light of the same colour means more photons per second, not more energetic photons."
+      },
+      {
+       "type": "equation",
+       "latex": "E = h\\nu = \\dfrac{hc}{\\lambda},\\qquad p = \\dfrac h\\lambda,\\qquad E(\\text{eV}) \\approx \\dfrac{1240}{\\lambda(\\text{nm})}",
+       "plain": "photon energy and momentum"
+      },
+      {
+       "type": "example",
+       "title": "Photon energy",
+       "problem": "Find the energy of a photon of wavelength 620 nm, in eV.",
+       "steps": [
+        "E = 1240/620."
+       ],
+       "answer": "2 eV"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Mixing joules and electron-volts in one equation.",
+       "fix": "Convert with 1 eV = 1.6 × 10⁻¹⁹ J before combining."
+      },
+      {
+       "type": "check",
+       "prompt": "Which carries more energy per photon, red or blue light?",
+       "answer": "Blue: shorter wavelength, higher frequency."
+      }
+     ]
+    },
+    {
+     "id": "photoelectric",
+     "title": "The photoelectric effect",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Light falling on a metal can eject electrons, but only if its frequency is above a threshold ν₀ set by the work function φ = hν₀. Einstein's equation: K_max = hν − φ. The stopping potential V₀ satisfies eV₀ = K_max. Four facts the wave picture could not explain: there is a threshold frequency; K_max depends on frequency, not intensity; the current is proportional to intensity; emission is instant."
+      },
+      {
+       "type": "equation",
+       "latex": "K_{\\max} = h\\nu - \\phi,\\qquad eV_0 = K_{\\max},\\qquad \\phi = h\\nu_0",
+       "plain": "Einstein's photoelectric equation"
+      },
+      {
+       "type": "example",
+       "title": "Stopping potential",
+       "problem": "Light of photon energy 5 eV falls on a metal of work function 2 eV. Find the maximum kinetic energy and the stopping potential.",
+       "steps": [
+        "K_max = 5 − 2 = 3 eV.",
+        "eV₀ = 3 eV, so V₀ = 3 V."
+       ],
+       "answer": "3 eV; 3 V"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking brighter light gives faster electrons.",
+       "fix": "Intensity raises the number of electrons (the current), not their maximum energy."
+      },
+      {
+       "type": "check",
+       "prompt": "A graph of stopping potential against frequency is a straight line. What is its slope?",
+       "answer": "h/e, the same for every metal."
+      }
+     ]
+    },
+    {
+     "id": "debroglie",
+     "title": "Matter waves",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Every moving particle has a de Broglie wavelength λ = h/p = h/mv = h/√(2mK). For an electron accelerated through V volts, λ ≈ 1.227/√V nm. This is why electron microscopes can see far smaller things than light microscopes."
+      },
+      {
+       "type": "equation",
+       "latex": "\\lambda = \\dfrac hp = \\dfrac{h}{\\sqrt{2mK}},\\qquad \\lambda_e \\approx \\dfrac{1.227}{\\sqrt V}\\ \\text{nm}",
+       "plain": "de Broglie wavelength"
+      },
+      {
+       "type": "example",
+       "title": "Electron wavelength",
+       "problem": "An electron is accelerated through 100 V. Find its de Broglie wavelength.",
+       "steps": [
+        "λ ≈ 1.227/√100 nm."
+       ],
+       "answer": "about 0.123 nm"
+      },
+      {
+       "type": "check",
+       "prompt": "A proton and an electron have the same kinetic energy. Which has the shorter de Broglie wavelength?",
+       "answer": "The proton: λ = h/√(2mK) and its mass is larger."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Photon energy",
+     "back": "E = hν = hc/λ"
+    },
+    {
+     "front": "Quick photon energy",
+     "back": "E(eV) ≈ 1240/λ(nm)"
+    },
+    {
+     "front": "Einstein's equation",
+     "back": "K_max = hν − φ"
+    },
+    {
+     "front": "Stopping potential",
+     "back": "eV₀ = K_max"
+    },
+    {
+     "front": "Intensity controls",
+     "back": "the photocurrent, not K_max"
+    },
+    {
+     "front": "Slope of V₀ against ν",
+     "back": "h/e"
+    },
+    {
+     "front": "de Broglie",
+     "back": "λ = h/p = h/√(2mK)"
+    },
+    {
+     "front": "Electron through V volts",
+     "back": "λ ≈ 1.227/√V nm"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "dual-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The energy of a photon of wavelength 620 nm is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 eV"
+    },
+    {
+     "id": "B",
+     "text": "0.5 eV",
+     "whyWrong": "Use E = 1240/λ, not λ/1240.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "3.2 × 10⁻¹⁹ eV",
+     "whyWrong": "That number is the energy in joules, not eV.",
+     "misconception": "PHY.DUAL.M.EV_JOULE"
+    },
+    {
+     "id": "D",
+     "text": "20 eV",
+     "whyWrong": "1240/620 = 2.",
+     "misconception": "PHY.MFP.M.POWER10"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "E(eV) ≈ 1240/λ(nm)."
+   ],
+   "solution": "E = 1240/620 = 2 eV (= 3.2 × 10⁻¹⁹ J).",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.DUAL.PHOTON"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "dual-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The intensity of light falling on a photo-sensitive metal is doubled, keeping the frequency fixed (above the threshold). The maximum kinetic energy of the photoelectrons",
+   "options": [
+    {
+     "id": "A",
+     "text": "stays the same"
+    },
+    {
+     "id": "B",
+     "text": "doubles",
+     "whyWrong": "Intensity changes the number of photons, not the energy of each.",
+     "misconception": "PHY.DUAL.M.INTENSITY_KE"
+    },
+    {
+     "id": "C",
+     "text": "halves",
+     "whyWrong": "Energy per photon is unchanged.",
+     "misconception": "PHY.DUAL.M.INTENSITY_KE"
+    },
+    {
+     "id": "D",
+     "text": "becomes four times",
+     "whyWrong": "K_max = hν − φ has no intensity in it.",
+     "misconception": "PHY.DUAL.M.INTENSITY_KE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "K_max = hν − φ."
+   ],
+   "solution": "Only the photocurrent doubles; K_max depends on frequency alone.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.DUAL.PEE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "dual-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Light below the threshold frequency falls on a metal. If its intensity is made very large,",
+   "options": [
+    {
+     "id": "A",
+     "text": "no electrons are emitted"
+    },
+    {
+     "id": "B",
+     "text": "electrons are emitted after a delay",
+     "whyWrong": "No single photon has enough energy, however long you wait.",
+     "misconception": "PHY.DUAL.M.BELOW_THRESHOLD"
+    },
+    {
+     "id": "C",
+     "text": "a few slow electrons are emitted",
+     "whyWrong": "Below threshold no photon can free an electron.",
+     "misconception": "PHY.DUAL.M.BELOW_THRESHOLD"
+    },
+    {
+     "id": "D",
+     "text": "electrons are emitted with large kinetic energy",
+     "whyWrong": "Intensity never raises K_max.",
+     "misconception": "PHY.DUAL.M.INTENSITY_KE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "One photon, one electron."
+   ],
+   "solution": "Each electron must absorb one photon with hν ≥ φ; below ν₀ none can.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.DUAL.PEE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "dual-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Photons of energy 5 eV fall on a metal of work function 2 eV. The stopping potential is",
+   "options": [
+    {
+     "id": "A",
+     "text": "3 V"
+    },
+    {
+     "id": "B",
+     "text": "7 V",
+     "whyWrong": "Subtract the work function: K_max = hν − φ.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "2.5 V",
+     "whyWrong": "K_max = 5 − 2, not 5/2.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "5 V",
+     "whyWrong": "Some energy goes to freeing the electron.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "eV₀ = hν − φ."
+   ],
+   "solution": "K_max = 3 eV, so V₀ = 3 V.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.DUAL.PEE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "dual-005",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A metal has a work function of 2.48 eV. Find its threshold wavelength in nm.",
+   "answerKey": {
+    "value": "500",
+    "absTol": "1"
+   },
+   "hints": [
+    "λ₀(nm) = 1240/φ(eV)."
+   ],
+   "solution": "λ₀ = 1240/2.48 = 500 nm.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.DUAL.PEE",
+    "PHY.DUAL.PHOTON"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "dual-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A graph of stopping potential V₀ against frequency ν for a metal is a straight line. Its slope is",
+   "options": [
+    {
+     "id": "A",
+     "text": "h/e, the same for all metals"
+    },
+    {
+     "id": "B",
+     "text": "φ/e, different for each metal",
+     "whyWrong": "φ/e sets the intercept, not the slope.",
+     "misconception": "PHY.DUAL.M.INTENSITY_KE"
+    },
+    {
+     "id": "C",
+     "text": "h, the same for all metals",
+     "whyWrong": "eV₀ = hν − φ, so V₀ = (h/e)ν − φ/e.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "e/h",
+     "whyWrong": "The slope is h/e.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Divide Einstein's equation by e."
+   ],
+   "solution": "V₀ = (h/e)ν − φ/e: slope h/e, independent of the metal.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.DUAL.PEE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "dual-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An electron is accelerated from rest through 100 V. Its de Broglie wavelength is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.123 nm"
+    },
+    {
+     "id": "B",
+     "text": "12.3 nm",
+     "whyWrong": "Take the square root of 100, not divide by 1.",
+     "misconception": "PHY.MFP.M.POWER10"
+    },
+    {
+     "id": "C",
+     "text": "0.0123 nm",
+     "whyWrong": "λ ≈ 1.227/√V with √100 = 10.",
+     "misconception": "PHY.MFP.M.POWER10"
+    },
+    {
+     "id": "D",
+     "text": "1.227 nm",
+     "whyWrong": "Divide by √V = 10.",
+     "misconception": "PHY.DUAL.M.LAMBDA_V"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "λ ≈ 1.227/√V nm."
+   ],
+   "solution": "λ = 1.227/10 ≈ 0.123 nm.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.DUAL.DEBROGLIE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "dual-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The accelerating voltage for an electron is made four times larger. Its de Broglie wavelength becomes",
+   "options": [
+    {
+     "id": "A",
+     "text": "half"
+    },
+    {
+     "id": "B",
+     "text": "one-quarter",
+     "whyWrong": "λ ∝ 1/√V, so four times V gives half λ.",
+     "misconception": "PHY.DUAL.M.LAMBDA_V"
+    },
+    {
+     "id": "C",
+     "text": "twice",
+     "whyWrong": "More voltage means more momentum and a shorter wavelength.",
+     "misconception": "PHY.DUAL.M.LAMBDA_V"
+    },
+    {
+     "id": "D",
+     "text": "unchanged",
+     "whyWrong": "λ depends on V.",
+     "misconception": "PHY.DUAL.M.LAMBDA_V"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "λ ∝ 1/√V."
+   ],
+   "solution": "√4 = 2, so λ halves.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.DUAL.DEBROGLIE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "dual-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A proton and an electron have the same kinetic energy. Compared with the electron, the proton's de Broglie wavelength is",
+   "options": [
+    {
+     "id": "A",
+     "text": "shorter"
+    },
+    {
+     "id": "B",
+     "text": "longer",
+     "whyWrong": "λ = h/√(2mK): a larger mass gives a shorter wavelength.",
+     "misconception": "PHY.DUAL.M.LAMBDA_V"
+    },
+    {
+     "id": "C",
+     "text": "the same",
+     "whyWrong": "Same K does not mean same momentum when masses differ.",
+     "misconception": "PHY.DUAL.M.LAMBDA_V"
+    },
+    {
+     "id": "D",
+     "text": "zero",
+     "whyWrong": "Every moving particle has a non-zero wavelength.",
+     "misconception": "PHY.DUAL.M.LAMBDA_V"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "λ = h/√(2mK)."
+   ],
+   "solution": "The proton is about 1836 times heavier, so its λ is about √1836 ≈ 43 times shorter.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.DUAL.DEBROGLIE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "dual-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which observation of the photoelectric effect can the wave theory of light NOT explain?",
+   "options": [
+    {
+     "id": "A",
+     "text": "the existence of a threshold frequency"
+    },
+    {
+     "id": "B",
+     "text": "that light carries energy",
+     "whyWrong": "Waves carry energy too; that is not the puzzle.",
+     "misconception": "PHY.DUAL.M.BELOW_THRESHOLD"
+    },
+    {
+     "id": "C",
+     "text": "that a metal can be heated by light",
+     "whyWrong": "Waves can heat a metal.",
+     "misconception": "PHY.DUAL.M.BELOW_THRESHOLD"
+    },
+    {
+     "id": "D",
+     "text": "that more light gives more current",
+     "whyWrong": "Both pictures predict that.",
+     "misconception": "PHY.DUAL.M.INTENSITY_KE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Waves should eventually deliver enough energy at any frequency."
+   ],
+   "solution": "A wave would eject electrons at any frequency if bright enough or given time; the threshold shows energy comes in photons of hν.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "PHY.DUAL.PEE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "dual-011",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "Find the momentum of a photon of wavelength 442 nm, in units of 10⁻²⁸ kg m/s (h = 6.63 × 10⁻³⁴ J s).",
+   "answerKey": {
+    "value": "15",
+    "absTol": "0.05"
+   },
+   "hints": [
+    "p = h/λ, with λ in metres."
+   ],
+   "solution": "p = 6.63 × 10⁻³⁴/4.42 × 10⁻⁷ = 1.5 × 10⁻²⁷ = 15 × 10⁻²⁸ kg m/s.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.DUAL.PHOTON"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+# Atoms and nuclei, built from scratch.
+
+=== LEARN learn-phy-atoms-nuclei | PHY.U.ATOMS_NUCLEI | Atoms and nuclei: from Bohr's model to nuclear energy | PHYSICS
+## start | Two scales, one theme | quick,standard,deep
+p: An atom is mostly empty space with a tiny, heavy nucleus. Electrons are held by electric attraction and can sit only in certain energy levels; jumping between levels emits or absorbs photons of exact energies. The nucleus is held together by the strong nuclear force; rearranging nucleons releases energy because the mass of the products is slightly less than the mass of what went in (E = mc²).
+analogy: Energy levels are like the rungs of a ladder that get closer together as you climb. An electron can stand on a rung but never between two.
+
+## bohr | Bohr model and spectra | quick,standard,deep
+p: Bohr's model of hydrogen: angular momentum is quantised, mvr = nh/2π. The radius grows as n² (r₁ = 0.53 Å), and the energy is Eₙ = −13.6/n² eV. The ground state (n = 1) is −13.6 eV, so 13.6 eV is needed to ionise hydrogen. A jump from level n₂ down to n₁ emits a photon of energy E = 13.6(1/n₁² − 1/n₂²) eV.
+eq: E_n = -\dfrac{13.6}{n^2}\ \text{eV},\qquad r_n = 0.53\,n^2\ \text{Å},\qquad \dfrac1\lambda = R\left(\dfrac{1}{n_1^2} - \dfrac{1}{n_2^2}\right) :: Bohr energy, radius and the Rydberg formula
+list: Lyman series: jumps down to n = 1, in the ultraviolet. ;; Balmer series: down to n = 2, visible. ;; Paschen, Brackett, Pfund: down to n = 3, 4, 5, infrared. ;; From level n, the number of possible spectral lines is n(n − 1)/2.
+example: A Balmer line :: Find the energy of the photon emitted when a hydrogen electron falls from n = 3 to n = 2. :: E = 13.6(1/4 − 1/9) = 13.6 × 5/36. :: about 1.89 eV (red light, 656 nm)
+mistake: Writing the energies as positive, so that higher levels look lower. :: Bound energies are negative; −1.51 eV (n = 3) is higher than −3.4 eV (n = 2).
+check: An electron is in the n = 4 level. How many different spectral lines can it produce on the way down? :: 4 × 3/2 = 6.
+
+## binding | Nuclear size, binding energy, fission and fusion | quick,standard,deep
+p: Nuclear radius R = R₀A^{1/3} with R₀ ≈ 1.2 fm, so all nuclei have about the same density. The mass of a nucleus is less than the sum of its nucleons' masses; this mass defect Δm, times c², is the binding energy (1 u ≈ 931.5 MeV). Binding energy per nucleon peaks near iron (about 8.8 MeV): heavy nuclei release energy by splitting (fission) and light nuclei by joining (fusion).
+eq: R = R_0 A^{1/3},\qquad E_b = \Delta m\,c^2,\qquad 1\ \text{u} \approx 931.5\ \text{MeV} :: size and binding energy
+example: Binding energy :: A nucleus has a mass defect of 0.03 u. Find its binding energy. :: E_b = 0.03 × 931.5 MeV. :: about 27.9 MeV
+mistake: Calling the nucleus with the largest total binding energy the most stable. :: Stability goes with binding energy per nucleon.
+check: Two nuclei have mass numbers 27 and 125. What is the ratio of their radii? :: (27/125)^{1/3} = 3/5.
+
+## decay | Radioactive decay | quick,standard,deep
+p: Unstable nuclei decay at random, but a large sample follows N = N₀e^{−λt}. The half-life T½ = 0.693/λ is the time for half to decay; after n half-lives, (½)ⁿ remains. Alpha decay removes a helium nucleus (A − 4, Z − 2). Beta-minus decay turns a neutron into a proton (A same, Z + 1). Gamma decay releases energy only (no change in A or Z).
+eq: N = N_0 e^{-\lambda t},\qquad T_{1/2} = \dfrac{0.693}{\lambda},\qquad N = N_0\left(\tfrac12\right)^{t/T_{1/2}} :: decay law
+example: Half-life :: A sample has a half-life of 5 days. What fraction remains after 15 days? :: 15/5 = 3 half-lives. || (½)³ = 1/8. :: 1/8
+mistake: Thinking two half-lives finish the sample. :: Each half-life halves what remains: ½, then ¼, then ⅛…
+check: U-238 (Z = 92) emits one alpha and then two beta-minus particles. What are the new A and Z? :: A = 234, Z = 92 − 2 + 2 = 92 (an isotope of uranium).
+
+card: Hydrogen energy levels :: Eₙ = −13.6/n² eV
+card: Bohr radius :: rₙ = 0.53 n² Å
+card: Lyman / Balmer :: down to n = 1 (UV) / n = 2 (visible)
+card: Lines from level n :: n(n − 1)/2
+card: Nuclear radius :: R = 1.2 A^{1/3} fm
+card: 1 u :: 931.5 MeV
+card: Most stable nuclei :: near iron, highest binding energy per nucleon
+card: Half-life :: T½ = 0.693/λ
+card: Alpha decay :: A − 4, Z − 2
+card: Beta-minus decay :: A same, Z + 1
+
+=== BANK PHY.U.ATOMS_NUCLEI | learn-phy-atoms-nuclei
+
+--- Q an-001 | SINGLE | d1 | 30s | APPLY | skills: PHY.AN.BOHR | diag
+stem: The energy of a hydrogen atom's electron in the n = 2 level is
+*A: −3.4 eV
+B: −6.8 eV :: Divide by n², not n. :: PHY.AN.M.ENERGY_SIGN
+C: +3.4 eV :: Bound-state energies are negative. :: PHY.AN.M.ENERGY_SIGN
+D: −13.6 eV :: That is the ground state, n = 1. :: PHY.AN.M.ENERGY_SIGN
+hint: Eₙ = −13.6/n² eV.
+solution: E₂ = −13.6/4 = −3.4 eV.
+calc: -13.6/4 = -3.4
+
+--- Q an-002 | SINGLE | d2 | 50s | APPLY | skills: PHY.AN.BOHR | diag
+stem: The photon emitted when a hydrogen electron falls from n = 3 to n = 2 has an energy of about
+*A: 1.89 eV
+B: 13.6 eV :: That is the ionisation energy from n = 1. :: PHY.AN.M.ENERGY_SIGN
+C: 4.9 eV :: That adds the two levels' energies; subtract them. :: PHY.AN.M.ENERGY_SIGN
+D: 10.2 eV :: That is the n = 2 to n = 1 (Lyman) line. :: PHY.AN.M.ENERGY_SIGN
+hint: E = 13.6(1/2² − 1/3²) eV.
+solution: E = 13.6 × 5/36 ≈ 1.89 eV.
+calc: 13.6*(1/4 - 1/9) = 1.889
+
+--- Q an-003 | SINGLE | d2 | 40s | APPLY | skills: PHY.AN.BOHR
+stem: Electrons in a sample of hydrogen atoms are excited to the n = 6 level. The largest number of different spectral lines they can produce as they return to the ground state is
+*A: 15
+B: 5 :: That counts only one jump at a time straight down; count every pair of levels. :: PHY.MFP.M.REARRANGE
+C: 30 :: n(n − 1) counts each pair twice; divide by 2. :: PHY.MFP.M.REARRANGE
+D: 21 :: That is for n = 7. :: PHY.MFP.M.REARRANGE
+hint: Count the pairs of levels: n(n − 1)/2.
+solution: 6 × 5/2 = 15.
+calc: 6*5/2 = 15
+
+--- Q an-004 | SINGLE | d1 | 30s | REMEMBER | skills: PHY.AN.BOHR | diag
+stem: The lines of the hydrogen spectrum that lie in the visible region belong to the
+*A: Balmer series
+B: Lyman series :: Lyman lines (to n = 1) are ultraviolet. :: PHY.AN.M.ENERGY_SIGN
+C: Paschen series :: Paschen lines (to n = 3) are infrared. :: PHY.AN.M.ENERGY_SIGN
+D: Pfund series :: Pfund lines (to n = 5) are far infrared. :: PHY.AN.M.ENERGY_SIGN
+hint: Which final level gives visible photons?
+solution: Jumps down to n = 2 give energies of 1.9–3.4 eV: visible light, the Balmer series.
+
+--- Q an-005 | SINGLE | d2 | 40s | APPLY | skills: PHY.AN.BOHR
+stem: The radius of the hydrogen atom in its ground state is 0.53 Å. In the n = 3 state its radius is
+*A: 4.77 Å
+B: 1.59 Å :: r grows as n², not n. :: PHY.MFP.M.REARRANGE
+C: 0.18 Å :: Higher levels are larger, not smaller. :: PHY.AN.M.ENERGY_SIGN
+D: 0.059 Å :: r grows with n². :: PHY.AN.M.ENERGY_SIGN
+hint: rₙ = 0.53 n² Å.
+solution: r₃ = 0.53 × 9 = 4.77 Å.
+calc: 0.53*9 = 4.77
+
+--- Q an-006 | NUMERIC | d2 | 50s | APPLY | skills: PHY.AN.NUCLEUS
+stem: A nucleus has a mass defect of 0.03 u. Find its binding energy in MeV (1 u = 931.5 MeV).
+answer: 27.9 ± 0.1
+hint: E_b = Δm × 931.5 MeV.
+solution: E_b = 0.03 × 931.5 ≈ 27.9 MeV.
+calc: 0.03*931.5 = 27.945
+
+--- Q an-007 | SINGLE | d2 | 40s | APPLY | skills: PHY.AN.NUCLEUS | diag
+stem: The ratio of the radii of nuclei with mass numbers 27 and 125 is
+*A: 3 : 5
+B: 27 : 125 :: R ∝ A^{1/3}: take cube roots. :: PHY.MFP.M.REARRANGE
+C: 9 : 25 :: Cube roots, not square roots of the cube roots. :: PHY.MFP.M.REARRANGE
+D: 1 : 1 :: Larger nuclei are bigger; it is density that stays the same. :: PHY.MFP.M.REARRANGE
+hint: R = R₀A^{1/3}.
+solution: 27^{1/3} : 125^{1/3} = 3 : 5.
+
+--- Q an-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.AN.NUCLEUS | diag
+stem: The most stable nuclei are those with
+*A: the highest binding energy per nucleon, near iron
+B: the largest total binding energy, like uranium :: Total binding energy grows with size; stability goes with energy per nucleon. :: PHY.AN.M.BE_TOTAL
+C: the most neutrons :: Too many neutrons make a nucleus unstable. :: PHY.AN.M.BE_TOTAL
+D: the smallest mass :: Hydrogen-1 has no binding at all. :: PHY.AN.M.BE_TOTAL
+hint: Look at the binding-energy curve.
+solution: Binding energy per nucleon peaks near A ≈ 56 (iron), the most stable region.
+
+--- Q an-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.AN.FISSION
+stem: Energy is released when a heavy nucleus splits into two medium-sized nuclei because
+*A: the products have a higher binding energy per nucleon
+B: the products have a larger total mass :: The products have slightly less mass; that missing mass is the energy released. :: PHY.AN.M.BE_TOTAL
+C: neutrons are destroyed in fission :: Nucleons are conserved; only binding changes. :: PHY.AN.M.BE_TOTAL
+D: the strong force becomes repulsive :: Energy comes from tighter binding in the products. :: PHY.AN.M.BE_TOTAL
+hint: Where is uranium on the binding-energy curve?
+solution: Medium nuclei are more tightly bound per nucleon, so the total mass falls and Δm c² is released.
+
+--- Q an-010 | SINGLE | d1 | 40s | APPLY | skills: PHY.AN.DECAY | diag
+stem: A radioactive sample has a half-life of 5 days. After 15 days, the fraction remaining is
+*A: 1/8
+B: 0 :: Each half-life halves what remains; it never reaches zero this way. :: PHY.AN.M.HALF_LIFE_LINEAR
+C: 1/3 :: Three half-lives give (½)³, not ⅓. :: PHY.AN.M.HALF_LIFE_LINEAR
+D: 1/6 :: Halve three times: ½ × ½ × ½. :: PHY.AN.M.HALF_LIFE_LINEAR
+hint: (½)^{t/T½}.
+solution: 15/5 = 3 half-lives, so (½)³ = 1/8 remains.
+calc: 0.5**3 = 0.125
+
+--- Q an-011 | NUMERIC | d2 | 50s | APPLY | skills: PHY.AN.DECAY
+stem: A sample's activity falls to 1/16 of its starting value in 40 hours. Find its half-life in hours.
+answer: 10 ± 0.05
+hint: 1/16 = (½)⁴.
+solution: Four half-lives in 40 h, so T½ = 10 h.
+calc: 40/4 = 10
+
+--- Q an-012 | SINGLE | d2 | 50s | APPLY | skills: PHY.AN.DECAY | diag
+stem: ²³⁸U (Z = 92) emits one alpha particle and then two beta-minus particles. The final nucleus has
+*A: A = 234, Z = 92
+B: A = 234, Z = 88 :: Each beta-minus raises Z by 1, so the two betas bring Z back up to 92. :: PHY.AN.M.DECAY_CHANGES
+C: A = 230, Z = 90 :: An alpha removes 4 from A once; betas do not change A. :: PHY.AN.M.DECAY_CHANGES
+D: A = 238, Z = 94 :: The alpha lowers A by 4 and Z by 2. :: PHY.AN.M.DECAY_CHANGES
+hint: Alpha: A − 4, Z − 2. Beta-minus: Z + 1.
+solution: After α: A 234, Z 90. Two β⁻: Z 92. So A = 234, Z = 92.
+
+--- Q an-013 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.AN.DECAY
+stem: In beta-minus decay, inside the nucleus
+*A: a neutron changes into a proton, an electron and an antineutrino
+B: a proton changes into a neutron :: That is beta-plus decay. :: PHY.AN.M.DECAY_CHANGES
+C: an electron orbiting the atom is thrown out :: The beta particle comes from the nucleus. :: PHY.AN.M.DECAY_CHANGES
+D: two protons and two neutrons are emitted :: That is alpha decay. :: PHY.AN.M.DECAY_CHANGES
+hint: Z rises by 1 while A stays the same.
+solution: n → p + e⁻ + ν̄: Z rises by 1, A is unchanged.
+
+--- Q an-014 | SINGLE | d2 | 40s | APPLY | skills: PHY.AN.DECAY
+stem: A radioactive substance has decay constant λ = 0.0693 per day. Its half-life is
+*A: 10 days
+B: 0.1 days :: T½ = 0.693/λ, not λ/0.693. :: PHY.MFP.M.REARRANGE
+C: 14.4 days :: That is the mean life 1/λ. :: PHY.MFP.M.REARRANGE
+D: 6.93 days :: Divide 0.693 by λ = 0.0693. :: PHY.MFP.M.REARRANGE
+hint: T½ = 0.693/λ.
+solution: T½ = 0.693/0.0693 = 10 days.
+calc: 0.693/0.0693 = 10

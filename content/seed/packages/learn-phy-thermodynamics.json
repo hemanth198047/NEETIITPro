@@ -1,0 +1,662 @@
+{
+ "lesson": {
+  "id": "learn-phy-thermodynamics",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.THERMODYNAMICS",
+  "title": "Thermodynamics: heat, work and engines from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Energy bookkeeping",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Thermodynamics is careful bookkeeping of energy. A gas has internal energy U (the energy of its molecules). You can change U by heating the gas (Q) or by letting it do work (W). The first law just says energy is conserved: ΔU = Q − W. The second law says which way heat flows on its own (hot to cold) and why no engine can be perfect."
+      },
+      {
+       "type": "analogy",
+       "text": "Think of U as a bank balance. Heat added is a deposit; work done by the gas is a withdrawal. The balance changes by deposits minus withdrawals."
+      }
+     ]
+    },
+    {
+     "id": "first",
+     "title": "The first law",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "ΔU = Q − W, where Q is heat added to the gas and W is the work done by the gas. Work done by a gas at constant pressure is W = PΔV; in general W is the area under the P–V curve. For an ideal gas, U depends only on temperature: ΔU = nC_vΔT."
+      },
+      {
+       "type": "equation",
+       "latex": "\\Delta U = Q - W,\\qquad W = P\\Delta V\\ \\text{(constant P)},\\qquad \\Delta U = nC_v\\Delta T",
+       "plain": "the first law"
+      },
+      {
+       "type": "example",
+       "title": "Heat in, work out",
+       "problem": "A gas absorbs 500 J of heat and does 200 J of work. Find the change in its internal energy.",
+       "steps": [
+        "ΔU = Q − W = 500 − 200."
+       ],
+       "answer": "300 J (it rises)"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Adding the work when the gas expands.",
+       "fix": "Work done BY the gas is a withdrawal: ΔU = Q − W."
+      },
+      {
+       "type": "check",
+       "prompt": "In a full cycle, a gas returns to its starting state. What is ΔU for the cycle?",
+       "answer": "Zero, so the net heat absorbed equals the net work done (the area of the loop)."
+      }
+     ]
+    },
+    {
+     "id": "processes",
+     "title": "Four standard processes",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Isochoric (constant V): W = 0, so Q = ΔU.",
+        "Isobaric (constant P): W = PΔV = nRΔT, and Q = nC_pΔT.",
+        "Isothermal (constant T): ΔU = 0, so Q = W = nRT ln(V₂/V₁), and PV = constant.",
+        "Adiabatic (no heat, Q = 0): W = −ΔU, and PV^γ = constant; an adiabatic expansion cools the gas."
+       ]
+      },
+      {
+       "type": "p",
+       "text": "On a P–V graph an adiabatic curve is steeper than an isothermal one through the same point, because γ > 1. C_p − C_v = R for an ideal gas (Mayer's relation)."
+      },
+      {
+       "type": "example",
+       "title": "Adiabatic compression",
+       "problem": "A gas is compressed adiabatically and 300 J of work is done on it. What happens to its internal energy?",
+       "steps": [
+        "Q = 0 and W (by the gas) = −300 J.",
+        "ΔU = Q − W = 0 − (−300)."
+       ],
+       "answer": "rises by 300 J; the gas heats up"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking no heat enters during an isothermal expansion.",
+       "fix": "Heat must enter to supply the work, since ΔU = 0. It is adiabatic processes that have no heat."
+      },
+      {
+       "type": "check",
+       "prompt": "Why does air rushing out of a bicycle tyre valve feel cold?",
+       "answer": "It expands almost adiabatically, doing work at the cost of its internal energy, so it cools."
+      }
+     ]
+    },
+    {
+     "id": "engines",
+     "title": "Engines and the second law",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A heat engine takes heat Q₁ from a hot source, does work W, and rejects Q₂ to a cold sink: efficiency η = W/Q₁ = 1 − Q₂/Q₁. No engine working between temperatures T₁ and T₂ (kelvin) can beat the Carnot efficiency 1 − T₂/T₁. A refrigerator runs the engine backwards; its coefficient of performance is Q₂/W = T₂/(T₁ − T₂) for the ideal case."
+      },
+      {
+       "type": "equation",
+       "latex": "\\eta = 1 - \\dfrac{Q_2}{Q_1},\\qquad \\eta_{\\text{Carnot}} = 1 - \\dfrac{T_2}{T_1},\\qquad \\beta = \\dfrac{T_2}{T_1 - T_2}",
+       "plain": "efficiency and refrigerator COP"
+      },
+      {
+       "type": "example",
+       "title": "Carnot engine",
+       "problem": "A Carnot engine works between 527 °C and 127 °C. Find its efficiency.",
+       "steps": [
+        "Convert: T₁ = 800 K, T₂ = 400 K.",
+        "η = 1 − 400/800."
+       ],
+       "answer": "0.5 (50%)"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using 127/527 in the efficiency.",
+       "fix": "Use kelvin: 400/800."
+      },
+      {
+       "type": "check",
+       "prompt": "Can an engine be 100% efficient if it has no friction?",
+       "answer": "No: the second law requires some heat to be rejected to the cold sink."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "First law",
+     "back": "ΔU = Q − W (W done by the gas)"
+    },
+    {
+     "front": "Isochoric",
+     "back": "W = 0, Q = ΔU"
+    },
+    {
+     "front": "Isothermal",
+     "back": "ΔU = 0, Q = W"
+    },
+    {
+     "front": "Adiabatic",
+     "back": "Q = 0, PV^γ = constant"
+    },
+    {
+     "front": "Mayer's relation",
+     "back": "C_p − C_v = R"
+    },
+    {
+     "front": "Carnot efficiency",
+     "back": "1 − T₂/T₁ (kelvin)"
+    },
+    {
+     "front": "Refrigerator COP",
+     "back": "T₂/(T₁ − T₂)"
+    },
+    {
+     "front": "Work in a cycle",
+     "back": "area enclosed on the P–V graph"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "td-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A gas absorbs 500 J of heat and does 200 J of work on its surroundings. Its internal energy",
+   "options": [
+    {
+     "id": "A",
+     "text": "rises by 300 J"
+    },
+    {
+     "id": "B",
+     "text": "rises by 700 J",
+     "whyWrong": "Work done by the gas is energy leaving: subtract it.",
+     "misconception": "PHY.TD.M.SIGN_WORK"
+    },
+    {
+     "id": "C",
+     "text": "falls by 300 J",
+     "whyWrong": "More heat came in than work went out.",
+     "misconception": "PHY.TD.M.SIGN_WORK"
+    },
+    {
+     "id": "D",
+     "text": "stays the same",
+     "whyWrong": "ΔU = Q − W is not zero here.",
+     "misconception": "PHY.TD.M.SIGN_WORK"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ΔU = Q − W."
+   ],
+   "solution": "ΔU = 500 − 200 = 300 J.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.TD.FIRST"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "td-002",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A gas expands at a constant pressure of 2 × 10⁵ Pa from 0.01 m³ to 0.03 m³. Find the work done by the gas in joules.",
+   "answerKey": {
+    "value": "4000",
+    "absTol": "5"
+   },
+   "hints": [
+    "W = PΔV."
+   ],
+   "solution": "W = 2 × 10⁵ × 0.02 = 4000 J.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.TD.FIRST"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "td-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A gas is taken round a closed cycle back to its starting state. Over the cycle,",
+   "options": [
+    {
+     "id": "A",
+     "text": "the net heat absorbed equals the net work done"
+    },
+    {
+     "id": "B",
+     "text": "the net work done is always zero",
+     "whyWrong": "The net work is the area of the loop, usually not zero.",
+     "misconception": "PHY.TD.M.SIGN_WORK"
+    },
+    {
+     "id": "C",
+     "text": "the net heat absorbed is always zero",
+     "whyWrong": "Heat in equals work out; neither need be zero.",
+     "misconception": "PHY.TD.M.SIGN_WORK"
+    },
+    {
+     "id": "D",
+     "text": "the internal energy rises",
+     "whyWrong": "Back at the start, U is the same: ΔU = 0.",
+     "misconception": "PHY.TD.M.SIGN_WORK"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "U is a state function."
+   ],
+   "solution": "ΔU = 0 for a cycle, so Q_net = W_net (the loop's area).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.TD.FIRST"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "td-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In an isothermal expansion of an ideal gas,",
+   "options": [
+    {
+     "id": "A",
+     "text": "all the heat absorbed is converted into work"
+    },
+    {
+     "id": "B",
+     "text": "no heat is exchanged",
+     "whyWrong": "That is an adiabatic process.",
+     "misconception": "PHY.TD.M.ISO_NO_HEAT"
+    },
+    {
+     "id": "C",
+     "text": "the internal energy rises",
+     "whyWrong": "U depends only on T, which is constant.",
+     "misconception": "PHY.TD.M.ISO_NO_HEAT"
+    },
+    {
+     "id": "D",
+     "text": "no work is done",
+     "whyWrong": "The gas expands, so it does work.",
+     "misconception": "PHY.TD.M.ISO_NO_HEAT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ΔU = 0 at constant T."
+   ],
+   "solution": "ΔU = 0, so Q = W.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.TD.PROCESS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "td-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "300 J of work is done on a gas while it is compressed adiabatically. Its internal energy",
+   "options": [
+    {
+     "id": "A",
+     "text": "rises by 300 J"
+    },
+    {
+     "id": "B",
+     "text": "falls by 300 J",
+     "whyWrong": "Work done on the gas adds energy to it.",
+     "misconception": "PHY.TD.M.SIGN_WORK"
+    },
+    {
+     "id": "C",
+     "text": "stays the same",
+     "whyWrong": "With Q = 0, the work changes U.",
+     "misconception": "PHY.TD.M.ISO_NO_HEAT"
+    },
+    {
+     "id": "D",
+     "text": "rises by 600 J",
+     "whyWrong": "Only the work adds energy here: 300 J.",
+     "misconception": "PHY.TD.M.SIGN_WORK"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Q = 0; W by the gas = −300 J."
+   ],
+   "solution": "ΔU = 0 − (−300) = +300 J; the gas warms up.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.TD.PROCESS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "td-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Through the same point on a P–V diagram, compared with an isothermal curve, an adiabatic curve is",
+   "options": [
+    {
+     "id": "A",
+     "text": "steeper"
+    },
+    {
+     "id": "B",
+     "text": "less steep",
+     "whyWrong": "The adiabatic slope is γ times the isothermal slope, and γ > 1.",
+     "misconception": "PHY.TD.M.ISO_NO_HEAT"
+    },
+    {
+     "id": "C",
+     "text": "equally steep",
+     "whyWrong": "They differ by the factor γ.",
+     "misconception": "PHY.TD.M.ISO_NO_HEAT"
+    },
+    {
+     "id": "D",
+     "text": "horizontal",
+     "whyWrong": "Horizontal lines are isobaric.",
+     "misconception": "PHY.TD.M.ISO_NO_HEAT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "PV^γ = constant vs PV = constant."
+   ],
+   "solution": "dP/dV is −γP/V for adiabatic and −P/V for isothermal, so the adiabatic is steeper.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.TD.PROCESS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "td-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In an isochoric process, the work done by the gas is",
+   "options": [
+    {
+     "id": "A",
+     "text": "zero"
+    },
+    {
+     "id": "B",
+     "text": "PV",
+     "whyWrong": "Work needs a change in volume.",
+     "misconception": "PHY.TD.M.SIGN_WORK"
+    },
+    {
+     "id": "C",
+     "text": "equal to the heat supplied",
+     "whyWrong": "The heat goes into internal energy instead.",
+     "misconception": "PHY.TD.M.SIGN_WORK"
+    },
+    {
+     "id": "D",
+     "text": "nRT",
+     "whyWrong": "No volume change means no work.",
+     "misconception": "PHY.TD.M.SIGN_WORK"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "W = ∫P dV."
+   ],
+   "solution": "dV = 0, so W = 0 and Q = ΔU.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.TD.PROCESS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "td-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A Carnot engine works between 527 °C and 127 °C. Its efficiency is",
+   "options": [
+    {
+     "id": "A",
+     "text": "50%"
+    },
+    {
+     "id": "B",
+     "text": "76%",
+     "whyWrong": "Use kelvin: 800 K and 400 K.",
+     "misconception": "PHY.TD.M.CELSIUS_EFF"
+    },
+    {
+     "id": "C",
+     "text": "24%",
+     "whyWrong": "That uses Celsius temperatures.",
+     "misconception": "PHY.TD.M.CELSIUS_EFF"
+    },
+    {
+     "id": "D",
+     "text": "100%",
+     "whyWrong": "No engine can reach 100%.",
+     "misconception": "PHY.TD.M.FULL_EFF"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "η = 1 − T₂/T₁ in kelvin."
+   ],
+   "solution": "η = 1 − 400/800 = 0.5 = 50%.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.TD.ENGINE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "td-009",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "An engine takes 1000 J from a hot source and rejects 600 J to a cold sink in each cycle. Find its efficiency in per cent.",
+   "answerKey": {
+    "value": "40",
+    "absTol": "0.1"
+   },
+   "hints": [
+    "η = 1 − Q₂/Q₁."
+   ],
+   "solution": "η = 1 − 600/1000 = 0.4 = 40%.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.TD.ENGINE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "td-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An ideal refrigerator keeps its inside at 270 K in a room at 300 K. Its coefficient of performance is",
+   "options": [
+    {
+     "id": "A",
+     "text": "9"
+    },
+    {
+     "id": "B",
+     "text": "0.9",
+     "whyWrong": "COP = T₂/(T₁ − T₂) = 270/30.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "10",
+     "whyWrong": "That is T₁/(T₁ − T₂), the heat-pump value.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "0.1",
+     "whyWrong": "That is (T₁ − T₂)/T₁, the engine efficiency.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "β = T₂/(T₁ − T₂)."
+   ],
+   "solution": "β = 270/30 = 9.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.TD.ENGINE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "td-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A heat engine with no friction or losses at all",
+   "options": [
+    {
+     "id": "A",
+     "text": "still cannot turn all the heat it takes in into work"
+    },
+    {
+     "id": "B",
+     "text": "can reach 100% efficiency",
+     "whyWrong": "The second law requires some heat to be rejected.",
+     "misconception": "PHY.TD.M.FULL_EFF"
+    },
+    {
+     "id": "C",
+     "text": "can be more efficient than a Carnot engine between the same temperatures",
+     "whyWrong": "Carnot efficiency is the upper limit.",
+     "misconception": "PHY.TD.M.FULL_EFF"
+    },
+    {
+     "id": "D",
+     "text": "needs no cold sink",
+     "whyWrong": "Without a sink no engine can run in a cycle.",
+     "misconception": "PHY.TD.M.FULL_EFF"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What does the second law say?"
+   ],
+   "solution": "Kelvin–Planck: no cyclic engine can convert all heat into work.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.TD.ENGINE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

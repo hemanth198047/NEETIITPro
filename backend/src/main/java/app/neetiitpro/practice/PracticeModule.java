@@ -207,8 +207,29 @@ public final class PracticeModule {
         f.put("isCorrect", key.correctOptions().contains(o.get("id").asText()));
         if (o.hasNonNull("whyWrong")) f.put("explanation", o.get("whyWrong").asText());
       });
-      Db.one(c, "SELECT ci.item_id, lv.title FROM content_items ci JOIN lesson_versions lv ON lv.lesson_id = ci.item_id AND lv.version = ci.published_version WHERE ci.item_type = 'LESSON' AND ci.concept_code = ? AND" + ContentModule.VISIBLE + " LIMIT 1",
+      // the concept builder (learn-*) explains from scratch, so it is offered before the chapter notes
+      Db.one(c, "SELECT ci.item_id, lv.title FROM content_items ci JOIN lesson_versions lv ON lv.lesson_id = ci.item_id AND lv.version = ci.published_version WHERE ci.item_type = 'LESSON' AND ci.concept_code = ? AND" + ContentModule.VISIBLE + " ORDER BY (ci.item_id LIKE 'learn-%') DESC, ci.item_id LIMIT 1",
           q.str("concept_code"), p.tenantId(), p.demoContentEnabled()).ifPresent(l -> out.putObject("relatedLesson").put("id", l.str("item_id")).put("title", l.str("title")));
+      // a wrong choice that matches a known misconception gets the belief named, the correct idea, and the exact section to re-learn
+      if (answered && s.outcome() != ScoringEngine.Outcome.CORRECT && answer != null && q.json("options") != null) {
+        Set<String> chosen = new HashSet<>(); answer.path("selected").forEach(x -> chosen.add(x.asText()));
+        ArrayNode mis = out.putArray("misconceptions"); Set<String> seen = new HashSet<>();
+        for (JsonNode o : q.json("options")) {
+          String code = o.path("misconception").asText("");
+          if (!chosen.contains(o.path("id").asText()) || code.isEmpty() || !seen.add(code)) continue;
+          Db.one(c, "SELECT code, title, fix, learn_lesson_id, learn_section FROM misconceptions WHERE code = ?", code).ifPresent(m -> {
+            ObjectNode n = mis.addObject().put("code", m.str("code")).put("title", m.str("title")).put("fix", m.str("fix"));
+            if (m.str("learn_lesson_id") != null) n.put("lessonId", m.str("learn_lesson_id")).put("section", m.str("learn_section"));
+          });
+        }
+      }
+      // the skill this question tests, with its section, so "re-learn this idea" opens the right place
+      String firstSkill = null;
+      if (q.get("skills") instanceof java.sql.Array arr) { Object[] v = (Object[]) arr.getArray(); if (v.length > 0) firstSkill = String.valueOf(v[0]); }
+      if (firstSkill != null) Db.one(c, "SELECT code, title, learn_lesson_id, learn_section FROM skills WHERE code = ?", firstSkill).ifPresent(k -> {
+        ObjectNode n = out.putObject("skill").put("code", k.str("code")).put("title", k.str("title"));
+        if (k.str("learn_lesson_id") != null) n.put("lessonId", k.str("learn_lesson_id")).put("section", k.str("learn_section"));
+      });
       return out;
     });
   }

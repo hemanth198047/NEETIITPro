@@ -1,0 +1,247 @@
+# Electromagnetic induction and alternating current, built from scratch.
+
+=== LEARN learn-phy-emi-ac | PHY.U.EMI_AC | EMI and AC: how changing fields make electricity | PHYSICS
+## start | The one idea | quick,standard,deep
+p: The last chapter said currents make magnetic fields. This one runs it backwards: a changing magnetic flux makes an emf. Every generator, transformer and induction cooktop uses this. The key word is changing. A huge steady flux does nothing; a small flux changing quickly makes a large emf.
+analogy: Flux is like the number of raindrops going through a window. Faraday's law cares about how fast that number is changing, not how many there are.
+
+## faraday | Flux and Faraday's law | quick,standard,deep
+p: Magnetic flux through a coil is Φ = BA cos θ (θ between B and the coil's normal), measured in webers. Faraday's law: the induced emf equals the rate of change of flux linkage, ε = −N dΦ/dt. Flux can change because B changes, the area changes, or the angle changes.
+eq: \Phi = BA\cos\theta,\qquad \varepsilon = -N\dfrac{d\Phi}{dt} :: flux and Faraday's law
+example: A changing field :: A coil of 100 turns and area 0.02 m² sits perpendicular to a field that rises steadily from 0 to 0.5 T in 0.1 s. Find the emf. :: ΔΦ per turn = 0.5 × 0.02 = 0.01 Wb. || ε = N ΔΦ/Δt = 100 × 0.01/0.1. :: 10 V
+mistake: Thinking a strong steady magnet inside a coil makes a current. :: No change, no emf. Move the magnet and the current appears.
+check: The flux through a coil is largest at one instant. Is the emf largest then too? :: Not necessarily: emf depends on how fast flux changes. For a rotating coil, emf is zero when flux is largest.
+
+## lenz | Lenz's law | quick,standard,deep
+p: The induced current flows so as to oppose the change that produced it. This is energy conservation: if the induced current helped the change, you would get energy for nothing. Bring a north pole towards a coil, and the near face of the coil becomes a north pole, pushing back.
+list: Magnet approaching: the coil repels it. ;; Magnet moving away: the coil attracts it (opposes the decrease). ;; A falling magnet through a copper pipe falls slowly: eddy currents oppose its motion. ;; Eddy currents are used in magnetic brakes and induction furnaces, and are reduced in transformer cores by laminating them.
+mistake: Thinking the induced current always opposes the field. :: It opposes the change in flux. If the flux is falling, the induced field adds to the original to resist the fall.
+check: A bar magnet is dropped through a horizontal copper ring. Is its acceleration more than, equal to, or less than g? :: Less than g, both while approaching and while leaving, because the induced current always opposes the motion.
+
+## motional | Motional emf and rotating coils | quick,standard,deep
+p: A rod of length l moving with speed v perpendicular to a field B has an emf ε = Blv across it. A coil of N turns and area A rotating at angular speed ω in B produces ε = NBAω sin ωt: an alternating emf with peak NBAω.
+eq: \varepsilon = Blv,\qquad \varepsilon = NBA\omega\sin\omega t :: moving rod and AC generator
+example: Rod on rails :: A 0.5 m rod slides at 4 m/s on rails, across a 0.2 T field. Find the emf. :: ε = Blv = 0.2 × 0.5 × 4. :: 0.4 V
+check: A metal aeroplane flies horizontally through the Earth's field. Is an emf induced between its wing tips? :: Yes, from the vertical component of the Earth's field (ε = B_v l v), though no steady current flows.
+
+## inductance | Self and mutual inductance | standard,deep
+p: A coil opposes changes in its own current: ε = −L dI/dt, where L (henry) is its self-inductance. For a long solenoid L = μ₀n²Al. The energy stored is ½LI². Two coils near each other have mutual inductance M: a changing current in one induces an emf in the other, ε₂ = −M dI₁/dt.
+eq: \varepsilon = -L\dfrac{dI}{dt},\qquad U = \tfrac12 LI^2,\qquad \varepsilon_2 = -M\dfrac{dI_1}{dt} :: self-inductance, energy, mutual inductance
+example: Energy in an inductor :: A 0.2 H coil carries 3 A. How much energy is stored? :: U = ½LI² = ½ × 0.2 × 9. :: 0.9 J
+check: Why does a spark appear at a switch when a circuit with a large coil is opened? :: The current falls suddenly, so L dI/dt is huge and the induced emf jumps the gap.
+
+## ac | Alternating current | standard,deep
+p: AC voltages vary as V = V₀ sin ωt. The rms value, V₀/√2, gives the same heating as that steady DC voltage; 220 V mains is the rms value. A resistor keeps V and I in phase. An inductor makes the current lag by 90° and has reactance X_L = ωL. A capacitor makes the current lead by 90° and has reactance X_C = 1/ωC. In a series LCR circuit Z = √(R² + (X_L − X_C)²), and resonance happens when X_L = X_C, at ω₀ = 1/√(LC), where Z = R and the current is largest. Average power P = V_rms I_rms cos φ, where cos φ = R/Z is the power factor.
+eq: V_{\text{rms}} = \dfrac{V_0}{\sqrt2},\qquad X_L = \omega L,\qquad X_C = \dfrac{1}{\omega C},\qquad Z = \sqrt{R^2 + (X_L - X_C)^2},\qquad \omega_0 = \dfrac{1}{\sqrt{LC}} :: the AC toolkit
+example: Series LCR :: A series circuit has R = 30 Ω, X_L = 80 Ω and X_C = 40 Ω, across 200 V rms. Find Z, the current and the power factor. :: Z = √(30² + (80 − 40)²) = √(900 + 1600) = 50 Ω. || I = 200/50 = 4 A. || cos φ = R/Z = 30/50 = 0.6. :: 50 Ω; 4 A; 0.6
+mistake: Adding R and the reactances directly (30 + 40 = 70 Ω). :: They are 90° apart in phase, so add them like perpendicular vectors.
+check: Which component lets DC through but resists high-frequency AC? :: An inductor (X_L = ωL is zero at ω = 0 and grows with frequency).
+
+## transformer | Transformers | standard,deep
+p: A transformer has two coils on one iron core. An alternating current in the primary makes a changing flux that induces an emf in the secondary: V_s/V_p = N_s/N_p. An ideal transformer keeps the power the same, so I_s/I_p = N_p/N_s. Transformers work only with AC. Power is sent over long distances at high voltage so that the current, and the I²R loss in the lines, is small.
+eq: \dfrac{V_s}{V_p} = \dfrac{N_s}{N_p} = \dfrac{I_p}{I_s} :: ideal transformer
+example: Step-down transformer :: A transformer steps 220 V down to 11 V. The primary has 2000 turns. How many turns does the secondary have, and if the secondary current is 4 A, what is the primary current? :: N_s = 2000 × 11/220 = 100. || I_p = I_s × V_s/V_p = 4 × 11/220 = 0.2 A. :: 100 turns; 0.2 A
+mistake: Thinking a step-up transformer gives more power. :: Voltage goes up, current goes down; power in equals power out (ideally).
+check: Why are transformer cores laminated? :: To cut eddy currents in the core, which waste energy as heat.
+
+card: Faraday's law :: ε = −N dΦ/dt
+card: Lenz's law :: the induced current opposes the change of flux
+card: Rod moving in a field :: ε = Blv
+card: AC generator :: ε = NBAω sin ωt
+card: Energy in an inductor :: ½LI²
+card: rms value :: peak/√2 (220 V mains peaks at about 311 V)
+card: Inductive reactance :: X_L = ωL (rises with frequency)
+card: Capacitive reactance :: X_C = 1/ωC (falls with frequency)
+card: Impedance :: Z = √(R² + (X_L − X_C)²)
+card: Resonance :: ω₀ = 1/√(LC), Z = R, current largest
+card: Transformer :: V_s/V_p = N_s/N_p = I_p/I_s
+
+=== BANK PHY.U.EMI_AC | learn-phy-emi-ac
+
+--- Q emi-001 | SINGLE | d1 | 40s | UNDERSTAND | skills: PHY.EMI.FLUX | diag
+stem: A strong bar magnet is held at rest inside a coil connected to a galvanometer. The galvanometer shows
+*A: no deflection
+B: a large steady deflection :: A steady flux induces no emf; only a change does. :: PHY.EMI.M.FLUX_NOT_CHANGE
+C: a deflection that grows with time :: Nothing is changing, so there is no emf. :: PHY.EMI.M.FLUX_NOT_CHANGE
+D: a deflection that depends on the magnet's strength :: Strength alone does not matter; the flux must change. :: PHY.EMI.M.FLUX_NOT_CHANGE
+hint: ε = −dΦ/dt.
+solution: The flux is constant, so dΦ/dt = 0 and no emf is induced.
+
+--- Q emi-002 | SINGLE | d2 | 50s | APPLY | skills: PHY.EMI.FLUX | diag
+stem: A coil of 100 turns and area 0.02 m² is perpendicular to a field that rises steadily from 0 to 0.5 T in 0.1 s. The induced emf is
+*A: 10 V
+B: 0.1 V :: Multiply by the number of turns, 100. :: PHY.MFP.M.REARRANGE
+C: 1 V :: Divide by the time, 0.1 s. :: PHY.MFP.M.REARRANGE
+D: 100 V :: ΔΦ per turn is 0.5 × 0.02 = 0.01 Wb. :: PHY.MFP.M.POWER10
+hint: ε = N ΔΦ/Δt.
+solution: ε = 100 × (0.5 × 0.02)/0.1 = 10 V.
+calc: 100*0.5*0.02/0.1 = 10
+
+--- Q emi-003 | NUMERIC | d2 | 50s | APPLY | skills: PHY.EMI.FLUX
+stem: The flux through a single loop changes from 0.06 Wb to 0.01 Wb in 0.02 s. Find the size of the induced emf in volts.
+answer: 2.5 ± 0.01
+hint: ε = |ΔΦ|/Δt.
+solution: ε = 0.05/0.02 = 2.5 V.
+calc: (0.06 - 0.01)/0.02 = 2.5
+
+--- Q emi-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.EMI.LENZ | diag
+stem: The north pole of a magnet is pushed towards a coil. The face of the coil nearest the magnet becomes
+*A: a north pole, so it repels the magnet
+B: a south pole, so it attracts the magnet :: The induced current opposes the approach, so it must repel. :: PHY.EMI.M.LENZ_SAME
+C: neither, because the coil is not a magnet :: A current in the coil makes it act as a magnet. :: PHY.EMI.M.FLUX_NOT_CHANGE
+D: a north pole only if the coil has an iron core :: Lenz's law holds for any coil. :: PHY.EMI.M.LENZ_SAME
+hint: The induced current opposes the change.
+solution: To oppose the approach of a north pole, the near face becomes a north pole and repels it.
+
+--- Q emi-005 | SINGLE | d2 | 40s | ANALYSE | skills: PHY.EMI.LENZ | diag
+stem: A bar magnet is dropped vertically through a horizontal copper ring. Its acceleration as it approaches and as it leaves the ring is
+*A: less than g both times
+B: more than g both times :: The induced current always opposes the motion, so it slows the fall. :: PHY.EMI.M.LENZ_SAME
+C: less than g approaching, more than g leaving :: Leaving, the ring attracts it back: that also slows it. :: PHY.EMI.M.LENZ_SAME
+D: exactly g :: A current is induced, and it opposes the motion. :: PHY.EMI.M.FLUX_NOT_CHANGE
+hint: Opposing the change means opposing the motion each time.
+solution: Approaching, the ring repels it; leaving, the ring attracts it. Both oppose the motion, so a < g both times.
+
+--- Q emi-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.EMI.LENZ
+stem: Lenz's law is a consequence of the conservation of
+*A: energy
+B: charge :: Charge conservation gives Kirchhoff's junction rule, not Lenz's law.
+C: momentum :: Momentum is not what forbids a self-accelerating magnet.
+D: mass :: Mass conservation plays no part here.
+hint: What if the induced current helped the motion?
+solution: If the induced current aided the change, the magnet would speed up by itself, creating energy from nothing.
+
+--- Q emi-007 | SINGLE | d1 | 40s | APPLY | skills: PHY.EMI.MOTIONAL | diag
+stem: A 0.5 m rod moves at 4 m/s perpendicular to a 0.2 T field. The emf across it is
+*A: 0.4 V
+B: 10 V :: ε = Blv; do not divide. :: PHY.MFP.M.REARRANGE
+C: 0.1 V :: Multiply by all three: 0.2 × 0.5 × 4. :: PHY.MFP.M.REARRANGE
+D: 4 V :: Multiply by B = 0.2 T too. :: PHY.MFP.M.REARRANGE
+hint: ε = Blv.
+solution: ε = 0.2 × 0.5 × 4 = 0.4 V.
+calc: 0.2*0.5*4 = 0.4
+
+--- Q emi-008 | NUMERIC | d3 | 60s | APPLY | skills: PHY.EMI.MOTIONAL
+stem: A coil of 50 turns and area 0.1 m² rotates at 100 rad/s in a 0.2 T field. Find the peak emf in volts.
+answer: 100 ± 0.1
+hint: ε₀ = NBAω.
+solution: ε₀ = 50 × 0.2 × 0.1 × 100 = 100 V.
+calc: 50*0.2*0.1*100 = 100
+
+--- Q emi-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.EMI.MOTIONAL, PHY.EMI.FLUX
+stem: For a coil rotating steadily in a uniform field, the induced emf is largest when the flux through the coil is
+*A: zero
+B: largest :: When flux is largest it is momentarily not changing, so the emf is zero. :: PHY.EMI.M.FLUX_NOT_CHANGE
+C: half its largest value :: The emf peaks where flux changes fastest, at zero flux. :: PHY.EMI.M.FLUX_NOT_CHANGE
+D: changing slowest :: The emf is largest where flux changes fastest. :: PHY.EMI.M.FLUX_NOT_CHANGE
+hint: Φ ∝ cos ωt, ε ∝ sin ωt.
+solution: ε = −dΦ/dt: Φ = Φ₀ cos ωt changes fastest as it passes through zero.
+
+--- Q emi-010 | SINGLE | d2 | 50s | APPLY | skills: PHY.EMI.INDUCTANCE | diag
+stem: A 0.2 H inductor carries a steady 3 A. The energy stored in it is
+*A: 0.9 J
+B: 0.6 J :: That is LI; the energy is ½LI². :: PHY.MFP.M.REARRANGE
+C: 1.8 J :: Remember the ½ in ½LI². :: PHY.MFP.M.REARRANGE
+D: 0.3 J :: Square the current: 3² = 9. :: PHY.MFP.M.REARRANGE
+hint: U = ½LI².
+solution: U = ½ × 0.2 × 9 = 0.9 J.
+calc: 0.5*0.2*3*3 = 0.9
+
+--- Q emi-011 | NUMERIC | d2 | 50s | APPLY | skills: PHY.EMI.INDUCTANCE
+stem: The current in a 0.5 H coil falls steadily from 4 A to 0 in 0.05 s. Find the size of the self-induced emf in volts.
+answer: 40 ± 0.1
+hint: |ε| = L ΔI/Δt.
+solution: |ε| = 0.5 × 4/0.05 = 40 V.
+calc: 0.5*4/0.05 = 40
+
+--- Q emi-012 | SINGLE | d1 | 40s | APPLY | skills: PHY.EMI.AC | diag
+stem: Indian mains supply is 220 V. Its peak voltage is about
+*A: 311 V
+B: 220 V :: 220 V is the rms value. :: PHY.EMI.M.PEAK_RMS
+C: 156 V :: That divides by √2; the peak is rms × √2. :: PHY.EMI.M.PEAK_RMS
+D: 440 V :: The peak is √2 times rms, not 2 times. :: PHY.EMI.M.PEAK_RMS
+hint: V₀ = √2 V_rms.
+solution: V₀ = 220 × 1.414 ≈ 311 V.
+calc: 220*1.4142 = 311.1
+
+--- Q emi-013 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.EMI.AC | diag
+stem: As the frequency of an AC supply increases, the reactance of a capacitor
+*A: decreases
+B: increases :: X_C = 1/ωC falls as ω rises; it is the inductor whose reactance rises. :: PHY.EMI.M.REACTANCE_FREQ
+C: stays the same :: X_C depends on ω. :: PHY.EMI.M.REACTANCE_FREQ
+D: first rises and then falls :: X_C falls steadily with frequency. :: PHY.EMI.M.REACTANCE_FREQ
+hint: X_C = 1/ωC.
+solution: X_C ∝ 1/ω, so it decreases.
+
+--- Q emi-014 | SINGLE | d2 | 60s | APPLY | skills: PHY.EMI.AC | diag
+stem: A series circuit has R = 30 Ω, X_L = 80 Ω and X_C = 40 Ω. Its impedance is
+*A: 50 Ω
+B: 150 Ω :: Reactances subtract and combine with R at right angles, not by simple addition. :: PHY.EMI.M.IMPEDANCE_ADD
+C: 70 Ω :: R and (X_L − X_C) are 90° apart: use Pythagoras. :: PHY.EMI.M.IMPEDANCE_ADD
+D: 40 Ω :: That is only X_L − X_C; include R. :: PHY.EMI.M.IMPEDANCE_ADD
+hint: Z = √(R² + (X_L − X_C)²).
+solution: Z = √(900 + 1600) = 50 Ω.
+calc: ((30)**2 + (80 - 40)**2)**0.5 = 50
+
+--- Q emi-015 | NUMERIC | d2 | 50s | APPLY | skills: PHY.EMI.AC
+stem: For the circuit in the previous question (R = 30 Ω, Z = 50 Ω) across 200 V rms, find the average power in watts.
+answer: 480 ± 1
+hint: I = V/Z; P = I²R (or V I cos φ).
+solution: I = 200/50 = 4 A; P = 16 × 30 = 480 W (cos φ = 0.6).
+calc: (200/50)**2*30 = 480
+
+--- Q emi-016 | SINGLE | d3 | 60s | APPLY | skills: PHY.EMI.AC
+stem: An LC circuit has L = 0.1 H and C = 10 μF. Its resonant angular frequency is
+*A: 1000 rad/s
+B: 10⁶ rad/s :: Take the square root: ω₀ = 1/√(LC). :: PHY.MFP.M.POWER10
+C: 100 rad/s :: LC = 10⁻⁶ s², so 1/√(LC) = 10³. :: PHY.MFP.M.POWER10
+D: 159 rad/s :: 159 Hz is the frequency f = ω₀/2π, not ω₀. :: PHY.MFP.M.REARRANGE
+hint: ω₀ = 1/√(LC).
+solution: LC = 0.1 × 10⁻⁵ = 10⁻⁶; ω₀ = 1/10⁻³ = 1000 rad/s.
+calc: 1/(0.1*10e-6)**0.5 = 1000
+
+--- Q emi-017 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.EMI.AC
+stem: At resonance in a series LCR circuit
+*A: the impedance equals R and the current is largest
+B: the impedance is largest and the current smallest :: At resonance X_L − X_C = 0, so Z is smallest. :: PHY.EMI.M.IMPEDANCE_ADD
+C: the current and voltage are 90° out of phase :: At resonance they are in phase (cos φ = 1). :: PHY.EMI.M.REACTANCE_FREQ
+D: the power factor is zero :: At resonance the power factor is 1. :: PHY.EMI.M.REACTANCE_FREQ
+hint: What happens to X_L − X_C?
+solution: X_L = X_C, so Z = R (its minimum), the current is largest and in phase with the voltage.
+
+--- Q emi-018 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.EMI.AC
+stem: The average power used by an ideal inductor in an AC circuit is
+*A: zero
+B: V_rms I_rms :: The current lags by 90°, so cos φ = 0. :: PHY.EMI.M.IMPEDANCE_ADD
+C: I²X_L :: Reactance stores and returns energy; it does not dissipate it. :: PHY.EMI.M.REACTANCE_FREQ
+D: half of V₀I₀ :: cos 90° = 0, so no net power. :: PHY.EMI.M.PEAK_RMS
+hint: P = V_rms I_rms cos φ.
+solution: φ = 90°, so P = 0: energy is stored and returned each cycle (a "wattless" current).
+
+--- Q emi-019 | SINGLE | d2 | 50s | APPLY | skills: PHY.EMI.TRANSFORMER | diag
+stem: A transformer steps 220 V down to 11 V. If the primary has 2000 turns, the secondary has
+*A: 100 turns
+B: 40000 turns :: A step-down transformer has fewer turns on the secondary. :: PHY.MFP.M.REARRANGE
+C: 20 turns :: N_s = N_p × V_s/V_p = 2000 × 11/220. :: PHY.MFP.M.REARRANGE
+D: 200 turns :: 2000 × 0.05 = 100. :: PHY.MFP.M.POWER10
+hint: N_s/N_p = V_s/V_p.
+solution: N_s = 2000 × 11/220 = 100.
+calc: 2000*11/220 = 100
+
+--- Q emi-020 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.EMI.TRANSFORMER | diag
+stem: An ideal step-up transformer increases the voltage ten times. The output power is
+*A: the same as the input power
+B: ten times the input power :: Power is conserved: the current falls ten times. :: PHY.EMI.M.TRANSFORMER_POWER
+C: one-tenth of the input power :: An ideal transformer loses no power. :: PHY.EMI.M.TRANSFORMER_POWER
+D: a hundred times the input power :: Power in = power out for an ideal transformer. :: PHY.EMI.M.TRANSFORMER_POWER
+hint: V_p I_p = V_s I_s.
+solution: Ideal: power out = power in. The voltage goes up ten times, the current goes down ten times.
+
+--- Q emi-021 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.EMI.TRANSFORMER
+stem: Electric power is transmitted over long distances at very high voltage because
+*A: the current is smaller, so the I²R loss in the lines is much smaller
+B: high voltage travels faster along the wires :: The signal speed is not the reason; line heating is. :: PHY.EMI.M.TRANSFORMER_POWER
+C: transformers create extra power at high voltage :: Transformers do not create power. :: PHY.EMI.M.TRANSFORMER_POWER
+D: high voltage makes the wires' resistance smaller :: Resistance depends on the wire, not the voltage.
+hint: For the same power P = VI, what happens to I as V rises?
+solution: P = VI fixed: high V means low I, and the line loss I²R falls with the square of the current.

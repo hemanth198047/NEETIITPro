@@ -1,0 +1,107 @@
+# Kinetic theory of gases, built from scratch.
+
+=== LEARN learn-phy-ktg | PHY.U.KTG | Kinetic theory: gases as moving molecules | PHYSICS
+## start | Pressure is molecules hitting walls | quick,standard,deep
+p: A gas is a huge number of tiny molecules flying about and bouncing off the walls. Pressure is the push of those collisions; temperature measures the average kinetic energy of the molecules. This picture turns into a few formulas that NEET asks about every year.
+analogy: Pressure is like hail on a tin roof: more hailstones, or faster ones, make a louder drumming.
+
+## gaslaw | The ideal gas equation | quick,standard,deep
+p: PV = nRT, with R = 8.31 J/(mol K) and T in kelvin. Equivalently PV = NkT, with N molecules and Boltzmann's constant k = 1.38 × 10⁻²³ J/K. At STP (273 K, 1 atm) one mole occupies 22.4 L.
+eq: PV = nRT = NkT :: ideal gas equation
+example: Doubling temperature :: A fixed mass of gas at constant volume is heated from 27 °C to 327 °C. What happens to its pressure? :: In kelvin: 300 K to 600 K. || P ∝ T at constant V. :: it doubles
+mistake: Using Celsius in PV = nRT. :: Always convert to kelvin: 27 °C = 300 K.
+check: At constant temperature, the volume of a gas is halved. What happens to the pressure? :: It doubles (Boyle's law).
+
+## speeds | Pressure, speed and energy | quick,standard,deep
+p: Kinetic theory gives P = ⅓ρv²_rms. The average translational kinetic energy of a molecule is (3/2)kT, the same for every gas at the same temperature. So v_rms = √(3RT/M), with M the molar mass in kg/mol: lighter gases move faster, and the speed goes as √T.
+eq: P = \tfrac13\rho\,\overline{v^2},\qquad \overline{KE} = \tfrac32 kT,\qquad v_{\text{rms}} = \sqrt{\dfrac{3RT}{M}} :: kinetic theory results
+example: Raising the temperature :: The rms speed of oxygen molecules is v at 300 K. At what temperature is it 2v? :: v ∝ √T, so doubling v needs 4T. :: 1200 K
+mistake: Thinking doubling the temperature doubles the speed. :: Speed goes as √T: doubling T multiplies speed by √2.
+check: Hydrogen and oxygen are at the same temperature. Which has the larger average kinetic energy per molecule? :: Neither: both have (3/2)kT. Hydrogen moves faster because it is lighter.
+
+## dof | Degrees of freedom and specific heats | standard,deep
+p: Each degree of freedom carries ½kT on average (equipartition). A monatomic gas has 3 (translation only); a diatomic gas at room temperature has 5 (3 translation + 2 rotation). Then U = (f/2)nRT, C_v = (f/2)R, C_p = C_v + R and γ = C_p/C_v = 1 + 2/f.
+list: Monatomic (He, Ar): f = 3, C_v = 3R/2, γ = 5/3 ≈ 1.67. ;; Diatomic (O₂, N₂): f = 5, C_v = 5R/2, γ = 7/5 = 1.4. ;; Non-linear polyatomic: f = 6, γ = 4/3.
+check: What is γ for helium? :: 5/3.
+
+card: Ideal gas :: PV = nRT = NkT (T in kelvin)
+card: Pressure from kinetic theory :: P = ⅓ρv²_rms
+card: Average KE per molecule :: (3/2)kT, same for all gases at T
+card: rms speed :: √(3RT/M), goes as √T and 1/√M
+card: Equipartition :: ½kT per degree of freedom
+card: γ :: 1 + 2/f (5/3 monatomic, 7/5 diatomic)
+
+=== BANK PHY.U.KTG | learn-phy-ktg
+
+--- Q ktg-001 | SINGLE | d1 | 40s | APPLY | skills: PHY.KTG.GASLAW | diag
+stem: A fixed mass of gas at constant volume is heated from 27 °C to 327 °C. Its pressure becomes
+*A: twice as large
+B: about 12 times as large :: Use kelvin: 300 K to 600 K. :: PHY.KTG.M.CELSIUS
+C: unchanged :: At constant volume P ∝ T. :: PHY.MFP.M.REARRANGE
+D: half as large :: Heating raises the pressure. :: PHY.MFP.M.REARRANGE
+hint: P ∝ T (kelvin) at constant V.
+solution: 600/300 = 2: the pressure doubles.
+calc: (327 + 273)/(27 + 273) = 2
+
+--- Q ktg-002 | NUMERIC | d2 | 50s | APPLY | skills: PHY.KTG.GASLAW
+stem: How many moles of an ideal gas occupy 0.2493 m³ at 10⁵ Pa and 500 K? (R = 8.31 J/(mol K))
+answer: 6 ± 0.01
+hint: n = PV/RT.
+solution: n = 10⁵ × 0.2493/(8.31 × 500) = 24930/4155 = 6 mol.
+calc: 1e5*0.2493/(8.31*500) = 6
+
+--- Q ktg-003 | SINGLE | d2 | 40s | APPLY | skills: PHY.KTG.SPEED | diag
+stem: The rms speed of gas molecules is v at 300 K. The temperature at which it becomes 2v is
+*A: 1200 K
+B: 600 K :: v ∝ √T: doubling v needs four times T. :: PHY.KTG.M.RMS_LINEAR
+C: 327 °C :: That is 600 K; v ∝ √T needs 1200 K. :: PHY.KTG.M.RMS_LINEAR
+D: 424 K :: That is √2 × 300; square the factor 2 instead. :: PHY.KTG.M.RMS_LINEAR
+hint: v_rms ∝ √T.
+solution: (2v/v)² = 4, so T = 4 × 300 = 1200 K.
+calc: 300*2**2 = 1200
+
+--- Q ktg-004 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.KTG.SPEED | diag
+stem: Hydrogen and oxygen are at the same temperature. The average translational kinetic energy per molecule is
+*A: the same for both
+B: larger for oxygen, because it is heavier :: Average KE depends only on temperature: (3/2)kT. :: PHY.KTG.M.KE_MASS
+C: larger for hydrogen, because it moves faster :: It moves faster but has less mass; the KE is the same. :: PHY.KTG.M.KE_MASS
+D: 16 times larger for oxygen :: Mass ratio affects speed, not average KE. :: PHY.KTG.M.KE_MASS
+hint: KE = (3/2)kT.
+solution: Both have (3/2)kT; hydrogen moves faster (v ∝ 1/√M).
+
+--- Q ktg-005 | SINGLE | d2 | 40s | APPLY | skills: PHY.KTG.SPEED
+stem: At the same temperature, the ratio of rms speeds of hydrogen (M = 2) to oxygen (M = 32) molecules is
+*A: 4 : 1
+B: 16 : 1 :: Take the square root of the mass ratio. :: PHY.KTG.M.RMS_LINEAR
+C: 1 : 4 :: Lighter molecules move faster. :: PHY.KTG.M.KE_MASS
+D: 1 : 1 :: Same temperature means same KE, not same speed. :: PHY.KTG.M.KE_MASS
+hint: v ∝ 1/√M.
+solution: √(32/2) = √16 = 4.
+
+--- Q ktg-006 | SINGLE | d2 | 40s | APPLY | skills: PHY.KTG.DOF | diag
+stem: The ratio γ = C_p/C_v for a diatomic gas at room temperature is
+*A: 1.4
+B: 1.67 :: That is for a monatomic gas (f = 3). :: PHY.KTG.M.GAMMA
+C: 1.33 :: That is for a non-linear polyatomic gas (f = 6). :: PHY.KTG.M.GAMMA
+D: 2 :: γ = 1 + 2/f with f = 5. :: PHY.KTG.M.GAMMA
+hint: γ = 1 + 2/f, f = 5.
+solution: γ = 1 + 2/5 = 7/5 = 1.4.
+calc: 1 + 2/5 = 1.4
+
+--- Q ktg-007 | SINGLE | d2 | 40s | APPLY | skills: PHY.KTG.DOF
+stem: The molar specific heat at constant volume of a monatomic ideal gas is
+*A: 3R/2
+B: 5R/2 :: That is C_p for a monatomic gas, or C_v for a diatomic one. :: PHY.KTG.M.GAMMA
+C: R :: C_v = (f/2)R with f = 3. :: PHY.KTG.M.GAMMA
+D: 3R :: Each degree of freedom gives R/2, not R. :: PHY.KTG.M.GAMMA
+hint: C_v = (f/2)R.
+solution: f = 3, so C_v = 3R/2.
+
+--- Q ktg-008 | SINGLE | d2 | 40s | ANALYSE | skills: PHY.KTG.SPEED
+stem: The absolute temperature of a gas is doubled. Its pressure at constant volume and the rms speed of its molecules change by factors of
+*A: 2 and √2
+B: 2 and 2 :: Speed goes as √T. :: PHY.KTG.M.RMS_LINEAR
+C: √2 and 2 :: Pressure goes as T at constant volume; speed as √T. :: PHY.KTG.M.RMS_LINEAR
+D: 4 and 2 :: P ∝ T, not T². :: PHY.KTG.M.RMS_LINEAR
+hint: P ∝ T, v ∝ √T.
+solution: Pressure doubles; speed rises by √2.

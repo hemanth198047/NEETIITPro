@@ -1,0 +1,579 @@
+{
+ "lesson": {
+  "id": "learn-phy-measurement",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.MEASURE",
+  "title": "Units, dimensions and errors from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Why this chapter matters",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Every NEET paper has one or two questions from here, and they are quick marks. Dimensions also give you a free check on every formula you use in the rest of physics: if the two sides of an equation have different dimensions, the equation is wrong."
+      }
+     ]
+    },
+    {
+     "id": "dimensions",
+     "title": "Dimensions",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Write each quantity in terms of mass [M], length [L] and time [T] (plus current [A] and temperature [K] when needed). Build them from a formula you know: velocity LT⁻¹, acceleration LT⁻², force (ma) MLT⁻², work (Fd) ML²T⁻², power (W/t) ML²T⁻³, pressure (F/A) ML⁻¹T⁻². Only quantities with the same dimensions can be added or equated, and the arguments of sin, log and exp must be dimensionless."
+      },
+      {
+       "type": "list",
+       "items": [
+        "Same dimensions as energy: work, torque, heat.",
+        "Same as momentum: impulse.",
+        "Dimensionless: strain, angle, refractive index, relative density.",
+        "Planck's constant h has the dimensions of angular momentum, ML²T⁻¹."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Checking a formula",
+       "problem": "Is v = √(gh) dimensionally correct for the speed of a falling body?",
+       "steps": [
+        "g h has dimensions LT⁻² × L = L²T⁻².",
+        "√(L²T⁻²) = LT⁻¹, which is velocity."
+       ],
+       "answer": "yes (a correct formula also needs the factor √2, which dimensions cannot show)"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing pressure as MLT⁻².",
+       "fix": "That is force. Pressure is force per area: ML⁻¹T⁻²."
+      },
+      {
+       "type": "check",
+       "prompt": "Which has the same dimensions as torque: force, work or power?",
+       "answer": "Work (ML²T⁻²)."
+      }
+     ]
+    },
+    {
+     "id": "errors",
+     "title": "Errors",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For sums and differences, absolute errors add: Δ(a ± b) = Δa + Δb. For products and quotients, relative errors add: if x = aᵐbⁿ/cᵖ then Δx/x = mΔa/a + nΔb/b + pΔc/c. Errors never cancel, and powers multiply the relative error."
+      },
+      {
+       "type": "equation",
+       "latex": "\\dfrac{\\Delta x}{x} = m\\dfrac{\\Delta a}{a} + n\\dfrac{\\Delta b}{b} + p\\dfrac{\\Delta c}{c}",
+       "plain": "error in x = aᵐbⁿ/cᵖ"
+      },
+      {
+       "type": "example",
+       "title": "Error in density",
+       "problem": "Mass is measured with a 2% error and the side of a cube with a 1% error. Find the error in its density.",
+       "steps": [
+        "ρ = m/l³, so Δρ/ρ = Δm/m + 3Δl/l.",
+        "= 2% + 3 × 1%."
+       ],
+       "answer": "5%"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Subtracting the errors because density divides by volume.",
+       "fix": "Relative errors always add."
+      },
+      {
+       "type": "check",
+       "prompt": "The radius of a sphere has a 2% error. What is the error in its volume?",
+       "answer": "3 × 2% = 6%."
+      }
+     ]
+    },
+    {
+     "id": "sigfig",
+     "title": "Significant figures",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "All non-zero digits are significant. Zeros between non-zero digits are significant. Leading zeros (0.00…) are not. Trailing zeros are significant only after a decimal point. In multiplication and division, keep as many significant figures as the least precise number; in addition and subtraction, keep as many decimal places as the least precise number."
+      },
+      {
+       "type": "example",
+       "title": "Counting",
+       "problem": "How many significant figures are in 0.05080?",
+       "steps": [
+        "Leading zeros do not count; the zero between 5 and 8 counts; the trailing zero after the decimal point counts."
+       ],
+       "answer": "4 (5, 0, 8, 0)"
+      },
+      {
+       "type": "check",
+       "prompt": "How many significant figures are in 2.300 × 10⁴?",
+       "answer": "4."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Force",
+     "back": "MLT⁻²"
+    },
+    {
+     "front": "Energy, work, torque",
+     "back": "ML²T⁻²"
+    },
+    {
+     "front": "Power",
+     "back": "ML²T⁻³"
+    },
+    {
+     "front": "Pressure, stress, Young's modulus",
+     "back": "ML⁻¹T⁻²"
+    },
+    {
+     "front": "Planck's constant, angular momentum",
+     "back": "ML²T⁻¹"
+    },
+    {
+     "front": "Error in a product or quotient",
+     "back": "relative errors add"
+    },
+    {
+     "front": "Error in aⁿ",
+     "back": "n times the relative error"
+    },
+    {
+     "front": "Leading zeros",
+     "back": "never significant"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "meas-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The dimensions of pressure are",
+   "options": [
+    {
+     "id": "A",
+     "text": "ML⁻¹T⁻²"
+    },
+    {
+     "id": "B",
+     "text": "MLT⁻²",
+     "whyWrong": "That is force; pressure is force per area.",
+     "misconception": "PHY.MEAS.M.DIM_WRONG"
+    },
+    {
+     "id": "C",
+     "text": "ML²T⁻²",
+     "whyWrong": "That is energy.",
+     "misconception": "PHY.MEAS.M.DIM_WRONG"
+    },
+    {
+     "id": "D",
+     "text": "ML⁻²T⁻²",
+     "whyWrong": "Divide MLT⁻² by L², giving ML⁻¹T⁻².",
+     "misconception": "PHY.MEAS.M.DIM_WRONG"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Pressure = force/area."
+   ],
+   "solution": "MLT⁻²/L² = ML⁻¹T⁻².",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "PHY.MEAS.DIM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "meas-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which quantity has the same dimensions as torque?",
+   "options": [
+    {
+     "id": "A",
+     "text": "work"
+    },
+    {
+     "id": "B",
+     "text": "force",
+     "whyWrong": "Torque is force × distance.",
+     "misconception": "PHY.MEAS.M.DIM_WRONG"
+    },
+    {
+     "id": "C",
+     "text": "power",
+     "whyWrong": "Power has an extra T⁻¹.",
+     "misconception": "PHY.MEAS.M.DIM_WRONG"
+    },
+    {
+     "id": "D",
+     "text": "momentum",
+     "whyWrong": "Momentum is MLT⁻¹.",
+     "misconception": "PHY.MEAS.M.DIM_WRONG"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Torque = r × F."
+   ],
+   "solution": "Both torque and work are ML²T⁻² (though torque is not energy).",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MEAS.DIM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "meas-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Planck's constant has the same dimensions as",
+   "options": [
+    {
+     "id": "A",
+     "text": "angular momentum"
+    },
+    {
+     "id": "B",
+     "text": "energy",
+     "whyWrong": "E = hν, so h = E/ν = ML²T⁻²/T⁻¹ = ML²T⁻¹.",
+     "misconception": "PHY.MEAS.M.DIM_WRONG"
+    },
+    {
+     "id": "C",
+     "text": "power",
+     "whyWrong": "Power is ML²T⁻³.",
+     "misconception": "PHY.MEAS.M.DIM_WRONG"
+    },
+    {
+     "id": "D",
+     "text": "linear momentum",
+     "whyWrong": "That is MLT⁻¹.",
+     "misconception": "PHY.MEAS.M.DIM_WRONG"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "h = E/ν."
+   ],
+   "solution": "h is ML²T⁻¹, the same as angular momentum (mvr).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.MEAS.DIM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "meas-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the equation y = A sin(ωt − kx), the dimensions of ω/k are those of",
+   "options": [
+    {
+     "id": "A",
+     "text": "velocity"
+    },
+    {
+     "id": "B",
+     "text": "acceleration",
+     "whyWrong": "ω is T⁻¹ and k is L⁻¹, so ω/k is LT⁻¹.",
+     "misconception": "PHY.MEAS.M.DIM_WRONG"
+    },
+    {
+     "id": "C",
+     "text": "frequency",
+     "whyWrong": "ω alone is a frequency; ω/k is a speed.",
+     "misconception": "PHY.MEAS.M.DIM_WRONG"
+    },
+    {
+     "id": "D",
+     "text": "nothing: it is dimensionless",
+     "whyWrong": "ωt and kx are dimensionless, but ω/k is not.",
+     "misconception": "PHY.MEAS.M.DIM_WRONG"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The argument of sin is dimensionless."
+   ],
+   "solution": "[ω] = T⁻¹, [k] = L⁻¹, so [ω/k] = LT⁻¹: the wave speed.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.MEAS.DIM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "meas-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The mass of a cube is measured with a 2% error and its side with a 1% error. The error in its density is",
+   "options": [
+    {
+     "id": "A",
+     "text": "5%"
+    },
+    {
+     "id": "B",
+     "text": "1%",
+     "whyWrong": "Errors never subtract: 2% + 3 × 1%.",
+     "misconception": "PHY.MEAS.M.ERR_SUBTRACT"
+    },
+    {
+     "id": "C",
+     "text": "3%",
+     "whyWrong": "The side is cubed, so its error is multiplied by 3.",
+     "misconception": "PHY.MEAS.M.ERR_SUBTRACT"
+    },
+    {
+     "id": "D",
+     "text": "−1%",
+     "whyWrong": "Errors always add.",
+     "misconception": "PHY.MEAS.M.ERR_SUBTRACT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ρ = m/l³."
+   ],
+   "solution": "Δρ/ρ = 2% + 3(1%) = 5%.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MEAS.ERR"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "meas-006",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "The radius of a sphere is measured with a 2% error. Find the percentage error in its volume.",
+   "answerKey": {
+    "value": "6",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "V ∝ r³."
+   ],
+   "solution": "3 × 2% = 6%.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MEAS.ERR"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "meas-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Two lengths are (10.0 ± 0.1) cm and (5.0 ± 0.1) cm. Their difference is",
+   "options": [
+    {
+     "id": "A",
+     "text": "(5.0 ± 0.2) cm"
+    },
+    {
+     "id": "B",
+     "text": "(5.0 ± 0.0) cm",
+     "whyWrong": "Absolute errors add even when the quantities are subtracted.",
+     "misconception": "PHY.MEAS.M.ERR_SUBTRACT"
+    },
+    {
+     "id": "C",
+     "text": "(5.0 ± 0.1) cm",
+     "whyWrong": "Each length brings its own 0.1 cm.",
+     "misconception": "PHY.MEAS.M.ERR_SUBTRACT"
+    },
+    {
+     "id": "D",
+     "text": "(15.0 ± 0.2) cm",
+     "whyWrong": "That is the sum.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Δ(a − b) = Δa + Δb."
+   ],
+   "solution": "5.0 cm with error 0.1 + 0.1 = 0.2 cm.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MEAS.ERR"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "meas-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The number of significant figures in 0.05080 is",
+   "options": [
+    {
+     "id": "A",
+     "text": "4"
+    },
+    {
+     "id": "B",
+     "text": "6",
+     "whyWrong": "Leading zeros do not count.",
+     "misconception": "PHY.MEAS.M.SIGFIG_ZEROS"
+    },
+    {
+     "id": "C",
+     "text": "3",
+     "whyWrong": "The trailing zero after the decimal point counts.",
+     "misconception": "PHY.MEAS.M.SIGFIG_ZEROS"
+    },
+    {
+     "id": "D",
+     "text": "5",
+     "whyWrong": "Only the zero before 5 after the point is a leading zero; it does not count.",
+     "misconception": "PHY.MEAS.M.SIGFIG_ZEROS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Leading zeros never count; trailing zeros after a decimal point do."
+   ],
+   "solution": "5, 0, 8, 0: four significant figures.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MEAS.SIGFIG"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "meas-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "4.237 × 2.1 should be reported as",
+   "options": [
+    {
+     "id": "A",
+     "text": "8.9"
+    },
+    {
+     "id": "B",
+     "text": "8.8977",
+     "whyWrong": "Keep only as many figures as the least precise number, two.",
+     "misconception": "PHY.MEAS.M.SIGFIG_ZEROS"
+    },
+    {
+     "id": "C",
+     "text": "8.90",
+     "whyWrong": "Two significant figures, not three.",
+     "misconception": "PHY.MEAS.M.SIGFIG_ZEROS"
+    },
+    {
+     "id": "D",
+     "text": "9",
+     "whyWrong": "2.1 has two significant figures, so keep two: 8.9.",
+     "misconception": "PHY.MEAS.M.SIGFIG_ZEROS"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Multiplication: least number of significant figures."
+   ],
+   "solution": "8.8977 rounded to two significant figures is 8.9.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MEAS.SIGFIG"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

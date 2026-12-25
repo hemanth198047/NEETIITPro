@@ -1,0 +1,816 @@
+{
+ "lesson": {
+  "id": "learn-phy-atoms-nuclei",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.ATOMS_NUCLEI",
+  "title": "Atoms and nuclei: from Bohr's model to nuclear energy",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Two scales, one theme",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "An atom is mostly empty space with a tiny, heavy nucleus. Electrons are held by electric attraction and can sit only in certain energy levels; jumping between levels emits or absorbs photons of exact energies. The nucleus is held together by the strong nuclear force; rearranging nucleons releases energy because the mass of the products is slightly less than the mass of what went in (E = mc²)."
+      },
+      {
+       "type": "analogy",
+       "text": "Energy levels are like the rungs of a ladder that get closer together as you climb. An electron can stand on a rung but never between two."
+      }
+     ]
+    },
+    {
+     "id": "bohr",
+     "title": "Bohr model and spectra",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Bohr's model of hydrogen: angular momentum is quantised, mvr = nh/2π. The radius grows as n² (r₁ = 0.53 Å), and the energy is Eₙ = −13.6/n² eV. The ground state (n = 1) is −13.6 eV, so 13.6 eV is needed to ionise hydrogen. A jump from level n₂ down to n₁ emits a photon of energy E = 13.6(1/n₁² − 1/n₂²) eV."
+      },
+      {
+       "type": "equation",
+       "latex": "E_n = -\\dfrac{13.6}{n^2}\\ \\text{eV},\\qquad r_n = 0.53\\,n^2\\ \\text{Å},\\qquad \\dfrac1\\lambda = R\\left(\\dfrac{1}{n_1^2} - \\dfrac{1}{n_2^2}\\right)",
+       "plain": "Bohr energy, radius and the Rydberg formula"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Lyman series: jumps down to n = 1, in the ultraviolet.",
+        "Balmer series: down to n = 2, visible.",
+        "Paschen, Brackett, Pfund: down to n = 3, 4, 5, infrared.",
+        "From level n, the number of possible spectral lines is n(n − 1)/2."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "A Balmer line",
+       "problem": "Find the energy of the photon emitted when a hydrogen electron falls from n = 3 to n = 2.",
+       "steps": [
+        "E = 13.6(1/4 − 1/9) = 13.6 × 5/36."
+       ],
+       "answer": "about 1.89 eV (red light, 656 nm)"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing the energies as positive, so that higher levels look lower.",
+       "fix": "Bound energies are negative; −1.51 eV (n = 3) is higher than −3.4 eV (n = 2)."
+      },
+      {
+       "type": "check",
+       "prompt": "An electron is in the n = 4 level. How many different spectral lines can it produce on the way down?",
+       "answer": "4 × 3/2 = 6."
+      }
+     ]
+    },
+    {
+     "id": "binding",
+     "title": "Nuclear size, binding energy, fission and fusion",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Nuclear radius R = R₀A^{1/3} with R₀ ≈ 1.2 fm, so all nuclei have about the same density. The mass of a nucleus is less than the sum of its nucleons' masses; this mass defect Δm, times c², is the binding energy (1 u ≈ 931.5 MeV). Binding energy per nucleon peaks near iron (about 8.8 MeV): heavy nuclei release energy by splitting (fission) and light nuclei by joining (fusion)."
+      },
+      {
+       "type": "equation",
+       "latex": "R = R_0 A^{1/3},\\qquad E_b = \\Delta m\\,c^2,\\qquad 1\\ \\text{u} \\approx 931.5\\ \\text{MeV}",
+       "plain": "size and binding energy"
+      },
+      {
+       "type": "example",
+       "title": "Binding energy",
+       "problem": "A nucleus has a mass defect of 0.03 u. Find its binding energy.",
+       "steps": [
+        "E_b = 0.03 × 931.5 MeV."
+       ],
+       "answer": "about 27.9 MeV"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling the nucleus with the largest total binding energy the most stable.",
+       "fix": "Stability goes with binding energy per nucleon."
+      },
+      {
+       "type": "check",
+       "prompt": "Two nuclei have mass numbers 27 and 125. What is the ratio of their radii?",
+       "answer": "(27/125)^{1/3} = 3/5."
+      }
+     ]
+    },
+    {
+     "id": "decay",
+     "title": "Radioactive decay",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Unstable nuclei decay at random, but a large sample follows N = N₀e^{−λt}. The half-life T½ = 0.693/λ is the time for half to decay; after n half-lives, (½)ⁿ remains. Alpha decay removes a helium nucleus (A − 4, Z − 2). Beta-minus decay turns a neutron into a proton (A same, Z + 1). Gamma decay releases energy only (no change in A or Z)."
+      },
+      {
+       "type": "equation",
+       "latex": "N = N_0 e^{-\\lambda t},\\qquad T_{1/2} = \\dfrac{0.693}{\\lambda},\\qquad N = N_0\\left(\\tfrac12\\right)^{t/T_{1/2}}",
+       "plain": "decay law"
+      },
+      {
+       "type": "example",
+       "title": "Half-life",
+       "problem": "A sample has a half-life of 5 days. What fraction remains after 15 days?",
+       "steps": [
+        "15/5 = 3 half-lives.",
+        "(½)³ = 1/8."
+       ],
+       "answer": "1/8"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking two half-lives finish the sample.",
+       "fix": "Each half-life halves what remains: ½, then ¼, then ⅛…"
+      },
+      {
+       "type": "check",
+       "prompt": "U-238 (Z = 92) emits one alpha and then two beta-minus particles. What are the new A and Z?",
+       "answer": "A = 234, Z = 92 − 2 + 2 = 92 (an isotope of uranium)."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Hydrogen energy levels",
+     "back": "Eₙ = −13.6/n² eV"
+    },
+    {
+     "front": "Bohr radius",
+     "back": "rₙ = 0.53 n² Å"
+    },
+    {
+     "front": "Lyman / Balmer",
+     "back": "down to n = 1 (UV) / n = 2 (visible)"
+    },
+    {
+     "front": "Lines from level n",
+     "back": "n(n − 1)/2"
+    },
+    {
+     "front": "Nuclear radius",
+     "back": "R = 1.2 A^{1/3} fm"
+    },
+    {
+     "front": "1 u",
+     "back": "931.5 MeV"
+    },
+    {
+     "front": "Most stable nuclei",
+     "back": "near iron, highest binding energy per nucleon"
+    },
+    {
+     "front": "Half-life",
+     "back": "T½ = 0.693/λ"
+    },
+    {
+     "front": "Alpha decay",
+     "back": "A − 4, Z − 2"
+    },
+    {
+     "front": "Beta-minus decay",
+     "back": "A same, Z + 1"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "an-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The energy of a hydrogen atom's electron in the n = 2 level is",
+   "options": [
+    {
+     "id": "A",
+     "text": "−3.4 eV"
+    },
+    {
+     "id": "B",
+     "text": "−6.8 eV",
+     "whyWrong": "Divide by n², not n.",
+     "misconception": "PHY.AN.M.ENERGY_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "+3.4 eV",
+     "whyWrong": "Bound-state energies are negative.",
+     "misconception": "PHY.AN.M.ENERGY_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "−13.6 eV",
+     "whyWrong": "That is the ground state, n = 1.",
+     "misconception": "PHY.AN.M.ENERGY_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Eₙ = −13.6/n² eV."
+   ],
+   "solution": "E₂ = −13.6/4 = −3.4 eV.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.AN.BOHR"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "an-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The photon emitted when a hydrogen electron falls from n = 3 to n = 2 has an energy of about",
+   "options": [
+    {
+     "id": "A",
+     "text": "1.89 eV"
+    },
+    {
+     "id": "B",
+     "text": "13.6 eV",
+     "whyWrong": "That is the ionisation energy from n = 1.",
+     "misconception": "PHY.AN.M.ENERGY_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "4.9 eV",
+     "whyWrong": "That adds the two levels' energies; subtract them.",
+     "misconception": "PHY.AN.M.ENERGY_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "10.2 eV",
+     "whyWrong": "That is the n = 2 to n = 1 (Lyman) line.",
+     "misconception": "PHY.AN.M.ENERGY_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "E = 13.6(1/2² − 1/3²) eV."
+   ],
+   "solution": "E = 13.6 × 5/36 ≈ 1.89 eV.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.AN.BOHR"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "an-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Electrons in a sample of hydrogen atoms are excited to the n = 6 level. The largest number of different spectral lines they can produce as they return to the ground state is",
+   "options": [
+    {
+     "id": "A",
+     "text": "15"
+    },
+    {
+     "id": "B",
+     "text": "5",
+     "whyWrong": "That counts only one jump at a time straight down; count every pair of levels.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "30",
+     "whyWrong": "n(n − 1) counts each pair twice; divide by 2.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "21",
+     "whyWrong": "That is for n = 7.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Count the pairs of levels: n(n − 1)/2."
+   ],
+   "solution": "6 × 5/2 = 15.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.AN.BOHR"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "an-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The lines of the hydrogen spectrum that lie in the visible region belong to the",
+   "options": [
+    {
+     "id": "A",
+     "text": "Balmer series"
+    },
+    {
+     "id": "B",
+     "text": "Lyman series",
+     "whyWrong": "Lyman lines (to n = 1) are ultraviolet.",
+     "misconception": "PHY.AN.M.ENERGY_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "Paschen series",
+     "whyWrong": "Paschen lines (to n = 3) are infrared.",
+     "misconception": "PHY.AN.M.ENERGY_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "Pfund series",
+     "whyWrong": "Pfund lines (to n = 5) are far infrared.",
+     "misconception": "PHY.AN.M.ENERGY_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Which final level gives visible photons?"
+   ],
+   "solution": "Jumps down to n = 2 give energies of 1.9–3.4 eV: visible light, the Balmer series.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "PHY.AN.BOHR"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "an-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The radius of the hydrogen atom in its ground state is 0.53 Å. In the n = 3 state its radius is",
+   "options": [
+    {
+     "id": "A",
+     "text": "4.77 Å"
+    },
+    {
+     "id": "B",
+     "text": "1.59 Å",
+     "whyWrong": "r grows as n², not n.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "0.18 Å",
+     "whyWrong": "Higher levels are larger, not smaller.",
+     "misconception": "PHY.AN.M.ENERGY_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "0.059 Å",
+     "whyWrong": "r grows with n².",
+     "misconception": "PHY.AN.M.ENERGY_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "rₙ = 0.53 n² Å."
+   ],
+   "solution": "r₃ = 0.53 × 9 = 4.77 Å.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.AN.BOHR"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "an-006",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A nucleus has a mass defect of 0.03 u. Find its binding energy in MeV (1 u = 931.5 MeV).",
+   "answerKey": {
+    "value": "27.9",
+    "absTol": "0.1"
+   },
+   "hints": [
+    "E_b = Δm × 931.5 MeV."
+   ],
+   "solution": "E_b = 0.03 × 931.5 ≈ 27.9 MeV.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.AN.NUCLEUS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "an-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The ratio of the radii of nuclei with mass numbers 27 and 125 is",
+   "options": [
+    {
+     "id": "A",
+     "text": "3 : 5"
+    },
+    {
+     "id": "B",
+     "text": "27 : 125",
+     "whyWrong": "R ∝ A^{1/3}: take cube roots.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "9 : 25",
+     "whyWrong": "Cube roots, not square roots of the cube roots.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "1 : 1",
+     "whyWrong": "Larger nuclei are bigger; it is density that stays the same.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "R = R₀A^{1/3}."
+   ],
+   "solution": "27^{1/3} : 125^{1/3} = 3 : 5.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.AN.NUCLEUS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "an-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The most stable nuclei are those with",
+   "options": [
+    {
+     "id": "A",
+     "text": "the highest binding energy per nucleon, near iron"
+    },
+    {
+     "id": "B",
+     "text": "the largest total binding energy, like uranium",
+     "whyWrong": "Total binding energy grows with size; stability goes with energy per nucleon.",
+     "misconception": "PHY.AN.M.BE_TOTAL"
+    },
+    {
+     "id": "C",
+     "text": "the most neutrons",
+     "whyWrong": "Too many neutrons make a nucleus unstable.",
+     "misconception": "PHY.AN.M.BE_TOTAL"
+    },
+    {
+     "id": "D",
+     "text": "the smallest mass",
+     "whyWrong": "Hydrogen-1 has no binding at all.",
+     "misconception": "PHY.AN.M.BE_TOTAL"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Look at the binding-energy curve."
+   ],
+   "solution": "Binding energy per nucleon peaks near A ≈ 56 (iron), the most stable region.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.AN.NUCLEUS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "an-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Energy is released when a heavy nucleus splits into two medium-sized nuclei because",
+   "options": [
+    {
+     "id": "A",
+     "text": "the products have a higher binding energy per nucleon"
+    },
+    {
+     "id": "B",
+     "text": "the products have a larger total mass",
+     "whyWrong": "The products have slightly less mass; that missing mass is the energy released.",
+     "misconception": "PHY.AN.M.BE_TOTAL"
+    },
+    {
+     "id": "C",
+     "text": "neutrons are destroyed in fission",
+     "whyWrong": "Nucleons are conserved; only binding changes.",
+     "misconception": "PHY.AN.M.BE_TOTAL"
+    },
+    {
+     "id": "D",
+     "text": "the strong force becomes repulsive",
+     "whyWrong": "Energy comes from tighter binding in the products.",
+     "misconception": "PHY.AN.M.BE_TOTAL"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Where is uranium on the binding-energy curve?"
+   ],
+   "solution": "Medium nuclei are more tightly bound per nucleon, so the total mass falls and Δm c² is released.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.AN.FISSION"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "an-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A radioactive sample has a half-life of 5 days. After 15 days, the fraction remaining is",
+   "options": [
+    {
+     "id": "A",
+     "text": "1/8"
+    },
+    {
+     "id": "B",
+     "text": "0",
+     "whyWrong": "Each half-life halves what remains; it never reaches zero this way.",
+     "misconception": "PHY.AN.M.HALF_LIFE_LINEAR"
+    },
+    {
+     "id": "C",
+     "text": "1/3",
+     "whyWrong": "Three half-lives give (½)³, not ⅓.",
+     "misconception": "PHY.AN.M.HALF_LIFE_LINEAR"
+    },
+    {
+     "id": "D",
+     "text": "1/6",
+     "whyWrong": "Halve three times: ½ × ½ × ½.",
+     "misconception": "PHY.AN.M.HALF_LIFE_LINEAR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "(½)^{t/T½}."
+   ],
+   "solution": "15/5 = 3 half-lives, so (½)³ = 1/8 remains.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.AN.DECAY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "an-011",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A sample's activity falls to 1/16 of its starting value in 40 hours. Find its half-life in hours.",
+   "answerKey": {
+    "value": "10",
+    "absTol": "0.05"
+   },
+   "hints": [
+    "1/16 = (½)⁴."
+   ],
+   "solution": "Four half-lives in 40 h, so T½ = 10 h.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.AN.DECAY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "an-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "²³⁸U (Z = 92) emits one alpha particle and then two beta-minus particles. The final nucleus has",
+   "options": [
+    {
+     "id": "A",
+     "text": "A = 234, Z = 92"
+    },
+    {
+     "id": "B",
+     "text": "A = 234, Z = 88",
+     "whyWrong": "Each beta-minus raises Z by 1, so the two betas bring Z back up to 92.",
+     "misconception": "PHY.AN.M.DECAY_CHANGES"
+    },
+    {
+     "id": "C",
+     "text": "A = 230, Z = 90",
+     "whyWrong": "An alpha removes 4 from A once; betas do not change A.",
+     "misconception": "PHY.AN.M.DECAY_CHANGES"
+    },
+    {
+     "id": "D",
+     "text": "A = 238, Z = 94",
+     "whyWrong": "The alpha lowers A by 4 and Z by 2.",
+     "misconception": "PHY.AN.M.DECAY_CHANGES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Alpha: A − 4, Z − 2. Beta-minus: Z + 1."
+   ],
+   "solution": "After α: A 234, Z 90. Two β⁻: Z 92. So A = 234, Z = 92.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.AN.DECAY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "an-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In beta-minus decay, inside the nucleus",
+   "options": [
+    {
+     "id": "A",
+     "text": "a neutron changes into a proton, an electron and an antineutrino"
+    },
+    {
+     "id": "B",
+     "text": "a proton changes into a neutron",
+     "whyWrong": "That is beta-plus decay.",
+     "misconception": "PHY.AN.M.DECAY_CHANGES"
+    },
+    {
+     "id": "C",
+     "text": "an electron orbiting the atom is thrown out",
+     "whyWrong": "The beta particle comes from the nucleus.",
+     "misconception": "PHY.AN.M.DECAY_CHANGES"
+    },
+    {
+     "id": "D",
+     "text": "two protons and two neutrons are emitted",
+     "whyWrong": "That is alpha decay.",
+     "misconception": "PHY.AN.M.DECAY_CHANGES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Z rises by 1 while A stays the same."
+   ],
+   "solution": "n → p + e⁻ + ν̄: Z rises by 1, A is unchanged.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.AN.DECAY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "an-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A radioactive substance has decay constant λ = 0.0693 per day. Its half-life is",
+   "options": [
+    {
+     "id": "A",
+     "text": "10 days"
+    },
+    {
+     "id": "B",
+     "text": "0.1 days",
+     "whyWrong": "T½ = 0.693/λ, not λ/0.693.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "14.4 days",
+     "whyWrong": "That is the mean life 1/λ.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "6.93 days",
+     "whyWrong": "Divide 0.693 by λ = 0.0693.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "T½ = 0.693/λ."
+   ],
+   "solution": "T½ = 0.693/0.0693 = 10 days.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.AN.DECAY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

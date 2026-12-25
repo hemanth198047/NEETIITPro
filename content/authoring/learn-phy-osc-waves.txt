@@ -1,0 +1,190 @@
+# Oscillations and waves, built from scratch.
+
+=== LEARN learn-phy-osc-waves | PHY.U.OSC_WAVES | Oscillations and waves from scratch | PHYSICS
+## start | Back-and-forth, and passing it on | quick,standard,deep
+p: An oscillation is motion that repeats: a swing, a spring, a guitar string. When the restoring force is proportional to the displacement (F = −kx), the motion is simple harmonic and its period does not depend on how big the swing is. A wave is an oscillation passed from one particle to the next: energy travels, the particles stay roughly where they are.
+analogy: In a stadium "Mexican wave", each person only stands up and sits down, yet the wave runs right round the ground.
+
+## shm | Simple harmonic motion | quick,standard,deep
+p: x = A sin(ωt + φ). The velocity v = ω√(A² − x²) is largest (ωA) at the mean position and zero at the extremes. The acceleration a = −ω²x is zero at the mean and largest (ω²A) at the extremes. Total energy E = ½mω²A² stays constant, swapping between kinetic and potential.
+eq: x = A\sin(\omega t + \phi),\qquad v = \omega\sqrt{A^2 - x^2},\qquad a = -\omega^2 x,\qquad E = \tfrac12 m\omega^2 A^2 :: SHM toolkit
+example: Speed at a point :: A particle in SHM has amplitude 5 cm and ω = 4 rad/s. Find its speed when x = 3 cm. :: v = ω√(A² − x²) = 4√(25 − 9) cm/s. || = 4 × 4. :: 16 cm/s
+mistake: Putting the largest acceleration at the centre. :: The restoring force is largest where the displacement is largest: at the extremes.
+check: At what displacement are the kinetic and potential energies equal? :: x = A/√2.
+
+## systems | Springs and pendulums | quick,standard,deep
+p: A mass m on a spring of constant k: T = 2π√(m/k). A simple pendulum of length l: T = 2π√(l/g) for small swings, with no dependence on the bob's mass. Springs in parallel add (k = k₁ + k₂); in series, 1/k = 1/k₁ + 1/k₂. Cutting a spring in half doubles its k.
+eq: T_{\text{spring}} = 2\pi\sqrt{\dfrac mk},\qquad T_{\text{pendulum}} = 2\pi\sqrt{\dfrac lg} :: the two periods
+example: Longer pendulum :: A pendulum's length is made four times longer. What happens to its period? :: T ∝ √l. :: it doubles
+mistake: Thinking a heavier bob swings more slowly. :: Mass cancels: only l and g matter.
+check: A pendulum clock is taken to the Moon (g is about g/6). Does it run fast or slow? :: Slow: T = 2π√(l/g) grows as g falls.
+
+## waves | Waves | quick,standard,deep
+p: v = fλ for every wave. A wave y = A sin(kx − ωt) moves in +x with speed ω/k, where k = 2π/λ. Transverse waves on a string travel at v = √(T/μ) (tension over mass per unit length). Sound in a gas travels at v = √(γP/ρ); it rises with temperature (v ∝ √T) and does not depend on pressure at fixed temperature.
+eq: v = f\lambda,\qquad v_{\text{string}} = \sqrt{\dfrac T\mu},\qquad v_{\text{sound}} = \sqrt{\dfrac{\gamma P}{\rho}} :: wave speeds
+example: Reading a wave equation :: A wave is y = 0.02 sin(4πx − 400πt), in SI units. Find its speed. :: v = ω/k = 400π/4π. :: 100 m/s
+check: The tension in a string is made four times larger. What happens to the wave speed? :: It doubles: v ∝ √T.
+
+## standing | Standing waves and beats | standard,deep
+p: Two identical waves travelling in opposite directions make a standing wave, with nodes (no motion) half a wavelength apart. A string fixed at both ends: f = nv/2L (all harmonics). A pipe open at both ends: f = nv/2L (all harmonics). A pipe closed at one end: f = nv/4L with only odd n (1, 3, 5…). Two sounds of slightly different frequencies produce beats at |f₁ − f₂| per second.
+eq: f_n = \dfrac{nv}{2L}\ \text{(string, open pipe)},\qquad f_n = \dfrac{nv}{4L},\ n = 1, 3, 5\ldots\ \text{(closed pipe)},\qquad f_{\text{beat}} = |f_1 - f_2| :: harmonics and beats
+example: Closed pipe :: A pipe 0.5 m long is closed at one end. Sound travels at 340 m/s. Find its fundamental frequency and the next harmonic it can produce. :: f₁ = v/4L = 340/2 = 170 Hz. || Only odd harmonics: next is 3f₁. :: 170 Hz; 510 Hz
+mistake: Expecting 2f₁ from a closed pipe. :: A closed pipe has only odd harmonics.
+check: Two tuning forks give 4 beats per second. One is 256 Hz. What could the other be? :: 252 Hz or 260 Hz.
+
+## doppler | The Doppler effect | standard,deep
+p: When a source of sound and a listener move towards each other the pitch rises; moving apart it falls. With v the speed of sound: f' = f (v ± v_L)/(v ∓ v_S). Choose the signs that make the frequency go up when they approach.
+eq: f' = f\,\dfrac{v + v_L}{v - v_S}\ \text{(both approaching)} :: Doppler effect
+example: Approaching train :: A train sounding a 500 Hz horn approaches a stationary listener at 34 m/s. Sound travels at 340 m/s. What frequency is heard? :: f' = 500 × 340/(340 − 34) = 500 × 340/306. :: about 556 Hz
+check: Does the pitch change if the source moves at right angles to the line joining it to the listener? :: Not at that instant: only the component of velocity along the line matters.
+
+card: SHM speed :: ω√(A² − x²), largest at the mean
+card: SHM acceleration :: −ω²x, largest at the extremes
+card: Spring period :: 2π√(m/k)
+card: Pendulum period :: 2π√(l/g), no mass
+card: Springs in series :: 1/k = 1/k₁ + 1/k₂
+card: Wave speed :: v = fλ = ω/k
+card: String wave :: v = √(T/μ)
+card: Closed pipe :: odd harmonics only, f₁ = v/4L
+card: Open pipe :: all harmonics, f₁ = v/2L
+card: Beats :: |f₁ − f₂| per second
+card: Doppler :: approaching raises pitch
+
+=== BANK PHY.U.OSC_WAVES | learn-phy-osc-waves
+
+--- Q osc-001 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.OSC.SHM | diag
+stem: In simple harmonic motion, the acceleration is largest
+*A: at the extreme positions
+B: at the mean position :: There the displacement, and so the force, is zero. :: PHY.OSC.M.MAX_AT_MEAN
+C: halfway between the mean and the extreme :: a = −ω²x grows steadily to the extreme. :: PHY.OSC.M.MAX_AT_MEAN
+D: the same everywhere :: It is proportional to displacement. :: PHY.OSC.M.MAX_AT_MEAN
+hint: a = −ω²x.
+solution: |a| = ω²|x| is largest where |x| = A.
+
+--- Q osc-002 | SINGLE | d2 | 50s | APPLY | skills: PHY.OSC.SHM | diag
+stem: A particle in SHM has amplitude 5 cm and angular frequency 4 rad/s. Its speed when it is 3 cm from the mean position is
+*A: 16 cm/s
+B: 20 cm/s :: That is the largest speed ωA, reached at the mean. :: PHY.OSC.M.MAX_AT_MEAN
+C: 12 cm/s :: That is ωx; use ω√(A² − x²). :: PHY.MFP.M.REARRANGE
+D: 8 cm/s :: √(25 − 9) = 4, times ω = 4. :: PHY.MFP.M.REARRANGE
+hint: v = ω√(A² − x²).
+solution: v = 4√16 = 16 cm/s.
+calc: 4*(25 - 9)**0.5 = 16
+
+--- Q osc-003 | NUMERIC | d2 | 50s | APPLY | skills: PHY.OSC.SHM
+stem: A 1 kg mass oscillates in SHM with amplitude 0.1 m and angular frequency 30 rad/s. Find its total energy in joules.
+answer: 4.5 ± 0.01
+hint: E = ½mω²A².
+solution: E = ½ × 1 × 900 × 0.01 = 4.5 J.
+calc: 0.5*1*30**2*0.1**2 = 4.5
+
+--- Q osc-004 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.OSC.SYSTEMS | diag
+stem: The bob of a simple pendulum is replaced by one twice as heavy, with the length unchanged. The period
+*A: stays the same
+B: doubles :: Mass does not appear in T = 2π√(l/g). :: PHY.OSC.M.PENDULUM_MASS
+C: increases by √2 :: Mass cancels out. :: PHY.OSC.M.PENDULUM_MASS
+D: halves :: A heavier bob does not swing faster. :: PHY.OSC.M.PENDULUM_MASS
+hint: T = 2π√(l/g).
+solution: The period depends only on l and g.
+
+--- Q osc-005 | SINGLE | d1 | 40s | APPLY | skills: PHY.OSC.SYSTEMS | diag
+stem: The length of a simple pendulum is made four times longer. Its period becomes
+*A: twice as long
+B: four times as long :: T ∝ √l. :: PHY.MFP.M.REARRANGE
+C: half as long :: A longer pendulum swings more slowly. :: PHY.MFP.M.REARRANGE
+D: sixteen times as long :: T ∝ √l, not l². :: PHY.MFP.M.REARRANGE
+hint: T ∝ √l.
+solution: √4 = 2.
+
+--- Q osc-006 | SINGLE | d2 | 50s | APPLY | skills: PHY.OSC.SYSTEMS | diag
+stem: Two springs of constant 200 N/m each are joined in series and a 2 kg mass hangs from them. Compared with one spring alone, the period of oscillation
+*A: increases by √2
+B: halves :: In series the combination is softer, so the period grows. :: PHY.OSC.M.SPRING_SERIES
+C: doubles :: k halves, so T grows by √2, not 2. :: PHY.MFP.M.REARRANGE
+D: decreases by √2 :: That would be the parallel arrangement. :: PHY.OSC.M.SPRING_SERIES
+hint: Series: 1/k = 1/k₁ + 1/k₂; T ∝ 1/√k.
+solution: k = 100 N/m (half), so T grows by √2.
+calc: (200/100)**0.5 = 1.414
+
+--- Q osc-007 | SINGLE | d2 | 40s | APPLY | skills: PHY.OSC.SYSTEMS
+stem: A pendulum clock that keeps correct time on Earth is taken to the Moon. It will
+*A: run slow
+B: run fast :: Smaller g makes the period longer: the clock ticks less often. :: PHY.OSC.M.PENDULUM_MASS
+C: keep correct time :: T depends on g. :: PHY.OSC.M.PENDULUM_MASS
+D: stop completely :: It still swings, just more slowly. :: PHY.OSC.M.PENDULUM_MASS
+hint: T = 2π√(l/g).
+solution: g on the Moon is about g/6, so T is about √6 times longer: the clock loses time.
+
+--- Q osc-008 | SINGLE | d2 | 50s | APPLY | skills: PHY.OSC.WAVE | diag
+stem: A wave is described by y = 0.02 sin(4πx − 400πt) in SI units. Its speed is
+*A: 100 m/s
+B: 0.01 m/s :: v = ω/k, not k/ω. :: PHY.MFP.M.REARRANGE
+C: 400 m/s :: Divide ω = 400π by k = 4π. :: PHY.MFP.M.REARRANGE
+D: 200 m/s :: v = 400π/4π. :: PHY.MFP.M.REARRANGE
+hint: v = ω/k.
+solution: v = 400π/4π = 100 m/s, in the +x direction.
+calc: 400/4 = 100
+
+--- Q osc-009 | SINGLE | d2 | 40s | APPLY | skills: PHY.OSC.WAVE
+stem: The tension in a stretched string is made four times larger. The speed of transverse waves on it
+*A: doubles
+B: becomes four times :: v = √(T/μ). :: PHY.MFP.M.REARRANGE
+C: halves :: More tension means faster waves. :: PHY.MFP.M.REARRANGE
+D: stays the same :: v depends on T. :: PHY.MFP.M.REARRANGE
+hint: v ∝ √T.
+solution: √4 = 2.
+
+--- Q osc-010 | NUMERIC | d1 | 40s | APPLY | skills: PHY.OSC.WAVE
+stem: A sound wave of frequency 680 Hz travels at 340 m/s. Find its wavelength in cm.
+answer: 50 ± 0.1
+hint: λ = v/f.
+solution: λ = 340/680 = 0.5 m = 50 cm.
+calc: 340/680*100 = 50
+
+--- Q osc-011 | SINGLE | d2 | 60s | APPLY | skills: PHY.OSC.STANDING | diag
+stem: A pipe 0.5 m long is closed at one end. If sound travels at 340 m/s, its two lowest resonant frequencies are
+*A: 170 Hz and 510 Hz
+B: 170 Hz and 340 Hz :: A closed pipe has only odd harmonics. :: PHY.OSC.M.PIPE_HARMONICS
+C: 340 Hz and 680 Hz :: Those are for a pipe open at both ends. :: PHY.OSC.M.PIPE_HARMONICS
+D: 85 Hz and 255 Hz :: f₁ = v/4L = 340/2. :: PHY.MFP.M.REARRANGE
+hint: f = nv/4L, n odd.
+solution: f₁ = 340/(4 × 0.5) = 170 Hz; next is 3f₁ = 510 Hz.
+calc: 340/(4*0.5) = 170
+
+--- Q osc-012 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.OSC.STANDING
+stem: A pipe open at both ends has fundamental frequency f. If one end is closed, the fundamental becomes
+*A: f/2
+B: 2f :: Closing one end doubles the effective length per loop, lowering the pitch. :: PHY.OSC.M.PIPE_HARMONICS
+C: f :: The boundary condition changes the fundamental. :: PHY.OSC.M.PIPE_HARMONICS
+D: 3f :: 3f is a higher harmonic, not the new fundamental. :: PHY.OSC.M.PIPE_HARMONICS
+hint: Open: v/2L. Closed: v/4L.
+solution: v/4L is half of v/2L.
+
+--- Q osc-013 | SINGLE | d1 | 30s | APPLY | skills: PHY.OSC.STANDING | diag
+stem: Two tuning forks of 256 Hz and 260 Hz are sounded together. The number of beats heard per second is
+*A: 4
+B: 516 :: Beats are the difference, not the sum. :: PHY.MFP.M.REARRANGE
+C: 258 :: 258 Hz is the average pitch heard, not the beat rate. :: PHY.MFP.M.REARRANGE
+D: 2 :: The beat frequency is the whole difference, 4. :: PHY.MFP.M.REARRANGE
+hint: f_beat = |f₁ − f₂|.
+solution: 260 − 256 = 4 beats per second.
+calc: 260 - 256 = 4
+
+--- Q osc-014 | SINGLE | d2 | 60s | APPLY | skills: PHY.OSC.DOPPLER | diag
+stem: A train sounding a 500 Hz horn approaches a stationary listener at 34 m/s (speed of sound 340 m/s). The listener hears about
+*A: 556 Hz
+B: 450 Hz :: Approaching raises the pitch. :: PHY.OSC.M.DOPPLER_SIGN
+C: 550 Hz :: That treats the listener as moving; here the source moves: f' = fv/(v − v_s). :: PHY.OSC.M.DOPPLER_SIGN
+D: 455 Hz :: That is the frequency heard after it passes, moving away. :: PHY.OSC.M.DOPPLER_SIGN
+hint: f' = f v/(v − v_s).
+solution: f' = 500 × 340/306 ≈ 556 Hz.
+calc: 500*340/(340 - 34) = 555.6
+
+--- Q osc-015 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.OSC.WAVE
+stem: At a fixed temperature, the speed of sound in air when the pressure is doubled
+*A: stays the same
+B: doubles :: Doubling P also doubles ρ, so γP/ρ is unchanged. :: PHY.MFP.M.REARRANGE
+C: rises by √2 :: P and ρ change together. :: PHY.MFP.M.REARRANGE
+D: halves :: Speed does not fall with pressure. :: PHY.MFP.M.REARRANGE
+hint: v = √(γP/ρ), and at fixed T, P ∝ ρ.
+solution: P/ρ = RT/M is fixed at fixed T, so v is unchanged; it depends on temperature.

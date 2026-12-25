@@ -1,0 +1,137 @@
+# Thermodynamics, built from scratch.
+
+=== LEARN learn-phy-thermodynamics | PHY.U.THERMODYNAMICS | Thermodynamics: heat, work and engines from scratch | PHYSICS
+## start | Energy bookkeeping | quick,standard,deep
+p: Thermodynamics is careful bookkeeping of energy. A gas has internal energy U (the energy of its molecules). You can change U by heating the gas (Q) or by letting it do work (W). The first law just says energy is conserved: ΔU = Q − W. The second law says which way heat flows on its own (hot to cold) and why no engine can be perfect.
+analogy: Think of U as a bank balance. Heat added is a deposit; work done by the gas is a withdrawal. The balance changes by deposits minus withdrawals.
+
+## first | The first law | quick,standard,deep
+p: ΔU = Q − W, where Q is heat added to the gas and W is the work done by the gas. Work done by a gas at constant pressure is W = PΔV; in general W is the area under the P–V curve. For an ideal gas, U depends only on temperature: ΔU = nC_vΔT.
+eq: \Delta U = Q - W,\qquad W = P\Delta V\ \text{(constant P)},\qquad \Delta U = nC_v\Delta T :: the first law
+example: Heat in, work out :: A gas absorbs 500 J of heat and does 200 J of work. Find the change in its internal energy. :: ΔU = Q − W = 500 − 200. :: 300 J (it rises)
+mistake: Adding the work when the gas expands. :: Work done BY the gas is a withdrawal: ΔU = Q − W.
+check: In a full cycle, a gas returns to its starting state. What is ΔU for the cycle? :: Zero, so the net heat absorbed equals the net work done (the area of the loop).
+
+## processes | Four standard processes | quick,standard,deep
+list: Isochoric (constant V): W = 0, so Q = ΔU. ;; Isobaric (constant P): W = PΔV = nRΔT, and Q = nC_pΔT. ;; Isothermal (constant T): ΔU = 0, so Q = W = nRT ln(V₂/V₁), and PV = constant. ;; Adiabatic (no heat, Q = 0): W = −ΔU, and PV^γ = constant; an adiabatic expansion cools the gas.
+p: On a P–V graph an adiabatic curve is steeper than an isothermal one through the same point, because γ > 1. C_p − C_v = R for an ideal gas (Mayer's relation).
+example: Adiabatic compression :: A gas is compressed adiabatically and 300 J of work is done on it. What happens to its internal energy? :: Q = 0 and W (by the gas) = −300 J. || ΔU = Q − W = 0 − (−300). :: rises by 300 J; the gas heats up
+mistake: Thinking no heat enters during an isothermal expansion. :: Heat must enter to supply the work, since ΔU = 0. It is adiabatic processes that have no heat.
+check: Why does air rushing out of a bicycle tyre valve feel cold? :: It expands almost adiabatically, doing work at the cost of its internal energy, so it cools.
+
+## engines | Engines and the second law | standard,deep
+p: A heat engine takes heat Q₁ from a hot source, does work W, and rejects Q₂ to a cold sink: efficiency η = W/Q₁ = 1 − Q₂/Q₁. No engine working between temperatures T₁ and T₂ (kelvin) can beat the Carnot efficiency 1 − T₂/T₁. A refrigerator runs the engine backwards; its coefficient of performance is Q₂/W = T₂/(T₁ − T₂) for the ideal case.
+eq: \eta = 1 - \dfrac{Q_2}{Q_1},\qquad \eta_{\text{Carnot}} = 1 - \dfrac{T_2}{T_1},\qquad \beta = \dfrac{T_2}{T_1 - T_2} :: efficiency and refrigerator COP
+example: Carnot engine :: A Carnot engine works between 527 °C and 127 °C. Find its efficiency. :: Convert: T₁ = 800 K, T₂ = 400 K. || η = 1 − 400/800. :: 0.5 (50%)
+mistake: Using 127/527 in the efficiency. :: Use kelvin: 400/800.
+check: Can an engine be 100% efficient if it has no friction? :: No: the second law requires some heat to be rejected to the cold sink.
+
+card: First law :: ΔU = Q − W (W done by the gas)
+card: Isochoric :: W = 0, Q = ΔU
+card: Isothermal :: ΔU = 0, Q = W
+card: Adiabatic :: Q = 0, PV^γ = constant
+card: Mayer's relation :: C_p − C_v = R
+card: Carnot efficiency :: 1 − T₂/T₁ (kelvin)
+card: Refrigerator COP :: T₂/(T₁ − T₂)
+card: Work in a cycle :: area enclosed on the P–V graph
+
+=== BANK PHY.U.THERMODYNAMICS | learn-phy-thermodynamics
+
+--- Q td-001 | SINGLE | d1 | 40s | APPLY | skills: PHY.TD.FIRST | diag
+stem: A gas absorbs 500 J of heat and does 200 J of work on its surroundings. Its internal energy
+*A: rises by 300 J
+B: rises by 700 J :: Work done by the gas is energy leaving: subtract it. :: PHY.TD.M.SIGN_WORK
+C: falls by 300 J :: More heat came in than work went out. :: PHY.TD.M.SIGN_WORK
+D: stays the same :: ΔU = Q − W is not zero here. :: PHY.TD.M.SIGN_WORK
+hint: ΔU = Q − W.
+solution: ΔU = 500 − 200 = 300 J.
+calc: 500 - 200 = 300
+
+--- Q td-002 | NUMERIC | d2 | 50s | APPLY | skills: PHY.TD.FIRST
+stem: A gas expands at a constant pressure of 2 × 10⁵ Pa from 0.01 m³ to 0.03 m³. Find the work done by the gas in joules.
+answer: 4000 ± 5
+hint: W = PΔV.
+solution: W = 2 × 10⁵ × 0.02 = 4000 J.
+calc: 2e5*(0.03 - 0.01) = 4000
+
+--- Q td-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.TD.FIRST
+stem: A gas is taken round a closed cycle back to its starting state. Over the cycle,
+*A: the net heat absorbed equals the net work done
+B: the net work done is always zero :: The net work is the area of the loop, usually not zero. :: PHY.TD.M.SIGN_WORK
+C: the net heat absorbed is always zero :: Heat in equals work out; neither need be zero. :: PHY.TD.M.SIGN_WORK
+D: the internal energy rises :: Back at the start, U is the same: ΔU = 0. :: PHY.TD.M.SIGN_WORK
+hint: U is a state function.
+solution: ΔU = 0 for a cycle, so Q_net = W_net (the loop's area).
+
+--- Q td-004 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.TD.PROCESS | diag
+stem: In an isothermal expansion of an ideal gas,
+*A: all the heat absorbed is converted into work
+B: no heat is exchanged :: That is an adiabatic process. :: PHY.TD.M.ISO_NO_HEAT
+C: the internal energy rises :: U depends only on T, which is constant. :: PHY.TD.M.ISO_NO_HEAT
+D: no work is done :: The gas expands, so it does work. :: PHY.TD.M.ISO_NO_HEAT
+hint: ΔU = 0 at constant T.
+solution: ΔU = 0, so Q = W.
+
+--- Q td-005 | SINGLE | d2 | 40s | APPLY | skills: PHY.TD.PROCESS | diag
+stem: 300 J of work is done on a gas while it is compressed adiabatically. Its internal energy
+*A: rises by 300 J
+B: falls by 300 J :: Work done on the gas adds energy to it. :: PHY.TD.M.SIGN_WORK
+C: stays the same :: With Q = 0, the work changes U. :: PHY.TD.M.ISO_NO_HEAT
+D: rises by 600 J :: Only the work adds energy here: 300 J. :: PHY.TD.M.SIGN_WORK
+hint: Q = 0; W by the gas = −300 J.
+solution: ΔU = 0 − (−300) = +300 J; the gas warms up.
+calc: 0 - (-300) = 300
+
+--- Q td-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.TD.PROCESS
+stem: Through the same point on a P–V diagram, compared with an isothermal curve, an adiabatic curve is
+*A: steeper
+B: less steep :: The adiabatic slope is γ times the isothermal slope, and γ > 1. :: PHY.TD.M.ISO_NO_HEAT
+C: equally steep :: They differ by the factor γ. :: PHY.TD.M.ISO_NO_HEAT
+D: horizontal :: Horizontal lines are isobaric. :: PHY.TD.M.ISO_NO_HEAT
+hint: PV^γ = constant vs PV = constant.
+solution: dP/dV is −γP/V for adiabatic and −P/V for isothermal, so the adiabatic is steeper.
+
+--- Q td-007 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.TD.PROCESS
+stem: In an isochoric process, the work done by the gas is
+*A: zero
+B: PV :: Work needs a change in volume. :: PHY.TD.M.SIGN_WORK
+C: equal to the heat supplied :: The heat goes into internal energy instead. :: PHY.TD.M.SIGN_WORK
+D: nRT :: No volume change means no work. :: PHY.TD.M.SIGN_WORK
+hint: W = ∫P dV.
+solution: dV = 0, so W = 0 and Q = ΔU.
+
+--- Q td-008 | SINGLE | d2 | 50s | APPLY | skills: PHY.TD.ENGINE | diag
+stem: A Carnot engine works between 527 °C and 127 °C. Its efficiency is
+*A: 50%
+B: 76% :: Use kelvin: 800 K and 400 K. :: PHY.TD.M.CELSIUS_EFF
+C: 24% :: That uses Celsius temperatures. :: PHY.TD.M.CELSIUS_EFF
+D: 100% :: No engine can reach 100%. :: PHY.TD.M.FULL_EFF
+hint: η = 1 − T₂/T₁ in kelvin.
+solution: η = 1 − 400/800 = 0.5 = 50%.
+calc: (1 - 400/800)*100 = 50
+
+--- Q td-009 | NUMERIC | d2 | 50s | APPLY | skills: PHY.TD.ENGINE
+stem: An engine takes 1000 J from a hot source and rejects 600 J to a cold sink in each cycle. Find its efficiency in per cent.
+answer: 40 ± 0.1
+hint: η = 1 − Q₂/Q₁.
+solution: η = 1 − 600/1000 = 0.4 = 40%.
+calc: (1 - 600/1000)*100 = 40
+
+--- Q td-010 | SINGLE | d2 | 40s | APPLY | skills: PHY.TD.ENGINE
+stem: An ideal refrigerator keeps its inside at 270 K in a room at 300 K. Its coefficient of performance is
+*A: 9
+B: 0.9 :: COP = T₂/(T₁ − T₂) = 270/30. :: PHY.MFP.M.REARRANGE
+C: 10 :: That is T₁/(T₁ − T₂), the heat-pump value. :: PHY.MFP.M.REARRANGE
+D: 0.1 :: That is (T₁ − T₂)/T₁, the engine efficiency. :: PHY.MFP.M.REARRANGE
+hint: β = T₂/(T₁ − T₂).
+solution: β = 270/30 = 9.
+calc: 270/(300 - 270) = 9
+
+--- Q td-011 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.TD.ENGINE | diag
+stem: A heat engine with no friction or losses at all
+*A: still cannot turn all the heat it takes in into work
+B: can reach 100% efficiency :: The second law requires some heat to be rejected. :: PHY.TD.M.FULL_EFF
+C: can be more efficient than a Carnot engine between the same temperatures :: Carnot efficiency is the upper limit. :: PHY.TD.M.FULL_EFF
+D: needs no cold sink :: Without a sink no engine can run in a cycle. :: PHY.TD.M.FULL_EFF
+hint: What does the second law say?
+solution: Kelvin–Planck: no cyclic engine can convert all heat into work.

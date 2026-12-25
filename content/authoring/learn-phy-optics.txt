@@ -1,0 +1,257 @@
+# Optics (ray and wave), built from scratch.
+
+=== LEARN learn-phy-optics | PHY.U.OPTICS | Optics: mirrors, lenses and light waves from scratch | PHYSICS
+## start | Why optics feels hard, and the fix | quick,standard,deep
+p: Most optics marks are lost to signs, not to physics. Fix one rule and use it every time: measure every distance from the mirror's pole or the lens's centre. Distances measured in the direction the light travels are positive; distances against it are negative. Heights above the axis are positive. With this one convention, the same two formulas solve every mirror and every lens.
+analogy: Treat the incoming light like the direction of traffic on a one-way street: going with the traffic is positive, going against it is negative.
+
+## mirrors | Mirrors | quick,standard,deep
+p: For a spherical mirror f = R/2. The mirror formula is 1/v + 1/u = 1/f and the magnification m = −v/u. With light coming from the left, the object distance u is negative. A concave mirror has negative f; a convex mirror has positive f.
+eq: \dfrac1v + \dfrac1u = \dfrac1f,\qquad m = -\dfrac vu,\qquad f = \dfrac R2 :: mirror formula and magnification
+list: Concave mirror, object beyond C: real, inverted, smaller image between F and C. ;; Concave mirror, object between F and the pole: virtual, upright, magnified (a shaving mirror). ;; Convex mirror: always virtual, upright, smaller (a rear-view mirror, wide field of view). ;; Negative m means inverted and real; positive m means upright and virtual.
+example: Concave mirror :: An object is 30 cm in front of a concave mirror of focal length 20 cm. Find the image. :: u = −30 cm, f = −20 cm. || 1/v = 1/f − 1/u = −1/20 + 1/30 = −1/60, so v = −60 cm. || m = −v/u = −(−60)/(−30) = −2. :: 60 cm in front of the mirror, real, inverted, twice as large
+mistake: Putting u = +30 because "distance is positive". :: The object is against the direction of light, so u = −30 cm.
+check: Why are convex mirrors used as rear-view mirrors? :: They always give an upright image and show a wider field of view.
+
+## refraction | Refraction and total internal reflection | quick,standard,deep
+p: Light slows down in a medium: n = c/v. Snell's law: n₁ sin i = n₂ sin r. Going into a denser medium the ray bends towards the normal. The frequency stays the same; speed and wavelength both fall by the factor n. Going from denser to rarer, beyond the critical angle C (sin C = 1/n), all the light reflects: total internal reflection, used in optical fibres and diamonds' sparkle.
+eq: n = \dfrac cv,\qquad n_1\sin i = n_2\sin r,\qquad \sin C = \dfrac1n,\qquad \text{apparent depth} = \dfrac{\text{real depth}}{n} :: refraction toolkit
+example: Critical angle :: Find the critical angle for glass of refractive index 1.5. :: sin C = 1/1.5 = 0.667. || C = sin⁻¹(0.667). :: about 41.8°
+mistake: Thinking the colour (frequency) of light changes in water. :: Frequency is set by the source; only speed and wavelength change.
+check: A coin lies at the bottom of a 12 cm deep beaker of water (n = 4/3). How deep does it appear? :: 12/(4/3) = 9 cm.
+
+## lenses | Lenses | quick,standard,deep
+p: Lens formula: 1/v − 1/u = 1/f, with m = v/u. A convex (converging) lens has positive f; a concave lens has negative f. Power P = 1/f with f in metres, in dioptres (D). Thin lenses in contact add their powers. The lensmaker's formula is 1/f = (n − 1)(1/R₁ − 1/R₂).
+eq: \dfrac1v - \dfrac1u = \dfrac1f,\qquad m = \dfrac vu,\qquad P = \dfrac{1}{f\,(\text{m})},\qquad P = P_1 + P_2 :: lens formula, magnification, power
+example: Convex lens :: An object is 15 cm from a convex lens of focal length 10 cm. Find the image. :: u = −15, f = +10. || 1/v = 1/f + 1/u = 1/10 − 1/15 = 1/30, so v = +30 cm. || m = v/u = 30/(−15) = −2. :: 30 cm on the other side, real, inverted, twice as large
+mistake: Writing P = 1/25 for a 25 cm lens. :: Convert to metres: P = 1/0.25 = 4 D.
+check: Lenses of +4 D and −2 D are in contact. What is the focal length of the pair? :: P = +2 D, so f = 0.5 m = 50 cm (converging).
+
+## prism | Prisms and dispersion | standard,deep
+p: A prism of angle A deviates light. At minimum deviation δ_m the ray passes symmetrically and n = sin((A + δ_m)/2)/sin(A/2). For a thin prism δ = (n − 1)A. Because n is larger for violet than for red, violet deviates most: white light spreads into a spectrum (dispersion).
+eq: n = \dfrac{\sin\frac{A + \delta_m}{2}}{\sin\frac A2},\qquad \delta = (n - 1)A\ \text{(thin prism)} :: prism formulas
+example: Thin prism :: A thin prism of angle 5° has n = 1.6. Find the deviation. :: δ = (n − 1)A = 0.6 × 5°. :: 3°
+check: Which colour deviates least through a glass prism? :: Red.
+
+## instruments | Microscopes and telescopes | standard,deep
+p: A simple magnifier (convex lens) gives m = 1 + D/f with the image at the near point D = 25 cm. A compound microscope has a short-focus objective and an eyepiece; m ≈ (L/f_o)(D/f_e). An astronomical telescope in normal adjustment has m = f_o/f_e and tube length f_o + f_e; for a large magnification the objective has a long focal length and the eyepiece a short one.
+eq: m_{\text{telescope}} = \dfrac{f_o}{f_e},\qquad L = f_o + f_e :: telescope in normal adjustment
+example: Telescope :: A telescope has an objective of focal length 100 cm and an eyepiece of 5 cm. Find the magnification and tube length in normal adjustment. :: m = 100/5 = 20. || L = 100 + 5 = 105 cm. :: 20; 105 cm
+check: For a telescope, should the objective have a large or small focal length? :: Large (and a large aperture to gather light and resolve detail).
+
+## wave | Interference, diffraction and polarisation | standard,deep
+p: Light is a wave. In Young's double-slit experiment two coherent sources give bright fringes where the path difference is nλ and dark fringes at (n + ½)λ. The fringe width is β = λD/d. In a single slit of width a, the first minimum is at sin θ = λ/a and the central maximum is twice as wide as the others. Polarisation shows light is a transverse wave; through a polariser the intensity follows Malus's law, I = I₀ cos² θ.
+eq: \beta = \dfrac{\lambda D}{d},\qquad a\sin\theta = \lambda\ \text{(first minimum)},\qquad I = I_0\cos^2\theta :: fringe width, single slit, Malus's law
+example: Fringe width :: In a double-slit experiment, λ = 600 nm, d = 0.2 mm and D = 1 m. Find the fringe width. :: β = λD/d = 600 × 10⁻⁹ × 1/(0.2 × 10⁻³). || = 3 × 10⁻³ m. :: 3 mm
+mistake: Thinking moving the slits closer makes the fringes narrower. :: β = λD/d: smaller d gives wider fringes.
+check: What happens to the fringes if the whole apparatus is put under water? :: λ falls by n, so the fringes get narrower by the factor n.
+
+card: Sign convention :: from the pole/centre; with the light positive, against it negative
+card: Mirror formula :: 1/v + 1/u = 1/f, m = −v/u
+card: Lens formula :: 1/v − 1/u = 1/f, m = v/u
+card: Power of a lens :: P = 1/f(m), in dioptres
+card: Snell's law :: n₁ sin i = n₂ sin r
+card: Critical angle :: sin C = 1/n (denser to rarer only)
+card: What stays the same on refraction :: frequency
+card: Thin prism :: δ = (n − 1)A
+card: Telescope (normal adjustment) :: m = f_o/f_e, L = f_o + f_e
+card: Fringe width :: β = λD/d
+card: Malus's law :: I = I₀ cos² θ
+
+=== BANK PHY.U.OPTICS | learn-phy-optics
+
+--- Q opt-001 | SINGLE | d2 | 60s | APPLY | skills: PHY.OPT.SIGN | diag
+stem: An object is 30 cm in front of a concave mirror of focal length 20 cm. The image is formed
+*A: 60 cm in front of the mirror
+B: 12 cm behind the mirror :: That comes from taking f as positive for a concave mirror. :: PHY.OPT.M.SIGN_SLIP
+C: 60 cm behind the mirror :: A negative v means in front of the mirror (a real image). :: PHY.OPT.M.SIGN_SLIP
+D: 10 cm in front of the mirror :: 1/v = 1/f − 1/u, not v = u − f. :: PHY.MFP.M.REARRANGE
+hint: u = −30, f = −20 in 1/v + 1/u = 1/f.
+solution: 1/v = −1/20 + 1/30 = −1/60, so v = −60 cm: 60 cm in front, real.
+calc: abs(1/(-1/20 + 1/30)) = 60
+
+--- Q opt-002 | SINGLE | d2 | 40s | APPLY | skills: PHY.OPT.SIGN
+stem: In the previous question (u = −30 cm, v = −60 cm), the magnification is
+*A: −2: real, inverted, twice the size
+B: +2: virtual and upright :: m = −v/u = −(−60)/(−30) = −2. :: PHY.OPT.M.SIGN_SLIP
+C: −0.5 :: That is u/v; use m = −v/u. :: PHY.MFP.M.REARRANGE
+D: +0.5 :: Both the sign and the ratio are flipped. :: PHY.OPT.M.SIGN_SLIP
+hint: m = −v/u.
+solution: m = −(−60)/(−30) = −2.
+
+--- Q opt-003 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.OPT.SIGN | diag
+stem: The image formed by a convex mirror of a real object is always
+*A: virtual, upright and smaller
+B: real, inverted and smaller :: A convex mirror cannot form a real image of a real object. :: PHY.OPT.M.SIGN_SLIP
+C: virtual, upright and larger :: That is a concave mirror with the object inside F. :: PHY.OPT.M.SIGN_SLIP
+D: real or virtual depending on the distance :: For a convex mirror it is always virtual. :: PHY.OPT.M.SIGN_SLIP
+hint: Think of a car's rear-view mirror.
+solution: A convex mirror diverges light, so its image is always virtual, upright and diminished.
+
+--- Q opt-004 | SINGLE | d2 | 40s | APPLY | skills: PHY.OPT.REFRACT | diag
+stem: The critical angle for glass of refractive index 1.5 is about
+*A: 41.8°
+B: 48.6° :: That is the critical angle for water (n ≈ 4/3). :: PHY.MFP.M.TRIG_VALUES
+C: 33.7° :: That uses tan C = 1/n; it is sin C = 1/n. :: PHY.MFP.M.TRIG_VALUES
+D: 60° :: sin 60° = 0.866, not 0.667. :: PHY.MFP.M.TRIG_VALUES
+hint: sin C = 1/n.
+solution: C = sin⁻¹(1/1.5) ≈ 41.8°.
+calc: asind(1/1.5) = 41.81
+
+--- Q opt-005 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.OPT.REFRACT | diag
+stem: When light passes from air into glass, which of these stays the same?
+*A: frequency
+B: speed :: Light slows down in glass. :: PHY.OPT.M.FREQ_CHANGES
+C: wavelength :: Wavelength shortens by the factor n. :: PHY.OPT.M.FREQ_CHANGES
+D: direction, always :: It bends unless it enters along the normal. :: PHY.OPT.M.FREQ_CHANGES
+hint: What does the source decide?
+solution: The frequency is fixed by the source; speed and wavelength fall by n.
+
+--- Q opt-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.OPT.REFRACT
+stem: Total internal reflection can happen when light goes from
+*A: glass into air, at an angle greater than the critical angle
+B: air into glass, at a large angle :: Going into a denser medium, light always refracts in. :: PHY.OPT.M.TIR_WRONG_WAY
+C: air into water :: TIR needs denser to rarer. :: PHY.OPT.M.TIR_WRONG_WAY
+D: glass into air at any angle :: It needs an angle above the critical angle. :: PHY.OPT.M.TIR_WRONG_WAY
+hint: Which way must it go, and at what angle?
+solution: Denser to rarer, with the angle of incidence greater than C.
+
+--- Q opt-007 | NUMERIC | d1 | 40s | APPLY | skills: PHY.OPT.REFRACT
+stem: A coin lies at the bottom of a beaker filled with water (n = 4/3) to a depth of 12 cm. Seen from directly above, how deep (in cm) does it appear?
+answer: 9 ± 0.05
+hint: Apparent depth = real depth / n.
+solution: 12/(4/3) = 9 cm.
+calc: 12/(4/3) = 9
+
+--- Q opt-008 | SINGLE | d2 | 60s | APPLY | skills: PHY.OPT.LENS | diag
+stem: An object is 15 cm from a convex lens of focal length 10 cm. The image is
+*A: 30 cm on the other side, real and inverted
+B: 6 cm on the same side, virtual :: That comes from 1/v = 1/f + 1/|u|; u is negative. :: PHY.OPT.M.SIGN_SLIP
+C: 30 cm on the same side, virtual :: v = +30 cm is on the far side: a real image. :: PHY.OPT.M.SIGN_SLIP
+D: 5 cm on the other side :: Use 1/v = 1/f + 1/u, not v = u − f. :: PHY.MFP.M.REARRANGE
+hint: 1/v − 1/u = 1/f with u = −15.
+solution: 1/v = 1/10 − 1/15 = 1/30, v = +30 cm; m = −2 (real, inverted).
+calc: 1/(1/10 - 1/15) = 30
+
+--- Q opt-009 | SINGLE | d1 | 30s | APPLY | skills: PHY.OPT.LENS | diag
+stem: The power of a convex lens of focal length 25 cm is
+*A: +4 D
+B: +0.04 D :: Convert f to metres: 0.25 m. :: PHY.OPT.M.POWER_CM
+C: +25 D :: P = 1/f, not f. :: PHY.OPT.M.POWER_CM
+D: −4 D :: A convex lens has positive power. :: PHY.OPT.M.SIGN_SLIP
+hint: P = 1/f with f in metres.
+solution: P = 1/0.25 = +4 D.
+calc: 1/0.25 = 4
+
+--- Q opt-010 | SINGLE | d2 | 40s | APPLY | skills: PHY.OPT.LENS
+stem: Thin lenses of +4 D and −2 D are placed in contact. The combination behaves as
+*A: a converging lens of focal length 50 cm
+B: a diverging lens of focal length 50 cm :: The total power +2 D is positive: converging. :: PHY.OPT.M.SIGN_SLIP
+C: a converging lens of focal length 2 cm :: f = 1/P in metres: 1/2 m = 50 cm. :: PHY.OPT.M.POWER_CM
+D: a converging lens of focal length 6 cm :: Powers add with signs: 4 − 2 = 2 D. :: PHY.OPT.M.POWER_CM
+hint: P = P₁ + P₂.
+solution: P = +2 D, f = 0.5 m = 50 cm, converging.
+calc: 100/(4 - 2) = 50
+
+--- Q opt-011 | SINGLE | d3 | 50s | ANALYSE | skills: PHY.OPT.LENS, PHY.OPT.REFRACT
+stem: A convex glass lens (n = 1.5) has focal length f in air. When it is put in water (n = 4/3), its focal length becomes about
+*A: 4f
+B: f :: The focal length depends on the lens's index relative to the surroundings. :: PHY.OPT.M.FREQ_CHANGES
+C: a quarter of f :: Weaker bending in water makes f longer, not shorter. :: PHY.MFP.M.REARRANGE
+D: −f :: Glass is still denser than water, so it still converges. :: PHY.OPT.M.SIGN_SLIP
+hint: 1/f ∝ (n_lens/n_medium − 1).
+solution: In air (1.5 − 1) = 0.5; in water (1.5/1.333 − 1) = 0.125. f grows by 0.5/0.125 = 4.
+calc: (1.5 - 1)/(1.5/(4/3) - 1) = 4
+
+--- Q opt-012 | SINGLE | d1 | 40s | APPLY | skills: PHY.OPT.PRISM | diag
+stem: A thin prism of angle 5° and refractive index 1.6 deviates a ray by
+*A: 3°
+B: 8° :: δ = (n − 1)A, not nA. :: PHY.MFP.M.REARRANGE
+C: 5° :: The deviation depends on n. :: PHY.MFP.M.REARRANGE
+D: 0.6° :: Multiply 0.6 by the angle, 5°. :: PHY.MFP.M.REARRANGE
+hint: δ = (n − 1)A.
+solution: δ = 0.6 × 5° = 3°.
+calc: (1.6 - 1)*5 = 3
+
+--- Q opt-013 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.OPT.PRISM | diag
+stem: When white light passes through a glass prism, the colour deviated the most is
+*A: violet
+B: red :: Red has the smallest n, so it deviates least. :: PHY.OPT.M.VIOLET_LEAST
+C: green :: Green is in the middle of the spectrum. :: PHY.OPT.M.VIOLET_LEAST
+D: all colours equally :: Then there would be no spectrum. :: PHY.OPT.M.VIOLET_LEAST
+hint: Which colour has the largest refractive index in glass?
+solution: n is largest for violet, so violet deviates most.
+
+--- Q opt-014 | SINGLE | d3 | 60s | APPLY | skills: PHY.OPT.PRISM, PHY.MFP.TRIG
+stem: A prism of angle 60° gives a minimum deviation of 30°. Its refractive index is
+*A: √2 ≈ 1.41
+B: 1.5 :: Use n = sin 45°/sin 30°. :: PHY.MFP.M.TRIG_VALUES
+C: 1.73 :: That is sin 60°/sin 30°; the top angle is (A + δ)/2 = 45°. :: PHY.MFP.M.TRIG_VALUES
+D: 0.71 :: You divided the wrong way round. :: PHY.MFP.M.REARRANGE
+hint: n = sin((A + δ_m)/2)/sin(A/2).
+solution: n = sin 45°/sin 30° = 0.707/0.5 = √2.
+calc: sind(45)/sind(30) = 1.414
+
+--- Q opt-015 | SINGLE | d2 | 40s | APPLY | skills: PHY.OPT.INSTR | diag
+stem: An astronomical telescope has an objective of focal length 100 cm and an eyepiece of 5 cm. In normal adjustment its magnifying power is
+*A: 20
+B: 0.05 :: m = f_o/f_e, objective over eyepiece. :: PHY.MFP.M.REARRANGE
+C: 105 :: 105 cm is the tube length, not the magnification. :: PHY.MFP.M.REARRANGE
+D: 500 :: Divide the focal lengths, do not multiply. :: PHY.MFP.M.REARRANGE
+hint: m = f_o/f_e.
+solution: m = 100/5 = 20 (tube length 105 cm).
+calc: 100/5 = 20
+
+--- Q opt-016 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.OPT.INSTR
+stem: For a compound microscope to give a large magnification,
+*A: both the objective and the eyepiece should have short focal lengths
+B: the objective should have a long focal length :: That is the rule for a telescope objective. :: PHY.MFP.M.REARRANGE
+C: the eyepiece should have a long focal length :: m ≈ (L/f_o)(D/f_e): a long f_e lowers m. :: PHY.MFP.M.REARRANGE
+D: the focal lengths should be equal and long :: Long focal lengths give low magnification. :: PHY.MFP.M.REARRANGE
+hint: m ≈ (L/f_o)(D/f_e).
+solution: Both focal lengths appear in the denominator, so both should be small.
+
+--- Q opt-017 | SINGLE | d2 | 60s | APPLY | skills: PHY.OPT.WAVE | diag
+stem: In a double-slit experiment λ = 600 nm, the slit separation is 0.2 mm and the screen is 1 m away. The fringe width is
+*A: 3 mm
+B: 0.3 mm :: Check the powers of ten: 6 × 10⁻⁷/2 × 10⁻⁴ = 3 × 10⁻³ m. :: PHY.MFP.M.POWER10
+C: 0.33 mm :: β = λD/d, not d/(λD). :: PHY.OPT.M.FRINGE_INVERSE
+D: 30 mm :: Check the powers of ten. :: PHY.MFP.M.POWER10
+hint: β = λD/d.
+solution: β = 600 × 10⁻⁹ × 1/(0.2 × 10⁻³) = 3 × 10⁻³ m = 3 mm.
+calc: 600e-9*1/0.2e-3*1000 = 3
+
+--- Q opt-018 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.OPT.WAVE | diag
+stem: In Young's experiment the two slits are moved closer together. The fringes
+*A: become wider
+B: become narrower :: β = λD/d: smaller d gives wider fringes. :: PHY.OPT.M.FRINGE_INVERSE
+C: stay the same :: β depends on d. :: PHY.OPT.M.FRINGE_INVERSE
+D: disappear :: They remain, just more spread out. :: PHY.OPT.M.FRINGE_INVERSE
+hint: β = λD/d.
+solution: β ∝ 1/d, so the fringes get wider.
+
+--- Q opt-019 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.OPT.WAVE, PHY.OPT.REFRACT
+stem: Young's double-slit apparatus is immersed in water (n = 4/3). The fringe width
+*A: becomes 3/4 of its value in air
+B: becomes 4/3 of its value in air :: The wavelength shortens in water, so fringes get narrower. :: PHY.OPT.M.FREQ_CHANGES
+C: stays the same :: λ changes in water. :: PHY.OPT.M.FREQ_CHANGES
+D: becomes zero :: The fringes remain, only narrower. :: PHY.OPT.M.FREQ_CHANGES
+hint: λ_water = λ/n.
+solution: β ∝ λ, and λ falls by n = 4/3, so β becomes 3/4 of its value.
+calc: 3/4 = 0.75
+
+--- Q opt-020 | NUMERIC | d2 | 50s | APPLY | skills: PHY.OPT.WAVE, PHY.MFP.TRIG
+stem: Unpolarised light passes through two polarisers whose axes are at 60°. What fraction of the original intensity comes out? Give a decimal.
+answer: 0.125 ± 0.002
+hint: The first polariser passes half; then Malus's law I = I₁ cos² θ.
+solution: I = (I₀/2) cos² 60° = (I₀/2)(1/4) = I₀/8 = 0.125 I₀.
+calc: 0.5*cosd(60)**2 = 0.125
+
+--- Q opt-021 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.OPT.WAVE
+stem: Polarisation of light shows that light is
+*A: a transverse wave
+B: a longitudinal wave :: Longitudinal waves cannot be polarised.
+C: made of particles only :: Polarisation is a wave property.
+D: a sound-like pressure wave :: Sound is longitudinal and cannot be polarised.
+hint: Which kind of wave can be polarised?
+solution: Only transverse waves have a vibration direction that a polariser can select.

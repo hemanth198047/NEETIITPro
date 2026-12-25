@@ -1,0 +1,385 @@
+{
+ "lesson": {
+  "id": "learn-phy-em-waves",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.EM_WAVES",
+  "title": "Electromagnetic waves from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Light is electricity and magnetism",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Maxwell found that a changing electric field makes a magnetic field (just as a changing magnetic field makes an electric one). The two can then keep each other going and travel through empty space as a wave, at c = 1/√(μ₀ε₀) ≈ 3 × 10⁸ m/s. Light, radio and X-rays are all this same wave at different frequencies."
+      }
+     ]
+    },
+    {
+     "id": "props",
+     "title": "Properties",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Maxwell's displacement current, I_d = ε₀ dΦ_E/dt, is the \"current\" between capacitor plates that keeps Ampère's law consistent. In an EM wave, E and B oscillate in phase, at right angles to each other and to the direction of travel (transverse), with E₀ = cB₀. EM waves need no medium, carry energy and momentum, and so exert radiation pressure."
+      },
+      {
+       "type": "equation",
+       "latex": "c = \\dfrac{1}{\\sqrt{\\mu_0\\varepsilon_0}},\\qquad E_0 = cB_0,\\qquad I_d = \\varepsilon_0\\dfrac{d\\Phi_E}{dt}",
+       "plain": "key relations"
+      },
+      {
+       "type": "example",
+       "title": "Field amplitudes",
+       "problem": "The magnetic field amplitude of an EM wave is 2 × 10⁻⁸ T. Find the electric field amplitude.",
+       "steps": [
+        "E₀ = cB₀ = 3 × 10⁸ × 2 × 10⁻⁸."
+       ],
+       "answer": "6 V/m"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking EM waves need air or another medium.",
+       "fix": "They travel fastest in vacuum; sunlight crosses empty space."
+      },
+      {
+       "type": "check",
+       "prompt": "In which direction does an EM wave travel if E points along x and B along y?",
+       "answer": "Along z (the direction of E × B)."
+      }
+     ]
+    },
+    {
+     "id": "spectrum",
+     "title": "The spectrum",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Radio waves (longest λ): broadcasting and communication.",
+        "Microwaves: radar, mobile phones, microwave ovens.",
+        "Infrared: heat, remote controls, night vision.",
+        "Visible light: 400–700 nm.",
+        "Ultraviolet: sterilisation; the ozone layer absorbs much of it.",
+        "X-rays: medical imaging.",
+        "Gamma rays (shortest λ, highest frequency): from nuclei; cancer treatment."
+       ]
+      },
+      {
+       "type": "p",
+       "text": "All travel at c in vacuum; only frequency and wavelength differ. Higher frequency means more energetic photons."
+      },
+      {
+       "type": "check",
+       "prompt": "Put these in order of increasing frequency: X-rays, infrared, microwaves.",
+       "answer": "Microwaves, infrared, X-rays."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Speed of EM waves",
+     "back": "c = 1/√(μ₀ε₀)"
+    },
+    {
+     "front": "Field amplitudes",
+     "back": "E₀ = cB₀"
+    },
+    {
+     "front": "EM waves are",
+     "back": "transverse, need no medium"
+    },
+    {
+     "front": "Displacement current",
+     "back": "ε₀ dΦ_E/dt"
+    },
+    {
+     "front": "Increasing frequency",
+     "back": "radio, micro, IR, visible, UV, X, gamma"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "emw-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these has the highest frequency?",
+   "options": [
+    {
+     "id": "A",
+     "text": "gamma rays"
+    },
+    {
+     "id": "B",
+     "text": "X-rays",
+     "whyWrong": "Gamma rays lie beyond X-rays.",
+     "misconception": "PHY.EMW.M.ORDER"
+    },
+    {
+     "id": "C",
+     "text": "ultraviolet",
+     "whyWrong": "UV has lower frequency than X-rays and gamma rays.",
+     "misconception": "PHY.EMW.M.ORDER"
+    },
+    {
+     "id": "D",
+     "text": "microwaves",
+     "whyWrong": "Microwaves are near the low-frequency end.",
+     "misconception": "PHY.EMW.M.ORDER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Order: radio, micro, IR, visible, UV, X, gamma."
+   ],
+   "solution": "Gamma rays have the highest frequency and shortest wavelength.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "PHY.EMW.SPECTRUM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emw-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The electromagnetic waves used in a TV remote control are",
+   "options": [
+    {
+     "id": "A",
+     "text": "infrared"
+    },
+    {
+     "id": "B",
+     "text": "ultraviolet",
+     "whyWrong": "UV is not used for remotes.",
+     "misconception": "PHY.EMW.M.ORDER"
+    },
+    {
+     "id": "C",
+     "text": "microwaves",
+     "whyWrong": "Microwaves are used for radar and phones.",
+     "misconception": "PHY.EMW.M.ORDER"
+    },
+    {
+     "id": "D",
+     "text": "X-rays",
+     "whyWrong": "X-rays are used for imaging.",
+     "misconception": "PHY.EMW.M.ORDER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Invisible, just beyond red."
+   ],
+   "solution": "Remote controls use infrared LEDs.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "PHY.EMW.SPECTRUM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emw-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The magnetic field amplitude of an EM wave in vacuum is 2 × 10⁻⁸ T. Its electric field amplitude is",
+   "options": [
+    {
+     "id": "A",
+     "text": "6 V/m"
+    },
+    {
+     "id": "B",
+     "text": "6.7 × 10⁻¹⁷ V/m",
+     "whyWrong": "Multiply by c, do not divide.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "2 × 10⁻⁸ V/m",
+     "whyWrong": "E₀ = cB₀, not B₀.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "60 V/m",
+     "whyWrong": "3 × 10⁸ × 2 × 10⁻⁸ = 6.",
+     "misconception": "PHY.MFP.M.POWER10"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "E₀ = cB₀."
+   ],
+   "solution": "E₀ = 3 × 10⁸ × 2 × 10⁻⁸ = 6 V/m.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EMW.PROPS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emw-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Electromagnetic waves are",
+   "options": [
+    {
+     "id": "A",
+     "text": "transverse, and can travel through vacuum"
+    },
+    {
+     "id": "B",
+     "text": "longitudinal, and need a medium",
+     "whyWrong": "That describes sound.",
+     "misconception": "PHY.EMW.M.MEDIUM"
+    },
+    {
+     "id": "C",
+     "text": "transverse, but need a medium",
+     "whyWrong": "Sunlight reaches us through empty space.",
+     "misconception": "PHY.EMW.M.MEDIUM"
+    },
+    {
+     "id": "D",
+     "text": "longitudinal, and can travel through vacuum",
+     "whyWrong": "E and B oscillate across the direction of travel.",
+     "misconception": "PHY.EMW.M.MEDIUM"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "How does sunlight reach Earth?"
+   ],
+   "solution": "E and B are perpendicular to the direction of travel, and no medium is needed.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.EMW.PROPS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emw-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The displacement current between the plates of a charging capacitor is due to",
+   "options": [
+    {
+     "id": "A",
+     "text": "the changing electric field between the plates"
+    },
+    {
+     "id": "B",
+     "text": "electrons crossing the gap",
+     "whyWrong": "No charge crosses the gap between the plates.",
+     "misconception": "PHY.EMW.M.MEDIUM"
+    },
+    {
+     "id": "C",
+     "text": "the steady magnetic field of the wires",
+     "whyWrong": "It comes from a changing E field, not a steady B.",
+     "misconception": "PHY.EMW.M.MEDIUM"
+    },
+    {
+     "id": "D",
+     "text": "the dielectric's conduction",
+     "whyWrong": "Even in vacuum the displacement current exists.",
+     "misconception": "PHY.EMW.M.MEDIUM"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "I_d = ε₀ dΦ_E/dt."
+   ],
+   "solution": "The changing electric flux acts as a current that completes Ampère's law.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.EMW.PROPS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "emw-006",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "An FM radio station broadcasts at 120 MHz. Find the wavelength of its waves in metres.",
+   "answerKey": {
+    "value": "2.5",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "λ = c/f."
+   ],
+   "solution": "λ = 3 × 10⁸/1.2 × 10⁸ = 2.5 m.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.EMW.SPECTRUM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

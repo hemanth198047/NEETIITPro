@@ -1,0 +1,78 @@
+# Electromagnetic waves, built from scratch.
+
+=== LEARN learn-phy-em-waves | PHY.U.EM_WAVES | Electromagnetic waves from scratch | PHYSICS
+## start | Light is electricity and magnetism | quick,standard,deep
+p: Maxwell found that a changing electric field makes a magnetic field (just as a changing magnetic field makes an electric one). The two can then keep each other going and travel through empty space as a wave, at c = 1/√(μ₀ε₀) ≈ 3 × 10⁸ m/s. Light, radio and X-rays are all this same wave at different frequencies.
+
+## props | Properties | quick,standard,deep
+p: Maxwell's displacement current, I_d = ε₀ dΦ_E/dt, is the "current" between capacitor plates that keeps Ampère's law consistent. In an EM wave, E and B oscillate in phase, at right angles to each other and to the direction of travel (transverse), with E₀ = cB₀. EM waves need no medium, carry energy and momentum, and so exert radiation pressure.
+eq: c = \dfrac{1}{\sqrt{\mu_0\varepsilon_0}},\qquad E_0 = cB_0,\qquad I_d = \varepsilon_0\dfrac{d\Phi_E}{dt} :: key relations
+example: Field amplitudes :: The magnetic field amplitude of an EM wave is 2 × 10⁻⁸ T. Find the electric field amplitude. :: E₀ = cB₀ = 3 × 10⁸ × 2 × 10⁻⁸. :: 6 V/m
+mistake: Thinking EM waves need air or another medium. :: They travel fastest in vacuum; sunlight crosses empty space.
+check: In which direction does an EM wave travel if E points along x and B along y? :: Along z (the direction of E × B).
+
+## spectrum | The spectrum | quick,standard,deep
+list: Radio waves (longest λ): broadcasting and communication. ;; Microwaves: radar, mobile phones, microwave ovens. ;; Infrared: heat, remote controls, night vision. ;; Visible light: 400–700 nm. ;; Ultraviolet: sterilisation; the ozone layer absorbs much of it. ;; X-rays: medical imaging. ;; Gamma rays (shortest λ, highest frequency): from nuclei; cancer treatment.
+p: All travel at c in vacuum; only frequency and wavelength differ. Higher frequency means more energetic photons.
+check: Put these in order of increasing frequency: X-rays, infrared, microwaves. :: Microwaves, infrared, X-rays.
+
+card: Speed of EM waves :: c = 1/√(μ₀ε₀)
+card: Field amplitudes :: E₀ = cB₀
+card: EM waves are :: transverse, need no medium
+card: Displacement current :: ε₀ dΦ_E/dt
+card: Increasing frequency :: radio, micro, IR, visible, UV, X, gamma
+
+=== BANK PHY.U.EM_WAVES | learn-phy-em-waves
+
+--- Q emw-001 | SINGLE | d1 | 30s | REMEMBER | skills: PHY.EMW.SPECTRUM | diag
+stem: Which of these has the highest frequency?
+*A: gamma rays
+B: X-rays :: Gamma rays lie beyond X-rays. :: PHY.EMW.M.ORDER
+C: ultraviolet :: UV has lower frequency than X-rays and gamma rays. :: PHY.EMW.M.ORDER
+D: microwaves :: Microwaves are near the low-frequency end. :: PHY.EMW.M.ORDER
+hint: Order: radio, micro, IR, visible, UV, X, gamma.
+solution: Gamma rays have the highest frequency and shortest wavelength.
+
+--- Q emw-002 | SINGLE | d1 | 30s | REMEMBER | skills: PHY.EMW.SPECTRUM | diag
+stem: The electromagnetic waves used in a TV remote control are
+*A: infrared
+B: ultraviolet :: UV is not used for remotes. :: PHY.EMW.M.ORDER
+C: microwaves :: Microwaves are used for radar and phones. :: PHY.EMW.M.ORDER
+D: X-rays :: X-rays are used for imaging. :: PHY.EMW.M.ORDER
+hint: Invisible, just beyond red.
+solution: Remote controls use infrared LEDs.
+
+--- Q emw-003 | SINGLE | d2 | 40s | APPLY | skills: PHY.EMW.PROPS | diag
+stem: The magnetic field amplitude of an EM wave in vacuum is 2 × 10⁻⁸ T. Its electric field amplitude is
+*A: 6 V/m
+B: 6.7 × 10⁻¹⁷ V/m :: Multiply by c, do not divide. :: PHY.MFP.M.REARRANGE
+C: 2 × 10⁻⁸ V/m :: E₀ = cB₀, not B₀. :: PHY.MFP.M.REARRANGE
+D: 60 V/m :: 3 × 10⁸ × 2 × 10⁻⁸ = 6. :: PHY.MFP.M.POWER10
+hint: E₀ = cB₀.
+solution: E₀ = 3 × 10⁸ × 2 × 10⁻⁸ = 6 V/m.
+calc: 3e8*2e-8 = 6
+
+--- Q emw-004 | SINGLE | d1 | 30s | UNDERSTAND | skills: PHY.EMW.PROPS | diag
+stem: Electromagnetic waves are
+*A: transverse, and can travel through vacuum
+B: longitudinal, and need a medium :: That describes sound. :: PHY.EMW.M.MEDIUM
+C: transverse, but need a medium :: Sunlight reaches us through empty space. :: PHY.EMW.M.MEDIUM
+D: longitudinal, and can travel through vacuum :: E and B oscillate across the direction of travel. :: PHY.EMW.M.MEDIUM
+hint: How does sunlight reach Earth?
+solution: E and B are perpendicular to the direction of travel, and no medium is needed.
+
+--- Q emw-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: PHY.EMW.PROPS
+stem: The displacement current between the plates of a charging capacitor is due to
+*A: the changing electric field between the plates
+B: electrons crossing the gap :: No charge crosses the gap between the plates. :: PHY.EMW.M.MEDIUM
+C: the steady magnetic field of the wires :: It comes from a changing E field, not a steady B. :: PHY.EMW.M.MEDIUM
+D: the dielectric's conduction :: Even in vacuum the displacement current exists. :: PHY.EMW.M.MEDIUM
+hint: I_d = ε₀ dΦ_E/dt.
+solution: The changing electric flux acts as a current that completes Ampère's law.
+
+--- Q emw-006 | NUMERIC | d1 | 40s | APPLY | skills: PHY.EMW.SPECTRUM
+stem: An FM radio station broadcasts at 120 MHz. Find the wavelength of its waves in metres.
+answer: 2.5 ± 0.01
+hint: λ = c/f.
+solution: λ = 3 × 10⁸/1.2 × 10⁸ = 2.5 m.
+calc: 3e8/120e6 = 2.5

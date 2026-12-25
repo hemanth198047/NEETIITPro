@@ -52,7 +52,15 @@ class LearningEngineIT {
     String s = PlanningIT.newStudent("gap");
     assertEquals(0, call("GET", "/api/v1/me/diagnosis?concept=PHY.U.KINEMATICS", s, null).body().get("answered").asInt());
     // kin-003 B = the plain-mean average speed; kin-004 C repeats the same misconception; kin-001 B = distance taken as displacement
-    answer(s, "kin-003", "B"); answer(s, "kin-004", "C"); answer(s, "kin-001", "B");
+    var fb = answer(s, "kin-003", "B"); answer(s, "kin-004", "C"); answer(s, "kin-001", "B");
+    // the answer itself names the belief behind the wrong choice, the correct idea and the section to re-learn
+    assertEquals("PHY.KIN.M.AVG_MEAN", fb.at("/misconceptions/0/code").asText(), fb.toString());
+    assertFalse(fb.at("/misconceptions/0/fix").asText().isBlank());
+    assertEquals("learn-phy-kinematics", fb.at("/misconceptions/0/lessonId").asText());
+    assertEquals(skillsOf("kin-003").get(0), fb.at("/skill/code").asText());
+    assertEquals("learn-phy-kinematics", fb.at("/relatedLesson/id").asText(), "the concept builder is offered before the notes");
+    var right = answer(s, "es-005", "A");
+    assertTrue(!right.has("misconceptions") || right.get("misconceptions").isEmpty(), right.toString());
     var d = call("GET", "/api/v1/me/diagnosis?concept=PHY.U.KINEMATICS", s, null).body();
     assertEquals(3, d.get("answered").asInt()); assertEquals(0, d.get("correct").asInt());
     JsonNode first = d.get("fixFirst").get(0);
@@ -102,5 +110,32 @@ class LearningEngineIT {
     String other = PlanningIT.newStudent("unlinked");
     String sid = ApiSupport.db().tx(c -> app.neetiitpro.platform.Db.one(c, "SELECT id FROM users WHERE email = ?", other).get().get("id").toString());
     assertEquals(404, call("GET", "/api/v1/parent/children/" + sid + "/diagnosis", parent, null).status());
+  }
+
+  @Test void growthComparesNowWithFourWeeksAgoFromRealAnswersOnly() throws Exception {
+    String s = PlanningIT.newStudent("growth");
+    var empty = call("GET", "/api/v1/me/growth", s, null);
+    assertEquals(200, empty.status(), empty.body().toString());
+    assertEquals(8, empty.body().get("weeks").size());
+    assertTrue(empty.body().get("message").asText().startsWith("Too few answers"), empty.body().toString());
+    // five weeks ago: three wrong answers showing two misconceptions
+    answer(s, "kin-003", "B"); answer(s, "kin-004", "C"); answer(s, "kin-001", "B");
+    PlanningIT.sql("UPDATE practice_responses SET created_at = now() - interval '35 days' WHERE user_id = (SELECT id FROM users WHERE email = '" + s + "')");
+    // now: the same questions right, plus enough answers for the message to judge
+    answer(s, "kin-003", "A"); answer(s, "kin-004", "A"); answer(s, "kin-001", "A");
+    for (String q : List.of("es-001", "es-002", "es-003", "es-005", "es-006", "es-007", "es-008")) answer(s, q, "A");
+    var g = call("GET", "/api/v1/me/growth", s, null).body();
+    assertTrue(g.get("then").get("misconceptions").asInt() >= 2, g.toString());
+    Set<String> cleared = new HashSet<>(); g.get("misconceptionsCleared").forEach(x -> cleared.add(x.get("code").asText()));
+    assertTrue(cleared.contains("PHY.KIN.M.AVG_MEAN") && cleared.contains("PHY.KIN.M.DIST_DISP"), g.toString());
+    Set<String> gained = new HashSet<>(); g.get("skillsGained").forEach(x -> gained.add(x.get("code").asText()));
+    assertTrue(gained.contains("PHY.KIN.DISP"), g.toString());
+    JsonNode week = g.get("weeks").get(7);
+    assertEquals(10, week.get("answered").asInt()); assertTrue(week.has("minutes"));
+    assertEquals(0, g.get("weeks").get(0).get("answered").asInt(), "older weeks show what happened, zero included");
+    assertTrue(g.get("message").asText().contains("in the last four weeks"), g.toString());
+    // a parent who is not linked sees nothing
+    String sid = ApiSupport.db().tx(c -> app.neetiitpro.platform.Db.one(c, "SELECT id FROM users WHERE email = ?", s).orElseThrow().str("id"));
+    assertEquals(404, call("GET", "/api/v1/parent/children/" + sid + "/growth", "parent@demo.neetiitpro.local", null).status());
   }
 }

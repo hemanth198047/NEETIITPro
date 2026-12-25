@@ -1,0 +1,1163 @@
+{
+ "lesson": {
+  "id": "learn-phy-magnetism",
+  "version": 1,
+  "subject": "PHYSICS",
+  "conceptCode": "PHY.U.MAGNETIC",
+  "title": "Magnetism: moving charges and their fields from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "The one idea behind the whole chapter",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Moving charges make magnetic fields, and magnetic fields push on moving charges. A charge at rest feels no magnetic force at all. Everything in this chapter, from a cyclotron to a galvanometer, comes from these two sentences and a sideways rule: the magnetic force is always at right angles to the motion."
+      },
+      {
+       "type": "analogy",
+       "text": "A magnetic field is like a steering hand on a moving bicycle: it can turn you but cannot push you faster or slow you down, because it always pushes sideways."
+      }
+     ]
+    },
+    {
+     "id": "force",
+     "title": "Force on a moving charge",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A charge q moving with velocity v in a field B feels F = qvB sin θ, where θ is the angle between v and B. The force is perpendicular to both v and B (direction by the right-hand rule for positive q; reverse for electrons). Because the force is always sideways, it does no work: the speed never changes."
+      },
+      {
+       "type": "equation",
+       "latex": "F = qvB\\sin\\theta,\\qquad r = \\dfrac{mv}{qB},\\qquad T = \\dfrac{2\\pi m}{qB}",
+       "plain": "force, radius and period of circular motion"
+      },
+      {
+       "type": "list",
+       "items": [
+        "v parallel to B: no force, the charge goes straight.",
+        "v perpendicular to B: a circle of radius r = mv/qB.",
+        "At another angle: a helix (circle across B, steady drift along B).",
+        "The period T = 2πm/qB does not depend on speed: this is why a cyclotron works."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Proton in a field",
+       "problem": "A proton (m = 1.67 × 10⁻²⁷ kg, q = 1.6 × 10⁻¹⁹ C) moves at 2 × 10⁶ m/s perpendicular to a 0.5 T field. Find the radius of its path.",
+       "steps": [
+        "r = mv/qB = (1.67 × 10⁻²⁷ × 2 × 10⁶)/(1.6 × 10⁻¹⁹ × 0.5).",
+        "r = 3.34 × 10⁻²¹/8 × 10⁻²⁰ ≈ 0.042 m."
+       ],
+       "answer": "about 4.2 cm"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking the field can speed up the charge.",
+       "fix": "The force is perpendicular to the velocity, so the work done is zero and the speed stays the same."
+      },
+      {
+       "type": "check",
+       "prompt": "An electron and a proton enter the same field with the same speed. Which moves in the smaller circle?",
+       "answer": "The electron: r = mv/qB and its mass is far smaller (it also curves the opposite way)."
+      }
+     ]
+    },
+    {
+     "id": "wire",
+     "title": "Force on a wire and between wires",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A wire of length L carrying current I in a field B feels F = BIL sin θ. Two long parallel wires a distance d apart push on each other with a force per unit length F/L = μ₀I₁I₂/2πd. Same-direction currents attract; opposite currents repel."
+      },
+      {
+       "type": "equation",
+       "latex": "F = BIL\\sin\\theta,\\qquad \\dfrac{F}{L} = \\dfrac{\\mu_0 I_1 I_2}{2\\pi d}",
+       "plain": "force on a wire; between parallel wires"
+      },
+      {
+       "type": "example",
+       "title": "Force on a wire",
+       "problem": "A 0.5 m wire carrying 4 A lies perpendicular to a 0.2 T field. Find the force.",
+       "steps": [
+        "F = BIL = 0.2 × 4 × 0.5."
+       ],
+       "answer": "0.4 N"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking parallel currents repel like like charges.",
+       "fix": "For currents it is the other way: parallel currents attract."
+      },
+      {
+       "type": "check",
+       "prompt": "What is the force on a wire laid along the field lines?",
+       "answer": "Zero, since sin 0° = 0."
+      }
+     ]
+    },
+    {
+     "id": "field",
+     "title": "Fields made by currents",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The field of a long straight wire circles it: B = μ₀I/2πr, with μ₀ = 4π × 10⁻⁷ T m/A. Right-hand grip rule: thumb along the current, fingers curl the way the field goes. At the centre of a circular loop of radius R, B = μ₀I/2R (N turns: multiply by N). Inside a long solenoid with n turns per metre, B = μ₀nI, uniform and independent of the radius."
+      },
+      {
+       "type": "equation",
+       "latex": "B_{\\text{wire}} = \\dfrac{\\mu_0 I}{2\\pi r},\\qquad B_{\\text{loop}} = \\dfrac{\\mu_0 N I}{2R},\\qquad B_{\\text{solenoid}} = \\mu_0 n I",
+       "plain": "the three fields to know"
+      },
+      {
+       "type": "example",
+       "title": "Field near a wire",
+       "problem": "Find the field 5 cm from a long wire carrying 10 A.",
+       "steps": [
+        "B = μ₀I/2πr = (4π × 10⁻⁷ × 10)/(2π × 0.05).",
+        "= 2 × 10⁻⁷ × 10/0.05 = 4 × 10⁻⁵ T."
+       ],
+       "answer": "4 × 10⁻⁵ T"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using μ₀I/2πr at the centre of a loop.",
+       "fix": "The loop's centre field is μ₀I/2R, which has no π and is π times larger."
+      },
+      {
+       "type": "check",
+       "prompt": "If the current in a solenoid doubles and the number of turns per metre halves, what happens to the field inside?",
+       "answer": "Nothing: B = μ₀nI stays the same."
+      }
+     ]
+    },
+    {
+     "id": "dipole",
+     "title": "Loops as magnets; the galvanometer",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A current loop acts like a small bar magnet with magnetic moment m = NIA, pointing along the normal given by the right-hand rule. In a uniform field it feels a torque τ = mB sin θ, which turns it to line up with B. This torque drives a moving-coil galvanometer. A small resistance (a shunt) in parallel turns it into an ammeter; a large resistance in series turns it into a voltmeter."
+      },
+      {
+       "type": "equation",
+       "latex": "m = NIA,\\qquad \\tau = mB\\sin\\theta,\\qquad S = \\dfrac{I_g G}{I - I_g},\\qquad R = \\dfrac{V}{I_g} - G",
+       "plain": "moment, torque, ammeter shunt, voltmeter series resistance"
+      },
+      {
+       "type": "example",
+       "title": "Torque on a coil",
+       "problem": "A coil of 50 turns and area 0.01 m² carries 2 A in a 0.4 T field, with its plane parallel to the field. Find the torque.",
+       "steps": [
+        "Plane parallel to B means the normal is perpendicular to B: θ = 90°.",
+        "τ = NIAB = 50 × 2 × 0.01 × 0.4."
+       ],
+       "answer": "0.4 N m"
+      },
+      {
+       "type": "check",
+       "prompt": "Is a uniform field able to move a current loop from place to place?",
+       "answer": "No: the net force is zero; it only produces a torque."
+      }
+     ]
+    },
+    {
+     "id": "matter",
+     "title": "Magnetic materials",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Diamagnetic materials (copper, water, bismuth) are weakly pushed out of a field; susceptibility is small and negative. Paramagnetic materials (aluminium, oxygen) are weakly pulled in; susceptibility is small and positive and falls as temperature rises (Curie's law). Ferromagnetic materials (iron, nickel, cobalt) are strongly pulled in, with domains, hysteresis and a Curie temperature above which they become paramagnetic."
+      },
+      {
+       "type": "list",
+       "items": [
+        "Soft iron: narrow hysteresis loop, low retentivity and coercivity: good for electromagnet and transformer cores.",
+        "Steel: wide loop, high retentivity and coercivity: good for permanent magnets.",
+        "Superconductors are perfect diamagnets."
+       ]
+      },
+      {
+       "type": "check",
+       "prompt": "Why is soft iron, not steel, used in a transformer core?",
+       "answer": "Its narrow hysteresis loop means little energy is lost each cycle, and it magnetises and demagnetises easily."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Magnetic force on a charge",
+     "back": "F = qvB sin θ, perpendicular to v and B"
+    },
+    {
+     "front": "Work done by a magnetic force",
+     "back": "zero; speed never changes"
+    },
+    {
+     "front": "Radius in a field",
+     "back": "r = mv/qB"
+    },
+    {
+     "front": "Cyclotron period",
+     "back": "T = 2πm/qB, independent of speed"
+    },
+    {
+     "front": "Parallel currents",
+     "back": "attract"
+    },
+    {
+     "front": "Long straight wire",
+     "back": "B = μ₀I/2πr"
+    },
+    {
+     "front": "Centre of a loop",
+     "back": "B = μ₀NI/2R"
+    },
+    {
+     "front": "Long solenoid",
+     "back": "B = μ₀nI"
+    },
+    {
+     "front": "Torque on a loop",
+     "back": "τ = NIAB sin θ"
+    },
+    {
+     "front": "Ammeter / voltmeter from galvanometer",
+     "back": "small shunt in parallel / large resistance in series"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "mag-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A charged particle moves through a uniform magnetic field. The field cannot change the particle's",
+   "options": [
+    {
+     "id": "A",
+     "text": "speed"
+    },
+    {
+     "id": "B",
+     "text": "direction of motion",
+     "whyWrong": "Turning the particle is exactly what the field does.",
+     "misconception": "PHY.MAG.M.WORK_DONE"
+    },
+    {
+     "id": "C",
+     "text": "velocity",
+     "whyWrong": "Velocity includes direction, and the direction changes.",
+     "misconception": "PHY.MAG.M.WORK_DONE"
+    },
+    {
+     "id": "D",
+     "text": "momentum",
+     "whyWrong": "Momentum is a vector; its direction changes.",
+     "misconception": "PHY.MAG.M.WORK_DONE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Is the force ever along the motion?"
+   ],
+   "solution": "The magnetic force is always perpendicular to velocity, so it does no work: the speed (and kinetic energy) stays constant.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MAG.FORCE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An electron moves parallel to a uniform magnetic field. The magnetic force on it is",
+   "options": [
+    {
+     "id": "A",
+     "text": "zero"
+    },
+    {
+     "id": "B",
+     "text": "along the field",
+     "whyWrong": "The force is never along B; here sin 0° = 0 makes it zero.",
+     "misconception": "PHY.MAG.M.FORCE_ALONG_B"
+    },
+    {
+     "id": "C",
+     "text": "maximum",
+     "whyWrong": "It is maximum when v is perpendicular to B.",
+     "misconception": "PHY.MAG.M.FORCE_ALONG_B"
+    },
+    {
+     "id": "D",
+     "text": "opposite to the field",
+     "whyWrong": "The force is perpendicular to B or zero.",
+     "misconception": "PHY.MAG.M.FORCE_ALONG_B"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "F = qvB sin θ."
+   ],
+   "solution": "θ = 0°, so F = 0 and the electron moves straight on.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MAG.FORCE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A proton (m = 1.67 × 10⁻²⁷ kg, q = 1.6 × 10⁻¹⁹ C) moves at 2 × 10⁶ m/s perpendicular to a 0.5 T field. The radius of its path is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "4.2 cm"
+    },
+    {
+     "id": "B",
+     "text": "24 m",
+     "whyWrong": "That is qB/mv upside down.",
+     "misconception": "PHY.MAG.M.RADIUS_INVERSE"
+    },
+    {
+     "id": "C",
+     "text": "0.42 cm",
+     "whyWrong": "Check the powers of ten: 3.34 × 10⁻²¹ / 8 × 10⁻²⁰ ≈ 0.042 m.",
+     "misconception": "PHY.MFP.M.POWER10"
+    },
+    {
+     "id": "D",
+     "text": "42 cm",
+     "whyWrong": "Check the powers of ten: 0.042 m is 4.2 cm.",
+     "misconception": "PHY.MFP.M.POWER10"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "r = mv/qB."
+   ],
+   "solution": "r = (1.67 × 10⁻²⁷ × 2 × 10⁶)/(1.6 × 10⁻¹⁹ × 0.5) ≈ 0.042 m = 4.2 cm.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MAG.FORCE",
+    "PHY.MFP.ALGEBRA"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A proton and an alpha particle (twice the charge, four times the mass) enter the same field with the same speed, perpendicular to it. The ratio of their radii, r_p : r_α, is",
+   "options": [
+    {
+     "id": "A",
+     "text": "1 : 2"
+    },
+    {
+     "id": "B",
+     "text": "2 : 1",
+     "whyWrong": "r = mv/qB: the alpha has m/q twice as big, so its radius is bigger.",
+     "misconception": "PHY.MAG.M.RADIUS_INVERSE"
+    },
+    {
+     "id": "C",
+     "text": "1 : 4",
+     "whyWrong": "The charge doubles too, which halves the effect of the mass.",
+     "misconception": "PHY.MAG.M.RADIUS_INVERSE"
+    },
+    {
+     "id": "D",
+     "text": "1 : 1",
+     "whyWrong": "Their m/q ratios differ.",
+     "misconception": "PHY.MAG.M.RADIUS_INVERSE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Compare m/q for each."
+   ],
+   "solution": "r ∝ m/q: proton 1/1, alpha 4/2 = 2. So r_p : r_α = 1 : 2.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "ANALYSE",
+   "skills": [
+    "PHY.MAG.FORCE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a cyclotron, the time a particle takes for each half-turn",
+   "options": [
+    {
+     "id": "A",
+     "text": "stays the same as the particle speeds up"
+    },
+    {
+     "id": "B",
+     "text": "increases as the particle speeds up",
+     "whyWrong": "The radius grows with speed, but so does the distance; T = 2πm/qB has no v.",
+     "misconception": "PHY.MAG.M.RADIUS_INVERSE"
+    },
+    {
+     "id": "C",
+     "text": "decreases as the particle speeds up",
+     "whyWrong": "T = 2πm/qB does not depend on speed (below relativistic speeds).",
+     "misconception": "PHY.MAG.M.RADIUS_INVERSE"
+    },
+    {
+     "id": "D",
+     "text": "depends on the radius of the dees",
+     "whyWrong": "The period depends only on m, q and B.",
+     "misconception": "PHY.MAG.M.RADIUS_INVERSE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Write T = 2πr/v with r = mv/qB."
+   ],
+   "solution": "T = 2πm/qB: independent of speed, so a fixed-frequency voltage keeps in step.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MAG.FORCE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-006",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A particle of charge 2 × 10⁻⁶ C moves at 300 m/s at 30° to a field of 0.5 T. Find the magnetic force, in units of 10⁻⁴ N.",
+   "answerKey": {
+    "value": "1.5",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "F = qvB sin θ."
+   ],
+   "solution": "F = 2 × 10⁻⁶ × 300 × 0.5 × 0.5 = 1.5 × 10⁻⁴ N.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MAG.FORCE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A 0.5 m wire carrying 4 A lies perpendicular to a 0.2 T field. The force on it is",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.4 N"
+    },
+    {
+     "id": "B",
+     "text": "1.6 N",
+     "whyWrong": "Multiply by L = 0.5 m too.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "10 N",
+     "whyWrong": "F = BIL, not I/(BL).",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "zero",
+     "whyWrong": "Zero would need the wire to lie along the field.",
+     "misconception": "PHY.MAG.M.FORCE_ALONG_B"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "F = BIL sin 90°."
+   ],
+   "solution": "F = 0.2 × 4 × 0.5 = 0.4 N.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MAG.WIRE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Two long parallel wires carry currents in the same direction. They",
+   "options": [
+    {
+     "id": "A",
+     "text": "attract each other"
+    },
+    {
+     "id": "B",
+     "text": "repel each other",
+     "whyWrong": "Currents in the same direction attract.",
+     "misconception": "PHY.MAG.M.PARALLEL_REPEL"
+    },
+    {
+     "id": "C",
+     "text": "exert no force on each other",
+     "whyWrong": "Each wire sits in the other's field and feels a force.",
+     "misconception": "PHY.MAG.M.PARALLEL_REPEL"
+    },
+    {
+     "id": "D",
+     "text": "twist to become perpendicular",
+     "whyWrong": "Parallel straight wires feel a straight attraction or repulsion, not a twist.",
+     "misconception": "PHY.MAG.M.PARALLEL_REPEL"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Use the field of one wire and F = IL × B on the other."
+   ],
+   "solution": "The force works out towards the other wire: parallel currents attract.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MAG.WIRE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-009",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "Two long parallel wires 0.1 m apart each carry 5 A. Find the force per metre between them, in units of 10⁻⁵ N/m.",
+   "answerKey": {
+    "value": "5",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "F/L = μ₀I₁I₂/2πd = 2 × 10⁻⁷ I₁I₂/d."
+   ],
+   "solution": "F/L = 2 × 10⁻⁷ × 25/0.1 = 5 × 10⁻⁵ N/m.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MAG.WIRE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The magnetic field 5 cm from a long straight wire carrying 10 A is",
+   "options": [
+    {
+     "id": "A",
+     "text": "4 × 10⁻⁵ T"
+    },
+    {
+     "id": "B",
+     "text": "4 × 10⁻³ T",
+     "whyWrong": "Check the powers of ten: 2 × 10⁻⁷ × 10/0.05.",
+     "misconception": "PHY.MFP.M.POWER10"
+    },
+    {
+     "id": "C",
+     "text": "1.26 × 10⁻⁴ T",
+     "whyWrong": "That misses the 2π in the denominator.",
+     "misconception": "PHY.MAG.M.LOOP_VS_WIRE"
+    },
+    {
+     "id": "D",
+     "text": "2 × 10⁻⁵ T",
+     "whyWrong": "Use r = 0.05 m, not 0.1 m.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "B = μ₀I/2πr = 2 × 10⁻⁷ I/r."
+   ],
+   "solution": "B = 2 × 10⁻⁷ × 10/0.05 = 4 × 10⁻⁵ T.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MAG.FIELD"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-011",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A circular loop of radius 0.1 m carries 1 A. The field at its centre is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "6.28 × 10⁻⁶ T"
+    },
+    {
+     "id": "B",
+     "text": "2 × 10⁻⁶ T",
+     "whyWrong": "That uses the straight-wire formula μ₀I/2πr.",
+     "misconception": "PHY.MAG.M.LOOP_VS_WIRE"
+    },
+    {
+     "id": "C",
+     "text": "1.26 × 10⁻⁵ T",
+     "whyWrong": "That is μ₀I/R; divide by 2.",
+     "misconception": "PHY.MAG.M.LOOP_VS_WIRE"
+    },
+    {
+     "id": "D",
+     "text": "3.14 × 10⁻⁶ T",
+     "whyWrong": "That is μ₀I/4R; the centre of a full loop is μ₀I/2R.",
+     "misconception": "PHY.MAG.M.LOOP_VS_WIRE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "B = μ₀I/2R."
+   ],
+   "solution": "B = 4π × 10⁻⁷ × 1/(2 × 0.1) = 2π × 10⁻⁶ ≈ 6.28 × 10⁻⁶ T.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MAG.FIELD"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-012",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The current in a long solenoid is doubled and its number of turns per metre is halved. The field inside",
+   "options": [
+    {
+     "id": "A",
+     "text": "stays the same"
+    },
+    {
+     "id": "B",
+     "text": "doubles",
+     "whyWrong": "n halves at the same time.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "becomes four times",
+     "whyWrong": "B = μ₀nI: one factor doubles, the other halves.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "halves",
+     "whyWrong": "I doubles at the same time.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "B = μ₀nI."
+   ],
+   "solution": "B ∝ nI = (n/2)(2I) = nI: unchanged.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MAG.FIELD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-013",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Current flows upward in a vertical wire. Looking down from above, the magnetic field lines around it circle",
+   "options": [
+    {
+     "id": "A",
+     "text": "anticlockwise"
+    },
+    {
+     "id": "B",
+     "text": "clockwise",
+     "whyWrong": "Thumb up along the current: fingers curl anticlockwise seen from above.",
+     "misconception": "PHY.MAG.M.HAND_RULE"
+    },
+    {
+     "id": "C",
+     "text": "radially outward",
+     "whyWrong": "Field lines around a wire are circles, not radial lines.",
+     "misconception": "PHY.MAG.M.HAND_RULE"
+    },
+    {
+     "id": "D",
+     "text": "parallel to the wire",
+     "whyWrong": "The field circles the wire.",
+     "misconception": "PHY.MAG.M.HAND_RULE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Right-hand grip rule."
+   ],
+   "solution": "With the thumb pointing up (towards you, looking down), the fingers curl anticlockwise.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MAG.FIELD"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-014",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A coil of 50 turns and area 0.01 m² carries 2 A in a 0.4 T field, with the plane of the coil parallel to the field. The torque on it is",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.4 N m"
+    },
+    {
+     "id": "B",
+     "text": "zero",
+     "whyWrong": "With its plane parallel to B, the normal is perpendicular to B, so the torque is largest.",
+     "misconception": "PHY.MAG.M.FORCE_ALONG_B"
+    },
+    {
+     "id": "C",
+     "text": "0.008 N m",
+     "whyWrong": "Multiply by the number of turns, 50.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "D",
+     "text": "4 N m",
+     "whyWrong": "Check the area: 0.01 m².",
+     "misconception": "PHY.MFP.M.POWER10"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "τ = NIAB sin θ, where θ is between the normal and B."
+   ],
+   "solution": "θ = 90°: τ = 50 × 2 × 0.01 × 0.4 = 0.4 N m.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MAG.DIPOLE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-015",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A current loop is placed in a uniform magnetic field. The net force on it",
+   "options": [
+    {
+     "id": "A",
+     "text": "is zero, though there may be a torque"
+    },
+    {
+     "id": "B",
+     "text": "pulls it along the field",
+     "whyWrong": "In a uniform field the forces on opposite sides cancel.",
+     "misconception": "PHY.MAG.M.FORCE_ALONG_B"
+    },
+    {
+     "id": "C",
+     "text": "is always largest when the plane is perpendicular to B",
+     "whyWrong": "In a uniform field the net force is zero in every orientation.",
+     "misconception": "PHY.MAG.M.FORCE_ALONG_B"
+    },
+    {
+     "id": "D",
+     "text": "makes it accelerate sideways",
+     "whyWrong": "The forces on opposite sides cancel.",
+     "misconception": "PHY.MAG.M.FORCE_ALONG_B"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Add the forces on opposite sides."
+   ],
+   "solution": "Opposite sides carry opposite currents, so their forces cancel: no net force, but they can form a couple (torque).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MAG.DIPOLE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-016",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A galvanometer of resistance 50 Ω gives full-scale deflection at 10 mA. To convert it into an ammeter reading up to 1 A, connect",
+   "options": [
+    {
+     "id": "A",
+     "text": "about 0.505 Ω in parallel"
+    },
+    {
+     "id": "B",
+     "text": "about 0.505 Ω in series",
+     "whyWrong": "A shunt goes in parallel so most current bypasses the coil.",
+     "misconception": "PHY.CUR.M.PARALLEL_ADD"
+    },
+    {
+     "id": "C",
+     "text": "4950 Ω in series",
+     "whyWrong": "That converts it into a voltmeter, not an ammeter.",
+     "misconception": "PHY.CUR.M.PARALLEL_ADD"
+    },
+    {
+     "id": "D",
+     "text": "50 Ω in parallel",
+     "whyWrong": "An equal shunt only doubles the range.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "S = I_g G/(I − I_g)."
+   ],
+   "solution": "S = 0.01 × 50/(1 − 0.01) = 0.5/0.99 ≈ 0.505 Ω, in parallel.",
+   "difficulty": 3,
+   "expectedTimeSec": 70,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MAG.DIPOLE",
+    "PHY.CUR.COMBINE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-017",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The same galvanometer (50 Ω, 10 mA full scale) is to read up to 10 V as a voltmeter. Connect",
+   "options": [
+    {
+     "id": "A",
+     "text": "950 Ω in series"
+    },
+    {
+     "id": "B",
+     "text": "1000 Ω in series",
+     "whyWrong": "The coil itself supplies 50 Ω of the 1000 Ω needed.",
+     "misconception": "PHY.MFP.M.REARRANGE"
+    },
+    {
+     "id": "C",
+     "text": "950 Ω in parallel",
+     "whyWrong": "A voltmeter needs a large series resistance.",
+     "misconception": "PHY.CUR.M.PARALLEL_ADD"
+    },
+    {
+     "id": "D",
+     "text": "0.5 Ω in parallel",
+     "whyWrong": "That makes an ammeter.",
+     "misconception": "PHY.CUR.M.PARALLEL_ADD"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "R = V/I_g − G."
+   ],
+   "solution": "R = 10/0.01 − 50 = 950 Ω, in series.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "PHY.MAG.DIPOLE",
+    "PHY.CUR.OHM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-018",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which material is weakly repelled by a strong magnet?",
+   "options": [
+    {
+     "id": "A",
+     "text": "copper"
+    },
+    {
+     "id": "B",
+     "text": "iron",
+     "whyWrong": "Iron is ferromagnetic: strongly attracted.",
+     "misconception": "PHY.MAG.M.MATTER_TYPES"
+    },
+    {
+     "id": "C",
+     "text": "aluminium",
+     "whyWrong": "Aluminium is paramagnetic: weakly attracted.",
+     "misconception": "PHY.MAG.M.MATTER_TYPES"
+    },
+    {
+     "id": "D",
+     "text": "nickel",
+     "whyWrong": "Nickel is ferromagnetic.",
+     "misconception": "PHY.MAG.M.MATTER_TYPES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Diamagnetic materials are pushed out of a field."
+   ],
+   "solution": "Copper is diamagnetic (small negative susceptibility), so it is weakly repelled.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "PHY.MAG.MATTER"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-019",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Soft iron is preferred to steel for the core of a transformer because soft iron has",
+   "options": [
+    {
+     "id": "A",
+     "text": "a narrow hysteresis loop, so little energy is lost each cycle"
+    },
+    {
+     "id": "B",
+     "text": "high retentivity",
+     "whyWrong": "High retentivity suits a permanent magnet, not a core that reverses 50 times a second.",
+     "misconception": "PHY.MAG.M.MATTER_TYPES"
+    },
+    {
+     "id": "C",
+     "text": "high coercivity",
+     "whyWrong": "High coercivity would make it hard to reverse its magnetisation each cycle.",
+     "misconception": "PHY.MAG.M.MATTER_TYPES"
+    },
+    {
+     "id": "D",
+     "text": "a negative susceptibility",
+     "whyWrong": "Soft iron is ferromagnetic, with a large positive susceptibility.",
+     "misconception": "PHY.MAG.M.MATTER_TYPES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Energy lost per cycle equals the area of the hysteresis loop."
+   ],
+   "solution": "The area of the loop is the energy lost per cycle; soft iron's loop is narrow.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MAG.MATTER"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "mag-020",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Above its Curie temperature a ferromagnetic material becomes",
+   "options": [
+    {
+     "id": "A",
+     "text": "paramagnetic"
+    },
+    {
+     "id": "B",
+     "text": "diamagnetic",
+     "whyWrong": "It is still weakly attracted, not repelled.",
+     "misconception": "PHY.MAG.M.MATTER_TYPES"
+    },
+    {
+     "id": "C",
+     "text": "more strongly ferromagnetic",
+     "whyWrong": "Heat breaks up the domains.",
+     "misconception": "PHY.MAG.M.MATTER_TYPES"
+    },
+    {
+     "id": "D",
+     "text": "a superconductor",
+     "whyWrong": "Superconductivity is a separate, low-temperature effect.",
+     "misconception": "PHY.MAG.M.MATTER_TYPES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "What does heat do to the domains?"
+   ],
+   "solution": "Thermal agitation destroys the domain alignment, so it behaves as a paramagnet.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "PHY.MAG.MATTER"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

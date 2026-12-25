@@ -4,7 +4,7 @@ import { get } from "./api";
 import { AuthProvider, useAuth } from "./auth";
 import { ROLE_NAME } from "./api";
 import { Link, match, navigate, usePath } from "./router";
-import { Bell, BookOpen, Building2, CalendarCheck, ChartColumn, CircleUser, ClipboardList, CreditCard, FileText, GraduationCap, HeartHandshake, LayoutDashboard, LifeBuoy, ListChecks, ListTree, LogOut, Stethoscope, Megaphone, MessageCircleQuestion, MessagesSquare, NotebookPen, PenTool, Presentation, Rocket, School, Search, Settings, ShieldCheck, Sparkles, Target, Users, Video, Wallet, Wrench } from "lucide-react";
+import { Bell, BookOpen, Building2, CalendarCheck, ChartColumn, CircleUser, ClipboardList, CreditCard, FileText, GraduationCap, HeartHandshake, LayoutDashboard, LifeBuoy, ListChecks, ListTree, LogOut, Stethoscope, Megaphone, TrendingUp, MessageCircleQuestion, MessagesSquare, NotebookPen, PenTool, Presentation, Rocket, School, Search, Settings, ShieldCheck, Sparkles, Target, Users, Video, Wallet, Wrench } from "lucide-react";
 import { Logo } from "./components/Brand";
 import { Loading } from "./components/ui";
 import { LessonPage, LessonsPage } from "./pages/Lessons";
@@ -13,6 +13,7 @@ import { AttemptPage, TestsPage } from "./pages/Tests";
 import { CurriculumPage, FamilyPage } from "./pages/Other";
 import { DashboardPage, LandingPage, LoginPage } from "./pages/Home";
 const GapsPage = lazy(() => import("./pages/Gaps").then((m) => ({ default: m.GapsPage })));
+const GrowthPage = lazy(() => import("./pages/Growth").then((m) => ({ default: m.GrowthPage })));
 const DiagnosePage = lazy(() => import("./pages/Gaps").then((m) => ({ default: m.DiagnosePage })));
 const SyllabusPage = lazy(() => import("./pages/Syllabus").then((m) => ({ default: m.SyllabusPage })));
 const SettingsPage = lazy(() => import("./pages/Settings").then((m) => ({ default: m.SettingsPage })));
@@ -40,6 +41,7 @@ const NAV: NavItem[] = [
   { to: "/plan", label: "nav.plan", roles: ["STUDENT"], icon: I(CalendarCheck), group: "navg.learn" },
   { to: "/syllabus", label: "nav.syllabus", roles: ["STUDENT", "TEACHER", "PARENT", ...CONTENT], icon: I(ListChecks), group: "navg.learn" },
   { to: "/gaps", label: "nav.gaps", roles: ["STUDENT"], icon: I(Stethoscope), group: "navg.learn" },
+  { to: "/growth", label: "nav.growth", roles: ["STUDENT"], icon: I(TrendingUp), group: "navg.learn" },
   { to: "/lessons", label: "nav.lessons", roles: ["STUDENT", "TEACHER", "PARENT", ...CONTENT], icon: I(BookOpen), group: "navg.learn" },
   { to: "/practice", label: "nav.practice", roles: ["STUDENT"], icon: I(Target), group: "navg.learn" },
   { to: "/tests", label: "nav.tests", roles: ["STUDENT"], icon: I(ClipboardList), group: "navg.learn" },
@@ -161,6 +163,7 @@ function Routes({ path }: { path: string }) {
   if (path.startsWith("/curriculum")) return <CurriculumPage />;
   if (path.startsWith("/syllabus")) return <SyllabusPage />;
   if (path === "/gaps") return <GapsPage />;
+  if (path === "/growth") return has("STUDENT") ? <GrowthPage /> : <Denied />;
   if (path.startsWith("/diagnose/")) return <DiagnosePage concept={decodeURIComponent(path.slice("/diagnose/".length))} />;
   if (path === "/mistakes") return <Redirect to="/notebook" />;
   if ((m = match("/billing/sandbox/:id", path))) return has("STUDENT") || has("PARENT") ? <SandboxCheckoutPage orderId={m.id} /> : <Denied />;
