@@ -491,3 +491,8 @@ button.linkish { background: none; border: 0; padding: 0; color: var(--ink); tex
 .week-bars li { display: grid; grid-template-columns: 4.5rem 1fr minmax(12rem, auto); gap: .75rem; align-items: center; }
 .week-bars .progress-track { margin: 0; }
 @media (max-width: 40rem) { .week-bars li { grid-template-columns: 4rem 1fr; } .week-bars li > span:last-child { grid-column: 1 / -1; } }
+/* guide me (27 Dec 2026) */
+.guide { margin: .75rem 0; }
+.guide-steps { padding-left: 1.25rem; display: grid; gap: .75rem; }
+.guide-step p { margin: .25rem 0; }
+.guide-step.traps ul { margin: .25rem 0 0; }

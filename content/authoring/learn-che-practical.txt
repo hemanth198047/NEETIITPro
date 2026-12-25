@@ -1,0 +1,80 @@
+# Principles related to practical chemistry, built from scratch.
+
+=== LEARN learn-che-practical | CHE.U.PRACTICAL | Practical chemistry: tests and titrations | CHEMISTRY
+## tests | Tests and titrations | quick,standard,deep
+list: Functional groups: unsaturation (bromine water decolourised; Baeyer's reagent); alcohols (ceric ammonium nitrate gives red; Lucas test); phenols (neutral FeCl₃ gives violet); aldehydes (Tollens' silver mirror, Fehling's red precipitate, Schiff's pink); ketones (2,4-DNP gives orange-yellow precipitate, as do aldehydes); carboxylic acids (NaHCO₃ effervescence of CO₂); primary amines (carbylamine test; azo dye). ;; Proteins: biuret test (violet); carbohydrates: Molisch's test (violet ring); fats: acrolein test. ;; Titrations: oxalic acid vs NaOH (phenolphthalein, colourless to pink); KMnO₄ vs oxalic acid or Mohr's salt (KMnO₄ is its own indicator, pale pink end point; the oxalic acid titration needs warming to 60–70 °C). ;; Salt analysis cations: group I Pb²⁺ (dil. HCl), group II Cu²⁺ (H₂S in acid), group III Al³⁺, Fe³⁺ (NH₄OH + NH₄Cl), group IV Zn²⁺, Mn²⁺, Ni²⁺, Co²⁺ (H₂S in ammoniacal), group V Ba²⁺, Sr²⁺, Ca²⁺ ((NH₄)₂CO₃), group VI Mg²⁺, NH₄⁺ (Nessler's reagent gives brown precipitate). ;; Anions: CO₃²⁻ (effervescence with dil. acid), S²⁻ (lead acetate black), SO₄²⁻ (BaCl₂ white, insoluble in HCl), NO₃⁻ (brown ring test), Cl⁻ (AgNO₃ white, soluble in NH₄OH).
+example: Titration :: 10 mL of 0.1 M oxalic acid (H₂C₂O₄, dibasic) is neutralised by NaOH. How many millimoles of NaOH are needed? :: Oxalic acid: 10 × 0.1 = 1 mmol, which gives 2 mmol H⁺. :: 2 mmol
+
+card: Phenol test :: neutral FeCl₃ gives violet
+card: Aldehyde and ketone test :: 2,4-DNP (orange-yellow precipitate)
+card: Carboxylic acid test :: NaHCO₃ gives CO₂ effervescence
+card: Protein test :: biuret (violet)
+card: Carbohydrate test :: Molisch's (violet ring)
+card: KMnO₄ titration indicator :: self (pale pink end point)
+card: Oxalic acid with KMnO₄ needs :: warming to 60–70 °C
+card: Nitrate test :: brown ring
+card: Ammonium ion test :: Nessler's reagent (brown)
+card: Group II reagent :: H₂S in dilute HCl
+
+=== BANK CHE.U.PRACTICAL | learn-che-practical
+
+--- Q pr-001 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.PRAC.TESTS | diag
+stem: Phenols give a violet colour with
+*A: neutral FeCl₃ solution
+B: Tollens' reagent :: Tollens' tests aldehydes.
+C: NaHCO₃ :: Phenols are too weak to release CO₂ from NaHCO₃.
+D: 2,4-DNP :: 2,4-DNP tests carbonyl groups.
+hint: An iron(III) complex.
+solution: Phenols form violet complexes with neutral ferric chloride.
+
+--- Q pr-002 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.PRAC.TESTS | diag
+stem: In a titration of oxalic acid with KMnO₄, the indicator used is
+*A: KMnO₄ itself
+B: phenolphthalein :: Phenolphthalein is for acid–base titrations.
+C: methyl orange :: Methyl orange is for acid–base titrations.
+D: starch :: Starch is for iodine titrations.
+hint: The permanent pale pink colour.
+solution: KMnO₄ is a self-indicator: excess MnO₄⁻ gives a pale pink end point.
+
+--- Q pr-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.PRAC.TESTS
+stem: A compound gives effervescence with NaHCO₃. It most likely contains
+*A: a carboxylic acid group
+B: a phenol group :: Phenols are too weakly acidic to release CO₂.
+C: an alcohol group :: Alcohols do not react with NaHCO₃.
+D: a ketone group :: Ketones are not acidic enough.
+hint: Stronger than carbonic acid.
+solution: Carboxylic acids release CO₂ from hydrogencarbonate.
+
+--- Q pr-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.PRAC.TESTS
+stem: The brown ring test is used to detect
+*A: nitrate ions
+B: sulphate ions :: Sulphate gives a white precipitate with BaCl₂.
+C: chloride ions :: Chloride gives a white precipitate with AgNO₃.
+D: carbonate ions :: Carbonate gives effervescence with dilute acid.
+hint: [Fe(H₂O)₅NO]²⁺.
+solution: Nitrate gives a brown ring with FeSO₄ and conc. H₂SO₄.
+
+--- Q pr-005 | NUMERIC | d2 | 50s | APPLY | skills: CHE.PRAC.TESTS
+stem: 10 mL of 0.1 M oxalic acid (a dibasic acid) is titrated with 0.05 M NaOH. Find the volume of NaOH (in mL) needed.
+answer: 40 ± 0.1
+hint: Each oxalic acid gives 2 H⁺.
+solution: 10 × 0.1 × 2 = 2 mmol H⁺; V = 2/0.05 = 40 mL.
+calc: 10*0.1*2/0.05 = 40
+
+--- Q pr-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.PRAC.TESTS
+stem: In salt analysis, Cu²⁺ is precipitated in group II by
+*A: H₂S in the presence of dilute HCl
+B: dilute HCl alone :: That precipitates group I (Pb²⁺).
+C: NH₄OH in the presence of NH₄Cl :: That is the group III reagent.
+D: (NH₄)₂CO₃ :: That is the group V reagent.
+hint: Sulphides with very low Ksp precipitate in acid.
+solution: Group II cations are precipitated as sulphides by H₂S in acidic medium.
+
+--- Q pr-007 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.PRAC.TESTS
+stem: Proteins are detected by the
+*A: biuret test
+B: Molisch's test :: Molisch's test is for carbohydrates.
+C: acrolein test :: The acrolein test is for fats.
+D: Lucas test :: The Lucas test is for alcohols.
+hint: A violet colour with alkaline CuSO₄.
+solution: Peptide bonds give a violet colour in the biuret test.

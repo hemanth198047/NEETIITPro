@@ -1,0 +1,93 @@
+# Coordination compounds, built from scratch.
+
+=== LEARN learn-che-coordination | CHE.U.COORD | Coordination compounds: from Werner to crystal fields | CHEMISTRY
+## theory | Theory, naming, isomerism, CFT | quick,standard,deep
+list: Werner: primary valency (ionisable, oxidation state) and secondary valency (non-ionisable, coordination number). ;; [Co(NH₃)₆]Cl₃ gives 4 ions in solution and 3 mol AgCl with AgNO₃. ;; Ligands: monodentate (NH₃, Cl⁻), bidentate (en, oxalate), hexadentate (EDTA⁴⁻); ambidentate (NO₂⁻/ONO⁻, SCN⁻/NCS⁻). ;; Naming: ligands alphabetically, then the metal and its oxidation state in Roman numerals; anionic complexes end in -ate (ferrate, cuprate). K₄[Fe(CN)₆] is potassium hexacyanidoferrate(II). ;; Isomerism: ionisation ([Co(NH₃)₅SO₄]Br and [Co(NH₃)₅Br]SO₄), linkage, coordination, hydrate; geometrical (cis/trans in square planar MA₂B₂ and octahedral MA₄B₂; fac/mer in MA₃B₃); optical ([Co(en)₃]³⁺). ;; Valence bond theory: [Ni(CN)₄]²⁻ dsp², square planar, diamagnetic; [NiCl₄]²⁻ sp³, tetrahedral, paramagnetic. ;; Crystal field theory: in an octahedral field d splits into t₂g (lower) and e_g (higher) by Δ₀; Δt ≈ (4/9)Δ₀. Spectrochemical series: I⁻ < Br⁻ < SCN⁻ < Cl⁻ < S²⁻ < F⁻ < OH⁻ < C₂O₄²⁻ < H₂O < NCS⁻ < EDTA⁴⁻ < NH₃ < en < CN⁻ < CO. ;; Uses: EDTA estimates hardness of water; cisplatin treats cancer; haemoglobin (Fe), chlorophyll (Mg), vitamin B₁₂ (Co).
+example: Counting ions :: How many moles of AgCl precipitate when excess AgNO₃ is added to 1 mol of [CoCl(NH₃)₅]Cl₂? :: Only the two Cl⁻ outside the bracket are free. :: 2 mol
+mistake: Counting the chloride inside the coordination sphere. :: Only counter-ions outside the square brackets precipitate.
+
+card: Primary valency :: ionisable; oxidation state
+card: Secondary valency :: coordination number
+card: Hexadentate ligand :: EDTA⁴⁻
+card: Ambidentate ligands :: NO₂⁻ and SCN⁻
+card: K₄[Fe(CN)₆] :: potassium hexacyanidoferrate(II)
+card: [Ni(CN)₄]²⁻ :: dsp², square planar, diamagnetic
+card: [NiCl₄]²⁻ :: sp³, tetrahedral, paramagnetic
+card: Strongest-field ligand :: CO
+card: Δt and Δ₀ :: Δt ≈ (4/9)Δ₀
+card: Metal in chlorophyll / B₁₂ :: Mg / Co
+card: Anticancer complex :: cisplatin
+
+=== BANK CHE.U.COORD | learn-che-coordination
+
+--- Q co-001 | SINGLE | d2 | 40s | APPLY | skills: CHE.CO.NAMING | diag
+stem: With excess AgNO₃, one mole of [CoCl(NH₃)₅]Cl₂ gives
+*A: 2 mol of AgCl
+B: 3 mol of AgCl :: The chloride inside the bracket is bound to Co and does not precipitate.
+C: 1 mol of AgCl :: Two chlorides are outside the coordination sphere.
+D: no AgCl :: The counter-ion chlorides precipitate.
+hint: Count chlorides outside the brackets.
+solution: Two Cl⁻ counter-ions give 2 mol AgCl.
+
+--- Q co-002 | SINGLE | d2 | 40s | APPLY | skills: CHE.CO.NAMING | diag
+stem: The complex [Ni(CN)₄]²⁻ is
+*A: square planar and diamagnetic
+B: tetrahedral and paramagnetic :: That is [NiCl₄]²⁻ with a weak-field ligand. :: CHE.CO.M.CFT
+C: octahedral and diamagnetic :: It has four ligands. :: CHE.CO.M.CFT
+D: square planar and paramagnetic :: CN⁻ pairs the electrons, so it is diamagnetic. :: CHE.CO.M.CFT
+hint: Strong-field CN⁻ with Ni²⁺ (d⁸).
+solution: CN⁻ pairs the d electrons; dsp² hybridisation gives a square planar, diamagnetic complex.
+
+--- Q co-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.CO.NAMING | diag
+stem: Which ligand produces the largest crystal field splitting?
+*A: CO
+B: H₂O :: Water is a medium-field ligand. :: CHE.CO.M.CFT
+C: Cl⁻ :: Chloride is weak-field. :: CHE.CO.M.CFT
+D: I⁻ :: Iodide is the weakest. :: CHE.CO.M.CFT
+hint: The end of the spectrochemical series.
+solution: CO is the strongest-field ligand.
+
+--- Q co-004 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.CO.NAMING
+stem: The IUPAC name of K₄[Fe(CN)₆] is
+*A: potassium hexacyanidoferrate(II)
+B: potassium hexacyanidoiron(II) :: Anionic complexes use -ate: ferrate.
+C: potassium hexacyanidoferrate(III) :: Fe is +2 here: 4(+1) + x + 6(−1) = 0.
+D: tetrapotassium iron cyanide :: That is not IUPAC naming.
+hint: The complex is an anion.
+solution: Fe is +2 and the complex anion takes -ate: hexacyanidoferrate(II).
+
+--- Q co-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.CO.NAMING
+stem: [Co(NH₃)₅SO₄]Br and [Co(NH₃)₅Br]SO₄ are
+*A: ionisation isomers
+B: linkage isomers :: Linkage isomers differ in the donor atom of one ligand.
+C: geometrical isomers :: They differ in which ion is inside the sphere.
+D: optical isomers :: They are not mirror images.
+hint: Different ions in solution.
+solution: They exchange a ligand with a counter-ion: ionisation isomers.
+
+--- Q co-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.CO.NAMING
+stem: An ambidentate ligand is
+*A: SCN⁻, which can bind through S or N
+B: en :: en is bidentate (two N atoms), not ambidentate.
+C: EDTA⁴⁻ :: EDTA is hexadentate.
+D: NH₃ :: NH₃ binds only through N.
+hint: Two different donor atoms, one at a time.
+solution: SCN⁻ (thiocyanato) or NCS⁻ (isothiocyanato).
+
+--- Q co-007 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.CO.NAMING
+stem: The metal in vitamin B₁₂ is
+*A: cobalt
+B: iron :: Iron is in haemoglobin.
+C: magnesium :: Magnesium is in chlorophyll.
+D: zinc :: Zinc is in carboxypeptidase.
+hint: Cyanocobalamin.
+solution: Vitamin B₁₂ contains cobalt.
+
+--- Q co-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.CO.NAMING
+stem: In an octahedral crystal field, the d orbitals split into
+*A: lower t₂g and higher e_g sets
+B: lower e_g and higher t₂g sets :: That is the tetrahedral pattern. :: CHE.CO.M.CFT
+C: five orbitals of equal energy :: The field removes the degeneracy. :: CHE.CO.M.CFT
+D: three sets :: There are two sets. :: CHE.CO.M.CFT
+hint: The ligands point at the e_g orbitals.
+solution: e_g (dx²−y², dz²) point at the ligands and rise; t₂g fall.

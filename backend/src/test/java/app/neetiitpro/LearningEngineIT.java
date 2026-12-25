@@ -43,8 +43,10 @@ class LearningEngineIT {
     assertEquals(404, call("GET", "/api/v1/gaps/check/NO.SUCH.CONCEPT", s, null).status());
     var chapters = call("GET", "/api/v1/gaps/chapters", s, null).body().get("chapters");
     assertEquals("PHY.U.MFP", chapters.get(0).get("concept").asText(), "foundations first: " + chapters);
-    boolean kin = false, bio = false; for (JsonNode ch : chapters) { kin |= ch.get("concept").asText().equals("PHY.U.KINEMATICS"); bio |= ch.get("concept").asText().equals("BIO.C.CELL"); }
-    assertTrue(kin && bio, "physics and biology chapters both have checks: " + chapters);
+    int kin = -1, che = -1, bio = -1;
+    for (int i = 0; i < chapters.size(); i++) { String code = chapters.get(i).get("concept").asText();
+      if (code.equals("PHY.U.KINEMATICS")) kin = i; if (code.equals("CHE.U.BASIC")) che = i; if (code.equals("BIO.C.CELL")) bio = i; }
+    assertTrue(kin >= 0 && che > kin && bio > che, "physics, then chemistry, then biology all have checks: " + chapters);
     assertEquals(403, call("GET", "/api/v1/gaps/check/PHY.U.KINEMATICS", "parent@demo.neetiitpro.local", null).status());
   }
 
@@ -137,5 +139,26 @@ class LearningEngineIT {
     // a parent who is not linked sees nothing
     String sid = ApiSupport.db().tx(c -> app.neetiitpro.platform.Db.one(c, "SELECT id FROM users WHERE email = ?", s).orElseThrow().str("id"));
     assertEquals(404, call("GET", "/api/v1/parent/children/" + sid + "/growth", "parent@demo.neetiitpro.local", null).status());
+  }
+
+  @Test void guideMeWalksThroughAQuestionWithoutGivingAwayTheAnswer() throws Exception {
+    String s = PlanningIT.newStudent("guide");
+    var g = call("GET", "/api/v1/practice/questions/kin-003/guide", s, null);
+    assertEquals(200, g.status(), g.body().toString());
+    List<String> kinds = new ArrayList<>(); g.body().get("steps").forEach(x -> kinds.add(x.get("kind").asText()));
+    assertEquals("SKILL", kinds.get(0), kinds.toString());
+    assertTrue(kinds.contains("HINT") && kinds.contains("TRAPS") && kinds.contains("TRY"), kinds.toString());
+    assertFalse(kinds.contains("SOLUTION"), "no solution before an answer");
+    assertTrue(g.body().at("/steps/0/lessonId").asText().startsWith("learn-phy-kinematics"));
+    // no step states the correct option before the student has answered
+    var key = ApiSupport.db().tx(c -> app.neetiitpro.platform.Db.one(c, "SELECT qv.options, qv.answer_key FROM question_versions qv JOIN content_items ci ON ci.item_id = qv.question_id AND ci.published_version = qv.version WHERE qv.question_id = 'kin-003'").orElseThrow());
+    String correctId = key.json("answer_key").get("correct").get(0).asText(), correct = null;
+    for (JsonNode o : key.json("options")) if (o.get("id").asText().equals(correctId)) correct = o.get("text").asText();
+    for (JsonNode st : g.body().get("steps")) assertFalse(app.neetiitpro.ai.Guardrails.leaks(st.toString(), List.of(correct)), "leaked in " + st);
+    answer(s, "kin-003", "B");
+    var after = call("GET", "/api/v1/practice/questions/kin-003/guide", s, null).body();
+    boolean sol = false; for (JsonNode st : after.get("steps")) sol |= st.get("kind").asText().equals("SOLUTION");
+    assertTrue(sol && after.get("answered").asBoolean(), after.toString());
+    assertEquals(403, call("GET", "/api/v1/practice/questions/kin-003/guide", "teacher@demo.neetiitpro.local", null).status());
   }
 }

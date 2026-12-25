@@ -1,0 +1,443 @@
+{
+ "lesson": {
+  "id": "learn-che-amines",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.NITROGEN",
+  "title": "Amines and diazonium salts",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "amines",
+     "title": "Amines",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Basicity comes from the nitrogen lone pair. In water, inductive effect, solvation and crowding combine: for ethyl amines (C₂H₅)₂NH > (C₂H₅)₃N > C₂H₅NH₂ > NH₃; for methyl amines (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃.",
+        "Aryl amines are weaker bases than ammonia: aniline's lone pair is delocalised into the ring.",
+        "Preparation: reduction of nitro compounds (Fe/HCl), Gabriel phthalimide synthesis (primary aliphatic amines only, not aniline), Hoffmann bromamide degradation (amide → amine with one carbon fewer).",
+        "Tests: carbylamine test (CHCl₃ + KOH) gives a foul-smelling isocyanide with primary amines only; Hinsberg's reagent (benzenesulphonyl chloride) distinguishes 1°, 2° and 3° amines.",
+        "Aniline with bromine water gives 2,4,6-tribromoaniline at once; acetylation moderates its reactivity. Nitration of aniline gives much meta product because anilinium ion forms in acid.",
+        "Diazonium salts: made from aniline with NaNO₂ + HCl at 273–278 K. Sandmeyer (CuCl, CuBr, CuCN) and Gattermann reactions replace N₂; coupling with phenol gives orange p-hydroxyazobenzene dye."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling aniline a stronger base than ammonia.",
+       "fix": "Its lone pair is delocalised into the ring, so it is weaker."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Most basic ethyl amine in water",
+     "back": "(C₂H₅)₂NH"
+    },
+    {
+     "front": "Most basic methyl amine in water",
+     "back": "(CH₃)₂NH"
+    },
+    {
+     "front": "Aniline vs ammonia",
+     "back": "aniline is the weaker base"
+    },
+    {
+     "front": "Gabriel synthesis makes",
+     "back": "primary aliphatic amines only"
+    },
+    {
+     "front": "Hoffmann bromamide degradation",
+     "back": "amide → amine with one carbon fewer"
+    },
+    {
+     "front": "Carbylamine test",
+     "back": "primary amines (foul-smelling isocyanide)"
+    },
+    {
+     "front": "Hinsberg's reagent",
+     "back": "benzenesulphonyl chloride"
+    },
+    {
+     "front": "Diazotisation temperature",
+     "back": "273–278 K"
+    },
+    {
+     "front": "Sandmeyer reaction",
+     "back": "diazonium + CuX → ArX"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "am-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In aqueous solution, the strongest base among these is",
+   "options": [
+    {
+     "id": "A",
+     "text": "(C₂H₅)₂NH"
+    },
+    {
+     "id": "B",
+     "text": "(C₂H₅)₃N",
+     "whyWrong": "Crowding and poorer solvation make the tertiary amine weaker in water.",
+     "misconception": "CHE.ORG.M.BASICITY"
+    },
+    {
+     "id": "C",
+     "text": "C₂H₅NH₂",
+     "whyWrong": "One ethyl group donates less than two.",
+     "misconception": "CHE.ORG.M.BASICITY"
+    },
+    {
+     "id": "D",
+     "text": "NH₃",
+     "whyWrong": "Ammonia is the weakest of these.",
+     "misconception": "CHE.ORG.M.BASICITY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The secondary amine."
+   ],
+   "solution": "In water: (C₂H₅)₂NH > (C₂H₅)₃N > C₂H₅NH₂ > NH₃.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.NIT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "am-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Aniline is a weaker base than ammonia because",
+   "options": [
+    {
+     "id": "A",
+     "text": "the lone pair on nitrogen is delocalised into the benzene ring"
+    },
+    {
+     "id": "B",
+     "text": "aniline has no lone pair on nitrogen",
+     "whyWrong": "It has one, but it is less available.",
+     "misconception": "CHE.ORG.M.BASICITY"
+    },
+    {
+     "id": "C",
+     "text": "aniline is ionic",
+     "whyWrong": "Aniline is covalent.",
+     "misconception": "CHE.ORG.M.BASICITY"
+    },
+    {
+     "id": "D",
+     "text": "the phenyl group donates electrons to nitrogen",
+     "whyWrong": "The ring withdraws the lone pair by resonance.",
+     "misconception": "CHE.ORG.M.BASICITY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Resonance with the ring."
+   ],
+   "solution": "Delocalisation makes the lone pair less available for a proton.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.NIT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "am-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Gabriel phthalimide synthesis is used to prepare",
+   "options": [
+    {
+     "id": "A",
+     "text": "primary aliphatic amines"
+    },
+    {
+     "id": "B",
+     "text": "aniline",
+     "whyWrong": "Aryl halides do not substitute with phthalimide anion."
+    },
+    {
+     "id": "C",
+     "text": "secondary amines",
+     "whyWrong": "It gives only primary amines."
+    },
+    {
+     "id": "D",
+     "text": "tertiary amines",
+     "whyWrong": "It gives only primary amines."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Phthalimide + KOH + alkyl halide."
+   ],
+   "solution": "It gives pure primary aliphatic amines, but not aromatic ones.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.NIT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "am-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The carbylamine test (CHCl₃ and alcoholic KOH) is given by",
+   "options": [
+    {
+     "id": "A",
+     "text": "primary amines only"
+    },
+    {
+     "id": "B",
+     "text": "secondary amines",
+     "whyWrong": "Secondary amines do not give it."
+    },
+    {
+     "id": "C",
+     "text": "tertiary amines",
+     "whyWrong": "Tertiary amines do not give it."
+    },
+    {
+     "id": "D",
+     "text": "all amines",
+     "whyWrong": "Only primary amines give isocyanides."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A foul smell."
+   ],
+   "solution": "Primary amines form isocyanides with a foul smell.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.NIT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "am-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Benzamide is treated with Br₂ and NaOH (Hoffmann bromamide degradation). The product is",
+   "options": [
+    {
+     "id": "A",
+     "text": "aniline"
+    },
+    {
+     "id": "B",
+     "text": "benzylamine",
+     "whyWrong": "The product has one carbon fewer than the amide."
+    },
+    {
+     "id": "C",
+     "text": "benzoic acid",
+     "whyWrong": "The amide is converted into an amine."
+    },
+    {
+     "id": "D",
+     "text": "nitrobenzene",
+     "whyWrong": "There is no oxidation of N."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The carbonyl carbon is lost."
+   ],
+   "solution": "C₆H₅CONH₂ → C₆H₅NH₂: one carbon fewer.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.ORG.NIT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "am-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Benzenediazonium chloride is prepared from aniline with NaNO₂ and HCl at",
+   "options": [
+    {
+     "id": "A",
+     "text": "273–278 K"
+    },
+    {
+     "id": "B",
+     "text": "373 K",
+     "whyWrong": "Diazonium salts decompose when warm."
+    },
+    {
+     "id": "C",
+     "text": "room temperature, 298 K",
+     "whyWrong": "They are unstable above about 278 K."
+    },
+    {
+     "id": "D",
+     "text": "500 K",
+     "whyWrong": "That would destroy them."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Ice-cold."
+   ],
+   "solution": "Diazotisation is done at 0–5 °C (273–278 K).",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.ORG.NIT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "am-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Direct nitration of aniline gives a large amount of the meta product because",
+   "options": [
+    {
+     "id": "A",
+     "text": "in strong acid aniline forms the anilinium ion, which is meta-directing"
+    },
+    {
+     "id": "B",
+     "text": "–NH₂ is a meta-directing group",
+     "whyWrong": "–NH₂ itself is ortho/para directing."
+    },
+    {
+     "id": "C",
+     "text": "aniline has no lone pair",
+     "whyWrong": "It has a lone pair."
+    },
+    {
+     "id": "D",
+     "text": "the reaction is a free radical one",
+     "whyWrong": "Nitration is electrophilic."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Protonation in the nitrating mixture."
+   ],
+   "solution": "–NH₃⁺ withdraws electrons and directs to meta.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.NIT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "am-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Hinsberg's reagent, used to tell apart primary, secondary and tertiary amines, is",
+   "options": [
+    {
+     "id": "A",
+     "text": "benzenesulphonyl chloride"
+    },
+    {
+     "id": "B",
+     "text": "chloroform and KOH",
+     "whyWrong": "That is the carbylamine test."
+    },
+    {
+     "id": "C",
+     "text": "nitrous acid only",
+     "whyWrong": "Hinsberg's reagent is a sulphonyl chloride."
+    },
+    {
+     "id": "D",
+     "text": "Tollens' reagent",
+     "whyWrong": "That tests aldehydes."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "C₆H₅SO₂Cl."
+   ],
+   "solution": "Benzenesulphonyl chloride is Hinsberg's reagent.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.ORG.NIT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

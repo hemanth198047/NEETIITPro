@@ -1,0 +1,500 @@
+{
+ "lesson": {
+  "id": "learn-che-oxygen",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.OXYGEN",
+  "title": "Alcohols, phenols, ethers, carbonyls and acids",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "compounds",
+     "title": "Reactions to know",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Alcohols: Lucas test (ZnCl₂ + HCl): tertiary gives turbidity at once, secondary in about 5 minutes, primary not at room temperature. Acidity: water > 1° > 2° > 3° alcohol. Dehydration with conc. H₂SO₄ gives alkenes. Oxidation: 1° → aldehyde (PCC) → acid; 2° → ketone; 3° resist.",
+        "Phenols: more acidic than alcohols; acidity rises with –NO₂ at ortho/para (picric acid is very acidic). Reimer–Tiemann (CHCl₃ + NaOH) gives salicylaldehyde; Kolbe's reaction (CO₂, NaOH) gives salicylic acid; bromine water gives a white precipitate of 2,4,6-tribromophenol.",
+        "Ethers: Williamson synthesis R–ONa + R′–X (use a primary halide); cleavage by HI.",
+        "Aldehydes and ketones: nucleophilic addition (HCN, NaHSO₃, Grignard); aldehydes are more reactive than ketones. Tollens' reagent (silver mirror) and Fehling's solution (red Cu₂O) are given by aldehydes (Fehling's not by aromatic aldehydes). Aldol condensation: aldehydes and ketones with α-H in dilute alkali. Cannizzaro reaction: aldehydes without α-H (HCHO, C₆H₅CHO) in concentrated alkali give an alcohol and an acid salt. Clemmensen (Zn-Hg/HCl) and Wolff–Kishner (NH₂NH₂, KOH, glycol) reduce C=O to CH₂. Iodoform test: CH₃CO– or CH₃CH(OH)– groups give yellow CHI₃.",
+        "Carboxylic acids: stronger with electron-withdrawing groups; Hell–Volhard–Zelinsky gives α-halo acids; decarboxylation with sodalime gives alkanes; Rosenmund reduction makes aldehydes from acid chlorides (Pd/BaSO₄)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting benzaldehyde to undergo aldol condensation with itself.",
+       "fix": "It has no α-hydrogen, so it gives the Cannizzaro reaction instead."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Lucas test, immediate turbidity",
+     "back": "tertiary alcohol"
+    },
+    {
+     "front": "Reimer–Tiemann product",
+     "back": "salicylaldehyde"
+    },
+    {
+     "front": "Kolbe's reaction product",
+     "back": "salicylic acid"
+    },
+    {
+     "front": "Phenol + bromine water",
+     "back": "2,4,6-tribromophenol (white)"
+    },
+    {
+     "front": "Williamson synthesis",
+     "back": "alkoxide + primary alkyl halide"
+    },
+    {
+     "front": "Aldol condensation needs",
+     "back": "α-hydrogen, dilute alkali"
+    },
+    {
+     "front": "Cannizzaro reaction needs",
+     "back": "no α-hydrogen, concentrated alkali"
+    },
+    {
+     "front": "C=O to CH₂",
+     "back": "Clemmensen or Wolff–Kishner"
+    },
+    {
+     "front": "Iodoform test is given by",
+     "back": "CH₃CO– and CH₃CH(OH)– groups"
+    },
+    {
+     "front": "HVZ reaction gives",
+     "back": "α-halo carboxylic acids"
+    },
+    {
+     "front": "Rosenmund reduction",
+     "back": "acid chloride → aldehyde (Pd/BaSO₄)"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "oxy-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Benzaldehyde with concentrated NaOH gives benzyl alcohol and sodium benzoate. This is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "Cannizzaro reaction"
+    },
+    {
+     "id": "B",
+     "text": "aldol condensation",
+     "whyWrong": "Benzaldehyde has no α-hydrogen, so it cannot form an aldol.",
+     "misconception": "CHE.ORG.M.NAMED_RXN"
+    },
+    {
+     "id": "C",
+     "text": "Reimer–Tiemann reaction",
+     "whyWrong": "That converts phenol into salicylaldehyde.",
+     "misconception": "CHE.ORG.M.NAMED_RXN"
+    },
+    {
+     "id": "D",
+     "text": "Clemmensen reduction",
+     "whyWrong": "That reduces C=O to CH₂.",
+     "misconception": "CHE.ORG.M.NAMED_RXN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Self oxidation–reduction."
+   ],
+   "solution": "Aldehydes without α-H disproportionate in strong base: Cannizzaro.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.OXY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "oxy-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Phenol with chloroform and aqueous NaOH, followed by acid, gives",
+   "options": [
+    {
+     "id": "A",
+     "text": "salicylaldehyde"
+    },
+    {
+     "id": "B",
+     "text": "salicylic acid",
+     "whyWrong": "Salicylic acid comes from Kolbe's reaction with CO₂.",
+     "misconception": "CHE.ORG.M.NAMED_RXN"
+    },
+    {
+     "id": "C",
+     "text": "benzoic acid",
+     "whyWrong": "Benzoic acid is not formed.",
+     "misconception": "CHE.ORG.M.NAMED_RXN"
+    },
+    {
+     "id": "D",
+     "text": "2,4,6-tribromophenol",
+     "whyWrong": "That forms with bromine water.",
+     "misconception": "CHE.ORG.M.NAMED_RXN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Reimer–Tiemann reaction."
+   ],
+   "solution": "A –CHO group is introduced ortho to –OH.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.OXY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "oxy-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which compound gives a positive iodoform test?",
+   "options": [
+    {
+     "id": "A",
+     "text": "ethanol"
+    },
+    {
+     "id": "B",
+     "text": "methanol",
+     "whyWrong": "Methanol has no CH₃CH(OH)– group."
+    },
+    {
+     "id": "C",
+     "text": "propan-1-ol",
+     "whyWrong": "Its OH is not on the second carbon."
+    },
+    {
+     "id": "D",
+     "text": "benzaldehyde",
+     "whyWrong": "It has no CH₃CO– group."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Needs CH₃CH(OH)– or CH₃CO–."
+   ],
+   "solution": "Ethanol (CH₃CH₂OH) is oxidised to ethanal, which gives iodoform.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.OXY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "oxy-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the Lucas test, immediate turbidity is given by",
+   "options": [
+    {
+     "id": "A",
+     "text": "tertiary alcohols"
+    },
+    {
+     "id": "B",
+     "text": "primary alcohols",
+     "whyWrong": "Primary alcohols do not react at room temperature."
+    },
+    {
+     "id": "C",
+     "text": "secondary alcohols",
+     "whyWrong": "Secondary alcohols take about five minutes."
+    },
+    {
+     "id": "D",
+     "text": "phenols",
+     "whyWrong": "Phenols do not give this test."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The most stable carbocation forms fastest."
+   ],
+   "solution": "Tertiary alcohols react immediately.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.OXY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "oxy-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Both Clemmensen and Wolff–Kishner reductions convert",
+   "options": [
+    {
+     "id": "A",
+     "text": "a carbonyl group into a CH₂ group"
+    },
+    {
+     "id": "B",
+     "text": "an alcohol into an aldehyde",
+     "whyWrong": "That is an oxidation.",
+     "misconception": "CHE.ORG.M.NAMED_RXN"
+    },
+    {
+     "id": "C",
+     "text": "an acid chloride into an aldehyde",
+     "whyWrong": "That is Rosenmund reduction.",
+     "misconception": "CHE.ORG.M.NAMED_RXN"
+    },
+    {
+     "id": "D",
+     "text": "an alkene into an alkane",
+     "whyWrong": "That is hydrogenation.",
+     "misconception": "CHE.ORG.M.NAMED_RXN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "C=O becomes CH₂."
+   ],
+   "solution": "Both remove the carbonyl oxygen, giving CH₂ (acidic and basic conditions respectively).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.OXY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "oxy-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which is the strongest acid?",
+   "options": [
+    {
+     "id": "A",
+     "text": "p-nitrophenol"
+    },
+    {
+     "id": "B",
+     "text": "phenol",
+     "whyWrong": "The –NO₂ group withdraws electrons and makes phenol more acidic."
+    },
+    {
+     "id": "C",
+     "text": "p-methylphenol",
+     "whyWrong": "–CH₃ donates electrons, weakening the acid."
+    },
+    {
+     "id": "D",
+     "text": "ethanol",
+     "whyWrong": "Alcohols are weaker acids than phenols."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Electron-withdrawing group at para."
+   ],
+   "solution": "–NO₂ stabilises the phenoxide by −R and −I effects.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.OXY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "oxy-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Tollens' reagent can distinguish",
+   "options": [
+    {
+     "id": "A",
+     "text": "an aldehyde from a ketone"
+    },
+    {
+     "id": "B",
+     "text": "a primary alcohol from a secondary alcohol",
+     "whyWrong": "That is the Lucas test."
+    },
+    {
+     "id": "C",
+     "text": "an alkene from an alkane",
+     "whyWrong": "That uses bromine water or Baeyer's reagent."
+    },
+    {
+     "id": "D",
+     "text": "phenol from benzoic acid",
+     "whyWrong": "That uses NaHCO₃."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The silver mirror test."
+   ],
+   "solution": "Aldehydes reduce Tollens' reagent to a silver mirror; ketones do not.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.OXY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "oxy-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "To prepare tert-butyl methyl ether by Williamson synthesis, the best reactants are",
+   "options": [
+    {
+     "id": "A",
+     "text": "sodium tert-butoxide and methyl bromide"
+    },
+    {
+     "id": "B",
+     "text": "sodium methoxide and tert-butyl bromide",
+     "whyWrong": "A tertiary halide undergoes elimination with a strong base."
+    },
+    {
+     "id": "C",
+     "text": "tert-butanol and methanol with no base",
+     "whyWrong": "Williamson uses an alkoxide and an alkyl halide."
+    },
+    {
+     "id": "D",
+     "text": "methyl bromide and tert-butyl bromide",
+     "whyWrong": "Both are halides; an alkoxide is needed."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Use a primary halide."
+   ],
+   "solution": "The alkyl halide must be primary to avoid elimination.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.OXY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "oxy-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Carboxylic acids with α-hydrogen react with Cl₂ or Br₂ in the presence of red phosphorus to give α-halo acids. This is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "Hell–Volhard–Zelinsky reaction"
+    },
+    {
+     "id": "B",
+     "text": "Rosenmund reduction",
+     "whyWrong": "That makes aldehydes from acid chlorides.",
+     "misconception": "CHE.ORG.M.NAMED_RXN"
+    },
+    {
+     "id": "C",
+     "text": "Kolbe's reaction",
+     "whyWrong": "That makes salicylic acid.",
+     "misconception": "CHE.ORG.M.NAMED_RXN"
+    },
+    {
+     "id": "D",
+     "text": "Cannizzaro reaction",
+     "whyWrong": "That needs aldehydes without α-H.",
+     "misconception": "CHE.ORG.M.NAMED_RXN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "HVZ."
+   ],
+   "solution": "The HVZ reaction halogenates the α-carbon of acids.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.ORG.OXY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

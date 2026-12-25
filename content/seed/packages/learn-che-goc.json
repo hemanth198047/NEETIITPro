@@ -1,0 +1,455 @@
+{
+ "lesson": {
+  "id": "learn-che-goc",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.GOC",
+  "title": "General organic chemistry: electron pushing from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "effects",
+     "title": "Electronic effects, intermediates and isomerism",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Almost every organic question asks: where are the electrons, and where do they want to go? Groups push electrons (+I, +R, hyperconjugation) or pull them (−I, −R). Anything that spreads out a charge stabilises it. A more stable intermediate forms faster, and a more stable conjugate base means a stronger acid."
+      },
+      {
+       "type": "list",
+       "items": [
+        "−I groups: NO₂ > CN > COOH > F > Cl > Br > I > OH; +I groups: alkyl groups ((CH₃)₃C– > (CH₃)₂CH– > CH₃CH₂– > CH₃–).",
+        "Resonance: +R groups (–OH, –NH₂, –OR) donate to a ring; −R groups (–NO₂, –CHO, –COOH, –CN) withdraw.",
+        "Hyperconjugation: C–H bonds next to a positive carbon donate; more α-hydrogens, more stable.",
+        "Carbocation stability: benzyl ≈ allyl > 3° > 2° > 1° > methyl. Carbanions: the reverse order for alkyl. Free radicals: 3° > 2° > 1° > methyl.",
+        "Acid strength: CCl₃COOH > CHCl₂COOH > CH₂ClCOOH > CH₃COOH; HCOOH > CH₃COOH; phenol is more acidic than ethanol (phenoxide is resonance-stabilised).",
+        "Electrophiles are electron-poor (H⁺, NO₂⁺, carbocations, BF₃); nucleophiles are electron-rich (OH⁻, CN⁻, NH₃, H₂O).",
+        "Homolytic fission gives free radicals; heterolytic fission gives ions.",
+        "Isomerism: chain, position, functional group, metamerism, tautomerism; geometrical (cis/trans) and optical (a chiral carbon with four different groups)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling a primary carbocation more stable than a tertiary one.",
+       "fix": "More alkyl groups donate more electrons (and hyperconjugation): 3° > 2° > 1°."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Carbocation stability",
+     "back": "3° > 2° > 1° > CH₃⁺"
+    },
+    {
+     "front": "Most stable carbocations",
+     "back": "benzyl and allyl (resonance)"
+    },
+    {
+     "front": "Free radical stability",
+     "back": "3° > 2° > 1° > CH₃"
+    },
+    {
+     "front": "Strongest of the chloroacetic acids",
+     "back": "Cl₃CCOOH"
+    },
+    {
+     "front": "Formic or acetic acid stronger?",
+     "back": "formic acid"
+    },
+    {
+     "front": "Phenol vs ethanol acidity",
+     "back": "phenol is more acidic"
+    },
+    {
+     "front": "Electrophile examples",
+     "back": "H⁺, NO₂⁺, BF₃"
+    },
+    {
+     "front": "Homolytic fission gives",
+     "back": "free radicals"
+    },
+    {
+     "front": "Chiral carbon",
+     "back": "four different groups"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "goc-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The most stable carbocation among these is",
+   "options": [
+    {
+     "id": "A",
+     "text": "(CH₃)₃C⁺"
+    },
+    {
+     "id": "B",
+     "text": "(CH₃)₂CH⁺",
+     "whyWrong": "A secondary carbocation is less stable than a tertiary one.",
+     "misconception": "CHE.ORG.M.STABILITY"
+    },
+    {
+     "id": "C",
+     "text": "CH₃CH₂⁺",
+     "whyWrong": "Primary is less stable still.",
+     "misconception": "CHE.ORG.M.STABILITY"
+    },
+    {
+     "id": "D",
+     "text": "CH₃⁺",
+     "whyWrong": "Methyl is the least stable.",
+     "misconception": "CHE.ORG.M.STABILITY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Count alkyl groups and α-hydrogens."
+   ],
+   "solution": "Tertiary butyl cation has three electron-donating methyls and nine α-H for hyperconjugation.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.GOC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "goc-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The strongest acid among these is",
+   "options": [
+    {
+     "id": "A",
+     "text": "CCl₃COOH"
+    },
+    {
+     "id": "B",
+     "text": "CH₃COOH",
+     "whyWrong": "The methyl group pushes electrons and weakens the acid.",
+     "misconception": "CHE.ORG.M.STABILITY"
+    },
+    {
+     "id": "C",
+     "text": "CH₂ClCOOH",
+     "whyWrong": "One Cl helps, but three help more.",
+     "misconception": "CHE.ORG.M.STABILITY"
+    },
+    {
+     "id": "D",
+     "text": "CHCl₂COOH",
+     "whyWrong": "Two Cl atoms are fewer than three.",
+     "misconception": "CHE.ORG.M.STABILITY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Electron-withdrawing groups stabilise the anion."
+   ],
+   "solution": "Three −I chlorines stabilise the carboxylate most.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.GOC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "goc-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Phenol is more acidic than ethanol because",
+   "options": [
+    {
+     "id": "A",
+     "text": "the phenoxide ion is stabilised by resonance"
+    },
+    {
+     "id": "B",
+     "text": "ethanol has more hydrogen atoms",
+     "whyWrong": "The number of hydrogens is not the reason.",
+     "misconception": "CHE.ORG.M.STABILITY"
+    },
+    {
+     "id": "C",
+     "text": "phenol is a stronger base",
+     "whyWrong": "Basicity is not the point.",
+     "misconception": "CHE.ORG.M.STABILITY"
+    },
+    {
+     "id": "D",
+     "text": "the ethoxide ion is stabilised by resonance",
+     "whyWrong": "Ethoxide has no resonance; its alkyl group destabilises it.",
+     "misconception": "CHE.ORG.M.STABILITY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Compare the conjugate bases."
+   ],
+   "solution": "The negative charge of phenoxide spreads into the ring.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.GOC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "goc-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which species is an electrophile?",
+   "options": [
+    {
+     "id": "A",
+     "text": "NO₂⁺"
+    },
+    {
+     "id": "B",
+     "text": "NH₃",
+     "whyWrong": "NH₃ has a lone pair: a nucleophile."
+    },
+    {
+     "id": "C",
+     "text": "OH⁻",
+     "whyWrong": "OH⁻ is a nucleophile."
+    },
+    {
+     "id": "D",
+     "text": "CN⁻",
+     "whyWrong": "CN⁻ is a nucleophile."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Electron-loving: electron-poor."
+   ],
+   "solution": "The nitronium ion is electron-deficient: an electrophile.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.ORG.GOC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "goc-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Homolytic fission of a covalent bond gives",
+   "options": [
+    {
+     "id": "A",
+     "text": "free radicals"
+    },
+    {
+     "id": "B",
+     "text": "carbocations and carbanions",
+     "whyWrong": "Those come from heterolytic fission."
+    },
+    {
+     "id": "C",
+     "text": "only cations",
+     "whyWrong": "Homolysis gives neutral fragments."
+    },
+    {
+     "id": "D",
+     "text": "ions with opposite charges",
+     "whyWrong": "That is heterolysis."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The bond pair is shared out equally."
+   ],
+   "solution": "Each fragment takes one electron: free radicals.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.GOC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "goc-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Butan-2-ol is optically active because it",
+   "options": [
+    {
+     "id": "A",
+     "text": "has a carbon atom attached to four different groups"
+    },
+    {
+     "id": "B",
+     "text": "has a hydroxyl group",
+     "whyWrong": "Ethanol has OH but is not chiral."
+    },
+    {
+     "id": "C",
+     "text": "has a double bond",
+     "whyWrong": "It has no double bond."
+    },
+    {
+     "id": "D",
+     "text": "forms hydrogen bonds",
+     "whyWrong": "Hydrogen bonding does not cause optical activity."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Look at C-2."
+   ],
+   "solution": "C-2 carries H, OH, CH₃ and C₂H₅: a chiral centre.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.GOC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "goc-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Formic acid is a stronger acid than acetic acid because",
+   "options": [
+    {
+     "id": "A",
+     "text": "the methyl group in acetic acid has a +I effect that destabilises the anion"
+    },
+    {
+     "id": "B",
+     "text": "formic acid has more oxygen atoms",
+     "whyWrong": "Both have two oxygens.",
+     "misconception": "CHE.ORG.M.STABILITY"
+    },
+    {
+     "id": "C",
+     "text": "acetic acid has resonance and formic acid does not",
+     "whyWrong": "Both carboxylates show resonance.",
+     "misconception": "CHE.ORG.M.STABILITY"
+    },
+    {
+     "id": "D",
+     "text": "formic acid is larger",
+     "whyWrong": "It is smaller.",
+     "misconception": "CHE.ORG.M.STABILITY"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Compare H with CH₃."
+   ],
+   "solution": "CH₃ pushes electrons into the carboxylate, destabilising it, so acetic acid is weaker.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.GOC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "goc-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The most stable free radical among these is",
+   "options": [
+    {
+     "id": "A",
+     "text": "(CH₃)₃C•"
+    },
+    {
+     "id": "B",
+     "text": "CH₃•",
+     "whyWrong": "Methyl radicals are least stable."
+    },
+    {
+     "id": "C",
+     "text": "CH₃CH₂•",
+     "whyWrong": "Primary radicals are less stable than tertiary."
+    },
+    {
+     "id": "D",
+     "text": "(CH₃)₂CH•",
+     "whyWrong": "Secondary is less stable than tertiary."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Same order as carbocations."
+   ],
+   "solution": "Free radical stability: 3° > 2° > 1° > methyl.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.GOC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

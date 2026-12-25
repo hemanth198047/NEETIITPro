@@ -1,0 +1,80 @@
+# Classification of elements and periodicity, built from scratch.
+
+=== LEARN learn-che-periodic | CHE.U.PERIODIC | Periodic trends from scratch | CHEMISTRY
+## trends | The trends and their exceptions | quick,standard,deep
+p: Two forces explain every trend: how strongly the nucleus pulls on the outer electrons (nuclear charge, shielded by inner electrons) and how far away those electrons are (number of shells). Across a period the pull grows and the shell stays the same, so atoms shrink and hold electrons more tightly. Down a group a new shell is added each time, so atoms grow and hold electrons less tightly.
+list: Modern periodic law (Moseley): properties are a periodic function of atomic number. ;; Atomic radius: falls across a period, rises down a group. Cations are smaller and anions larger than their atoms. Isoelectronic ions: more protons, smaller (O²⁻ > F⁻ > Na⁺ > Mg²⁺ > Al³⁺). ;; Ionisation enthalpy: rises across a period, falls down a group; exceptions N > O (half-filled 2p) and Be > B (filled 2s). Noble gases have the highest values. ;; Electron gain enthalpy: becomes more negative across a period; Cl is more negative than F (F is small and crowded); noble gases have positive values. ;; Electronegativity: F is the most electronegative (4.0 on Pauling's scale); it falls down a group. ;; Metallic character falls across a period and rises down a group. Oxides: metallic oxides basic, non-metallic acidic; Al₂O₃ is amphoteric.
+mistake: Expecting oxygen to have a higher first ionisation enthalpy than nitrogen. :: Nitrogen's half-filled 2p is extra stable, so N has the higher value.
+
+card: Modern periodic law :: properties depend on atomic number (Moseley)
+card: Most electronegative element :: fluorine
+card: Most negative electron gain enthalpy :: chlorine
+card: First IE: N or O? :: N is higher (half-filled 2p)
+card: First IE: Be or B? :: Be is higher (filled 2s)
+card: Largest isoelectronic ion among O²⁻, F⁻, Na⁺, Mg²⁺ :: O²⁻
+card: Amphoteric oxide :: Al₂O₃
+
+=== BANK CHE.U.PERIODIC | learn-che-periodic
+
+--- Q per-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.PER.TRENDS | diag
+stem: Which has the highest first ionisation enthalpy?
+*A: N
+B: O :: O is lower than N because N's half-filled 2p is extra stable. :: CHE.PER.M.TREND
+C: C :: C is lower; IE generally rises across the period. :: CHE.PER.M.TREND
+D: B :: B is the lowest of these. :: CHE.PER.M.TREND
+hint: Half-filled subshells are extra stable.
+solution: N (1s²2s²2p³) has a stable half-filled 2p; removing an electron is harder than from O.
+
+--- Q per-002 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.PER.TRENDS | diag
+stem: The element with the most negative electron gain enthalpy is
+*A: chlorine
+B: fluorine :: Fluorine is small, so the added electron is repelled by the crowded 2p shell. :: CHE.PER.M.TREND
+C: oxygen :: Oxygen's value is less negative than the halogens'. :: CHE.PER.M.TREND
+D: neon :: Noble gases have positive electron gain enthalpies. :: CHE.PER.M.TREND
+hint: Not the smallest halogen.
+solution: Cl has the most negative electron gain enthalpy.
+
+--- Q per-003 | SINGLE | d2 | 40s | APPLY | skills: CHE.PER.TRENDS | diag
+stem: The correct order of size of the isoelectronic ions is
+*A: O²⁻ > F⁻ > Na⁺ > Mg²⁺
+B: Mg²⁺ > Na⁺ > F⁻ > O²⁻ :: More protons pull the same electrons closer: Mg²⁺ is smallest. :: CHE.PER.M.TREND
+C: F⁻ > O²⁻ > Na⁺ > Mg²⁺ :: O²⁻ has fewer protons than F⁻, so it is larger. :: CHE.PER.M.TREND
+D: all equal, as they have the same electrons :: Nuclear charge differs. :: CHE.PER.M.TREND
+hint: All have 10 electrons; compare protons.
+solution: Size falls as nuclear charge rises: O (8) > F (9) > Na (11) > Mg (12).
+
+--- Q per-004 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.PER.TRENDS
+stem: The most electronegative element is
+*A: fluorine
+B: oxygen :: Oxygen is second. :: CHE.PER.M.TREND
+C: chlorine :: Chlorine is less electronegative than fluorine. :: CHE.PER.M.TREND
+D: caesium :: Caesium is among the least electronegative. :: CHE.PER.M.TREND
+hint: 4.0 on the Pauling scale.
+solution: Fluorine.
+
+--- Q per-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.PER.TRENDS
+stem: Down a group of the periodic table, atomic radius
+*A: increases, because a new shell is added each time
+B: decreases, because nuclear charge increases :: Extra shells outweigh the extra charge. :: CHE.PER.M.TREND
+C: stays the same :: Radius grows down a group. :: CHE.PER.M.TREND
+D: increases, because nuclear charge decreases :: Nuclear charge increases down a group. :: CHE.PER.M.TREND
+hint: Count the shells.
+solution: Each period adds a shell, so radius increases down a group.
+
+--- Q per-006 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.PER.TRENDS
+stem: An amphoteric oxide is
+*A: Al₂O₃
+B: Na₂O :: Na₂O is basic.
+C: SO₃ :: SO₃ is acidic.
+D: CaO :: CaO is basic.
+hint: It reacts with both acids and bases.
+solution: Al₂O₃ is amphoteric.
+
+--- Q per-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.PER.TRENDS
+stem: The modern periodic law states that properties of elements are a periodic function of their
+*A: atomic numbers
+B: atomic masses :: Mendeleev's law used atomic masses.
+C: numbers of neutrons :: Neutron number does not decide position.
+D: densities :: Density is a property, not the basis.
+hint: Moseley.
+solution: Moseley showed properties depend on atomic number.

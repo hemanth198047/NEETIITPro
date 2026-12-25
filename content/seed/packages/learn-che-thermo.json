@@ -1,0 +1,510 @@
+{
+ "lesson": {
+  "id": "learn-che-thermo",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.THERMO",
+  "title": "Chemical thermodynamics: energy and spontaneity",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Two questions",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Thermodynamics answers two questions about a reaction: how much heat does it take in or give out (enthalpy, ΔH), and will it happen on its own (Gibbs energy, ΔG)? Signs carry all the meaning: negative ΔH gives out heat; negative ΔG means spontaneous."
+      }
+     ]
+    },
+    {
+     "id": "enthalpy",
+     "title": "Enthalpy and Hess's law",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\Delta U = q + w,\\qquad \\Delta H = \\Delta U + \\Delta n_g RT",
+       "plain": "first law (IUPAC sign) and the link between ΔH and ΔU"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Work done on the system is positive (IUPAC convention).",
+        "Δn_g = gaseous moles of products − gaseous moles of reactants.",
+        "Hess's law: ΔH of a reaction is the same however many steps it takes, so equations and their ΔH values can be added.",
+        "Standard enthalpy of formation of an element in its standard state is zero.",
+        "ΔH°reaction = ΣΔH°f(products) − ΣΔH°f(reactants).",
+        "Bond enthalpy method: ΔH = Σ(bonds broken) − Σ(bonds formed)."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "ΔH from ΔU",
+       "problem": "For N₂(g) + 3H₂(g) → 2NH₃(g), what is Δn_g?",
+       "steps": [
+        "Products 2, reactants 4."
+       ],
+       "answer": "Δn_g = −2, so ΔH = ΔU − 2RT"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Counting liquids and solids in Δn_g.",
+       "fix": "Only gases count."
+      }
+     ]
+    },
+    {
+     "id": "gibbs",
+     "title": "Entropy and Gibbs energy",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\Delta G = \\Delta H - T\\Delta S,\\qquad \\Delta G^\\circ = -RT\\ln K = -2.303\\,RT\\log K",
+       "plain": "Gibbs energy and equilibrium"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Entropy rises from solid to liquid to gas, with more gas molecules, and on mixing.",
+        "ΔH < 0, ΔS > 0: spontaneous at all T.",
+        "ΔH > 0, ΔS < 0: never spontaneous.",
+        "ΔH < 0, ΔS < 0: spontaneous at low T.",
+        "ΔH > 0, ΔS > 0: spontaneous at high T, above T = ΔH/ΔS."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Turning point",
+       "problem": "For a reaction ΔH = +40 kJ/mol and ΔS = +100 J/(mol K). Above what temperature is it spontaneous?",
+       "steps": [
+        "T = ΔH/ΔS = 40000/100."
+       ],
+       "answer": "above 400 K"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Using kJ for ΔH and J for ΔS without converting.",
+       "fix": "Convert both to the same unit first."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "First law (IUPAC)",
+     "back": "ΔU = q + w"
+    },
+    {
+     "front": "ΔH and ΔU",
+     "back": "ΔH = ΔU + Δn_gRT"
+    },
+    {
+     "front": "ΔH°f of an element in its standard state",
+     "back": "zero"
+    },
+    {
+     "front": "Hess's law",
+     "back": "ΔH is path-independent"
+    },
+    {
+     "front": "Spontaneous",
+     "back": "ΔG < 0"
+    },
+    {
+     "front": "ΔG and K",
+     "back": "ΔG° = −2.303 RT log K"
+    },
+    {
+     "front": "Temperature where ΔG = 0",
+     "back": "T = ΔH/ΔS"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "th-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A reaction has ΔH < 0 and ΔS > 0. It is",
+   "options": [
+    {
+     "id": "A",
+     "text": "spontaneous at all temperatures"
+    },
+    {
+     "id": "B",
+     "text": "never spontaneous",
+     "whyWrong": "That is ΔH > 0 with ΔS < 0.",
+     "misconception": "CHE.TH.M.SPONT_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "spontaneous only at high temperatures",
+     "whyWrong": "That is ΔH > 0 with ΔS > 0.",
+     "misconception": "CHE.TH.M.SPONT_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "spontaneous only at low temperatures",
+     "whyWrong": "That is ΔH < 0 with ΔS < 0.",
+     "misconception": "CHE.TH.M.SPONT_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ΔG = ΔH − TΔS."
+   ],
+   "solution": "Both terms make ΔG negative at every temperature.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.TH.SPONT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "th-002",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "For a reaction ΔH = +40 kJ/mol and ΔS = +100 J/(mol K). Find the temperature (in K) above which it becomes spontaneous.",
+   "answerKey": {
+    "value": "400",
+    "absTol": "1"
+   },
+   "hints": [
+    "At the turning point ΔG = 0, so T = ΔH/ΔS (same units)."
+   ],
+   "solution": "T = 40000/100 = 400 K.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.TH.SPONT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "th-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "For N₂(g) + 3H₂(g) → 2NH₃(g), the relation between ΔH and ΔU is",
+   "options": [
+    {
+     "id": "A",
+     "text": "ΔH = ΔU − 2RT"
+    },
+    {
+     "id": "B",
+     "text": "ΔH = ΔU + 2RT",
+     "whyWrong": "Δn_g = 2 − 4 = −2.",
+     "misconception": "CHE.TH.M.DH_DU"
+    },
+    {
+     "id": "C",
+     "text": "ΔH = ΔU",
+     "whyWrong": "Gas moles change in this reaction.",
+     "misconception": "CHE.TH.M.DH_DU"
+    },
+    {
+     "id": "D",
+     "text": "ΔH = ΔU − 4RT",
+     "whyWrong": "Δn_g is products minus reactants: −2.",
+     "misconception": "CHE.TH.M.DH_DU"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Δn_g = gaseous products − gaseous reactants."
+   ],
+   "solution": "Δn_g = −2, so ΔH = ΔU − 2RT.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.TH.FIRST"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "th-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "For which reaction is ΔH = ΔU?",
+   "options": [
+    {
+     "id": "A",
+     "text": "H₂(g) + Cl₂(g) → 2HCl(g)"
+    },
+    {
+     "id": "B",
+     "text": "2H₂(g) + O₂(g) → 2H₂O(l)",
+     "whyWrong": "Here Δn_g = −3.",
+     "misconception": "CHE.TH.M.DH_DU"
+    },
+    {
+     "id": "C",
+     "text": "CaCO₃(s) → CaO(s) + CO₂(g)",
+     "whyWrong": "Here Δn_g = +1.",
+     "misconception": "CHE.TH.M.DH_DU"
+    },
+    {
+     "id": "D",
+     "text": "N₂O₄(g) → 2NO₂(g)",
+     "whyWrong": "Here Δn_g = +1.",
+     "misconception": "CHE.TH.M.DH_DU"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Find the reaction with Δn_g = 0."
+   ],
+   "solution": "2 mol gas → 2 mol gas: Δn_g = 0.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.TH.FIRST"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "th-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The standard enthalpy of formation of O₂(g) is",
+   "options": [
+    {
+     "id": "A",
+     "text": "zero"
+    },
+    {
+     "id": "B",
+     "text": "−393.5 kJ/mol",
+     "whyWrong": "That is for CO₂."
+    },
+    {
+     "id": "C",
+     "text": "positive",
+     "whyWrong": "Elements in their standard states are the reference: zero."
+    },
+    {
+     "id": "D",
+     "text": "equal to its bond enthalpy",
+     "whyWrong": "Formation from itself involves no change."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Reference state."
+   ],
+   "solution": "ΔH°f of an element in its standard state is zero.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.TH.FIRST"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "th-006",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "Given ΔH°f(CO₂) = −393 kJ/mol, ΔH°f(H₂O, l) = −286 kJ/mol and ΔH°f(CH₄) = −75 kJ/mol, find ΔH° (kJ/mol) for CH₄ + 2O₂ → CO₂ + 2H₂O(l).",
+   "answerKey": {
+    "value": "-890",
+    "absTol": "1"
+   },
+   "hints": [
+    "Products minus reactants; O₂ is zero."
+   ],
+   "solution": "(−393 + 2 × −286) − (−75) = −965 + 75 = −890 kJ/mol.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.TH.FIRST"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "th-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which process has a decrease in entropy?",
+   "options": [
+    {
+     "id": "A",
+     "text": "water vapour condensing to liquid water"
+    },
+    {
+     "id": "B",
+     "text": "ice melting",
+     "whyWrong": "Solid → liquid increases entropy."
+    },
+    {
+     "id": "C",
+     "text": "dissolving sugar in water",
+     "whyWrong": "Mixing increases entropy."
+    },
+    {
+     "id": "D",
+     "text": "CaCO₃(s) → CaO(s) + CO₂(g)",
+     "whyWrong": "A gas forms, so entropy rises."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Gas → liquid."
+   ],
+   "solution": "Condensation makes molecules more ordered: ΔS < 0.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.TH.SPONT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "th-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "For a reaction at equilibrium with K > 1, ΔG° is",
+   "options": [
+    {
+     "id": "A",
+     "text": "negative"
+    },
+    {
+     "id": "B",
+     "text": "positive",
+     "whyWrong": "ΔG° = −RT ln K; ln K > 0 makes it negative.",
+     "misconception": "CHE.TH.M.SPONT_SIGN"
+    },
+    {
+     "id": "C",
+     "text": "zero",
+     "whyWrong": "ΔG (not ΔG°) is zero at equilibrium.",
+     "misconception": "CHE.TH.M.SPONT_SIGN"
+    },
+    {
+     "id": "D",
+     "text": "equal to ΔH° always",
+     "whyWrong": "ΔG° includes −TΔS°.",
+     "misconception": "CHE.TH.M.SPONT_SIGN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ΔG° = −RT ln K."
+   ],
+   "solution": "K > 1 gives ln K > 0, so ΔG° < 0.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.TH.SPONT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "th-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Hess's law of constant heat summation follows from the fact that enthalpy is",
+   "options": [
+    {
+     "id": "A",
+     "text": "a state function"
+    },
+    {
+     "id": "B",
+     "text": "a path function",
+     "whyWrong": "Work and heat are path functions; enthalpy is not."
+    },
+    {
+     "id": "C",
+     "text": "always negative",
+     "whyWrong": "Enthalpy changes can be positive."
+    },
+    {
+     "id": "D",
+     "text": "equal to internal energy",
+     "whyWrong": "They differ by PV."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Depends only on the start and end."
+   ],
+   "solution": "Because H is a state function, ΔH depends only on initial and final states.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.TH.FIRST"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

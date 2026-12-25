@@ -2306,5 +2306,11 @@
   "study.biologyRevision": "Biology (NCERT)",
   "study.physicsRevision": "Physics",
   "study.chemistryRevision": "Chemistry",
-  "study.reviseWhich": "Which subject to revise"
+  "study.reviseWhich": "Which subject to revise",
+  "guide.start": "Guide me step by step",
+  "guide.title": "Step by step",
+  "guide.next": "Next step",
+  "guide.openSection": "Open this part of the lesson",
+  "guide.done": "That is every step. Now try the question.",
+  "guide.doneAnswered": "Compare these steps with what you did."
 }

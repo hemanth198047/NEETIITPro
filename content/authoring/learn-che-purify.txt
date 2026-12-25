@@ -1,0 +1,71 @@
+# Purification and characterisation of organic compounds, built from scratch.
+
+=== LEARN learn-che-purify | CHE.U.PURIFY | Purifying and analysing organic compounds | CHEMISTRY
+## methods | Methods | quick,standard,deep
+list: Sublimation: solids that turn straight to vapour (camphor, naphthalene). ;; Crystallisation: solubility differences in a suitable solvent. ;; Distillation: liquids with very different boiling points; fractional distillation for close boiling points (crude oil); reduced-pressure distillation for liquids that decompose below their boiling point (glycerol from spent lye); steam distillation for steam-volatile, water-immiscible substances (aniline). ;; Differential extraction: a separating funnel and an immiscible solvent. ;; Chromatography: adsorption (column, TLC) and partition (paper). Rf = distance moved by the substance / distance moved by the solvent front. ;; Lassaigne's test (sodium fusion): N gives Prussian blue; S gives a violet colour with sodium nitroprusside; halogens give AgX precipitates (white Cl, pale yellow Br, yellow I). ;; Quantitative: Dumas and Kjeldahl methods for N (Kjeldahl not for nitro, azo or ring N); Carius method for halogens and S.
+example: Rf value :: A spot moves 3 cm while the solvent front moves 12 cm. Find Rf. :: Rf = 3/12. :: 0.25
+
+card: Camphor and naphthalene are purified by :: sublimation
+card: Glycerol from spent lye :: distillation under reduced pressure
+card: Aniline is purified by :: steam distillation
+card: Rf :: distance by substance / distance by solvent front
+card: Nitrogen in Lassaigne's test :: Prussian blue
+card: Kjeldahl method fails for :: nitro, azo and ring nitrogen
+card: Halogens and sulphur estimated by :: Carius method
+
+=== BANK CHE.U.PURIFY | learn-che-purify
+
+--- Q pur-001 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.ORG.PURIFY | diag
+stem: Glycerol is separated from spent lye in the soap industry by
+*A: distillation under reduced pressure
+B: simple distillation :: Glycerol decomposes below its normal boiling point.
+C: steam distillation :: Glycerol is miscible with water.
+D: sublimation :: Glycerol is a liquid.
+hint: It would decompose at its normal boiling point.
+solution: Lowering the pressure lowers its boiling point so it distils without decomposing.
+
+--- Q pur-002 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.ORG.PURIFY | diag
+stem: Aniline is purified by
+*A: steam distillation
+B: sublimation :: Aniline is a liquid.
+C: crystallisation :: Aniline is a liquid.
+D: fractional distillation of crude oil :: That separates hydrocarbons.
+hint: Steam-volatile and immiscible with water.
+solution: Aniline is steam-volatile and immiscible with water.
+
+--- Q pur-003 | SINGLE | d2 | 40s | APPLY | skills: CHE.ORG.PURIFY
+stem: In paper chromatography, a spot moves 3 cm while the solvent front moves 12 cm. The Rf value is
+*A: 0.25
+B: 4 :: Rf is substance distance over solvent distance, so it is below 1.
+C: 0.4 :: 3/12 = 0.25.
+D: 9 :: Rf is a ratio, not a difference.
+hint: Rf ≤ 1.
+solution: 3/12 = 0.25.
+calc: 3/12 = 0.25
+
+--- Q pur-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.PURIFY
+stem: In Lassaigne's test, nitrogen is shown by the formation of
+*A: Prussian blue
+B: a violet colour with sodium nitroprusside :: That shows sulphur.
+C: a white precipitate with AgNO₃ :: That shows chlorine.
+D: a blood-red colour only :: Blood red shows N and S together.
+hint: Iron(III) hexacyanidoferrate(II).
+solution: N forms NaCN, which gives Prussian blue with Fe²⁺/Fe³⁺.
+
+--- Q pur-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.PURIFY
+stem: The Kjeldahl method cannot be used to estimate nitrogen in
+*A: nitrobenzene
+B: urea :: Urea's nitrogen converts to ammonium sulphate.
+C: acetamide :: Its nitrogen is estimated well.
+D: proteins :: The method is widely used for proteins.
+hint: Nitro, azo and ring nitrogen do not change into ammonium sulphate.
+solution: Nitro groups are not converted to (NH₄)₂SO₄ under Kjeldahl conditions.
+
+--- Q pur-006 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.ORG.PURIFY
+stem: Camphor can be purified by
+*A: sublimation
+B: steam distillation :: Sublimation is the usual NCERT method for camphor.
+C: chromatography only :: Sublimation is simpler and standard.
+D: reduced-pressure distillation :: That is used for liquids such as glycerol.
+hint: It turns from solid to vapour directly.
+solution: Camphor sublimes.

@@ -1,0 +1,101 @@
+# Organic compounds containing oxygen, built from scratch.
+
+=== LEARN learn-che-oxygen | CHE.U.OXYGEN | Alcohols, phenols, ethers, carbonyls and acids | CHEMISTRY
+## compounds | Reactions to know | quick,standard,deep
+list: Alcohols: Lucas test (ZnCl₂ + HCl): tertiary gives turbidity at once, secondary in about 5 minutes, primary not at room temperature. Acidity: water > 1° > 2° > 3° alcohol. Dehydration with conc. H₂SO₄ gives alkenes. Oxidation: 1° → aldehyde (PCC) → acid; 2° → ketone; 3° resist. ;; Phenols: more acidic than alcohols; acidity rises with –NO₂ at ortho/para (picric acid is very acidic). Reimer–Tiemann (CHCl₃ + NaOH) gives salicylaldehyde; Kolbe's reaction (CO₂, NaOH) gives salicylic acid; bromine water gives a white precipitate of 2,4,6-tribromophenol. ;; Ethers: Williamson synthesis R–ONa + R′–X (use a primary halide); cleavage by HI. ;; Aldehydes and ketones: nucleophilic addition (HCN, NaHSO₃, Grignard); aldehydes are more reactive than ketones. Tollens' reagent (silver mirror) and Fehling's solution (red Cu₂O) are given by aldehydes (Fehling's not by aromatic aldehydes). Aldol condensation: aldehydes and ketones with α-H in dilute alkali. Cannizzaro reaction: aldehydes without α-H (HCHO, C₆H₅CHO) in concentrated alkali give an alcohol and an acid salt. Clemmensen (Zn-Hg/HCl) and Wolff–Kishner (NH₂NH₂, KOH, glycol) reduce C=O to CH₂. Iodoform test: CH₃CO– or CH₃CH(OH)– groups give yellow CHI₃. ;; Carboxylic acids: stronger with electron-withdrawing groups; Hell–Volhard–Zelinsky gives α-halo acids; decarboxylation with sodalime gives alkanes; Rosenmund reduction makes aldehydes from acid chlorides (Pd/BaSO₄).
+mistake: Expecting benzaldehyde to undergo aldol condensation with itself. :: It has no α-hydrogen, so it gives the Cannizzaro reaction instead.
+
+card: Lucas test, immediate turbidity :: tertiary alcohol
+card: Reimer–Tiemann product :: salicylaldehyde
+card: Kolbe's reaction product :: salicylic acid
+card: Phenol + bromine water :: 2,4,6-tribromophenol (white)
+card: Williamson synthesis :: alkoxide + primary alkyl halide
+card: Aldol condensation needs :: α-hydrogen, dilute alkali
+card: Cannizzaro reaction needs :: no α-hydrogen, concentrated alkali
+card: C=O to CH₂ :: Clemmensen or Wolff–Kishner
+card: Iodoform test is given by :: CH₃CO– and CH₃CH(OH)– groups
+card: HVZ reaction gives :: α-halo carboxylic acids
+card: Rosenmund reduction :: acid chloride → aldehyde (Pd/BaSO₄)
+
+=== BANK CHE.U.OXYGEN | learn-che-oxygen
+
+--- Q oxy-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.OXY | diag
+stem: Benzaldehyde with concentrated NaOH gives benzyl alcohol and sodium benzoate. This is the
+*A: Cannizzaro reaction
+B: aldol condensation :: Benzaldehyde has no α-hydrogen, so it cannot form an aldol. :: CHE.ORG.M.NAMED_RXN
+C: Reimer–Tiemann reaction :: That converts phenol into salicylaldehyde. :: CHE.ORG.M.NAMED_RXN
+D: Clemmensen reduction :: That reduces C=O to CH₂. :: CHE.ORG.M.NAMED_RXN
+hint: Self oxidation–reduction.
+solution: Aldehydes without α-H disproportionate in strong base: Cannizzaro.
+
+--- Q oxy-002 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.OXY | diag
+stem: Phenol with chloroform and aqueous NaOH, followed by acid, gives
+*A: salicylaldehyde
+B: salicylic acid :: Salicylic acid comes from Kolbe's reaction with CO₂. :: CHE.ORG.M.NAMED_RXN
+C: benzoic acid :: Benzoic acid is not formed. :: CHE.ORG.M.NAMED_RXN
+D: 2,4,6-tribromophenol :: That forms with bromine water. :: CHE.ORG.M.NAMED_RXN
+hint: Reimer–Tiemann reaction.
+solution: A –CHO group is introduced ortho to –OH.
+
+--- Q oxy-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.OXY | diag
+stem: Which compound gives a positive iodoform test?
+*A: ethanol
+B: methanol :: Methanol has no CH₃CH(OH)– group.
+C: propan-1-ol :: Its OH is not on the second carbon.
+D: benzaldehyde :: It has no CH₃CO– group.
+hint: Needs CH₃CH(OH)– or CH₃CO–.
+solution: Ethanol (CH₃CH₂OH) is oxidised to ethanal, which gives iodoform.
+
+--- Q oxy-004 | SINGLE | d1 | 30s | UNDERSTAND | skills: CHE.ORG.OXY
+stem: In the Lucas test, immediate turbidity is given by
+*A: tertiary alcohols
+B: primary alcohols :: Primary alcohols do not react at room temperature.
+C: secondary alcohols :: Secondary alcohols take about five minutes.
+D: phenols :: Phenols do not give this test.
+hint: The most stable carbocation forms fastest.
+solution: Tertiary alcohols react immediately.
+
+--- Q oxy-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.OXY
+stem: Both Clemmensen and Wolff–Kishner reductions convert
+*A: a carbonyl group into a CH₂ group
+B: an alcohol into an aldehyde :: That is an oxidation. :: CHE.ORG.M.NAMED_RXN
+C: an acid chloride into an aldehyde :: That is Rosenmund reduction. :: CHE.ORG.M.NAMED_RXN
+D: an alkene into an alkane :: That is hydrogenation. :: CHE.ORG.M.NAMED_RXN
+hint: C=O becomes CH₂.
+solution: Both remove the carbonyl oxygen, giving CH₂ (acidic and basic conditions respectively).
+
+--- Q oxy-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.OXY
+stem: Which is the strongest acid?
+*A: p-nitrophenol
+B: phenol :: The –NO₂ group withdraws electrons and makes phenol more acidic.
+C: p-methylphenol :: –CH₃ donates electrons, weakening the acid.
+D: ethanol :: Alcohols are weaker acids than phenols.
+hint: Electron-withdrawing group at para.
+solution: –NO₂ stabilises the phenoxide by −R and −I effects.
+
+--- Q oxy-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.OXY
+stem: Tollens' reagent can distinguish
+*A: an aldehyde from a ketone
+B: a primary alcohol from a secondary alcohol :: That is the Lucas test.
+C: an alkene from an alkane :: That uses bromine water or Baeyer's reagent.
+D: phenol from benzoic acid :: That uses NaHCO₃.
+hint: The silver mirror test.
+solution: Aldehydes reduce Tollens' reagent to a silver mirror; ketones do not.
+
+--- Q oxy-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.OXY
+stem: To prepare tert-butyl methyl ether by Williamson synthesis, the best reactants are
+*A: sodium tert-butoxide and methyl bromide
+B: sodium methoxide and tert-butyl bromide :: A tertiary halide undergoes elimination with a strong base.
+C: tert-butanol and methanol with no base :: Williamson uses an alkoxide and an alkyl halide.
+D: methyl bromide and tert-butyl bromide :: Both are halides; an alkoxide is needed.
+hint: Use a primary halide.
+solution: The alkyl halide must be primary to avoid elimination.
+
+--- Q oxy-009 | SINGLE | d2 | 40s | REMEMBER | skills: CHE.ORG.OXY
+stem: Carboxylic acids with α-hydrogen react with Cl₂ or Br₂ in the presence of red phosphorus to give α-halo acids. This is the
+*A: Hell–Volhard–Zelinsky reaction
+B: Rosenmund reduction :: That makes aldehydes from acid chlorides. :: CHE.ORG.M.NAMED_RXN
+C: Kolbe's reaction :: That makes salicylic acid. :: CHE.ORG.M.NAMED_RXN
+D: Cannizzaro reaction :: That needs aldehydes without α-H. :: CHE.ORG.M.NAMED_RXN
+hint: HVZ.
+solution: The HVZ reaction halogenates the α-carbon of acids.

@@ -1,0 +1,107 @@
+# Chemical kinetics, built from scratch.
+
+=== LEARN learn-che-kinetics | CHE.U.KINETICS | Chemical kinetics: how fast, and why | CHEMISTRY
+## start | Rate, order, energy barrier | quick,standard,deep
+p: Kinetics asks how fast a reaction goes. The rate law tells you how the speed depends on concentration (the order); the half-life tells you how long it takes to use up half; the Arrhenius equation tells you why heat speeds things up: more molecules get over the energy barrier.
+
+## rate | Rate law and order | quick,standard,deep
+eq: \text{rate} = k[A]^x[B]^y,\qquad k = \dfrac{2.303}{t}\log\dfrac{[A]_0}{[A]},\qquad t_{1/2} = \dfrac{0.693}{k} :: rate law, first-order integrated equation and half-life
+list: Order = x + y, found by experiment; it can be zero, a fraction or negative. ;; Units of k: zero order mol L⁻¹ s⁻¹; first order s⁻¹; second order L mol⁻¹ s⁻¹. ;; Zero order: [A] = [A]₀ − kt; t½ = [A]₀/2k. ;; First order: t½ = 0.693/k, independent of initial concentration; radioactive decay is first order. ;; Pseudo-first-order: hydrolysis of an ester in excess water; inversion of cane sugar. ;; Molecularity is for elementary steps only: a whole number, never zero.
+example: First-order half-life :: A first-order reaction has k = 0.0693 min⁻¹. Find its half-life and the time to reach 25% of the start. :: t½ = 0.693/0.0693 = 10 min. || 25% left = two half-lives. :: 10 min; 20 min
+mistake: Taking the order from the coefficients in the balanced equation. :: Order comes from experiment.
+
+## arrhenius | Temperature and catalysts | standard,deep
+eq: k = A e^{-E_a/RT},\qquad \log\dfrac{k_2}{k_1} = \dfrac{E_a}{2.303R}\left(\dfrac{1}{T_1} - \dfrac{1}{T_2}\right) :: Arrhenius equation
+list: For many reactions the rate roughly doubles for every 10 °C rise. ;; A plot of ln k against 1/T is a straight line with slope −Ea/R. ;; A catalyst lowers Ea by giving another pathway; it does not change ΔH, ΔG or K. ;; Effective collisions need enough energy (threshold) and the right orientation.
+
+card: Order of reaction :: found by experiment
+card: First-order half-life :: 0.693/k, independent of concentration
+card: Zero-order half-life :: [A]₀/2k
+card: Units of first-order k :: s⁻¹
+card: Pseudo-first-order example :: acid hydrolysis of an ester in excess water
+card: Molecularity :: elementary steps only, never zero
+card: Arrhenius plot :: ln k against 1/T, slope −Ea/R
+card: Catalyst :: lowers Ea; does not change ΔH or K
+
+=== BANK CHE.U.KINETICS | learn-che-kinetics
+
+--- Q ck-001 | SINGLE | d1 | 30s | APPLY | skills: CHE.KIN.RATE | diag
+stem: A first-order reaction has k = 0.0693 min⁻¹. Its half-life is
+*A: 10 min
+B: 0.1 min :: t½ = 0.693/k, not k/0.693. :: CHE.KIN.M.HALFLIFE
+C: 100 min :: Check the division: 0.693/0.0693 = 10. :: CHE.KIN.M.HALFLIFE
+D: 14.4 min :: That is 1/k, the average life. :: CHE.KIN.M.HALFLIFE
+hint: t½ = 0.693/k.
+solution: 0.693/0.0693 = 10 min.
+calc: 0.693/0.0693 = 10
+
+--- Q ck-002 | NUMERIC | d2 | 40s | APPLY | skills: CHE.KIN.RATE
+stem: A first-order reaction has a half-life of 15 min. How many minutes does it take for 87.5% of the reactant to react?
+answer: 45 ± 0.1
+hint: 12.5% left = three half-lives.
+solution: 100 → 50 → 25 → 12.5%: 3 × 15 = 45 min.
+calc: 3*15 = 45
+
+--- Q ck-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.KIN.RATE | diag
+stem: The half-life of a first-order reaction
+*A: does not depend on the initial concentration
+B: is proportional to the initial concentration :: That is true for zero order. :: CHE.KIN.M.HALFLIFE
+C: is inversely proportional to the initial concentration :: That is true for second order. :: CHE.KIN.M.HALFLIFE
+D: doubles every half-life :: It stays constant. :: CHE.KIN.M.HALFLIFE
+hint: t½ = 0.693/k.
+solution: For first order, t½ depends only on k.
+
+--- Q ck-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.KIN.RATE | diag
+stem: For the reaction 2A + B → products, the rate was found to be rate = k[A][B]. The order of the reaction is
+*A: 2
+B: 3 :: The order comes from the experimental rate law, not the coefficients. :: CHE.KIN.M.ORDER_COEFF
+C: 1 :: Add the powers: 1 + 1. :: CHE.KIN.M.ORDER_COEFF
+D: 0 :: Both concentrations appear in the rate law. :: CHE.KIN.M.ORDER_COEFF
+hint: Add the exponents in the rate law.
+solution: 1 + 1 = 2.
+calc: 1 + 1 = 2
+
+--- Q ck-005 | SINGLE | d2 | 40s | REMEMBER | skills: CHE.KIN.RATE
+stem: The unit of the rate constant of a zero-order reaction is
+*A: mol L⁻¹ s⁻¹
+B: s⁻¹ :: s⁻¹ is first order.
+C: L mol⁻¹ s⁻¹ :: That is second order.
+D: it has no unit :: Rate constants have units except in special cases.
+hint: rate = k[A]⁰ = k.
+solution: For zero order, k has the same units as rate: mol L⁻¹ s⁻¹.
+
+--- Q ck-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.KIN.RATE
+stem: The acid hydrolysis of ethyl acetate in a large excess of water is
+*A: pseudo-first order
+B: truly second order in practice :: Water's concentration hardly changes, so the observed order is one. :: CHE.KIN.M.ORDER_COEFF
+C: zero order :: The rate depends on the ester concentration. :: CHE.KIN.M.ORDER_COEFF
+D: third order :: Only the ester's concentration matters. :: CHE.KIN.M.ORDER_COEFF
+hint: Water is in such excess that it stays constant.
+solution: It is bimolecular but behaves as first order: pseudo-first order.
+
+--- Q ck-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.KIN.ARRHENIUS | diag
+stem: A catalyst increases the rate of a reaction by
+*A: providing a path with lower activation energy
+B: increasing ΔH :: A catalyst does not change ΔH.
+C: shifting the equilibrium towards products :: It speeds both directions equally.
+D: raising the temperature :: It works at the same temperature.
+hint: The energy barrier.
+solution: A catalyst offers an alternative pathway with a lower Ea.
+
+--- Q ck-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.KIN.ARRHENIUS
+stem: In the Arrhenius plot of ln k against 1/T, the slope is
+*A: −Ea/R
+B: +Ea/R :: The line slopes downward.
+C: ln A :: ln A is the intercept.
+D: −Ea/2.303R :: That is the slope for log₁₀ k, not ln k.
+hint: ln k = ln A − Ea/RT.
+solution: Slope = −Ea/R, intercept = ln A.
+
+--- Q ck-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.KIN.RATE
+stem: Molecularity of a reaction
+*A: applies only to elementary steps and is never zero
+B: can be zero or fractional :: Order can be; molecularity cannot. :: CHE.KIN.M.ORDER_COEFF
+C: is always found by experiment :: That is order. :: CHE.KIN.M.ORDER_COEFF
+D: is always equal to the order :: They can differ. :: CHE.KIN.M.ORDER_COEFF
+hint: Number of molecules colliding in one step.
+solution: Molecularity counts the species colliding in an elementary step: 1, 2 or (rarely) 3.

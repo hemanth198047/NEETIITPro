@@ -1,0 +1,115 @@
+# Equilibrium, built from scratch.
+
+=== LEARN learn-che-equilibrium | CHE.U.EQUILIBRIUM | Equilibrium: chemical and ionic, from scratch | CHEMISTRY
+## start | A tug of war that stops moving | quick,standard,deep
+p: At equilibrium the forward and backward reactions still run, at the same rate, so nothing seems to change. K tells you where the balance lies; Le Chatelier's principle tells you which way it moves when you disturb it. Ionic equilibrium is the same idea applied to acids, bases and salts, measured with pH.
+
+## chemical | Chemical equilibrium | quick,standard,deep
+eq: K_p = K_c (RT)^{\Delta n_g},\qquad \Delta G^\circ = -2.303\,RT\log K :: Kp and Kc; K and Gibbs energy
+list: Kc uses concentrations of products over reactants, each raised to its coefficient; pure solids and liquids are left out. ;; If the reaction is reversed, K becomes 1/K; if multiplied by n, K becomes Kⁿ. ;; Q < K: the reaction moves forward; Q > K: backward. ;; Le Chatelier: adding a reactant shifts forward; raising pressure favours fewer gas moles; raising temperature favours the endothermic side. ;; Only temperature changes the value of K; a catalyst speeds up both directions equally. ;; Haber process (N₂ + 3H₂ ⇌ 2NH₃, exothermic): high pressure, moderate temperature (about 700 K) and an iron catalyst.
+mistake: Thinking a catalyst increases the yield. :: It only helps reach equilibrium faster; the position is unchanged.
+
+## ionic | Ionic equilibrium | quick,standard,deep
+eq: \text{pH} = -\log[\text{H}^+],\qquad \text{pH} + \text{pOH} = 14,\qquad \text{pH} = \text{p}K_a + \log\dfrac{[\text{salt}]}{[\text{acid}]} :: pH and the Henderson equation for a buffer
+list: Kw = 1.0 × 10⁻¹⁴ at 298 K and it rises with temperature. ;; Strong acids and bases ionise fully; weak ones partly: α = √(Ka/C). ;; Buffers resist pH change: weak acid + its salt (CH₃COOH + CH₃COONa), weak base + its salt (NH₄OH + NH₄Cl). ;; Salt of a strong acid and weak base is acidic (NH₄Cl); of a weak acid and strong base is basic (CH₃COONa). ;; Solubility product: for AB, Ksp = s²; for AB₂, Ksp = 4s³. A precipitate forms when the ionic product exceeds Ksp. ;; Common ion effect lowers solubility.
+example: pH of a base :: Find the pH of 0.01 M NaOH at 298 K. :: [OH⁻] = 10⁻² M, so pOH = 2. || pH = 14 − 2. :: 12
+mistake: Writing pH = 2 for 0.01 M NaOH. :: That is the pOH; subtract from 14.
+
+card: Kp and Kc :: Kp = Kc(RT)^Δn
+card: Reversing a reaction :: K becomes 1/K
+card: Only factor that changes K :: temperature
+card: Catalyst effect on equilibrium :: none on the position
+card: Kw at 298 K :: 1.0 × 10⁻¹⁴
+card: Henderson equation :: pH = pKa + log([salt]/[acid])
+card: Ksp of AB₂ :: 4s³
+card: NH₄Cl solution is :: acidic
+card: CH₃COONa solution is :: basic
+
+=== BANK CHE.U.EQUILIBRIUM | learn-che-equilibrium
+
+--- Q eq-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.EQ.CHEMICAL | diag
+stem: For N₂(g) + 3H₂(g) ⇌ 2NH₃(g) (exothermic), the yield of ammonia is increased by
+*A: raising the pressure
+B: raising the temperature :: Heat favours the endothermic backward reaction. :: CHE.EQ.M.LECHATELIER
+C: adding a catalyst :: A catalyst does not shift the equilibrium. :: CHE.EQ.M.LECHATELIER
+D: removing N₂ :: Removing a reactant shifts the reaction backwards. :: CHE.EQ.M.LECHATELIER
+hint: 4 gas moles become 2.
+solution: Higher pressure favours the side with fewer gas moles: ammonia.
+
+--- Q eq-002 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.EQ.CHEMICAL | diag
+stem: The value of the equilibrium constant of a reaction changes with
+*A: temperature only
+B: pressure :: Pressure shifts the position, not the value of K. :: CHE.EQ.M.LECHATELIER
+C: concentration of reactants :: Concentration changes Q, not K. :: CHE.EQ.M.LECHATELIER
+D: a catalyst :: A catalyst does not change K. :: CHE.EQ.M.LECHATELIER
+hint: Only one factor changes K itself.
+solution: K depends only on temperature.
+
+--- Q eq-003 | SINGLE | d2 | 40s | APPLY | skills: CHE.EQ.CHEMICAL
+stem: For 2SO₂(g) + O₂(g) ⇌ 2SO₃(g), Kp and Kc are related by
+*A: Kp = Kc(RT)⁻¹
+B: Kp = Kc(RT) :: Δn_g = 2 − 3 = −1.
+C: Kp = Kc :: Δn_g is not zero.
+D: Kp = Kc(RT)³ :: Δn_g is products minus reactants.
+hint: Δn_g = 2 − 3.
+solution: Kp = Kc(RT)^−1.
+
+--- Q eq-004 | SINGLE | d1 | 30s | APPLY | skills: CHE.EQ.IONIC | diag
+stem: The pH of 0.01 M NaOH at 298 K is
+*A: 12
+B: 2 :: 2 is the pOH. :: CHE.EQ.M.PH
+C: 7 :: A base has pH above 7. :: CHE.EQ.M.PH
+D: 10 :: [OH⁻] = 10⁻², so pOH = 2 and pH = 12. :: CHE.EQ.M.PH
+hint: Find pOH first.
+solution: pOH = 2, pH = 14 − 2 = 12.
+calc: 14 - 2 = 12
+
+--- Q eq-005 | NUMERIC | d2 | 50s | APPLY | skills: CHE.EQ.IONIC
+stem: Find the pH of 0.00001 M HCl at 298 K (ignore the water's own H⁺).
+answer: 5 ± 0.01
+hint: A strong acid ionises fully.
+solution: [H⁺] = 10⁻⁵, pH = 5.
+calc: -log(0.00001) = 5
+
+--- Q eq-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.EQ.IONIC | diag
+stem: An aqueous solution of ammonium chloride is
+*A: acidic
+B: basic :: NH₄⁺ hydrolyses to give H⁺; it is the salt of a weak base and a strong acid. :: CHE.EQ.M.PH
+C: neutral :: Salts of a strong acid and weak base are acidic. :: CHE.EQ.M.PH
+D: neutral only when hot :: It is acidic. :: CHE.EQ.M.PH
+hint: Strong acid HCl + weak base NH₃.
+solution: NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺: the solution is acidic.
+
+--- Q eq-007 | SINGLE | d2 | 40s | APPLY | skills: CHE.EQ.IONIC
+stem: The solubility product of a salt AB₂ with solubility s (mol/L) is
+*A: 4s³
+B: s² :: That is for AB.
+C: 2s² :: [B⁻] = 2s and it is squared.
+D: s³ :: Remember (2s)² = 4s².
+hint: AB₂ → A²⁺ + 2B⁻.
+solution: Ksp = s(2s)² = 4s³.
+
+--- Q eq-008 | NUMERIC | d2 | 50s | APPLY | skills: CHE.EQ.IONIC
+stem: A buffer contains acetic acid and sodium acetate in equal concentrations. If pKa = 4.76, find the pH.
+answer: 4.76 ± 0.01
+hint: pH = pKa + log([salt]/[acid]).
+solution: log 1 = 0, so pH = pKa = 4.76.
+calc: 4.76 + log(1) = 4.76
+
+--- Q eq-009 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.EQ.IONIC
+stem: Adding sodium chloride to a saturated solution of silver chloride
+*A: lowers the solubility of AgCl
+B: raises the solubility of AgCl :: The common Cl⁻ ion pushes AgCl out of solution.
+C: does not affect AgCl :: The common ion effect applies.
+D: changes the Ksp of AgCl :: Ksp depends only on temperature.
+hint: The common ion effect.
+solution: Extra Cl⁻ shifts AgCl ⇌ Ag⁺ + Cl⁻ backwards, so less AgCl dissolves.
+
+--- Q eq-010 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.EQ.CHEMICAL
+stem: If the reaction quotient Q is less than K, the reaction will
+*A: proceed in the forward direction
+B: proceed backwards :: That happens when Q > K.
+C: stay as it is :: It is not at equilibrium.
+D: stop completely :: Reactions do not stop; they move towards equilibrium.
+hint: There are too few products.
+solution: Q < K means the products are below their equilibrium amount, so the reaction moves forward.

@@ -1,0 +1,459 @@
+{
+ "lesson": {
+  "id": "learn-che-hydrocarbons",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.HYDROCARBONS",
+  "title": "Hydrocarbons: alkanes to arenes",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "reactions",
+     "title": "Reactions and rules",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Alkanes: preparation by Wurtz reaction (2RX + 2Na → R–R), decarboxylation (sodalime), Kolbe's electrolysis; free radical halogenation; conformations of ethane (staggered more stable than eclipsed).",
+        "Alkenes: addition of HX follows Markovnikov's rule (H to the carbon with more H). With HBr and a peroxide, addition is anti-Markovnikov (Kharasch effect, free radical); HCl and HI do not show it. Ozonolysis splits C=C into carbonyls; cold dilute KMnO₄ (Baeyer's reagent) gives diols and loses its pink colour (test for unsaturation).",
+        "Alkynes: terminal alkynes are acidic (sp carbon) and react with Na or ammoniacal AgNO₃; ethyne with water (Hg²⁺, H₂SO₄) gives ethanal; ethyne passed through a red-hot iron tube gives benzene.",
+        "Lindlar's catalyst (Pd/BaSO₄ poisoned) reduces alkynes to cis-alkenes; Na in liquid NH₃ gives trans.",
+        "Benzene: aromatic (Hückel's rule, 4n + 2 π electrons); undergoes electrophilic substitution (nitration with HNO₃ + H₂SO₄ giving NO₂⁺, halogenation with FeCl₃, Friedel–Crafts alkylation and acylation with AlCl₃).",
+        "Directing groups: –OH, –NH₂, –CH₃, halogens are ortho/para directors (halogens deactivate); –NO₂, –CHO, –COOH, –CN are meta directors and deactivate."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Markovnikov addition",
+       "problem": "What is the main product of propene + HBr (no peroxide)?",
+       "steps": [
+        "H goes to the CH₂ end, Br to the middle carbon."
+       ],
+       "answer": "2-bromopropane"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting anti-Markovnikov addition with HCl and peroxide.",
+       "fix": "The peroxide effect works only with HBr."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Wurtz reaction",
+     "back": "2RX + 2Na → R–R"
+    },
+    {
+     "front": "Markovnikov's rule",
+     "back": "H adds to the carbon with more H"
+    },
+    {
+     "front": "Peroxide effect works only with",
+     "back": "HBr"
+    },
+    {
+     "front": "Baeyer's reagent",
+     "back": "cold dilute alkaline KMnO₄ (test for C=C)"
+    },
+    {
+     "front": "Lindlar's catalyst gives",
+     "back": "cis-alkenes"
+    },
+    {
+     "front": "Na in liquid NH₃ gives",
+     "back": "trans-alkenes"
+    },
+    {
+     "front": "Hückel's rule",
+     "back": "4n + 2 π electrons"
+    },
+    {
+     "front": "Electrophile in nitration",
+     "back": "NO₂⁺"
+    },
+    {
+     "front": "Meta directors",
+     "back": "–NO₂, –CHO, –COOH, –CN"
+    },
+    {
+     "front": "Ortho/para directors",
+     "back": "–OH, –NH₂, –CH₃, halogens"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "hc-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The main product of the addition of HBr to propene, in the absence of peroxide, is",
+   "options": [
+    {
+     "id": "A",
+     "text": "2-bromopropane"
+    },
+    {
+     "id": "B",
+     "text": "1-bromopropane",
+     "whyWrong": "That is the anti-Markovnikov product, formed with peroxide.",
+     "misconception": "CHE.ORG.M.MARKOVNIKOV"
+    },
+    {
+     "id": "C",
+     "text": "1,2-dibromopropane",
+     "whyWrong": "That forms with Br₂, not HBr.",
+     "misconception": "CHE.ORG.M.MARKOVNIKOV"
+    },
+    {
+     "id": "D",
+     "text": "propane",
+     "whyWrong": "That would need hydrogenation.",
+     "misconception": "CHE.ORG.M.MARKOVNIKOV"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The more stable carbocation forms."
+   ],
+   "solution": "H adds to C-1, giving a secondary carbocation at C-2, which takes Br⁻.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.ORG.HC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hc-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Propene reacts with HBr in the presence of benzoyl peroxide to give mainly",
+   "options": [
+    {
+     "id": "A",
+     "text": "1-bromopropane"
+    },
+    {
+     "id": "B",
+     "text": "2-bromopropane",
+     "whyWrong": "Peroxide reverses the orientation with HBr.",
+     "misconception": "CHE.ORG.M.MARKOVNIKOV"
+    },
+    {
+     "id": "C",
+     "text": "2,2-dibromopropane",
+     "whyWrong": "Only one HBr adds.",
+     "misconception": "CHE.ORG.M.MARKOVNIKOV"
+    },
+    {
+     "id": "D",
+     "text": "propan-2-ol",
+     "whyWrong": "No water is involved.",
+     "misconception": "CHE.ORG.M.MARKOVNIKOV"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Kharasch effect."
+   ],
+   "solution": "Free radical addition gives the anti-Markovnikov product, 1-bromopropane.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.ORG.HC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hc-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The peroxide (anti-Markovnikov) effect is shown by",
+   "options": [
+    {
+     "id": "A",
+     "text": "HBr only"
+    },
+    {
+     "id": "B",
+     "text": "HCl, HBr and HI",
+     "whyWrong": "HCl and HI do not show it.",
+     "misconception": "CHE.ORG.M.MARKOVNIKOV"
+    },
+    {
+     "id": "C",
+     "text": "HCl only",
+     "whyWrong": "The H–Cl bond is too strong for the free-radical path.",
+     "misconception": "CHE.ORG.M.MARKOVNIKOV"
+    },
+    {
+     "id": "D",
+     "text": "HI only",
+     "whyWrong": "The iodine radical combines with itself instead.",
+     "misconception": "CHE.ORG.M.MARKOVNIKOV"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "One hydrogen halide."
+   ],
+   "solution": "Only HBr gives the free-radical anti-Markovnikov addition.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.HC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hc-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An alkyne is reduced with Lindlar's catalyst. The product is",
+   "options": [
+    {
+     "id": "A",
+     "text": "a cis-alkene"
+    },
+    {
+     "id": "B",
+     "text": "a trans-alkene",
+     "whyWrong": "Na in liquid NH₃ gives trans."
+    },
+    {
+     "id": "C",
+     "text": "an alkane",
+     "whyWrong": "Lindlar's catalyst is poisoned so it stops at the alkene."
+    },
+    {
+     "id": "D",
+     "text": "a diol",
+     "whyWrong": "Diols form from alkenes with KMnO₄."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Poisoned palladium adds H₂ to one face."
+   ],
+   "solution": "Syn addition of H₂ gives the cis-alkene.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.HC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hc-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the nitration of benzene, the electrophile is",
+   "options": [
+    {
+     "id": "A",
+     "text": "the nitronium ion, NO₂⁺"
+    },
+    {
+     "id": "B",
+     "text": "the nitrite ion, NO₂⁻",
+     "whyWrong": "NO₂⁻ is electron-rich."
+    },
+    {
+     "id": "C",
+     "text": "HNO₃ itself",
+     "whyWrong": "HNO₃ is protonated by H₂SO₄ to form NO₂⁺."
+    },
+    {
+     "id": "D",
+     "text": "H⁺",
+     "whyWrong": "H⁺ helps form the electrophile but is not it."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Formed from HNO₃ and H₂SO₄."
+   ],
+   "solution": "Sulphuric acid protonates nitric acid, releasing NO₂⁺.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.HC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hc-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A meta-directing group in electrophilic substitution of benzene is",
+   "options": [
+    {
+     "id": "A",
+     "text": "–NO₂"
+    },
+    {
+     "id": "B",
+     "text": "–OH",
+     "whyWrong": "–OH is ortho/para directing."
+    },
+    {
+     "id": "C",
+     "text": "–CH₃",
+     "whyWrong": "–CH₃ is ortho/para directing."
+    },
+    {
+     "id": "D",
+     "text": "–Cl",
+     "whyWrong": "Halogens are ortho/para directing (though deactivating)."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A strongly electron-withdrawing group."
+   ],
+   "solution": "–NO₂ withdraws electrons and directs to the meta position.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.HC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hc-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The Wurtz reaction makes alkanes by treating alkyl halides with",
+   "options": [
+    {
+     "id": "A",
+     "text": "sodium in dry ether"
+    },
+    {
+     "id": "B",
+     "text": "zinc and dilute HCl",
+     "whyWrong": "That reduces alkyl halides."
+    },
+    {
+     "id": "C",
+     "text": "alcoholic KOH",
+     "whyWrong": "That causes elimination to alkenes."
+    },
+    {
+     "id": "D",
+     "text": "aqueous KOH",
+     "whyWrong": "That substitutes to alcohols."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Two alkyl groups join."
+   ],
+   "solution": "2RX + 2Na → R–R + 2NaX in dry ether.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.ORG.HC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hc-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Ethyne is more acidic than ethene because",
+   "options": [
+    {
+     "id": "A",
+     "text": "its sp-hybridised carbon has more s character and holds electrons more tightly"
+    },
+    {
+     "id": "B",
+     "text": "it has more hydrogen atoms",
+     "whyWrong": "It has fewer."
+    },
+    {
+     "id": "C",
+     "text": "its carbon is sp³ hybridised",
+     "whyWrong": "Ethyne's carbon is sp."
+    },
+    {
+     "id": "D",
+     "text": "it is aromatic",
+     "whyWrong": "Ethyne is not aromatic."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "50% s character."
+   ],
+   "solution": "Higher s character makes the sp carbon more electronegative, so the C–H proton is more acidic.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.HC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

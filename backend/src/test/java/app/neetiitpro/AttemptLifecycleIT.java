@@ -122,11 +122,15 @@ class AttemptLifecycleIT {
     assertEquals("AUTO_SUBMITTED", view.get("status").asText());
     assertEquals("4", view.get("result").get("total").get("score").asText(), "the answer saved before the deadline counts; the late one does not");
     // sweeper finalises abandoned attempts without any client request
-    createTest("it-sweep", 1, "q-phy-01");
-    String aid2 = post("/api/v1/tests/it-sweep/attempts", t, null).body().get("attemptId").asText();
-    Thread.sleep(3500);
-    assertTrue(app().assessment.sweepExpired() >= 1);
-    assertEquals("AUTO_SUBMITTED", db().tx(c -> Db.one(c, "SELECT status FROM test_attempts WHERE id = ?::uuid", aid2).orElseThrow().str("status")));
+    // (the scheduled background sweep is paused here so that it cannot finalise the attempt first and make this call find nothing)
+    app().assessment.stopSweeper();
+    try {
+      createTest("it-sweep", 1, "q-phy-01");
+      String aid2 = post("/api/v1/tests/it-sweep/attempts", t, null).body().get("attemptId").asText();
+      Thread.sleep(3500);
+      assertTrue(app().assessment.sweepExpired() >= 1);
+      assertEquals("AUTO_SUBMITTED", db().tx(c -> Db.one(c, "SELECT status FROM test_attempts WHERE id = ?::uuid", aid2).orElseThrow().str("status")));
+    } finally { app().assessment.startSweeper(); }
   }
 
   @Test void outOfOrderAutosavesKeepTheLatestClientSequence() throws Exception {

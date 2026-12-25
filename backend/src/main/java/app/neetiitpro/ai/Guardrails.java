@@ -34,7 +34,7 @@ public final class Guardrails {
       String needle = f.trim().toLowerCase();
       boolean numeric = needle.matches("-?\\d+(\\.\\d+)?");
       String n = norm(f);
-      if (numeric ? Pattern.compile("(?<![\\d.])" + Pattern.quote(needle) + "(?![\\d])").matcher(lower).find() : (n.length() >= 3 || (n.length() >= 1 && n.matches(".*\\d.*"))) && plain.contains(" " + n + " ")) return true;
+      if (numeric ? Pattern.compile("(?<![\\d.])" + Pattern.quote(needle) + "(?![\\d])").matcher(lower).find() : (n.length() >= 3 || (n.length() >= 1 && n.matches(".*\\p{N}.*"))) && plain.contains(" " + n + " ")) return true;
     }
     return false;
   }

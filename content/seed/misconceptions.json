@@ -522,6 +522,249 @@
   "section": "agriculture"
  },
  {
+  "code": "CHE.BAS.M.MOLE_MASS",
+  "concept": "CHE.U.BASIC",
+  "skill": "CHE.BAS.MOLE",
+  "title": "Mixes up moles, mass and number of particles",
+  "fix": "n = mass / molar mass = particles / 6.022 × 10²³. Count atoms by multiplying molecules by the atoms in one formula.",
+  "lesson": "learn-che-basic",
+  "section": "mole"
+ },
+ {
+  "code": "CHE.BAS.M.LIMITING",
+  "concept": "CHE.U.BASIC",
+  "skill": "CHE.BAS.STOICH",
+  "title": "Picks the limiting reagent by mass instead of moles and ratio",
+  "fix": "Divide moles of each reactant by its coefficient; the smallest value is the limiting reagent.",
+  "lesson": "learn-che-basic",
+  "section": "stoichiometry"
+ },
+ {
+  "code": "CHE.BAS.M.MOLARITY",
+  "concept": "CHE.U.BASIC",
+  "skill": "CHE.BAS.STOICH",
+  "title": "Confuses molarity with molality",
+  "fix": "Molarity: moles per litre of solution (changes with temperature). Molality: moles per kg of solvent (does not).",
+  "lesson": "learn-che-basic",
+  "section": "stoichiometry"
+ },
+ {
+  "code": "CHE.AT.M.QN_RULES",
+  "concept": "CHE.U.ATOMIC",
+  "skill": "CHE.AT.QUANTUM",
+  "title": "Breaks the rules for allowed quantum numbers",
+  "fix": "l = 0 … n − 1; m = −l … +l; s = ±½. A 2d or 3f orbital does not exist.",
+  "lesson": "learn-che-atomic",
+  "section": "quantum"
+ },
+ {
+  "code": "CHE.AT.M.AUFBAU",
+  "concept": "CHE.U.ATOMIC",
+  "skill": "CHE.AT.QUANTUM",
+  "title": "Fills orbitals in the wrong order or misses the Cr/Cu exceptions",
+  "fix": "Fill by increasing n + l (4s before 3d). Cr is 3d⁵4s¹ and Cu is 3d¹⁰4s¹ (half-filled and full d are extra stable).",
+  "lesson": "learn-che-atomic",
+  "section": "quantum"
+ },
+ {
+  "code": "CHE.AT.M.NODES",
+  "concept": "CHE.U.ATOMIC",
+  "skill": "CHE.AT.QUANTUM",
+  "title": "Counts nodes wrongly",
+  "fix": "Radial nodes = n − l − 1; angular nodes = l; total = n − 1.",
+  "lesson": "learn-che-atomic",
+  "section": "quantum"
+ },
+ {
+  "code": "CHE.TH.M.DH_DU",
+  "concept": "CHE.U.THERMO",
+  "skill": "CHE.TH.FIRST",
+  "title": "Gets ΔH = ΔU + Δn_gRT wrong",
+  "fix": "Δn_g counts only gaseous moles: products minus reactants. If Δn_g = 0, ΔH = ΔU.",
+  "lesson": "learn-che-thermo",
+  "section": "enthalpy"
+ },
+ {
+  "code": "CHE.TH.M.SPONT_SIGN",
+  "concept": "CHE.U.THERMO",
+  "skill": "CHE.TH.SPONT",
+  "title": "Misjudges spontaneity from the signs of ΔH and ΔS",
+  "fix": "ΔG = ΔH − TΔS must be negative. ΔH < 0, ΔS > 0: always. ΔH > 0, ΔS < 0: never. Mixed signs: depends on temperature.",
+  "lesson": "learn-che-thermo",
+  "section": "gibbs"
+ },
+ {
+  "code": "CHE.SOL.M.VANTHOFF",
+  "concept": "CHE.U.SOLUTIONS",
+  "skill": "CHE.SOL.COLLIG",
+  "title": "Forgets the van 't Hoff factor for electrolytes",
+  "fix": "Colligative effects count particles: NaCl gives i ≈ 2, CaCl₂ i ≈ 3, glucose i = 1; acetic acid dimerises in benzene (i ≈ ½).",
+  "lesson": "learn-che-solutions",
+  "section": "colligative"
+ },
+ {
+  "code": "CHE.SOL.M.DEVIATION",
+  "concept": "CHE.U.SOLUTIONS",
+  "skill": "CHE.SOL.RAOULT",
+  "title": "Mixes up positive and negative deviations",
+  "fix": "Positive: weaker A–B attraction, higher vapour pressure, minimum-boiling azeotrope (ethanol + water). Negative: stronger A–B attraction, lower vapour pressure, maximum-boiling azeotrope (HNO₃ + water, chloroform + acetone).",
+  "lesson": "learn-che-solutions",
+  "section": "raoult"
+ },
+ {
+  "code": "CHE.EQ.M.LECHATELIER",
+  "concept": "CHE.U.EQUILIBRIUM",
+  "skill": "CHE.EQ.CHEMICAL",
+  "title": "Misapplies Le Chatelier's principle",
+  "fix": "Raising pressure favours the side with fewer gas moles; raising temperature favours the endothermic direction; a catalyst changes no position, only speed. Only temperature changes K.",
+  "lesson": "learn-che-equilibrium",
+  "section": "chemical"
+ },
+ {
+  "code": "CHE.EQ.M.PH",
+  "concept": "CHE.U.EQUILIBRIUM",
+  "skill": "CHE.EQ.IONIC",
+  "title": "Calculates pH wrongly",
+  "fix": "pH = −log[H⁺]; pH + pOH = 14 at 25 °C; for a strong base use [OH⁻] first. Diluting an acid tenfold raises pH by 1 (but never past 7).",
+  "lesson": "learn-che-equilibrium",
+  "section": "ionic"
+ },
+ {
+  "code": "CHE.RE.M.OXNUM",
+  "concept": "CHE.U.REDOX_ELECTRO",
+  "skill": "CHE.RE.REDOX",
+  "title": "Assigns oxidation numbers wrongly",
+  "fix": "O is −2 (−1 in peroxides), H is +1 (−1 in metal hydrides), the sum equals the charge.",
+  "lesson": "learn-che-electrochem",
+  "section": "redox"
+ },
+ {
+  "code": "CHE.RE.M.ANODE",
+  "concept": "CHE.U.REDOX_ELECTRO",
+  "skill": "CHE.RE.CELL",
+  "title": "Mixes up anode and cathode or the EMF formula",
+  "fix": "Oxidation at the anode, reduction at the cathode. E°cell = E°cathode − E°anode (reduction potentials). A cell is spontaneous when E°cell > 0, ΔG° = −nFE°.",
+  "lesson": "learn-che-electrochem",
+  "section": "cells"
+ },
+ {
+  "code": "CHE.KIN.M.ORDER_COEFF",
+  "concept": "CHE.U.KINETICS",
+  "skill": "CHE.KIN.RATE",
+  "title": "Reads order from the balanced equation",
+  "fix": "Order is found by experiment; it need not equal the stoichiometric coefficients. Molecularity applies only to elementary steps.",
+  "lesson": "learn-che-kinetics",
+  "section": "rate"
+ },
+ {
+  "code": "CHE.KIN.M.HALFLIFE",
+  "concept": "CHE.U.KINETICS",
+  "skill": "CHE.KIN.RATE",
+  "title": "Uses the wrong half-life relation",
+  "fix": "First order: t½ = 0.693/k, independent of concentration. Zero order: t½ = [A]₀/2k, proportional to starting concentration.",
+  "lesson": "learn-che-kinetics",
+  "section": "rate"
+ },
+ {
+  "code": "CHE.PER.M.TREND",
+  "concept": "CHE.U.PERIODIC",
+  "skill": "CHE.PER.TRENDS",
+  "title": "Gets a periodic trend or its exceptions wrong",
+  "fix": "Across a period: radius falls, IE and electronegativity rise. Down a group: radius rises, IE falls. Exceptions: IE of N > O and Be > B; electron gain of Cl is more negative than F.",
+  "lesson": "learn-che-periodic",
+  "section": "trends"
+ },
+ {
+  "code": "CHE.BON.M.SHAPE",
+  "concept": "CHE.U.BONDING",
+  "skill": "CHE.BON.VSEPR",
+  "title": "Predicts the wrong shape by ignoring lone pairs",
+  "fix": "Count bond pairs and lone pairs: NH₃ (3 bp, 1 lp) is pyramidal; H₂O (2 bp, 2 lp) is bent; XeF₄ (4 bp, 2 lp) is square planar; SF₄ (4 bp, 1 lp) is see-saw.",
+  "lesson": "learn-che-bonding",
+  "section": "shapes"
+ },
+ {
+  "code": "CHE.BON.M.BOND_ORDER",
+  "concept": "CHE.U.BONDING",
+  "skill": "CHE.BON.MOT",
+  "title": "Calculates bond order or magnetism wrongly",
+  "fix": "Bond order = (bonding − antibonding)/2. O₂ (8 − 4)/2 = 2 and paramagnetic (two unpaired π* electrons); N₂ bond order 3; O₂⁺ 2.5, O₂⁻ 1.5.",
+  "lesson": "learn-che-bonding",
+  "section": "mot"
+ },
+ {
+  "code": "CHE.PB.M.INERT_PAIR",
+  "concept": "CHE.U.PBLOCK",
+  "skill": "CHE.PB.GROUPS",
+  "title": "Gets the stable oxidation state down a p-block group wrong",
+  "fix": "Down groups 13–15 the lower state becomes more stable (inert pair effect): Tl⁺ over Tl³⁺, Pb²⁺ over Pb⁴⁺, Bi³⁺ over Bi⁵⁺.",
+  "lesson": "learn-che-pblock",
+  "section": "groups"
+ },
+ {
+  "code": "CHE.DF.M.MAGNETIC",
+  "concept": "CHE.U.DFBLOCK",
+  "skill": "CHE.DF.PROPERTIES",
+  "title": "Calculates the spin-only magnetic moment wrongly",
+  "fix": "μ = √(n(n + 2)) BM with n unpaired electrons: Mn²⁺ (d⁵) 5.92, Fe²⁺ (d⁶) 4.90, Cu²⁺ (d⁹) 1.73, Zn²⁺ (d¹⁰) 0.",
+  "lesson": "learn-che-dfblock",
+  "section": "properties"
+ },
+ {
+  "code": "CHE.CO.M.CFT",
+  "concept": "CHE.U.COORD",
+  "skill": "CHE.CO.NAMING",
+  "title": "Misjudges high-spin and low-spin complexes",
+  "fix": "Strong-field ligands (CN⁻, CO, en, NH₃) pair electrons: low spin. Weak-field ligands (I⁻, Br⁻, Cl⁻, F⁻, H₂O) give high spin. Order: I⁻ < Br⁻ < Cl⁻ < F⁻ < OH⁻ < H₂O < NH₃ < en < CN⁻ < CO.",
+  "lesson": "learn-che-coordination",
+  "section": "theory"
+ },
+ {
+  "code": "CHE.ORG.M.STABILITY",
+  "concept": "CHE.U.GOC",
+  "skill": "CHE.ORG.GOC",
+  "title": "Orders carbocation or acid strength wrongly",
+  "fix": "Carbocations: 3° > 2° > 1° > CH₃⁺ (benzyl and allyl are extra stable by resonance). Electron-withdrawing groups strengthen acids (Cl₃CCOOH > CH₃COOH); donating groups weaken them.",
+  "lesson": "learn-che-goc",
+  "section": "effects"
+ },
+ {
+  "code": "CHE.ORG.M.MARKOVNIKOV",
+  "concept": "CHE.U.HYDROCARBONS",
+  "skill": "CHE.ORG.HC",
+  "title": "Adds HX to the wrong carbon",
+  "fix": "Markovnikov: H goes to the carbon with more H atoms. With HBr and a peroxide (and only HBr), the anti-Markovnikov product forms.",
+  "lesson": "learn-che-hydrocarbons",
+  "section": "reactions"
+ },
+ {
+  "code": "CHE.ORG.M.SN",
+  "concept": "CHE.U.HALOGEN",
+  "skill": "CHE.ORG.HALO",
+  "title": "Mixes up SN1 and SN2",
+  "fix": "SN2: one step, inversion, fastest for 1° (CH₃X > 1° > 2° > 3°). SN1: carbocation, racemisation, fastest for 3°.",
+  "lesson": "learn-che-haloalkanes",
+  "section": "substitution"
+ },
+ {
+  "code": "CHE.ORG.M.NAMED_RXN",
+  "concept": "CHE.U.OXYGEN",
+  "skill": "CHE.ORG.OXY",
+  "title": "Mixes up the named reactions of oxygen compounds",
+  "fix": "Aldol: aldehydes with α-H in dilute base. Cannizzaro: aldehydes without α-H in strong base. Reimer–Tiemann: phenol → salicylaldehyde. Kolbe: phenol → salicylic acid. Clemmensen and Wolff–Kishner: C=O → CH₂.",
+  "lesson": "learn-che-oxygen",
+  "section": "compounds"
+ },
+ {
+  "code": "CHE.ORG.M.BASICITY",
+  "concept": "CHE.U.NITROGEN",
+  "skill": "CHE.ORG.NIT",
+  "title": "Orders amine basicity wrongly",
+  "fix": "In water: (C₂H₅)₂NH > (C₂H₅)₃N > C₂H₅NH₂ > NH₃; for methyl amines (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃. Aniline is weaker than ammonia (lone pair in resonance).",
+  "lesson": "learn-che-amines",
+  "section": "amines"
+ },
+ {
   "code": "PHY.MFP.M.POWER10",
   "concept": "PHY.U.MFP",
   "skill": "PHY.MFP.ALGEBRA",

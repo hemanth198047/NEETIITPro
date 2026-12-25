@@ -1,0 +1,539 @@
+{
+ "lesson": {
+  "id": "learn-che-bonding",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.BONDING",
+  "title": "Chemical bonding: shapes and molecular orbitals",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "shapes",
+     "title": "VSEPR and hybridisation",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Electron pairs around the central atom push each other as far apart as possible. Count all of them (bond pairs and lone pairs) to get the arrangement, then look only at the atoms to name the shape. Lone pairs push hardest: lp–lp > lp–bp > bp–bp, which squeezes bond angles."
+      },
+      {
+       "type": "list",
+       "items": [
+        "2 pairs: linear (BeCl₂, sp).",
+        "3: trigonal planar (BF₃, sp²).",
+        "4: tetrahedral (CH₄, 109.5°, sp³); with 1 lone pair pyramidal (NH₃, 107°); with 2 lone pairs bent (H₂O, 104.5°).",
+        "5: trigonal bipyramidal (PCl₅, sp³d); with 1 lp see-saw (SF₄); 2 lp T-shaped (ClF₃); 3 lp linear (XeF₂).",
+        "6: octahedral (SF₆, sp³d²); with 1 lp square pyramidal (BrF₅); 2 lp square planar (XeF₄)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling NH₃ trigonal planar.",
+       "fix": "Its lone pair makes it pyramidal."
+      }
+     ]
+    },
+    {
+     "id": "mot",
+     "title": "Molecular orbitals and other ideas",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\text{bond order} = \\tfrac12(N_b - N_a)",
+       "plain": "bond order from bonding and antibonding electrons"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Bond order: H₂ 1, He₂ 0 (does not exist), N₂ 3, O₂ 2, O₂⁺ 2.5, O₂⁻ 1.5, O₂²⁻ 1. Higher bond order means a shorter, stronger bond.",
+        "O₂ is paramagnetic (two unpaired electrons in π*); N₂ is diamagnetic.",
+        "For B₂, C₂ and N₂, π2p lies below σ2p.",
+        "Dipole moment: CO₂, BF₃ and CCl₄ are non-polar (symmetry cancels); NH₃ (1.47 D) > NF₃ (0.23 D).",
+        "Hydrogen bonding raises boiling points (H₂O much higher than H₂S); intramolecular H-bonding in o-nitrophenol makes it more volatile than p-nitrophenol.",
+        "Fajans' rules: small, highly charged cations and large anions give more covalent character."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Bond order of O₂⁻",
+       "problem": "O₂⁻ has 17 electrons. What is its bond order?",
+       "steps": [
+        "10 bonding, 7 antibonding.",
+        "(10 − 7)/2."
+       ],
+       "answer": "1.5"
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "NH₃ shape",
+     "back": "trigonal pyramidal (107°)"
+    },
+    {
+     "front": "H₂O bond angle",
+     "back": "104.5°"
+    },
+    {
+     "front": "XeF₄ shape",
+     "back": "square planar (sp³d²)"
+    },
+    {
+     "front": "SF₄ shape",
+     "back": "see-saw"
+    },
+    {
+     "front": "ClF₃ shape",
+     "back": "T-shaped"
+    },
+    {
+     "front": "Bond order of O₂",
+     "back": "2 (paramagnetic)"
+    },
+    {
+     "front": "Bond order of N₂",
+     "back": "3"
+    },
+    {
+     "front": "Non-polar despite polar bonds",
+     "back": "CO₂, BF₃, CCl₄"
+    },
+    {
+     "front": "NH₃ vs NF₃ dipole",
+     "back": "NH₃ larger"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "bon-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The shape of the NH₃ molecule is",
+   "options": [
+    {
+     "id": "A",
+     "text": "trigonal pyramidal"
+    },
+    {
+     "id": "B",
+     "text": "trigonal planar",
+     "whyWrong": "The lone pair on N makes it pyramidal.",
+     "misconception": "CHE.BON.M.SHAPE"
+    },
+    {
+     "id": "C",
+     "text": "tetrahedral",
+     "whyWrong": "The electron arrangement is tetrahedral, but the shape counts atoms only.",
+     "misconception": "CHE.BON.M.SHAPE"
+    },
+    {
+     "id": "D",
+     "text": "T-shaped",
+     "whyWrong": "T-shape needs 3 bond pairs and 2 lone pairs.",
+     "misconception": "CHE.BON.M.SHAPE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "3 bond pairs + 1 lone pair."
+   ],
+   "solution": "Tetrahedral electron arrangement with one lone pair: pyramidal.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.BON.VSEPR"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bon-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The shape of XeF₄ is",
+   "options": [
+    {
+     "id": "A",
+     "text": "square planar"
+    },
+    {
+     "id": "B",
+     "text": "tetrahedral",
+     "whyWrong": "Xe has two lone pairs as well as four bond pairs.",
+     "misconception": "CHE.BON.M.SHAPE"
+    },
+    {
+     "id": "C",
+     "text": "see-saw",
+     "whyWrong": "See-saw is 4 bp + 1 lp (SF₄).",
+     "misconception": "CHE.BON.M.SHAPE"
+    },
+    {
+     "id": "D",
+     "text": "octahedral",
+     "whyWrong": "The electron arrangement is octahedral; two positions hold lone pairs.",
+     "misconception": "CHE.BON.M.SHAPE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "4 bp + 2 lp."
+   ],
+   "solution": "Six pairs (octahedral), two lone pairs opposite: square planar.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.BON.VSEPR"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bon-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The hybridisation of the central atom in SF₆ is",
+   "options": [
+    {
+     "id": "A",
+     "text": "sp³d²"
+    },
+    {
+     "id": "B",
+     "text": "sp³",
+     "whyWrong": "sp³ gives four bonds."
+    },
+    {
+     "id": "C",
+     "text": "sp³d",
+     "whyWrong": "sp³d gives five."
+    },
+    {
+     "id": "D",
+     "text": "dsp²",
+     "whyWrong": "dsp² is square planar with four bonds."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Six bond pairs."
+   ],
+   "solution": "Six bond pairs: sp³d², octahedral.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.BON.VSEPR"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bon-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The bond order of O₂ is",
+   "options": [
+    {
+     "id": "A",
+     "text": "2"
+    },
+    {
+     "id": "B",
+     "text": "3",
+     "whyWrong": "Bond order 3 is N₂.",
+     "misconception": "CHE.BON.M.BOND_ORDER"
+    },
+    {
+     "id": "C",
+     "text": "2.5",
+     "whyWrong": "2.5 is O₂⁺.",
+     "misconception": "CHE.BON.M.BOND_ORDER"
+    },
+    {
+     "id": "D",
+     "text": "1.5",
+     "whyWrong": "1.5 is O₂⁻.",
+     "misconception": "CHE.BON.M.BOND_ORDER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "(10 − 6)/2 using valence-shell MOs, or (8 − 4)/2."
+   ],
+   "solution": "Bond order of O₂ = 2.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.BON.MOT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bon-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "O₂ is paramagnetic because it has",
+   "options": [
+    {
+     "id": "A",
+     "text": "two unpaired electrons in antibonding π* orbitals"
+    },
+    {
+     "id": "B",
+     "text": "an odd number of electrons",
+     "whyWrong": "O₂ has 16 electrons, an even number.",
+     "misconception": "CHE.BON.M.BOND_ORDER"
+    },
+    {
+     "id": "C",
+     "text": "a triple bond",
+     "whyWrong": "O₂ has a bond order of 2.",
+     "misconception": "CHE.BON.M.BOND_ORDER"
+    },
+    {
+     "id": "D",
+     "text": "no unpaired electrons",
+     "whyWrong": "That would make it diamagnetic.",
+     "misconception": "CHE.BON.M.BOND_ORDER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Hund's rule in π*2p."
+   ],
+   "solution": "The two π* electrons stay unpaired, making O₂ paramagnetic.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.BON.MOT"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bon-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Among O₂⁺, O₂, O₂⁻ and O₂²⁻, the species with the shortest bond is",
+   "options": [
+    {
+     "id": "A",
+     "text": "O₂⁺"
+    },
+    {
+     "id": "B",
+     "text": "O₂",
+     "whyWrong": "O₂⁺ has a higher bond order (2.5).",
+     "misconception": "CHE.BON.M.BOND_ORDER"
+    },
+    {
+     "id": "C",
+     "text": "O₂⁻",
+     "whyWrong": "O₂⁻ has bond order 1.5.",
+     "misconception": "CHE.BON.M.BOND_ORDER"
+    },
+    {
+     "id": "D",
+     "text": "O₂²⁻",
+     "whyWrong": "O₂²⁻ has bond order 1, the longest.",
+     "misconception": "CHE.BON.M.BOND_ORDER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Higher bond order, shorter bond."
+   ],
+   "solution": "O₂⁺ has the highest bond order (2.5), so the shortest bond.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.BON.MOT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bon-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which molecule has zero dipole moment?",
+   "options": [
+    {
+     "id": "A",
+     "text": "CO₂"
+    },
+    {
+     "id": "B",
+     "text": "H₂O",
+     "whyWrong": "H₂O is bent, so its dipoles do not cancel."
+    },
+    {
+     "id": "C",
+     "text": "NH₃",
+     "whyWrong": "NH₃ is pyramidal and polar."
+    },
+    {
+     "id": "D",
+     "text": "SO₂",
+     "whyWrong": "SO₂ is bent and polar."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A linear, symmetrical molecule."
+   ],
+   "solution": "The two C=O dipoles of linear CO₂ cancel.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.BON.MOT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bon-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "o-Nitrophenol is more volatile than p-nitrophenol because",
+   "options": [
+    {
+     "id": "A",
+     "text": "o-nitrophenol has intramolecular hydrogen bonding, while p-nitrophenol forms intermolecular hydrogen bonds"
+    },
+    {
+     "id": "B",
+     "text": "o-nitrophenol has a higher molar mass",
+     "whyWrong": "Both have the same molar mass."
+    },
+    {
+     "id": "C",
+     "text": "p-nitrophenol has no hydrogen bonding",
+     "whyWrong": "It forms intermolecular H-bonds, which raise its boiling point."
+    },
+    {
+     "id": "D",
+     "text": "o-nitrophenol is ionic",
+     "whyWrong": "Neither is ionic."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Hydrogen bonds within one molecule do not hold molecules together."
+   ],
+   "solution": "Intramolecular H-bonding in the ortho isomer means weaker attraction between molecules.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.BON.MOT"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "bon-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The bond angle in water is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "104.5°"
+    },
+    {
+     "id": "B",
+     "text": "109.5°",
+     "whyWrong": "The two lone pairs squeeze the angle below the tetrahedral value.",
+     "misconception": "CHE.BON.M.SHAPE"
+    },
+    {
+     "id": "C",
+     "text": "107°",
+     "whyWrong": "107° is NH₃, with one lone pair.",
+     "misconception": "CHE.BON.M.SHAPE"
+    },
+    {
+     "id": "D",
+     "text": "120°",
+     "whyWrong": "120° is trigonal planar.",
+     "misconception": "CHE.BON.M.SHAPE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Two lone pairs."
+   ],
+   "solution": "Lone-pair repulsion closes the angle to 104.5°.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.BON.VSEPR"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

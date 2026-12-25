@@ -275,6 +275,7 @@ Conventions
 | POST | `/practice/answer` | Practice | session |
 | GET | `/practice/next` | Practice | session |
 | GET | `/practice/questions/{id}` | Practice | session |
+| GET | `/practice/questions/{id}/guide` | Practice | session |
 | GET | `/practice/questions/{id}/hints/{index}` | Practice | session |
 | GET | `/practice/questions/{qid}/alt-solutions` | Practice | session |
 | GET | `/progress/mastery` | Progress | session |

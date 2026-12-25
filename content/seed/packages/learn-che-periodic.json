@@ -1,0 +1,404 @@
+{
+ "lesson": {
+  "id": "learn-che-periodic",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.PERIODIC",
+  "title": "Periodic trends from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "trends",
+     "title": "The trends and their exceptions",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Two forces explain every trend: how strongly the nucleus pulls on the outer electrons (nuclear charge, shielded by inner electrons) and how far away those electrons are (number of shells). Across a period the pull grows and the shell stays the same, so atoms shrink and hold electrons more tightly. Down a group a new shell is added each time, so atoms grow and hold electrons less tightly."
+      },
+      {
+       "type": "list",
+       "items": [
+        "Modern periodic law (Moseley): properties are a periodic function of atomic number.",
+        "Atomic radius: falls across a period, rises down a group. Cations are smaller and anions larger than their atoms. Isoelectronic ions: more protons, smaller (O²⁻ > F⁻ > Na⁺ > Mg²⁺ > Al³⁺).",
+        "Ionisation enthalpy: rises across a period, falls down a group; exceptions N > O (half-filled 2p) and Be > B (filled 2s). Noble gases have the highest values.",
+        "Electron gain enthalpy: becomes more negative across a period; Cl is more negative than F (F is small and crowded); noble gases have positive values.",
+        "Electronegativity: F is the most electronegative (4.0 on Pauling's scale); it falls down a group.",
+        "Metallic character falls across a period and rises down a group. Oxides: metallic oxides basic, non-metallic acidic; Al₂O₃ is amphoteric."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting oxygen to have a higher first ionisation enthalpy than nitrogen.",
+       "fix": "Nitrogen's half-filled 2p is extra stable, so N has the higher value."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Modern periodic law",
+     "back": "properties depend on atomic number (Moseley)"
+    },
+    {
+     "front": "Most electronegative element",
+     "back": "fluorine"
+    },
+    {
+     "front": "Most negative electron gain enthalpy",
+     "back": "chlorine"
+    },
+    {
+     "front": "First IE: N or O?",
+     "back": "N is higher (half-filled 2p)"
+    },
+    {
+     "front": "First IE: Be or B?",
+     "back": "Be is higher (filled 2s)"
+    },
+    {
+     "front": "Largest isoelectronic ion among O²⁻, F⁻, Na⁺, Mg²⁺",
+     "back": "O²⁻"
+    },
+    {
+     "front": "Amphoteric oxide",
+     "back": "Al₂O₃"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "per-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which has the highest first ionisation enthalpy?",
+   "options": [
+    {
+     "id": "A",
+     "text": "N"
+    },
+    {
+     "id": "B",
+     "text": "O",
+     "whyWrong": "O is lower than N because N's half-filled 2p is extra stable.",
+     "misconception": "CHE.PER.M.TREND"
+    },
+    {
+     "id": "C",
+     "text": "C",
+     "whyWrong": "C is lower; IE generally rises across the period.",
+     "misconception": "CHE.PER.M.TREND"
+    },
+    {
+     "id": "D",
+     "text": "B",
+     "whyWrong": "B is the lowest of these.",
+     "misconception": "CHE.PER.M.TREND"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Half-filled subshells are extra stable."
+   ],
+   "solution": "N (1s²2s²2p³) has a stable half-filled 2p; removing an electron is harder than from O.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.PER.TRENDS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "per-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The element with the most negative electron gain enthalpy is",
+   "options": [
+    {
+     "id": "A",
+     "text": "chlorine"
+    },
+    {
+     "id": "B",
+     "text": "fluorine",
+     "whyWrong": "Fluorine is small, so the added electron is repelled by the crowded 2p shell.",
+     "misconception": "CHE.PER.M.TREND"
+    },
+    {
+     "id": "C",
+     "text": "oxygen",
+     "whyWrong": "Oxygen's value is less negative than the halogens'.",
+     "misconception": "CHE.PER.M.TREND"
+    },
+    {
+     "id": "D",
+     "text": "neon",
+     "whyWrong": "Noble gases have positive electron gain enthalpies.",
+     "misconception": "CHE.PER.M.TREND"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Not the smallest halogen."
+   ],
+   "solution": "Cl has the most negative electron gain enthalpy.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.PER.TRENDS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "per-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The correct order of size of the isoelectronic ions is",
+   "options": [
+    {
+     "id": "A",
+     "text": "O²⁻ > F⁻ > Na⁺ > Mg²⁺"
+    },
+    {
+     "id": "B",
+     "text": "Mg²⁺ > Na⁺ > F⁻ > O²⁻",
+     "whyWrong": "More protons pull the same electrons closer: Mg²⁺ is smallest.",
+     "misconception": "CHE.PER.M.TREND"
+    },
+    {
+     "id": "C",
+     "text": "F⁻ > O²⁻ > Na⁺ > Mg²⁺",
+     "whyWrong": "O²⁻ has fewer protons than F⁻, so it is larger.",
+     "misconception": "CHE.PER.M.TREND"
+    },
+    {
+     "id": "D",
+     "text": "all equal, as they have the same electrons",
+     "whyWrong": "Nuclear charge differs.",
+     "misconception": "CHE.PER.M.TREND"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "All have 10 electrons; compare protons."
+   ],
+   "solution": "Size falls as nuclear charge rises: O (8) > F (9) > Na (11) > Mg (12).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.PER.TRENDS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "per-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The most electronegative element is",
+   "options": [
+    {
+     "id": "A",
+     "text": "fluorine"
+    },
+    {
+     "id": "B",
+     "text": "oxygen",
+     "whyWrong": "Oxygen is second.",
+     "misconception": "CHE.PER.M.TREND"
+    },
+    {
+     "id": "C",
+     "text": "chlorine",
+     "whyWrong": "Chlorine is less electronegative than fluorine.",
+     "misconception": "CHE.PER.M.TREND"
+    },
+    {
+     "id": "D",
+     "text": "caesium",
+     "whyWrong": "Caesium is among the least electronegative.",
+     "misconception": "CHE.PER.M.TREND"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "4.0 on the Pauling scale."
+   ],
+   "solution": "Fluorine.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.PER.TRENDS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "per-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Down a group of the periodic table, atomic radius",
+   "options": [
+    {
+     "id": "A",
+     "text": "increases, because a new shell is added each time"
+    },
+    {
+     "id": "B",
+     "text": "decreases, because nuclear charge increases",
+     "whyWrong": "Extra shells outweigh the extra charge.",
+     "misconception": "CHE.PER.M.TREND"
+    },
+    {
+     "id": "C",
+     "text": "stays the same",
+     "whyWrong": "Radius grows down a group.",
+     "misconception": "CHE.PER.M.TREND"
+    },
+    {
+     "id": "D",
+     "text": "increases, because nuclear charge decreases",
+     "whyWrong": "Nuclear charge increases down a group.",
+     "misconception": "CHE.PER.M.TREND"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Count the shells."
+   ],
+   "solution": "Each period adds a shell, so radius increases down a group.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.PER.TRENDS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "per-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An amphoteric oxide is",
+   "options": [
+    {
+     "id": "A",
+     "text": "Al₂O₃"
+    },
+    {
+     "id": "B",
+     "text": "Na₂O",
+     "whyWrong": "Na₂O is basic."
+    },
+    {
+     "id": "C",
+     "text": "SO₃",
+     "whyWrong": "SO₃ is acidic."
+    },
+    {
+     "id": "D",
+     "text": "CaO",
+     "whyWrong": "CaO is basic."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It reacts with both acids and bases."
+   ],
+   "solution": "Al₂O₃ is amphoteric.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.PER.TRENDS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "per-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The modern periodic law states that properties of elements are a periodic function of their",
+   "options": [
+    {
+     "id": "A",
+     "text": "atomic numbers"
+    },
+    {
+     "id": "B",
+     "text": "atomic masses",
+     "whyWrong": "Mendeleev's law used atomic masses."
+    },
+    {
+     "id": "C",
+     "text": "numbers of neutrons",
+     "whyWrong": "Neutron number does not decide position."
+    },
+    {
+     "id": "D",
+     "text": "densities",
+     "whyWrong": "Density is a property, not the basis."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Moseley."
+   ],
+   "solution": "Moseley showed properties depend on atomic number.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.PER.TRENDS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

@@ -1,0 +1,402 @@
+{
+ "lesson": {
+  "id": "learn-che-dfblock",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.DFBLOCK",
+  "title": "d- and f-block elements: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "properties",
+     "title": "Properties",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Transition elements have partly filled d orbitals in the atom or a common ion; Zn, Cd and Hg (d¹⁰ in all states) are not regarded as transition elements.",
+        "They show variable oxidation states (Mn up to +7), coloured ions (d–d transitions), paramagnetism, catalytic activity (V₂O₅, Fe, Ni) and form complexes and interstitial compounds.",
+        "Spin-only magnetic moment μ = √(n(n + 2)) BM.",
+        "E°(M²⁺/M) of Cu is positive, so Cu does not liberate H₂ from acids.",
+        "KMnO₄: from pyrolusite (MnO₂); in acid MnO₄⁻ → Mn²⁺ (5 electrons); in neutral/alkaline → MnO₂ (3 electrons).",
+        "K₂Cr₂O₇: from chromite ore; orange dichromate ⇌ yellow chromate with pH; in acid Cr₂O₇²⁻ → Cr³⁺ (6 electrons).",
+        "Lanthanoid contraction: steady fall in size from La to Lu; so Zr and Hf have almost the same radius. Lanthanoids mainly show +3; Ce⁴⁺ is an oxidant, Eu²⁺ and Yb²⁺ are reductants.",
+        "Actinoids are radioactive and show more oxidation states."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Spin-only moment",
+       "problem": "Find the spin-only magnetic moment of Fe²⁺ (3d⁶, high spin).",
+       "steps": [
+        "Four unpaired electrons.",
+        "√(4 × 6) = √24."
+       ],
+       "answer": "about 4.90 BM"
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Spin-only moment",
+     "back": "√(n(n + 2)) BM"
+    },
+    {
+     "front": "Mn²⁺ moment",
+     "back": "5.92 BM (5 unpaired)"
+    },
+    {
+     "front": "Not transition elements",
+     "back": "Zn, Cd, Hg"
+    },
+    {
+     "front": "MnO₄⁻ in acid becomes",
+     "back": "Mn²⁺ (5 e⁻)"
+    },
+    {
+     "front": "Cr₂O₇²⁻ in acid becomes",
+     "back": "Cr³⁺ (6 e⁻)"
+    },
+    {
+     "front": "Highest oxidation state of Mn",
+     "back": "+7"
+    },
+    {
+     "front": "Lanthanoid contraction result",
+     "back": "Zr and Hf have similar radii"
+    },
+    {
+     "front": "Common lanthanoid oxidation state",
+     "back": "+3"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "df-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The spin-only magnetic moment of Mn²⁺ (3d⁵) is about",
+   "options": [
+    {
+     "id": "A",
+     "text": "5.92 BM"
+    },
+    {
+     "id": "B",
+     "text": "4.90 BM",
+     "whyWrong": "That is for 4 unpaired electrons.",
+     "misconception": "CHE.DF.M.MAGNETIC"
+    },
+    {
+     "id": "C",
+     "text": "1.73 BM",
+     "whyWrong": "That is for 1 unpaired electron.",
+     "misconception": "CHE.DF.M.MAGNETIC"
+    },
+    {
+     "id": "D",
+     "text": "0 BM",
+     "whyWrong": "Mn²⁺ has five unpaired electrons.",
+     "misconception": "CHE.DF.M.MAGNETIC"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "n = 5."
+   ],
+   "solution": "√(5 × 7) = √35 ≈ 5.92 BM.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.DF.PROPERTIES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "df-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which ion is diamagnetic?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Zn²⁺"
+    },
+    {
+     "id": "B",
+     "text": "Cu²⁺",
+     "whyWrong": "Cu²⁺ (d⁹) has one unpaired electron.",
+     "misconception": "CHE.DF.M.MAGNETIC"
+    },
+    {
+     "id": "C",
+     "text": "Fe³⁺",
+     "whyWrong": "Fe³⁺ (d⁵) has five unpaired electrons.",
+     "misconception": "CHE.DF.M.MAGNETIC"
+    },
+    {
+     "id": "D",
+     "text": "Ti³⁺",
+     "whyWrong": "Ti³⁺ (d¹) has one unpaired electron.",
+     "misconception": "CHE.DF.M.MAGNETIC"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A full d subshell."
+   ],
+   "solution": "Zn²⁺ is 3d¹⁰ with no unpaired electrons.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.DF.PROPERTIES"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "df-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In acidic solution, permanganate ion is reduced to",
+   "options": [
+    {
+     "id": "A",
+     "text": "Mn²⁺, gaining 5 electrons"
+    },
+    {
+     "id": "B",
+     "text": "MnO₂, gaining 3 electrons",
+     "whyWrong": "That happens in neutral or faintly alkaline solution."
+    },
+    {
+     "id": "C",
+     "text": "MnO₄²⁻, gaining 1 electron",
+     "whyWrong": "That happens in strongly alkaline solution."
+    },
+    {
+     "id": "D",
+     "text": "Mn metal",
+     "whyWrong": "It is not reduced that far."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Mn goes from +7 to +2."
+   ],
+   "solution": "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.DF.PROPERTIES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "df-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Zirconium and hafnium have almost the same atomic radii because of",
+   "options": [
+    {
+     "id": "A",
+     "text": "lanthanoid contraction"
+    },
+    {
+     "id": "B",
+     "text": "the inert pair effect",
+     "whyWrong": "That concerns p-block oxidation states."
+    },
+    {
+     "id": "C",
+     "text": "their same number of protons",
+     "whyWrong": "Hf has many more protons."
+    },
+    {
+     "id": "D",
+     "text": "actinoid contraction",
+     "whyWrong": "Hf comes after the lanthanoids, not the actinoids."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The 4f electrons shield poorly."
+   ],
+   "solution": "The lanthanoid contraction cancels the expected increase in size from Zr to Hf.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.DF.PROPERTIES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "df-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Zinc, cadmium and mercury are not regarded as transition elements because",
+   "options": [
+    {
+     "id": "A",
+     "text": "they have completely filled d orbitals in the ground state and in their common oxidation states"
+    },
+    {
+     "id": "B",
+     "text": "they are not metals",
+     "whyWrong": "They are metals."
+    },
+    {
+     "id": "C",
+     "text": "they have no d electrons",
+     "whyWrong": "They have d¹⁰ configurations."
+    },
+    {
+     "id": "D",
+     "text": "they form coloured compounds",
+     "whyWrong": "Their compounds are usually colourless."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "d¹⁰."
+   ],
+   "solution": "A transition element needs partly filled d orbitals; Zn, Cd and Hg are d¹⁰ throughout.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.DF.PROPERTIES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "df-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The usual oxidation state of the lanthanoids is",
+   "options": [
+    {
+     "id": "A",
+     "text": "+3"
+    },
+    {
+     "id": "B",
+     "text": "+2",
+     "whyWrong": "+2 occurs for some (Eu, Yb) but is not the usual state."
+    },
+    {
+     "id": "C",
+     "text": "+4",
+     "whyWrong": "+4 occurs for Ce but is not the usual state."
+    },
+    {
+     "id": "D",
+     "text": "+7",
+     "whyWrong": "That is Mn in permanganate."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Like lanthanum itself."
+   ],
+   "solution": "Lanthanoids mainly show +3.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.DF.PROPERTIES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "df-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Transition metal ions are usually coloured because of",
+   "options": [
+    {
+     "id": "A",
+     "text": "d–d transitions of electrons in partly filled d orbitals"
+    },
+    {
+     "id": "B",
+     "text": "their high melting points",
+     "whyWrong": "Colour comes from electron transitions."
+    },
+    {
+     "id": "C",
+     "text": "their large atomic radii",
+     "whyWrong": "Size is not the cause."
+    },
+    {
+     "id": "D",
+     "text": "the absence of unpaired electrons",
+     "whyWrong": "Partly filled d orbitals are needed."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Light absorbed in the visible region."
+   ],
+   "solution": "Electrons absorb visible light and jump between split d levels.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.DF.PROPERTIES"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

@@ -84,6 +84,7 @@ public final class App implements AutoCloseable {
     http.register(new PracticeModule(db, identity));
     http.register(new app.neetiitpro.learner.DiagnosisModule(db, identity));
     http.register(new app.neetiitpro.learner.GrowthModule(db, identity));
+    http.register(new app.neetiitpro.learner.GuideModule(db, identity));
     http.register(assessment);
     http.register(new app.neetiitpro.assessment.AssignmentModule(db, identity));
     http.register(new app.neetiitpro.assessment.PairModule(db, identity));

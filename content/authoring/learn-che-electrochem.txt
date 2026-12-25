@@ -1,0 +1,117 @@
+# Redox reactions and electrochemistry, built from scratch.
+
+=== LEARN learn-che-electrochem | CHE.U.REDOX_ELECTRO | Redox and electrochemistry from scratch | CHEMISTRY
+## start | Electrons on the move | quick,standard,deep
+p: Oxidation is loss of electrons (oxidation number rises); reduction is gain (oxidation number falls). A galvanic cell lets this electron transfer happen through a wire, giving electricity; electrolysis uses electricity to force a reaction. "An Ox, Red Cat": oxidation at the anode, reduction at the cathode.
+
+## redox | Oxidation numbers | quick,standard,deep
+list: Oxidation number of an element is 0; of a monatomic ion, its charge. ;; O is −2 (−1 in peroxides such as H₂O₂, +2 in OF₂). ;; H is +1 (−1 in metal hydrides such as NaH). ;; The sum equals the charge on the molecule or ion. ;; Disproportionation: one element is both oxidised and reduced (2H₂O₂ → 2H₂O + O₂).
+example: Oxidation number :: Find the oxidation number of Cr in K₂Cr₂O₇. :: 2(+1) + 2x + 7(−2) = 0. || 2x = 12. :: +6
+mistake: Taking O as −2 in H₂O₂. :: In peroxides O is −1.
+
+## cells | Cells, Nernst, conductance, electrolysis | quick,standard,deep
+eq: E^\circ_{\text{cell}} = E^\circ_{\text{cathode}} - E^\circ_{\text{anode}},\qquad \Delta G^\circ = -nFE^\circ,\qquad E = E^\circ - \dfrac{0.0591}{n}\log Q :: cell EMF, Gibbs energy, Nernst equation at 298 K
+list: Daniell cell: Zn | Zn²⁺ || Cu²⁺ | Cu, E° = 1.10 V. ;; A more negative reduction potential means a stronger reducing agent (Li is the strongest). ;; Molar conductivity rises on dilution; for strong electrolytes Λm = Λ°m − A√c; Kohlrausch's law gives Λ° from ionic contributions. ;; Faraday's first law: m = ZIt; 1 F = 96,487 C (about 96,500 C) per mole of electrons. ;; Lead storage battery is secondary (rechargeable); dry cell is primary. Fuel cells (H₂–O₂) convert fuel energy directly. Rusting is electrochemical; zinc coating (galvanising) protects iron.
+example: Daniell cell :: E°(Cu²⁺/Cu) = +0.34 V and E°(Zn²⁺/Zn) = −0.76 V. Find E°cell. :: Cathode Cu, anode Zn. || 0.34 − (−0.76). :: 1.10 V
+mistake: Adding the two potentials as written (0.34 + (−0.76)). :: Subtract the anode's reduction potential from the cathode's.
+
+card: Oxidation happens at :: the anode
+card: O in peroxides :: −1
+card: H in metal hydrides :: −1
+card: Cr in K₂Cr₂O₇ :: +6
+card: E°cell :: E°cathode − E°anode
+card: Spontaneous cell :: E°cell > 0, ΔG° < 0
+card: ΔG° :: −nFE°
+card: 1 faraday :: about 96,500 C per mole of electrons
+card: Daniell cell E° :: 1.10 V
+card: Strongest reducing agent :: lithium
+
+=== BANK CHE.U.REDOX_ELECTRO | learn-che-electrochem
+
+--- Q ec-001 | SINGLE | d1 | 40s | APPLY | skills: CHE.RE.REDOX | diag
+stem: The oxidation number of Cr in K₂Cr₂O₇ is
+*A: +6
+B: +7 :: Solve 2 + 2x − 14 = 0. :: CHE.RE.M.OXNUM
+C: +12 :: That is for two Cr atoms together. :: CHE.RE.M.OXNUM
+D: +3 :: +3 is Cr in Cr³⁺, after reduction. :: CHE.RE.M.OXNUM
+hint: The sum must be zero.
+solution: 2(+1) + 2x + 7(−2) = 0, so x = +6.
+calc: (14 - 2)/2 = 6
+
+--- Q ec-002 | SINGLE | d2 | 40s | APPLY | skills: CHE.RE.REDOX | diag
+stem: The oxidation number of oxygen in H₂O₂ is
+*A: −1
+B: −2 :: In peroxides O is −1. :: CHE.RE.M.OXNUM
+C: +1 :: Hydrogen is +1; oxygen is −1. :: CHE.RE.M.OXNUM
+D: 0 :: Only elemental oxygen is 0. :: CHE.RE.M.OXNUM
+hint: 2(+1) + 2x = 0.
+solution: x = −1.
+
+--- Q ec-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.RE.REDOX
+stem: In the reaction 2H₂O₂ → 2H₂O + O₂, hydrogen peroxide undergoes
+*A: disproportionation
+B: only oxidation :: Some oxygen goes from −1 to −2 (reduction) too. :: CHE.RE.M.OXNUM
+C: only reduction :: Some oxygen goes from −1 to 0 (oxidation) too. :: CHE.RE.M.OXNUM
+D: no redox change :: Oxidation numbers change. :: CHE.RE.M.OXNUM
+hint: Follow oxygen's oxidation number.
+solution: O goes from −1 to 0 and to −2: the same element is oxidised and reduced.
+
+--- Q ec-004 | SINGLE | d2 | 50s | APPLY | skills: CHE.RE.CELL | diag
+stem: Given E°(Cu²⁺/Cu) = +0.34 V and E°(Zn²⁺/Zn) = −0.76 V, the standard EMF of the Daniell cell is
+*A: 1.10 V
+B: −0.42 V :: That adds the two values; subtract the anode's from the cathode's. :: CHE.RE.M.ANODE
+C: 0.42 V :: E°cell = 0.34 − (−0.76). :: CHE.RE.M.ANODE
+D: −1.10 V :: Cu is the cathode, so the EMF is positive. :: CHE.RE.M.ANODE
+hint: E°cell = E°cathode − E°anode.
+solution: 0.34 − (−0.76) = 1.10 V.
+calc: 0.34 - (-0.76) = 1.1
+
+--- Q ec-005 | SINGLE | d1 | 30s | UNDERSTAND | skills: CHE.RE.CELL | diag
+stem: In an electrochemical cell, oxidation takes place at the
+*A: anode
+B: cathode :: Reduction happens at the cathode. :: CHE.RE.M.ANODE
+C: salt bridge :: The salt bridge only completes the circuit. :: CHE.RE.M.ANODE
+D: external wire :: Electrons flow through the wire; reactions happen at electrodes. :: CHE.RE.M.ANODE
+hint: An Ox, Red Cat.
+solution: Oxidation at the anode, reduction at the cathode.
+
+--- Q ec-006 | NUMERIC | d3 | 60s | APPLY | skills: CHE.RE.CELL
+stem: For a cell with n = 2 and E° = 1.10 V, find ΔG° in kJ/mol (F = 96500 C/mol). Give a negative number.
+answer: -212.3 ± 0.5
+hint: ΔG° = −nFE°.
+solution: −2 × 96500 × 1.10 = −212,300 J = −212.3 kJ/mol.
+calc: -2*96500*1.10/1000 = -212.3
+
+--- Q ec-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.RE.CELL
+stem: On dilution, the molar conductivity of a strong electrolyte
+*A: increases slightly
+B: decreases :: Ions move more freely when diluted, so Λm rises.
+C: stays exactly the same :: Λm = Λ°m − A√c changes with c.
+D: falls to zero :: It rises towards Λ°m.
+hint: Interionic attraction falls.
+solution: Λm increases on dilution, approaching Λ°m at infinite dilution.
+
+--- Q ec-008 | NUMERIC | d2 | 60s | APPLY | skills: CHE.RE.CELL
+stem: How many faradays of charge are needed to deposit 2 mol of Al from Al³⁺?
+answer: 6 ± 0.01
+hint: Al³⁺ + 3e⁻ → Al.
+solution: Each Al needs 3 electrons: 2 × 3 = 6 F.
+calc: 2*3 = 6
+
+--- Q ec-009 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.RE.CELL
+stem: The strongest reducing agent among the elements is
+*A: lithium
+B: fluorine :: Fluorine is the strongest oxidising agent.
+C: sodium :: Lithium has a more negative reduction potential.
+D: zinc :: Zinc is much weaker.
+hint: The most negative standard reduction potential.
+solution: Li has E° = −3.05 V, the most negative.
+
+--- Q ec-010 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.RE.CELL
+stem: Coating iron with zinc protects it from rusting because zinc
+*A: is oxidised in preference to iron
+B: is less reactive than iron :: Zinc is more reactive; it acts as a sacrificial anode.
+C: absorbs all the oxygen from the air :: Zinc corrodes instead of iron.
+D: makes iron a stronger reducing agent :: Zinc is the one oxidised.
+hint: Galvanising and sacrificial protection.
+solution: Zinc has a more negative reduction potential, so it is oxidised first and protects the iron.

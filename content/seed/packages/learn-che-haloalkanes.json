@@ -1,0 +1,449 @@
+{
+ "lesson": {
+  "id": "learn-che-haloalkanes",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.HALOGEN",
+  "title": "Haloalkanes and haloarenes: SN1, SN2 and beyond",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "substitution",
+     "title": "Substitution and elimination",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "SN2: one step, nucleophile attacks from the back, inversion of configuration (Walden inversion); rate = k[RX][Nu]; reactivity CH₃X > 1° > 2° > 3° (crowding).",
+        "SN1: two steps through a carbocation; rate = k[RX]; racemisation; reactivity 3° > 2° > 1°; favoured by polar protic solvents.",
+        "Reactivity of halides: R–I > R–Br > R–Cl > R–F (weakest bond leaves best).",
+        "Elimination with alcoholic KOH gives alkenes; Saytzeff's rule: the more substituted alkene is the main product.",
+        "KCN gives nitriles (C attacks); AgCN gives isocyanides (N attacks): CN⁻ is ambident. KNO₂ gives nitrites; AgNO₂ gives nitroalkanes.",
+        "Haloarenes are much less reactive to nucleophiles (partial double bond by resonance, sp² carbon); –NO₂ groups at ortho/para make substitution easier.",
+        "Grignard reagent: RMgX in dry ether.",
+        "Finkelstein reaction: R–Cl + NaI (acetone) → R–I. Swarts reaction: makes alkyl fluorides with AgF or Hg₂F₂. Sandmeyer: diazonium salt + CuCl → aryl chloride.",
+        "Uses and problems: chloroform (oxidises to poisonous phosgene; stored in dark bottles), CCl₄, freons (ozone depletion), DDT (non-biodegradable)."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Expecting SN2 to be fastest for tertiary halides.",
+       "fix": "Crowding blocks back attack; tertiary halides prefer SN1."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "SN2 stereochemistry",
+     "back": "inversion"
+    },
+    {
+     "front": "SN1 stereochemistry",
+     "back": "racemisation"
+    },
+    {
+     "front": "SN2 reactivity",
+     "back": "CH₃X > 1° > 2° > 3°"
+    },
+    {
+     "front": "SN1 reactivity",
+     "back": "3° > 2° > 1°"
+    },
+    {
+     "front": "Saytzeff's rule",
+     "back": "more substituted alkene is major"
+    },
+    {
+     "front": "KCN / AgCN product",
+     "back": "nitrile / isocyanide"
+    },
+    {
+     "front": "Finkelstein reaction",
+     "back": "R–Cl + NaI in acetone → R–I"
+    },
+    {
+     "front": "Swarts reaction",
+     "back": "makes alkyl fluorides"
+    },
+    {
+     "front": "Chloroform in light and air forms",
+     "back": "phosgene"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "hal-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An optically active alkyl halide reacting by SN2 gives a product with",
+   "options": [
+    {
+     "id": "A",
+     "text": "inversion of configuration"
+    },
+    {
+     "id": "B",
+     "text": "racemisation",
+     "whyWrong": "Racemisation is typical of SN1.",
+     "misconception": "CHE.ORG.M.SN"
+    },
+    {
+     "id": "C",
+     "text": "retention of configuration",
+     "whyWrong": "Back-side attack inverts the centre.",
+     "misconception": "CHE.ORG.M.SN"
+    },
+    {
+     "id": "D",
+     "text": "no optical activity in any case",
+     "whyWrong": "SN2 gives a single inverted product.",
+     "misconception": "CHE.ORG.M.SN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The nucleophile attacks from the opposite side."
+   ],
+   "solution": "Back-side attack causes Walden inversion.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.HALO"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hal-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The alkyl halide that reacts fastest by SN1 is",
+   "options": [
+    {
+     "id": "A",
+     "text": "(CH₃)₃CBr"
+    },
+    {
+     "id": "B",
+     "text": "CH₃Br",
+     "whyWrong": "Methyl cations are very unstable.",
+     "misconception": "CHE.ORG.M.SN"
+    },
+    {
+     "id": "C",
+     "text": "CH₃CH₂Br",
+     "whyWrong": "Primary carbocations are unstable.",
+     "misconception": "CHE.ORG.M.SN"
+    },
+    {
+     "id": "D",
+     "text": "(CH₃)₂CHBr",
+     "whyWrong": "Secondary is slower than tertiary.",
+     "misconception": "CHE.ORG.M.SN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "SN1 needs a stable carbocation."
+   ],
+   "solution": "The tertiary carbocation is most stable, so tert-butyl bromide reacts fastest.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.HALO"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hal-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The fastest SN2 reaction with OH⁻ is shown by",
+   "options": [
+    {
+     "id": "A",
+     "text": "CH₃Br"
+    },
+    {
+     "id": "B",
+     "text": "(CH₃)₃CBr",
+     "whyWrong": "Tertiary halides are too crowded for back attack.",
+     "misconception": "CHE.ORG.M.SN"
+    },
+    {
+     "id": "C",
+     "text": "(CH₃)₂CHBr",
+     "whyWrong": "Secondary is slower than primary.",
+     "misconception": "CHE.ORG.M.SN"
+    },
+    {
+     "id": "D",
+     "text": "CH₃CH₂Br",
+     "whyWrong": "Primary is slower than methyl.",
+     "misconception": "CHE.ORG.M.SN"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Least crowded carbon."
+   ],
+   "solution": "Methyl halides have the least steric hindrance.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.HALO"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hal-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Ethyl bromide reacts with AgCN to give mainly",
+   "options": [
+    {
+     "id": "A",
+     "text": "ethyl isocyanide"
+    },
+    {
+     "id": "B",
+     "text": "ethyl cyanide",
+     "whyWrong": "KCN gives the nitrile; AgCN bonds through N."
+    },
+    {
+     "id": "C",
+     "text": "ethanol",
+     "whyWrong": "No hydroxide is present."
+    },
+    {
+     "id": "D",
+     "text": "ethene",
+     "whyWrong": "That needs alcoholic KOH."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Silver cyanide is covalent; nitrogen attacks."
+   ],
+   "solution": "AgCN gives isocyanides (R–NC); KCN gives cyanides (R–CN).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.HALO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hal-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Chlorobenzene is much less reactive than chloroethane towards nucleophilic substitution because",
+   "options": [
+    {
+     "id": "A",
+     "text": "the C–Cl bond in chlorobenzene has partial double-bond character due to resonance"
+    },
+    {
+     "id": "B",
+     "text": "chlorobenzene has no chlorine–carbon bond",
+     "whyWrong": "It does."
+    },
+    {
+     "id": "C",
+     "text": "chlorine is more electronegative in chlorobenzene",
+     "whyWrong": "Electronegativity is the same."
+    },
+    {
+     "id": "D",
+     "text": "chloroethane is aromatic",
+     "whyWrong": "Chloroethane is not aromatic."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The lone pair of Cl joins the ring."
+   ],
+   "solution": "Resonance and the sp² carbon make the C–Cl bond shorter and stronger.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.HALO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hal-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "2-Bromobutane heated with alcoholic KOH gives mainly",
+   "options": [
+    {
+     "id": "A",
+     "text": "but-2-ene"
+    },
+    {
+     "id": "B",
+     "text": "but-1-ene",
+     "whyWrong": "That is the less substituted, minor alkene."
+    },
+    {
+     "id": "C",
+     "text": "butan-2-ol",
+     "whyWrong": "Alcoholic KOH favours elimination."
+    },
+    {
+     "id": "D",
+     "text": "butane",
+     "whyWrong": "No hydrogen is added."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Saytzeff's rule."
+   ],
+   "solution": "The more substituted alkene, but-2-ene, is the main product.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.ORG.HALO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hal-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The reaction R–Cl + NaI → R–I + NaCl in dry acetone is the",
+   "options": [
+    {
+     "id": "A",
+     "text": "Finkelstein reaction"
+    },
+    {
+     "id": "B",
+     "text": "Swarts reaction",
+     "whyWrong": "Swarts makes alkyl fluorides."
+    },
+    {
+     "id": "C",
+     "text": "Wurtz reaction",
+     "whyWrong": "Wurtz joins alkyl groups."
+    },
+    {
+     "id": "D",
+     "text": "Sandmeyer reaction",
+     "whyWrong": "Sandmeyer uses diazonium salts."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Halide exchange driven by NaCl precipitating."
+   ],
+   "solution": "Finkelstein reaction.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.ORG.HALO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "hal-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Chloroform is stored in closed dark bottles filled to the top because in light and air it forms",
+   "options": [
+    {
+     "id": "A",
+     "text": "poisonous phosgene"
+    },
+    {
+     "id": "B",
+     "text": "carbon tetrachloride",
+     "whyWrong": "The dangerous product is phosgene."
+    },
+    {
+     "id": "C",
+     "text": "chlorine gas only",
+     "whyWrong": "The main danger is phosgene (COCl₂)."
+    },
+    {
+     "id": "D",
+     "text": "methane",
+     "whyWrong": "It is oxidised, not reduced."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Carbonyl chloride."
+   ],
+   "solution": "2CHCl₃ + O₂ → 2COCl₂ + 2HCl in light.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.HALO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

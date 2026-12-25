@@ -1,0 +1,555 @@
+{
+ "lesson": {
+  "id": "learn-che-equilibrium",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.EQUILIBRIUM",
+  "title": "Equilibrium: chemical and ionic, from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "A tug of war that stops moving",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "At equilibrium the forward and backward reactions still run, at the same rate, so nothing seems to change. K tells you where the balance lies; Le Chatelier's principle tells you which way it moves when you disturb it. Ionic equilibrium is the same idea applied to acids, bases and salts, measured with pH."
+      }
+     ]
+    },
+    {
+     "id": "chemical",
+     "title": "Chemical equilibrium",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "K_p = K_c (RT)^{\\Delta n_g},\\qquad \\Delta G^\\circ = -2.303\\,RT\\log K",
+       "plain": "Kp and Kc; K and Gibbs energy"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Kc uses concentrations of products over reactants, each raised to its coefficient; pure solids and liquids are left out.",
+        "If the reaction is reversed, K becomes 1/K; if multiplied by n, K becomes Kⁿ.",
+        "Q < K: the reaction moves forward; Q > K: backward.",
+        "Le Chatelier: adding a reactant shifts forward; raising pressure favours fewer gas moles; raising temperature favours the endothermic side.",
+        "Only temperature changes the value of K; a catalyst speeds up both directions equally.",
+        "Haber process (N₂ + 3H₂ ⇌ 2NH₃, exothermic): high pressure, moderate temperature (about 700 K) and an iron catalyst."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Thinking a catalyst increases the yield.",
+       "fix": "It only helps reach equilibrium faster; the position is unchanged."
+      }
+     ]
+    },
+    {
+     "id": "ionic",
+     "title": "Ionic equilibrium",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\text{pH} = -\\log[\\text{H}^+],\\qquad \\text{pH} + \\text{pOH} = 14,\\qquad \\text{pH} = \\text{p}K_a + \\log\\dfrac{[\\text{salt}]}{[\\text{acid}]}",
+       "plain": "pH and the Henderson equation for a buffer"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Kw = 1.0 × 10⁻¹⁴ at 298 K and it rises with temperature.",
+        "Strong acids and bases ionise fully; weak ones partly: α = √(Ka/C).",
+        "Buffers resist pH change: weak acid + its salt (CH₃COOH + CH₃COONa), weak base + its salt (NH₄OH + NH₄Cl).",
+        "Salt of a strong acid and weak base is acidic (NH₄Cl); of a weak acid and strong base is basic (CH₃COONa).",
+        "Solubility product: for AB, Ksp = s²; for AB₂, Ksp = 4s³. A precipitate forms when the ionic product exceeds Ksp.",
+        "Common ion effect lowers solubility."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "pH of a base",
+       "problem": "Find the pH of 0.01 M NaOH at 298 K.",
+       "steps": [
+        "[OH⁻] = 10⁻² M, so pOH = 2.",
+        "pH = 14 − 2."
+       ],
+       "answer": "12"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing pH = 2 for 0.01 M NaOH.",
+       "fix": "That is the pOH; subtract from 14."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Kp and Kc",
+     "back": "Kp = Kc(RT)^Δn"
+    },
+    {
+     "front": "Reversing a reaction",
+     "back": "K becomes 1/K"
+    },
+    {
+     "front": "Only factor that changes K",
+     "back": "temperature"
+    },
+    {
+     "front": "Catalyst effect on equilibrium",
+     "back": "none on the position"
+    },
+    {
+     "front": "Kw at 298 K",
+     "back": "1.0 × 10⁻¹⁴"
+    },
+    {
+     "front": "Henderson equation",
+     "back": "pH = pKa + log([salt]/[acid])"
+    },
+    {
+     "front": "Ksp of AB₂",
+     "back": "4s³"
+    },
+    {
+     "front": "NH₄Cl solution is",
+     "back": "acidic"
+    },
+    {
+     "front": "CH₃COONa solution is",
+     "back": "basic"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "eq-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "For N₂(g) + 3H₂(g) ⇌ 2NH₃(g) (exothermic), the yield of ammonia is increased by",
+   "options": [
+    {
+     "id": "A",
+     "text": "raising the pressure"
+    },
+    {
+     "id": "B",
+     "text": "raising the temperature",
+     "whyWrong": "Heat favours the endothermic backward reaction.",
+     "misconception": "CHE.EQ.M.LECHATELIER"
+    },
+    {
+     "id": "C",
+     "text": "adding a catalyst",
+     "whyWrong": "A catalyst does not shift the equilibrium.",
+     "misconception": "CHE.EQ.M.LECHATELIER"
+    },
+    {
+     "id": "D",
+     "text": "removing N₂",
+     "whyWrong": "Removing a reactant shifts the reaction backwards.",
+     "misconception": "CHE.EQ.M.LECHATELIER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "4 gas moles become 2."
+   ],
+   "solution": "Higher pressure favours the side with fewer gas moles: ammonia.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.EQ.CHEMICAL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eq-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The value of the equilibrium constant of a reaction changes with",
+   "options": [
+    {
+     "id": "A",
+     "text": "temperature only"
+    },
+    {
+     "id": "B",
+     "text": "pressure",
+     "whyWrong": "Pressure shifts the position, not the value of K.",
+     "misconception": "CHE.EQ.M.LECHATELIER"
+    },
+    {
+     "id": "C",
+     "text": "concentration of reactants",
+     "whyWrong": "Concentration changes Q, not K.",
+     "misconception": "CHE.EQ.M.LECHATELIER"
+    },
+    {
+     "id": "D",
+     "text": "a catalyst",
+     "whyWrong": "A catalyst does not change K.",
+     "misconception": "CHE.EQ.M.LECHATELIER"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Only one factor changes K itself."
+   ],
+   "solution": "K depends only on temperature.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.EQ.CHEMICAL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eq-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "For 2SO₂(g) + O₂(g) ⇌ 2SO₃(g), Kp and Kc are related by",
+   "options": [
+    {
+     "id": "A",
+     "text": "Kp = Kc(RT)⁻¹"
+    },
+    {
+     "id": "B",
+     "text": "Kp = Kc(RT)",
+     "whyWrong": "Δn_g = 2 − 3 = −1."
+    },
+    {
+     "id": "C",
+     "text": "Kp = Kc",
+     "whyWrong": "Δn_g is not zero."
+    },
+    {
+     "id": "D",
+     "text": "Kp = Kc(RT)³",
+     "whyWrong": "Δn_g is products minus reactants."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Δn_g = 2 − 3."
+   ],
+   "solution": "Kp = Kc(RT)^−1.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.EQ.CHEMICAL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eq-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The pH of 0.01 M NaOH at 298 K is",
+   "options": [
+    {
+     "id": "A",
+     "text": "12"
+    },
+    {
+     "id": "B",
+     "text": "2",
+     "whyWrong": "2 is the pOH.",
+     "misconception": "CHE.EQ.M.PH"
+    },
+    {
+     "id": "C",
+     "text": "7",
+     "whyWrong": "A base has pH above 7.",
+     "misconception": "CHE.EQ.M.PH"
+    },
+    {
+     "id": "D",
+     "text": "10",
+     "whyWrong": "[OH⁻] = 10⁻², so pOH = 2 and pH = 12.",
+     "misconception": "CHE.EQ.M.PH"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Find pOH first."
+   ],
+   "solution": "pOH = 2, pH = 14 − 2 = 12.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.EQ.IONIC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eq-005",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "Find the pH of 0.00001 M HCl at 298 K (ignore the water's own H⁺).",
+   "answerKey": {
+    "value": "5",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "A strong acid ionises fully."
+   ],
+   "solution": "[H⁺] = 10⁻⁵, pH = 5.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.EQ.IONIC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eq-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An aqueous solution of ammonium chloride is",
+   "options": [
+    {
+     "id": "A",
+     "text": "acidic"
+    },
+    {
+     "id": "B",
+     "text": "basic",
+     "whyWrong": "NH₄⁺ hydrolyses to give H⁺; it is the salt of a weak base and a strong acid.",
+     "misconception": "CHE.EQ.M.PH"
+    },
+    {
+     "id": "C",
+     "text": "neutral",
+     "whyWrong": "Salts of a strong acid and weak base are acidic.",
+     "misconception": "CHE.EQ.M.PH"
+    },
+    {
+     "id": "D",
+     "text": "neutral only when hot",
+     "whyWrong": "It is acidic.",
+     "misconception": "CHE.EQ.M.PH"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Strong acid HCl + weak base NH₃."
+   ],
+   "solution": "NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺: the solution is acidic.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.EQ.IONIC"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eq-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The solubility product of a salt AB₂ with solubility s (mol/L) is",
+   "options": [
+    {
+     "id": "A",
+     "text": "4s³"
+    },
+    {
+     "id": "B",
+     "text": "s²",
+     "whyWrong": "That is for AB."
+    },
+    {
+     "id": "C",
+     "text": "2s²",
+     "whyWrong": "[B⁻] = 2s and it is squared."
+    },
+    {
+     "id": "D",
+     "text": "s³",
+     "whyWrong": "Remember (2s)² = 4s²."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "AB₂ → A²⁺ + 2B⁻."
+   ],
+   "solution": "Ksp = s(2s)² = 4s³.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.EQ.IONIC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eq-008",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A buffer contains acetic acid and sodium acetate in equal concentrations. If pKa = 4.76, find the pH.",
+   "answerKey": {
+    "value": "4.76",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "pH = pKa + log([salt]/[acid])."
+   ],
+   "solution": "log 1 = 0, so pH = pKa = 4.76.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.EQ.IONIC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eq-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Adding sodium chloride to a saturated solution of silver chloride",
+   "options": [
+    {
+     "id": "A",
+     "text": "lowers the solubility of AgCl"
+    },
+    {
+     "id": "B",
+     "text": "raises the solubility of AgCl",
+     "whyWrong": "The common Cl⁻ ion pushes AgCl out of solution."
+    },
+    {
+     "id": "C",
+     "text": "does not affect AgCl",
+     "whyWrong": "The common ion effect applies."
+    },
+    {
+     "id": "D",
+     "text": "changes the Ksp of AgCl",
+     "whyWrong": "Ksp depends only on temperature."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The common ion effect."
+   ],
+   "solution": "Extra Cl⁻ shifts AgCl ⇌ Ag⁺ + Cl⁻ backwards, so less AgCl dissolves.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.EQ.IONIC"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "eq-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "If the reaction quotient Q is less than K, the reaction will",
+   "options": [
+    {
+     "id": "A",
+     "text": "proceed in the forward direction"
+    },
+    {
+     "id": "B",
+     "text": "proceed backwards",
+     "whyWrong": "That happens when Q > K."
+    },
+    {
+     "id": "C",
+     "text": "stay as it is",
+     "whyWrong": "It is not at equilibrium."
+    },
+    {
+     "id": "D",
+     "text": "stop completely",
+     "whyWrong": "Reactions do not stop; they move towards equilibrium."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "There are too few products."
+   ],
+   "solution": "Q < K means the products are below their equilibrium amount, so the reaction moves forward.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.EQ.CHEMICAL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

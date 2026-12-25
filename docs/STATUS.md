@@ -2,6 +2,15 @@
 
 **Tests on the final build of update 11 (fresh databases):** backend 267/267; browser 52/52; web typecheck; API contract 351/351; design tokens and generated content up to date. (Update 8 also ran: mobile equation parser 3/3, mobile typecheck, Android and iOS bundles; the phone app is not redesigned yet, so these were not re-run.) **Not run:** any phone, real AI, real email, ClamAV or OCR, screen readers. NEETIITPro is still **not ready to launch** for the reasons under "What only people, accounts or devices can do now".
 
+## Learning engine, part 5 (27 Dec): all NEET chemistry units
+- All 20 NEET chemistry units (physical, inorganic, organic, practical) now have a from-scratch lesson with flashcards and a question bank: 168 questions; every number in physical chemistry answers is recomputed by the build.
+- Total now: 73 concept builders and 928 checked questions across physics, chemistry and biology; Find my gaps lists physics, then chemistry, then biology.
+- AI-drafted (teacher review pending), like the physics and biology content.
+- **Guide me** (practice): a step-by-step walk through any question that works without an AI provider: what the question tests (with the lesson section), the key idea and formula, the question's hints, and the traps it is built to catch, one step at a time; the solution appears only after an answer. Guide hints count as hints used. Not available inside a running test.
+- Also fixed a timing race in a test (the scheduled attempt sweeper could finish an attempt before the test's own sweep call).
+- Tests (fresh databases): backend 277/277 (AI evaluation gates pass over all 928 questions), browser 56/56, web typecheck, contract 359/359. Not tested: phone app, Windows, real AI.
+- **Guardrail fix:** short formula answers with subscripts (such as O₂⁺) were not treated as answer text by the AI guardrail, so a hint could quote them; found by the evaluation gate on the new chemistry bank and fixed in the guardrail (unit test added).
+
 ## Learning engine, parts 2 and 3 (27 Dec): all of NEET physics and biology
 - **Physics, complete:** every NEET physics unit (21 including Maths for Physics) has a from-scratch concept builder and a bank whose numbers are recomputed by the build: 391 questions.
 - **Biology, complete:** all 32 NCERT chapters have an NCERT-line revision lesson (with flashcards) and a question bank: 369 questions. Before this, each biology chapter had only one question.

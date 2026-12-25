@@ -1,0 +1,92 @@
+# Hydrocarbons, built from scratch.
+
+=== LEARN learn-che-hydrocarbons | CHE.U.HYDROCARBONS | Hydrocarbons: alkanes to arenes | CHEMISTRY
+## reactions | Reactions and rules | quick,standard,deep
+list: Alkanes: preparation by Wurtz reaction (2RX + 2Na → R–R), decarboxylation (sodalime), Kolbe's electrolysis; free radical halogenation; conformations of ethane (staggered more stable than eclipsed). ;; Alkenes: addition of HX follows Markovnikov's rule (H to the carbon with more H). With HBr and a peroxide, addition is anti-Markovnikov (Kharasch effect, free radical); HCl and HI do not show it. Ozonolysis splits C=C into carbonyls; cold dilute KMnO₄ (Baeyer's reagent) gives diols and loses its pink colour (test for unsaturation). ;; Alkynes: terminal alkynes are acidic (sp carbon) and react with Na or ammoniacal AgNO₃; ethyne with water (Hg²⁺, H₂SO₄) gives ethanal; ethyne passed through a red-hot iron tube gives benzene. ;; Lindlar's catalyst (Pd/BaSO₄ poisoned) reduces alkynes to cis-alkenes; Na in liquid NH₃ gives trans. ;; Benzene: aromatic (Hückel's rule, 4n + 2 π electrons); undergoes electrophilic substitution (nitration with HNO₃ + H₂SO₄ giving NO₂⁺, halogenation with FeCl₃, Friedel–Crafts alkylation and acylation with AlCl₃). ;; Directing groups: –OH, –NH₂, –CH₃, halogens are ortho/para directors (halogens deactivate); –NO₂, –CHO, –COOH, –CN are meta directors and deactivate.
+example: Markovnikov addition :: What is the main product of propene + HBr (no peroxide)? :: H goes to the CH₂ end, Br to the middle carbon. :: 2-bromopropane
+mistake: Expecting anti-Markovnikov addition with HCl and peroxide. :: The peroxide effect works only with HBr.
+
+card: Wurtz reaction :: 2RX + 2Na → R–R
+card: Markovnikov's rule :: H adds to the carbon with more H
+card: Peroxide effect works only with :: HBr
+card: Baeyer's reagent :: cold dilute alkaline KMnO₄ (test for C=C)
+card: Lindlar's catalyst gives :: cis-alkenes
+card: Na in liquid NH₃ gives :: trans-alkenes
+card: Hückel's rule :: 4n + 2 π electrons
+card: Electrophile in nitration :: NO₂⁺
+card: Meta directors :: –NO₂, –CHO, –COOH, –CN
+card: Ortho/para directors :: –OH, –NH₂, –CH₃, halogens
+
+=== BANK CHE.U.HYDROCARBONS | learn-che-hydrocarbons
+
+--- Q hc-001 | SINGLE | d2 | 40s | APPLY | skills: CHE.ORG.HC | diag
+stem: The main product of the addition of HBr to propene, in the absence of peroxide, is
+*A: 2-bromopropane
+B: 1-bromopropane :: That is the anti-Markovnikov product, formed with peroxide. :: CHE.ORG.M.MARKOVNIKOV
+C: 1,2-dibromopropane :: That forms with Br₂, not HBr. :: CHE.ORG.M.MARKOVNIKOV
+D: propane :: That would need hydrogenation. :: CHE.ORG.M.MARKOVNIKOV
+hint: The more stable carbocation forms.
+solution: H adds to C-1, giving a secondary carbocation at C-2, which takes Br⁻.
+
+--- Q hc-002 | SINGLE | d2 | 40s | APPLY | skills: CHE.ORG.HC | diag
+stem: Propene reacts with HBr in the presence of benzoyl peroxide to give mainly
+*A: 1-bromopropane
+B: 2-bromopropane :: Peroxide reverses the orientation with HBr. :: CHE.ORG.M.MARKOVNIKOV
+C: 2,2-dibromopropane :: Only one HBr adds. :: CHE.ORG.M.MARKOVNIKOV
+D: propan-2-ol :: No water is involved. :: CHE.ORG.M.MARKOVNIKOV
+hint: Kharasch effect.
+solution: Free radical addition gives the anti-Markovnikov product, 1-bromopropane.
+
+--- Q hc-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.HC | diag
+stem: The peroxide (anti-Markovnikov) effect is shown by
+*A: HBr only
+B: HCl, HBr and HI :: HCl and HI do not show it. :: CHE.ORG.M.MARKOVNIKOV
+C: HCl only :: The H–Cl bond is too strong for the free-radical path. :: CHE.ORG.M.MARKOVNIKOV
+D: HI only :: The iodine radical combines with itself instead. :: CHE.ORG.M.MARKOVNIKOV
+hint: One hydrogen halide.
+solution: Only HBr gives the free-radical anti-Markovnikov addition.
+
+--- Q hc-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.HC
+stem: An alkyne is reduced with Lindlar's catalyst. The product is
+*A: a cis-alkene
+B: a trans-alkene :: Na in liquid NH₃ gives trans.
+C: an alkane :: Lindlar's catalyst is poisoned so it stops at the alkene.
+D: a diol :: Diols form from alkenes with KMnO₄.
+hint: Poisoned palladium adds H₂ to one face.
+solution: Syn addition of H₂ gives the cis-alkene.
+
+--- Q hc-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.HC
+stem: In the nitration of benzene, the electrophile is
+*A: the nitronium ion, NO₂⁺
+B: the nitrite ion, NO₂⁻ :: NO₂⁻ is electron-rich.
+C: HNO₃ itself :: HNO₃ is protonated by H₂SO₄ to form NO₂⁺.
+D: H⁺ :: H⁺ helps form the electrophile but is not it.
+hint: Formed from HNO₃ and H₂SO₄.
+solution: Sulphuric acid protonates nitric acid, releasing NO₂⁺.
+
+--- Q hc-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.HC
+stem: A meta-directing group in electrophilic substitution of benzene is
+*A: –NO₂
+B: –OH :: –OH is ortho/para directing.
+C: –CH₃ :: –CH₃ is ortho/para directing.
+D: –Cl :: Halogens are ortho/para directing (though deactivating).
+hint: A strongly electron-withdrawing group.
+solution: –NO₂ withdraws electrons and directs to the meta position.
+
+--- Q hc-007 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.ORG.HC
+stem: The Wurtz reaction makes alkanes by treating alkyl halides with
+*A: sodium in dry ether
+B: zinc and dilute HCl :: That reduces alkyl halides.
+C: alcoholic KOH :: That causes elimination to alkenes.
+D: aqueous KOH :: That substitutes to alcohols.
+hint: Two alkyl groups join.
+solution: 2RX + 2Na → R–R + 2NaX in dry ether.
+
+--- Q hc-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.HC
+stem: Ethyne is more acidic than ethene because
+*A: its sp-hybridised carbon has more s character and holds electrons more tightly
+B: it has more hydrogen atoms :: It has fewer.
+C: its carbon is sp³ hybridised :: Ethyne's carbon is sp.
+D: it is aromatic :: Ethyne is not aromatic.
+hint: 50% s character.
+solution: Higher s character makes the sp carbon more electronegative, so the C–H proton is more acidic.

@@ -1,0 +1,565 @@
+{
+ "lesson": {
+  "id": "learn-che-electrochem",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.REDOX_ELECTRO",
+  "title": "Redox and electrochemistry from scratch",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Electrons on the move",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Oxidation is loss of electrons (oxidation number rises); reduction is gain (oxidation number falls). A galvanic cell lets this electron transfer happen through a wire, giving electricity; electrolysis uses electricity to force a reaction. \"An Ox, Red Cat\": oxidation at the anode, reduction at the cathode."
+      }
+     ]
+    },
+    {
+     "id": "redox",
+     "title": "Oxidation numbers",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Oxidation number of an element is 0; of a monatomic ion, its charge.",
+        "O is −2 (−1 in peroxides such as H₂O₂, +2 in OF₂).",
+        "H is +1 (−1 in metal hydrides such as NaH).",
+        "The sum equals the charge on the molecule or ion.",
+        "Disproportionation: one element is both oxidised and reduced (2H₂O₂ → 2H₂O + O₂)."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Oxidation number",
+       "problem": "Find the oxidation number of Cr in K₂Cr₂O₇.",
+       "steps": [
+        "2(+1) + 2x + 7(−2) = 0.",
+        "2x = 12."
+       ],
+       "answer": "+6"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Taking O as −2 in H₂O₂.",
+       "fix": "In peroxides O is −1."
+      }
+     ]
+    },
+    {
+     "id": "cells",
+     "title": "Cells, Nernst, conductance, electrolysis",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}},\\qquad \\Delta G^\\circ = -nFE^\\circ,\\qquad E = E^\\circ - \\dfrac{0.0591}{n}\\log Q",
+       "plain": "cell EMF, Gibbs energy, Nernst equation at 298 K"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Daniell cell: Zn | Zn²⁺ || Cu²⁺ | Cu, E° = 1.10 V.",
+        "A more negative reduction potential means a stronger reducing agent (Li is the strongest).",
+        "Molar conductivity rises on dilution; for strong electrolytes Λm = Λ°m − A√c; Kohlrausch's law gives Λ° from ionic contributions.",
+        "Faraday's first law: m = ZIt; 1 F = 96,487 C (about 96,500 C) per mole of electrons.",
+        "Lead storage battery is secondary (rechargeable); dry cell is primary. Fuel cells (H₂–O₂) convert fuel energy directly. Rusting is electrochemical; zinc coating (galvanising) protects iron."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Daniell cell",
+       "problem": "E°(Cu²⁺/Cu) = +0.34 V and E°(Zn²⁺/Zn) = −0.76 V. Find E°cell.",
+       "steps": [
+        "Cathode Cu, anode Zn.",
+        "0.34 − (−0.76)."
+       ],
+       "answer": "1.10 V"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Adding the two potentials as written (0.34 + (−0.76)).",
+       "fix": "Subtract the anode's reduction potential from the cathode's."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Oxidation happens at",
+     "back": "the anode"
+    },
+    {
+     "front": "O in peroxides",
+     "back": "−1"
+    },
+    {
+     "front": "H in metal hydrides",
+     "back": "−1"
+    },
+    {
+     "front": "Cr in K₂Cr₂O₇",
+     "back": "+6"
+    },
+    {
+     "front": "E°cell",
+     "back": "E°cathode − E°anode"
+    },
+    {
+     "front": "Spontaneous cell",
+     "back": "E°cell > 0, ΔG° < 0"
+    },
+    {
+     "front": "ΔG°",
+     "back": "−nFE°"
+    },
+    {
+     "front": "1 faraday",
+     "back": "about 96,500 C per mole of electrons"
+    },
+    {
+     "front": "Daniell cell E°",
+     "back": "1.10 V"
+    },
+    {
+     "front": "Strongest reducing agent",
+     "back": "lithium"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "ec-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The oxidation number of Cr in K₂Cr₂O₇ is",
+   "options": [
+    {
+     "id": "A",
+     "text": "+6"
+    },
+    {
+     "id": "B",
+     "text": "+7",
+     "whyWrong": "Solve 2 + 2x − 14 = 0.",
+     "misconception": "CHE.RE.M.OXNUM"
+    },
+    {
+     "id": "C",
+     "text": "+12",
+     "whyWrong": "That is for two Cr atoms together.",
+     "misconception": "CHE.RE.M.OXNUM"
+    },
+    {
+     "id": "D",
+     "text": "+3",
+     "whyWrong": "+3 is Cr in Cr³⁺, after reduction.",
+     "misconception": "CHE.RE.M.OXNUM"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The sum must be zero."
+   ],
+   "solution": "2(+1) + 2x + 7(−2) = 0, so x = +6.",
+   "difficulty": 1,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.RE.REDOX"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ec-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The oxidation number of oxygen in H₂O₂ is",
+   "options": [
+    {
+     "id": "A",
+     "text": "−1"
+    },
+    {
+     "id": "B",
+     "text": "−2",
+     "whyWrong": "In peroxides O is −1.",
+     "misconception": "CHE.RE.M.OXNUM"
+    },
+    {
+     "id": "C",
+     "text": "+1",
+     "whyWrong": "Hydrogen is +1; oxygen is −1.",
+     "misconception": "CHE.RE.M.OXNUM"
+    },
+    {
+     "id": "D",
+     "text": "0",
+     "whyWrong": "Only elemental oxygen is 0.",
+     "misconception": "CHE.RE.M.OXNUM"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "2(+1) + 2x = 0."
+   ],
+   "solution": "x = −1.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.RE.REDOX"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ec-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the reaction 2H₂O₂ → 2H₂O + O₂, hydrogen peroxide undergoes",
+   "options": [
+    {
+     "id": "A",
+     "text": "disproportionation"
+    },
+    {
+     "id": "B",
+     "text": "only oxidation",
+     "whyWrong": "Some oxygen goes from −1 to −2 (reduction) too.",
+     "misconception": "CHE.RE.M.OXNUM"
+    },
+    {
+     "id": "C",
+     "text": "only reduction",
+     "whyWrong": "Some oxygen goes from −1 to 0 (oxidation) too.",
+     "misconception": "CHE.RE.M.OXNUM"
+    },
+    {
+     "id": "D",
+     "text": "no redox change",
+     "whyWrong": "Oxidation numbers change.",
+     "misconception": "CHE.RE.M.OXNUM"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Follow oxygen's oxidation number."
+   ],
+   "solution": "O goes from −1 to 0 and to −2: the same element is oxidised and reduced.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.RE.REDOX"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ec-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Given E°(Cu²⁺/Cu) = +0.34 V and E°(Zn²⁺/Zn) = −0.76 V, the standard EMF of the Daniell cell is",
+   "options": [
+    {
+     "id": "A",
+     "text": "1.10 V"
+    },
+    {
+     "id": "B",
+     "text": "−0.42 V",
+     "whyWrong": "That adds the two values; subtract the anode's from the cathode's.",
+     "misconception": "CHE.RE.M.ANODE"
+    },
+    {
+     "id": "C",
+     "text": "0.42 V",
+     "whyWrong": "E°cell = 0.34 − (−0.76).",
+     "misconception": "CHE.RE.M.ANODE"
+    },
+    {
+     "id": "D",
+     "text": "−1.10 V",
+     "whyWrong": "Cu is the cathode, so the EMF is positive.",
+     "misconception": "CHE.RE.M.ANODE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "E°cell = E°cathode − E°anode."
+   ],
+   "solution": "0.34 − (−0.76) = 1.10 V.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.RE.CELL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ec-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In an electrochemical cell, oxidation takes place at the",
+   "options": [
+    {
+     "id": "A",
+     "text": "anode"
+    },
+    {
+     "id": "B",
+     "text": "cathode",
+     "whyWrong": "Reduction happens at the cathode.",
+     "misconception": "CHE.RE.M.ANODE"
+    },
+    {
+     "id": "C",
+     "text": "salt bridge",
+     "whyWrong": "The salt bridge only completes the circuit.",
+     "misconception": "CHE.RE.M.ANODE"
+    },
+    {
+     "id": "D",
+     "text": "external wire",
+     "whyWrong": "Electrons flow through the wire; reactions happen at electrodes.",
+     "misconception": "CHE.RE.M.ANODE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "An Ox, Red Cat."
+   ],
+   "solution": "Oxidation at the anode, reduction at the cathode.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.RE.CELL"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ec-006",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "For a cell with n = 2 and E° = 1.10 V, find ΔG° in kJ/mol (F = 96500 C/mol). Give a negative number.",
+   "answerKey": {
+    "value": "-212.3",
+    "absTol": "0.5"
+   },
+   "hints": [
+    "ΔG° = −nFE°."
+   ],
+   "solution": "−2 × 96500 × 1.10 = −212,300 J = −212.3 kJ/mol.",
+   "difficulty": 3,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.RE.CELL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ec-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "On dilution, the molar conductivity of a strong electrolyte",
+   "options": [
+    {
+     "id": "A",
+     "text": "increases slightly"
+    },
+    {
+     "id": "B",
+     "text": "decreases",
+     "whyWrong": "Ions move more freely when diluted, so Λm rises."
+    },
+    {
+     "id": "C",
+     "text": "stays exactly the same",
+     "whyWrong": "Λm = Λ°m − A√c changes with c."
+    },
+    {
+     "id": "D",
+     "text": "falls to zero",
+     "whyWrong": "It rises towards Λ°m."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Interionic attraction falls."
+   ],
+   "solution": "Λm increases on dilution, approaching Λ°m at infinite dilution.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.RE.CELL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ec-008",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "How many faradays of charge are needed to deposit 2 mol of Al from Al³⁺?",
+   "answerKey": {
+    "value": "6",
+    "absTol": "0.01"
+   },
+   "hints": [
+    "Al³⁺ + 3e⁻ → Al."
+   ],
+   "solution": "Each Al needs 3 electrons: 2 × 3 = 6 F.",
+   "difficulty": 2,
+   "expectedTimeSec": 60,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.RE.CELL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ec-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The strongest reducing agent among the elements is",
+   "options": [
+    {
+     "id": "A",
+     "text": "lithium"
+    },
+    {
+     "id": "B",
+     "text": "fluorine",
+     "whyWrong": "Fluorine is the strongest oxidising agent."
+    },
+    {
+     "id": "C",
+     "text": "sodium",
+     "whyWrong": "Lithium has a more negative reduction potential."
+    },
+    {
+     "id": "D",
+     "text": "zinc",
+     "whyWrong": "Zinc is much weaker."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The most negative standard reduction potential."
+   ],
+   "solution": "Li has E° = −3.05 V, the most negative.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.RE.CELL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ec-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Coating iron with zinc protects it from rusting because zinc",
+   "options": [
+    {
+     "id": "A",
+     "text": "is oxidised in preference to iron"
+    },
+    {
+     "id": "B",
+     "text": "is less reactive than iron",
+     "whyWrong": "Zinc is more reactive; it acts as a sacrificial anode."
+    },
+    {
+     "id": "C",
+     "text": "absorbs all the oxygen from the air",
+     "whyWrong": "Zinc corrodes instead of iron."
+    },
+    {
+     "id": "D",
+     "text": "makes iron a stronger reducing agent",
+     "whyWrong": "Zinc is the one oxidised."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Galvanising and sacrificial protection."
+   ],
+   "solution": "Zinc has a more negative reduction potential, so it is oxidised first and protects the iron.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.RE.CELL"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

@@ -9,6 +9,7 @@ import { AltMethods, BookmarkButton, QuickNote } from "../components/StudyBits";
 import { QuestionText } from "../components/Cbt";
 import { Key, useI18n, tx } from "../i18n";
 import { MistakeReason } from "./Mistakes";
+import { GuideMe } from "../components/Guide";
 
 type PQ = ClientQuestion & { previousYear?: string | null };
 interface Feedback {
@@ -34,6 +35,7 @@ export function PracticePage() {
   const [answer, setAnswer] = useState<Answer>(null);
   const [confidence, setConfidence] = useState<string>("");
   const [hints, setHints] = useState<string[]>([]);
+  const [guideHints, setGuideHints] = useState(0);
   const [fb, setFb] = useState<Feedback | null>(null);
   const [error, setError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
@@ -45,7 +47,7 @@ export function PracticePage() {
   const eventId = useRef(uuid());
 
   const loadNext = async () => {
-    setError(undefined); setFb(null); setAnswer(null); setConfidence(""); setHints([]); setQ(undefined);
+    setError(undefined); setFb(null); setAnswer(null); setConfidence(""); setHints([]); setGuideHints(0); setQ(undefined);
     const p = new URLSearchParams();
     if (concept) p.set("concept", concept);
     if (subject) p.set("subject", subject);
@@ -79,7 +81,7 @@ export function PracticePage() {
     try {
       const r = await post<Feedback>("/practice/answer", {
         questionId: q.id, clientEventId: eventId.current, answer: skip ? null : answer, confidence: confidence || null,
-        hintsUsed: hints.length, timeMs: Date.now() - started.current,
+        hintsUsed: Math.max(hints.length, guideHints), timeMs: Date.now() - started.current,
       });
       setFb(r); seen.current.push(q.id);
     } catch (e) { setError(e); }
@@ -116,6 +118,7 @@ export function PracticePage() {
             feedback={fb ? { key: new Set(fb.optionFeedback.filter((o) => o.isCorrect).map((o) => o.id)), notes: Object.fromEntries(fb.optionFeedback.map((o) => [o.id, o.explanation])) } : undefined} />
 
           <ExplainButton key={"x" + q.id} questionId={q.id} />
+          <GuideMe key={"g" + q.id} questionId={q.id} answered={!!fb} onHint={setGuideHints} />
           <TutorPanel key={q.id} questionId={q.id} />
           {fb ? <ClarityAsk key={"c" + q.id} itemType="QUESTION" itemId={q.id} /> : null}
           {hints.length ? (

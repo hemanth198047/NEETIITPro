@@ -1,0 +1,90 @@
+# Haloalkanes and haloarenes, built from scratch.
+
+=== LEARN learn-che-haloalkanes | CHE.U.HALOGEN | Haloalkanes and haloarenes: SN1, SN2 and beyond | CHEMISTRY
+## substitution | Substitution and elimination | quick,standard,deep
+list: SN2: one step, nucleophile attacks from the back, inversion of configuration (Walden inversion); rate = k[RX][Nu]; reactivity CH₃X > 1° > 2° > 3° (crowding). ;; SN1: two steps through a carbocation; rate = k[RX]; racemisation; reactivity 3° > 2° > 1°; favoured by polar protic solvents. ;; Reactivity of halides: R–I > R–Br > R–Cl > R–F (weakest bond leaves best). ;; Elimination with alcoholic KOH gives alkenes; Saytzeff's rule: the more substituted alkene is the main product. ;; KCN gives nitriles (C attacks); AgCN gives isocyanides (N attacks): CN⁻ is ambident. KNO₂ gives nitrites; AgNO₂ gives nitroalkanes. ;; Haloarenes are much less reactive to nucleophiles (partial double bond by resonance, sp² carbon); –NO₂ groups at ortho/para make substitution easier. ;; Grignard reagent: RMgX in dry ether. ;; Finkelstein reaction: R–Cl + NaI (acetone) → R–I. Swarts reaction: makes alkyl fluorides with AgF or Hg₂F₂. Sandmeyer: diazonium salt + CuCl → aryl chloride. ;; Uses and problems: chloroform (oxidises to poisonous phosgene; stored in dark bottles), CCl₄, freons (ozone depletion), DDT (non-biodegradable).
+mistake: Expecting SN2 to be fastest for tertiary halides. :: Crowding blocks back attack; tertiary halides prefer SN1.
+
+card: SN2 stereochemistry :: inversion
+card: SN1 stereochemistry :: racemisation
+card: SN2 reactivity :: CH₃X > 1° > 2° > 3°
+card: SN1 reactivity :: 3° > 2° > 1°
+card: Saytzeff's rule :: more substituted alkene is major
+card: KCN / AgCN product :: nitrile / isocyanide
+card: Finkelstein reaction :: R–Cl + NaI in acetone → R–I
+card: Swarts reaction :: makes alkyl fluorides
+card: Chloroform in light and air forms :: phosgene
+
+=== BANK CHE.U.HALOGEN | learn-che-haloalkanes
+
+--- Q hal-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.HALO | diag
+stem: An optically active alkyl halide reacting by SN2 gives a product with
+*A: inversion of configuration
+B: racemisation :: Racemisation is typical of SN1. :: CHE.ORG.M.SN
+C: retention of configuration :: Back-side attack inverts the centre. :: CHE.ORG.M.SN
+D: no optical activity in any case :: SN2 gives a single inverted product. :: CHE.ORG.M.SN
+hint: The nucleophile attacks from the opposite side.
+solution: Back-side attack causes Walden inversion.
+
+--- Q hal-002 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.HALO | diag
+stem: The alkyl halide that reacts fastest by SN1 is
+*A: (CH₃)₃CBr
+B: CH₃Br :: Methyl cations are very unstable. :: CHE.ORG.M.SN
+C: CH₃CH₂Br :: Primary carbocations are unstable. :: CHE.ORG.M.SN
+D: (CH₃)₂CHBr :: Secondary is slower than tertiary. :: CHE.ORG.M.SN
+hint: SN1 needs a stable carbocation.
+solution: The tertiary carbocation is most stable, so tert-butyl bromide reacts fastest.
+
+--- Q hal-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.HALO | diag
+stem: The fastest SN2 reaction with OH⁻ is shown by
+*A: CH₃Br
+B: (CH₃)₃CBr :: Tertiary halides are too crowded for back attack. :: CHE.ORG.M.SN
+C: (CH₃)₂CHBr :: Secondary is slower than primary. :: CHE.ORG.M.SN
+D: CH₃CH₂Br :: Primary is slower than methyl. :: CHE.ORG.M.SN
+hint: Least crowded carbon.
+solution: Methyl halides have the least steric hindrance.
+
+--- Q hal-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.HALO
+stem: Ethyl bromide reacts with AgCN to give mainly
+*A: ethyl isocyanide
+B: ethyl cyanide :: KCN gives the nitrile; AgCN bonds through N.
+C: ethanol :: No hydroxide is present.
+D: ethene :: That needs alcoholic KOH.
+hint: Silver cyanide is covalent; nitrogen attacks.
+solution: AgCN gives isocyanides (R–NC); KCN gives cyanides (R–CN).
+
+--- Q hal-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.HALO
+stem: Chlorobenzene is much less reactive than chloroethane towards nucleophilic substitution because
+*A: the C–Cl bond in chlorobenzene has partial double-bond character due to resonance
+B: chlorobenzene has no chlorine–carbon bond :: It does.
+C: chlorine is more electronegative in chlorobenzene :: Electronegativity is the same.
+D: chloroethane is aromatic :: Chloroethane is not aromatic.
+hint: The lone pair of Cl joins the ring.
+solution: Resonance and the sp² carbon make the C–Cl bond shorter and stronger.
+
+--- Q hal-006 | SINGLE | d2 | 40s | APPLY | skills: CHE.ORG.HALO
+stem: 2-Bromobutane heated with alcoholic KOH gives mainly
+*A: but-2-ene
+B: but-1-ene :: That is the less substituted, minor alkene.
+C: butan-2-ol :: Alcoholic KOH favours elimination.
+D: butane :: No hydrogen is added.
+hint: Saytzeff's rule.
+solution: The more substituted alkene, but-2-ene, is the main product.
+
+--- Q hal-007 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.ORG.HALO
+stem: The reaction R–Cl + NaI → R–I + NaCl in dry acetone is the
+*A: Finkelstein reaction
+B: Swarts reaction :: Swarts makes alkyl fluorides.
+C: Wurtz reaction :: Wurtz joins alkyl groups.
+D: Sandmeyer reaction :: Sandmeyer uses diazonium salts.
+hint: Halide exchange driven by NaCl precipitating.
+solution: Finkelstein reaction.
+
+--- Q hal-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.HALO
+stem: Chloroform is stored in closed dark bottles filled to the top because in light and air it forms
+*A: poisonous phosgene
+B: carbon tetrachloride :: The dangerous product is phosgene.
+C: chlorine gas only :: The main danger is phosgene (COCl₂).
+D: methane :: It is oxidised, not reduced.
+hint: Carbonyl chloride.
+solution: 2CHCl₃ + O₂ → 2COCl₂ + 2HCl in light.

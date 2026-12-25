@@ -1,0 +1,91 @@
+# Biomolecules (chemistry), built from scratch.
+
+=== LEARN learn-che-biomolecules | CHE.U.BIOMOLECULES | Biomolecules: carbohydrates, proteins, vitamins, nucleic acids | CHEMISTRY
+## molecules | Key facts | quick,standard,deep
+list: Carbohydrates: monosaccharides (glucose, fructose), disaccharides (sucrose = glucose + fructose; maltose = 2 glucose; lactose = glucose + galactose), polysaccharides (starch, cellulose, glycogen). ;; Reducing sugars reduce Tollens' and Fehling's reagents: all monosaccharides, maltose, lactose. Sucrose is non-reducing (the C1 of glucose and C2 of fructose are both used in the glycosidic bond). ;; Glucose: open-chain structure shown by reactions with HI (n-hexane), NH₂OH (oxime), Br₂ water (gluconic acid), HNO₃ (saccharic acid); it does not give Schiff's test or react with NaHSO₃, supporting a cyclic structure. α and β forms are anomers. ;; Starch: amylose (15–20%, unbranched, α-1,4) and amylopectin (80–85%, branched). Cellulose: β-glucose units. ;; Proteins: α-amino acids joined by peptide bonds; essential amino acids cannot be made by the body; primary to quaternary structures; denaturation destroys secondary and tertiary structure (boiled egg, curdling of milk) but not the primary structure. ;; Vitamins: fat-soluble A, D, E, K; water-soluble B group and C (must be taken regularly; B₁₂ is stored in the liver). Deficiencies: A night blindness, B₁ beriberi, C scurvy, D rickets, E fragile RBCs, K slow clotting. ;; Nucleic acids: DNA has deoxyribose and thymine; RNA has ribose and uracil.
+mistake: Calling sucrose a reducing sugar. :: Both anomeric carbons are tied up in the glycosidic bond, so sucrose is non-reducing.
+
+card: Sucrose :: glucose + fructose, non-reducing
+card: Maltose :: two glucose units, reducing
+card: Lactose :: glucose + galactose
+card: Amylose share of starch :: 15–20%
+card: Cellulose is made of :: β-D-glucose
+card: Denaturation destroys :: secondary and tertiary structure
+card: Fat-soluble vitamins :: A, D, E, K
+card: Vitamin C deficiency :: scurvy
+card: Vitamin B₁ deficiency :: beriberi
+card: Vitamin D deficiency :: rickets
+
+=== BANK CHE.U.BIOMOLECULES | learn-che-biomolecules
+
+--- Q cbm-001 | SINGLE | d1 | 30s | UNDERSTAND | skills: CHE.ORG.BIO | diag
+stem: Which of these is a non-reducing sugar?
+*A: sucrose
+B: glucose :: All monosaccharides are reducing.
+C: maltose :: Maltose has a free anomeric carbon.
+D: lactose :: Lactose has a free anomeric carbon.
+hint: Both anomeric carbons are joined.
+solution: Sucrose links C1 of glucose and C2 of fructose, leaving no free reducing group.
+
+--- Q cbm-002 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.ORG.BIO | diag
+stem: Hydrolysis of sucrose gives
+*A: glucose and fructose
+B: glucose only :: That is maltose.
+C: glucose and galactose :: That is lactose.
+D: fructose only :: It gives two different sugars.
+hint: Invert sugar.
+solution: Sucrose → glucose + fructose.
+
+--- Q cbm-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.BIO
+stem: Glucose does not give Schiff's test or form a hydrogensulphite addition product with NaHSO₃. This suggests that
+*A: glucose exists mainly in a cyclic form without a free aldehyde group
+B: glucose has no carbonyl group at all :: Other reactions show it has an aldehyde group.
+C: glucose is a ketone :: Glucose is an aldose.
+D: glucose is a disaccharide :: It is a monosaccharide.
+hint: The open chain is a small fraction.
+solution: The aldehyde is mostly tied up in the six-membered ring (pyranose).
+
+--- Q cbm-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.BIO
+stem: When an egg is boiled, the proteins
+*A: are denatured: secondary and tertiary structures are lost, primary structure remains
+B: lose their primary structure :: Peptide bonds are not broken by boiling.
+C: become more soluble :: Denatured egg white coagulates.
+D: are converted to carbohydrates :: No such change occurs.
+hint: The amino acid sequence survives.
+solution: Heat disrupts hydrogen bonds and folding; the sequence is unchanged.
+
+--- Q cbm-005 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.ORG.BIO
+stem: Which vitamin is water-soluble?
+*A: vitamin C
+B: vitamin A :: Vitamin A is fat-soluble.
+C: vitamin D :: Vitamin D is fat-soluble.
+D: vitamin K :: Vitamin K is fat-soluble.
+hint: A, D, E, K are fat-soluble.
+solution: Vitamin C and the B group are water-soluble.
+
+--- Q cbm-006 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.ORG.BIO
+stem: Deficiency of vitamin B₁ causes
+*A: beriberi
+B: scurvy :: Scurvy is due to lack of vitamin C.
+C: rickets :: Rickets is due to lack of vitamin D.
+D: night blindness :: Night blindness is due to lack of vitamin A.
+hint: Thiamine.
+solution: Lack of vitamin B₁ (thiamine) causes beriberi.
+
+--- Q cbm-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.BIO
+stem: Cellulose differs from starch in that cellulose is made of
+*A: β-D-glucose units
+B: α-D-glucose units :: Starch is made of α-glucose.
+C: fructose units :: Both are glucose polymers.
+D: amino acids :: Both are carbohydrates.
+hint: Humans cannot digest this linkage.
+solution: Cellulose is a straight-chain polymer of β-D-glucose.
+
+--- Q cbm-008 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.ORG.BIO
+stem: The base present in RNA but not in DNA is
+*A: uracil
+B: thymine :: Thymine is in DNA.
+C: adenine :: Adenine is in both.
+D: guanine :: Guanine is in both.
+hint: It pairs with adenine in RNA.
+solution: RNA has uracil in place of thymine.

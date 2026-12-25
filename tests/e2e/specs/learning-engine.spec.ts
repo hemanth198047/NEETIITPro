@@ -84,3 +84,15 @@ test("growth shows then-and-now from her own answers", async ({ page }) => {
   await expect(page.getByRole("list", { name: "The last eight weeks" }).getByRole("listitem")).toHaveCount(8);
   await axe(page);
 });
+
+test("guide me walks through a question one step at a time", async ({ page }) => {
+  await signIn(page, newStudent("guideui"));
+  await page.goto("/practice?q=kin-003");
+  await page.getByRole("button", { name: "Guide me step by step" }).click();
+  const guide = page.getByRole("region", { name: "Step by step" });
+  await expect(guide.getByText("What is this question testing?")).toBeVisible();
+  await guide.getByRole("button", { name: "Next step" }).click();
+  await expect(guide.getByRole("listitem").nth(1)).toBeVisible();
+  await expect(guide.getByRole("link", { name: "Open this part of the lesson" }).first()).toHaveAttribute("href", /\/lessons\/learn-phy-kinematics#/);
+  await axe(page);
+});

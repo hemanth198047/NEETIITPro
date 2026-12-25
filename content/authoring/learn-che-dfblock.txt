@@ -1,0 +1,81 @@
+# d- and f-block elements, built from scratch.
+
+=== LEARN learn-che-dfblock | CHE.U.DFBLOCK | d- and f-block elements: NCERT revision | CHEMISTRY
+## properties | Properties | quick,standard,deep
+list: Transition elements have partly filled d orbitals in the atom or a common ion; Zn, Cd and Hg (d¹⁰ in all states) are not regarded as transition elements. ;; They show variable oxidation states (Mn up to +7), coloured ions (d–d transitions), paramagnetism, catalytic activity (V₂O₅, Fe, Ni) and form complexes and interstitial compounds. ;; Spin-only magnetic moment μ = √(n(n + 2)) BM. ;; E°(M²⁺/M) of Cu is positive, so Cu does not liberate H₂ from acids. ;; KMnO₄: from pyrolusite (MnO₂); in acid MnO₄⁻ → Mn²⁺ (5 electrons); in neutral/alkaline → MnO₂ (3 electrons). ;; K₂Cr₂O₇: from chromite ore; orange dichromate ⇌ yellow chromate with pH; in acid Cr₂O₇²⁻ → Cr³⁺ (6 electrons). ;; Lanthanoid contraction: steady fall in size from La to Lu; so Zr and Hf have almost the same radius. Lanthanoids mainly show +3; Ce⁴⁺ is an oxidant, Eu²⁺ and Yb²⁺ are reductants. ;; Actinoids are radioactive and show more oxidation states.
+example: Spin-only moment :: Find the spin-only magnetic moment of Fe²⁺ (3d⁶, high spin). :: Four unpaired electrons. || √(4 × 6) = √24. :: about 4.90 BM
+
+card: Spin-only moment :: √(n(n + 2)) BM
+card: Mn²⁺ moment :: 5.92 BM (5 unpaired)
+card: Not transition elements :: Zn, Cd, Hg
+card: MnO₄⁻ in acid becomes :: Mn²⁺ (5 e⁻)
+card: Cr₂O₇²⁻ in acid becomes :: Cr³⁺ (6 e⁻)
+card: Highest oxidation state of Mn :: +7
+card: Lanthanoid contraction result :: Zr and Hf have similar radii
+card: Common lanthanoid oxidation state :: +3
+
+=== BANK CHE.U.DFBLOCK | learn-che-dfblock
+
+--- Q df-001 | SINGLE | d2 | 40s | APPLY | skills: CHE.DF.PROPERTIES | diag
+stem: The spin-only magnetic moment of Mn²⁺ (3d⁵) is about
+*A: 5.92 BM
+B: 4.90 BM :: That is for 4 unpaired electrons. :: CHE.DF.M.MAGNETIC
+C: 1.73 BM :: That is for 1 unpaired electron. :: CHE.DF.M.MAGNETIC
+D: 0 BM :: Mn²⁺ has five unpaired electrons. :: CHE.DF.M.MAGNETIC
+hint: n = 5.
+solution: √(5 × 7) = √35 ≈ 5.92 BM.
+calc: (5*7)**0.5 = 5.916
+
+--- Q df-002 | SINGLE | d2 | 40s | APPLY | skills: CHE.DF.PROPERTIES | diag
+stem: Which ion is diamagnetic?
+*A: Zn²⁺
+B: Cu²⁺ :: Cu²⁺ (d⁹) has one unpaired electron. :: CHE.DF.M.MAGNETIC
+C: Fe³⁺ :: Fe³⁺ (d⁵) has five unpaired electrons. :: CHE.DF.M.MAGNETIC
+D: Ti³⁺ :: Ti³⁺ (d¹) has one unpaired electron. :: CHE.DF.M.MAGNETIC
+hint: A full d subshell.
+solution: Zn²⁺ is 3d¹⁰ with no unpaired electrons.
+
+--- Q df-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.DF.PROPERTIES
+stem: In acidic solution, permanganate ion is reduced to
+*A: Mn²⁺, gaining 5 electrons
+B: MnO₂, gaining 3 electrons :: That happens in neutral or faintly alkaline solution.
+C: MnO₄²⁻, gaining 1 electron :: That happens in strongly alkaline solution.
+D: Mn metal :: It is not reduced that far.
+hint: Mn goes from +7 to +2.
+solution: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O.
+
+--- Q df-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.DF.PROPERTIES
+stem: Zirconium and hafnium have almost the same atomic radii because of
+*A: lanthanoid contraction
+B: the inert pair effect :: That concerns p-block oxidation states.
+C: their same number of protons :: Hf has many more protons.
+D: actinoid contraction :: Hf comes after the lanthanoids, not the actinoids.
+hint: The 4f electrons shield poorly.
+solution: The lanthanoid contraction cancels the expected increase in size from Zr to Hf.
+
+--- Q df-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.DF.PROPERTIES
+stem: Zinc, cadmium and mercury are not regarded as transition elements because
+*A: they have completely filled d orbitals in the ground state and in their common oxidation states
+B: they are not metals :: They are metals.
+C: they have no d electrons :: They have d¹⁰ configurations.
+D: they form coloured compounds :: Their compounds are usually colourless.
+hint: d¹⁰.
+solution: A transition element needs partly filled d orbitals; Zn, Cd and Hg are d¹⁰ throughout.
+
+--- Q df-006 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.DF.PROPERTIES
+stem: The usual oxidation state of the lanthanoids is
+*A: +3
+B: +2 :: +2 occurs for some (Eu, Yb) but is not the usual state.
+C: +4 :: +4 occurs for Ce but is not the usual state.
+D: +7 :: That is Mn in permanganate.
+hint: Like lanthanum itself.
+solution: Lanthanoids mainly show +3.
+
+--- Q df-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.DF.PROPERTIES
+stem: Transition metal ions are usually coloured because of
+*A: d–d transitions of electrons in partly filled d orbitals
+B: their high melting points :: Colour comes from electron transitions.
+C: their large atomic radii :: Size is not the cause.
+D: the absence of unpaired electrons :: Partly filled d orbitals are needed.
+hint: Light absorbed in the visible region.
+solution: Electrons absorb visible light and jump between split d levels.

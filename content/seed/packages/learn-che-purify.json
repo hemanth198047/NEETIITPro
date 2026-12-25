@@ -1,0 +1,346 @@
+{
+ "lesson": {
+  "id": "learn-che-purify",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.PURIFY",
+  "title": "Purifying and analysing organic compounds",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "methods",
+     "title": "Methods",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Sublimation: solids that turn straight to vapour (camphor, naphthalene).",
+        "Crystallisation: solubility differences in a suitable solvent.",
+        "Distillation: liquids with very different boiling points; fractional distillation for close boiling points (crude oil); reduced-pressure distillation for liquids that decompose below their boiling point (glycerol from spent lye); steam distillation for steam-volatile, water-immiscible substances (aniline).",
+        "Differential extraction: a separating funnel and an immiscible solvent.",
+        "Chromatography: adsorption (column, TLC) and partition (paper). Rf = distance moved by the substance / distance moved by the solvent front.",
+        "Lassaigne's test (sodium fusion): N gives Prussian blue; S gives a violet colour with sodium nitroprusside; halogens give AgX precipitates (white Cl, pale yellow Br, yellow I).",
+        "Quantitative: Dumas and Kjeldahl methods for N (Kjeldahl not for nitro, azo or ring N); Carius method for halogens and S."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Rf value",
+       "problem": "A spot moves 3 cm while the solvent front moves 12 cm. Find Rf.",
+       "steps": [
+        "Rf = 3/12."
+       ],
+       "answer": "0.25"
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Camphor and naphthalene are purified by",
+     "back": "sublimation"
+    },
+    {
+     "front": "Glycerol from spent lye",
+     "back": "distillation under reduced pressure"
+    },
+    {
+     "front": "Aniline is purified by",
+     "back": "steam distillation"
+    },
+    {
+     "front": "Rf",
+     "back": "distance by substance / distance by solvent front"
+    },
+    {
+     "front": "Nitrogen in Lassaigne's test",
+     "back": "Prussian blue"
+    },
+    {
+     "front": "Kjeldahl method fails for",
+     "back": "nitro, azo and ring nitrogen"
+    },
+    {
+     "front": "Halogens and sulphur estimated by",
+     "back": "Carius method"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "pur-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Glycerol is separated from spent lye in the soap industry by",
+   "options": [
+    {
+     "id": "A",
+     "text": "distillation under reduced pressure"
+    },
+    {
+     "id": "B",
+     "text": "simple distillation",
+     "whyWrong": "Glycerol decomposes below its normal boiling point."
+    },
+    {
+     "id": "C",
+     "text": "steam distillation",
+     "whyWrong": "Glycerol is miscible with water."
+    },
+    {
+     "id": "D",
+     "text": "sublimation",
+     "whyWrong": "Glycerol is a liquid."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It would decompose at its normal boiling point."
+   ],
+   "solution": "Lowering the pressure lowers its boiling point so it distils without decomposing.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.ORG.PURIFY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pur-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Aniline is purified by",
+   "options": [
+    {
+     "id": "A",
+     "text": "steam distillation"
+    },
+    {
+     "id": "B",
+     "text": "sublimation",
+     "whyWrong": "Aniline is a liquid."
+    },
+    {
+     "id": "C",
+     "text": "crystallisation",
+     "whyWrong": "Aniline is a liquid."
+    },
+    {
+     "id": "D",
+     "text": "fractional distillation of crude oil",
+     "whyWrong": "That separates hydrocarbons."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Steam-volatile and immiscible with water."
+   ],
+   "solution": "Aniline is steam-volatile and immiscible with water.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.ORG.PURIFY"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pur-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In paper chromatography, a spot moves 3 cm while the solvent front moves 12 cm. The Rf value is",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.25"
+    },
+    {
+     "id": "B",
+     "text": "4",
+     "whyWrong": "Rf is substance distance over solvent distance, so it is below 1."
+    },
+    {
+     "id": "C",
+     "text": "0.4",
+     "whyWrong": "3/12 = 0.25."
+    },
+    {
+     "id": "D",
+     "text": "9",
+     "whyWrong": "Rf is a ratio, not a difference."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Rf ≤ 1."
+   ],
+   "solution": "3/12 = 0.25.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.ORG.PURIFY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pur-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In Lassaigne's test, nitrogen is shown by the formation of",
+   "options": [
+    {
+     "id": "A",
+     "text": "Prussian blue"
+    },
+    {
+     "id": "B",
+     "text": "a violet colour with sodium nitroprusside",
+     "whyWrong": "That shows sulphur."
+    },
+    {
+     "id": "C",
+     "text": "a white precipitate with AgNO₃",
+     "whyWrong": "That shows chlorine."
+    },
+    {
+     "id": "D",
+     "text": "a blood-red colour only",
+     "whyWrong": "Blood red shows N and S together."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Iron(III) hexacyanidoferrate(II)."
+   ],
+   "solution": "N forms NaCN, which gives Prussian blue with Fe²⁺/Fe³⁺.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.PURIFY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pur-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The Kjeldahl method cannot be used to estimate nitrogen in",
+   "options": [
+    {
+     "id": "A",
+     "text": "nitrobenzene"
+    },
+    {
+     "id": "B",
+     "text": "urea",
+     "whyWrong": "Urea's nitrogen converts to ammonium sulphate."
+    },
+    {
+     "id": "C",
+     "text": "acetamide",
+     "whyWrong": "Its nitrogen is estimated well."
+    },
+    {
+     "id": "D",
+     "text": "proteins",
+     "whyWrong": "The method is widely used for proteins."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Nitro, azo and ring nitrogen do not change into ammonium sulphate."
+   ],
+   "solution": "Nitro groups are not converted to (NH₄)₂SO₄ under Kjeldahl conditions.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.PURIFY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pur-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Camphor can be purified by",
+   "options": [
+    {
+     "id": "A",
+     "text": "sublimation"
+    },
+    {
+     "id": "B",
+     "text": "steam distillation",
+     "whyWrong": "Sublimation is the usual NCERT method for camphor."
+    },
+    {
+     "id": "C",
+     "text": "chromatography only",
+     "whyWrong": "Sublimation is simpler and standard."
+    },
+    {
+     "id": "D",
+     "text": "reduced-pressure distillation",
+     "whyWrong": "That is used for liquids such as glycerol."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It turns from solid to vapour directly."
+   ],
+   "solution": "Camphor sublimes.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.ORG.PURIFY"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

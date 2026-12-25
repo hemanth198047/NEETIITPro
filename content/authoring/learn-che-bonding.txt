@@ -1,0 +1,105 @@
+# Chemical bonding and molecular structure, built from scratch.
+
+=== LEARN learn-che-bonding | CHE.U.BONDING | Chemical bonding: shapes and molecular orbitals | CHEMISTRY
+## shapes | VSEPR and hybridisation | quick,standard,deep
+p: Electron pairs around the central atom push each other as far apart as possible. Count all of them (bond pairs and lone pairs) to get the arrangement, then look only at the atoms to name the shape. Lone pairs push hardest: lp–lp > lp–bp > bp–bp, which squeezes bond angles.
+list: 2 pairs: linear (BeCl₂, sp). ;; 3: trigonal planar (BF₃, sp²). ;; 4: tetrahedral (CH₄, 109.5°, sp³); with 1 lone pair pyramidal (NH₃, 107°); with 2 lone pairs bent (H₂O, 104.5°). ;; 5: trigonal bipyramidal (PCl₅, sp³d); with 1 lp see-saw (SF₄); 2 lp T-shaped (ClF₃); 3 lp linear (XeF₂). ;; 6: octahedral (SF₆, sp³d²); with 1 lp square pyramidal (BrF₅); 2 lp square planar (XeF₄).
+mistake: Calling NH₃ trigonal planar. :: Its lone pair makes it pyramidal.
+
+## mot | Molecular orbitals and other ideas | quick,standard,deep
+eq: \text{bond order} = \tfrac12(N_b - N_a) :: bond order from bonding and antibonding electrons
+list: Bond order: H₂ 1, He₂ 0 (does not exist), N₂ 3, O₂ 2, O₂⁺ 2.5, O₂⁻ 1.5, O₂²⁻ 1. Higher bond order means a shorter, stronger bond. ;; O₂ is paramagnetic (two unpaired electrons in π*); N₂ is diamagnetic. ;; For B₂, C₂ and N₂, π2p lies below σ2p. ;; Dipole moment: CO₂, BF₃ and CCl₄ are non-polar (symmetry cancels); NH₃ (1.47 D) > NF₃ (0.23 D). ;; Hydrogen bonding raises boiling points (H₂O much higher than H₂S); intramolecular H-bonding in o-nitrophenol makes it more volatile than p-nitrophenol. ;; Fajans' rules: small, highly charged cations and large anions give more covalent character.
+example: Bond order of O₂⁻ :: O₂⁻ has 17 electrons. What is its bond order? :: 10 bonding, 7 antibonding. || (10 − 7)/2. :: 1.5
+
+card: NH₃ shape :: trigonal pyramidal (107°)
+card: H₂O bond angle :: 104.5°
+card: XeF₄ shape :: square planar (sp³d²)
+card: SF₄ shape :: see-saw
+card: ClF₃ shape :: T-shaped
+card: Bond order of O₂ :: 2 (paramagnetic)
+card: Bond order of N₂ :: 3
+card: Non-polar despite polar bonds :: CO₂, BF₃, CCl₄
+card: NH₃ vs NF₃ dipole :: NH₃ larger
+
+=== BANK CHE.U.BONDING | learn-che-bonding
+
+--- Q bon-001 | SINGLE | d1 | 30s | APPLY | skills: CHE.BON.VSEPR | diag
+stem: The shape of the NH₃ molecule is
+*A: trigonal pyramidal
+B: trigonal planar :: The lone pair on N makes it pyramidal. :: CHE.BON.M.SHAPE
+C: tetrahedral :: The electron arrangement is tetrahedral, but the shape counts atoms only. :: CHE.BON.M.SHAPE
+D: T-shaped :: T-shape needs 3 bond pairs and 2 lone pairs. :: CHE.BON.M.SHAPE
+hint: 3 bond pairs + 1 lone pair.
+solution: Tetrahedral electron arrangement with one lone pair: pyramidal.
+
+--- Q bon-002 | SINGLE | d2 | 40s | APPLY | skills: CHE.BON.VSEPR | diag
+stem: The shape of XeF₄ is
+*A: square planar
+B: tetrahedral :: Xe has two lone pairs as well as four bond pairs. :: CHE.BON.M.SHAPE
+C: see-saw :: See-saw is 4 bp + 1 lp (SF₄). :: CHE.BON.M.SHAPE
+D: octahedral :: The electron arrangement is octahedral; two positions hold lone pairs. :: CHE.BON.M.SHAPE
+hint: 4 bp + 2 lp.
+solution: Six pairs (octahedral), two lone pairs opposite: square planar.
+
+--- Q bon-003 | SINGLE | d2 | 40s | APPLY | skills: CHE.BON.VSEPR
+stem: The hybridisation of the central atom in SF₆ is
+*A: sp³d²
+B: sp³ :: sp³ gives four bonds.
+C: sp³d :: sp³d gives five.
+D: dsp² :: dsp² is square planar with four bonds.
+hint: Six bond pairs.
+solution: Six bond pairs: sp³d², octahedral.
+
+--- Q bon-004 | SINGLE | d2 | 40s | APPLY | skills: CHE.BON.MOT | diag
+stem: The bond order of O₂ is
+*A: 2
+B: 3 :: Bond order 3 is N₂. :: CHE.BON.M.BOND_ORDER
+C: 2.5 :: 2.5 is O₂⁺. :: CHE.BON.M.BOND_ORDER
+D: 1.5 :: 1.5 is O₂⁻. :: CHE.BON.M.BOND_ORDER
+hint: (10 − 6)/2 using valence-shell MOs, or (8 − 4)/2.
+solution: Bond order of O₂ = 2.
+
+--- Q bon-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.BON.MOT | diag
+stem: O₂ is paramagnetic because it has
+*A: two unpaired electrons in antibonding π* orbitals
+B: an odd number of electrons :: O₂ has 16 electrons, an even number. :: CHE.BON.M.BOND_ORDER
+C: a triple bond :: O₂ has a bond order of 2. :: CHE.BON.M.BOND_ORDER
+D: no unpaired electrons :: That would make it diamagnetic. :: CHE.BON.M.BOND_ORDER
+hint: Hund's rule in π*2p.
+solution: The two π* electrons stay unpaired, making O₂ paramagnetic.
+
+--- Q bon-006 | SINGLE | d2 | 40s | APPLY | skills: CHE.BON.MOT
+stem: Among O₂⁺, O₂, O₂⁻ and O₂²⁻, the species with the shortest bond is
+*A: O₂⁺
+B: O₂ :: O₂⁺ has a higher bond order (2.5). :: CHE.BON.M.BOND_ORDER
+C: O₂⁻ :: O₂⁻ has bond order 1.5. :: CHE.BON.M.BOND_ORDER
+D: O₂²⁻ :: O₂²⁻ has bond order 1, the longest. :: CHE.BON.M.BOND_ORDER
+hint: Higher bond order, shorter bond.
+solution: O₂⁺ has the highest bond order (2.5), so the shortest bond.
+
+--- Q bon-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.BON.MOT
+stem: Which molecule has zero dipole moment?
+*A: CO₂
+B: H₂O :: H₂O is bent, so its dipoles do not cancel.
+C: NH₃ :: NH₃ is pyramidal and polar.
+D: SO₂ :: SO₂ is bent and polar.
+hint: A linear, symmetrical molecule.
+solution: The two C=O dipoles of linear CO₂ cancel.
+
+--- Q bon-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.BON.MOT
+stem: o-Nitrophenol is more volatile than p-nitrophenol because
+*A: o-nitrophenol has intramolecular hydrogen bonding, while p-nitrophenol forms intermolecular hydrogen bonds
+B: o-nitrophenol has a higher molar mass :: Both have the same molar mass.
+C: p-nitrophenol has no hydrogen bonding :: It forms intermolecular H-bonds, which raise its boiling point.
+D: o-nitrophenol is ionic :: Neither is ionic.
+hint: Hydrogen bonds within one molecule do not hold molecules together.
+solution: Intramolecular H-bonding in the ortho isomer means weaker attraction between molecules.
+
+--- Q bon-009 | SINGLE | d2 | 40s | APPLY | skills: CHE.BON.VSEPR
+stem: The bond angle in water is about
+*A: 104.5°
+B: 109.5° :: The two lone pairs squeeze the angle below the tetrahedral value. :: CHE.BON.M.SHAPE
+C: 107° :: 107° is NH₃, with one lone pair. :: CHE.BON.M.SHAPE
+D: 120° :: 120° is trigonal planar. :: CHE.BON.M.SHAPE
+hint: Two lone pairs.
+solution: Lone-pair repulsion closes the angle to 104.5°.

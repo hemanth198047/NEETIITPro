@@ -1,0 +1,113 @@
+# Some basic concepts of chemistry, built from scratch.
+
+=== LEARN learn-che-basic | CHE.U.BASIC | Mole concept: chemistry's counting unit, from scratch | CHEMISTRY
+## start | Why moles | quick,standard,deep
+p: Atoms are far too small to count one by one, so chemists count them in packs. One pack, a mole, holds 6.022 × 10²³ particles, and it weighs the molar mass in grams. Every calculation in physical chemistry starts by turning grams, litres or particles into moles.
+analogy: A dozen is 12 of anything; a mole is 6.022 × 10²³ of anything. A dozen eggs and a dozen bricks weigh very different amounts; a mole of hydrogen weighs 2 g but a mole of water weighs 18 g.
+
+## mole | The mole | quick,standard,deep
+eq: n = \dfrac{m}{M} = \dfrac{N}{N_A} = \dfrac{V_{\text{STP}}}{22.4\ \text{L}} :: moles from mass, particles or gas volume
+list: N_A = 6.022 × 10²³ mol⁻¹. ;; 1 mole of an ideal gas occupies 22.4 L at STP (273 K, 1 atm). ;; Atoms in a sample = moles of molecules × N_A × atoms per molecule. ;; Empirical formula: simplest whole-number ratio; molecular formula = n × empirical formula.
+example: Counting atoms :: How many atoms are in 9 g of water? :: n = 9/18 = 0.5 mol of molecules. || Each molecule has 3 atoms: 0.5 × 3 × 6.022 × 10²³. :: about 9.03 × 10²³ atoms
+mistake: Counting molecules when atoms are asked. :: Multiply by the number of atoms in one formula unit.
+
+## stoichiometry | Reactions and concentration | quick,standard,deep
+p: A balanced equation gives mole ratios. The limiting reagent is the reactant that runs out first: divide each reactant's moles by its coefficient and take the smallest. Concentrations: molarity M = moles of solute per litre of solution; molality m = moles of solute per kg of solvent; mole fraction x = moles of one component / total moles.
+example: Limiting reagent :: 4 g of H₂ reacts with 64 g of O₂ to form water (2H₂ + O₂ → 2H₂O). Which is limiting, and how much water forms? :: H₂: 4/2 = 2 mol, ÷2 = 1. O₂: 64/32 = 2 mol, ÷1 = 2. || H₂ is limiting; 2 mol H₂ gives 2 mol H₂O = 36 g. :: H₂; 36 g
+mistake: Choosing the reactant with the smaller mass. :: Compare moles divided by coefficients, not grams.
+
+card: Avogadro's number :: 6.022 × 10²³ mol⁻¹
+card: Molar volume at STP :: 22.4 L
+card: Moles :: mass / molar mass
+card: Limiting reagent :: smallest moles ÷ coefficient
+card: Molarity :: mol per litre of solution
+card: Molality :: mol per kg of solvent (temperature-independent)
+
+=== BANK CHE.U.BASIC | learn-che-basic
+
+--- Q cb-001 | SINGLE | d1 | 30s | APPLY | skills: CHE.BAS.MOLE | diag
+stem: The number of moles in 88 g of CO₂ is
+*A: 2
+B: 0.5 :: That is 44/88; divide mass by molar mass. :: CHE.BAS.M.MOLE_MASS
+C: 88 :: Divide by the molar mass, 44 g/mol. :: CHE.BAS.M.MOLE_MASS
+D: 4 :: The molar mass of CO₂ is 44, not 22. :: CHE.BAS.M.MOLE_MASS
+hint: n = m/M.
+solution: n = 88/44 = 2 mol.
+calc: 88/44 = 2
+
+--- Q cb-002 | SINGLE | d2 | 40s | APPLY | skills: CHE.BAS.MOLE | diag
+stem: The number of atoms in 9 g of water is about
+*A: 9.03 × 10²³
+B: 3.01 × 10²³ :: That counts molecules; each has 3 atoms. :: CHE.BAS.M.MOLE_MASS
+C: 6.022 × 10²³ :: That is one mole; 9 g is half a mole. :: CHE.BAS.M.MOLE_MASS
+D: 1.81 × 10²⁴ :: That would be 1 mole of molecules × 3. :: CHE.BAS.M.MOLE_MASS
+hint: 0.5 mol molecules × 3 atoms.
+solution: 0.5 × 3 × 6.022 × 10²³ ≈ 9.03 × 10²³.
+calc: 9/18*3*6.022e23 = 9.033e23
+
+--- Q cb-003 | NUMERIC | d1 | 40s | APPLY | skills: CHE.BAS.MOLE
+stem: What volume (in litres) does 0.25 mol of an ideal gas occupy at STP?
+answer: 5.6 ± 0.01
+hint: 1 mol = 22.4 L at STP.
+solution: 0.25 × 22.4 = 5.6 L.
+calc: 0.25*22.4 = 5.6
+
+--- Q cb-004 | SINGLE | d2 | 50s | APPLY | skills: CHE.BAS.STOICH | diag
+stem: 4 g of H₂ and 64 g of O₂ react to form water (2H₂ + O₂ → 2H₂O). The mass of water formed is
+*A: 36 g
+B: 72 g :: O₂ is in excess; H₂ limits the product. :: CHE.BAS.M.LIMITING
+C: 68 g :: Mass is conserved only for what reacts; some O₂ is left over. :: CHE.BAS.M.LIMITING
+D: 18 g :: 2 mol H₂ gives 2 mol water. :: CHE.BAS.M.MOLE_MASS
+hint: Moles ÷ coefficients: H₂ 1, O₂ 2.
+solution: H₂ (2 mol) is limiting and gives 2 mol H₂O = 36 g.
+calc: 4/2*18 = 36
+
+--- Q cb-005 | NUMERIC | d2 | 50s | APPLY | skills: CHE.BAS.STOICH
+stem: 4 g of NaOH (M = 40) is dissolved in water to make 250 mL of solution. Find its molarity.
+answer: 0.4 ± 0.005
+hint: M = moles / litres of solution.
+solution: 0.1 mol / 0.25 L = 0.4 M.
+calc: 4/40/0.25 = 0.4
+
+--- Q cb-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.BAS.STOICH | diag
+stem: Which concentration term does not change with temperature?
+*A: molality
+B: molarity :: Molarity uses volume, which changes with temperature. :: CHE.BAS.M.MOLARITY
+C: normality :: Normality also uses volume. :: CHE.BAS.M.MOLARITY
+D: grams per litre :: That uses volume too. :: CHE.BAS.M.MOLARITY
+hint: Mass does not change with temperature; volume does.
+solution: Molality is moles per kg of solvent, so it is independent of temperature.
+
+--- Q cb-007 | NUMERIC | d2 | 60s | APPLY | skills: CHE.BAS.STOICH
+stem: 18 g of glucose (M = 180) is dissolved in 500 g of water. Find the molality (mol/kg).
+answer: 0.2 ± 0.002
+hint: m = moles / kg of solvent.
+solution: 0.1 mol / 0.5 kg = 0.2 m.
+calc: 18/180/0.5 = 0.2
+
+--- Q cb-008 | SINGLE | d2 | 50s | APPLY | skills: CHE.BAS.MOLE
+stem: A compound has the empirical formula CH₂O and molar mass 180 g/mol. Its molecular formula is
+*A: C₆H₁₂O₆
+B: CH₂O :: The molar mass is six times the empirical formula mass (30).
+C: C₃H₆O₃ :: That has molar mass 90.
+D: C₂H₄O₂ :: That has molar mass 60.
+hint: n = 180/30.
+solution: n = 6, so C₆H₁₂O₆.
+calc: 180/(12 + 2 + 16) = 6
+
+--- Q cb-009 | SINGLE | d2 | 50s | APPLY | skills: CHE.BAS.STOICH
+stem: In a solution of 1 mol of ethanol in 4 mol of water, the mole fraction of ethanol is
+*A: 0.2
+B: 0.25 :: Divide by the total moles, 5, not by the water moles.
+C: 0.8 :: That is the mole fraction of water.
+D: 1 :: Mole fractions of all components add to 1.
+hint: x = n_ethanol / (n_ethanol + n_water).
+solution: 1/5 = 0.2.
+calc: 1/(1 + 4) = 0.2
+
+--- Q cb-010 | NUMERIC | d2 | 50s | APPLY | skills: CHE.BAS.STOICH
+stem: How many grams of CaCO₃ (M = 100) must be heated to give 11.2 L of CO₂ at STP? (CaCO₃ → CaO + CO₂)
+answer: 50 ± 0.1
+hint: 11.2 L at STP is half a mole.
+solution: 0.5 mol CO₂ needs 0.5 mol CaCO₃ = 50 g.
+calc: 11.2/22.4*100 = 50

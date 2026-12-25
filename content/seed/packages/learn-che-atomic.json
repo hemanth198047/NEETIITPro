@@ -1,0 +1,603 @@
+{
+ "lesson": {
+  "id": "learn-che-atomic",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.ATOMIC",
+  "title": "Atomic structure: from Bohr to orbitals",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Electrons have addresses",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "An electron's position in an atom is described by an address of four quantum numbers: the shell (n), the subshell shape (l), the orbital's orientation (m) and the spin (s). Learn the rules for which addresses are allowed, the order in which they fill, and the two famous exceptions, and most of this chapter is done."
+      }
+     ]
+    },
+    {
+     "id": "bohr",
+     "title": "Bohr model and light",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "E = h\\nu = \\dfrac{hc}{\\lambda},\\qquad E_n = -\\dfrac{13.6\\,Z^2}{n^2}\\ \\text{eV},\\qquad r_n = 0.529\\dfrac{n^2}{Z}\\ \\text{Å},\\qquad \\lambda = \\dfrac{h}{mv}",
+       "plain": "photon energy, Bohr energy and radius, de Broglie"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Lyman (to n = 1, UV), Balmer (to n = 2, visible), Paschen (to n = 3, IR).",
+        "Heisenberg: Δx · Δp ≥ h/4π.",
+        "Photoelectric effect: hν = hν₀ + ½mv²."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "He⁺ energy",
+       "problem": "Find the energy of the electron in the first orbit of He⁺ (Z = 2).",
+       "steps": [
+        "E₁ = −13.6 × 2²/1² eV."
+       ],
+       "answer": "−54.4 eV"
+      }
+     ]
+    },
+    {
+     "id": "quantum",
+     "title": "Quantum numbers and configuration",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "n = 1, 2, 3 …",
+        "l = 0 to n − 1 (s, p, d, f for 0, 1, 2, 3).",
+        "m = −l to +l (2l + 1 orbitals).",
+        "s = +½ or −½.",
+        "Each orbital holds 2 electrons (Pauli); a shell holds 2n².",
+        "Aufbau: fill in order of increasing n + l; for equal n + l, lower n first (so 4s before 3d).",
+        "Hund: in degenerate orbitals, electrons enter singly with parallel spins first.",
+        "Exceptions: Cr 3d⁵4s¹, Cu 3d¹⁰4s¹.",
+        "Nodes: radial n − l − 1, angular l, total n − 1."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Nodes in 3p",
+       "problem": "How many radial and angular nodes does a 3p orbital have?",
+       "steps": [
+        "n = 3, l = 1.",
+        "Radial = 3 − 1 − 1 = 1; angular = 1."
+       ],
+       "answer": "1 radial, 1 angular"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Writing 2d or 3f.",
+       "fix": "l must be less than n: the d subshell starts at n = 3, f at n = 4."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Values of l",
+     "back": "0 to n − 1"
+    },
+    {
+     "front": "Orbitals in a subshell",
+     "back": "2l + 1"
+    },
+    {
+     "front": "Electrons in shell n",
+     "back": "2n²"
+    },
+    {
+     "front": "Aufbau order rule",
+     "back": "increasing n + l"
+    },
+    {
+     "front": "Cr configuration",
+     "back": "[Ar] 3d⁵ 4s¹"
+    },
+    {
+     "front": "Cu configuration",
+     "back": "[Ar] 3d¹⁰ 4s¹"
+    },
+    {
+     "front": "Radial nodes",
+     "back": "n − l − 1"
+    },
+    {
+     "front": "Hydrogen-like energy",
+     "back": "−13.6 Z²/n² eV"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "at-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which orbital is NOT possible?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2d"
+    },
+    {
+     "id": "B",
+     "text": "3d",
+     "whyWrong": "3d exists: l = 2 is allowed for n = 3.",
+     "misconception": "CHE.AT.M.QN_RULES"
+    },
+    {
+     "id": "C",
+     "text": "4f",
+     "whyWrong": "4f exists: l = 3 is allowed for n = 4.",
+     "misconception": "CHE.AT.M.QN_RULES"
+    },
+    {
+     "id": "D",
+     "text": "2p",
+     "whyWrong": "2p exists: l = 1 is allowed for n = 2.",
+     "misconception": "CHE.AT.M.QN_RULES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "l must be less than n."
+   ],
+   "solution": "For n = 2, l can be 0 or 1 only; 2d (l = 2) is impossible.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.AT.QUANTUM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "at-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The electronic configuration of chromium (Z = 24) is",
+   "options": [
+    {
+     "id": "A",
+     "text": "[Ar] 3d⁵ 4s¹"
+    },
+    {
+     "id": "B",
+     "text": "[Ar] 3d⁴ 4s²",
+     "whyWrong": "A half-filled 3d subshell is more stable, so one 4s electron moves.",
+     "misconception": "CHE.AT.M.AUFBAU"
+    },
+    {
+     "id": "C",
+     "text": "[Ar] 3d⁶",
+     "whyWrong": "4s keeps one electron.",
+     "misconception": "CHE.AT.M.AUFBAU"
+    },
+    {
+     "id": "D",
+     "text": "[Ar] 4s² 4p⁴",
+     "whyWrong": "3d fills before 4p.",
+     "misconception": "CHE.AT.M.AUFBAU"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Half-filled stability."
+   ],
+   "solution": "Cr is an exception: 3d⁵ 4s¹.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.AT.QUANTUM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "at-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The number of radial nodes in a 3p orbital is",
+   "options": [
+    {
+     "id": "A",
+     "text": "1"
+    },
+    {
+     "id": "B",
+     "text": "2",
+     "whyWrong": "Radial nodes = n − l − 1 = 1; total nodes are 2.",
+     "misconception": "CHE.AT.M.NODES"
+    },
+    {
+     "id": "C",
+     "text": "0",
+     "whyWrong": "3p has one radial node.",
+     "misconception": "CHE.AT.M.NODES"
+    },
+    {
+     "id": "D",
+     "text": "3",
+     "whyWrong": "That is n, not n − l − 1.",
+     "misconception": "CHE.AT.M.NODES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "n − l − 1."
+   ],
+   "solution": "3 − 1 − 1 = 1 radial node (plus 1 angular node).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.AT.QUANTUM"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "at-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which set of quantum numbers (n, l, m, s) is NOT allowed?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2, 2, 0, +½"
+    },
+    {
+     "id": "B",
+     "text": "3, 2, −2, +½",
+     "whyWrong": "This is allowed: a 3d electron.",
+     "misconception": "CHE.AT.M.QN_RULES"
+    },
+    {
+     "id": "C",
+     "text": "2, 1, 0, −½",
+     "whyWrong": "This is allowed: a 2p electron.",
+     "misconception": "CHE.AT.M.QN_RULES"
+    },
+    {
+     "id": "D",
+     "text": "1, 0, 0, +½",
+     "whyWrong": "This is allowed: a 1s electron.",
+     "misconception": "CHE.AT.M.QN_RULES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Check l against n."
+   ],
+   "solution": "l = 2 is not allowed when n = 2.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.AT.QUANTUM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "at-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The maximum number of electrons in the shell with n = 3 is",
+   "options": [
+    {
+     "id": "A",
+     "text": "18"
+    },
+    {
+     "id": "B",
+     "text": "8",
+     "whyWrong": "8 is the third period's length, not the shell's capacity.",
+     "misconception": "CHE.AT.M.QN_RULES"
+    },
+    {
+     "id": "C",
+     "text": "9",
+     "whyWrong": "There are 9 orbitals, each holding 2 electrons.",
+     "misconception": "CHE.AT.M.QN_RULES"
+    },
+    {
+     "id": "D",
+     "text": "6",
+     "whyWrong": "6 is the capacity of a p subshell.",
+     "misconception": "CHE.AT.M.QN_RULES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "2n²."
+   ],
+   "solution": "2 × 3² = 18.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.AT.QUANTUM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "at-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "According to the Aufbau principle, which subshell is filled first?",
+   "options": [
+    {
+     "id": "A",
+     "text": "4s"
+    },
+    {
+     "id": "B",
+     "text": "3d",
+     "whyWrong": "3d has n + l = 5; 4s has 4.",
+     "misconception": "CHE.AT.M.AUFBAU"
+    },
+    {
+     "id": "C",
+     "text": "4p",
+     "whyWrong": "4p has n + l = 5.",
+     "misconception": "CHE.AT.M.AUFBAU"
+    },
+    {
+     "id": "D",
+     "text": "4d",
+     "whyWrong": "4d has n + l = 6.",
+     "misconception": "CHE.AT.M.AUFBAU"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Lowest n + l first."
+   ],
+   "solution": "4s (n + l = 4) fills before 3d (5).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.AT.QUANTUM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "at-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The energy of the electron in the first Bohr orbit of He⁺ is",
+   "options": [
+    {
+     "id": "A",
+     "text": "−54.4 eV"
+    },
+    {
+     "id": "B",
+     "text": "−13.6 eV",
+     "whyWrong": "That is hydrogen; He⁺ has Z = 2."
+    },
+    {
+     "id": "C",
+     "text": "−27.2 eV",
+     "whyWrong": "Energy goes as Z², not Z."
+    },
+    {
+     "id": "D",
+     "text": "−3.4 eV",
+     "whyWrong": "That is hydrogen with n = 2."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "E = −13.6 Z²/n²."
+   ],
+   "solution": "−13.6 × 4 = −54.4 eV.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.AT.BOHR"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "at-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The lines of the hydrogen spectrum in the visible region belong to the",
+   "options": [
+    {
+     "id": "A",
+     "text": "Balmer series"
+    },
+    {
+     "id": "B",
+     "text": "Lyman series",
+     "whyWrong": "Lyman lines are ultraviolet."
+    },
+    {
+     "id": "C",
+     "text": "Paschen series",
+     "whyWrong": "Paschen lines are infrared."
+    },
+    {
+     "id": "D",
+     "text": "Brackett series",
+     "whyWrong": "Brackett lines are infrared."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Electrons falling to n = 2."
+   ],
+   "solution": "Balmer (to n = 2) lines are visible.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.AT.BOHR"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "at-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Hund's rule states that in degenerate orbitals",
+   "options": [
+    {
+     "id": "A",
+     "text": "electrons enter singly with parallel spins before pairing"
+    },
+    {
+     "id": "B",
+     "text": "no two electrons have the same four quantum numbers",
+     "whyWrong": "That is the Pauli principle."
+    },
+    {
+     "id": "C",
+     "text": "orbitals fill in order of increasing energy",
+     "whyWrong": "That is the Aufbau principle."
+    },
+    {
+     "id": "D",
+     "text": "position and momentum cannot both be known exactly",
+     "whyWrong": "That is Heisenberg's principle."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Maximum multiplicity."
+   ],
+   "solution": "Electrons occupy each degenerate orbital singly, with parallel spins, before pairing.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.AT.QUANTUM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "at-010",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The number of orbitals in a subshell with l = 3 is",
+   "options": [
+    {
+     "id": "A",
+     "text": "7"
+    },
+    {
+     "id": "B",
+     "text": "3",
+     "whyWrong": "The number of orbitals is 2l + 1.",
+     "misconception": "CHE.AT.M.QN_RULES"
+    },
+    {
+     "id": "C",
+     "text": "14",
+     "whyWrong": "14 is the number of electrons it holds.",
+     "misconception": "CHE.AT.M.QN_RULES"
+    },
+    {
+     "id": "D",
+     "text": "5",
+     "whyWrong": "5 is for l = 2.",
+     "misconception": "CHE.AT.M.QN_RULES"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "2l + 1."
+   ],
+   "solution": "2 × 3 + 1 = 7 (f subshell).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.AT.QUANTUM"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

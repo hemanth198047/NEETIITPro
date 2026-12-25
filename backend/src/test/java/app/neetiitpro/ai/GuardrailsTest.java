@@ -20,6 +20,12 @@ class GuardrailsTest {
     assertEquals("ABSTAIN", Guardrails.check("INSUFFICIENT_EVIDENCE", EV, List.of()).reason());
   }
 
+  @Test void blocksShortChemicalFormulasWithSubscriptsAsAnswers() {
+    // "O₂⁺" normalises to the two characters "o₂"; the subscript digit makes it specific enough to block
+    assertTrue(Guardrails.leaks("Bond orders: O₂⁺ 2.5, O₂ 2, O₂⁻ 1.5 [E1]", List.of("O₂⁺")));
+    assertFalse(Guardrails.leaks("Compare the bond orders of the oxygen species [E1]", List.of("O₂⁺")));
+  }
+
   @Test void blocksAnswerLeaksIncludingNumbersButNotNumbersInsideOtherNumbers() {
     assertEquals("ANSWER_LEAK", Guardrails.check("The vertical velocity is zero and the horizontal velocity is unchanged [E1]", EV, List.of("The vertical velocity is zero and the horizontal velocity is unchanged.")).reason());
     assertEquals("ANSWER_LEAK", Guardrails.check("So the height is 5 metres [E1]", EV, List.of("5")).reason());

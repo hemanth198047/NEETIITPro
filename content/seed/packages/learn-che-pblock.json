@@ -1,0 +1,448 @@
+{
+ "lesson": {
+  "id": "learn-che-pblock",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.PBLOCK",
+  "title": "p-Block elements: NCERT revision",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "groups",
+     "title": "Groups 13 to 18",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Inert pair effect: down groups 13–15 the ns² pair resists bonding, so the lower oxidation state grows more stable (Tl⁺, Pb²⁺, Bi³⁺).",
+        "Group 13: boron is a non-metal; BF₃ is a Lewis acid (electron deficient); diborane B₂H₆ has two 3-centre-2-electron (banana) bonds; borax is Na₂B₄O₇·10H₂O; aluminium is amphoteric.",
+        "Group 14: carbon catenates most; allotropes diamond (sp³), graphite (sp², conducts), fullerenes; CO is a poisonous neutral oxide, CO₂ acidic; silicones are (R₂SiO)n polymers; SiCl₄ hydrolyses but CCl₄ does not (no d orbitals in C).",
+        "Group 15: N₂ is inert (triple bond); NH₃ by Haber process; HNO₃ by Ostwald process; white phosphorus is the most reactive (P₄, glows in the dark); H₃PO₃ is dibasic, H₃PO₂ monobasic.",
+        "Group 16: O₃ is a strong oxidiser; H₂SO₄ by the contact process (V₂O₅ catalyst); thermal stability H₂O > H₂S > H₂Se > H₂Te, acid strength the reverse.",
+        "Group 17: F is the strongest oxidising agent; acid strength HF < HCl < HBr < HI; bleaching powder Ca(OCl)₂; interhalogens such as ClF₃.",
+        "Group 18: XeF₂ linear, XeF₄ square planar, XeF₆ distorted octahedral; helium is used in diving gas and for low-temperature work."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling HF the strongest hydrohalic acid.",
+       "fix": "HF is the weakest: its H–F bond is the strongest. HI is the strongest."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Inert pair effect example",
+     "back": "Pb²⁺ more stable than Pb⁴⁺"
+    },
+    {
+     "front": "Diborane bonding",
+     "back": "two 3-centre-2-electron (banana) bonds"
+    },
+    {
+     "front": "BF₃ is a",
+     "back": "Lewis acid"
+    },
+    {
+     "front": "Basicity of H₃PO₃",
+     "back": "2 (dibasic)"
+    },
+    {
+     "front": "Basicity of H₃PO₂",
+     "back": "1 (monobasic)"
+    },
+    {
+     "front": "Contact process catalyst",
+     "back": "V₂O₅"
+    },
+    {
+     "front": "Ostwald process makes",
+     "back": "nitric acid"
+    },
+    {
+     "front": "Strongest hydrohalic acid",
+     "back": "HI"
+    },
+    {
+     "front": "Strongest oxidising halogen",
+     "back": "fluorine"
+    },
+    {
+     "front": "Shape of XeF₂",
+     "back": "linear"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "pb-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Lead shows a more stable +2 oxidation state than +4 because of",
+   "options": [
+    {
+     "id": "A",
+     "text": "the inert pair effect"
+    },
+    {
+     "id": "B",
+     "text": "its small size",
+     "whyWrong": "Lead is a large atom.",
+     "misconception": "CHE.PB.M.INERT_PAIR"
+    },
+    {
+     "id": "C",
+     "text": "its high electronegativity",
+     "whyWrong": "That is not the reason.",
+     "misconception": "CHE.PB.M.INERT_PAIR"
+    },
+    {
+     "id": "D",
+     "text": "d-orbital participation",
+     "whyWrong": "The reason is the reluctance of 6s² to bond.",
+     "misconception": "CHE.PB.M.INERT_PAIR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The 6s² pair."
+   ],
+   "solution": "The 6s² electrons resist bonding, so Pb²⁺ is more stable.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.PB.GROUPS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pb-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The most stable oxidation state of thallium is",
+   "options": [
+    {
+     "id": "A",
+     "text": "+1"
+    },
+    {
+     "id": "B",
+     "text": "+3",
+     "whyWrong": "The group oxidation state becomes less stable down group 13.",
+     "misconception": "CHE.PB.M.INERT_PAIR"
+    },
+    {
+     "id": "C",
+     "text": "+2",
+     "whyWrong": "Group 13 elements show +3 and +1.",
+     "misconception": "CHE.PB.M.INERT_PAIR"
+    },
+    {
+     "id": "D",
+     "text": "+5",
+     "whyWrong": "Thallium is in group 13.",
+     "misconception": "CHE.PB.M.INERT_PAIR"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Inert pair effect at the bottom of group 13."
+   ],
+   "solution": "Tl⁺ is more stable than Tl³⁺.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.PB.GROUPS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pb-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The basicity of phosphorous acid, H₃PO₃, is",
+   "options": [
+    {
+     "id": "A",
+     "text": "2"
+    },
+    {
+     "id": "B",
+     "text": "3",
+     "whyWrong": "One H is bonded directly to P and is not ionisable."
+    },
+    {
+     "id": "C",
+     "text": "1",
+     "whyWrong": "That is H₃PO₂."
+    },
+    {
+     "id": "D",
+     "text": "0",
+     "whyWrong": "It has two P–OH groups."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Count the P–OH bonds."
+   ],
+   "solution": "H₃PO₃ has two P–OH groups and one P–H: dibasic.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.PB.GROUPS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pb-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The strongest acid among the hydrogen halides is",
+   "options": [
+    {
+     "id": "A",
+     "text": "HI"
+    },
+    {
+     "id": "B",
+     "text": "HF",
+     "whyWrong": "HF is the weakest because the H–F bond is very strong."
+    },
+    {
+     "id": "C",
+     "text": "HCl",
+     "whyWrong": "HCl is weaker than HBr and HI."
+    },
+    {
+     "id": "D",
+     "text": "HBr",
+     "whyWrong": "HI is stronger still."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Weakest H–X bond."
+   ],
+   "solution": "Acid strength: HF < HCl < HBr < HI.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.PB.GROUPS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pb-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "SiCl₄ is easily hydrolysed by water but CCl₄ is not, because",
+   "options": [
+    {
+     "id": "A",
+     "text": "silicon has vacant d orbitals that can accept a lone pair from water"
+    },
+    {
+     "id": "B",
+     "text": "carbon is larger than silicon",
+     "whyWrong": "Silicon is larger."
+    },
+    {
+     "id": "C",
+     "text": "CCl₄ is ionic",
+     "whyWrong": "Both are covalent."
+    },
+    {
+     "id": "D",
+     "text": "SiCl₄ is non-polar while CCl₄ is polar",
+     "whyWrong": "Both are non-polar."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Carbon has no d orbitals in its valence shell."
+   ],
+   "solution": "Si can expand its octet using 3d orbitals; C cannot.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.PB.GROUPS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pb-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the contact process for sulphuric acid, the catalyst is",
+   "options": [
+    {
+     "id": "A",
+     "text": "V₂O₅"
+    },
+    {
+     "id": "B",
+     "text": "iron",
+     "whyWrong": "Iron is the Haber process catalyst."
+    },
+    {
+     "id": "C",
+     "text": "platinum gauze only in the Ostwald process",
+     "whyWrong": "Ostwald makes nitric acid."
+    },
+    {
+     "id": "D",
+     "text": "nickel",
+     "whyWrong": "Nickel is for hydrogenation."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Vanadium pentoxide."
+   ],
+   "solution": "SO₂ is oxidised to SO₃ over V₂O₅.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.PB.GROUPS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pb-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Diborane (B₂H₆) has",
+   "options": [
+    {
+     "id": "A",
+     "text": "two 3-centre-2-electron bridge bonds"
+    },
+    {
+     "id": "B",
+     "text": "a B–B double bond",
+     "whyWrong": "There is no B–B bond."
+    },
+    {
+     "id": "C",
+     "text": "ionic B–H bonds",
+     "whyWrong": "The bonds are covalent."
+    },
+    {
+     "id": "D",
+     "text": "four bridging hydrogens",
+     "whyWrong": "Two hydrogens bridge; four are terminal."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Banana bonds."
+   ],
+   "solution": "Two B–H–B bridges, each a 3-centre-2-electron bond, with four terminal B–H bonds.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.PB.GROUPS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pb-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The thermal stability of the hydrides of group 16 follows the order",
+   "options": [
+    {
+     "id": "A",
+     "text": "H₂O > H₂S > H₂Se > H₂Te"
+    },
+    {
+     "id": "B",
+     "text": "H₂Te > H₂Se > H₂S > H₂O",
+     "whyWrong": "That is the order of acid strength."
+    },
+    {
+     "id": "C",
+     "text": "all equal",
+     "whyWrong": "Bond strength falls down the group."
+    },
+    {
+     "id": "D",
+     "text": "H₂S > H₂O > H₂Se > H₂Te",
+     "whyWrong": "H₂O is the most stable."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The E–H bond weakens down the group."
+   ],
+   "solution": "Stability falls as the E–H bond weakens down the group.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.PB.GROUPS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

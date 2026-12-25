@@ -1,0 +1,378 @@
+{
+ "lesson": {
+  "id": "learn-che-practical",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.PRACTICAL",
+  "title": "Practical chemistry: tests and titrations",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "tests",
+     "title": "Tests and titrations",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Functional groups: unsaturation (bromine water decolourised; Baeyer's reagent); alcohols (ceric ammonium nitrate gives red; Lucas test); phenols (neutral FeCl₃ gives violet); aldehydes (Tollens' silver mirror, Fehling's red precipitate, Schiff's pink); ketones (2,4-DNP gives orange-yellow precipitate, as do aldehydes); carboxylic acids (NaHCO₃ effervescence of CO₂); primary amines (carbylamine test; azo dye).",
+        "Proteins: biuret test (violet); carbohydrates: Molisch's test (violet ring); fats: acrolein test.",
+        "Titrations: oxalic acid vs NaOH (phenolphthalein, colourless to pink); KMnO₄ vs oxalic acid or Mohr's salt (KMnO₄ is its own indicator, pale pink end point; the oxalic acid titration needs warming to 60–70 °C).",
+        "Salt analysis cations: group I Pb²⁺ (dil. HCl), group II Cu²⁺ (H₂S in acid), group III Al³⁺, Fe³⁺ (NH₄OH + NH₄Cl), group IV Zn²⁺, Mn²⁺, Ni²⁺, Co²⁺ (H₂S in ammoniacal), group V Ba²⁺, Sr²⁺, Ca²⁺ ((NH₄)₂CO₃), group VI Mg²⁺, NH₄⁺ (Nessler's reagent gives brown precipitate).",
+        "Anions: CO₃²⁻ (effervescence with dil. acid), S²⁻ (lead acetate black), SO₄²⁻ (BaCl₂ white, insoluble in HCl), NO₃⁻ (brown ring test), Cl⁻ (AgNO₃ white, soluble in NH₄OH)."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Titration",
+       "problem": "10 mL of 0.1 M oxalic acid (H₂C₂O₄, dibasic) is neutralised by NaOH. How many millimoles of NaOH are needed?",
+       "steps": [
+        "Oxalic acid: 10 × 0.1 = 1 mmol, which gives 2 mmol H⁺."
+       ],
+       "answer": "2 mmol"
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Phenol test",
+     "back": "neutral FeCl₃ gives violet"
+    },
+    {
+     "front": "Aldehyde and ketone test",
+     "back": "2,4-DNP (orange-yellow precipitate)"
+    },
+    {
+     "front": "Carboxylic acid test",
+     "back": "NaHCO₃ gives CO₂ effervescence"
+    },
+    {
+     "front": "Protein test",
+     "back": "biuret (violet)"
+    },
+    {
+     "front": "Carbohydrate test",
+     "back": "Molisch's (violet ring)"
+    },
+    {
+     "front": "KMnO₄ titration indicator",
+     "back": "self (pale pink end point)"
+    },
+    {
+     "front": "Oxalic acid with KMnO₄ needs",
+     "back": "warming to 60–70 °C"
+    },
+    {
+     "front": "Nitrate test",
+     "back": "brown ring"
+    },
+    {
+     "front": "Ammonium ion test",
+     "back": "Nessler's reagent (brown)"
+    },
+    {
+     "front": "Group II reagent",
+     "back": "H₂S in dilute HCl"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "pr-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Phenols give a violet colour with",
+   "options": [
+    {
+     "id": "A",
+     "text": "neutral FeCl₃ solution"
+    },
+    {
+     "id": "B",
+     "text": "Tollens' reagent",
+     "whyWrong": "Tollens' tests aldehydes."
+    },
+    {
+     "id": "C",
+     "text": "NaHCO₃",
+     "whyWrong": "Phenols are too weak to release CO₂ from NaHCO₃."
+    },
+    {
+     "id": "D",
+     "text": "2,4-DNP",
+     "whyWrong": "2,4-DNP tests carbonyl groups."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "An iron(III) complex."
+   ],
+   "solution": "Phenols form violet complexes with neutral ferric chloride.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.PRAC.TESTS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pr-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In a titration of oxalic acid with KMnO₄, the indicator used is",
+   "options": [
+    {
+     "id": "A",
+     "text": "KMnO₄ itself"
+    },
+    {
+     "id": "B",
+     "text": "phenolphthalein",
+     "whyWrong": "Phenolphthalein is for acid–base titrations."
+    },
+    {
+     "id": "C",
+     "text": "methyl orange",
+     "whyWrong": "Methyl orange is for acid–base titrations."
+    },
+    {
+     "id": "D",
+     "text": "starch",
+     "whyWrong": "Starch is for iodine titrations."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The permanent pale pink colour."
+   ],
+   "solution": "KMnO₄ is a self-indicator: excess MnO₄⁻ gives a pale pink end point.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.PRAC.TESTS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pr-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A compound gives effervescence with NaHCO₃. It most likely contains",
+   "options": [
+    {
+     "id": "A",
+     "text": "a carboxylic acid group"
+    },
+    {
+     "id": "B",
+     "text": "a phenol group",
+     "whyWrong": "Phenols are too weakly acidic to release CO₂."
+    },
+    {
+     "id": "C",
+     "text": "an alcohol group",
+     "whyWrong": "Alcohols do not react with NaHCO₃."
+    },
+    {
+     "id": "D",
+     "text": "a ketone group",
+     "whyWrong": "Ketones are not acidic enough."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Stronger than carbonic acid."
+   ],
+   "solution": "Carboxylic acids release CO₂ from hydrogencarbonate.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.PRAC.TESTS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pr-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The brown ring test is used to detect",
+   "options": [
+    {
+     "id": "A",
+     "text": "nitrate ions"
+    },
+    {
+     "id": "B",
+     "text": "sulphate ions",
+     "whyWrong": "Sulphate gives a white precipitate with BaCl₂."
+    },
+    {
+     "id": "C",
+     "text": "chloride ions",
+     "whyWrong": "Chloride gives a white precipitate with AgNO₃."
+    },
+    {
+     "id": "D",
+     "text": "carbonate ions",
+     "whyWrong": "Carbonate gives effervescence with dilute acid."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "[Fe(H₂O)₅NO]²⁺."
+   ],
+   "solution": "Nitrate gives a brown ring with FeSO₄ and conc. H₂SO₄.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.PRAC.TESTS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pr-005",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "10 mL of 0.1 M oxalic acid (a dibasic acid) is titrated with 0.05 M NaOH. Find the volume of NaOH (in mL) needed.",
+   "answerKey": {
+    "value": "40",
+    "absTol": "0.1"
+   },
+   "hints": [
+    "Each oxalic acid gives 2 H⁺."
+   ],
+   "solution": "10 × 0.1 × 2 = 2 mmol H⁺; V = 2/0.05 = 40 mL.",
+   "difficulty": 2,
+   "expectedTimeSec": 50,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.PRAC.TESTS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pr-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In salt analysis, Cu²⁺ is precipitated in group II by",
+   "options": [
+    {
+     "id": "A",
+     "text": "H₂S in the presence of dilute HCl"
+    },
+    {
+     "id": "B",
+     "text": "dilute HCl alone",
+     "whyWrong": "That precipitates group I (Pb²⁺)."
+    },
+    {
+     "id": "C",
+     "text": "NH₄OH in the presence of NH₄Cl",
+     "whyWrong": "That is the group III reagent."
+    },
+    {
+     "id": "D",
+     "text": "(NH₄)₂CO₃",
+     "whyWrong": "That is the group V reagent."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Sulphides with very low Ksp precipitate in acid."
+   ],
+   "solution": "Group II cations are precipitated as sulphides by H₂S in acidic medium.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.PRAC.TESTS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "pr-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Proteins are detected by the",
+   "options": [
+    {
+     "id": "A",
+     "text": "biuret test"
+    },
+    {
+     "id": "B",
+     "text": "Molisch's test",
+     "whyWrong": "Molisch's test is for carbohydrates."
+    },
+    {
+     "id": "C",
+     "text": "acrolein test",
+     "whyWrong": "The acrolein test is for fats."
+    },
+    {
+     "id": "D",
+     "text": "Lucas test",
+     "whyWrong": "The Lucas test is for alcohols."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A violet colour with alkaline CuSO₄."
+   ],
+   "solution": "Peptide bonds give a violet colour in the biuret test.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.PRAC.TESTS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

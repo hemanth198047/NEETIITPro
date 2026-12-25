@@ -1,0 +1,442 @@
+{
+ "lesson": {
+  "id": "learn-che-biomolecules",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.BIOMOLECULES",
+  "title": "Biomolecules: carbohydrates, proteins, vitamins, nucleic acids",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "molecules",
+     "title": "Key facts",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Carbohydrates: monosaccharides (glucose, fructose), disaccharides (sucrose = glucose + fructose; maltose = 2 glucose; lactose = glucose + galactose), polysaccharides (starch, cellulose, glycogen).",
+        "Reducing sugars reduce Tollens' and Fehling's reagents: all monosaccharides, maltose, lactose. Sucrose is non-reducing (the C1 of glucose and C2 of fructose are both used in the glycosidic bond).",
+        "Glucose: open-chain structure shown by reactions with HI (n-hexane), NH₂OH (oxime), Br₂ water (gluconic acid), HNO₃ (saccharic acid); it does not give Schiff's test or react with NaHSO₃, supporting a cyclic structure. α and β forms are anomers.",
+        "Starch: amylose (15–20%, unbranched, α-1,4) and amylopectin (80–85%, branched). Cellulose: β-glucose units.",
+        "Proteins: α-amino acids joined by peptide bonds; essential amino acids cannot be made by the body; primary to quaternary structures; denaturation destroys secondary and tertiary structure (boiled egg, curdling of milk) but not the primary structure.",
+        "Vitamins: fat-soluble A, D, E, K; water-soluble B group and C (must be taken regularly; B₁₂ is stored in the liver). Deficiencies: A night blindness, B₁ beriberi, C scurvy, D rickets, E fragile RBCs, K slow clotting.",
+        "Nucleic acids: DNA has deoxyribose and thymine; RNA has ribose and uracil."
+       ]
+      },
+      {
+       "type": "mistake",
+       "mistake": "Calling sucrose a reducing sugar.",
+       "fix": "Both anomeric carbons are tied up in the glycosidic bond, so sucrose is non-reducing."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Sucrose",
+     "back": "glucose + fructose, non-reducing"
+    },
+    {
+     "front": "Maltose",
+     "back": "two glucose units, reducing"
+    },
+    {
+     "front": "Lactose",
+     "back": "glucose + galactose"
+    },
+    {
+     "front": "Amylose share of starch",
+     "back": "15–20%"
+    },
+    {
+     "front": "Cellulose is made of",
+     "back": "β-D-glucose"
+    },
+    {
+     "front": "Denaturation destroys",
+     "back": "secondary and tertiary structure"
+    },
+    {
+     "front": "Fat-soluble vitamins",
+     "back": "A, D, E, K"
+    },
+    {
+     "front": "Vitamin C deficiency",
+     "back": "scurvy"
+    },
+    {
+     "front": "Vitamin B₁ deficiency",
+     "back": "beriberi"
+    },
+    {
+     "front": "Vitamin D deficiency",
+     "back": "rickets"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "cbm-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which of these is a non-reducing sugar?",
+   "options": [
+    {
+     "id": "A",
+     "text": "sucrose"
+    },
+    {
+     "id": "B",
+     "text": "glucose",
+     "whyWrong": "All monosaccharides are reducing."
+    },
+    {
+     "id": "C",
+     "text": "maltose",
+     "whyWrong": "Maltose has a free anomeric carbon."
+    },
+    {
+     "id": "D",
+     "text": "lactose",
+     "whyWrong": "Lactose has a free anomeric carbon."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Both anomeric carbons are joined."
+   ],
+   "solution": "Sucrose links C1 of glucose and C2 of fructose, leaving no free reducing group.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.BIO"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cbm-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Hydrolysis of sucrose gives",
+   "options": [
+    {
+     "id": "A",
+     "text": "glucose and fructose"
+    },
+    {
+     "id": "B",
+     "text": "glucose only",
+     "whyWrong": "That is maltose."
+    },
+    {
+     "id": "C",
+     "text": "glucose and galactose",
+     "whyWrong": "That is lactose."
+    },
+    {
+     "id": "D",
+     "text": "fructose only",
+     "whyWrong": "It gives two different sugars."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Invert sugar."
+   ],
+   "solution": "Sucrose → glucose + fructose.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.ORG.BIO"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cbm-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Glucose does not give Schiff's test or form a hydrogensulphite addition product with NaHSO₃. This suggests that",
+   "options": [
+    {
+     "id": "A",
+     "text": "glucose exists mainly in a cyclic form without a free aldehyde group"
+    },
+    {
+     "id": "B",
+     "text": "glucose has no carbonyl group at all",
+     "whyWrong": "Other reactions show it has an aldehyde group."
+    },
+    {
+     "id": "C",
+     "text": "glucose is a ketone",
+     "whyWrong": "Glucose is an aldose."
+    },
+    {
+     "id": "D",
+     "text": "glucose is a disaccharide",
+     "whyWrong": "It is a monosaccharide."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The open chain is a small fraction."
+   ],
+   "solution": "The aldehyde is mostly tied up in the six-membered ring (pyranose).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.BIO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cbm-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "When an egg is boiled, the proteins",
+   "options": [
+    {
+     "id": "A",
+     "text": "are denatured: secondary and tertiary structures are lost, primary structure remains"
+    },
+    {
+     "id": "B",
+     "text": "lose their primary structure",
+     "whyWrong": "Peptide bonds are not broken by boiling."
+    },
+    {
+     "id": "C",
+     "text": "become more soluble",
+     "whyWrong": "Denatured egg white coagulates."
+    },
+    {
+     "id": "D",
+     "text": "are converted to carbohydrates",
+     "whyWrong": "No such change occurs."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The amino acid sequence survives."
+   ],
+   "solution": "Heat disrupts hydrogen bonds and folding; the sequence is unchanged.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.BIO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cbm-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which vitamin is water-soluble?",
+   "options": [
+    {
+     "id": "A",
+     "text": "vitamin C"
+    },
+    {
+     "id": "B",
+     "text": "vitamin A",
+     "whyWrong": "Vitamin A is fat-soluble."
+    },
+    {
+     "id": "C",
+     "text": "vitamin D",
+     "whyWrong": "Vitamin D is fat-soluble."
+    },
+    {
+     "id": "D",
+     "text": "vitamin K",
+     "whyWrong": "Vitamin K is fat-soluble."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "A, D, E, K are fat-soluble."
+   ],
+   "solution": "Vitamin C and the B group are water-soluble.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.ORG.BIO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cbm-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Deficiency of vitamin B₁ causes",
+   "options": [
+    {
+     "id": "A",
+     "text": "beriberi"
+    },
+    {
+     "id": "B",
+     "text": "scurvy",
+     "whyWrong": "Scurvy is due to lack of vitamin C."
+    },
+    {
+     "id": "C",
+     "text": "rickets",
+     "whyWrong": "Rickets is due to lack of vitamin D."
+    },
+    {
+     "id": "D",
+     "text": "night blindness",
+     "whyWrong": "Night blindness is due to lack of vitamin A."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Thiamine."
+   ],
+   "solution": "Lack of vitamin B₁ (thiamine) causes beriberi.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.ORG.BIO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cbm-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Cellulose differs from starch in that cellulose is made of",
+   "options": [
+    {
+     "id": "A",
+     "text": "β-D-glucose units"
+    },
+    {
+     "id": "B",
+     "text": "α-D-glucose units",
+     "whyWrong": "Starch is made of α-glucose."
+    },
+    {
+     "id": "C",
+     "text": "fructose units",
+     "whyWrong": "Both are glucose polymers."
+    },
+    {
+     "id": "D",
+     "text": "amino acids",
+     "whyWrong": "Both are carbohydrates."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Humans cannot digest this linkage."
+   ],
+   "solution": "Cellulose is a straight-chain polymer of β-D-glucose.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.ORG.BIO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "cbm-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The base present in RNA but not in DNA is",
+   "options": [
+    {
+     "id": "A",
+     "text": "uracil"
+    },
+    {
+     "id": "B",
+     "text": "thymine",
+     "whyWrong": "Thymine is in DNA."
+    },
+    {
+     "id": "C",
+     "text": "adenine",
+     "whyWrong": "Adenine is in both."
+    },
+    {
+     "id": "D",
+     "text": "guanine",
+     "whyWrong": "Guanine is in both."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "It pairs with adenine in RNA."
+   ],
+   "solution": "RNA has uracil in place of thymine.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.ORG.BIO"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

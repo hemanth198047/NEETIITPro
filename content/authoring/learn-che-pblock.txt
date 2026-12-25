@@ -1,0 +1,91 @@
+# p-Block elements, built from scratch.
+
+=== LEARN learn-che-pblock | CHE.U.PBLOCK | p-Block elements: NCERT revision | CHEMISTRY
+## groups | Groups 13 to 18 | quick,standard,deep
+list: Inert pair effect: down groups 13–15 the ns² pair resists bonding, so the lower oxidation state grows more stable (Tl⁺, Pb²⁺, Bi³⁺). ;; Group 13: boron is a non-metal; BF₃ is a Lewis acid (electron deficient); diborane B₂H₆ has two 3-centre-2-electron (banana) bonds; borax is Na₂B₄O₇·10H₂O; aluminium is amphoteric. ;; Group 14: carbon catenates most; allotropes diamond (sp³), graphite (sp², conducts), fullerenes; CO is a poisonous neutral oxide, CO₂ acidic; silicones are (R₂SiO)n polymers; SiCl₄ hydrolyses but CCl₄ does not (no d orbitals in C). ;; Group 15: N₂ is inert (triple bond); NH₃ by Haber process; HNO₃ by Ostwald process; white phosphorus is the most reactive (P₄, glows in the dark); H₃PO₃ is dibasic, H₃PO₂ monobasic. ;; Group 16: O₃ is a strong oxidiser; H₂SO₄ by the contact process (V₂O₅ catalyst); thermal stability H₂O > H₂S > H₂Se > H₂Te, acid strength the reverse. ;; Group 17: F is the strongest oxidising agent; acid strength HF < HCl < HBr < HI; bleaching powder Ca(OCl)₂; interhalogens such as ClF₃. ;; Group 18: XeF₂ linear, XeF₄ square planar, XeF₆ distorted octahedral; helium is used in diving gas and for low-temperature work.
+mistake: Calling HF the strongest hydrohalic acid. :: HF is the weakest: its H–F bond is the strongest. HI is the strongest.
+
+card: Inert pair effect example :: Pb²⁺ more stable than Pb⁴⁺
+card: Diborane bonding :: two 3-centre-2-electron (banana) bonds
+card: BF₃ is a :: Lewis acid
+card: Basicity of H₃PO₃ :: 2 (dibasic)
+card: Basicity of H₃PO₂ :: 1 (monobasic)
+card: Contact process catalyst :: V₂O₅
+card: Ostwald process makes :: nitric acid
+card: Strongest hydrohalic acid :: HI
+card: Strongest oxidising halogen :: fluorine
+card: Shape of XeF₂ :: linear
+
+=== BANK CHE.U.PBLOCK | learn-che-pblock
+
+--- Q pb-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.PB.GROUPS | diag
+stem: Lead shows a more stable +2 oxidation state than +4 because of
+*A: the inert pair effect
+B: its small size :: Lead is a large atom. :: CHE.PB.M.INERT_PAIR
+C: its high electronegativity :: That is not the reason. :: CHE.PB.M.INERT_PAIR
+D: d-orbital participation :: The reason is the reluctance of 6s² to bond. :: CHE.PB.M.INERT_PAIR
+hint: The 6s² pair.
+solution: The 6s² electrons resist bonding, so Pb²⁺ is more stable.
+
+--- Q pb-002 | SINGLE | d2 | 40s | APPLY | skills: CHE.PB.GROUPS | diag
+stem: The most stable oxidation state of thallium is
+*A: +1
+B: +3 :: The group oxidation state becomes less stable down group 13. :: CHE.PB.M.INERT_PAIR
+C: +2 :: Group 13 elements show +3 and +1. :: CHE.PB.M.INERT_PAIR
+D: +5 :: Thallium is in group 13. :: CHE.PB.M.INERT_PAIR
+hint: Inert pair effect at the bottom of group 13.
+solution: Tl⁺ is more stable than Tl³⁺.
+
+--- Q pb-003 | SINGLE | d2 | 40s | REMEMBER | skills: CHE.PB.GROUPS
+stem: The basicity of phosphorous acid, H₃PO₃, is
+*A: 2
+B: 3 :: One H is bonded directly to P and is not ionisable.
+C: 1 :: That is H₃PO₂.
+D: 0 :: It has two P–OH groups.
+hint: Count the P–OH bonds.
+solution: H₃PO₃ has two P–OH groups and one P–H: dibasic.
+
+--- Q pb-004 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.PB.GROUPS
+stem: The strongest acid among the hydrogen halides is
+*A: HI
+B: HF :: HF is the weakest because the H–F bond is very strong.
+C: HCl :: HCl is weaker than HBr and HI.
+D: HBr :: HI is stronger still.
+hint: Weakest H–X bond.
+solution: Acid strength: HF < HCl < HBr < HI.
+
+--- Q pb-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.PB.GROUPS
+stem: SiCl₄ is easily hydrolysed by water but CCl₄ is not, because
+*A: silicon has vacant d orbitals that can accept a lone pair from water
+B: carbon is larger than silicon :: Silicon is larger.
+C: CCl₄ is ionic :: Both are covalent.
+D: SiCl₄ is non-polar while CCl₄ is polar :: Both are non-polar.
+hint: Carbon has no d orbitals in its valence shell.
+solution: Si can expand its octet using 3d orbitals; C cannot.
+
+--- Q pb-006 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.PB.GROUPS
+stem: In the contact process for sulphuric acid, the catalyst is
+*A: V₂O₅
+B: iron :: Iron is the Haber process catalyst.
+C: platinum gauze only in the Ostwald process :: Ostwald makes nitric acid.
+D: nickel :: Nickel is for hydrogenation.
+hint: Vanadium pentoxide.
+solution: SO₂ is oxidised to SO₃ over V₂O₅.
+
+--- Q pb-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.PB.GROUPS
+stem: Diborane (B₂H₆) has
+*A: two 3-centre-2-electron bridge bonds
+B: a B–B double bond :: There is no B–B bond.
+C: ionic B–H bonds :: The bonds are covalent.
+D: four bridging hydrogens :: Two hydrogens bridge; four are terminal.
+hint: Banana bonds.
+solution: Two B–H–B bridges, each a 3-centre-2-electron bond, with four terminal B–H bonds.
+
+--- Q pb-008 | SINGLE | d2 | 40s | APPLY | skills: CHE.PB.GROUPS
+stem: The thermal stability of the hydrides of group 16 follows the order
+*A: H₂O > H₂S > H₂Se > H₂Te
+B: H₂Te > H₂Se > H₂S > H₂O :: That is the order of acid strength.
+C: all equal :: Bond strength falls down the group.
+D: H₂S > H₂O > H₂Se > H₂Te :: H₂O is the most stable.
+hint: The E–H bond weakens down the group.
+solution: Stability falls as the E–H bond weakens down the group.

@@ -1,0 +1,102 @@
+# Solutions, built from scratch.
+
+=== LEARN learn-che-solutions | CHE.U.SOLUTIONS | Solutions: Raoult's law and colligative properties | CHEMISTRY
+## start | Count the particles | quick,standard,deep
+p: Colligative properties (lowering of vapour pressure, rise in boiling point, fall in freezing point, osmotic pressure) depend only on how many solute particles there are, not on what they are. So the key step is always: how many particles does each formula unit give? That number is the van 't Hoff factor i.
+
+## raoult | Raoult's law and deviations | quick,standard,deep
+eq: p_A = x_A p_A^\circ,\qquad \dfrac{p^\circ - p}{p^\circ} = x_{\text{solute}} :: Raoult's law and relative lowering of vapour pressure
+list: Ideal solutions obey Raoult's law at all compositions: ΔH_mix = 0, ΔV_mix = 0 (benzene + toluene, n-hexane + n-heptane). ;; Positive deviation: A–B attractions weaker than A–A and B–B; vapour pressure higher; ΔH_mix > 0; minimum-boiling azeotrope (ethanol + water, ethanol + acetone). ;; Negative deviation: A–B attractions stronger; vapour pressure lower; ΔH_mix < 0; maximum-boiling azeotrope (chloroform + acetone, HNO₃ + water). ;; Henry's law: p = K_H x; a larger K_H means lower solubility; gas solubility falls with temperature.
+
+## colligative | Colligative properties | quick,standard,deep
+eq: \Delta T_b = i K_b m,\qquad \Delta T_f = i K_f m,\qquad \pi = iCRT :: boiling point, freezing point, osmotic pressure
+list: i = 1 for non-electrolytes (glucose, urea); about 2 for NaCl and KCl; about 3 for CaCl₂ and K₂SO₄; less than 1 when the solute associates (ethanoic acid dimerises in benzene, i ≈ 0.5). ;; Kf of water is 1.86 K kg/mol; Kb of water is 0.52 K kg/mol. ;; Osmotic pressure is the best method for proteins and polymers (works at room temperature, large effect). ;; Isotonic solutions have equal osmotic pressure (0.9% NaCl is isotonic with blood). Reverse osmosis desalinates sea water.
+example: Freezing point :: Find the freezing point of a solution of 0.1 mol of NaCl in 1 kg of water (Kf = 1.86, i = 2). :: ΔTf = 2 × 1.86 × 0.1 = 0.372 K. :: −0.372 °C
+mistake: Using i = 1 for NaCl. :: NaCl splits into Na⁺ and Cl⁻, so i ≈ 2.
+
+card: Raoult's law :: p_A = x_A p°_A
+card: Positive deviation example :: ethanol + water (minimum-boiling azeotrope)
+card: Negative deviation example :: chloroform + acetone (maximum-boiling azeotrope)
+card: Higher Henry's constant means :: lower solubility
+card: Kf of water :: 1.86 K kg/mol
+card: Kb of water :: 0.52 K kg/mol
+card: van 't Hoff factor of CaCl₂ :: about 3
+card: Best colligative method for proteins :: osmotic pressure
+card: Isotonic with blood :: 0.9% NaCl
+
+=== BANK CHE.U.SOLUTIONS | learn-che-solutions
+
+--- Q sol-001 | SINGLE | d2 | 40s | APPLY | skills: CHE.SOL.COLLIG | diag
+stem: Equimolal aqueous solutions of glucose, NaCl and CaCl₂ are prepared. The order of their freezing-point depression is
+*A: CaCl₂ > NaCl > glucose
+B: glucose > NaCl > CaCl₂ :: More particles give a bigger depression. :: CHE.SOL.M.VANTHOFF
+C: all equal :: Equal molality, but different numbers of particles. :: CHE.SOL.M.VANTHOFF
+D: NaCl > CaCl₂ > glucose :: CaCl₂ gives three ions, NaCl two. :: CHE.SOL.M.VANTHOFF
+hint: Compare i: 1, 2 and 3.
+solution: ΔTf ∝ i: CaCl₂ (3) > NaCl (2) > glucose (1).
+
+--- Q sol-002 | NUMERIC | d2 | 50s | APPLY | skills: CHE.SOL.COLLIG
+stem: 0.1 mol of NaCl is dissolved in 1 kg of water (Kf = 1.86 K kg/mol, i = 2). Find the depression of freezing point in K.
+answer: 0.372 ± 0.002
+hint: ΔTf = i Kf m.
+solution: 2 × 1.86 × 0.1 = 0.372 K.
+calc: 2*1.86*0.1 = 0.372
+
+--- Q sol-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.SOL.COLLIG | diag
+stem: Ethanoic acid dissolved in benzene shows a molar mass about twice its true value. This is because it
+*A: forms dimers through hydrogen bonding, so i is about 0.5
+B: ionises completely, so i is about 2 :: Ionisation would lower the apparent molar mass. :: CHE.SOL.M.VANTHOFF
+C: reacts with benzene :: It associates with itself. :: CHE.SOL.M.VANTHOFF
+D: evaporates from the solution :: The effect comes from association. :: CHE.SOL.M.VANTHOFF
+hint: Fewer particles than formula units.
+solution: Dimerisation halves the number of particles, doubling the apparent molar mass.
+
+--- Q sol-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.SOL.RAOULT | diag
+stem: A mixture of chloroform and acetone shows
+*A: negative deviation from Raoult's law, forming a maximum-boiling azeotrope
+B: positive deviation, forming a minimum-boiling azeotrope :: Chloroform and acetone hydrogen-bond to each other strongly. :: CHE.SOL.M.DEVIATION
+C: ideal behaviour :: Their mixing gives out heat; it is not ideal. :: CHE.SOL.M.DEVIATION
+D: positive deviation, forming a maximum-boiling azeotrope :: Positive deviation gives minimum-boiling azeotropes. :: CHE.SOL.M.DEVIATION
+hint: A new hydrogen bond forms between them.
+solution: Stronger A–B attraction lowers the vapour pressure: negative deviation, maximum-boiling azeotrope.
+
+--- Q sol-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.SOL.RAOULT
+stem: For an ideal solution,
+*A: ΔH_mix = 0 and ΔV_mix = 0
+B: ΔH_mix > 0 :: That is positive deviation. :: CHE.SOL.M.DEVIATION
+C: ΔH_mix < 0 :: That is negative deviation. :: CHE.SOL.M.DEVIATION
+D: the vapour pressure is always higher than Raoult's law predicts :: That is positive deviation. :: CHE.SOL.M.DEVIATION
+hint: Like mixing benzene and toluene.
+solution: Ideal solutions have no heat or volume change on mixing.
+
+--- Q sol-006 | NUMERIC | d2 | 50s | APPLY | skills: CHE.SOL.RAOULT
+stem: The vapour pressure of pure water is 100 mm Hg at some temperature. A non-volatile solute is added so that its mole fraction is 0.05. Find the vapour pressure of the solution in mm Hg.
+answer: 95 ± 0.1
+hint: p = x_water × p°.
+solution: x_water = 0.95, so p = 95 mm Hg.
+calc: (1 - 0.05)*100 = 95
+
+--- Q sol-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.SOL.RAOULT
+stem: A gas with a higher Henry's law constant (K_H) at a given temperature has
+*A: lower solubility in the liquid
+B: higher solubility in the liquid :: p = K_H x: a larger K_H means a smaller x at the same pressure.
+C: the same solubility as any other gas :: K_H differs between gases.
+D: solubility that rises with temperature :: Gas solubility usually falls as temperature rises.
+hint: x = p/K_H.
+solution: At a given pressure, x is smaller when K_H is larger.
+
+--- Q sol-008 | SINGLE | d1 | 30s | UNDERSTAND | skills: CHE.SOL.COLLIG
+stem: The molar masses of proteins are best found by measuring
+*A: osmotic pressure
+B: elevation of boiling point :: Heating denatures proteins, and the effect is tiny.
+C: depression of freezing point :: The effect is too small to measure accurately.
+D: relative lowering of vapour pressure :: The effect is tiny for large molecules.
+hint: It works at room temperature and gives a large reading.
+solution: Osmotic pressure is measured at room temperature and is large even for dilute solutions.
+
+--- Q sol-009 | NUMERIC | d3 | 60s | APPLY | skills: CHE.SOL.COLLIG
+stem: Find the osmotic pressure (in atm) of a 0.1 M glucose solution at 300 K (R = 0.0821 L atm/(mol K)).
+answer: 2.46 ± 0.01
+hint: π = CRT, with i = 1.
+solution: 0.1 × 0.0821 × 300 = 2.463 atm.
+calc: 0.1*0.0821*300 = 2.463

@@ -1,0 +1,465 @@
+{
+ "lesson": {
+  "id": "learn-che-coordination",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.COORD",
+  "title": "Coordination compounds: from Werner to crystal fields",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "theory",
+     "title": "Theory, naming, isomerism, CFT",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Werner: primary valency (ionisable, oxidation state) and secondary valency (non-ionisable, coordination number).",
+        "[Co(NH₃)₆]Cl₃ gives 4 ions in solution and 3 mol AgCl with AgNO₃.",
+        "Ligands: monodentate (NH₃, Cl⁻), bidentate (en, oxalate), hexadentate (EDTA⁴⁻); ambidentate (NO₂⁻/ONO⁻, SCN⁻/NCS⁻).",
+        "Naming: ligands alphabetically, then the metal and its oxidation state in Roman numerals; anionic complexes end in -ate (ferrate, cuprate). K₄[Fe(CN)₆] is potassium hexacyanidoferrate(II).",
+        "Isomerism: ionisation ([Co(NH₃)₅SO₄]Br and [Co(NH₃)₅Br]SO₄), linkage, coordination, hydrate; geometrical (cis/trans in square planar MA₂B₂ and octahedral MA₄B₂; fac/mer in MA₃B₃); optical ([Co(en)₃]³⁺).",
+        "Valence bond theory: [Ni(CN)₄]²⁻ dsp², square planar, diamagnetic; [NiCl₄]²⁻ sp³, tetrahedral, paramagnetic.",
+        "Crystal field theory: in an octahedral field d splits into t₂g (lower) and e_g (higher) by Δ₀; Δt ≈ (4/9)Δ₀. Spectrochemical series: I⁻ < Br⁻ < SCN⁻ < Cl⁻ < S²⁻ < F⁻ < OH⁻ < C₂O₄²⁻ < H₂O < NCS⁻ < EDTA⁴⁻ < NH₃ < en < CN⁻ < CO.",
+        "Uses: EDTA estimates hardness of water; cisplatin treats cancer; haemoglobin (Fe), chlorophyll (Mg), vitamin B₁₂ (Co)."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "Counting ions",
+       "problem": "How many moles of AgCl precipitate when excess AgNO₃ is added to 1 mol of [CoCl(NH₃)₅]Cl₂?",
+       "steps": [
+        "Only the two Cl⁻ outside the bracket are free."
+       ],
+       "answer": "2 mol"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Counting the chloride inside the coordination sphere.",
+       "fix": "Only counter-ions outside the square brackets precipitate."
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Primary valency",
+     "back": "ionisable; oxidation state"
+    },
+    {
+     "front": "Secondary valency",
+     "back": "coordination number"
+    },
+    {
+     "front": "Hexadentate ligand",
+     "back": "EDTA⁴⁻"
+    },
+    {
+     "front": "Ambidentate ligands",
+     "back": "NO₂⁻ and SCN⁻"
+    },
+    {
+     "front": "K₄[Fe(CN)₆]",
+     "back": "potassium hexacyanidoferrate(II)"
+    },
+    {
+     "front": "[Ni(CN)₄]²⁻",
+     "back": "dsp², square planar, diamagnetic"
+    },
+    {
+     "front": "[NiCl₄]²⁻",
+     "back": "sp³, tetrahedral, paramagnetic"
+    },
+    {
+     "front": "Strongest-field ligand",
+     "back": "CO"
+    },
+    {
+     "front": "Δt and Δ₀",
+     "back": "Δt ≈ (4/9)Δ₀"
+    },
+    {
+     "front": "Metal in chlorophyll / B₁₂",
+     "back": "Mg / Co"
+    },
+    {
+     "front": "Anticancer complex",
+     "back": "cisplatin"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "co-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "With excess AgNO₃, one mole of [CoCl(NH₃)₅]Cl₂ gives",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 mol of AgCl"
+    },
+    {
+     "id": "B",
+     "text": "3 mol of AgCl",
+     "whyWrong": "The chloride inside the bracket is bound to Co and does not precipitate."
+    },
+    {
+     "id": "C",
+     "text": "1 mol of AgCl",
+     "whyWrong": "Two chlorides are outside the coordination sphere."
+    },
+    {
+     "id": "D",
+     "text": "no AgCl",
+     "whyWrong": "The counter-ion chlorides precipitate."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Count chlorides outside the brackets."
+   ],
+   "solution": "Two Cl⁻ counter-ions give 2 mol AgCl.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.CO.NAMING"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "co-002",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The complex [Ni(CN)₄]²⁻ is",
+   "options": [
+    {
+     "id": "A",
+     "text": "square planar and diamagnetic"
+    },
+    {
+     "id": "B",
+     "text": "tetrahedral and paramagnetic",
+     "whyWrong": "That is [NiCl₄]²⁻ with a weak-field ligand.",
+     "misconception": "CHE.CO.M.CFT"
+    },
+    {
+     "id": "C",
+     "text": "octahedral and diamagnetic",
+     "whyWrong": "It has four ligands.",
+     "misconception": "CHE.CO.M.CFT"
+    },
+    {
+     "id": "D",
+     "text": "square planar and paramagnetic",
+     "whyWrong": "CN⁻ pairs the electrons, so it is diamagnetic.",
+     "misconception": "CHE.CO.M.CFT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Strong-field CN⁻ with Ni²⁺ (d⁸)."
+   ],
+   "solution": "CN⁻ pairs the d electrons; dsp² hybridisation gives a square planar, diamagnetic complex.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.CO.NAMING"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "co-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Which ligand produces the largest crystal field splitting?",
+   "options": [
+    {
+     "id": "A",
+     "text": "CO"
+    },
+    {
+     "id": "B",
+     "text": "H₂O",
+     "whyWrong": "Water is a medium-field ligand.",
+     "misconception": "CHE.CO.M.CFT"
+    },
+    {
+     "id": "C",
+     "text": "Cl⁻",
+     "whyWrong": "Chloride is weak-field.",
+     "misconception": "CHE.CO.M.CFT"
+    },
+    {
+     "id": "D",
+     "text": "I⁻",
+     "whyWrong": "Iodide is the weakest.",
+     "misconception": "CHE.CO.M.CFT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The end of the spectrochemical series."
+   ],
+   "solution": "CO is the strongest-field ligand.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.CO.NAMING"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "co-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The IUPAC name of K₄[Fe(CN)₆] is",
+   "options": [
+    {
+     "id": "A",
+     "text": "potassium hexacyanidoferrate(II)"
+    },
+    {
+     "id": "B",
+     "text": "potassium hexacyanidoiron(II)",
+     "whyWrong": "Anionic complexes use -ate: ferrate."
+    },
+    {
+     "id": "C",
+     "text": "potassium hexacyanidoferrate(III)",
+     "whyWrong": "Fe is +2 here: 4(+1) + x + 6(−1) = 0."
+    },
+    {
+     "id": "D",
+     "text": "tetrapotassium iron cyanide",
+     "whyWrong": "That is not IUPAC naming."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The complex is an anion."
+   ],
+   "solution": "Fe is +2 and the complex anion takes -ate: hexacyanidoferrate(II).",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.CO.NAMING"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "co-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "[Co(NH₃)₅SO₄]Br and [Co(NH₃)₅Br]SO₄ are",
+   "options": [
+    {
+     "id": "A",
+     "text": "ionisation isomers"
+    },
+    {
+     "id": "B",
+     "text": "linkage isomers",
+     "whyWrong": "Linkage isomers differ in the donor atom of one ligand."
+    },
+    {
+     "id": "C",
+     "text": "geometrical isomers",
+     "whyWrong": "They differ in which ion is inside the sphere."
+    },
+    {
+     "id": "D",
+     "text": "optical isomers",
+     "whyWrong": "They are not mirror images."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Different ions in solution."
+   ],
+   "solution": "They exchange a ligand with a counter-ion: ionisation isomers.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.CO.NAMING"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "co-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "An ambidentate ligand is",
+   "options": [
+    {
+     "id": "A",
+     "text": "SCN⁻, which can bind through S or N"
+    },
+    {
+     "id": "B",
+     "text": "en",
+     "whyWrong": "en is bidentate (two N atoms), not ambidentate."
+    },
+    {
+     "id": "C",
+     "text": "EDTA⁴⁻",
+     "whyWrong": "EDTA is hexadentate."
+    },
+    {
+     "id": "D",
+     "text": "NH₃",
+     "whyWrong": "NH₃ binds only through N."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Two different donor atoms, one at a time."
+   ],
+   "solution": "SCN⁻ (thiocyanato) or NCS⁻ (isothiocyanato).",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.CO.NAMING"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "co-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The metal in vitamin B₁₂ is",
+   "options": [
+    {
+     "id": "A",
+     "text": "cobalt"
+    },
+    {
+     "id": "B",
+     "text": "iron",
+     "whyWrong": "Iron is in haemoglobin."
+    },
+    {
+     "id": "C",
+     "text": "magnesium",
+     "whyWrong": "Magnesium is in chlorophyll."
+    },
+    {
+     "id": "D",
+     "text": "zinc",
+     "whyWrong": "Zinc is in carboxypeptidase."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Cyanocobalamin."
+   ],
+   "solution": "Vitamin B₁₂ contains cobalt.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.CO.NAMING"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "co-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In an octahedral crystal field, the d orbitals split into",
+   "options": [
+    {
+     "id": "A",
+     "text": "lower t₂g and higher e_g sets"
+    },
+    {
+     "id": "B",
+     "text": "lower e_g and higher t₂g sets",
+     "whyWrong": "That is the tetrahedral pattern.",
+     "misconception": "CHE.CO.M.CFT"
+    },
+    {
+     "id": "C",
+     "text": "five orbitals of equal energy",
+     "whyWrong": "The field removes the degeneracy.",
+     "misconception": "CHE.CO.M.CFT"
+    },
+    {
+     "id": "D",
+     "text": "three sets",
+     "whyWrong": "There are two sets.",
+     "misconception": "CHE.CO.M.CFT"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The ligands point at the e_g orbitals."
+   ],
+   "solution": "e_g (dx²−y², dz²) point at the ligands and rise; t₂g fall.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.CO.NAMING"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

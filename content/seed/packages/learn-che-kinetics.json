@@ -1,0 +1,524 @@
+{
+ "lesson": {
+  "id": "learn-che-kinetics",
+  "version": 1,
+  "subject": "CHEMISTRY",
+  "conceptCode": "CHE.U.KINETICS",
+  "title": "Chemical kinetics: how fast, and why",
+  "provenance": "AI_DRAFT",
+  "body": {
+   "prerequisites": [],
+   "notesStatus": "AI_DRAFT",
+   "kind": "BUILDER",
+   "authorNote": "Concept-builder lesson written with AI help (Claude) for NEETIITPro. Not yet reviewed by a subject teacher; the numbers in its questions were recomputed by the build, but the explanations still need a teacher's check.",
+   "sections": [
+    {
+     "id": "start",
+     "title": "Rate, order, energy barrier",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Kinetics asks how fast a reaction goes. The rate law tells you how the speed depends on concentration (the order); the half-life tells you how long it takes to use up half; the Arrhenius equation tells you why heat speeds things up: more molecules get over the energy barrier."
+      }
+     ]
+    },
+    {
+     "id": "rate",
+     "title": "Rate law and order",
+     "modes": [
+      "quick",
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "\\text{rate} = k[A]^x[B]^y,\\qquad k = \\dfrac{2.303}{t}\\log\\dfrac{[A]_0}{[A]},\\qquad t_{1/2} = \\dfrac{0.693}{k}",
+       "plain": "rate law, first-order integrated equation and half-life"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Order = x + y, found by experiment; it can be zero, a fraction or negative.",
+        "Units of k: zero order mol L⁻¹ s⁻¹; first order s⁻¹; second order L mol⁻¹ s⁻¹.",
+        "Zero order: [A] = [A]₀ − kt; t½ = [A]₀/2k.",
+        "First order: t½ = 0.693/k, independent of initial concentration; radioactive decay is first order.",
+        "Pseudo-first-order: hydrolysis of an ester in excess water; inversion of cane sugar.",
+        "Molecularity is for elementary steps only: a whole number, never zero."
+       ]
+      },
+      {
+       "type": "example",
+       "title": "First-order half-life",
+       "problem": "A first-order reaction has k = 0.0693 min⁻¹. Find its half-life and the time to reach 25% of the start.",
+       "steps": [
+        "t½ = 0.693/0.0693 = 10 min.",
+        "25% left = two half-lives."
+       ],
+       "answer": "10 min; 20 min"
+      },
+      {
+       "type": "mistake",
+       "mistake": "Taking the order from the coefficients in the balanced equation.",
+       "fix": "Order comes from experiment."
+      }
+     ]
+    },
+    {
+     "id": "arrhenius",
+     "title": "Temperature and catalysts",
+     "modes": [
+      "standard",
+      "deep"
+     ],
+     "blocks": [
+      {
+       "type": "equation",
+       "latex": "k = A e^{-E_a/RT},\\qquad \\log\\dfrac{k_2}{k_1} = \\dfrac{E_a}{2.303R}\\left(\\dfrac{1}{T_1} - \\dfrac{1}{T_2}\\right)",
+       "plain": "Arrhenius equation"
+      },
+      {
+       "type": "list",
+       "items": [
+        "For many reactions the rate roughly doubles for every 10 °C rise.",
+        "A plot of ln k against 1/T is a straight line with slope −Ea/R.",
+        "A catalyst lowers Ea by giving another pathway; it does not change ΔH, ΔG or K.",
+        "Effective collisions need enough energy (threshold) and the right orientation."
+       ]
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Order of reaction",
+     "back": "found by experiment"
+    },
+    {
+     "front": "First-order half-life",
+     "back": "0.693/k, independent of concentration"
+    },
+    {
+     "front": "Zero-order half-life",
+     "back": "[A]₀/2k"
+    },
+    {
+     "front": "Units of first-order k",
+     "back": "s⁻¹"
+    },
+    {
+     "front": "Pseudo-first-order example",
+     "back": "acid hydrolysis of an ester in excess water"
+    },
+    {
+     "front": "Molecularity",
+     "back": "elementary steps only, never zero"
+    },
+    {
+     "front": "Arrhenius plot",
+     "back": "ln k against 1/T, slope −Ea/R"
+    },
+    {
+     "front": "Catalyst",
+     "back": "lowers Ea; does not change ΔH or K"
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "ck-001",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A first-order reaction has k = 0.0693 min⁻¹. Its half-life is",
+   "options": [
+    {
+     "id": "A",
+     "text": "10 min"
+    },
+    {
+     "id": "B",
+     "text": "0.1 min",
+     "whyWrong": "t½ = 0.693/k, not k/0.693.",
+     "misconception": "CHE.KIN.M.HALFLIFE"
+    },
+    {
+     "id": "C",
+     "text": "100 min",
+     "whyWrong": "Check the division: 0.693/0.0693 = 10.",
+     "misconception": "CHE.KIN.M.HALFLIFE"
+    },
+    {
+     "id": "D",
+     "text": "14.4 min",
+     "whyWrong": "That is 1/k, the average life.",
+     "misconception": "CHE.KIN.M.HALFLIFE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "t½ = 0.693/k."
+   ],
+   "solution": "0.693/0.0693 = 10 min.",
+   "difficulty": 1,
+   "expectedTimeSec": 30,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.KIN.RATE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ck-002",
+   "version": 1,
+   "qtype": "NUMERIC",
+   "stem": "A first-order reaction has a half-life of 15 min. How many minutes does it take for 87.5% of the reactant to react?",
+   "answerKey": {
+    "value": "45",
+    "absTol": "0.1"
+   },
+   "hints": [
+    "12.5% left = three half-lives."
+   ],
+   "solution": "100 → 50 → 25 → 12.5%: 3 × 15 = 45 min.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "APPLY",
+   "skills": [
+    "CHE.KIN.RATE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ck-003",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The half-life of a first-order reaction",
+   "options": [
+    {
+     "id": "A",
+     "text": "does not depend on the initial concentration"
+    },
+    {
+     "id": "B",
+     "text": "is proportional to the initial concentration",
+     "whyWrong": "That is true for zero order.",
+     "misconception": "CHE.KIN.M.HALFLIFE"
+    },
+    {
+     "id": "C",
+     "text": "is inversely proportional to the initial concentration",
+     "whyWrong": "That is true for second order.",
+     "misconception": "CHE.KIN.M.HALFLIFE"
+    },
+    {
+     "id": "D",
+     "text": "doubles every half-life",
+     "whyWrong": "It stays constant.",
+     "misconception": "CHE.KIN.M.HALFLIFE"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "t½ = 0.693/k."
+   ],
+   "solution": "For first order, t½ depends only on k.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.KIN.RATE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ck-004",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "For the reaction 2A + B → products, the rate was found to be rate = k[A][B]. The order of the reaction is",
+   "options": [
+    {
+     "id": "A",
+     "text": "2"
+    },
+    {
+     "id": "B",
+     "text": "3",
+     "whyWrong": "The order comes from the experimental rate law, not the coefficients.",
+     "misconception": "CHE.KIN.M.ORDER_COEFF"
+    },
+    {
+     "id": "C",
+     "text": "1",
+     "whyWrong": "Add the powers: 1 + 1.",
+     "misconception": "CHE.KIN.M.ORDER_COEFF"
+    },
+    {
+     "id": "D",
+     "text": "0",
+     "whyWrong": "Both concentrations appear in the rate law.",
+     "misconception": "CHE.KIN.M.ORDER_COEFF"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Add the exponents in the rate law."
+   ],
+   "solution": "1 + 1 = 2.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.KIN.RATE"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ck-005",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The unit of the rate constant of a zero-order reaction is",
+   "options": [
+    {
+     "id": "A",
+     "text": "mol L⁻¹ s⁻¹"
+    },
+    {
+     "id": "B",
+     "text": "s⁻¹",
+     "whyWrong": "s⁻¹ is first order."
+    },
+    {
+     "id": "C",
+     "text": "L mol⁻¹ s⁻¹",
+     "whyWrong": "That is second order."
+    },
+    {
+     "id": "D",
+     "text": "it has no unit",
+     "whyWrong": "Rate constants have units except in special cases."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "rate = k[A]⁰ = k."
+   ],
+   "solution": "For zero order, k has the same units as rate: mol L⁻¹ s⁻¹.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "REMEMBER",
+   "skills": [
+    "CHE.KIN.RATE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ck-006",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "The acid hydrolysis of ethyl acetate in a large excess of water is",
+   "options": [
+    {
+     "id": "A",
+     "text": "pseudo-first order"
+    },
+    {
+     "id": "B",
+     "text": "truly second order in practice",
+     "whyWrong": "Water's concentration hardly changes, so the observed order is one.",
+     "misconception": "CHE.KIN.M.ORDER_COEFF"
+    },
+    {
+     "id": "C",
+     "text": "zero order",
+     "whyWrong": "The rate depends on the ester concentration.",
+     "misconception": "CHE.KIN.M.ORDER_COEFF"
+    },
+    {
+     "id": "D",
+     "text": "third order",
+     "whyWrong": "Only the ester's concentration matters.",
+     "misconception": "CHE.KIN.M.ORDER_COEFF"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Water is in such excess that it stays constant."
+   ],
+   "solution": "It is bimolecular but behaves as first order: pseudo-first order.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.KIN.RATE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ck-007",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "A catalyst increases the rate of a reaction by",
+   "options": [
+    {
+     "id": "A",
+     "text": "providing a path with lower activation energy"
+    },
+    {
+     "id": "B",
+     "text": "increasing ΔH",
+     "whyWrong": "A catalyst does not change ΔH."
+    },
+    {
+     "id": "C",
+     "text": "shifting the equilibrium towards products",
+     "whyWrong": "It speeds both directions equally."
+    },
+    {
+     "id": "D",
+     "text": "raising the temperature",
+     "whyWrong": "It works at the same temperature."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "The energy barrier."
+   ],
+   "solution": "A catalyst offers an alternative pathway with a lower Ea.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.KIN.ARRHENIUS"
+   ],
+   "diagnostic": true,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ck-008",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "In the Arrhenius plot of ln k against 1/T, the slope is",
+   "options": [
+    {
+     "id": "A",
+     "text": "−Ea/R"
+    },
+    {
+     "id": "B",
+     "text": "+Ea/R",
+     "whyWrong": "The line slopes downward."
+    },
+    {
+     "id": "C",
+     "text": "ln A",
+     "whyWrong": "ln A is the intercept."
+    },
+    {
+     "id": "D",
+     "text": "−Ea/2.303R",
+     "whyWrong": "That is the slope for log₁₀ k, not ln k."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "ln k = ln A − Ea/RT."
+   ],
+   "solution": "Slope = −Ea/R, intercept = ln A.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.KIN.ARRHENIUS"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  },
+  {
+   "id": "ck-009",
+   "version": 1,
+   "qtype": "SINGLE",
+   "stem": "Molecularity of a reaction",
+   "options": [
+    {
+     "id": "A",
+     "text": "applies only to elementary steps and is never zero"
+    },
+    {
+     "id": "B",
+     "text": "can be zero or fractional",
+     "whyWrong": "Order can be; molecularity cannot.",
+     "misconception": "CHE.KIN.M.ORDER_COEFF"
+    },
+    {
+     "id": "C",
+     "text": "is always found by experiment",
+     "whyWrong": "That is order.",
+     "misconception": "CHE.KIN.M.ORDER_COEFF"
+    },
+    {
+     "id": "D",
+     "text": "is always equal to the order",
+     "whyWrong": "They can differ.",
+     "misconception": "CHE.KIN.M.ORDER_COEFF"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "hints": [
+    "Number of molecules colliding in one step."
+   ],
+   "solution": "Molecularity counts the species colliding in an elementary step: 1, 2 or (rarely) 3.",
+   "difficulty": 2,
+   "expectedTimeSec": 40,
+   "cognitiveLevel": "UNDERSTAND",
+   "skills": [
+    "CHE.KIN.RATE"
+   ],
+   "diagnostic": false,
+   "provenance": "AI_DRAFT"
+  }
+ ]
+}

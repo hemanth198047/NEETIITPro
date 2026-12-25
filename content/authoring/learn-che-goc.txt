@@ -1,0 +1,91 @@
+# Some basic principles of organic chemistry, built from scratch.
+
+=== LEARN learn-che-goc | CHE.U.GOC | General organic chemistry: electron pushing from scratch | CHEMISTRY
+## effects | Electronic effects, intermediates and isomerism | quick,standard,deep
+p: Almost every organic question asks: where are the electrons, and where do they want to go? Groups push electrons (+I, +R, hyperconjugation) or pull them (−I, −R). Anything that spreads out a charge stabilises it. A more stable intermediate forms faster, and a more stable conjugate base means a stronger acid.
+list: −I groups: NO₂ > CN > COOH > F > Cl > Br > I > OH; +I groups: alkyl groups ((CH₃)₃C– > (CH₃)₂CH– > CH₃CH₂– > CH₃–). ;; Resonance: +R groups (–OH, –NH₂, –OR) donate to a ring; −R groups (–NO₂, –CHO, –COOH, –CN) withdraw. ;; Hyperconjugation: C–H bonds next to a positive carbon donate; more α-hydrogens, more stable. ;; Carbocation stability: benzyl ≈ allyl > 3° > 2° > 1° > methyl. Carbanions: the reverse order for alkyl. Free radicals: 3° > 2° > 1° > methyl. ;; Acid strength: CCl₃COOH > CHCl₂COOH > CH₂ClCOOH > CH₃COOH; HCOOH > CH₃COOH; phenol is more acidic than ethanol (phenoxide is resonance-stabilised). ;; Electrophiles are electron-poor (H⁺, NO₂⁺, carbocations, BF₃); nucleophiles are electron-rich (OH⁻, CN⁻, NH₃, H₂O). ;; Homolytic fission gives free radicals; heterolytic fission gives ions. ;; Isomerism: chain, position, functional group, metamerism, tautomerism; geometrical (cis/trans) and optical (a chiral carbon with four different groups).
+mistake: Calling a primary carbocation more stable than a tertiary one. :: More alkyl groups donate more electrons (and hyperconjugation): 3° > 2° > 1°.
+
+card: Carbocation stability :: 3° > 2° > 1° > CH₃⁺
+card: Most stable carbocations :: benzyl and allyl (resonance)
+card: Free radical stability :: 3° > 2° > 1° > CH₃
+card: Strongest of the chloroacetic acids :: Cl₃CCOOH
+card: Formic or acetic acid stronger? :: formic acid
+card: Phenol vs ethanol acidity :: phenol is more acidic
+card: Electrophile examples :: H⁺, NO₂⁺, BF₃
+card: Homolytic fission gives :: free radicals
+card: Chiral carbon :: four different groups
+
+=== BANK CHE.U.GOC | learn-che-goc
+
+--- Q goc-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.GOC | diag
+stem: The most stable carbocation among these is
+*A: (CH₃)₃C⁺
+B: (CH₃)₂CH⁺ :: A secondary carbocation is less stable than a tertiary one. :: CHE.ORG.M.STABILITY
+C: CH₃CH₂⁺ :: Primary is less stable still. :: CHE.ORG.M.STABILITY
+D: CH₃⁺ :: Methyl is the least stable. :: CHE.ORG.M.STABILITY
+hint: Count alkyl groups and α-hydrogens.
+solution: Tertiary butyl cation has three electron-donating methyls and nine α-H for hyperconjugation.
+
+--- Q goc-002 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.GOC | diag
+stem: The strongest acid among these is
+*A: CCl₃COOH
+B: CH₃COOH :: The methyl group pushes electrons and weakens the acid. :: CHE.ORG.M.STABILITY
+C: CH₂ClCOOH :: One Cl helps, but three help more. :: CHE.ORG.M.STABILITY
+D: CHCl₂COOH :: Two Cl atoms are fewer than three. :: CHE.ORG.M.STABILITY
+hint: Electron-withdrawing groups stabilise the anion.
+solution: Three −I chlorines stabilise the carboxylate most.
+
+--- Q goc-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.GOC | diag
+stem: Phenol is more acidic than ethanol because
+*A: the phenoxide ion is stabilised by resonance
+B: ethanol has more hydrogen atoms :: The number of hydrogens is not the reason. :: CHE.ORG.M.STABILITY
+C: phenol is a stronger base :: Basicity is not the point. :: CHE.ORG.M.STABILITY
+D: the ethoxide ion is stabilised by resonance :: Ethoxide has no resonance; its alkyl group destabilises it. :: CHE.ORG.M.STABILITY
+hint: Compare the conjugate bases.
+solution: The negative charge of phenoxide spreads into the ring.
+
+--- Q goc-004 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.ORG.GOC
+stem: Which species is an electrophile?
+*A: NO₂⁺
+B: NH₃ :: NH₃ has a lone pair: a nucleophile.
+C: OH⁻ :: OH⁻ is a nucleophile.
+D: CN⁻ :: CN⁻ is a nucleophile.
+hint: Electron-loving: electron-poor.
+solution: The nitronium ion is electron-deficient: an electrophile.
+
+--- Q goc-005 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.GOC
+stem: Homolytic fission of a covalent bond gives
+*A: free radicals
+B: carbocations and carbanions :: Those come from heterolytic fission.
+C: only cations :: Homolysis gives neutral fragments.
+D: ions with opposite charges :: That is heterolysis.
+hint: The bond pair is shared out equally.
+solution: Each fragment takes one electron: free radicals.
+
+--- Q goc-006 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.GOC
+stem: Butan-2-ol is optically active because it
+*A: has a carbon atom attached to four different groups
+B: has a hydroxyl group :: Ethanol has OH but is not chiral.
+C: has a double bond :: It has no double bond.
+D: forms hydrogen bonds :: Hydrogen bonding does not cause optical activity.
+hint: Look at C-2.
+solution: C-2 carries H, OH, CH₃ and C₂H₅: a chiral centre.
+
+--- Q goc-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.GOC
+stem: Formic acid is a stronger acid than acetic acid because
+*A: the methyl group in acetic acid has a +I effect that destabilises the anion
+B: formic acid has more oxygen atoms :: Both have two oxygens. :: CHE.ORG.M.STABILITY
+C: acetic acid has resonance and formic acid does not :: Both carboxylates show resonance. :: CHE.ORG.M.STABILITY
+D: formic acid is larger :: It is smaller. :: CHE.ORG.M.STABILITY
+hint: Compare H with CH₃.
+solution: CH₃ pushes electrons into the carboxylate, destabilising it, so acetic acid is weaker.
+
+--- Q goc-008 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.GOC
+stem: The most stable free radical among these is
+*A: (CH₃)₃C•
+B: CH₃• :: Methyl radicals are least stable.
+C: CH₃CH₂• :: Primary radicals are less stable than tertiary.
+D: (CH₃)₂CH• :: Secondary is less stable than tertiary.
+hint: Same order as carbocations.
+solution: Free radical stability: 3° > 2° > 1° > methyl.

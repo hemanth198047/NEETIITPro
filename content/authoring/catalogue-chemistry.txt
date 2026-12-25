@@ -1,0 +1,76 @@
+# Chemistry skills and misconceptions (NEET-UG and JEE Main units).
+
+# ---------- Some basic concepts
+@skill CHE.BAS.MOLE | CHE.U.BASIC | Mole concept, molar mass and Avogadro's number | learn-che-basic#mole
+@skill CHE.BAS.STOICH | CHE.U.BASIC | Stoichiometry, limiting reagent, concentration terms | learn-che-basic#stoichiometry
+@misc CHE.BAS.M.MOLE_MASS | CHE.U.BASIC | CHE.BAS.MOLE | Mixes up moles, mass and number of particles | n = mass / molar mass = particles / 6.022 × 10²³. Count atoms by multiplying molecules by the atoms in one formula. | learn-che-basic#mole
+@misc CHE.BAS.M.LIMITING | CHE.U.BASIC | CHE.BAS.STOICH | Picks the limiting reagent by mass instead of moles and ratio | Divide moles of each reactant by its coefficient; the smallest value is the limiting reagent. | learn-che-basic#stoichiometry
+@misc CHE.BAS.M.MOLARITY | CHE.U.BASIC | CHE.BAS.STOICH | Confuses molarity with molality | Molarity: moles per litre of solution (changes with temperature). Molality: moles per kg of solvent (does not). | learn-che-basic#stoichiometry
+
+# ---------- Atomic structure
+@skill CHE.AT.BOHR | CHE.U.ATOMIC | Bohr model, spectra, photon energy | learn-che-atomic#bohr
+@skill CHE.AT.QUANTUM | CHE.U.ATOMIC | Quantum numbers, orbitals and configuration | learn-che-atomic#quantum
+@misc CHE.AT.M.QN_RULES | CHE.U.ATOMIC | CHE.AT.QUANTUM | Breaks the rules for allowed quantum numbers | l = 0 … n − 1; m = −l … +l; s = ±½. A 2d or 3f orbital does not exist. | learn-che-atomic#quantum
+@misc CHE.AT.M.AUFBAU | CHE.U.ATOMIC | CHE.AT.QUANTUM | Fills orbitals in the wrong order or misses the Cr/Cu exceptions | Fill by increasing n + l (4s before 3d). Cr is 3d⁵4s¹ and Cu is 3d¹⁰4s¹ (half-filled and full d are extra stable). | learn-che-atomic#quantum
+@misc CHE.AT.M.NODES | CHE.U.ATOMIC | CHE.AT.QUANTUM | Counts nodes wrongly | Radial nodes = n − l − 1; angular nodes = l; total = n − 1. | learn-che-atomic#quantum
+
+# ---------- Thermodynamics
+@skill CHE.TH.FIRST | CHE.U.THERMO | First law, enthalpy and Hess's law | learn-che-thermo#enthalpy
+@skill CHE.TH.SPONT | CHE.U.THERMO | Entropy, Gibbs energy and spontaneity | learn-che-thermo#gibbs
+@misc CHE.TH.M.DH_DU | CHE.U.THERMO | CHE.TH.FIRST | Gets ΔH = ΔU + Δn_gRT wrong | Δn_g counts only gaseous moles: products minus reactants. If Δn_g = 0, ΔH = ΔU. | learn-che-thermo#enthalpy
+@misc CHE.TH.M.SPONT_SIGN | CHE.U.THERMO | CHE.TH.SPONT | Misjudges spontaneity from the signs of ΔH and ΔS | ΔG = ΔH − TΔS must be negative. ΔH < 0, ΔS > 0: always. ΔH > 0, ΔS < 0: never. Mixed signs: depends on temperature. | learn-che-thermo#gibbs
+
+# ---------- Solutions
+@skill CHE.SOL.RAOULT | CHE.U.SOLUTIONS | Raoult's law, ideal and non-ideal solutions | learn-che-solutions#raoult
+@skill CHE.SOL.COLLIG | CHE.U.SOLUTIONS | Colligative properties and van 't Hoff factor | learn-che-solutions#colligative
+@misc CHE.SOL.M.VANTHOFF | CHE.U.SOLUTIONS | CHE.SOL.COLLIG | Forgets the van 't Hoff factor for electrolytes | Colligative effects count particles: NaCl gives i ≈ 2, CaCl₂ i ≈ 3, glucose i = 1; acetic acid dimerises in benzene (i ≈ ½). | learn-che-solutions#colligative
+@misc CHE.SOL.M.DEVIATION | CHE.U.SOLUTIONS | CHE.SOL.RAOULT | Mixes up positive and negative deviations | Positive: weaker A–B attraction, higher vapour pressure, minimum-boiling azeotrope (ethanol + water). Negative: stronger A–B attraction, lower vapour pressure, maximum-boiling azeotrope (HNO₃ + water, chloroform + acetone). | learn-che-solutions#raoult
+
+# ---------- Equilibrium
+@skill CHE.EQ.CHEMICAL | CHE.U.EQUILIBRIUM | Kc, Kp and Le Chatelier's principle | learn-che-equilibrium#chemical
+@skill CHE.EQ.IONIC | CHE.U.EQUILIBRIUM | pH, buffers, hydrolysis and solubility product | learn-che-equilibrium#ionic
+@misc CHE.EQ.M.LECHATELIER | CHE.U.EQUILIBRIUM | CHE.EQ.CHEMICAL | Misapplies Le Chatelier's principle | Raising pressure favours the side with fewer gas moles; raising temperature favours the endothermic direction; a catalyst changes no position, only speed. Only temperature changes K. | learn-che-equilibrium#chemical
+@misc CHE.EQ.M.PH | CHE.U.EQUILIBRIUM | CHE.EQ.IONIC | Calculates pH wrongly | pH = −log[H⁺]; pH + pOH = 14 at 25 °C; for a strong base use [OH⁻] first. Diluting an acid tenfold raises pH by 1 (but never past 7). | learn-che-equilibrium#ionic
+
+# ---------- Redox and electrochemistry
+@skill CHE.RE.REDOX | CHE.U.REDOX_ELECTRO | Oxidation numbers and balancing | learn-che-electrochem#redox
+@skill CHE.RE.CELL | CHE.U.REDOX_ELECTRO | Cells, EMF, Nernst equation, conductance, electrolysis | learn-che-electrochem#cells
+@misc CHE.RE.M.OXNUM | CHE.U.REDOX_ELECTRO | CHE.RE.REDOX | Assigns oxidation numbers wrongly | O is −2 (−1 in peroxides), H is +1 (−1 in metal hydrides), the sum equals the charge. | learn-che-electrochem#redox
+@misc CHE.RE.M.ANODE | CHE.U.REDOX_ELECTRO | CHE.RE.CELL | Mixes up anode and cathode or the EMF formula | Oxidation at the anode, reduction at the cathode. E°cell = E°cathode − E°anode (reduction potentials). A cell is spontaneous when E°cell > 0, ΔG° = −nFE°. | learn-che-electrochem#cells
+
+# ---------- Chemical kinetics
+@skill CHE.KIN.RATE | CHE.U.KINETICS | Rate law, order and integrated rate equations | learn-che-kinetics#rate
+@skill CHE.KIN.ARRHENIUS | CHE.U.KINETICS | Temperature, activation energy and catalysts | learn-che-kinetics#arrhenius
+@misc CHE.KIN.M.ORDER_COEFF | CHE.U.KINETICS | CHE.KIN.RATE | Reads order from the balanced equation | Order is found by experiment; it need not equal the stoichiometric coefficients. Molecularity applies only to elementary steps. | learn-che-kinetics#rate
+@misc CHE.KIN.M.HALFLIFE | CHE.U.KINETICS | CHE.KIN.RATE | Uses the wrong half-life relation | First order: t½ = 0.693/k, independent of concentration. Zero order: t½ = [A]₀/2k, proportional to starting concentration. | learn-che-kinetics#rate
+
+# ---------- Periodicity and bonding
+@skill CHE.PER.TRENDS | CHE.U.PERIODIC | Periodic trends: radius, ionisation enthalpy, electron gain, electronegativity | learn-che-periodic#trends
+@misc CHE.PER.M.TREND | CHE.U.PERIODIC | CHE.PER.TRENDS | Gets a periodic trend or its exceptions wrong | Across a period: radius falls, IE and electronegativity rise. Down a group: radius rises, IE falls. Exceptions: IE of N > O and Be > B; electron gain of Cl is more negative than F. | learn-che-periodic#trends
+@skill CHE.BON.VSEPR | CHE.U.BONDING | VSEPR shapes and hybridisation | learn-che-bonding#shapes
+@skill CHE.BON.MOT | CHE.U.BONDING | Molecular orbital theory, bond order, hydrogen bonding, dipole moment | learn-che-bonding#mot
+@misc CHE.BON.M.SHAPE | CHE.U.BONDING | CHE.BON.VSEPR | Predicts the wrong shape by ignoring lone pairs | Count bond pairs and lone pairs: NH₃ (3 bp, 1 lp) is pyramidal; H₂O (2 bp, 2 lp) is bent; XeF₄ (4 bp, 2 lp) is square planar; SF₄ (4 bp, 1 lp) is see-saw. | learn-che-bonding#shapes
+@misc CHE.BON.M.BOND_ORDER | CHE.U.BONDING | CHE.BON.MOT | Calculates bond order or magnetism wrongly | Bond order = (bonding − antibonding)/2. O₂ (8 − 4)/2 = 2 and paramagnetic (two unpaired π* electrons); N₂ bond order 3; O₂⁺ 2.5, O₂⁻ 1.5. | learn-che-bonding#mot
+
+# ---------- Blocks and coordination
+@skill CHE.PB.GROUPS | CHE.U.PBLOCK | Groups 13 to 18: trends, inert pair effect, key compounds | learn-che-pblock#groups
+@misc CHE.PB.M.INERT_PAIR | CHE.U.PBLOCK | CHE.PB.GROUPS | Gets the stable oxidation state down a p-block group wrong | Down groups 13–15 the lower state becomes more stable (inert pair effect): Tl⁺ over Tl³⁺, Pb²⁺ over Pb⁴⁺, Bi³⁺ over Bi⁵⁺. | learn-che-pblock#groups
+@skill CHE.DF.PROPERTIES | CHE.U.DFBLOCK | Transition metals, KMnO₄ and K₂Cr₂O₇, lanthanoids | learn-che-dfblock#properties
+@misc CHE.DF.M.MAGNETIC | CHE.U.DFBLOCK | CHE.DF.PROPERTIES | Calculates the spin-only magnetic moment wrongly | μ = √(n(n + 2)) BM with n unpaired electrons: Mn²⁺ (d⁵) 5.92, Fe²⁺ (d⁶) 4.90, Cu²⁺ (d⁹) 1.73, Zn²⁺ (d¹⁰) 0. | learn-che-dfblock#properties
+@skill CHE.CO.NAMING | CHE.U.COORD | Werner's theory, naming, isomerism, CFT | learn-che-coordination#theory
+@misc CHE.CO.M.CFT | CHE.U.COORD | CHE.CO.NAMING | Misjudges high-spin and low-spin complexes | Strong-field ligands (CN⁻, CO, en, NH₃) pair electrons: low spin. Weak-field ligands (I⁻, Br⁻, Cl⁻, F⁻, H₂O) give high spin. Order: I⁻ < Br⁻ < Cl⁻ < F⁻ < OH⁻ < H₂O < NH₃ < en < CN⁻ < CO. | learn-che-coordination#theory
+
+# ---------- Organic
+@skill CHE.ORG.GOC | CHE.U.GOC | Inductive, resonance, hyperconjugation; intermediates; isomerism | learn-che-goc#effects
+@misc CHE.ORG.M.STABILITY | CHE.U.GOC | CHE.ORG.GOC | Orders carbocation or acid strength wrongly | Carbocations: 3° > 2° > 1° > CH₃⁺ (benzyl and allyl are extra stable by resonance). Electron-withdrawing groups strengthen acids (Cl₃CCOOH > CH₃COOH); donating groups weaken them. | learn-che-goc#effects
+@skill CHE.ORG.PURIFY | CHE.U.PURIFY | Purification, detection of elements, quantitative analysis | learn-che-purify#methods
+@skill CHE.ORG.HC | CHE.U.HYDROCARBONS | Alkanes, alkenes, alkynes and arenes | learn-che-hydrocarbons#reactions
+@misc CHE.ORG.M.MARKOVNIKOV | CHE.U.HYDROCARBONS | CHE.ORG.HC | Adds HX to the wrong carbon | Markovnikov: H goes to the carbon with more H atoms. With HBr and a peroxide (and only HBr), the anti-Markovnikov product forms. | learn-che-hydrocarbons#reactions
+@skill CHE.ORG.HALO | CHE.U.HALOGEN | Haloalkanes and haloarenes: SN1, SN2, elimination | learn-che-haloalkanes#substitution
+@misc CHE.ORG.M.SN | CHE.U.HALOGEN | CHE.ORG.HALO | Mixes up SN1 and SN2 | SN2: one step, inversion, fastest for 1° (CH₃X > 1° > 2° > 3°). SN1: carbocation, racemisation, fastest for 3°. | learn-che-haloalkanes#substitution
+@skill CHE.ORG.OXY | CHE.U.OXYGEN | Alcohols, phenols, ethers, aldehydes, ketones, acids | learn-che-oxygen#compounds
+@misc CHE.ORG.M.NAMED_RXN | CHE.U.OXYGEN | CHE.ORG.OXY | Mixes up the named reactions of oxygen compounds | Aldol: aldehydes with α-H in dilute base. Cannizzaro: aldehydes without α-H in strong base. Reimer–Tiemann: phenol → salicylaldehyde. Kolbe: phenol → salicylic acid. Clemmensen and Wolff–Kishner: C=O → CH₂. | learn-che-oxygen#compounds
+@skill CHE.ORG.NIT | CHE.U.NITROGEN | Amines: basicity, preparation and diazonium salts | learn-che-amines#amines
+@misc CHE.ORG.M.BASICITY | CHE.U.NITROGEN | CHE.ORG.NIT | Orders amine basicity wrongly | In water: (C₂H₅)₂NH > (C₂H₅)₃N > C₂H₅NH₂ > NH₃; for methyl amines (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃. Aniline is weaker than ammonia (lone pair in resonance). | learn-che-amines#amines
+@skill CHE.ORG.BIO | CHE.U.BIOMOLECULES | Carbohydrates, proteins, vitamins, nucleic acids | learn-che-biomolecules#molecules
+@skill CHE.PRAC.TESTS | CHE.U.PRACTICAL | Functional group tests, salt analysis, titrations | learn-che-practical#tests

@@ -1,0 +1,90 @@
+# Organic compounds containing nitrogen, built from scratch.
+
+=== LEARN learn-che-amines | CHE.U.NITROGEN | Amines and diazonium salts | CHEMISTRY
+## amines | Amines | quick,standard,deep
+list: Basicity comes from the nitrogen lone pair. In water, inductive effect, solvation and crowding combine: for ethyl amines (C₂H₅)₂NH > (C₂H₅)₃N > C₂H₅NH₂ > NH₃; for methyl amines (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃. ;; Aryl amines are weaker bases than ammonia: aniline's lone pair is delocalised into the ring. ;; Preparation: reduction of nitro compounds (Fe/HCl), Gabriel phthalimide synthesis (primary aliphatic amines only, not aniline), Hoffmann bromamide degradation (amide → amine with one carbon fewer). ;; Tests: carbylamine test (CHCl₃ + KOH) gives a foul-smelling isocyanide with primary amines only; Hinsberg's reagent (benzenesulphonyl chloride) distinguishes 1°, 2° and 3° amines. ;; Aniline with bromine water gives 2,4,6-tribromoaniline at once; acetylation moderates its reactivity. Nitration of aniline gives much meta product because anilinium ion forms in acid. ;; Diazonium salts: made from aniline with NaNO₂ + HCl at 273–278 K. Sandmeyer (CuCl, CuBr, CuCN) and Gattermann reactions replace N₂; coupling with phenol gives orange p-hydroxyazobenzene dye.
+mistake: Calling aniline a stronger base than ammonia. :: Its lone pair is delocalised into the ring, so it is weaker.
+
+card: Most basic ethyl amine in water :: (C₂H₅)₂NH
+card: Most basic methyl amine in water :: (CH₃)₂NH
+card: Aniline vs ammonia :: aniline is the weaker base
+card: Gabriel synthesis makes :: primary aliphatic amines only
+card: Hoffmann bromamide degradation :: amide → amine with one carbon fewer
+card: Carbylamine test :: primary amines (foul-smelling isocyanide)
+card: Hinsberg's reagent :: benzenesulphonyl chloride
+card: Diazotisation temperature :: 273–278 K
+card: Sandmeyer reaction :: diazonium + CuX → ArX
+
+=== BANK CHE.U.NITROGEN | learn-che-amines
+
+--- Q am-001 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.NIT | diag
+stem: In aqueous solution, the strongest base among these is
+*A: (C₂H₅)₂NH
+B: (C₂H₅)₃N :: Crowding and poorer solvation make the tertiary amine weaker in water. :: CHE.ORG.M.BASICITY
+C: C₂H₅NH₂ :: One ethyl group donates less than two. :: CHE.ORG.M.BASICITY
+D: NH₃ :: Ammonia is the weakest of these. :: CHE.ORG.M.BASICITY
+hint: The secondary amine.
+solution: In water: (C₂H₅)₂NH > (C₂H₅)₃N > C₂H₅NH₂ > NH₃.
+
+--- Q am-002 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.NIT | diag
+stem: Aniline is a weaker base than ammonia because
+*A: the lone pair on nitrogen is delocalised into the benzene ring
+B: aniline has no lone pair on nitrogen :: It has one, but it is less available. :: CHE.ORG.M.BASICITY
+C: aniline is ionic :: Aniline is covalent. :: CHE.ORG.M.BASICITY
+D: the phenyl group donates electrons to nitrogen :: The ring withdraws the lone pair by resonance. :: CHE.ORG.M.BASICITY
+hint: Resonance with the ring.
+solution: Delocalisation makes the lone pair less available for a proton.
+
+--- Q am-003 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.NIT | diag
+stem: Gabriel phthalimide synthesis is used to prepare
+*A: primary aliphatic amines
+B: aniline :: Aryl halides do not substitute with phthalimide anion.
+C: secondary amines :: It gives only primary amines.
+D: tertiary amines :: It gives only primary amines.
+hint: Phthalimide + KOH + alkyl halide.
+solution: It gives pure primary aliphatic amines, but not aromatic ones.
+
+--- Q am-004 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.NIT
+stem: The carbylamine test (CHCl₃ and alcoholic KOH) is given by
+*A: primary amines only
+B: secondary amines :: Secondary amines do not give it.
+C: tertiary amines :: Tertiary amines do not give it.
+D: all amines :: Only primary amines give isocyanides.
+hint: A foul smell.
+solution: Primary amines form isocyanides with a foul smell.
+
+--- Q am-005 | SINGLE | d2 | 40s | APPLY | skills: CHE.ORG.NIT
+stem: Benzamide is treated with Br₂ and NaOH (Hoffmann bromamide degradation). The product is
+*A: aniline
+B: benzylamine :: The product has one carbon fewer than the amide.
+C: benzoic acid :: The amide is converted into an amine.
+D: nitrobenzene :: There is no oxidation of N.
+hint: The carbonyl carbon is lost.
+solution: C₆H₅CONH₂ → C₆H₅NH₂: one carbon fewer.
+
+--- Q am-006 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.ORG.NIT
+stem: Benzenediazonium chloride is prepared from aniline with NaNO₂ and HCl at
+*A: 273–278 K
+B: 373 K :: Diazonium salts decompose when warm.
+C: room temperature, 298 K :: They are unstable above about 278 K.
+D: 500 K :: That would destroy them.
+hint: Ice-cold.
+solution: Diazotisation is done at 0–5 °C (273–278 K).
+
+--- Q am-007 | SINGLE | d2 | 40s | UNDERSTAND | skills: CHE.ORG.NIT
+stem: Direct nitration of aniline gives a large amount of the meta product because
+*A: in strong acid aniline forms the anilinium ion, which is meta-directing
+B: –NH₂ is a meta-directing group :: –NH₂ itself is ortho/para directing.
+C: aniline has no lone pair :: It has a lone pair.
+D: the reaction is a free radical one :: Nitration is electrophilic.
+hint: Protonation in the nitrating mixture.
+solution: –NH₃⁺ withdraws electrons and directs to meta.
+
+--- Q am-008 | SINGLE | d1 | 30s | REMEMBER | skills: CHE.ORG.NIT
+stem: Hinsberg's reagent, used to tell apart primary, secondary and tertiary amines, is
+*A: benzenesulphonyl chloride
+B: chloroform and KOH :: That is the carbylamine test.
+C: nitrous acid only :: Hinsberg's reagent is a sulphonyl chloride.
+D: Tollens' reagent :: That tests aldehydes.
+hint: C₆H₅SO₂Cl.
+solution: Benzenesulphonyl chloride is Hinsberg's reagent.
